@@ -9,10 +9,28 @@ const SITE = process.env.DEMO_BASE || 'http://localhost:8767/music/';
 
 const GAMES = {
   name_that_part: {
-    file: 'name_that_part.html', hook: 'Can you name the<br>parts of the music?', rounds: 6,
+    file: 'name_that_part.html', title: 'Name That Part', hook: 'Can you name the<br>parts of the music?', rounds: 6,
     pre: async (p) => { await p.waitForTimeout(800); await tap(p, p.locator('text=/^Fox$/').first()); await p.waitForTimeout(1200); },
     // the question's right answer is round.target; tap the button with that label
     answer: async (p) => { const label = await p.evaluate(() => TERMS[round.target].label); await tap(p, p.locator('#answer-buttons button', { hasText: new RegExp('^' + label + '$') })); },
+  },
+  // game 4: two notes on the stave; is the second higher, lower or the same? (correctAnswer is 'up' | 'down' | 'same')
+  higher_lower_same: {
+    file: 'higher_lower_same.html', title: 'Higher, Lower or Same?', hook: 'Higher, lower<br>or the same?', rounds: 6,
+    pre: async (p) => { await p.waitForTimeout(800); await tap(p, p.locator('text=/^Fox$/').first()); await p.waitForTimeout(1200); },
+    answer: async (p) => { const a = await p.evaluate(() => correctAnswer); await tap(p, p.locator(`button[onclick="makeGuess('${a}')"]`)); },
+  },
+  // game 8: find C on the keyboard (stage 1); tap a C that has not been found yet
+  c_hunt: {
+    file: 'c_hunt.html', title: 'C Hunt', hook: 'Can you find C<br>on the piano?', rounds: 6,
+    pre: async (p) => { await p.waitForTimeout(800); await tap(p, p.locator('text=/^Fox$/').first()); await p.waitForTimeout(1200); },
+    answer: async (p) => { const id = await p.evaluate(() => allKeys.find(k => !k.isBlack && k.name === target && !foundSet.has(k.id)).id); await tap(p, p.locator(`[data-note="${id}"]`)); },
+  },
+  // game 10: count in, tap 1, 2, 3, 4 to fill the bar (stage 1)
+  fill_the_bar: {
+    file: 'fill_the_bar.html', title: 'Fill the Bar', hook: 'Can you fill<br>the bar?', rounds: 8,
+    pre: async (p) => { await p.waitForTimeout(800); await tap(p, p.locator('text=/^Fox$/').first()); await p.waitForTimeout(1200); },
+    answer: async (p) => { const n = await p.evaluate(() => bar.have + 1); await tap(p, p.locator(`#num-area button[data-n="${n}"]`)); },
   },
 };
 
@@ -77,7 +95,7 @@ const INTRO = [  // parent-facing; no "free forever" promises (see the free-prom
   ['How easy are they?', 'Nothing to download.<br>No sign-up. No adverts.'],
   ['What do you need?', 'Any phone, tablet<br>or computer with<br>a web browser. 📱'],
   ['How do you get there?', 'Tap the link in our bio<br>or in the video description.'],
-  ['Let’s look at a typical game…', 'Name That Part ▶'],
+  ['Let’s look at a typical game…', g.title + ' ▶'],
 ];
 const CARD_S = 3.6;
 const b3 = await chromium.launch(); const c = await b3.newPage({ viewport: { width: 1080, height: 1920 } });
