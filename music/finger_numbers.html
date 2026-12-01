@@ -156,7 +156,7 @@
 
         let sequence = [];
         let sequenceIndex = 0;
-        let lastAscendFinger = 0;
+        let lastAscendFinger = 0, lastF1 = 0, lastSig = '';   // never the same round twice running
         let currentHand = 'right';
 
         const dialogs = {
@@ -364,7 +364,8 @@ function playCheer() {
                 ab.classList.add('hidden');
                 lastAscendFinger = (lastAscendFinger % 5) + 1;
                 // mostly in order at first, then random
-                sequence = [Math.random() < 0.5 ? lastAscendFinger : 1 + Math.floor(Math.random() * 5)];
+                let nf; do { nf = Math.random() < 0.5 ? lastAscendFinger : 1 + Math.floor(Math.random() * 5); } while (nf === lastF1);
+                lastF1 = nf; sequence = [nf];
                 round = { stage: 1 };
                 updateQuestionText();
                 document.getElementById('mascot-dialog').innerText = `Find the key for finger ${sequence[0]}: thumb is on C, and each finger plays the next white key.`;
@@ -372,8 +373,9 @@ function playCheer() {
                 feedback.innerText = "Tap the matching piano key!";
             } else if (currentStage === 2) {
                 // which note does finger N play?   or   which finger plays note X?
-                const f = 1 + Math.floor(Math.random() * 5);
-                const toNote = Math.random() < 0.5;
+                let f, toNote, sig2;
+                do { f = 1 + Math.floor(Math.random() * 5); toNote = Math.random() < 0.5; sig2 = `2:${f}`; } while (sig2 === lastSig || (lastSig.startsWith('2:') && lastSig.slice(2) === String(f)));
+                lastSig = sig2;
                 round = { stage: 2, f, toNote, answer: toNote ? FNOTE[f - 1] : String(f) };
                 document.getElementById('question-text').innerText = toNote ? `Which note does finger ${f} play?` : `Which finger plays ${FNOTE[f - 1]}?`;
                 showBadges(toNote ? [f] : [], false);
@@ -391,10 +393,9 @@ function playCheer() {
                 feedback.innerText = "Pick the answer.";
             } else {
                 // step (next finger) or skip (miss a finger)?
-                const step = Math.random() < 0.5;
-                const gap = step ? 1 : 2;
-                const from = 1 + Math.floor(Math.random() * (5 - gap));
-                const up = Math.random() < 0.7;
+                let step, gap, from, up, sig3;
+                do { step = Math.random() < 0.5; gap = step ? 1 : 2; from = 1 + Math.floor(Math.random() * (5 - gap)); up = Math.random() < 0.7; sig3 = `3:${from}:${gap}:${up}`; } while (sig3 === lastSig);
+                lastSig = sig3;
                 const a = up ? from : from + gap, b = up ? from + gap : from;
                 round = { stage: 3, a, b, answer: step ? 'step' : 'skip' };
                 document.getElementById('question-text').innerText = `From finger ${a} to finger ${b}: step or skip?`;

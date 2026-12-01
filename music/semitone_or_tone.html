@@ -165,8 +165,7 @@
         }
         function playFailBuzz() { playTone(110, 'sawtooth', 0.35); }
 
-        // A party sound that is nothing like the piano notes of the questions: a little burst of applause (filtered noise),
-        // glittery high pings, and a bright "ta-da" on a buzzy synth.
+        // A party sound that is nothing like the piano notes of the questions: a soft burst of applause (filtered noise), nothing pitched.
         function playCheer() {
             try {
                 const ac = getAudioContext();
@@ -180,20 +179,9 @@
                 const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.7;
                 const ng = ac.createGain();
                 ng.gain.setValueAtTime(0.0001, now);
-                ng.gain.exponentialRampToValueAtTime(0.5, now + 0.05);
-                ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+                ng.gain.exponentialRampToValueAtTime(0.28, now + 0.05);
+                ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
                 src.connect(bp); bp.connect(ng); ng.connect(ac.destination); src.start(now);
-                // glitter: quick high pings
-                [2093, 2637, 3136, 2349, 3520, 2794].forEach((f, k) => playTone(f * (1 + (k % 2) * 0.01), 'sine', 0.25, 0.08, 0.05 + k * 0.07));
-                // ta-da: two buzzy synth hits (sawtooth through a low-pass), not piano-like
-                [[392, 0, 0.16], [523.25, 0.17, 0.5]].forEach(([f, at, dur]) => {
-                    const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
-                    o.type = 'sawtooth'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 1800;
-                    g.gain.setValueAtTime(0.0001, now + at);
-                    g.gain.exponentialRampToValueAtTime(0.16, now + at + 0.02);
-                    g.gain.exponentialRampToValueAtTime(0.0001, now + at + dur);
-                    o.connect(lp); lp.connect(g); g.connect(ac.destination); o.start(now + at); o.stop(now + at + dur + 0.05);
-                });
             } catch (e) {}
         }
 
@@ -225,7 +213,21 @@
         const freq = k => 261.63 * Math.pow(2, k / 12);
         const isBlack = k => BI.includes(k);
         function kx(k) { return isBlack(k) ? KX0 + (WI.indexOf(k - 1) + 1) * KW : KX0 + WI.indexOf(k) * KW + KW / 2; }   // centre x
-        function playKey(k, delay = 0) { playTone(freq(k), 'triangle', 0.7, 0.3, delay); }
+        const pianoBuf = {};
+        function loadPiano() {
+            const ac = getAudioContext();
+            for (let k = 0; k <= 12; k++) fetch('christmas/piano/' + (60 + k) + '.mp3').then(r => r.arrayBuffer())
+                .then(ab => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej))).then(b => { pianoBuf[k] = b; }).catch(() => {});
+        }
+        function playKey(k, delay = 0) {   // a real piano note; the old tone only if the sample has not loaded yet
+            const b = pianoBuf[k];
+            if (!b) { playTone(freq(k), 'triangle', 0.7, 0.3, delay); return; }
+            try {
+                const ac = getAudioContext(), src = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + delay, dur = 0.9;
+                src.buffer = b; g.gain.setValueAtTime(0.85, t); g.gain.setValueAtTime(0.85, t + 0.5); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+                src.connect(g); g.connect(ac.destination); src.start(t); src.stop(t + dur + 0.05);
+            } catch (e) {}
+        }
         function playPair() { if (!round) return; playKey(round.a, 0); playKey(round.b, 0.7); }
         function listen() { playPair(); }
         const NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B', 'C'];
@@ -259,10 +261,32 @@
         }
 
         // ---- rounds --------------------------------------------------------------------------------------------
-        let lastKey = '';
-        function pickPair(list) { let p, key; do { p = list[Math.floor(Math.random() * list.length)]; key = p.join(); } while (list.length > 1 && key === lastKey); lastKey = key; return p; }
+        // every new test is different from the one before: a different pair, a different starting key, and (most of the time) the other answer
+        let lastKey = '', lastA = -1, lastAns = '', sameRun = 0;
+        const ansOf = p => (p[1] - p[0] === 1 ? 'semi' : 'tone');
+        function pickPair(list) {
+            let pool = list.filter(p => p.join() !== lastKey && p[0] !== lastA);
+            if (!pool.length) pool = list.filter(p => p.join() !== lastKey);
+            const other = pool.filter(p => ansOf(p) !== lastAns);
+            // switch answer type most of the time, and never let the same answer come three times running
+            if (other.length && (sameRun >= 1 || Math.random() < 0.65)) pool = other;
+            const p = pool[Math.floor(Math.random() * pool.length)];
+            sameRun = ansOf(p) === lastAns ? sameRun + 1 : 0;
+            lastKey = p.join(); lastA = p[0]; lastAns = ansOf(p); return p;
+        }
         const ANY = []; for (let a = 0; a <= 11; a++) for (const d of [1, 2]) if (a + d <= 12) ANY.push([a, a + d]);
+        // stage 2, white keys only: E-F and B-C (no black key between them, so a semitone) count for half of the rounds
         const WHITE = []; for (let i = 0; i < 7; i++) WHITE.push([WI[i], WI[i + 1]]);
+        const WSEMI = WHITE.filter(p => ansOf(p) === 'semi'), WTONE = WHITE.filter(p => ansOf(p) === 'tone');
+        function pickWhite() {
+            let want = Math.random() < 0.5 ? 'semi' : 'tone';
+            if (want === lastAns && sameRun >= 1) want = want === 'semi' ? 'tone' : 'semi';   // never the same answer three times in a row
+            const list = want === 'semi' ? WSEMI : WTONE;
+            let pool = list.filter(p => p.join() !== lastKey && p[0] !== lastA); if (!pool.length) pool = list.filter(p => p.join() !== lastKey);
+            const p = pool[Math.floor(Math.random() * pool.length)];
+            sameRun = ansOf(p) === lastAns ? sameRun + 1 : 0;
+            lastKey = p.join(); lastA = p[0]; lastAns = ansOf(p); return p;
+        }
         function newRound() {
             controlLock = false;
             const q = document.getElementById('question-text');
@@ -276,7 +300,7 @@
                 drawKeys(c, { [a]: PUR, [b]: PUR }, [], 'Listen: the two purple keys');
                 setTimeout(playPair, 350);
             } else if (currentStage === 2) {
-                const [a, b] = pickPair(WHITE);
+                const [a, b] = pickWhite();
                 round = { stage: 2, a, b, answer: b - a === 1 ? 'semi' : 'tone' };
                 q.innerText = 'Two white keys. Semitone or tone?';
                 listenBtn.classList.remove('hidden');
@@ -341,8 +365,7 @@
                 document.getElementById('mascot-dialog').innerText = dialogs.correct;
                 controlLock = true;
                 document.getElementById('listen-btn').classList.remove('hidden');
-                setTimeout(playPair, 900);               // every answer is heard
-                setTimeout(newRound, 3200);
+                setTimeout(newRound, 2600);              // the pair is NOT replayed here: it would overlap the next question
             } else {
                 streak = 0; lives--;
                 Tracking.logAnswer({ correct: false, stage: currentStage });
@@ -449,6 +472,7 @@ function triggerConfetti() {
                 console.warn('Noto Music font failed to load; clef will use fallback serif glyph.', e);
             }
             document.getElementById('mascot-avatar').innerHTML = SVG_MELODY;
+            loadPiano();
             setStage(1);
         });
 
