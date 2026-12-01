@@ -36,6 +36,7 @@
             box-shadow: inset 0 -8px 0 #e2e8f0, 0 4px 6px rgba(0,0,0,0.05);
             transition: background-color 0.15s, transform 0.05s, box-shadow 0.05s;
         }
+        .white-key.key-lit { background-color: #fde68a !important; box-shadow: inset 0 -8px 0 #f59e0b, 0 0 0 4px rgba(245,158,11,.5); }
         .white-key.correct-flash { background-color: #86efac !important; }
         .white-key.wrong-flash { background-color: #fca5a5 !important; }
         button { touch-action: manipulation; }
@@ -86,6 +87,8 @@
             Play finger 1!
         </div>
 
+        <div id="answer-buttons" class="grid grid-cols-5 gap-2 mb-2 hidden"></div>
+
         <div class="relative">
             <div id="piano-container" class="relative flex select-none bg-slate-800 p-2 rounded-2xl border-2 border-slate-300 h-32 w-full overflow-hidden">
             </div>
@@ -105,8 +108,6 @@
             <div id="hand-label" class="font-black text-sm px-3 py-1 rounded-full mb-1"></div>
             <div id="hand-svg-wrap" class="w-full max-w-[180px]"></div>
         </div>
-
-        <div id="answer-buttons" class="grid grid-cols-5 gap-2 mb-2 hidden"></div>
 
         <div id="feedback" class="text-center text-lg font-bold min-h-[28px] text-slate-700 my-3">
             Tap the matching piano key!
@@ -202,6 +203,26 @@
                     osc.start(now + idx * 0.08);
                     osc.stop(now + idx * 0.08 + 0.25);
                 });
+            } catch (e) {}
+        }
+        // ---- real piano notes (sampled piano, christmas/piano/<midi>.mp3: C4 to G4), so a tapped key sounds like a piano, not a synth
+        const MIDI = { C4: 60, D4: 62, E4: 64, F4: 65, G4: 67 };
+        const pianoBuf = {};
+        function loadPiano() {
+            const ctx = getAudioContext();
+            Object.entries(MIDI).forEach(([n, m]) => {
+                fetch('christmas/piano/' + m + '.mp3').then(r => r.arrayBuffer())
+                    .then(ab => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
+                    .then(b => { pianoBuf[n] = b; }).catch(() => {});
+            });
+        }
+        function playPiano(note, dur = 1.2) {
+            const b = pianoBuf[note];
+            if (!b) { playTone(NOTE_FREQS[note], 'triangle', 0.6); return; }   // samples not loaded yet: fall back to the old tone
+            try {
+                const ctx = getAudioContext(), src = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime;
+                src.buffer = b; g.gain.setValueAtTime(0.9, t); g.gain.setValueAtTime(0.9, t + dur - 0.35); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+                src.connect(g); g.connect(ctx.destination); src.start(t); src.stop(t + dur + 0.05);
             } catch (e) {}
         }
         function playFailBuzz() { playTone(110, 'sawtooth', 0.35); }
@@ -300,7 +321,7 @@ function playCheer() {
                 const ac = getAudioContext();
                 const now = ac.currentTime;
                 // applause: crackly noise through a band-pass filter
-                const len = Math.floor(ac.sampleRate * 0.9);
+                const len = Math.floor(ac.sampleRate * 0.85);
                 const buf = ac.createBuffer(1, len, ac.sampleRate);
                 const d = buf.getChannelData(0);
                 for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.18 ? 1 : 0.15);
@@ -308,26 +329,15 @@ function playCheer() {
                 const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.7;
                 const ng = ac.createGain();
                 ng.gain.setValueAtTime(0.0001, now);
-                ng.gain.exponentialRampToValueAtTime(0.5, now + 0.05);
-                ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+                ng.gain.exponentialRampToValueAtTime(0.28, now + 0.05);
+                ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
                 src.connect(bp); bp.connect(ng); ng.connect(ac.destination); src.start(now);
-                // glitter: quick high pings
-                [2093, 2637, 3136, 2349, 3520, 2794].forEach((f, k) => playTone(f * (1 + (k % 2) * 0.01), 'sine', 0.25, 0.08, 0.05 + k * 0.07));
-                // ta-da: two buzzy synth hits (sawtooth through a low-pass), not piano-like
-                [[392, 0, 0.16], [523.25, 0.17, 0.5]].forEach(([f, at, dur]) => {
-                    const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
-                    o.type = 'sawtooth'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 1800;
-                    g.gain.setValueAtTime(0.0001, now + at);
-                    g.gain.exponentialRampToValueAtTime(0.16, now + at + 0.02);
-                    g.gain.exponentialRampToValueAtTime(0.0001, now + at + dur);
-                    o.connect(lp); lp.connect(g); g.connect(ac.destination); o.start(now + at); o.stop(now + at + dur + 0.05);
-                });
             } catch (e) {}
         }
 
         function playFinger(f, delay = 0) {
             const note = HAND_KEYS.right[f - 1];
-            setTimeout(() => playTone(NOTE_FREQS[note], 'triangle', 0.6), delay * 1000);
+            setTimeout(() => playPiano(note, 1.0), delay * 1000);
         }
 
         // ---- rounds --------------------------------------------------------------------------------------------
@@ -357,6 +367,7 @@ function playCheer() {
                 sequence = [Math.random() < 0.5 ? lastAscendFinger : 1 + Math.floor(Math.random() * 5)];
                 round = { stage: 1 };
                 updateQuestionText();
+                document.getElementById('mascot-dialog').innerText = `Find the key for finger ${sequence[0]}: thumb is on C, and each finger plays the next white key.`;
                 highlightFinger(sequence[0]);
                 feedback.innerText = "Tap the matching piano key!";
             } else if (currentStage === 2) {
@@ -366,6 +377,8 @@ function playCheer() {
                 round = { stage: 2, f, toNote, answer: toNote ? FNOTE[f - 1] : String(f) };
                 document.getElementById('question-text').innerText = toNote ? `Which note does finger ${f} play?` : `Which finger plays ${FNOTE[f - 1]}?`;
                 showBadges(toNote ? [f] : [], false);
+                document.getElementById('mascot-dialog').innerText = toNote ? `Look at the glowing finger. Which note does it play? Tap an answer.` : `Which finger sits on ${FNOTE[f - 1]}? The key is lit. Tap a finger number.`;
+                if (!toNote) { const k = document.querySelector(`.white-key[data-note="${HAND_KEYS.right[f - 1]}"]`); if (k) k.classList.add('key-lit'); }
                 if (!toNote) for (let i = 1; i <= 5; i++) document.getElementById(`fb-${i}`).style.opacity = '1';
                 ab.classList.remove('hidden');
                 (toNote ? FNOTE : ['1', '2', '3', '4', '5']).forEach((lab, i) => {
@@ -386,6 +399,7 @@ function playCheer() {
                 round = { stage: 3, a, b, answer: step ? 'step' : 'skip' };
                 document.getElementById('question-text').innerText = `From finger ${a} to finger ${b}: step or skip?`;
                 showBadges([a, b], true);
+                document.getElementById('mascot-dialog').innerText = `Look at the two fingers that glow. Is it the very next finger (a step) or do you miss one out (a skip)?`;
                 ab.classList.remove('hidden');
                 ab.className = 'grid grid-cols-2 gap-2 mb-2';
                 [['step', 'A step'], ['skip', 'A skip']].forEach(([key, lab]) => {
@@ -423,13 +437,18 @@ function playCheer() {
 
         // stage 1: tap the key for the finger
         function handleKeyClick(note, keyElement) {
-            if (controlLock || currentStage !== 1) return;
+            if (currentStage !== 1) {
+                playPiano(note, 0.9);
+                if (!controlLock) document.getElementById('feedback').innerText = 'Nice key! Now pick your answer above 👆';
+                return;
+            }
+            if (controlLock) return;
             const expectedNote = FINGER_NOTES.right[sequence[0]];
             if (note === expectedNote) {
                 keyElement.classList.add('correct-flash');
                 setTimeout(() => keyElement.classList.remove('correct-flash'), 400);
-                playTone(NOTE_FREQS[note], 'triangle', 0.4);
-                onSequenceComplete(`⭐ Finger ${sequence[0]} plays ${note.replace(/[0-9]/, '')}! ⭐`);
+                playPiano(note, 1.1);
+                onSequenceComplete(`⭐ Finger ${sequence[0]} plays ${note.replace(/[0-9]/, '')}! ⭐`, 1700, 0.9);   // the note rings on its own, then a soft cheer
             } else {
                 keyElement.classList.add('wrong-flash');
                 setTimeout(() => keyElement.classList.remove('wrong-flash'), 400);
@@ -454,7 +473,7 @@ function playCheer() {
             }
         }
 
-        function onSequenceComplete(msg, wait = 1500) {
+        function onSequenceComplete(msg, wait = 1500, cheerDelay = 0) {
             score += 10;
             streak++;
             Tracking.logAnswer({ correct: true, stage: currentStage });
@@ -466,7 +485,7 @@ function playCheer() {
             feedback.className = "text-center text-lg font-bold text-green-600 my-3";
             feedback.innerText = msg || `⭐ Perfect! ⭐`;
 
-            playCheer();
+            setTimeout(playCheer, cheerDelay * 1000);
             triggerConfetti();
             document.getElementById('mascot-dialog').innerText = dialogs.correct;
 
@@ -587,6 +606,7 @@ function playCheer() {
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('mascot-avatar').innerHTML = SVG_MELODY;
+            loadPiano();
             setStage(1);
         });
 
