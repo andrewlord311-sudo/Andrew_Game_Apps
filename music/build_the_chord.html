@@ -47,17 +47,20 @@
         </div>
 
         <h1 class="kids-title text-3xl text-fuchsia-600 text-center mb-1">Build the Chord</h1>
-        <p class="text-slate-500 text-center text-sm font-semibold mb-3">Make the C major chord: C, E and G together</p>
+        <p class="text-slate-500 text-center text-sm font-semibold mb-3">Two skips stacked make a chord: C, E and G is the C major chord</p>
 
-        <div class="grid grid-cols-3 gap-2 bg-rose-50 p-2 rounded-2xl mb-2 border border-rose-100">
+        <div class="grid grid-cols-4 gap-1.5 bg-rose-50 p-2 rounded-2xl mb-2 border border-rose-100">
             <button id="btn-stage-1" onclick="setStage(1)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200 bg-rose-400 text-white border-b-2 border-rose-600 shadow">
-                🏗️ Stage 1: Build it
+                🏗️ 1 Build it
             </button>
             <button id="btn-stage-2" onclick="setStage(2)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-slate-200">
-                🎯 Stage 2: Pick three
+                🧩 2 Finish it
             </button>
             <button id="btn-stage-3" onclick="setStage(3)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-slate-200">
-                ✔ Stage 3: Is it?
+                ✔ 3 Is it?
+            </button>
+            <button id="btn-stage-4" onclick="setStage(4)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-slate-200">
+                🌟 4 Bonus
             </button>
         </div>
 
@@ -66,13 +69,13 @@
             <div class="relative bg-white border border-rose-100 p-2 rounded-xl shadow-sm w-full">
                 <div class="absolute top-1/2 -left-2 w-4 h-4 -translate-y-1/2 rotate-45 bg-white border-l border-b border-rose-50"></div>
                 <p id="mascot-dialog" class="text-slate-700 font-bold text-sm leading-snug">
-                    A chord is notes played together. Start on C, skip a key, then another.
+                    A chord is notes played together: two skips stacked up. Let us build the C major chord.
                 </p>
             </div>
         </div>
 
         <div class="relative bg-slate-50 rounded-2xl p-2 border-2 border-slate-200 mb-2 flex justify-center items-center">
-            <canvas id="canvas" width="300" height="170" class="max-h-40 w-auto rounded-xl bg-white shadow-inner" style="touch-action:manipulation"></canvas>
+            <canvas id="canvas" width="300" height="240" class="max-h-56 w-auto rounded-xl bg-white shadow-inner" style="touch-action:manipulation"></canvas>
             <div id="confetti-holder" class="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"></div>
 
             <div id="overlay" class="absolute inset-0 bg-white/95 backdrop-blur-sm rounded-2xl flex flex-col justify-center items-center p-6 text-center hidden transition-opacity duration-300 z-50">
@@ -109,7 +112,7 @@
         </div>
 
     </div>
-    <script>window.GP_TOTAL_STAGES = 3;</script>
+    <script>window.GP_TOTAL_STAGES = 4;</script>
     <script src="mascots.js"></script>
     <script src="auth.js"></script>
     <script src="back-link.js"></script>
@@ -129,9 +132,10 @@
         let round = null;
 
                 const dialogs = {
-            stage1: "A chord is notes played together. Start on C, skip a key, then another, and play them one by one.",
-            stage2: "A chord skips a key each time. Which three of C D E F G make the C major chord?",
-            stage3: "Same notes, or not? The C major chord is C, E and G, stacked on the stave.",
+            stage1: "Build the C major chord three ways: on the keys, with your fingers, and from the stave. Always C, E and G: a skip apart.",
+            stage2: "Two notes of the C major chord are showing. Which note is missing? Skip a key each time to find it.",
+            stage3: "Is it the C major chord: C, E and G, a skip apart? Look on the keys, the hand or the stave. Press Listen if you like.",
+            stage4: "Bonus! Two skips stacked make a chord from ANY note. Start on a different note and stack two skips.",
             correct: "Spot on! 🎯",
             incorrect: "Not quite. A chord skips a key each time."
         };
@@ -164,8 +168,7 @@
         }
         function playFailBuzz() { playTone(110, 'sawtooth', 0.35); }
 
-        // A party sound that is nothing like the piano notes of the questions: a little burst of applause (filtered noise),
-        // glittery high pings, and a bright "ta-da" on a buzzy synth.
+        // A party sound that is nothing like the piano notes of the questions: a soft burst of applause (filtered noise) and nothing pitched, so it never clashes with the chord.
         function playCheer() {
             try {
                 const ac = getAudioContext();
@@ -179,20 +182,9 @@
                 const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.7;
                 const ng = ac.createGain();
                 ng.gain.setValueAtTime(0.0001, now);
-                ng.gain.exponentialRampToValueAtTime(0.5, now + 0.05);
-                ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+                ng.gain.exponentialRampToValueAtTime(0.28, now + 0.05);
+                ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
                 src.connect(bp); bp.connect(ng); ng.connect(ac.destination); src.start(now);
-                // glitter: quick high pings
-                [2093, 2637, 3136, 2349, 3520, 2794].forEach((f, k) => playTone(f * (1 + (k % 2) * 0.01), 'sine', 0.25, 0.08, 0.05 + k * 0.07));
-                // ta-da: two buzzy synth hits (sawtooth through a low-pass), not piano-like
-                [[392, 0, 0.16], [523.25, 0.17, 0.5]].forEach(([f, at, dur]) => {
-                    const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
-                    o.type = 'sawtooth'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 1800;
-                    g.gain.setValueAtTime(0.0001, now + at);
-                    g.gain.exponentialRampToValueAtTime(0.16, now + at + 0.02);
-                    g.gain.exponentialRampToValueAtTime(0.0001, now + at + dur);
-                    o.connect(lp); lp.connect(g); g.connect(ac.destination); o.start(now + at); o.stop(now + at + dur + 0.05);
-                });
             } catch (e) {}
         }
 
@@ -202,7 +194,7 @@
 
         function setStage(stageNum) {
             currentStage = stageNum;
-            for (let i = 1; i <= 3; i++) {
+            for (let i = 1; i <= 4; i++) {
                 const btn = document.getElementById(`btn-stage-${i}`);
                 btn.className = i === stageNum
                     ? "py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200 bg-rose-400 text-white border-b-2 border-rose-600 shadow"
@@ -217,118 +209,195 @@
             RewardSystem.onAnimalComplete(() => { triggerStageComplete(); });
         }
 
-        // ---- keys ---------------------------------------------------------------------------------------------------
+        // ---- notes, piano and colours --------------------------------------------------------------------------
         const LET = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C'];
         const WF = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
-        const CHORD = [0, 2, 4];                                    // C E G
-        const CCOL = { 0: '#7c3aed', 2: '#db2777', 4: '#0d9488' };   // same colours as video 18: C purple, E pink, G teal
+        const NOTE_MIDI = [60, 62, 64, 65, 67, 69, 71, 72];
+        const ROLE = ['#7c3aed', '#db2777', '#0d9488'];               // bottom, middle, top note of a chord: as in video 18 (C purple, E pink, G teal)
+        const NEUTRAL = '#334155';
+        const CHORD = [0, 2, 4];                                      // C E G
         function mix(hex, a) { const n = parseInt(hex.slice(1), 16); const r = n >> 16, g = (n >> 8) & 255, b = n & 255; const f = v => Math.round(255 - (255 - v) * a); return `rgb(${f(r)},${f(g)},${f(b)})`; }
-        function playKey(i, delay = 0, dur = 0.8) { playTone(WF[i], 'triangle', dur, 0.3, delay); }
-        function playChord(notes) { notes.forEach(i => playTone(WF[i], 'triangle', 1.4, 0.22, 0)); }
-        function playChordSoon(notes, ms = 600) { setTimeout(() => playChord(notes), ms); }
 
-        function geom(n) { const kw = n === 8 ? 36 : 52; return { n, kw, x0: (300 - n * kw) / 2, kt: 24, kh: 124 }; }
-        // lit: {keyIndex: colour}; sel: array of selected key indices (stage 2)
-        function drawKeys(c, n, lit, sel, hint) {
-            const g = geom(n); c.clearRect(0, 0, 300, 170);
-            for (let i = 0; i < n; i++) {
-                const col = lit[i], on = sel && sel.includes(i);
+        // real piano notes (the sampled piano from christmas/piano/<midi>.mp3), not synth beeps
+        const pianoBuf = {};
+        function loadPiano() {
+            const ac = getAudioContext();
+            NOTE_MIDI.forEach((m, i) => {
+                fetch('christmas/piano/' + m + '.mp3').then(r => r.arrayBuffer())
+                    .then(ab => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej)))
+                    .then(b => { pianoBuf[i] = b; }).catch(() => {});
+            });
+        }
+        function playPiano(i, delay = 0, dur = 1.2, vol = 0.85) {
+            const b = pianoBuf[i];
+            if (!b) { playTone(WF[i], 'triangle', Math.min(dur, 0.8), 0.25, delay); return; }   // samples not loaded yet: the old tone
+            try {
+                const ac = getAudioContext(), src = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + delay;
+                src.buffer = b; g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol, t + Math.max(0.05, dur - 0.4)); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+                src.connect(g); g.connect(ac.destination); src.start(t); src.stop(t + dur + 0.05);
+            } catch (e) {}
+        }
+        function playKey(i, delay = 0, dur = 0.9) { playPiano(i, delay, dur, 0.85); }
+        function playChord(notes) { notes.forEach(i => playPiano(i, 0, 1.8, 0.55)); }
+        function playChordSoon(notes, ms = 600) { setTimeout(() => playChord(notes), ms); }
+        const names = notes => notes.map(i => LET[i]).join(', ').replace(/, ([^,]*)$/, ' and $1');
+
+        // ---- drawing: one canvas that can show a stave, a keyboard and/or a hand ------------------------------
+        const W = 300, H = 240;
+        let view = {};                                                // what is on the canvas now: {stave, keys, hand, hint}
+        function geom(k) { const kw = k.n === 8 ? 36 : 52; return { n: k.n, kw, x0: (W - k.n * kw) / 2, kt: k.kt, kh: k.kh }; }
+        function drawKeys(c, k) {
+            const g = geom(k);
+            for (let i = 0; i < k.n; i++) {
+                const col = k.lit && k.lit[i], on = k.sel && k.sel.includes(i);
                 c.fillStyle = col ? mix(col, 0.35) : on ? '#fde68a' : '#f8fafc';
                 c.strokeStyle = col || (on ? '#f59e0b' : '#94a3b8'); c.lineWidth = col || on ? 4 : 2;
                 c.beginPath(); c.roundRect(g.x0 + i * g.kw + 1, g.kt, g.kw - 2, g.kh, 6); c.fill(); c.stroke();
                 c.fillStyle = col || '#64748b'; c.font = 'bold 18px "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
                 c.fillText(LET[i], g.x0 + i * g.kw + g.kw / 2, g.kt + g.kh - 16);
             }
-            if (hint) { c.fillStyle = '#64748b'; c.font = 'bold 13px Quicksand, sans-serif'; c.textAlign = 'center'; c.fillText(hint, 150, 12); }
         }
-
-        // ---- the stave stack (stage 3): treble stave, notes stacked on one beat ------------------------------------
+        // the stave stack: treble stave, notes stacked on one beat. d = steps above C4 (E4, d=2, sits on the bottom line)
         const STAFF_TOP = 44, GAP = 16;
-        const yOf = d => STAFF_TOP + 4 * GAP - (d - 2) * GAP / 2;    // d = steps above C4: E4 (d=2) sits on the bottom line
-        function drawStack(c, stack) {
-            c.clearRect(0, 0, 300, 170);
+        const yOf = d => STAFF_TOP + 4 * GAP - (d - 2) * GAP / 2;
+        function drawStave(c, st) {
+            const stack = st.notes.slice().sort((a, b) => a - b);
+            c.save(); c.translate(57, 4); c.scale(0.62, 0.62);
             c.strokeStyle = '#334155'; c.lineWidth = 2.5;
             for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(24, STAFF_TOP + i * GAP); c.lineTo(288, STAFF_TOP + i * GAP); c.stroke(); }
             c.fillStyle = '#241f3d'; c.font = '76px "Noto Music", serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText('\u{1D11E}', 52, STAFF_TOP + 3 * GAP + 4);
-            const x = 170;
-            const offs = [];
+            const x = 170, offs = [];
             stack.forEach((d, k) => { offs[k] = (k > 0 && d - stack[k - 1] === 1 && !offs[k - 1]) ? 17 : 0; });   // a neighbour note sits to the side
             stack.forEach((d, k) => {
-                const y = yOf(d), col = CCOL[d] || '#64748b';
-                const dx = offs[k];
-                if (d <= 0) { c.strokeStyle = '#334155'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x - 16 + dx, y); c.lineTo(x + 16 + dx, y); c.stroke(); }
+                const y = yOf(d), col = (st.cols && st.cols[d]) || NEUTRAL, dx = offs[k];
+                if (d <= 0 || d >= 12) { c.strokeStyle = '#334155'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x - 16 + dx, y); c.lineTo(x + 16 + dx, y); c.stroke(); }
                 c.save(); c.translate(x + dx, y); c.rotate(-0.3); c.beginPath(); c.ellipse(0, 0, 9.5, 7, 0, 0, 2 * Math.PI); c.fillStyle = col; c.fill(); c.restore();
             });
-            // one stem on the top note
             const top = stack[stack.length - 1], xs = x + 8;
             c.strokeStyle = '#241f3d'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(xs, yOf(stack[0])); c.lineTo(xs, yOf(top) - 34); c.stroke();
+            c.restore();
         }
-        function stackNotes(s) { return s.slice().sort((a, b) => a - b); }
-        function stackName(s) { return stackNotes(s).map(d => LET[d]).join(' '); }
+        // the right hand seen from above, thumb on the left: finger 1 plays C, 2 plays D ... 5 plays G
+        const HAND = [{ b: [106, 168], a: -52, L: 56 }, { b: [124, 142], a: -10, L: 78 }, { b: [148, 136], a: 0, L: 88 }, { b: [172, 142], a: 8, L: 78 }, { b: [194, 154], a: 18, L: 60 }];
+        const tipOf = h => [h.b[0] + Math.sin(h.a * Math.PI / 180) * h.L, h.b[1] - Math.cos(h.a * Math.PI / 180) * h.L];
+        function drawHand(c, hd) {
+            const skin = '#f6cfac', edge = '#7a4a2a';
+            c.fillStyle = '#7c3aed'; c.strokeStyle = '#5b21b6'; c.lineWidth = 3; c.beginPath(); c.roundRect(122, 208, 70, 30, 6); c.fill(); c.stroke();
+            HAND.forEach(h => {
+                c.save(); c.translate(h.b[0], h.b[1]); c.rotate(h.a * Math.PI / 180);
+                c.fillStyle = skin; c.strokeStyle = edge; c.lineWidth = 3; c.beginPath(); c.roundRect(-12, -h.L, 24, h.L + 24, 12); c.fill(); c.stroke(); c.restore();
+            });
+            c.fillStyle = skin; c.strokeStyle = edge; c.lineWidth = 3; c.beginPath(); c.roundRect(100, 150, 112, 66, 26); c.fill(); c.stroke();
+            c.fillStyle = skin; c.fillRect(104, 156, 104, 20);                           // hide the seam where the fingers meet the palm
+            HAND.forEach((h, i) => {
+                const [tx, ty] = tipOf(h), col = hd.lit && hd.lit[i + 1];
+                c.fillStyle = col || '#94a3b8'; c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.arc(tx, ty + 6, 15, 0, 2 * Math.PI); c.fill(); c.stroke();
+                c.fillStyle = '#fff'; c.font = 'bold 18px "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(i + 1), tx, ty + 7);
+            });
+        }
+        function handHit(x, y) {   // which finger (1..5) is under this point? the nearest finger line within reach
+            let best = 0, bd = 22;
+            HAND.forEach((h, i) => {
+                const [tx, ty] = tipOf(h), ax = h.b[0], ay = h.b[1], dx = tx - ax, dy = ty - ay;
+                const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+                const d = Math.hypot(x - (ax + t * dx), y - (ay + t * dy));
+                if (d < bd) { bd = d; best = i + 1; }
+            });
+            return best;
+        }
+        function paint() {
+            ctx.clearRect(0, 0, W, H);
+            if (view.stave) drawStave(ctx, view.stave);
+            if (view.keys) drawKeys(ctx, view.keys);
+            if (view.hand) drawHand(ctx, view.hand);
+            if (view.hint) { ctx.fillStyle = '#64748b'; ctx.font = 'bold 13px Quicksand, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(view.hint, 150, 16); }
+        }
+        const KEYS_TALL = { kt: 36, kh: 170 }, KEYS_LOW = { kt: 120, kh: 100 };
 
-        // ---- rounds --------------------------------------------------------------------------------------------
-        let picked = [], sel = [], lastStack = '';
-        const OPTIONS = [[0, 2, 4], [0, 1, 2], [1, 3, 4], [2, 4, 6], [0, 2, 5], [1, 2, 4], [0, 3, 4], [1, 3, 5]];   // the first is the C major chord
+        // ---- rounds ----------------------------------------------------------------------------------------------
+        // Every stage mixes several kinds of job and several ways of showing the chord, and never repeats the last round.
+        let picked = [], lastKey = '', lastYesStack = '';
+        const OPTIONS = [[0, 2, 4], [0, 1, 2], [1, 3, 4], [2, 4, 6], [0, 2, 5], [1, 2, 4], [0, 3, 4], [1, 3, 5], [0, 2, 3], [0, 4, 7], [1, 2, 3], [0, 3, 5]];   // the first is the C major chord; the rest each break the skip rule
+        const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+        function choose(opts) { let o; do { o = pick(opts); } while (opts.length > 1 && o.key === lastKey); lastKey = o.key; return o; }
+        function litMap(notes, cols) { const m = {}; notes.forEach((n, i) => { m[n] = cols ? cols[i] : ROLE[i]; }); return m; }
+
         function newRound() {
-            controlLock = false; picked = []; sel = [];
-            const q = document.getElementById('question-text');
-            const c = document.getElementById('canvas').getContext('2d');
-            const listenBtn = document.getElementById('listen-btn');
+            controlLock = false; picked = [];
+            const q = document.getElementById('question-text'), lb = document.getElementById('listen-btn');
+            lb.classList.add('hidden');
             if (currentStage === 1) {
-                round = { stage: 1 };
-                q.innerText = 'Build the C major chord: tap C, then E, then G.';
-                listenBtn.classList.add('hidden');
-                drawKeys(c, 8, {}, null, 'Start on C. Skip D. Play E. Skip F. Play G.');
+                const o = choose([{ type: 'build-keys', key: 'bk' }, { type: 'build-hand', key: 'bh' }, { type: 'build-stave', key: 'bs' }]);
+                round = { stage: 1, type: o.type, notes: CHORD };
+                if (o.type === 'build-keys') { q.innerText = 'Build the C major chord: tap C, then E, then G.'; view = { keys: { n: 8, lit: {}, ...KEYS_TALL }, hint: 'Start on C. Skip D. Play E. Skip F. Play G.' }; }
+                else if (o.type === 'build-hand') { q.innerText = 'Which three fingers play C, E and G? Thumb is on C.'; view = { hand: { lit: {} }, hint: 'Right hand, thumb on C' }; }
+                else { q.innerText = 'Tap the three keys that make this chord.'; view = { stave: { notes: CHORD, cols: litMap(CHORD) }, keys: { n: 8, lit: {}, ...KEYS_LOW } }; }
             } else if (currentStage === 2) {
-                round = { stage: 2 };
-                q.innerText = 'Pick the three keys of the C major chord, then press Check.';
-                listenBtn.classList.add('hidden');
-                drawKeys(c, 5, {}, sel);
-            } else {
-                let o; do { o = Math.random() < 0.45 ? OPTIONS[0] : OPTIONS[1 + Math.floor(Math.random() * (OPTIONS.length - 1))]; } while (stackName(o) === lastStack);
-                lastStack = stackName(o);
-                round = { stage: 3, stack: stackNotes(o), answer: stackName(o) === 'C E G' ? 'yes' : 'no' };
+                let m, disp, k2; do { m = pick([0, 1, 2]); disp = pick(['keys', 'hand', 'stave']); k2 = `f${m}${disp}`; } while (k2 === lastKey); lastKey = k2;
+                const shown = CHORD.filter((_, k) => k !== m), cols = {}; shown.forEach(n => { cols[n] = ROLE[CHORD.indexOf(n)]; });
+                round = { stage: 2, type: 'finish', notes: CHORD, missing: CHORD[m], disp };
+                if (disp === 'keys') { q.innerText = 'One note of the C major chord is missing. Tap it!'; view = { keys: { n: 8, lit: cols, ...KEYS_TALL } }; }
+                else if (disp === 'hand') { q.innerText = 'Two fingers of the chord are lit. Tap the finger that is missing!'; const hl = {}; shown.forEach(n => { hl[n + 1] = cols[n]; }); view = { hand: { lit: hl }, hint: 'C, E and G: fingers 1, 3 and 5' }; }
+                else { q.innerText = 'Two notes of the chord are on the stave. Tap the missing key!'; view = { stave: { notes: shown, cols }, keys: { n: 8, lit: {}, ...KEYS_LOW } }; }
+            } else if (currentStage === 3) {
+                let st, disp, tries = 0;
+                do { st = Math.random() < 0.4 ? OPTIONS[0] : OPTIONS[1 + Math.floor(Math.random() * (OPTIONS.length - 1))]; disp = pick(st.every(n => n <= 4) ? ['stave', 'keys', 'hand'] : ['stave', 'keys']); } while (`${st}${disp}` === lastKey && ++tries < 20);
+                lastKey = `${st}${disp}`;
+                round = { stage: 3, type: 'yesno', notes: st, answer: st.join() === CHORD.join() ? 'yes' : 'no', disp };
                 q.innerText = 'Is this the C major chord?';
-                listenBtn.classList.add('hidden');
-                drawStack(c, round.stack);
+                if (disp === 'stave') view = { stave: { notes: st } };
+                else if (disp === 'keys') view = { keys: { n: 8, lit: litMap(st, st.map(() => '#6366f1')), ...KEYS_TALL } };
+                else { const hl = {}; st.forEach(n => { hl[n + 1] = '#6366f1'; }); view = { hand: { lit: hl } }; }
+            } else {
+                let s, build, m, k4; do { s = pick([0, 1, 2, 3]); build = Math.random() < 0.5; m = pick([0, 1, 2]); k4 = `s${s}${build ? 'b' : 'f' + m}`; } while (k4 === lastKey); lastKey = k4;
+                const stack = [s, s + 2, s + 4];
+                if (build) {
+                    round = { stage: 4, type: 'stack-build', notes: stack, start: s };
+                    q.innerText = `Start on ${LET[s]}. Skip a key, play, skip a key, play.`;
+                    view = { keys: { n: 8, lit: { [s]: ROLE[0] }, ...KEYS_TALL }, hint: `The chord that starts on ${LET[s]}` }; picked = [s];
+                } else {
+                    const shown = stack.filter((_, k) => k !== m), cols = {}; shown.forEach(n => { cols[n] = ROLE[stack.indexOf(n)]; });
+                    round = { stage: 4, type: 'stack-finish', notes: stack, missing: stack[m], start: s };
+                    q.innerText = 'Two skips stacked make a chord. Tap the missing note!';
+                    view = Math.random() < 0.5 ? { keys: { n: 8, lit: cols, ...KEYS_TALL }, hint: `The chord that starts on ${LET[s]}` } : { stave: { notes: shown, cols }, keys: { n: 8, lit: {}, ...KEYS_LOW } };
+                }
             }
-            renderAnswers();
+            paint(); renderAnswers();
             document.getElementById('mascot-dialog').innerText = dialogs[`stage${currentStage}`];
             const feedback = document.getElementById('feedback');
             feedback.className = "text-center text-base font-bold min-h-[24px] text-slate-700 mb-2";
             feedback.innerHTML = "&nbsp;";
         }
-        function listen() { if (currentStage === 3 && round) playChord(round.stack); else if (currentStage === 1 || currentStage === 2) playChord(CHORD); }
+        function listen() { if (round) playChord(round.notes); }
 
         const BTN = "bg-gradient-to-b from-fuchsia-400 to-fuchsia-500 hover:from-fuchsia-500 hover:to-fuchsia-600 text-white font-bold text-lg py-3 rounded-2xl border-b-4 border-fuchsia-700 active:translate-y-1 active:border-b-0 transition-all";
+        const HINTS = { 1: 'A chord skips a key each time: C, skip D, E, skip F, G. Fingers 1, 3 and 5.', 2: 'Skip a key each time: C, skip D, E, skip F, G.', 4: 'Start anywhere, skip a key, play, skip a key, play.' };
         function renderAnswers() {
             const container = document.getElementById('answer-buttons');
             container.innerHTML = '';
             container.className = 'grid grid-cols-2 gap-2 mb-3';
-            if (currentStage === 1) {
-                container.className = 'grid grid-cols-1 gap-2 mb-3';
-                if (hintsEnabled) { const h = document.createElement('div'); h.className = "text-center text-xs font-bold text-fuchsia-600 bg-fuchsia-50 rounded-xl py-1"; h.innerText = 'Next: ' + (picked.length < 3 ? LET[CHORD[picked.length]] : 'done'); container.appendChild(h); }
-            } else if (currentStage === 2) {
-                container.className = 'grid grid-cols-1 gap-2 mb-3';
-                const b = document.createElement('button'); b.className = BTN; b.innerText = '✔ Check'; b.onclick = () => makeGuess('check'); container.appendChild(b);
-                if (hintsEnabled) { const h = document.createElement('div'); h.className = "text-center text-xs font-bold text-fuchsia-600 bg-fuchsia-50 rounded-xl py-1"; h.innerText = 'A chord skips a key each time: C, skip D, E, skip F, G.'; container.appendChild(h); }
-            } else {
+            if (currentStage === 3) {
                 [['yes', 'Yes, it is'], ['no', 'No, it is not']].forEach(([k, label]) => { const b = document.createElement('button'); b.className = BTN; b.innerText = label; b.onclick = () => makeGuess(k); container.appendChild(b); });
                 if (hintsEnabled) { const h = document.createElement('div'); h.className = "col-span-2 text-center text-xs font-bold text-fuchsia-600 bg-fuchsia-50 rounded-xl py-1 mt-1"; h.innerText = 'The C major chord is C, E and G: every note is a skip apart.'; container.appendChild(h); }
+                const l = document.getElementById('listen-btn'); l.classList.remove('hidden');   // Listen is always there in stage 3
+            } else {
+                container.className = 'grid grid-cols-1 gap-2 mb-3';
+                if (hintsEnabled) { const h = document.createElement('div'); h.className = "text-center text-xs font-bold text-fuchsia-600 bg-fuchsia-50 rounded-xl py-1"; h.innerText = HINTS[currentStage]; container.appendChild(h); }
             }
         }
 
-        // stages 1 and 2: tap the keys
+        // taps on the canvas: keys or fingers
         document.getElementById('canvas').addEventListener('pointerdown', e => {
-            if ((currentStage !== 1 && currentStage !== 2) || controlLock || !round) return;
-            const cv = e.currentTarget, rc = cv.getBoundingClientRect();
-            const x = (e.clientX - rc.left) * 300 / rc.width, y = (e.clientY - rc.top) * 170 / rc.height;
-            const g = geom(currentStage === 1 ? 8 : 5);
-            if (y < g.kt || y > g.kt + g.kh) return;
-            const i = Math.floor((x - g.x0) / g.kw);
-            if (i < 0 || i >= g.n) return;
-            playKey(i);
-            if (currentStage === 1) tapBuild(i); else tapPick(i);
+            if (controlLock || !round || round.stage === 3) return;
+            const rc = e.currentTarget.getBoundingClientRect();
+            const x = (e.clientX - rc.left) * W / rc.width, y = (e.clientY - rc.top) * H / rc.height;
+            if (view.hand) { const f = handHit(x, y); if (f) onTap('finger', f - 1); return; }
+            if (view.keys) {
+                const g = geom(view.keys);
+                if (y < g.kt || y > g.kt + g.kh) return;
+                const i = Math.floor((x - g.x0) / g.kw);
+                if (i >= 0 && i < g.n) onTap('key', i);
+            }
         });
         function lose(msg) {
             streak = 0; lives--;
@@ -339,7 +408,7 @@
             controlLock = true; setTimeout(() => { controlLock = false; }, 700);
             if (lives <= 0) setTimeout(triggerGameOver, 900);
         }
-        function win(msg, notes, drawFn) {
+        function win(msg, notes) {
             score += 10; streak++;
             Tracking.logAnswer({ correct: true, stage: currentStage });
             RewardSystem.correct();
@@ -348,50 +417,64 @@
             playCheer(); triggerConfetti();
             document.getElementById('mascot-dialog').innerText = dialogs.correct;
             controlLock = true;
-            if (drawFn) drawFn();
             document.getElementById('listen-btn').classList.remove('hidden');
-            playChordSoon(notes, 900);                      // every answer is heard: the three notes together
-            setTimeout(newRound, 3200);
+            playChordSoon(notes, 900);                      // every answer is heard: the notes together
+            setTimeout(newRound, 3300);
         }
-        function tapBuild(i) {
-            const c = document.getElementById('canvas').getContext('2d');
-            if (i === CHORD[picked.length]) {
-                picked.push(i);
-                const lit = {}; picked.forEach(k => lit[k] = CCOL[k]);
-                drawKeys(c, 8, lit, null, picked.length < 3 ? 'Next: ' + LET[CHORD[picked.length]] : '');
-                if (picked.length === 3) win('⭐ C, E and G together: the C major chord! ⭐', CHORD, null);
-                else { document.getElementById('feedback').className = "text-center text-base font-bold text-green-600 mb-2"; document.getElementById('feedback').innerText = picked.length === 1 ? 'C! Now skip D and play E.' : 'E! Now skip F and play G.'; }
-                renderAnswers();
-            } else {
-                lose(i === CHORD[picked.length - 1] ? 'You have played that one. Skip a key and go on.' : 'Not that one. Skip a key each time: C, E, G.');
+        const say = t => { const f = document.getElementById('feedback'); f.className = "text-center text-base font-bold text-green-600 mb-2"; f.innerText = t; };
+        function chordWin() { return `⭐ ${names(round.notes)}: a skip between each! ⭐`; }
+
+        // one tap, key or finger (0..4 = C..G), handled by the kind of round
+        function onTap(kind, i) {
+            const r = round;
+            if (kind === 'finger' && r.stage === 2 && r.type === 'finish') {            // the hand: fingers play C D E F G
+                playKey(i);
+                if (i === r.missing) { view.hand.lit[i + 1] = ROLE[CHORD.indexOf(i)]; paint(); win(chordWin(), r.notes); }
+                else lose('Not that finger. Skip a key each time: C, E, G.');
+                return;
             }
-        }
-        function tapPick(i) {
-            const c = document.getElementById('canvas').getContext('2d');
-            const at = sel.indexOf(i); if (at >= 0) sel.splice(at, 1); else if (sel.length < 3) sel.push(i);
-            drawKeys(c, 5, {}, sel);
+            playKey(i);
+            if (r.type === 'build-keys') {
+                if (i === CHORD[picked.length]) {
+                    picked.push(i); view.keys.lit = litMap(picked); view.hint = picked.length < 3 ? 'Next: ' + LET[CHORD[picked.length]] : ''; paint();
+                    if (picked.length === 3) win('⭐ C, E and G together: the C major chord! ⭐', CHORD);
+                    else say(picked.length === 1 ? 'C! Now skip D and play E.' : 'E! Now skip F and play G.');
+                } else lose(i === CHORD[picked.length - 1] ? 'You have played that one. Skip a key and go on.' : 'Not that one. Skip a key each time: C, E, G.');
+            } else if (r.type === 'build-hand') {
+                if (kind !== 'finger') return;
+                if (CHORD.includes(i) && !picked.includes(i)) {
+                    picked.push(i); view.hand.lit[i + 1] = ROLE[CHORD.indexOf(i)]; paint();
+                    if (picked.length === 3) win('⭐ Fingers 1, 3 and 5: C, E and G! ⭐', CHORD); else say(`Finger ${i + 1} plays ${LET[i]}! ${3 - picked.length} more.`);
+                } else if (!picked.includes(i)) lose('Not that finger. C, E and G are a skip apart: fingers 1, 3 and 5.');
+            } else if (r.type === 'build-stave') {
+                if (kind !== 'key') return;
+                if (CHORD.includes(i) && !picked.includes(i)) {
+                    picked.push(i); view.keys.lit[i] = ROLE[CHORD.indexOf(i)]; paint();
+                    if (picked.length === 3) win('⭐ The same three notes on the keys and the stave! ⭐', CHORD); else say(`${LET[i]}! ${3 - picked.length} more.`);
+                } else if (!picked.includes(i)) lose('Not that key. Match the notes on the stave: C, E and G.');
+            } else if (r.type === 'finish' || r.type === 'stack-finish') {
+                if (kind !== 'key') return;
+                if (i === r.missing) { view.keys.lit[i] = ROLE[r.notes.indexOf(i)]; r.notes.forEach((n, k) => { view.keys.lit[n] = ROLE[k]; }); paint(); win(r.type === 'finish' ? chordWin() : `⭐ ${names(r.notes)}: two skips stacked make a chord! ⭐`, r.notes); }
+                else lose('Not that one. Skip a key each time to find the missing note.');
+            } else if (r.type === 'stack-build') {
+                if (kind !== 'key') return;
+                const want = r.start + 2 * picked.length;
+                if (i === want) {
+                    picked.push(i); view.keys.lit = litMap(picked); view.hint = picked.length < 3 ? `Skip one more key: play ${LET[r.start + 2 * picked.length]}` : ''; paint();
+                    if (picked.length === 3) win(`⭐ ${names(r.notes)}: two skips stacked make a chord! ⭐`, r.notes);
+                    else say(`${LET[i]}! Skip a key and play ${LET[r.start + 2 * picked.length]}.`);
+                } else lose(i === picked[picked.length - 1] ? 'You have played that one. Skip a key and go on.' : `Not that one. Skip a key: ${LET[r.start + 2 * picked.length]}.`);
+            }
         }
 
         function makeGuess(answer) {
-            if (controlLock) return;
-            const c = document.getElementById('canvas').getContext('2d');
-            if (currentStage === 2) {
-                if (sel.length !== 3) { const f = document.getElementById('feedback'); f.className = "text-center text-base font-bold text-slate-600 mb-2"; f.innerText = 'Pick three keys first.'; return; }
-                const ok = stackNotes(sel).join() === CHORD.join();
-                if (ok) { const lit = {}; CHORD.forEach(k => lit[k] = CCOL[k]); win('⭐ C, E and G: one skip between each! ⭐', CHORD, () => drawKeys(c, 5, lit, null)); }
-                else { lose('Not quite. A chord skips a key each time: C, E, G.'); setTimeout(() => { sel = []; drawKeys(c, 5, {}, sel); }, 800); }
-            } else if (currentStage === 3) {
-                if (answer === round.answer) {
-                    win(round.answer === 'yes' ? '⭐ Yes! C, E and G is the C major chord! ⭐' : `⭐ No: that is ${stackName(round.stack)}, not C E G! ⭐`, round.stack, null);
-                } else {
-                    lose(round.answer === 'yes' ? 'Look again: C, E and G, a skip apart. Press Listen.' : `Not quite: that is ${stackName(round.stack)}, not C E G.`);
-                    document.getElementById('listen-btn').classList.remove('hidden');
-                }
-            }
+            if (controlLock || currentStage !== 3) return;
+            const st = round.notes.slice().sort((a, b) => a - b), nm = st.map(d => LET[d]).join(' ');
+            if (answer === round.answer) win(round.answer === 'yes' ? '⭐ Yes! C, E and G is the C major chord! ⭐' : `⭐ No: that is ${nm}, not C E G! ⭐`, st);
+            else lose(round.answer === 'yes' ? 'Look again: C, E and G, a skip apart. Press Listen.' : `Not quite: that is ${nm}, not C E G.`);
         }
 
-        
-function triggerConfetti() {
+        function triggerConfetti() {
             const holder = document.getElementById('confetti-holder');
             const colors = ['#f43f5e', '#3b82f6', '#10b981', '#eab308', '#a855f7', '#ff7849'];
             for (let i = 0; i < 40; i++) {
@@ -424,12 +507,12 @@ function triggerConfetti() {
             const oMsg = document.getElementById('overlay-msg');
             const oBtn = document.getElementById('overlay-btn');
 
-            if (currentStage < 3) {
+            if (currentStage < 4) {
                 oMsg.innerText = `You completed Stage ${currentStage}! Ready for Stage ${currentStage + 1}?`;
                 oBtn.innerText = "Go to Next Stage!";
                 oBtn.onclick = () => { dismissOverlay(); setStage(currentStage + 1); };
             } else {
-                oMsg.innerText = `Amazing! You can build the C major chord!`;
+                oMsg.innerText = `Amazing! You can stack two skips into a chord, from any note!`;
                 oBtn.innerText = "Back to Arcade!";
                 oBtn.onclick = () => { dismissOverlay(); location.href = (window.ARCADE_URL || "music_arcade.html"); };
             }
@@ -483,6 +566,7 @@ function triggerConfetti() {
                 console.warn('Noto Music font failed to load; clef will use fallback serif glyph.', e);
             }
             document.getElementById('mascot-avatar').innerHTML = SVG_MELODY;
+            loadPiano();
             setStage(1);
         });
 
