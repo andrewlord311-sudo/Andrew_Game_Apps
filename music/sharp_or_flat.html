@@ -12,12 +12,12 @@
     <style>
 
         body {
-            font-family: 'Quicksand', sans-serif;
+            font-family: 'SignFix', 'Quicksand', sans-serif;
             background: radial-gradient(circle, #ede9fe 0%, #fef3c7 100%);
             min-height: 100vh;
         }
         .kids-title {
-            font-family: 'Fredoka One', cursive;
+            font-family: 'SignFix', 'Fredoka One', cursive;
         }
         .mascot-bounce { animation: idle-bounce 2s ease-in-out infinite alternate; }
         @keyframes idle-bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
@@ -28,7 +28,9 @@
         .confetti { position: absolute; pointer-events: none; width: 12px; height: 12px; border-radius: 50%; animation: blow-up 1s ease-out forwards; }
         @keyframes blow-up { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
         button { touch-action: manipulation; }
-        .sg { font-family: 'Noto Music', 'Fredoka One', serif; font-size: 1.5em; line-height: 1; }
+        /* ♯ and ♭ only (U+266D, U+266F) come from Arial: the music font draws them small and low, like a subscript */
+        @font-face { font-family: 'SignFix'; src: local('Arial'), local('ArialMT'), local('Helvetica'); unicode-range: U+266D, U+266F; }
+        .sg { font-family: 'SignFix', 'Fredoka One', sans-serif; font-size: 1.25em; line-height: 1; }
     </style>
 </head>
 <body class="py-2 px-4 flex items-center justify-center">
@@ -47,7 +49,7 @@
             <div class="flex items-center gap-1 text-2xl" id="hearts-container">❤️❤️❤️</div>
         </div>
 
-        <h1 class="kids-title text-3xl text-purple-600 text-center mb-1">Sharp or Flat? <span style="font-family:'Noto Music',serif">♯ ♭</span></h1>
+        <h1 class="kids-title text-3xl text-purple-600 text-center mb-1">Sharp or Flat? <span style="font-family:'SignFix','Fredoka One',sans-serif">♯ ♭</span></h1>
         <p class="text-slate-500 text-center text-sm font-semibold mb-3">Name the black keys: one semitone higher or lower</p>
 
         <div class="grid grid-cols-3 gap-2 bg-rose-50 p-2 rounded-2xl mb-2 border border-rose-100">
@@ -180,20 +182,9 @@
                 const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.7;
                 const ng = ac.createGain();
                 ng.gain.setValueAtTime(0.0001, now);
-                ng.gain.exponentialRampToValueAtTime(0.5, now + 0.05);
-                ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+                ng.gain.exponentialRampToValueAtTime(0.28, now + 0.05);
+                ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
                 src.connect(bp); bp.connect(ng); ng.connect(ac.destination); src.start(now);
-                // glitter: quick high pings
-                [2093, 2637, 3136, 2349, 3520, 2794].forEach((f, k) => playTone(f * (1 + (k % 2) * 0.01), 'sine', 0.25, 0.08, 0.05 + k * 0.07));
-                // ta-da: two buzzy synth hits (sawtooth through a low-pass), not piano-like
-                [[392, 0, 0.16], [523.25, 0.17, 0.5]].forEach(([f, at, dur]) => {
-                    const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
-                    o.type = 'sawtooth'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 1800;
-                    g.gain.setValueAtTime(0.0001, now + at);
-                    g.gain.exponentialRampToValueAtTime(0.16, now + at + 0.02);
-                    g.gain.exponentialRampToValueAtTime(0.0001, now + at + dur);
-                    o.connect(lp); lp.connect(g); g.connect(ac.destination); o.start(now + at); o.stop(now + at + dur + 0.05);
-                });
             } catch (e) {}
         }
 
@@ -226,7 +217,22 @@
         const KX0 = 6, KW = 36, KT = 22, KH = 126, BW = 22, BH = 78;
         const blackFreq = i => WF[i] * Math.pow(2, 1 / 12);
         function blackX(i) { return KX0 + (i + 1) * KW; }   // centre of the black key after white key i
-        function playKey(kind, i, delay = 0) { playTone(kind === 'w' ? WF[i] : blackFreq(i), 'triangle', 0.7, 0.3, delay); }
+        const WMIDI = [60, 62, 64, 65, 67, 69, 71, 72], pianoBuf = {};
+        const midiOf = (kind, i) => WMIDI[i] + (kind === 'b' ? 1 : 0);
+        function loadPiano() {
+            const ac = getAudioContext();
+            for (let m = 60; m <= 72; m++) fetch('christmas/piano/' + m + '.mp3').then(r => r.arrayBuffer())
+                .then(ab => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej))).then(b => { pianoBuf[m] = b; }).catch(() => {});
+        }
+        function playKey(kind, i, delay = 0) {   // a real piano note; the old tone only if the sample has not loaded yet
+            const b = pianoBuf[midiOf(kind, i)];
+            if (!b) { playTone(kind === 'w' ? WF[i] : blackFreq(i), 'triangle', 0.7, 0.3, delay); return; }
+            try {
+                const ac = getAudioContext(), src = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + delay, dur = 0.9;
+                src.buffer = b; g.gain.setValueAtTime(0.85, t); g.gain.setValueAtTime(0.85, t + 0.5); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+                src.connect(g); g.connect(ac.destination); src.start(t); src.stop(t + dur + 0.05);
+            } catch (e) {}
+        }
         // a pair, as in the video: the white key, then its black neighbour
         function playPair() { if (!round) return; playKey('w', round.w, 0); playKey('b', round.b, 0.65); }
         function listen() { if (round && round.type !== 3) playPair(); else if (round) playPair(); }
@@ -237,8 +243,16 @@
         const BOTH = [1, 4, 5];                              // D, G, A have a black key on both sides
         const sign = dir => dir === 'up' ? '♯' : '♭';
         const nameOf = r => LET[r.w] + sign(r.dir);
-        let lastKey = '';
-        function pick(list) { let r, k; do { r = list[Math.floor(Math.random() * list.length)]; k = r.w + r.dir; } while (list.length > 1 && k === lastKey); lastKey = k; return r; }
+        // every new test differs from the one before: a different white key, and (most of the time) the other direction; never three sharps or flats in a row
+        let lastW = -1, lastDir = '', sameRun = 0;
+        function pick(list) {
+            let pool = list.filter(r => r.w !== lastW); if (!pool.length) pool = list;
+            const other = pool.filter(r => r.dir !== lastDir);
+            if (other.length && (sameRun >= 1 || Math.random() < 0.65)) pool = other;
+            const r = pool[Math.floor(Math.random() * pool.length)];
+            sameRun = r.dir === lastDir ? sameRun + 1 : 0; lastW = r.w; lastDir = r.dir; return r;
+        }
+        const BOTHALL = BOTH.flatMap(w => [{ w, dir: 'up', b: w }, { w, dir: 'down', b: w - 1 }]);
 
         // opts: whiteLabelAll (stage 3), lit {b, col, txt}, tealW, q (a "?" on the lit key)
         function drawKeys(c, o) {
@@ -254,14 +268,15 @@
             }
             BLACK_AFTER.forEach(i => {
                 const lit = o.lit && o.lit.b === i;
-                c.fillStyle = lit ? o.lit.col : '#241f3d';
-                c.strokeStyle = lit ? '#ffffff' : '#241f3d'; c.lineWidth = lit ? 3 : 1;
-                c.beginPath(); c.roundRect(blackX(i) - BW / 2, KT, BW, BH, 4); c.fill(); c.stroke();
+                c.beginPath(); c.roundRect(blackX(i) - BW / 2, KT, BW, BH, 4);
+                if (lit) { c.save(); c.shadowColor = o.lit.col; c.shadowBlur = 18; c.strokeStyle = o.lit.col; c.lineWidth = 4; c.stroke(); c.restore(); }   // the glow first, outside the key...
+                c.fillStyle = '#241f3d'; c.fill();                                                                                                          // ...then the key itself, pure black on top
+                c.strokeStyle = lit ? o.lit.col : '#241f3d'; c.lineWidth = lit ? 4 : 1; c.stroke();                                                          // and a crisp coloured edge
             });
             if (o.lit && o.lit.txt) {   // name tag above the lit black key
                 const x = blackX(o.lit.b);
                 c.fillStyle = o.lit.col; c.beginPath(); c.roundRect(x - 26, 0, 52, 21, 8); c.fill();
-                c.fillStyle = '#fff'; c.font = 'bold 15px "Noto Music", "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.lit.txt, x, 11);
+                c.fillStyle = '#fff'; c.font = 'bold 15px "SignFix", "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.lit.txt, x, 11);
             }
             if (o.hint) { c.fillStyle = '#64748b'; c.font = 'bold 13px Quicksand, sans-serif'; c.textAlign = 'center'; c.fillText(o.hint, 150, 162); }
         }
@@ -280,8 +295,7 @@
                 drawKeys(c, { tealW: r.w, lit: { b: r.b, col: QM }, hint: 'Listen: the green key, then the black key' });
                 setTimeout(playPair, 350);
             } else if (currentStage === 2) {
-                const w = BOTH[Math.floor(Math.random() * BOTH.length)];
-                const dir = Math.random() < 0.5 ? 'up' : 'down';
+                const { w, dir } = pick(BOTHALL);
                 round = { stage: 2, w, dir, b: dir === 'up' ? w : w - 1, answer: LET[w] + sign(dir) };
                 q.innerText = 'What is the lit black key called?';
                 listenBtn.classList.remove('hidden');
@@ -366,8 +380,7 @@
                 document.getElementById('mascot-dialog').innerText = dialogs.correct;
                 controlLock = true;
                 document.getElementById('listen-btn').classList.remove('hidden');
-                setTimeout(playPair, 900);   // every answer is heard: the white key, then the black key
-                setTimeout(newRound, 3000);
+                setTimeout(newRound, 2600);   // the pair is NOT replayed here: it would overlap the next question
             } else {
                 streak = 0;
                 lives--;
@@ -477,6 +490,8 @@ function triggerConfetti() {
                 console.warn('Noto Music font failed to load; clef will use fallback serif glyph.', e);
             }
             document.getElementById('mascot-avatar').innerHTML = SVG_MELODY;
+            loadPiano();
+            try { document.fonts.load('bold 15px SignFix', '♯♭'); } catch (e) {}   // the sign font, ready before the canvas name tag needs it
             setStage(1);
         });
 
