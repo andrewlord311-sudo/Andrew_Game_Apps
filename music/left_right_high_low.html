@@ -253,9 +253,18 @@
         }
         if (typeof RewardSystem !== 'undefined') RewardSystem.onAnimalComplete(() => { triggerStageComplete(); });
 
+        // every new round differs from the one before: a different key (stages 2 and 3), and the hand alternates most of the time, never three alike
+        let lastSig7 = '', lastSide7 = '', runSide7 = 0;
         function newRound() {
             controlLock = false;
-            const side = Math.random() < 0.5 ? 'L' : 'R';
+            let side, key, tries = 0, bad;
+            do {
+                side = Math.random() < 0.5 ? 'L' : 'R';
+                key = side === 'L' ? Math.floor(Math.random() * 5) : 10 + Math.floor(Math.random() * 5);   // an end key, so the answer is never a close call
+                const sig = currentStage === 1 ? '' : side + key;
+                bad = (sig && sig === lastSig7) || (side === lastSide7 && (runSide7 >= 2 || Math.random() < 0.65));
+            } while (bad && ++tries < 60);
+            runSide7 = side === lastSide7 ? runSide7 + 1 : 1; lastSide7 = side; lastSig7 = currentStage === 1 ? '' : side + key;
             const fb = $('feedback'); fb.className = 'text-center text-lg font-bold min-h-[28px] text-slate-700 my-2';
             if (currentStage === 1) {
                 round = { side };
@@ -264,7 +273,6 @@
                 endLabels(false); answerButtons([['Left hand', 'L'], ['Right hand', 'R']]);
                 fb.innerText = 'Look at where the thumb is.';
             } else {
-                const key = side === 'L' ? Math.floor(Math.random() * 5) : 10 + Math.floor(Math.random() * 5);   // an end key, so the answer is never a close call
                 round = { side, key };
                 if (currentStage === 2) {
                     $('question-text').innerText = 'Is this sound high, or low?';

@@ -281,16 +281,22 @@
             RewardSystem.onAnimalComplete(() => { triggerStageComplete(); });
         }
 
+        // every new round differs from the one before: a different group, and the size (2 or 3) alternates most of the time, never three alike
+        let lastGroup6 = null, lastType6 = 0, runType6 = 0;
         function newRound() {
             controlLock = false;
             const q = document.getElementById('question-text'), fb = document.getElementById('feedback');
             if (mode === 'identify') {
-                currentGroup = GROUPS[Math.floor(Math.random() * GROUPS.length)];
+                let g6, t6 = 0;
+                do { g6 = GROUPS[Math.floor(Math.random() * GROUPS.length)]; } while ((g6 === lastGroup6 || (g6.type === lastType6 && (runType6 >= 2 || Math.random() < 0.65))) && ++t6 < 60);
+                runType6 = g6.type === lastType6 ? runType6 + 1 : 1; lastType6 = g6.type; lastGroup6 = g6; currentGroup = g6;
                 q.innerText = "Is this a group of two, or three?";
                 renderIdentifyButtons();
                 fb.innerText = "Look at the glowing black keys!";
             } else if (mode === 'findGroup') {
-                currentGroup = { type: Math.random() < 0.5 ? 2 : 3 };
+                let ty6, u6 = 0;
+                do { ty6 = Math.random() < 0.5 ? 2 : 3; } while (ty6 === lastType6 && (runType6 >= 2 || Math.random() < 0.65) && ++u6 < 60);
+                runType6 = ty6 === lastType6 ? runType6 + 1 : 1; lastType6 = ty6; currentGroup = { type: ty6 };
                 q.innerText = `Tap a group of ${WORD[currentGroup.type]}!`;
                 document.getElementById('answer-buttons').innerHTML = '';
                 fb.innerText = "Tap any black key in the group.";

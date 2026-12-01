@@ -338,6 +338,7 @@
                 attempts++;
             } while (
                 attempts < 300 && (
+                    (refNote && a === refNote && b === targetNote) ||   // never the same pair twice running
                     // "same" is always diff 0 by construction - it isn't
                     // subject to the stage's step-size range at all, so
                     // skip that check rather than spinning until attempts

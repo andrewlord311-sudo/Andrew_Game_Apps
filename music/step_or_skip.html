@@ -271,6 +271,8 @@
         const stKind = pos => (pos % 2 === 0 ? 'line' : 'space');
         const midiFreq = m => 440 * Math.pow(2, (m - 69) / 12);
 
+        // every new round differs from the one before: a different pair and starting note, and never three step (or skip) answers in a row
+        let lastSig = '', lastStart = '', lastAns = '', runLen = 0, rerolls = 0;
         function newRound() {
             const mode = STAGE_MODE[currentStage];
             roundMode = mode === 'mixed' ? (Math.random() < 0.5 ? 'keys' : 'stave') : mode;
@@ -290,6 +292,12 @@
                 if (j < 0 || j > 8) j = i - dir * diff;
                 stA = { pos: i, midi: ST_MIDI[i] }; stB = { pos: j, midi: ST_MIDI[j] };
                 explain = `${stKind(i)} to ${stKind(j)}`;
+            }
+            {
+                const sig = roundMode === 'keys' ? `k${keyA.semitone}-${keyB.semitone}` : `s${stA.pos}-${stB.pos}`, start = roundMode === 'keys' ? `k${keyA.semitone}` : `s${stA.pos}`;
+                const run = correctAnswer === lastAns ? runLen + 1 : 1;
+                if ((sig === lastSig || start === lastStart || run >= 3) && rerolls < 60) { rerolls++; return newRound(); }
+                rerolls = 0; lastSig = sig; lastStart = start; lastAns = correctAnswer; runLen = run;
             }
             controlLock = false;
             document.getElementById('mascot-dialog').innerText = dialogs.start;
@@ -387,8 +395,11 @@
             if (controlLock) return;
             const feedback = document.getElementById('feedback');
 
-            playTone(pairFreq(0), 'triangle', 0.3);
-            setTimeout(() => playTone(pairFreq(1), 'triangle', 0.3), 200);
+            // a wrong answer replays the pair so the child can hear it again; a right answer does NOT (the next question is about to start)
+            if (answer !== correctAnswer) {
+                playTone(pairFreq(0), 'triangle', 0.3);
+                setTimeout(() => playTone(pairFreq(1), 'triangle', 0.3), 200);
+            }
 
             if (answer === correctAnswer) {
                 score += 10;

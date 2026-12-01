@@ -213,24 +213,34 @@
             RewardSystem.onAnimalComplete(() => { triggerStageComplete(); });
         }
 
+        // every new round differs from the one before: a different note (or a different bar)
+        let lastSig13 = '', lastBar13 = '';
         function newRound() {
             const types = STAGE_TYPES[currentStage];
-            currentType = types[Math.floor(Math.random() * types.length)];
-            roundKind = 'name';
-            if (currentStage === 3) roundKind = (Math.random() < 0.5) ? 'beats' : 'bar';
+            let tries13 = 0;
+            do {
+                currentType = types[Math.floor(Math.random() * types.length)];
+                roundKind = 'name';
+                if (currentStage === 3) roundKind = (Math.random() < 0.5) ? 'beats' : 'bar';
+            } while (roundKind !== 'bar' && (roundKind + currentType) === lastSig13 && types.length > 1 && ++tries13 < 40);
+            lastSig13 = roundKind === 'bar' ? 'bar' : roundKind + currentType;
             controlLock = false;
             const qEl = document.getElementById('question-text');
             if (roundKind === 'bar') {
                 // A bar of four beats made of 1-, 2- and 4-beat notes; full half the time.
                 const bars = [[4], [2, 2], [2, 1, 1], [1, 1, 2], [1, 2, 1], [1, 1, 1, 1]];
-                let notes = bars[Math.floor(Math.random() * bars.length)].slice();
-                const full = Math.random() < 0.5;
-                if (!full) {
-                    // take a beat away: shorten a note or drop the last one so the bar is short by one beat
-                    notes = [[2, 1], [1, 1, 1], [2], [1, 2], [1, 1]][Math.floor(Math.random() * 5)];
-                    const total = notes.reduce((a, b) => a + b, 0);
-                    if (total === 2) notes = [2, 1];
-                }
+                const pickBar = () => {
+                    let n = bars[Math.floor(Math.random() * bars.length)].slice();
+                    if (Math.random() >= 0.5) {
+                        // take a beat away: shorten a note or drop the last one so the bar is short by one beat
+                        n = [[2, 1], [1, 1, 1], [2], [1, 2], [1, 1]][Math.floor(Math.random() * 5)];
+                        if (n.reduce((a, b) => a + b, 0) === 2) n = [2, 1];
+                    }
+                    return n;
+                };
+                let notes, tb13 = 0;
+                do { notes = pickBar(); } while (notes.join() === lastBar13 && ++tb13 < 40);
+                lastBar13 = notes.join();
                 const total = notes.reduce((a, b) => a + b, 0);
                 correctAnswer = total === 4 ? 'full' : 'short';
                 qEl.innerText = 'Is this bar full?';
