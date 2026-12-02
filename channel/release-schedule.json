@@ -46,7 +46,8 @@
       "video": 15,
       "videoId": "8O5GYnn1jQo",
       "publishAfter": "2026-12-02T15:00:00Z",
-      "done": false
+      "done": true,
+      "wiredAt": "2026-12-02T18:27:28Z"
     },
     {
       "game": "ti_ti_beats.html",
