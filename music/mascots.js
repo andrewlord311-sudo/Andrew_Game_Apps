@@ -147,10 +147,10 @@
       <ellipse cx="50" cy="83" rx="16.5" ry="15.5" fill="${light}" ${noS}/>
       ${chord(48, 85, 1.12)}
       ${arm(-1, P.l)}${arm(1, P.r)}
-      <!-- long ears, one slightly bent -->
+      <!-- long ears: her left ear stands up, her right ear flops down beside her face (Andrew, 3 Dec 2026) -->
       <g>
         <path d="M33,22 Q21,-2 29,-7 Q41,-5 42,18 Z" fill="${pink}" ${o}/><path d="M33,17 Q27,1 30,-2 Q37,-1 38,15 Z" fill="${inner}" ${noS}/>
-        <path d="M67,22 Q80,-1 72,-7 Q60,-5 58,18 Z" fill="${pink}" ${o}/><path d="M66,17 Q73,1 71,-2 Q63,-1 62,15 Z" fill="${inner}" ${noS}/>
+        <path d="M62,18 Q82,8 89,34 Q94,58 83,64 Q73,64 73,46 Q72,30 58,22 Z" fill="${pink}" ${o}/><path d="M66,22 Q80,18 85,38 Q87,54 81,58 Q77,56 77,44 Q76,30 64,25 Z" fill="${inner}" ${noS}/>
       </g>
       <!-- head -->
       <ellipse cx="50" cy="38" rx="29" ry="26" fill="${pink}" ${o}/>
