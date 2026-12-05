@@ -54,7 +54,8 @@
       "video": 16,
       "videoId": "NEbh4BebvPw",
       "publishAfter": "2026-12-05T08:00:00Z",
-      "done": false
+      "done": true,
+      "wiredAt": "2026-12-05T10:16:54Z"
     },
     {
       "game": "finger_numbers.html",
