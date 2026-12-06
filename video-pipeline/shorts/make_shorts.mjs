@@ -53,10 +53,36 @@ for (const c of clips) {
     const a = Math.max(0, q.a - c.start).toFixed(3), z = Math.min(dur, q.z - c.start + 0.15).toFixed(3);
     chain += `;[${last}][${n}:v]overlay=0:0:enable='between(t,${a},${z})'[v${n}]`; last = 'v' + n; n++;
   }
+  // optional extra piano notes, for a clip whose video says "listen" but plays nothing (Andrew, 6 Dec: Short 29):
+  // notes = [[videoTime, midi, dur, vol], ...]; same samples (v2/audio/piano/<midi>.wav) and level rule as the video engine (peak-normalised x vol)
+  const fadeA = `afade=t=out:st=${(dur - 0.4).toFixed(2)}:d=0.4`;
+  let achain = `[0:a]anull[a0]`, alast = 'a0';
+  (c.notes || []).forEach(([t, midi, nd = 0.6, vol = 0.45], k) => {
+    const wav = repo + `video-pipeline/v2/audio/piano/${midi}.wav`;
+    const pk = +(spawnSync('ffmpeg', ['-hide_banner', '-i', wav, '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8' }).stderr.match(/max_volume: (-?[\d.]+) dB/) || [0, 0])[1];
+    inputs.push('-i', wav);
+    const ms = Math.round((t - c.start) * 1000), fd = Math.min(0.4, nd).toFixed(2);
+    achain += `;[${n}:a]atrim=0:${nd},afade=t=out:st=${(nd - fd).toFixed(2)}:d=${fd},volume=${(-pk + 20 * Math.log10(vol)).toFixed(2)}dB,adelay=${ms}|${ms},aresample=44100[n${k}]`;
+    achain += `;[${alast}][n${k}]amix=inputs=2:normalize=0:duration=first[m${k}]`; alast = 'm' + k; n++;
+  });
+  chain += ';' + achain + `;[${alast}]${fadeA}[aout]`;
   const out = here + 'out/' + c.id + '.mp4';
-  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', chain, '-map', `[${last}]`, '-map', '0:a',
-    '-af', `afade=t=out:st=${(dur - 0.4).toFixed(2)}:d=0.4`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',
+  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', chain, '-map', `[${last}]`, '-map', '[aout]',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',
     '-r', 30, '-c:a', 'aac', '-b:a', '192k', '-ar', 44100, '-ac', 2, '-t', dur, out], { stdio: 'inherit' });
+  // optional cuts = [[videoFrom, videoTo], ...]: snip a stray sound out of the finished Short (picture and sound together, with a
+  // 20 ms audio fade either side). Andrew, 6 Dec: Short 29, ElevenLabs said "out" in the pause of "Two quavers… fit in one beat".
+  if (r.status === 0 && c.cuts && c.cuts.length) {
+    const keep = []; let from = 0;
+    for (const [x, y] of c.cuts) { keep.push([from, x - c.start]); from = y - c.start; } keep.push([from, dur]);
+    let fc = '';
+    keep.forEach(([x, y], k) => { fc += `[0:v]trim=${x.toFixed(3)}:${y.toFixed(3)},setpts=PTS-STARTPTS[v${k}];[0:a]atrim=${x.toFixed(3)}:${y.toFixed(3)},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=${(y - x - 0.02).toFixed(3)}:d=0.02[a${k}];`; });
+    fc += keep.map((_, k) => `[v${k}][a${k}]`).join('') + `concat=n=${keep.length}:v=1:a=1[v][a]`;
+    fs.renameSync(out, out + '.uncut.mp4');
+    const r2 = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', out + '.uncut.mp4', '-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
+      '-pix_fmt', 'yuv420p', '-r', 30, '-c:a', 'aac', '-b:a', '192k', '-ar', 44100, '-ac', 2, out], { stdio: 'inherit' });
+    fs.unlinkSync(out + '.uncut.mp4'); if (r2.status !== 0) { console.log(`FAILED cutting ${c.id}`); continue; }
+  }
   console.log(r.status === 0 ? `ok ${out} (${dur.toFixed(1)}s, ${cues.length} captions)` : `FAILED ${c.id}`);
 }
 await b.close();
