@@ -131,6 +131,14 @@
                 comingSoon: false
             },
             {
+                title: "Draw the Tune",
+                description: "Every tune has a shape. Hear it and name it, draw it with your finger, then make a tune with the shape you are asked for.",
+                emoji: "✏️",
+                color: "#0d9488", // Teal accent (the up shape in the video)
+                file: "draw_the_tune.html",
+                comingSoon: false
+            },
+            {
                 title: "Beat Tapper",
                 description: "Feel the beat! Tap along with the drum, keep the beat going when it stops, and decide: steady or wobbly?",
                 emoji: "🥁",

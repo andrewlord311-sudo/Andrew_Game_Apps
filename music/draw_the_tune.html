@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draw the Tune</title>
+    <link rel="preload" href="fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/noto-music.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="tailwind.css">
+    <style>
+        body { font-family: 'Quicksand', sans-serif; background: radial-gradient(circle, #ede9fe 0%, #fef3c7 100%); min-height: 100vh; }
+        .kids-title { font-family: 'Fredoka One', cursive; }
+        button { touch-action: manipulation; font-family: inherit; }
+        .mascot-bounce { animation: idle-bounce 2s ease-in-out infinite alternate; }
+        @keyframes idle-bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+        .mascot-spin { animation: happy-spin 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1; }
+        @keyframes happy-spin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.3); } 100% { transform: rotate(360deg) scale(1); } }
+        .confetti { position: absolute; pointer-events: none; width: 12px; height: 12px; border-radius: 50%; animation: blow-up 1s ease-out forwards; }
+        @keyframes blow-up { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+        #game-card { max-width: 36rem; width: 100%; background: #fff; border-radius: 1.5rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); border: 4px solid #2dd4bf; padding: 1rem; position: relative; overflow: hidden; }
+        .chips { display: flex; gap: .5rem; margin-bottom: .5rem; flex-wrap: wrap; }
+        .chip { padding: .3rem .75rem; border-radius: 999px; font-weight: 700; font-size: .85rem; }
+        .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; background: #f0fdfa; padding: .5rem; border-radius: 1rem; border: 1px solid #ccfbf1; margin-bottom: .5rem; }
+        .stages button { padding: .4rem .25rem; border-radius: .75rem; font-weight: 700; font-size: .75rem; border: 0; background: #f1f5f9; color: #475569; cursor: pointer; }
+        .stages button.on { background: #2dd4bf; color: #fff; border-bottom: 2px solid #0d9488; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+        .coach { display: flex; align-items: center; gap: .75rem; background: #f0fdfa; padding: .5rem; border-radius: 1rem; border: 1px solid #ccfbf1; margin-bottom: .5rem; }
+        .coach p { margin: 0; background: #fff; border: 1px solid #ccfbf1; padding: .5rem; border-radius: .75rem; color: #334155; font-weight: 700; font-size: .9rem; line-height: 1.25; width: 100%; }
+        #stage-wrap { position: relative; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 1rem; margin-bottom: .5rem; }
+        #stave { width: 100%; height: auto; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+        #confetti-holder { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 1rem; }
+        #question-text { text-align: center; font-size: 1.1rem; font-weight: 900; color: #1e293b; margin-bottom: .25rem; }
+        #feedback { text-align: center; font-weight: 700; min-height: 24px; color: #334155; margin-bottom: .5rem; }
+        .row { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-bottom: .5rem; }
+        .shape-btn { flex: 1 1 22%; min-width: 62px; padding: .6rem .25rem; border-radius: 1rem; border: 0; border-bottom: 4px solid rgba(0,0,0,.25); color: #fff; font-weight: 900; font-size: .95rem; cursor: pointer; line-height: 1.1; }
+        .shape-btn .ar { display: block; font-size: 1.5rem; }
+        .shape-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+        .shape-btn.dim { opacity: .45; }
+        .act { padding: .55rem 1.1rem; border-radius: .9rem; border: 0; border-bottom: 3px solid rgba(0,0,0,.2); font-weight: 800; font-size: .9rem; cursor: pointer; }
+        .act.listen { background: #ede9fe; color: #6d28d9; }
+        .act.go { background: #10b981; color: #fff; }
+        .act.clear { background: #ffe4e6; color: #be123c; }
+        .act:disabled { opacity: .4; cursor: default; }
+        #overlay { position: absolute; inset: 0; background: rgba(255,255,255,.96); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; z-index: 50; border-radius: 1.25rem; }
+        #overlay.hidden { display: none; }
+        #overlay h3 { font-family: 'Fredoka One', cursive; font-size: 1.9rem; color: #0d9488; margin: .4rem 0; }
+        #overlay p { color: #475569; font-weight: 700; margin: 0 0 1rem; }
+        #overlay-btn { background: #facc15; color: #1e293b; font-weight: 900; padding: .7rem 2rem; border-radius: 999px; border: 0; border-bottom: 4px solid #ca8a04; font-size: 1.1rem; cursor: pointer; }
+        .foot { display: flex; justify-content: space-between; font-size: .75rem; }
+        .foot button { background: #ede9fe; color: #6d28d9; border: 0; border-bottom: 2px solid #c4b5fd; font-weight: 700; padding: .5rem 1rem; border-radius: .75rem; cursor: pointer; }
+        .foot button.r { background: #ffe4e6; color: #be123c; border-bottom-color: #fda4af; }
+        .vid { display: block; text-align: center; font-size: .75rem; font-weight: 700; color: #7c3aed; text-decoration: underline; margin-top: .5rem; }
+    </style>
+</head>
+<body class="py-2 px-4 flex items-center justify-center">
+
+    <div id="game-card">
+        <div class="chips">
+            <span class="chip" style="background:#fef9c3;color:#854d0e">⭐ Score: <span id="score">0</span></span>
+            <span class="chip" style="background:#ffedd5;color:#9a3412">🔥 Streak: <span id="streak">0</span></span>
+            <span class="chip" style="background:#ccfbf1;color:#115e59">✅ <span id="goal">0</span>/5</span>
+        </div>
+
+        <h1 class="kids-title" style="font-size:1.9rem;color:#0d9488;text-align:center;margin:0 0 .15rem">Draw the Tune ✏️</h1>
+        <p style="color:#64748b;text-align:center;font-size:.85rem;font-weight:600;margin:0 0 .6rem">Every tune has a shape: up, down, same or wavy</p>
+
+        <div class="stages">
+            <button id="btn-stage-1" onclick="setStage(1)" class="on">👂 Stage 1: Which shape?</button>
+            <button id="btn-stage-2" onclick="setStage(2)">✏️ Stage 2: Draw it</button>
+            <button id="btn-stage-3" onclick="setStage(3)">🎹 Stage 3: Make it</button>
+        </div>
+
+        <div class="coach">
+            <div id="mascot-avatar" class="mascot-bounce" style="flex:none"></div>
+            <p id="mascot-dialog">Listen to the tune and watch the line. Is the shape up, down, the same, or wavy?</p>
+        </div>
+
+        <div id="stage-wrap">
+            <svg id="stave" viewBox="0 28 360 322" aria-label="A stave with a tune and its shape"></svg>
+            <div id="confetti-holder"></div>
+            <div id="overlay" class="hidden">
+                <div id="overlay-mascot" class="mascot-bounce"></div>
+                <h3 id="overlay-title">Draw the Tune</h3>
+                <p id="overlay-msg">Hear a tune. Find its shape.</p>
+                <button id="overlay-btn" onclick="dismissOverlay()">Start!</button>
+            </div>
+        </div>
+
+        <div id="question-text">Which shape is this tune?</div>
+        <div id="feedback">&nbsp;</div>
+
+        <div id="answers" class="row"></div>
+        <div id="tools" class="row"></div>
+
+        <div class="foot">
+            <button onclick="resetGame()" class="r">🔄 Reset Score</button>
+        </div>
+    </div>
+
+    <script>window.GP_TOTAL_STAGES = 3;</script>
+    <script src="mascots.js"></script>
+    <script src="auth.js"></script>
+    <script src="back-link.js"></script>
+    <script src="reward-system.js"></script>
+    <script src="hit-counter.js"></script>
+    <script src="game-progress.js"></script>
+    <script>
+        // ---------- the four shapes, in the video's colours ----------
+        const SHAPES = {
+            up:   { label: 'UP',   word: 'goes up',          arrow: '↗', color: '#0d9488' },
+            down: { label: 'DOWN', word: 'goes down',        arrow: '↘', color: '#6366f1' },
+            same: { label: 'SAME', word: 'stays the same',   arrow: '→', color: '#d97706' },
+            wavy: { label: 'WAVY', word: 'goes up and down', arrow: '〰', color: '#db2777' }
+        };
+        const ORDER = ['up', 'down', 'same', 'wavy'];
+        // tunes as steps up the C major scale: 0 = C4 ... 7 = C5
+        const TUNES = {
+            up:   [[0,1,2,3], [0,1,2,3,4], [2,3,4,5], [0,2,3,4,5], [3,4,5,6,7], [1,2,3,4]],
+            down: [[3,2,1,0], [4,3,2,1,0], [5,4,3,2], [5,4,3,2,0], [7,6,5,4,3], [4,3,2,1]],
+            same: [[2,2,2,2], [4,4,4,4], [0,0,0,0], [3,3,3,3,3], [5,5,5,5]],
+            wavy: [[0,2,1,3,2], [2,4,3,5,4], [4,2,3,1,2], [1,3,2,4,3], [5,3,4,2,3], [0,3,1,4,2]]
+        };
+        const MIDI = [60, 62, 64, 65, 67, 69, 71, 72];
+
+        // ---------- the stave: line spacing 26, so a step is 13 ----------
+        const NS = 'http://www.w3.org/2000/svg';
+        const svg = document.getElementById('stave');
+        const yOf = d => 304 - (d - 2) * 13;                     // d 2 (E4) sits on the bottom line
+        const X0 = 100, X1 = 332;
+        const xOf = (i, n) => n < 2 ? (X0 + X1) / 2 : X0 + i * (X1 - X0) / (n - 1);
+        function mk(name, attrs, parent) {
+            const e = document.createElementNS(NS, name);
+            for (const k in attrs) e.setAttribute(k, attrs[k]);
+            (parent || svg).appendChild(e); return e;
+        }
+        let gStave, gSky, gNotes, gDraw, gHit;
+        function buildStave() {
+            svg.innerHTML = '';
+            gStave = mk('g', {}); gSky = mk('g', {}); gNotes = mk('g', {}); gDraw = mk('g', {}); gHit = mk('g', {});
+            mk('rect', { x: 0, y: 0, width: 360, height: 178, fill: '#f0fdfa', opacity: 0 }, gStave);
+            for (let i = 0; i < 5; i++) mk('line', { x1: 14, x2: 346, y1: 200 + i * 26, y2: 200 + i * 26, stroke: '#334155', 'stroke-width': 2 }, gStave);
+            const clef = mk('text', { x: 16, y: 292, 'font-size': 90, fill: '#1e293b', 'font-family': "'Noto Music', serif" }, gStave); clef.textContent = '\u{1D11E}';
+        }
+        function ledger(x, d, parent) { if (d === 0) mk('line', { x1: x - 17, x2: x + 17, y1: yOf(0), y2: yOf(0), stroke: '#334155', 'stroke-width': 2 }, parent); }
+        function head(x, d, fill, parent) {
+            const g = mk('g', {}, parent || gNotes);
+            ledger(x, d, g);
+            const up = d < 6, y = yOf(d);
+            mk('line', { x1: up ? x + 10 : x - 10, x2: up ? x + 10 : x - 10, y1: y, y2: up ? y - 46 : y + 46, stroke: '#1e293b', 'stroke-width': 2.5 }, g);
+            mk('ellipse', { cx: x, cy: y, rx: 12, ry: 9, fill: fill || '#1e293b', stroke: '#1e293b', 'stroke-width': 2, transform: `rotate(-18 ${x} ${y})` }, g);
+            return g;
+        }
+        // the shape line floats above the stave and is exaggerated, as in the video
+        function skyY(d, dmin, dmax) { if (dmax === dmin) return 104; const K = Math.min(20, 118 / (dmax - dmin)); return 158 - (d - dmin) * K; }
+        function shapeLine(ds, color, upto, parent, dashed) {
+            parent = parent || gSky; const n = ds.length, dmin = Math.min(...ds), dmax = Math.max(...ds);
+            const pts = ds.map((d, i) => [xOf(i, n), skyY(d, dmin, dmax)]);
+            for (let i = 1; i <= Math.min(upto, n - 1); i++)
+                mk('line', { x1: pts[i-1][0], y1: pts[i-1][1], x2: pts[i][0], y2: pts[i][1], stroke: color, 'stroke-width': 7, 'stroke-linecap': 'round', opacity: .9, ...(dashed ? { 'stroke-dasharray': '2 11' } : {}) }, parent);
+            for (let i = 0; i <= Math.min(upto, n - 1); i++) mk('circle', { cx: pts[i][0], cy: pts[i][1], r: 10, fill: color, stroke: '#fff', 'stroke-width': 3 }, parent);
+        }
+
+        // ---------- sound: real piano notes (the same recordings as the videos); a soft tone if one has not loaded ----------
+        let audioCtx = null; const pianoBuf = {};
+        function getAudioContext() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+        function loadPiano() {
+            const ac = getAudioContext();
+            MIDI.forEach(m => fetch('christmas/piano/' + m + '.mp3').then(r => r.arrayBuffer())
+                .then(ab => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej))).then(b => { pianoBuf[m] = b; }).catch(() => {}));
+        }
+        function playNote(d, delay = 0, dur = 0.9) {
+            try {
+                const ac = getAudioContext(), t = ac.currentTime + delay, m = MIDI[d], b = pianoBuf[m], g = ac.createGain(); g.connect(ac.destination);
+                if (b) { const s = ac.createBufferSource(); s.buffer = b; s.connect(g); g.gain.setValueAtTime(0.85, t); g.gain.setValueAtTime(0.85, t + 0.45); g.gain.linearRampToValueAtTime(0.0001, t + dur); s.start(t); s.stop(t + dur + 0.05); }
+                else { const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = 440 * 2 ** ((m - 69) / 12); o.connect(g); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.3, t + .03); g.gain.exponentialRampToValueAtTime(.01, t + dur); o.start(t); o.stop(t + dur + .05); }
+            } catch (e) {}
+        }
+        function playCheer() {   // a party sound that is nothing like the piano notes: a burst of applause
+            try {
+                const ac = getAudioContext(), now = ac.currentTime, len = Math.floor(ac.sampleRate * 0.9), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.18 ? 1 : 0.15);
+                const src = ac.createBufferSource(); src.buffer = buf;
+                const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.7;
+                const ng = ac.createGain(); ng.gain.setValueAtTime(0.0001, now); ng.gain.exponentialRampToValueAtTime(0.28, now + 0.05); ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+                src.connect(bp); bp.connect(ng); ng.connect(ac.destination); src.start(now);
+            } catch (e) {}
+        }
+        function playFailBuzz() { try { const ac = getAudioContext(), o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.type = 'sawtooth'; o.frequency.value = 130; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.01, t + .3); o.start(t); o.stop(t + .35); } catch (e) {} }
+
+        // ---------- state ----------
+        const GOAL = 5, STEP = 0.62;
+        let started = false, stage = 1, score = 0, streak = 0, done = 0, lock = false, round = null, timers = [], lastShape = '', played = false;
+        const $ = id => document.getElementById(id);
+        const pick = a => a[Math.floor(Math.random() * a.length)];
+        const SVG_MELODY = MASCOTS.html('melody', 'w-16 h-16 drop-shadow-md');
+        const say = t => $('mascot-dialog').textContent = t;
+        const feed = (t, c) => { $('feedback').innerHTML = t || '&nbsp;'; $('feedback').style.color = c || '#334155'; };
+        function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+        // classify a list of heights (bigger = higher) into one of the four shapes, or '' when it is none of them
+        function classify(h, tol) {
+            const d = [];
+            for (let i = 1; i < h.length; i++) d.push(h[i] - h[i-1]);
+            const sign = d.map(x => Math.abs(x) <= tol * 0.4 ? 0 : x > 0 ? 1 : -1).filter(s => s !== 0);
+            let turns = 0; for (let i = 1; i < sign.length; i++) if (sign[i] !== sign[i-1]) turns++;
+            const net = h[h.length - 1] - h[0], span = Math.max(...h) - Math.min(...h);
+            if (span <= tol) return 'same';
+            if (turns >= 2) return 'wavy';
+            if (turns === 0) return net > 0 ? 'up' : 'down';
+            if (Math.abs(net) > tol * 1.6) return net > 0 ? 'up' : 'down';   // one small wobble is still up or down
+            return '';
+        }
+
+        // ---------- stages ----------
+        const DIALOG = {
+            1: 'Listen to the tune and watch the line. Is the shape up, down, the same, or wavy?',
+            2: 'Listen to the tune. Then DRAW its shape in the sky above the stave, with your finger or mouse.',
+            3: 'Tap the stave to place five notes and make the shape you are asked for.'
+        };
+        function setStage(n, direct) {
+            stage = n; done = 0; $('goal').textContent = 0; clearTimers();
+            for (let i = 1; i <= 3; i++) $('btn-stage-' + i).classList.toggle('on', i === n);
+            say(DIALOG[n]);
+            if (!started) { buildStave(); $('answers').innerHTML = ''; $('question-text').textContent = 'Ready? Press Start to hear the first tune.'; feed('');
+                $('tools').innerHTML = ''; const b = tool('▶ Start!', 'go', () => { started = true; dismissOverlay(); }); b.style.fontSize = '1.2rem'; b.style.padding = '.8rem 2.2rem'; }
+            else if (direct) dismissOverlay();
+            else showOverlay(n);
+        }
+        function showOverlay(n) {
+            $('overlay-mascot').innerHTML = SVG_MELODY;
+            $('overlay-title').textContent = ['', '👂 Which shape?', '✏️ Draw it!', '🎹 Make it!'][n];
+            $('overlay-msg').textContent = ['', 'Hear a tune and watch its shape. Is it up, down, the same, or wavy?', 'Hear a tune, then draw its shape with your finger.', 'Make your own five-note tune with the shape you are asked for.'][n];
+            $('overlay-btn').textContent = 'Start!'; $('overlay-btn').onclick = dismissOverlay;
+            $('overlay').classList.remove('hidden');
+        }
+        function dismissOverlay() { $('overlay').classList.add('hidden'); getAudioContext(); loadPiano(); newRound(); }
+
+        function newRound() {
+            clearTimers(); lock = false; played = false; feed('');
+            const sh = pick(ORDER.filter(s => s !== lastShape)); lastShape = sh;
+            round = { shape: sh, tune: pick(TUNES[sh]).slice(), user: [], strokes: [] };
+            buildStave(); $('answers').innerHTML = ''; $('tools').innerHTML = '';
+            if (stage === 1) {
+                $('question-text').textContent = 'Which shape is this tune?';
+                ORDER.forEach(s => { const b = document.createElement('button'); b.className = 'shape-btn dim'; b.disabled = true; b.dataset.s = s; b.style.background = SHAPES[s].color;
+                    b.innerHTML = `<span class="ar">${SHAPES[s].arrow}</span>${SHAPES[s].label}`; b.onclick = () => answer1(s, b); $('answers').appendChild(b); });
+                tool('👂 Hear it again', 'listen', () => playTune(true));
+                setTimeout(() => playTune(true), 350);
+            } else if (stage === 2) {
+                $('question-text').textContent = 'Draw the shape of this tune';
+                tool('👂 Hear it again', 'listen', () => playTune(false)); tool('🧽 Clear', 'clear', clearDrawing);
+                const chk = tool('✅ Check my drawing', 'go', check2); chk.id = 'chk'; chk.disabled = true;
+                enableDrawing(); setTimeout(() => playTune(false), 350);
+            } else {
+                round.target = pick(ORDER);                                // the shape to make
+                round.user = [null, null, null, null, null];
+                $('question-text').innerHTML = `Make a tune that <span style="color:${SHAPES[round.target].color}">${SHAPES[round.target].word}</span> ${SHAPES[round.target].arrow}`;
+                tool('▶ Play my tune', 'listen', playMine); tool('🧽 Clear', 'clear', clearMine);
+                const chk = tool('✅ Check my tune', 'go', check3); chk.id = 'chk'; chk.disabled = true;
+                build3(); say(round.target === 'wavy' ? 'Wavy: go up, then down, then up again! Tap five notes.' : round.target === 'same' ? 'Same: tap the same height in all five spots.' : 'Tap a spot on the stave in each column, left to right.');
+            }
+        }
+        function tool(label, cls, fn) { const b = document.createElement('button'); b.className = 'act ' + cls; b.textContent = label; b.onclick = fn; $('tools').appendChild(b); return b; }
+
+        // ---------- play a tune: heads appear as they sound; the line grows too (stage 1 only) ----------
+        function playTune(withLine) {
+            clearTimers(); gNotes.innerHTML = ''; gSky.innerHTML = ''; const ds = round.tune, n = ds.length; played = false;
+            ds.forEach((d, i) => {
+                playNote(d, 0.12 + i * STEP, 0.95);
+                timers.push(setTimeout(() => { head(xOf(i, n), d, i === 0 && !withLine ? '#1e293b' : SHAPES[round.shape].color); if (withLine) { gSky.innerHTML = ''; shapeLine(ds, SHAPES[round.shape].color, i); } }, 120 + i * STEP * 1000));
+            });
+            timers.push(setTimeout(() => { played = true; if (stage === 1) document.querySelectorAll('.shape-btn').forEach(b => { b.disabled = false; b.classList.remove('dim'); }); }, 120 + n * STEP * 1000));
+        }
+
+        // ---------- stage 1: pick the shape ----------
+        function answer1(s, btn) {
+            if (lock || !played) return;
+            if (s === round.shape) { lock = true; good(btn, `Yes! The tune ${SHAPES[s].word}. ${SHAPES[s].arrow}`); setTimeout(next, 1900); }
+            else { bad(); feed('Not quite. Look at the line: which way does it go? 👀', '#be123c'); say('Watch the dots. Do they climb, fall, stay level, or wiggle?'); btn.classList.add('dim'); }
+        }
+
+        // ---------- stage 2: draw it ----------
+        let drawing = false, pts = [], curPath = null;
+        function enableDrawing() {
+            const area = mk('rect', { x: 0, y: 28, width: 360, height: 152, fill: '#ffffff', opacity: .01, 'pointer-events': 'all', style: 'cursor:crosshair' }, gHit);
+            mk('text', { x: 180, y: 96, 'text-anchor': 'middle', 'font-size': 18, fill: '#94a3b8', 'font-weight': 700, id: 'drawhint', 'pointer-events': 'none' }, gHit).textContent = '✏️ draw the shape here';
+            const to = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * 360 / r.width, Math.max(32, Math.min(172, 28 + (e.clientY - r.top) * 322 / r.height))]; };
+            area.addEventListener('pointerdown', e => { if (lock) return; e.preventDefault(); try { area.setPointerCapture(e.pointerId); } catch (_) {}
+                drawing = true; pts = [to(e)]; const h = $('drawhint'); if (h) h.remove();
+                curPath = mk('polyline', { points: pts.join(' '), fill: 'none', stroke: '#7c3aed', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .85 }, gDraw); });
+            area.addEventListener('pointermove', e => { if (!drawing) return; e.preventDefault(); pts.push(to(e)); curPath.setAttribute('points', pts.map(p => p.join(',')).join(' ')); });
+            const end = () => { if (!drawing) return; drawing = false; round.strokes.push(pts.slice()); const c = $('chk'); if (c) c.disabled = false; };
+            area.addEventListener('pointerup', end); area.addEventListener('pointercancel', end);
+        }
+        function clearDrawing() { if (lock) return; gDraw.innerHTML = ''; round.strokes = []; const c = $('chk'); if (c) c.disabled = true; feed(''); if (!$('drawhint')) mk('text', { x: 180, y: 96, 'text-anchor': 'middle', 'font-size': 18, fill: '#94a3b8', 'font-weight': 700, id: 'drawhint', 'pointer-events': 'none' }, gHit).textContent = '✏️ draw the shape here'; }
+        function check2() {
+            if (lock || !round.strokes.length) return;
+            const all = round.strokes.flat(); let xs = all.map(p => p[0]), w = Math.max(...xs) - Math.min(...xs);
+            if (all.length < 6 || w < 90) { feed('Draw a longer line, from the left to the right. ✏️', '#be123c'); return; }
+            // five buckets along the line (in the order it was drawn); heights go up the screen
+            const h = []; for (let b = 0; b < 5; b++) { const a = all.slice(Math.floor(b * all.length / 5), Math.max(Math.floor(b * all.length / 5) + 1, Math.floor((b + 1) * all.length / 5))); h.push(-a.reduce((s, p) => s + p[1], 0) / a.length); }
+            const got = classify(h, 14);
+            if (got === round.shape) { lock = true; good($('chk'), `Yes! You drew a ${SHAPES[got].label} shape. ${SHAPES[got].arrow}`);
+                shapeLine(round.tune, SHAPES[round.shape].color, 99, gSky); gNotes.innerHTML = ''; round.tune.forEach((d, i) => head(xOf(i, round.tune.length), d, SHAPES[round.shape].color)); setTimeout(next, 2400); }
+            else { bad(); feed(got ? `That is a ${SHAPES[got].label} shape. Listen again! 👂` : 'Hmm, that shape is a bit mixed up. Listen again! 👂', '#be123c'); say('Listen to the notes. Do they go up, down, stay level, or wiggle?'); clearDrawing(); playTune(false); }
+        }
+
+        // ---------- stage 3: make it ----------
+        function build3() {
+            const n = 5; round.cols = [];
+            for (let i = 0; i < n; i++) {
+                const x = xOf(i, n);
+                mk('line', { x1: x, x2: x, y1: 186, y2: 345, stroke: '#cbd5e1', 'stroke-width': 2, 'stroke-dasharray': '3 6' }, gStave);
+                const hit = mk('rect', { x: x - 21, y: 176, width: 42, height: 172, fill: '#fff', opacity: .01, 'pointer-events': 'all', style: 'cursor:pointer' }, gHit);
+                hit.addEventListener('pointerdown', e => { if (lock) return; e.preventDefault(); const r = svg.getBoundingClientRect(), py = 28 + (e.clientY - r.top) * 322 / r.height;
+                    const d = Math.max(0, Math.min(7, Math.round((304 - py) / 13 + 2))); round.user[i] = d; playNote(d, 0, 0.8); draw3(); });
+            }
+            draw3();
+        }
+        function draw3() {
+            gNotes.innerHTML = ''; gSky.innerHTML = '';
+            round.user.forEach((d, i) => { if (d !== null) head(xOf(i, 5), d, '#334155'); });
+            const set = round.user.map((d, i) => d === null ? null : i).filter(i => i !== null);
+            if (set.length >= 2) {                                     // the shape line is drawn from the notes placed so far
+                const ds = set.map(i => round.user[i]), dmin = Math.min(...ds), dmax = Math.max(...ds);
+                const P = set.map(i => [xOf(i, 5), skyY(round.user[i], dmin, dmax)]);
+                for (let k = 1; k < P.length; k++) mk('line', { x1: P[k-1][0], y1: P[k-1][1], x2: P[k][0], y2: P[k][1], stroke: '#94a3b8', 'stroke-width': 6, 'stroke-linecap': 'round' }, gSky);
+                P.forEach(p => mk('circle', { cx: p[0], cy: p[1], r: 9, fill: '#94a3b8', stroke: '#fff', 'stroke-width': 3 }, gSky));
+            }
+            const c = $('chk'); if (c) c.disabled = round.user.some(d => d === null);
+        }
+        function clearMine() { if (lock) return; round.user = [null, null, null, null, null]; draw3(); feed(''); }
+        function playMine() { const ds = round.user.filter(d => d !== null); ds.forEach((d, i) => playNote(d, 0.05 + i * STEP, 0.9)); }
+        function check3() {
+            if (lock || round.user.some(d => d === null)) return;
+            playMine();
+            const got = classify(round.user.map(d => d * 13), 13);       // heights in pixels, a step is 13
+            if (got === round.target) { lock = true; good($('chk'), `Yes! Your tune ${SHAPES[got].word}. ${SHAPES[got].arrow}`);
+                gSky.innerHTML = ''; shapeLine(round.user, SHAPES[got].color, 99, gSky); setTimeout(next, 3300); }
+            else { bad(); say(`Remember: ${SHAPES[round.target].label} means ${SHAPES[round.target].word}.`); feed(got ? `That one ${SHAPES[got].word}. Try to make it ${SHAPES[round.target].label}! ✏️` : 'That one is a bit mixed up. Change some notes and try again! ✏️', '#be123c'); }
+        }
+
+        // ---------- scoring, stage clear ----------
+        function good(btn, msg) {
+            streak++; score += 10 + Math.min(streak, 5); done++; $('score').textContent = score; $('streak').textContent = streak; $('goal').textContent = done;
+            try { RewardSystem.correct(); } catch (e) {}
+            $('mascot-avatar').classList.add('mascot-spin'); setTimeout(() => $('mascot-avatar').classList.remove('mascot-spin'), 700);
+            feed(msg, '#15803d'); say('Spot on! 🎯'); confetti(); playCheer();
+        }
+        function bad() { streak = 0; $('streak').textContent = 0; playFailBuzz(); }
+        function next() { if (done >= GOAL) stageComplete(); else newRound(); }
+        function stageComplete() {
+            GameProgress.stageCleared(stage); playCheer(); setTimeout(playCheer, 450);
+            $('overlay-mascot').innerHTML = SVG_MELODY; $('overlay-title').textContent = '🌟 Sensational! 🌟';
+            const b = $('overlay-btn');
+            if (stage < 3) { $('overlay-msg').textContent = `You completed Stage ${stage}! Ready for Stage ${stage + 1}?`; b.textContent = 'Go to Next Stage!'; b.onclick = () => setStage(stage + 1, true); }
+            else { $('overlay-msg').textContent = 'Amazing! You can hear, draw and make the shape of a tune!'; b.textContent = 'Play again!'; b.onclick = () => setStage(1, true); }
+            $('overlay').classList.remove('hidden');
+        }
+        function confetti() {
+            const holder = $('confetti-holder'), cols = ['#f43f5e', '#3b82f6', '#10b981', '#eab308', '#a855f7', '#ff7849'];
+            for (let i = 0; i < 40; i++) {
+                const p = document.createElement('div'); p.className = 'confetti'; const a = Math.random() * Math.PI * 2, dist = 80 + Math.random() * 120;
+                p.style.setProperty('--dx', Math.cos(a) * dist + 'px'); p.style.setProperty('--dy', Math.sin(a) * dist + 'px'); p.style.backgroundColor = cols[Math.floor(Math.random() * cols.length)]; p.style.left = '50%'; p.style.top = '50%';
+                holder.appendChild(p); setTimeout(() => p.remove(), 1000);
+            }
+        }
+        function resetGame() { score = 0; streak = 0; done = 0; $('score').textContent = 0; $('streak').textContent = 0; $('goal').textContent = 0; setStage(stage); }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try { const f = new FontFace('Noto Music', 'url(fonts/noto-music.woff2)'); document.fonts.add(f); await f.load(); } catch (e) { console.warn('Noto Music font failed to load; the clef will use a fallback glyph.', e); }
+            $('mascot-avatar').innerHTML = SVG_MELODY;
+            buildStave(); setStage(1);
+            document.body.dataset.ready = '1';
+        });
+
+        // set to the video's address once it is published (the release job does this), and a "Watch the video" link appears
+        const VIDEO_URL = '';
+        document.addEventListener('DOMContentLoaded', () => {
+            if (VIDEO_URL) { const a = document.createElement('a'); a.href = VIDEO_URL; a.target = '_blank'; a.rel = 'noopener'; a.className = 'vid'; a.innerText = '▶ Watch the video: Melody shapes'; $('game-card').appendChild(a); }
+        });
+    </script>
+</body>
+</html>
