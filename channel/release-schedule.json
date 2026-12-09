@@ -68,22 +68,29 @@
     {
       "game": "build_the_chord.html",
       "video": 18,
-      "videoId": null,
+      "videoId": "tljGQNEy1i8",
       "publishAfter": "2026-12-12T08:00:00Z",
       "done": false
     },
     {
       "game": "semitone_or_tone.html",
       "video": 19,
-      "videoId": null,
+      "videoId": "8DtbxbmFjxI",
       "publishAfter": "2026-12-19T08:00:00Z",
       "done": false
     },
     {
       "game": "sharp_or_flat.html",
       "video": 20,
-      "videoId": null,
+      "videoId": "-oQdh9H5xV0",
       "publishAfter": "2026-12-23T15:00:00Z",
+      "done": false
+    },
+    {
+      "game": "draw_the_tune.html",
+      "video": 21,
+      "videoId": "94DIsJ2gNcI",
+      "publishAfter": "2026-12-26T08:00:00Z",
       "done": false
     }
   ]
