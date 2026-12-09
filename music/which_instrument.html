@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Instrument? – Melody &amp; Barnaby</title>
+<meta name="description" content="A free listening game for children: hear a real instrument and pick which one it is. Sleigh bells, triangle, bell tree and glockenspiel, with more instruments to come.">
+<link rel="preload" href="fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: Fredoka; src: url(fonts/fredoka-one.woff2); }
+  @font-face { font-family: Quicksand; src: url(fonts/quicksand.woff2); font-weight: 400 700; }
+  :root { --ink: #1d1a17; --night: #2e2a6b; --red: #c8102e; --green: #1f7a4d; --gold: #ffd25a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { font-family: Quicksand, system-ui, sans-serif; color: #fff; background: radial-gradient(circle at 50% 0%, #4a46a8 0%, var(--night) 55%, #1d1a4f 100%); min-height: 100vh; overflow-x: hidden; }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  #snow i { position: absolute; top: -12px; border-radius: 50%; background: #fff; opacity: .7; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(110vh); } }
+  main { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; padding: 14px 16px 40px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .back { color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; background: rgba(255,255,255,.14); padding: 6px 14px; border-radius: 30px; }
+  .score { font-family: Fredoka, sans-serif; font-size: 20px; background: rgba(255,255,255,.14); padding: 6px 16px; border-radius: 30px; }
+  header { display: flex; align-items: flex-end; justify-content: center; gap: 6px; margin-top: 6px; }
+  header .pal { width: 86px; height: 122px; flex: none; }
+  header .pal svg { width: 100%; height: 100%; overflow: visible; }
+  h1 { font-family: Fredoka, sans-serif; font-weight: normal; font-size: clamp(34px, 7vw, 56px); margin: 0 0 14px; color: #fff; text-shadow: 0 5px 0 rgba(0,0,0,.3); text-align: center; line-height: 1; }
+  .stages { display: flex; justify-content: center; gap: 8px; margin: 4px 0 12px; flex-wrap: wrap; }
+  .stages button { font: 16px Fredoka, sans-serif; border: 0; border-radius: 30px; padding: 7px 16px; background: rgba(255,255,255,.16); color: #fff; cursor: pointer; }
+  .stages button.on { background: var(--gold); color: var(--night); }
+  .panel { background: rgba(255,255,255,.96); color: var(--ink); border-radius: 28px; padding: 18px 16px 20px; box-shadow: 0 10px 0 rgba(0,0,0,.25); text-align: center; }
+  .q { font-family: Fredoka, sans-serif; font-size: clamp(22px, 4.5vw, 30px); margin: 0 0 10px; }
+  .play { font: 22px Fredoka, sans-serif; background: var(--green); color: #fff; border: 0; border-radius: 40px; padding: 10px 28px; cursor: pointer; box-shadow: 0 5px 0 #145536; }
+  .play:active { transform: translateY(3px); box-shadow: 0 2px 0 #145536; }
+  .ear { font-size: 74px; line-height: 1; margin: 14px 0 4px; transition: transform .1s; }
+  .ear.on { animation: wob .5s ease-in-out infinite; }
+  @keyframes wob { 50% { transform: scale(1.15) rotate(-6deg); } }
+  .choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  .choices.two { grid-template-columns: repeat(2, 1fr); max-width: 560px; margin-left: auto; margin-right: auto; }
+  .choice { font: inherit; border: 3px solid #e8e2d6; background: #fff; border-radius: 20px; padding: 10px 6px 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: transform .1s; color: var(--ink); }
+  .choice:hover { transform: translateY(-2px); border-color: #cfc6b5; }
+  .choice .pic { width: min(150px, 100%); aspect-ratio: 1; }
+  .choice .pic svg { width: 100%; height: 100%; }
+  .choice .tt { font-family: Fredoka, sans-serif; font-size: clamp(15px, 3vw, 21px); line-height: 1.1; }
+  .choice .em { font-size: 56px; line-height: 1.1; }
+  .choice.right { border-color: var(--green); background: #e8f6ee; animation: pulse .5s ease-out 2; }
+  .choice.wrong { border-color: var(--red); background: #fdecee; opacity: .6; }
+  @keyframes pulse { 50% { transform: scale(1.06); box-shadow: 0 0 0 8px #1f7a4d33; } }
+  .reveal { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 0; }
+  .reveal .pic { width: 120px; height: 120px; }
+  .fact { min-height: 28px; margin: 12px 0 0; font-size: 18px; font-weight: 700; color: var(--green); }
+  .stars { font-size: 26px; letter-spacing: 2px; min-height: 34px; margin-top: 6px; }
+  .start p, .end p { font-size: 19px; line-height: 1.45; color: #5b5650; max-width: 32em; margin: 8px auto 16px; }
+  .start .row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 6px 0 4px; }
+  .start .row div { width: 92px; height: 92px; }
+  .big { font: 26px Fredoka, sans-serif; background: var(--red); color: #fff; border: 0; border-radius: 40px; padding: 12px 36px; cursor: pointer; box-shadow: 0 6px 0 #8b0a1c; }
+  .end h2 { font: 40px Fredoka, sans-serif; margin: 4px 0; }
+  .hidden { display: none !important; }
+  #cheer { position: fixed; left: 50%; top: 38%; transform: translate(-50%, -50%) scale(.3); z-index: 20; pointer-events: none; opacity: 0;
+           font: clamp(54px, 13vw, 110px) Fredoka, sans-serif; color: #fff; white-space: nowrap; text-align: center;
+           -webkit-text-stroke: 8px #1f7a4d; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,.3); }
+  #cheer small { display: block; font-size: .36em; -webkit-text-stroke: 5px #1f7a4d; margin-top: 6px; }
+  #cheer.go { animation: cheer 1.9s cubic-bezier(.2,1.4,.4,1) forwards; }
+  @keyframes cheer { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.3) rotate(-8deg); } 15% { opacity: 1; transform: translate(-50%,-50%) scale(1.08) rotate(3deg); }
+                     25% { transform: translate(-50%,-50%) scale(1) rotate(0); } 80% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(.9) translateY(-30px); } }
+  .flake { position: fixed; z-index: 19; pointer-events: none; color: #6cb8f5; text-shadow: 0 0 3px #fff, 0 0 8px rgba(120,170,255,.9); animation: burst 1.8s ease-out forwards; }
+  @keyframes burst { 0% { transform: translate(0,0) rotate(0) scale(.4); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1.1); opacity: 0; } }
+  .arena { display: grid; grid-template-columns: 1fr 210px; gap: 14px; align-items: start; }
+  #treeBox { background: rgba(255,255,255,.1); border-radius: 24px; padding: 10px 8px 12px; text-align: center; position: sticky; top: 10px; }
+  #treeBox svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .tlabel { font: 17px Fredoka, sans-serif; margin-top: 4px; line-height: 1.2; }
+  .orn { transform-box: fill-box; transform-origin: 50% 0%; animation: hang .7s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes hang { from { transform: translateY(-40px) scale(0); } }
+  #star { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .8s cubic-bezier(.2,1.7,.4,1); }
+  #tree.done #star { transform: scale(1); filter: drop-shadow(0 0 8px #ffd25a); }
+  #tree .bulb { fill: #fff4c2; opacity: .25; }
+  #tree.done .bulb { opacity: 1; animation: twinkle .9s ease-in-out infinite alternate; }
+  #tree.done .bulb:nth-child(odd) { animation-delay: -.45s; }
+  @keyframes twinkle { to { fill: #ffd25a; opacity: .35; } }
+  .gift { transform-box: fill-box; transform-origin: 50% 100%; animation: hang .7s cubic-bezier(.2,1.6,.4,1); }
+  .earRow { display: flex; align-items: center; justify-content: center; gap: 22px; }
+  .earRow #treeBox { background: none; padding: 0; display: block; }
+  .earRow #treeBox svg { height: 112px; width: auto; }
+  .earRow .tlabel { font-size: 13px; text-align: center; max-width: none; color: var(--green); }
+  @media (max-width: 760px) { .arena { grid-template-columns: 1fr; } #treeBox { order: -1; position: static; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 12px; }
+    #treeBox svg { width: auto; height: 132px; } .tlabel { text-align: left; max-width: 9em; } }
+  .grown { color: rgba(255,255,255,.85); font-size: 15px; line-height: 1.5; text-align: center; margin: 18px auto 0; max-width: 40em; }
+  .grown a { color: var(--gold); }
+  @media (max-width: 640px) { .choices { grid-template-columns: repeat(2, 1fr); } header .pal { width: 64px; height: 92px; } }
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<div id="cheer"></div>
+<main>
+  <div class="top"><a class="back" href="christmas/">← Christmas activities</a><div class="score" id="score">⭐ 0</div></div>
+  <header><div class="pal" id="palM"></div><h1>Which Instrument?</h1><div class="pal" id="palB"></div></header>
+  <div class="stages" id="stages">
+    <button data-s="1" class="on">1 · Which instrument?</button><button data-s="2">2 · Tune or sound?</button><button data-s="3">3 · Who's missing?</button>
+  </div>
+
+  <div class="arena" id="arena"><div class="left">
+  <section class="panel start" id="start">
+    <div class="q">🔔 Listen. Which instrument is playing?</div>
+    <div class="row" id="startRow"></div>
+    <p id="startP">You will hear a real instrument. Tap the one you think it is. Every right answer hangs a decoration on the Christmas tree, and finishing a stage puts a present under it! These are the instruments from our video <b>Sounds of Christmas</b>.</p>
+    <button class="big" id="go">Start! 🔔</button>
+  </section>
+
+  <section class="panel hidden" id="game">
+    <div class="q" id="qtext">Which instrument is this?</div>
+    <div class="earRow" id="earRow"><div class="ear" id="ear">👂</div></div>
+    <button class="play" id="again">▶ Play it again</button>
+    <div class="choices" id="choices"></div>
+    <div class="fact" id="fact"></div>
+    <div class="stars" id="stars"></div>
+  </section>
+
+  <section class="panel end hidden" id="end">
+    <h2 id="endT">Brilliant!</h2>
+    <p id="endP"></p>
+    <button class="big" id="more">Play again 🎄</button>
+  </section>
+  </div>
+  <div id="treeBox">
+    <svg id="tree" viewBox="0 -6 200 268" aria-hidden="true">
+      <g id="gifts"></g>
+      <rect x="88" y="212" width="24" height="24" rx="3" fill="#8b5a2b" stroke="#2b2250" stroke-width="2.3"/>
+      <polygon points="100,108 178,216 22,216" fill="#1f7a4d" stroke="#2b2250" stroke-width="2.3" stroke-linejoin="round"/>
+      <polygon points="100,60 160,160 40,160" fill="#25915b" stroke="#2b2250" stroke-width="2.3" stroke-linejoin="round"/>
+      <polygon points="100,20 140,102 60,102" fill="#2aa566" stroke="#2b2250" stroke-width="2.3" stroke-linejoin="round"/>
+      <g id="bulbs"></g>
+      <g id="orns"></g>
+      <polygon id="star" points="100,-4 106,12 123,12 109,22 114,38 100,28 86,38 91,22 77,12 94,12" fill="#ffd25a" stroke="#2b2250" stroke-width="2.3" stroke-linejoin="round"/>
+    </svg>
+    <div class="tlabel" id="tlabel">Get them right to decorate the tree!</div>
+  </div>
+  </div>
+
+  <p class="grown">For grown-ups: every sound is a real recording of the instrument (Versilian Studios' free CC0 sample library), the same sounds as in our video Sounds of Christmas. Stage 1 trains children to recognise an instrument by its sound; stage 2 asks whether it plays a tune (the glockenspiel has bars like piano keys) or adds a sound; stage 3 asks which instrument is missing from the band. More instruments join after Christmas: the violin is next. More: <a href="christmas/">Christmas music activities</a> · <a href="arcade.html">all our music games</a></p>
+</main>
+
+<script src="mascots.js"></script>
+<script src="hit-counter.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const HAT = `<g transform="translate(50 6) rotate(-8)"><path d="M-27,12 C-22,-12 6,-30 30,-26 L27,-16 C16,-16 12,-6 27,12 Z" fill="#e8392c" stroke="#2b2250" stroke-width="2.3" stroke-linejoin="round"/><rect x="-31" y="6" width="62" height="13" rx="6.5" fill="#fff" stroke="#2b2250" stroke-width="2.3"/><circle cx="31" cy="-25" r="7" fill="#fff" stroke="#2b2250" stroke-width="2.3"/></g>`;
+const pal = (who, pose) => MASCOTS[who]({ pose }).replace(/viewBox="[^"]*"/, 'viewBox="0 -40 100 163"').replace(/<\/svg>$/, HAT + "</svg>");
+function setPals(pose) { $("palM").innerHTML = pal("melody", pose); $("palB").innerHTML = pal("barnaby", pose === "cheer" ? "cheer" : "wave"); }
+setPals("wave");
+$("snow").innerHTML = [...Array(40)].map(() => { const s = 3 + Math.random() * 6; return `<i style="left:${Math.random() * 100}%;width:${s}px;height:${s}px;animation-duration:${8 + Math.random() * 10}s;animation-delay:-${Math.random() * 18}s"></i>`; }).join("");
+
+// ---------- the instrument pictures: the same drawings as the video (video-pipeline/v2/engine.html) ----------
+const N17 = [['C','#7c3aed'],['D','#6366f1'],['E','#db2777'],['F','#f59e0b'],['G','#0d9488']];
+const XI_GOLD='#f5b301',XI_RED='#c8102e',XI_GREEN='#1f7a4d';
+function xiBell(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><circle r="20" fill="#f5b301" stroke="#8a5a00" stroke-width="3"/><path d="M-12,4 L12,4" stroke="#5b3a00" stroke-width="4" stroke-linecap="round"/><circle cy="9" r="3.5" fill="#5b3a00"/><circle cx="-7" cy="-8" r="5" fill="#fff" opacity=".6"/></g>`}
+const XI_DEFS='<defs><radialGradient id="xg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f5b301"/><stop offset="1" stop-color="#b57900"/></radialGradient><linearGradient id="xs" x1="0" x2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient></defs>';
+const XI_SVG={
+ sleigh:()=>{let b='';for(let i=0;i<7;i++){const a=Math.PI*(1.08-i*0.36/2.0);const x=150+105*Math.cos(a),y=150-105*Math.sin(a);b+=xiBell(x,y,1.25)}
+   return `<svg viewBox="0 0 300 300" width="100%" style="overflow:visible">${XI_DEFS}<path d="M150,150 m-105,0 a105,105 0 1,1 210,0" fill="none" stroke="#9f1239" stroke-width="30" stroke-linecap="round"/><rect x="122" y="150" width="56" height="120" rx="22" fill="#7c2d12" stroke="#2b2250" stroke-width="4"/><rect x="132" y="170" width="36" height="10" rx="5" fill="#a16207"/>${b}</svg>`},
+ triangle:()=>`<svg viewBox="0 0 300 300" width="100%" style="overflow:visible">${XI_DEFS}<path d="M150,40 C150,20 150,10 150,0" stroke="#dc2626" stroke-width="5"/><path d="M128,74 L60,250 L245,250 L160,58" fill="none" stroke="#94a3b8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M150,40 L144,62" stroke="#dc2626" stroke-width="5"/><g class="beat"><line x1="210" y1="110" x2="285" y2="40" stroke="#64748b" stroke-width="9" stroke-linecap="round"/></g></svg>`,
+ belltree:()=>{let b='';for(let i=0;i<8;i++){const y=48+i*27,w=22+i*7;b+=`<path class="tb" data-i="${i}" d="M${150-w},${y+16} Q${150-w},${y-8} 150,${y-10} Q${150+w},${y-8} ${150+w},${y+16} Z" fill="#f5b301" stroke="#8a5a00" stroke-width="3"/>`}
+   return `<svg viewBox="0 0 300 300" width="100%" style="overflow:visible">${XI_DEFS}<rect x="144" y="20" width="12" height="270" rx="6" fill="#7c2d12"/><circle cx="150" cy="22" r="11" fill="${XI_RED}"/>${b}</svg>`},
+ glock:()=>{let b='';N17.forEach(([l,c],i)=>{const x=40+i*46,h=200-i*18,y=50+i*9;b+=`<rect class="gb" data-i="${i}" x="${x}" y="${y}" width="36" height="${h}" rx="7" fill="${c}" stroke="#fff" stroke-width="4"/><circle cx="${x+18}" cy="${y+16}" r="4" fill="#fff"/><circle cx="${x+18}" cy="${y+h-16}" r="4" fill="#fff"/>`});
+   return `<svg viewBox="0 0 300 300" width="100%" style="overflow:visible"><path d="M24,52 L276,90 L276,232 L24,262 Z" fill="#7c2d12" stroke="#2b2250" stroke-width="4" stroke-linejoin="round"/>${b}<line x1="250" y1="250" x2="290" y2="292" stroke="#475569" stroke-width="7" stroke-linecap="round"/><circle cx="250" cy="250" r="13" fill="${XI_RED}"/></svg>`}};
+const XI_NAME={sleigh:'SLEIGH BELLS',triangle:'TRIANGLE',belltree:'BELL TREE',glock:'GLOCKENSPIEL'};
+const XI_COL={sleigh:XI_RED,triangle:'#475569',belltree:'#b45309',glock:'#7c3aed'};
+
+// ---------- the instruments: more join after Christmas (the violin is next) ----------
+const INST = [
+  { k: "sleigh",   name: "Sleigh bells", tune: false, fact: "Sleigh bells: we shake them on the beat." },
+  { k: "triangle", name: "Triangle",     tune: false, fact: "Triangle: ting! The sound rings on and on, until you hold it." },
+  { k: "belltree", name: "Bell tree",    tune: false, fact: "Bell tree: the bells go from high… to low." },
+  { k: "glock",    name: "Glockenspiel", tune: true,  fact: "Glockenspiel: it has bars like piano keys, so it can play a tune." },
+];
+const pic = k => `<div class="pic">${XI_SVG[k]()}</div>`;
+$("startRow").innerHTML = INST.map(i => `<div>${XI_SVG[i.k]()}</div>`).join("");
+
+// ---------- sound ----------
+let ctx = null, cur = null; const buf = {};
+const CLIPS = [...INST.flatMap(i => [i.k + "_1", i.k + "_2"]), "band_all", ...INST.map(i => "band_no_" + i.k)];
+const decode = ab => new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no));
+async function getBuf(url) { try { const r = await fetch(url); if (!r.ok) return null; return await decode(await r.arrayBuffer()); } catch (e) { return null; } }
+async function unlock() {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === "suspended") await ctx.resume();
+  await Promise.all([...CLIPS.map(async n => { if (!(n in buf)) buf[n] = await getBuf(`audio/instruments/${n}.mp3`); }),
+                     ...[67, 72, 76, 79].map(async m => { if (!(("p" + m) in buf)) buf["p" + m] = await getBuf(`christmas/piano/${m}.mp3`); })]);
+}
+let earTimer = null;
+function play(name) {                       // one clip at a time; the ear wobbles while it plays
+  stop(); const b = buf[name]; if (!b) return 0;
+  const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.connect(g); g.connect(ctx.destination); s.start(ctx.currentTime + 0.05); cur = s;
+  $("ear").classList.add("on"); earTimer = setTimeout(() => $("ear").classList.remove("on"), b.duration * 1000);
+  return b.duration;
+}
+function stop() { if (cur) { try { cur.stop(); } catch (e) {} cur = null; } clearTimeout(earTimer); $("ear").classList.remove("on"); }
+function chime() { const t = ctx.currentTime + 0.02; [67, 72, 76, 79].forEach((m, i) => { const b = buf["p" + m]; if (!b) return;
+  const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0.7, t); g.gain.setTargetAtTime(0, t + i * 0.09 + 0.35, 0.12); s.start(t + i * 0.09); s.stop(t + i * 0.09 + 1.2); }); }
+
+// ---------- celebration: WELL DONE, a burst of snowflakes and a chime ----------
+const PRAISE = ["WELL DONE!", "BRILLIANT!", "YOU GOT IT!", "SUPER EARS!", "HOORAY!"];
+function celebrate(btn, first) {
+  const ch = $("cheer"); ch.innerHTML = (first ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : "WELL DONE!") + "<small>" + (first ? "⭐ first try! ⭐" : "you found it! ❄️") + "</small>";
+  ch.classList.remove("go"); void ch.offsetWidth; ch.classList.add("go");
+  const r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < 26; i++) {
+    const f = document.createElement("div"); f.className = "flake"; f.textContent = ["❄", "❅", "❆", "⭐"][i % 4];
+    const a = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 260;
+    f.style.cssText = `left:${cx}px;top:${cy}px;font-size:${22 + Math.random() * 26}px;--dx:${Math.cos(a) * dist}px;--dy:${Math.sin(a) * dist - 60}px;--r:${(Math.random() - .5) * 540}deg;animation-delay:${Math.random() * .15}s`;
+    document.body.appendChild(f); setTimeout(() => f.remove(), 2200);
+  }
+  chime();
+}
+
+// ---------- the Christmas tree: every right answer hangs a decoration; finish the stage and the star goes on top ----------
+// a shiny bauble for a first try, a small silver one otherwise; each finished stage leaves a present under the tree (kept on this device)
+const SLOTS = [[58, 200], [142, 198], [100, 188], [74, 148], [128, 144], [100, 128], [86, 90], [116, 80]];
+const BAUBLE = ["#e8392c", "#ffd25a", "#3b82f6", "#db2777", "#7c3aed", "#f97316", "#0ea5e9", "#e11d48"];
+$("bulbs").innerHTML = [[70, 196], [100, 204], [130, 196], [158, 206], [44, 206], [62, 152], [90, 150], [116, 156], [142, 152], [80, 96], [100, 100], [122, 96], [94, 60], [110, 64]]
+  .map(([x, y]) => `<circle class="bulb" cx="${x}" cy="${y}" r="3.2"/>`).join("");
+const GIFT = [[16, 214, "#e8392c", "#ffd25a"], [132, 220, "#3b82f6", "#fff"], [160, 214, "#7c3aed", "#ffd25a"]];
+let gifts = []; try { gifts = JSON.parse(localStorage.getItem("whichInstrumentGifts") || "[]"); } catch (e) {}
+function drawGifts(newOne) {
+  $("gifts").innerHTML = gifts.map(st => { const [x, y, c, rb] = GIFT[st - 1], w = 26, h = 236 - y;
+    return `<g class="${st === newOne ? "gift" : ""}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}" stroke="#2b2250" stroke-width="2"/>
+      <rect x="${x + w / 2 - 3}" y="${y}" width="6" height="${h}" fill="${rb}"/><path d="M${x + w / 2},${y} c-9,-9 -14,0 0,0 c9,-9 14,0 0,0" fill="none" stroke="${rb}" stroke-width="3"/></g>`; }).join("");
+}
+drawGifts();
+// on a phone the tree would scroll out of sight during play, so it sits beside the ear while a stage is being played
+const narrow = matchMedia("(max-width: 760px)");
+function placeTree() {
+  const inGame = !$("game").classList.contains("hidden"), box = $("treeBox");
+  if (narrow.matches && inGame) { if (box.parentNode !== $("earRow")) $("earRow").appendChild(box); }
+  else if (box.parentNode !== $("arena")) $("arena").appendChild(box);
+}
+narrow.addEventListener ? narrow.addEventListener("change", placeTree) : narrow.addListener(placeTree);
+function treeReset() { $("orns").innerHTML = ""; $("tree").classList.remove("done"); $("tlabel").textContent = narrow.matches ? `🎄 0 of ${rounds.length}` : `Get them right to decorate the tree! 0 of ${rounds.length}`; }
+function treeAdd(i, first) {
+  const [x, y] = SLOTS[i % SLOTS.length], col = first ? BAUBLE[i % BAUBLE.length] : "#cbd5e1", rr = first ? 10 : 7;
+  $("orns").insertAdjacentHTML("beforeend", `<g class="orn"><line x1="${x}" y1="${y - rr - 7}" x2="${x}" y2="${y - rr}" stroke="#2b2250" stroke-width="1.6"/>
+    <rect x="${x - 3.5}" y="${y - rr - 3}" width="7" height="4" rx="1" fill="#d4a017" stroke="#2b2250" stroke-width="1.2"/>
+    <circle cx="${x}" cy="${y}" r="${rr}" fill="${col}" stroke="#2b2250" stroke-width="2"/><circle cx="${x - rr * .35}" cy="${y - rr * .35}" r="${rr * .28}" fill="#fff" opacity=".75"/></g>`);
+  $("tlabel").textContent = narrow.matches ? `🎄 ${i + 1} of ${rounds.length}` : `${i + 1} of ${rounds.length} decorations` + (i + 1 === rounds.length - 1 ? " — one more for the star!" : "");
+}
+function treeDone() {
+  $("tree").classList.add("done"); let fresh = 0;
+  if (!gifts.includes(stage)) { gifts.push(stage); fresh = stage; try { localStorage.setItem("whichInstrumentGifts", JSON.stringify(gifts)); } catch (e) {} }
+  drawGifts(fresh);
+  $("tlabel").textContent = gifts.length === 3 ? "⭐ Tree finished, and all three presents! 🎁🎁🎁" : fresh ? `⭐ Tree finished! A present for stage ${stage} 🎁` : "⭐ Tree finished!";
+  return fresh;
+}
+
+// ---------- the game ----------
+// stage 1: hear one instrument, tap its picture.  stage 2: does it play a tune, or add a sound?  stage 3: the band plays; who is missing?
+const ROUNDS = { 1: 8, 2: 8, 3: 6 };
+let stage = 1, rounds = [], r = 0, score = 0, firstTry = true, locked = false;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const QTEXT = { 1: "Which instrument is this?", 2: "Does it play a tune… or add a sound?", 3: "The band is playing. Who is missing?" };
+function clipFor(o) { return stage === 3 ? "band_no_" + o.inst.k : o.inst.k + "_" + o.v; }
+function newGame() {
+  const n = ROUNDS[stage]; rounds = [];
+  if (stage === 2) {                        // half the rounds are the glockenspiel (the one that plays a tune)
+    const g = INST.find(i => i.tune), others = INST.filter(i => !i.tune);
+    for (let i = 0; i < n / 2; i++) rounds.push({ inst: g, v: 1 + (i % 2) });
+    for (let i = 0; i < n / 2; i++) rounds.push({ inst: others[i % others.length], v: 1 + Math.floor(i / others.length) % 2 });
+    shuffle(rounds);
+  } else {
+    while (rounds.length < n) rounds.push(...shuffle(INST.map(inst => ({ inst, v: 1 + Math.floor(Math.random() * 2) }))));
+    rounds = rounds.slice(0, n);
+  }
+  for (let i = 1; i < rounds.length; i++) if (rounds[i].inst === rounds[i - 1].inst) { const j = (i + 1) % rounds.length; [rounds[i], rounds[j]] = [rounds[j], rounds[i]]; }
+  r = 0; score = 0; $("score").textContent = "⭐ 0"; $("stars").textContent = ""; treeReset();
+  $("start").classList.add("hidden"); $("end").classList.add("hidden"); $("game").classList.remove("hidden"); placeTree(); round();
+}
+function round() {
+  const o = rounds[r]; firstTry = true; locked = false; $("fact").textContent = ""; setPals("think");
+  $("qtext").textContent = `${r + 1} of ${rounds.length}: ${QTEXT[stage]}`;
+  const box = $("choices"); box.innerHTML = ""; box.classList.toggle("two", stage === 2);
+  if (stage === 2) {
+    [[true, "🎵", "It plays a tune"], [false, "🥁", "It adds a sound"]].forEach(([tune, em, tt]) => {
+      const b = document.createElement("button"); b.className = "choice"; b.innerHTML = `<span class="em">${em}</span><span class="tt">${tt}</span>`;
+      b.onclick = () => answer(tune === o.inst.tune, b); box.appendChild(b); });
+  } else {
+    shuffle(INST.slice()).forEach(i => { const b = document.createElement("button"); b.className = "choice"; b.innerHTML = pic(i.k) + `<span class="tt">${i.name}</span>`;
+      b.onclick = () => answer(i === o.inst, b); box.appendChild(b); });
+  }
+  setTimeout(() => play(clipFor(o)), 400);
+}
+function answer(ok, b) {
+  if (locked) return; const o = rounds[r];
+  if (!ok) { b.classList.add("wrong"); firstTry = false; setPals("think"); $("fact").textContent = "Not that one. Listen again! 👂"; play(clipFor(o)); return; }
+  locked = true; stop(); b.classList.add("right"); setPals("cheer"); celebrate(b, firstTry);
+  if (firstTry) { score++; $("score").textContent = "⭐ " + score; }
+  $("stars").textContent += firstTry ? "⭐" : "✓"; treeAdd(r, firstTry);
+  let wait = 3200;
+  if (stage === 1) $("fact").textContent = o.inst.fact;
+  if (stage === 2) {                        // show which instrument it was
+    b.innerHTML = pic(o.inst.k) + `<span class="tt">${o.inst.name}: ${o.inst.tune ? "it plays a tune!" : "it adds a sound!"}</span>`;
+    $("fact").textContent = o.inst.tune ? "The glockenspiel has bars like piano keys, so it can play a tune." : `The ${o.inst.name.toLowerCase()} add${o.inst.k === "sleigh" ? "" : "s"} a sound, but can't play a tune.`;
+  }
+  if (stage === 3) {                        // here is the missing instrument on its own
+    $("fact").textContent = `The ${o.inst.name.toLowerCase()} ${o.inst.k === "sleigh" ? "were" : "was"} missing! Here ${o.inst.k === "sleigh" ? "they are" : "it is"}:`;
+    setTimeout(() => { const d = play(o.inst.k + "_1"); }, 1100); wait = 1100 + Math.min(buf[o.inst.k + "_1"]?.duration || 3, 4.5) * 1000 + 700;
+  }
+  setTimeout(() => { stop(); r++; if (r < rounds.length) round(); else finish(); }, wait);
+}
+function finish() {
+  stop(); $("game").classList.add("hidden"); $("end").classList.remove("hidden"); setPals("cheer"); const n = rounds.length, gift = treeDone(); placeTree();
+  $("endT").textContent = score >= n - 1 ? "Brilliant! 🌟" : score >= n / 2 ? "Well done! 🎄" : "Good listening! 🔔";
+  $("endP").textContent = `You got ${score} of ${n} on the first try.` + (gift ? ` You decorated the tree, and there's a present under it for finishing stage ${stage}! 🎁` : " You decorated the tree!") + (gifts.length < 3 ? " Finish all three stages to get all three presents." : " You have super Christmas ears!");
+}
+$("go").onclick = async () => { await unlock(); newGame(); };
+$("more").onclick = () => { if (score >= ROUNDS[stage] - 2 && stage < 3) setStage(stage + 1); newGame(); };
+$("again").onclick = () => { if (ctx && rounds[r]) play(clipFor(rounds[r])); };
+function setStage(s) { stage = s; document.querySelectorAll("#stages button").forEach(b => b.classList.toggle("on", +b.dataset.s === s)); }
+document.querySelectorAll("#stages button").forEach(b => b.onclick = async () => { setStage(+b.dataset.s); if (!$("game").classList.contains("hidden") || !$("end").classList.contains("hidden")) { await unlock(); newGame(); } });
+document.body.dataset.ready = "1";
+</script>
+</body>
+</html>
