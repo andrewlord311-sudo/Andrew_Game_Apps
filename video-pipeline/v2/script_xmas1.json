@@ -1,0 +1,3532 @@
+{
+ "title": "Christmas special · Jingle Bells",
+ "titleAt": null,
+ "nugget": null,
+ "xmas": true,
+ "game": "Christmas music activities",
+ "gameFile": "christmas/",
+ "todayLead": null,
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "clips": [
+  {
+   "id": "only",
+   "who": "melody",
+   "text": "Just the right hand… <break time=\"0.5s\" /> the left hand comes later.",
+   "src": "../video17/only",
+   "show": "Just the right hand… the left hand comes later."
+  },
+  {
+   "id": "showr",
+   "who": "barnaby",
+   "text": "Show me your right hand.",
+   "src": "../video7/showr"
+  },
+  {
+   "id": "thumb",
+   "who": "barnaby",
+   "text": "Put your thumb… <break time=\"0.4s\" /> on Middle C.",
+   "src": "../video17/thumb",
+   "show": "Put your thumb… on Middle C."
+  },
+  {
+   "id": "num",
+   "who": "melody",
+   "text": "Each finger has a number.",
+   "src": "../video17/num"
+  },
+  {
+   "id": "c1",
+   "who": "melody",
+   "text": "One.",
+   "src": "../video5/c1",
+   "quiet": true
+  },
+  {
+   "id": "c2",
+   "who": "melody",
+   "text": "Two.",
+   "src": "../video5/c2",
+   "quiet": true
+  },
+  {
+   "id": "c3",
+   "who": "melody",
+   "text": "Three.",
+   "src": "../video5/c3",
+   "quiet": true
+  },
+  {
+   "id": "c4",
+   "who": "melody",
+   "text": "Four.",
+   "src": "../video5/c4",
+   "quiet": true
+  },
+  {
+   "id": "c5",
+   "who": "melody",
+   "text": "Five.",
+   "src": "../video1/n5"
+  },
+  {
+   "id": "notes",
+   "who": "barnaby",
+   "text": "Each finger plays a note.",
+   "src": "../video17/notes"
+  },
+  {
+   "id": "lC",
+   "who": "melody",
+   "text": "C.",
+   "src": "../video3/lC",
+   "show": "C",
+   "quiet": true
+  },
+  {
+   "id": "lD",
+   "who": "melody",
+   "text": "D.",
+   "src": "../video3/lD",
+   "show": "D",
+   "quiet": true
+  },
+  {
+   "id": "lE",
+   "who": "melody",
+   "text": "E.",
+   "src": "../video3/lE",
+   "show": "E",
+   "quiet": true
+  },
+  {
+   "id": "lF",
+   "who": "melody",
+   "text": "F.",
+   "src": "../video3/lF",
+   "show": "F",
+   "quiet": true
+  },
+  {
+   "id": "lG",
+   "who": "melody",
+   "text": "G.",
+   "src": "../video3/lG",
+   "show": "G",
+   "quiet": true
+  },
+  {
+   "id": "e3",
+   "who": "melody",
+   "text": "When your thumb is on C… <break time=\"0.4s\" /> finger three plays E.",
+   "src": "../video17/e3",
+   "show": "When your thumb is on C… finger three plays E."
+  },
+  {
+   "id": "listen1",
+   "who": "melody",
+   "text": "Listen.",
+   "src": "../video9/listen"
+  },
+  {
+   "id": "play1",
+   "who": "barnaby",
+   "text": "Play with me!",
+   "src": "../video17/play"
+  },
+  {
+   "id": "listen2",
+   "who": "melody",
+   "text": "Listen.",
+   "src": "../video9/listen"
+  },
+  {
+   "id": "play2",
+   "who": "barnaby",
+   "text": "Play with me!",
+   "src": "../video17/play"
+  },
+  {
+   "id": "qwell1",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "play3",
+   "who": "barnaby",
+   "text": "Play with me!",
+   "src": "../video17/play"
+  },
+  {
+   "id": "listen4",
+   "who": "melody",
+   "text": "Listen.",
+   "src": "../video9/listen"
+  },
+  {
+   "id": "play4",
+   "who": "barnaby",
+   "text": "Play with me!",
+   "src": "../video17/play"
+  },
+  {
+   "id": "well1",
+   "who": "barnaby",
+   "text": "Brilliant!",
+   "src": "../video1/well"
+  },
+  {
+   "id": "yourturn",
+   "who": "barnaby",
+   "text": "Your turn! <break time=\"0.4s\" /> Look and listen.",
+   "src": "../video14/yourturn14",
+   "show": "Your turn! Look and listen."
+  },
+  {
+   "id": "qwell2",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "sub",
+   "who": "melody",
+   "text": "Grown-ups, <break time=\"0.4s\" /> subscribe so you never miss a Nugget. <break time=\"0.5s\" /> New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12",
+   "show": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday."
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 1.1
+  },
+  {
+   "id": "xtitle",
+   "clips": [],
+   "lead": 0.6,
+   "gap": 0.0,
+   "tail": 11.7
+  },
+  {
+   "id": "v17only",
+   "clips": [
+    "only",
+    "showr"
+   ],
+   "lead": 0.5,
+   "gap": 0.8,
+   "tail": 2.6
+  },
+  {
+   "id": "v17thumb",
+   "clips": [
+    "thumb"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v17nums",
+   "clips": [
+    "num",
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5"
+   ],
+   "lead": 0.5,
+   "gap": 0.75,
+   "tail": 3.0
+  },
+  {
+   "id": "v17notes",
+   "clips": [
+    "notes",
+    "lC",
+    "lD",
+    "lE",
+    "lF",
+    "lG"
+   ],
+   "lead": 0.5,
+   "gap": 0.75,
+   "tail": 2.6
+  },
+  {
+   "id": "v17e",
+   "clips": [
+    "e3"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "xs1a",
+   "clips": [
+    "listen1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 14.299999999999999
+  },
+  {
+   "id": "xs1b",
+   "clips": [
+    "play1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 17.3
+  },
+  {
+   "id": "xs2a",
+   "clips": [
+    "listen2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 14.299999999999999
+  },
+  {
+   "id": "xs2b",
+   "clips": [
+    "play2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 17.3
+  },
+  {
+   "id": "xpraise1",
+   "clips": [
+    "qwell1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "xs3",
+   "clips": [
+    "play3"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 17.3
+  },
+  {
+   "id": "xs4a",
+   "clips": [
+    "listen4"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 14.299999999999999
+  },
+  {
+   "id": "xs4b",
+   "clips": [
+    "play4"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 17.3
+  },
+  {
+   "id": "xpraise2",
+   "clips": [
+    "well1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "xsall",
+   "clips": [
+    "yourturn"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 43.30000000000002
+  },
+  {
+   "id": "xpraise3",
+   "clips": [
+    "qwell2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.2
+  },
+  {
+   "id": "xout",
+   "clips": [
+    "sub",
+    "bye"
+   ],
+   "lead": 2.6,
+   "gap": 0.6,
+   "tail": 3.6
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "opener",
+   "from": "end",
+   "off": 2.2,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xtitle",
+   "syl": "Jin-",
+   "fing": 3,
+   "ln": 1,
+   "ix": 0,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "opener",
+   "from": "end",
+   "off": 2.8,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xtitle",
+   "syl": "gle",
+   "fing": 3,
+   "ln": 1,
+   "ix": 1,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "opener",
+   "from": "end",
+   "off": 3.4,
+   "vol": 0.5,
+   "dur": 1.55,
+   "sc": "xtitle",
+   "syl": "bells,",
+   "fing": 3,
+   "ln": 1,
+   "ix": 2,
+   "len": 2,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "opener",
+   "from": "end",
+   "off": 4.6,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xtitle",
+   "syl": "jin-",
+   "fing": 3,
+   "ln": 1,
+   "ix": 3,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "opener",
+   "from": "end",
+   "off": 5.2,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xtitle",
+   "syl": "gle",
+   "fing": 3,
+   "ln": 1,
+   "ix": 4,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "opener",
+   "from": "end",
+   "off": 5.8,
+   "vol": 0.5,
+   "dur": 1.55,
+   "sc": "xtitle",
+   "syl": "bells,",
+   "fing": 3,
+   "ln": 1,
+   "ix": 5,
+   "len": 2,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "opener",
+   "from": "end",
+   "off": 7.0,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xtitle",
+   "syl": "jin-",
+   "fing": 3,
+   "ln": 1,
+   "ix": 6,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "opener",
+   "from": "end",
+   "off": 7.6,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xtitle",
+   "syl": "gle",
+   "fing": 5,
+   "ln": 1,
+   "ix": 7,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "opener",
+   "from": "end",
+   "off": 8.2,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xtitle",
+   "syl": "all",
+   "fing": 1,
+   "ln": 1,
+   "ix": 8,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "opener",
+   "from": "end",
+   "off": 8.8,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xtitle",
+   "syl": "the",
+   "fing": 2,
+   "ln": 1,
+   "ix": 9,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "opener",
+   "from": "end",
+   "off": 9.4,
+   "vol": 0.5,
+   "dur": 2.75,
+   "sc": "xtitle",
+   "syl": "way!",
+   "fing": 3,
+   "ln": 1,
+   "ix": 10,
+   "len": 4,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "lC",
+   "off": -0.05,
+   "vol": 0.45,
+   "dur": 1.0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "lD",
+   "off": -0.05,
+   "vol": 0.45,
+   "dur": 1.0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "lE",
+   "off": -0.05,
+   "vol": 0.45,
+   "dur": 1.0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "lF",
+   "off": -0.05,
+   "vol": 0.45,
+   "dur": 1.0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "lG",
+   "off": -0.05,
+   "vol": 0.45,
+   "dur": 1.0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen1",
+   "from": "end",
+   "off": 0.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1a",
+   "syl": "Jin-",
+   "fing": 3,
+   "ln": 1,
+   "ix": 0,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen1",
+   "from": "end",
+   "off": 1.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1a",
+   "syl": "gle",
+   "fing": 3,
+   "ln": 1,
+   "ix": 1,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen1",
+   "from": "end",
+   "off": 2.2,
+   "vol": 0.5,
+   "dur": 1.85,
+   "sc": "xs1a",
+   "syl": "bells,",
+   "fing": 3,
+   "ln": 1,
+   "ix": 2,
+   "len": 2,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen1",
+   "from": "end",
+   "off": 3.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1a",
+   "syl": "jin-",
+   "fing": 3,
+   "ln": 1,
+   "ix": 3,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen1",
+   "from": "end",
+   "off": 4.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1a",
+   "syl": "gle",
+   "fing": 3,
+   "ln": 1,
+   "ix": 4,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen1",
+   "from": "end",
+   "off": 5.2,
+   "vol": 0.5,
+   "dur": 1.85,
+   "sc": "xs1a",
+   "syl": "bells,",
+   "fing": 3,
+   "ln": 1,
+   "ix": 5,
+   "len": 2,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen1",
+   "from": "end",
+   "off": 6.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1a",
+   "syl": "jin-",
+   "fing": 3,
+   "ln": 1,
+   "ix": 6,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "listen1",
+   "from": "end",
+   "off": 7.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1a",
+   "syl": "gle",
+   "fing": 5,
+   "ln": 1,
+   "ix": 7,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "listen1",
+   "from": "end",
+   "off": 8.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1a",
+   "syl": "all",
+   "fing": 1,
+   "ln": 1,
+   "ix": 8,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "listen1",
+   "from": "end",
+   "off": 8.95,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1a",
+   "syl": "the",
+   "fing": 2,
+   "ln": 1,
+   "ix": 9,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen1",
+   "from": "end",
+   "off": 9.7,
+   "vol": 0.5,
+   "dur": 3.35,
+   "sc": "xs1a",
+   "syl": "way!",
+   "fing": 3,
+   "ln": 1,
+   "ix": 10,
+   "len": 4,
+   "beat": 0.75
+  },
+  {
+   "kind": "tick",
+   "clip": "play1",
+   "from": "end",
+   "off": 0.7,
+   "sc": "xs1b",
+   "ci": 1
+  },
+  {
+   "kind": "tick",
+   "clip": "play1",
+   "from": "end",
+   "off": 1.45,
+   "sc": "xs1b",
+   "ci": 2
+  },
+  {
+   "kind": "tick",
+   "clip": "play1",
+   "from": "end",
+   "off": 2.2,
+   "sc": "xs1b",
+   "ci": 3
+  },
+  {
+   "kind": "tick",
+   "clip": "play1",
+   "from": "end",
+   "off": 2.95,
+   "sc": "xs1b",
+   "ci": 4
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play1",
+   "from": "end",
+   "off": 3.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1b",
+   "syl": "Jin-",
+   "fing": 3,
+   "ln": 1,
+   "ix": 0,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play1",
+   "from": "end",
+   "off": 4.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1b",
+   "syl": "gle",
+   "fing": 3,
+   "ln": 1,
+   "ix": 1,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play1",
+   "from": "end",
+   "off": 5.2,
+   "vol": 0.5,
+   "dur": 1.85,
+   "sc": "xs1b",
+   "syl": "bells,",
+   "fing": 3,
+   "ln": 1,
+   "ix": 2,
+   "len": 2,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play1",
+   "from": "end",
+   "off": 6.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1b",
+   "syl": "jin-",
+   "fing": 3,
+   "ln": 1,
+   "ix": 3,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play1",
+   "from": "end",
+   "off": 7.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1b",
+   "syl": "gle",
+   "fing": 3,
+   "ln": 1,
+   "ix": 4,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play1",
+   "from": "end",
+   "off": 8.2,
+   "vol": 0.5,
+   "dur": 1.85,
+   "sc": "xs1b",
+   "syl": "bells,",
+   "fing": 3,
+   "ln": 1,
+   "ix": 5,
+   "len": 2,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play1",
+   "from": "end",
+   "off": 9.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1b",
+   "syl": "jin-",
+   "fing": 3,
+   "ln": 1,
+   "ix": 6,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "play1",
+   "from": "end",
+   "off": 10.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1b",
+   "syl": "gle",
+   "fing": 5,
+   "ln": 1,
+   "ix": 7,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "play1",
+   "from": "end",
+   "off": 11.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1b",
+   "syl": "all",
+   "fing": 1,
+   "ln": 1,
+   "ix": 8,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "play1",
+   "from": "end",
+   "off": 11.95,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs1b",
+   "syl": "the",
+   "fing": 2,
+   "ln": 1,
+   "ix": 9,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play1",
+   "from": "end",
+   "off": 12.7,
+   "vol": 0.5,
+   "dur": 3.35,
+   "sc": "xs1b",
+   "syl": "way!",
+   "fing": 3,
+   "ln": 1,
+   "ix": 10,
+   "len": 4,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 0.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2a",
+   "syl": "Oh,",
+   "fing": 4,
+   "ln": 2,
+   "ix": 0,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 1.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2a",
+   "syl": "what",
+   "fing": 4,
+   "ln": 2,
+   "ix": 1,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 2.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2a",
+   "syl": "fun",
+   "fing": 4,
+   "ln": 2,
+   "ix": 2,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 2.95,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2a",
+   "syl": "it",
+   "fing": 4,
+   "ln": 2,
+   "ix": 3,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 3.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2a",
+   "syl": "is",
+   "fing": 4,
+   "ln": 2,
+   "ix": 4,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 4.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2a",
+   "syl": "to",
+   "fing": 3,
+   "ln": 2,
+   "ix": 5,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 5.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2a",
+   "syl": "ride",
+   "fing": 3,
+   "ln": 2,
+   "ix": 6,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 5.95,
+   "vol": 0.5,
+   "dur": 0.725,
+   "sc": "xs2a",
+   "syl": "in",
+   "fing": 3,
+   "ln": 2,
+   "ix": 7,
+   "len": 0.5,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 6.325,
+   "vol": 0.5,
+   "dur": 0.725,
+   "sc": "xs2a",
+   "syl": "a",
+   "fing": 3,
+   "ln": 2,
+   "ix": 8,
+   "len": 0.5,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 6.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2a",
+   "syl": "one-",
+   "fing": 3,
+   "ln": 2,
+   "ix": 9,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 7.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2a",
+   "syl": "horse",
+   "fing": 2,
+   "ln": 2,
+   "ix": 10,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 8.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2a",
+   "syl": "o-",
+   "fing": 2,
+   "ln": 2,
+   "ix": 11,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 8.95,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2a",
+   "syl": "pen",
+   "fing": 3,
+   "ln": 2,
+   "ix": 12,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 9.7,
+   "vol": 0.5,
+   "dur": 1.85,
+   "sc": "xs2a",
+   "syl": "sleigh,",
+   "fing": 2,
+   "ln": 2,
+   "ix": 13,
+   "len": 2,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "listen2",
+   "from": "end",
+   "off": 11.2,
+   "vol": 0.5,
+   "dur": 1.85,
+   "sc": "xs2a",
+   "syl": "hey!",
+   "fing": 5,
+   "ln": 2,
+   "ix": 14,
+   "len": 2,
+   "beat": 0.75
+  },
+  {
+   "kind": "tick",
+   "clip": "play2",
+   "from": "end",
+   "off": 0.7,
+   "sc": "xs2b",
+   "ci": 1
+  },
+  {
+   "kind": "tick",
+   "clip": "play2",
+   "from": "end",
+   "off": 1.45,
+   "sc": "xs2b",
+   "ci": 2
+  },
+  {
+   "kind": "tick",
+   "clip": "play2",
+   "from": "end",
+   "off": 2.2,
+   "sc": "xs2b",
+   "ci": 3
+  },
+  {
+   "kind": "tick",
+   "clip": "play2",
+   "from": "end",
+   "off": 2.95,
+   "sc": "xs2b",
+   "ci": 4
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 3.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2b",
+   "syl": "Oh,",
+   "fing": 4,
+   "ln": 2,
+   "ix": 0,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 4.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2b",
+   "syl": "what",
+   "fing": 4,
+   "ln": 2,
+   "ix": 1,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 5.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2b",
+   "syl": "fun",
+   "fing": 4,
+   "ln": 2,
+   "ix": 2,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 5.95,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2b",
+   "syl": "it",
+   "fing": 4,
+   "ln": 2,
+   "ix": 3,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 6.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2b",
+   "syl": "is",
+   "fing": 4,
+   "ln": 2,
+   "ix": 4,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 7.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2b",
+   "syl": "to",
+   "fing": 3,
+   "ln": 2,
+   "ix": 5,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 8.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2b",
+   "syl": "ride",
+   "fing": 3,
+   "ln": 2,
+   "ix": 6,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 8.95,
+   "vol": 0.5,
+   "dur": 0.725,
+   "sc": "xs2b",
+   "syl": "in",
+   "fing": 3,
+   "ln": 2,
+   "ix": 7,
+   "len": 0.5,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 9.325,
+   "vol": 0.5,
+   "dur": 0.725,
+   "sc": "xs2b",
+   "syl": "a",
+   "fing": 3,
+   "ln": 2,
+   "ix": 8,
+   "len": 0.5,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 9.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2b",
+   "syl": "one-",
+   "fing": 3,
+   "ln": 2,
+   "ix": 9,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 10.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2b",
+   "syl": "horse",
+   "fing": 2,
+   "ln": 2,
+   "ix": 10,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 11.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2b",
+   "syl": "o-",
+   "fing": 2,
+   "ln": 2,
+   "ix": 11,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 11.95,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs2b",
+   "syl": "pen",
+   "fing": 3,
+   "ln": 2,
+   "ix": 12,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 12.7,
+   "vol": 0.5,
+   "dur": 1.85,
+   "sc": "xs2b",
+   "syl": "sleigh,",
+   "fing": 2,
+   "ln": 2,
+   "ix": 13,
+   "len": 2,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "play2",
+   "from": "end",
+   "off": 14.2,
+   "vol": 0.5,
+   "dur": 1.85,
+   "sc": "xs2b",
+   "syl": "hey!",
+   "fing": 5,
+   "ln": 2,
+   "ix": 14,
+   "len": 2,
+   "beat": 0.75
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell1",
+   "off": -0.1
+  },
+  {
+   "kind": "tick",
+   "clip": "play3",
+   "from": "end",
+   "off": 0.7,
+   "sc": "xs3",
+   "ci": 1
+  },
+  {
+   "kind": "tick",
+   "clip": "play3",
+   "from": "end",
+   "off": 1.45,
+   "sc": "xs3",
+   "ci": 2
+  },
+  {
+   "kind": "tick",
+   "clip": "play3",
+   "from": "end",
+   "off": 2.2,
+   "sc": "xs3",
+   "ci": 3
+  },
+  {
+   "kind": "tick",
+   "clip": "play3",
+   "from": "end",
+   "off": 2.95,
+   "sc": "xs3",
+   "ci": 4
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play3",
+   "from": "end",
+   "off": 3.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs3",
+   "syl": "Jin-",
+   "fing": 3,
+   "ln": 3,
+   "ix": 0,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play3",
+   "from": "end",
+   "off": 4.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs3",
+   "syl": "gle",
+   "fing": 3,
+   "ln": 3,
+   "ix": 1,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play3",
+   "from": "end",
+   "off": 5.2,
+   "vol": 0.5,
+   "dur": 1.85,
+   "sc": "xs3",
+   "syl": "bells,",
+   "fing": 3,
+   "ln": 3,
+   "ix": 2,
+   "len": 2,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play3",
+   "from": "end",
+   "off": 6.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs3",
+   "syl": "jin-",
+   "fing": 3,
+   "ln": 3,
+   "ix": 3,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play3",
+   "from": "end",
+   "off": 7.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs3",
+   "syl": "gle",
+   "fing": 3,
+   "ln": 3,
+   "ix": 4,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play3",
+   "from": "end",
+   "off": 8.2,
+   "vol": 0.5,
+   "dur": 1.85,
+   "sc": "xs3",
+   "syl": "bells,",
+   "fing": 3,
+   "ln": 3,
+   "ix": 5,
+   "len": 2,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play3",
+   "from": "end",
+   "off": 9.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs3",
+   "syl": "jin-",
+   "fing": 3,
+   "ln": 3,
+   "ix": 6,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "play3",
+   "from": "end",
+   "off": 10.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs3",
+   "syl": "gle",
+   "fing": 5,
+   "ln": 3,
+   "ix": 7,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "play3",
+   "from": "end",
+   "off": 11.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs3",
+   "syl": "all",
+   "fing": 1,
+   "ln": 3,
+   "ix": 8,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "play3",
+   "from": "end",
+   "off": 11.95,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs3",
+   "syl": "the",
+   "fing": 2,
+   "ln": 3,
+   "ix": 9,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play3",
+   "from": "end",
+   "off": 12.7,
+   "vol": 0.5,
+   "dur": 3.35,
+   "sc": "xs3",
+   "syl": "way!",
+   "fing": 3,
+   "ln": 3,
+   "ix": 10,
+   "len": 4,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 0.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4a",
+   "syl": "Oh,",
+   "fing": 4,
+   "ln": 4,
+   "ix": 0,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 1.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4a",
+   "syl": "what",
+   "fing": 4,
+   "ln": 4,
+   "ix": 1,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 2.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4a",
+   "syl": "fun",
+   "fing": 4,
+   "ln": 4,
+   "ix": 2,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 2.95,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4a",
+   "syl": "it",
+   "fing": 4,
+   "ln": 4,
+   "ix": 3,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 3.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4a",
+   "syl": "is",
+   "fing": 4,
+   "ln": 4,
+   "ix": 4,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 4.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4a",
+   "syl": "to",
+   "fing": 3,
+   "ln": 4,
+   "ix": 5,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 5.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4a",
+   "syl": "ride",
+   "fing": 3,
+   "ln": 4,
+   "ix": 6,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 5.95,
+   "vol": 0.5,
+   "dur": 0.725,
+   "sc": "xs4a",
+   "syl": "in",
+   "fing": 3,
+   "ln": 4,
+   "ix": 7,
+   "len": 0.5,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 6.325,
+   "vol": 0.5,
+   "dur": 0.725,
+   "sc": "xs4a",
+   "syl": "a",
+   "fing": 3,
+   "ln": 4,
+   "ix": 8,
+   "len": 0.5,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 6.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4a",
+   "syl": "one-",
+   "fing": 5,
+   "ln": 4,
+   "ix": 9,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 7.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4a",
+   "syl": "horse",
+   "fing": 5,
+   "ln": 4,
+   "ix": 10,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 8.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4a",
+   "syl": "o-",
+   "fing": 4,
+   "ln": 4,
+   "ix": 11,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 8.95,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4a",
+   "syl": "pen",
+   "fing": 2,
+   "ln": 4,
+   "ix": 12,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "listen4",
+   "from": "end",
+   "off": 9.7,
+   "vol": 0.5,
+   "dur": 3.35,
+   "sc": "xs4a",
+   "syl": "sleigh!",
+   "fing": 1,
+   "ln": 4,
+   "ix": 13,
+   "len": 4,
+   "beat": 0.75
+  },
+  {
+   "kind": "tick",
+   "clip": "play4",
+   "from": "end",
+   "off": 0.7,
+   "sc": "xs4b",
+   "ci": 1
+  },
+  {
+   "kind": "tick",
+   "clip": "play4",
+   "from": "end",
+   "off": 1.45,
+   "sc": "xs4b",
+   "ci": 2
+  },
+  {
+   "kind": "tick",
+   "clip": "play4",
+   "from": "end",
+   "off": 2.2,
+   "sc": "xs4b",
+   "ci": 3
+  },
+  {
+   "kind": "tick",
+   "clip": "play4",
+   "from": "end",
+   "off": 2.95,
+   "sc": "xs4b",
+   "ci": 4
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 3.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4b",
+   "syl": "Oh,",
+   "fing": 4,
+   "ln": 4,
+   "ix": 0,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 4.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4b",
+   "syl": "what",
+   "fing": 4,
+   "ln": 4,
+   "ix": 1,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 5.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4b",
+   "syl": "fun",
+   "fing": 4,
+   "ln": 4,
+   "ix": 2,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 5.95,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4b",
+   "syl": "it",
+   "fing": 4,
+   "ln": 4,
+   "ix": 3,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 6.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4b",
+   "syl": "is",
+   "fing": 4,
+   "ln": 4,
+   "ix": 4,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 7.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4b",
+   "syl": "to",
+   "fing": 3,
+   "ln": 4,
+   "ix": 5,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 8.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4b",
+   "syl": "ride",
+   "fing": 3,
+   "ln": 4,
+   "ix": 6,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 8.95,
+   "vol": 0.5,
+   "dur": 0.725,
+   "sc": "xs4b",
+   "syl": "in",
+   "fing": 3,
+   "ln": 4,
+   "ix": 7,
+   "len": 0.5,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 9.325,
+   "vol": 0.5,
+   "dur": 0.725,
+   "sc": "xs4b",
+   "syl": "a",
+   "fing": 3,
+   "ln": 4,
+   "ix": 8,
+   "len": 0.5,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 9.7,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4b",
+   "syl": "one-",
+   "fing": 5,
+   "ln": 4,
+   "ix": 9,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 10.45,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4b",
+   "syl": "horse",
+   "fing": 5,
+   "ln": 4,
+   "ix": 10,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 11.2,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4b",
+   "syl": "o-",
+   "fing": 4,
+   "ln": 4,
+   "ix": 11,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 11.95,
+   "vol": 0.5,
+   "dur": 1.1,
+   "sc": "xs4b",
+   "syl": "pen",
+   "fing": 2,
+   "ln": 4,
+   "ix": 12,
+   "len": 1,
+   "beat": 0.75
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "play4",
+   "from": "end",
+   "off": 12.7,
+   "vol": 0.5,
+   "dur": 3.35,
+   "sc": "xs4b",
+   "syl": "sleigh!",
+   "fing": 1,
+   "ln": 4,
+   "ix": 13,
+   "len": 4,
+   "beat": 0.75
+  },
+  {
+   "kind": "sparkle",
+   "clip": "well1",
+   "off": -0.1
+  },
+  {
+   "kind": "tick",
+   "clip": "yourturn",
+   "from": "end",
+   "off": 0.7,
+   "sc": "xsall",
+   "ci": 1
+  },
+  {
+   "kind": "tick",
+   "clip": "yourturn",
+   "from": "end",
+   "off": 1.3,
+   "sc": "xsall",
+   "ci": 2
+  },
+  {
+   "kind": "tick",
+   "clip": "yourturn",
+   "from": "end",
+   "off": 1.9,
+   "sc": "xsall",
+   "ci": 3
+  },
+  {
+   "kind": "tick",
+   "clip": "yourturn",
+   "from": "end",
+   "off": 2.5,
+   "sc": "xsall",
+   "ci": 4
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 3.1,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "Jin-",
+   "fing": 3,
+   "ln": 1,
+   "ix": 0,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 3.7,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "gle",
+   "fing": 3,
+   "ln": 1,
+   "ix": 1,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 4.3,
+   "vol": 0.5,
+   "dur": 1.55,
+   "sc": "xsall",
+   "syl": "bells,",
+   "fing": 3,
+   "ln": 1,
+   "ix": 2,
+   "len": 2,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 5.5,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "jin-",
+   "fing": 3,
+   "ln": 1,
+   "ix": 3,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 6.1,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "gle",
+   "fing": 3,
+   "ln": 1,
+   "ix": 4,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 6.7,
+   "vol": 0.5,
+   "dur": 1.55,
+   "sc": "xsall",
+   "syl": "bells,",
+   "fing": 3,
+   "ln": 1,
+   "ix": 5,
+   "len": 2,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 7.9,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "jin-",
+   "fing": 3,
+   "ln": 1,
+   "ix": 6,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 8.5,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "gle",
+   "fing": 5,
+   "ln": 1,
+   "ix": 7,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 9.1,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "all",
+   "fing": 1,
+   "ln": 1,
+   "ix": 8,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 9.7,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "the",
+   "fing": 2,
+   "ln": 1,
+   "ix": 9,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 10.3,
+   "vol": 0.5,
+   "dur": 2.75,
+   "sc": "xsall",
+   "syl": "way!",
+   "fing": 3,
+   "ln": 1,
+   "ix": 10,
+   "len": 4,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 12.7,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "Oh,",
+   "fing": 4,
+   "ln": 2,
+   "ix": 0,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 13.3,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "what",
+   "fing": 4,
+   "ln": 2,
+   "ix": 1,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 13.9,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "fun",
+   "fing": 4,
+   "ln": 2,
+   "ix": 2,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 14.5,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "it",
+   "fing": 4,
+   "ln": 2,
+   "ix": 3,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 15.1,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "is",
+   "fing": 4,
+   "ln": 2,
+   "ix": 4,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 15.7,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "to",
+   "fing": 3,
+   "ln": 2,
+   "ix": 5,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 16.3,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "ride",
+   "fing": 3,
+   "ln": 2,
+   "ix": 6,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 16.9,
+   "vol": 0.5,
+   "dur": 0.65,
+   "sc": "xsall",
+   "syl": "in",
+   "fing": 3,
+   "ln": 2,
+   "ix": 7,
+   "len": 0.5,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 17.2,
+   "vol": 0.5,
+   "dur": 0.65,
+   "sc": "xsall",
+   "syl": "a",
+   "fing": 3,
+   "ln": 2,
+   "ix": 8,
+   "len": 0.5,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 17.5,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "one-",
+   "fing": 3,
+   "ln": 2,
+   "ix": 9,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 18.1,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "horse",
+   "fing": 2,
+   "ln": 2,
+   "ix": 10,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 18.7,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "o-",
+   "fing": 2,
+   "ln": 2,
+   "ix": 11,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 19.3,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "pen",
+   "fing": 3,
+   "ln": 2,
+   "ix": 12,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 19.9,
+   "vol": 0.5,
+   "dur": 1.55,
+   "sc": "xsall",
+   "syl": "sleigh,",
+   "fing": 2,
+   "ln": 2,
+   "ix": 13,
+   "len": 2,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 21.1,
+   "vol": 0.5,
+   "dur": 1.55,
+   "sc": "xsall",
+   "syl": "hey!",
+   "fing": 5,
+   "ln": 2,
+   "ix": 14,
+   "len": 2,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 22.3,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "Jin-",
+   "fing": 3,
+   "ln": 3,
+   "ix": 0,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 22.9,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "gle",
+   "fing": 3,
+   "ln": 3,
+   "ix": 1,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 23.5,
+   "vol": 0.5,
+   "dur": 1.55,
+   "sc": "xsall",
+   "syl": "bells,",
+   "fing": 3,
+   "ln": 3,
+   "ix": 2,
+   "len": 2,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 24.7,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "jin-",
+   "fing": 3,
+   "ln": 3,
+   "ix": 3,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 25.3,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "gle",
+   "fing": 3,
+   "ln": 3,
+   "ix": 4,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 25.9,
+   "vol": 0.5,
+   "dur": 1.55,
+   "sc": "xsall",
+   "syl": "bells,",
+   "fing": 3,
+   "ln": 3,
+   "ix": 5,
+   "len": 2,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 27.1,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "jin-",
+   "fing": 3,
+   "ln": 3,
+   "ix": 6,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 27.7,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "gle",
+   "fing": 5,
+   "ln": 3,
+   "ix": 7,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 28.3,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "all",
+   "fing": 1,
+   "ln": 3,
+   "ix": 8,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 28.9,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "the",
+   "fing": 2,
+   "ln": 3,
+   "ix": 9,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 29.5,
+   "vol": 0.5,
+   "dur": 2.75,
+   "sc": "xsall",
+   "syl": "way!",
+   "fing": 3,
+   "ln": 3,
+   "ix": 10,
+   "len": 4,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 31.9,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "Oh,",
+   "fing": 4,
+   "ln": 4,
+   "ix": 0,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 32.5,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "what",
+   "fing": 4,
+   "ln": 4,
+   "ix": 1,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 33.1,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "fun",
+   "fing": 4,
+   "ln": 4,
+   "ix": 2,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 33.7,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "it",
+   "fing": 4,
+   "ln": 4,
+   "ix": 3,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 34.3,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "is",
+   "fing": 4,
+   "ln": 4,
+   "ix": 4,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 34.9,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "to",
+   "fing": 3,
+   "ln": 4,
+   "ix": 5,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 35.5,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "ride",
+   "fing": 3,
+   "ln": 4,
+   "ix": 6,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 36.1,
+   "vol": 0.5,
+   "dur": 0.65,
+   "sc": "xsall",
+   "syl": "in",
+   "fing": 3,
+   "ln": 4,
+   "ix": 7,
+   "len": 0.5,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 36.4,
+   "vol": 0.5,
+   "dur": 0.65,
+   "sc": "xsall",
+   "syl": "a",
+   "fing": 3,
+   "ln": 4,
+   "ix": 8,
+   "len": 0.5,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 36.7,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "one-",
+   "fing": 5,
+   "ln": 4,
+   "ix": 9,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 37.3,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "horse",
+   "fing": 5,
+   "ln": 4,
+   "ix": 10,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 37.9,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "o-",
+   "fing": 4,
+   "ln": 4,
+   "ix": 11,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 38.5,
+   "vol": 0.5,
+   "dur": 0.95,
+   "sc": "xsall",
+   "syl": "pen",
+   "fing": 2,
+   "ln": 4,
+   "ix": 12,
+   "len": 1,
+   "beat": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "yourturn",
+   "from": "end",
+   "off": 39.1,
+   "vol": 0.5,
+   "dur": 2.75,
+   "sc": "xsall",
+   "syl": "sleigh!",
+   "fing": 1,
+   "ln": 4,
+   "ix": 13,
+   "len": 4,
+   "beat": 0.6
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell2",
+   "off": -0.1
+  }
+ ]
+}
