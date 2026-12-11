@@ -1,0 +1,111 @@
+<!doctype html><meta charset=utf-8><title>Quiz short</title>
+<style>
+@font-face{font-family:F;src:url(../../../music/fonts/fredoka-one.woff2)}
+@font-face{font-family:NM;src:url(../../../music/fonts/noto-music.woff2)}
+*{box-sizing:border-box}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:F,sans-serif;color:#1f1b3a;position:relative;background:radial-gradient(ellipse at 50% 38%,#fff3c4 0%,#d9eef7 55%,#bfe3f5 100%)}
+.abs{position:absolute}
+#badge{left:50%;top:92px;transform:translateX(-50%);background:#e8590c;color:#fff;font-size:54px;border-radius:60px;padding:12px 46px;box-shadow:0 8px 0 rgba(31,27,58,.2);white-space:nowrap}
+#q{left:50px;right:50px;top:230px;text-align:center;font-size:88px;line-height:1.12}
+#q b{color:#e8590c}
+#sub{left:50px;right:50px;top:520px;text-align:center;font-size:44px;opacity:.7}
+#stage{left:0;top:600px;width:1080px;height:780px}
+#chips{left:0;right:0;top:1330px;text-align:center;font-size:62px}
+#chips span{display:inline-block;background:#fff;border-radius:46px;padding:12px 42px;margin:0 14px;box-shadow:0 7px 0 rgba(31,27,58,.2);transition:none}
+#cnt{left:50%;top:1480px;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:#4f46e5;color:#fff;font-size:150px;line-height:226px;text-align:center;box-shadow:0 10px 0 rgba(31,27,58,.25)}
+#ans{left:60px;right:60px;top:1390px;text-align:center;font-size:110px;color:#16a34a;line-height:1.1}
+#why{left:110px;right:110px;top:1520px;text-align:center;font-size:48px;line-height:1.2}
+#nudge{left:0;right:0;top:760px;text-align:center}
+#nudge .a{display:inline-block;background:#e8590c;color:#fff;font-size:84px;border-radius:70px;padding:26px 70px;box-shadow:0 8px 0 rgba(31,27,58,.2)}
+#nudge .b{margin-top:40px;font-size:50px;line-height:1.3;opacity:.9}
+.host{width:260px;height:260px}
+#mel{left:20px;top:1630px}#bar{right:20px;top:1630px}
+</style>
+<div id=badge class=abs>⚡ QUICK QUIZ</div><div id=q class=abs></div><div id=sub class=abs></div>
+<div id=stage class=abs></div><div id=chips class=abs></div><div id=cnt class=abs></div><div id=ans class=abs></div><div id=why class=abs></div><div id=nudge class=abs></div>
+<div id=mel class="abs host"></div><div id=bar class="abs host"></div>
+<script src="../../../music/mascots.js"></script>
+<script>
+const Q=new URLSearchParams(location.search).get('q'), $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), prog=(t,t0,d)=>clamp((t-t0)/d), lerp=(a,b,p)=>a+(b-a)*p;
+const easeBack=p=>{const c=1.70158;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+const NS='http://www.w3.org/2000/svg', INK='#241f3d', GREEN='#16a34a', IND='#4f46e5';
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+let T=null, S={}, R={};
+const COPY={
+ q22:{q:'Which <b>line</b> does the<br>curly clef <b>curl round</b>?',sub:'Grown-ups, no peeking!',chips:['Line 1','Line 2','Line 4'],ans:'Line 2: G!',why:'The clef curls round G'},
+ q23:{q:'Is this bar <b>full</b>?<br>Beware the squiggle!',sub:'Count the beats…',chips:['Yes','No'],ans:'Yes: it is full!',why:'A rest is a quiet beat,<br>but we still count it'},
+ q24:{q:'How many <b>Cs</b> are on<br>a whole piano?',sub:'Think… then look closely!',chips:['5','8','12'],ans:'Eight!',why:'Every C sounds the same,<br>just higher or lower'}
+};
+function build(){
+  const C=COPY[Q]; $('q').innerHTML=C.q; $('sub').textContent=C.sub;
+  $('chips').innerHTML=C.chips.map(c=>'<span>'+c+'</span>').join(''); $('ans').textContent=C.ans; $('why').innerHTML=C.why;
+  $('nudge').innerHTML='<div class=a>🎮 Play the free game!</div><div class=b>'+T.gameName+'<br>melodyandbarnaby.com/'+T.game+'</div>';
+  const st=$('stage'); const svg=el('svg',{width:1080,height:780,viewBox:'0 0 1080 780'},st); S.svg=svg;
+  if(Q==='q22'){
+    const x0=160,x1=880,y4=560,gap=96; S.lines=[0,1,2,3,4].map(i=>{const y=y4-i*gap;return {y,l:el('line',{x1:x0,x2:x1,y1:y,y2:y,stroke:INK,'stroke-width':6,'stroke-linecap':'round'},svg)}});
+    const cl=el('text',{x:x0+14,y:y4,'font-family':'NM','font-size':gap*4,fill:INK},svg); cl.textContent='\u{1D11E}';
+    S.nums=[0,1,2,3,4].map(i=>{const g=el('g',{},svg);el('circle',{cx:960,cy:y4-i*gap,r:34,fill:'#fff',stroke:INK,'stroke-width':4},g);const t=el('text',{x:960,y:y4-i*gap+17,'text-anchor':'middle','font-family':'F','font-size':48,fill:INK},g);t.textContent=i+1;return g});
+    S.glow=el('line',{x1:x0,x2:x1,y1:y4-gap,y2:y4-gap,stroke:GREEN,'stroke-width':16,'stroke-linecap':'round',opacity:0},svg);
+    S.gl=el('text',{x:x1+20,y:y4-gap+20,'font-family':'F','font-size':96,fill:GREEN,opacity:0},svg); S.gl.textContent='';
+    S.Gb=el('text',{x:600,y:y4-gap-26,'font-family':'F','font-size':110,fill:GREEN,opacity:0,'text-anchor':'middle'},svg); S.Gb.textContent='G';
+  }
+  if(Q==='q23'){
+    const x0=90,x1=990,y4=470,gap=70;
+    [0,1,2,3,4].forEach(i=>el('line',{x1:x0,x2:x1,y1:y4-i*gap,y2:y4-i*gap,stroke:INK,'stroke-width':6,'stroke-linecap':'round'},svg));
+    el('line',{x1:x0,x2:x0,y1:y4,y2:y4-4*gap,stroke:INK,'stroke-width':6},svg);el('line',{x1:x1,x2:x1,y1:y4,y2:y4-4*gap,stroke:INK,'stroke-width':10},svg);
+    ['4','4'].forEach((s,i)=>{const t=el('text',{x:x0+80,y:y4-gap*2+(i?2*gap*0.5+30:-gap*0.5+30)-(i?0:0),'font-family':'F','font-size':140,'text-anchor':'middle',fill:INK},svg);t.textContent=s;t.setAttribute('y',i?y4-6:y4-gap*2-6)});
+    S.bx=[0,1,2,3].map(i=>300+i*185); S.items=[];
+    S.bx.forEach((cx,i)=>{const g=el('g',{},svg);
+      if(i===2){el('path',{d:`M${cx-14},${y4-3.4*gap} L${cx+16},${y4-2.6*gap} L${cx-10},${y4-1.9*gap} L${cx+14},${y4-1.25*gap} C${cx-24},${y4-1.45*gap} ${cx-22},${y4-0.7*gap} ${cx+6},${y4-0.9*gap}`,fill:'none',stroke:IND,'stroke-width':14,'stroke-linecap':'round','stroke-linejoin':'round'},g)}
+      else{const ny=y4-gap;const nh=el('ellipse',{cx,cy:ny,rx:34,ry:25,transform:`rotate(-20 ${cx} ${ny})`,fill:'#0d9488'},g);el('line',{x1:cx+31,x2:cx+31,y1:ny,y2:ny-190,stroke:INK,'stroke-width':8,'stroke-linecap':'round'},g)}
+      S.items.push(g)});
+    S.numt=S.bx.map((cx,i)=>{const t=el('text',{x:cx,y:y4+120,'text-anchor':'middle','font-family':'F','font-size':110,fill:i===2?IND:GREEN,opacity:0},svg);t.textContent=i+1;return t});
+    S.ZZ=el('text',{x:S.bx[2]+60,y:y4-4*gap-10,'font-family':'F','font-size':70,fill:IND,opacity:0},svg);S.ZZ.textContent='Zzz';
+    S.tag=el('text',{x:S.bx[2],y:y4+240,'text-anchor':'middle','font-family':'F','font-size':64,fill:IND,opacity:0},svg);S.tag.textContent='a quiet beat';
+  }
+  if(Q==='q24'){
+    const W=1000,N=52,kw=W/N,x0=40,y0=260,kh=380; S.keys=[];
+    for(let i=0;i<N;i++){const isC=(i-2)%7===0&&i>=2;const r=el('rect',{x:x0+i*kw+1,y:y0,width:kw-2,height:kh,rx:5,fill:'#fff',stroke:INK,'stroke-width':2},svg);if(isC)S.keys.push({i,r,x:x0+i*kw+kw/2})}
+    const blk=[1,0,1,1,0,1,1];let pos=[]; // black keys after A B? pattern from A0: A#, (no B#), C#, D#, (no E#), F#, G#
+    for(let i=0;i<N-1;i++){const m=(i-2+700)%7; // m: 0=C 1=D 2=E 3=F 4=G 5=A 6=B
+      if([0,1,3,4,5].includes(m)||i===0) el('rect',{x:x0+(i+1)*kw-kw*0.32,y:y0,width:kw*0.64,height:kh*0.6,rx:4,fill:INK},svg)}
+    S.cn=S.keys.map((k,j)=>{const g=el('g',{opacity:0},svg);const c=el('circle',{cx:k.x,cy:y0-60,r:34,fill:GREEN},g);const t=el('text',{x:k.x,y:y0-60+17,'text-anchor':'middle','font-family':'F','font-size':46,fill:'#fff'},g);t.textContent=j+1;return g});
+  }
+}
+function host(id,who,pose,mouth,blink){const e=$(id),k=who+pose+mouth+blink;if(e.dataset.k!==k){e.dataset.k=k;e.innerHTML=MASCOTS[who]({pose,mouth,blink,bust:false})}}
+function renderAt(t){
+  const th=T.think, rv=T.reveal[0], ex=T.explain[0], nd=T.nudge[0];
+  const inHook=t<th, thinking=t>=th&&t<rv, revealed=t>=rv, explaining=t>=ex&&t<nd, nudging=t>=nd;
+  $('badge').style.transform=`translateX(-50%) scale(${lerp(0.6,1,easeBack(prog(t,0,0.5)))})`;
+  $('q').style.opacity=prog(t,0.1,0.35); $('sub').style.opacity=String(0.7*prog(t,0.6,0.4)*(revealed?0:1));
+  $('stage').style.opacity=prog(t,0.2,0.5)*(nudging?0:1);
+  $('chips').style.display=(!revealed)?'block':'none'; $('chips').style.opacity=prog(t,T.hook[1]-0.8,0.5);
+  // countdown
+  let n=0; if(thinking){n=t>=T.count[2]?1:t>=T.count[1]?2:3}
+  $('cnt').style.display=thinking?'block':'none'; if(thinking){$('cnt').textContent=n;const a=t-T.count[3-n];$('cnt').style.transform=`scale(${1+0.25*Math.max(0,1-a*4)})`}
+  $('ans').style.display=(revealed&&!nudging)?'block':'none'; $('ans').style.transform=`scale(${lerp(0.5,1,easeBack(prog(t,rv,0.45)))})`;
+  $('why').style.display=(t>=ex&&!nudging)?'block':'none'; $('why').style.opacity=prog(t,ex,0.4);
+  $('nudge').style.display=nudging?'block':'none'; $('nudge').style.transform=`scale(${lerp(0.7,1,easeBack(prog(t,nd,0.45)))})`;
+  $('q').style.display=nudging?'none':'block'; $('sub').style.display=nudging?'none':'block';
+  // stage per quiz
+  const rp=prog(t,rv,0.5);
+  if(Q==='q22'){S.lines.forEach((o,i)=>{const hl=revealed&&i===1;o.l.setAttribute('stroke',hl?GREEN:INK);o.l.setAttribute('stroke-width',hl?14:6);o.l.setAttribute('opacity',revealed&&i!==1?0.35:1)});
+    S.glow.setAttribute('opacity',String(revealed?0.35+0.25*Math.sin(t*6):0));S.Gb.setAttribute('opacity',String(rp));
+    S.nums.forEach((g,i)=>g.setAttribute('opacity',revealed&&i!==1?0.3:1))}
+  if(Q==='q23'){S.items.forEach((g,i)=>{const c=T.cs;const p=prog(t,rv+0.3+i*0.35,0.3);const s=1+0.12*Math.sin(p*Math.PI);g.style.transformBox='fill-box';g.style.transformOrigin='50% 50%';g.style.transform=revealed?`scale(${s})`:'none'});
+    S.numt.forEach((x,i)=>x.setAttribute('opacity',String(prog(t,rv+0.3+i*0.35,0.2))));
+    S.ZZ.setAttribute('opacity',String(revealed?(0.5+0.5*Math.sin(t*4)):0));S.ZZ.setAttribute('y',String(145-((t*40)%30)));
+    S.tag.setAttribute('opacity',String(prog(t,rv+1.9,0.4)))}
+  if(Q==='q24'){S.cn.forEach((g,j)=>{const st=T.cs[j];const p=prog(t,st,0.25);g.setAttribute('opacity',String(p));g.style.transformBox='fill-box';g.style.transformOrigin='50% 100%';g.style.transform=`scale(${lerp(0.4,1,easeBack(p))})`});
+    S.keys.forEach((k,j)=>{const on=t>=T.cs[j];k.r.setAttribute('fill',on?'#86efac':'#fff')});
+  }
+  // mascots: speaker moves mouth
+  const speak=(a,b)=>t>=a&&t<=b, who=['hook','reveal','explain','nudge'].find(k=>speak(T[k][0],T[k][1]));
+  const spk=who?T.who[who]:null, m=who&&Math.floor(t*9)%2?0.8:0.15;
+  const pose=revealed?'cheer':(thinking?'think':'wave'); const bl=(Math.floor(t*0.9)%5===0&&(t*0.9)%1<0.1)?1:0;
+  host('mel','melody',spk==='melody'?(revealed?'cheer':'wave'):(thinking?'think':'idle'),spk==='melody'?m:0,bl);
+  host('bar','barnaby',spk==='barnaby'?(revealed?'cheer':'wave'):(thinking?'think':'idle'),spk==='barnaby'?m:0,bl);
+}
+fetch(`out/${Q}.timeline.json`).then(r=>r.json()).then(async j=>{T=j;await document.fonts.load('40px F');await document.fonts.load('40px NM');build();window.renderAt=renderAt;window.DURATION=T.end;window.READY=true});
+</script>
