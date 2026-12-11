@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Colour in Melody and Barnaby</title>
+<link rel="stylesheet" href="/music/fonts.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+@media print{html,body{margin:0;height:1122px;overflow:hidden}.page{zoom:.6395}}
+:root{--ink:#2b2250}
+body{margin:0;background:#fff;color:var(--ink);font:600 25px/1.4 Quicksand,sans-serif}
+.page{width:1240px;height:1754px;position:relative;overflow:hidden;padding:70px 90px}
+h1{font:400 98px/1 'Fredoka One',sans-serif;text-align:center;margin:0;text-wrap:balance;letter-spacing:-.5px}
+.sub{text-align:center;font-size:30px;margin-top:14px}
+.scene{position:absolute;left:0;right:0;top:360px;height:960px}
+.who{position:absolute;bottom:0}
+#mel{left:70px;width:540px}
+#barn{right:60px;width:600px}
+.who svg{width:100%;height:auto;overflow:visible}
+.name{position:absolute;bottom:-62px;font:400 46px 'Fredoka One',sans-serif;text-align:center}
+.stave{position:absolute;left:0;right:0;top:1262px;height:176px}
+.foot{position:absolute;left:90px;right:90px;bottom:46px;display:flex;justify-content:space-between;align-items:center;font-size:21px;color:#6a6390}
+.foot b{font-weight:700}
+.tips{position:absolute;left:90px;right:90px;top:1478px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.tips div{border:3.5px solid var(--ink);border-radius:26px;padding:14px 22px;font-size:23px;line-height:1.3}
+.tips b{display:block;font:400 30px 'Fredoka One',sans-serif;margin-bottom:2px}
+</style></head><body>
+<div class="page">
+<h1>Colour in Melody and Barnaby!</h1>
+<p class="sub">Use any colours you like. Crayons, felt tips or paints.</p>
+<div class="scene" id="scene"></div>
+<svg class="stave" id="stave" viewBox="0 0 1240 176"></svg>
+<div class="tips">
+ <div><b>Melody: find the treble clef</b>Her curly crest looks like a treble clef.</div>
+ <div><b>Barnaby: find the bass clef</b>Barnaby wears one on his tummy. Look for the two dots.</div>
+</div>
+<div class="foot"><span><b>Melody &amp; Barnaby's Music Nuggets</b> · melodyandbarnaby.com</span><span>Free to print and colour at home or in class</span></div>
+</div>
+<script src="/music/mascots.js"></script>
+<script>
+const INK="#2b2250";
+function lineArt(svgText,{stroke=1}={}){
+  const host=document.createElement("div");host.innerHTML=svgText;const root=host.firstElementChild;
+  [...root.querySelectorAll("*")].forEach(el=>{
+    if(!el.parentNode)return;
+    const f=el.getAttribute("fill"),s=el.getAttribute("stroke"),op=el.getAttribute("opacity");
+    if(el.tagName==="ellipse"&&f==="#ff7f9d"||(op&&!s&&f!=="none"&&el.tagName!=="g")||(op&&s==="none")){el.remove();return}   // cheeks, shading, highlights
+    if(s&&s!==INK&&s!=="none"){ if(el.getAttribute("fill")==="none"&&(s==="#6c6ff2")){el.setAttribute("stroke",INK)} else if(op){el.setAttribute("stroke",INK);el.setAttribute("opacity",".75")} else el.setAttribute("stroke","#fff") }
+    if(f&&f!=="none"&&f!=="#1c1535"&&f!=="#fff"&&f!==INK){ if(s===INK) el.setAttribute("fill","#fff"); else if(!s||s==="none"){ const h=f.replace("#",""),L=(parseInt(h.slice(0,2),16)*.3+parseInt(h.slice(2,4),16)*.59+parseInt(h.slice(4,6),16)*.11)/255; el.setAttribute("fill",L>.78?"#fff":INK) } }
+    if(s===INK){ el.setAttribute("stroke-width",(parseFloat(el.getAttribute("stroke-width")||2.3)*stroke).toFixed(2)) }
+  });
+  return host.innerHTML;
+}
+$=s=>document.querySelector(s);
+$("#scene").innerHTML=`<div class="who" id="mel">${lineArt(MASCOTS.melody({pose:"wave",mouth:0.15}),{stroke:1.35})}</div><div class="who" id="barn">${lineArt(MASCOTS.barnaby({pose:"waveL",mouth:0.15}),{stroke:1.35})}</div>`;
+/* floating notes to colour, and a stave to stand on */
+const note=(x,y,r,k=1,flag=false)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse rx="22" ry="16" transform="rotate(-18)" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M19 -9V-92" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>${flag?`<path d="M19 -92Q46 -78 40 -48" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`:""}</g>`;
+const beam=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse rx="22" ry="16" transform="rotate(-18)" fill="#fff" stroke="${INK}" stroke-width="5"/><g transform="translate(70 -22)"><ellipse rx="22" ry="16" transform="rotate(-18)" fill="#fff" stroke="${INK}" stroke-width="5"/></g><path d="M19 -9V-92M89 -31V-110" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M19 -92L89 -110V-88L19 -70z" fill="${INK}"/></g>`;
+const sc=$("#scene");
+const star=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0l9 24 26 2-20 17 7 26-22-14-22 14 7-26-20-17 26-2z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+sc.insertAdjacentHTML("beforeend",`<svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 1240 960">${note(130,175,0,1)}${star(250,40,1)}${beam(470,185,1.05)}${note(700,150,0,1,true)}${star(850,30,.9)}${beam(960,190,1)}${note(1130,110,0,.9,true)}</svg>`);
+let s=""; for(let i=0;i<5;i++)s+=`<path d="M0 ${30+i*30}H1240" stroke="${INK}" stroke-width="5"/>`;
+const CLEF=`<path d="M1.5 4.2C-3.4 3.6-4-3 1.6-4.3C8.6-5.6 12 1 9.6 5.6C6.4 11.4-4.6 11.2-8.2 4.6C-12.4-3.6-6.2-11.6.6-17.4C6-22 8.6-27 7.6-32.6C6.6-38.4 2.6-38 .6-32.6C-1.2-27.4-.4-21 .9-14L5 12.6C6.4 21.6-.6 25.4-4.8 22.4" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-3.6" cy="19.6" r="3.2" fill="${INK}"/>`;
+s+=`<g transform="translate(70 120) scale(3.1)">${CLEF}</g>`;
+[[260,150],[360,120],[460,90],[560,60],[660,90],[760,120],[860,150],[960,120]].forEach(([x,y])=>s+=`<g transform="translate(${x} ${y}) scale(.9)"><ellipse rx="22" ry="16" transform="rotate(-18)" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M19 -9V-82" stroke="${INK}" stroke-width="5" stroke-linecap="round"/></g>`);
+$("#stave").innerHTML=s;
+document.fonts.ready.then(()=>document.body.dataset.ready=1);
+</script></body></html>
