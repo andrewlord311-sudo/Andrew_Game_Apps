@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Melody &amp; Barnaby's Music Nuggets</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Short links for YouTube descriptions: melodyandbarnaby.com/g22 goes to game 22, /games to the arcade.
+     GitHub Pages shows this page for any address it does not have, so this one file is the whole short-link list (no g1..g22 folders).
+     To add a game: add one line to LINKS (or run channel/release_games.py's sibling step). Old addresses at andrewlord311-sudo.github.io/gN still work. -->
+<script>
+const LINKS = {
+ "g0": "https://youtu.be/hPbI5oqNuzE",
+ "g1": "/music/name_that_part.html",
+ "g10": "/music/fill_the_bar.html",
+ "g11": "/music/note_ladder.html",
+ "g12": "/music/step_or_skip.html",
+ "g13": "/music/note_lengths.html",
+ "g14": "/music/space_face.html",
+ "g15": "/music/together_or_one_by_one.html",
+ "g16": "/music/ti_ti_beats.html",
+ "g17": "/music/finger_numbers.html",
+ "g18": "/music/build_the_chord.html",
+ "g19": "/music/semitone_or_tone.html",
+ "g2": "/music/line_and_space_safari.html",
+ "g20": "/music/sharp_or_flat.html",
+ "g21": "/music/draw_the_tune.html",
+ "g22": "/music/landmark_g.html",
+ "g3": "/music/alphabet_elevator.html",
+ "g4": "/music/higher_lower_same.html",
+ "g5": "/music/beat_tapper.html",
+ "g6": "/music/black_key_patterns.html",
+ "g7": "/music/left_right_high_low.html",
+ "g8": "/music/c_hunt.html",
+ "g9": "/music/octave_hunt.html",
+ "games": "/music/arcade.html"
+};
+const key = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+if (LINKS[key]) location.replace(LINKS[key]);
+</script></head>
+<body style="font-family:system-ui,sans-serif;text-align:center;padding:3rem">
+<h1>🎵 Melody &amp; Barnaby's Music Nuggets</h1>
+<p id="msg">Taking you to the game…</p>
+<p><a href="/">Home</a> · <a href="/music/arcade.html">All the games</a></p>
+<script>if(!LINKS[key]) document.getElementById('msg').textContent = "Sorry, we can't find that page.";</script>
+</body></html>
