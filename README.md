@@ -4,7 +4,7 @@ Music-teaching games for children (the **Nuggets** series), plus a small
 arcade of unrelated fun pages and the pipeline that renders the YouTube
 videos. Plain HTML and JavaScript, published straight to GitHub Pages.
 
-**Live:** https://andrewlord311-sudo.github.io/Andrew_Game_Apps/
+**Live:** https://melodyandbarnaby.com/ (the old GitHub address redirects here)
 
 ## Layout
 
