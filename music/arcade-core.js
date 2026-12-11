@@ -147,6 +147,14 @@
                 comingSoon: false
             },
             {
+                title: "Note Ladder: Landmark G",
+                description: "The treble clef curls round G. Tap the G line, then name notes on the stave and keys: is it G?",
+                emoji: "🪜",
+                color: "#0d9488", // Teal accent, like Note Ladder
+                file: "landmark_g.html",
+                comingSoon: false
+            },
+            {
                 title: "Beat Tapper",
                 description: "Feel the beat! Tap along with the drum, keep the beat going when it stops, and decide: steady or wobbly?",
                 emoji: "🥁",
