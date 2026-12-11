@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jingle Bells – print and play</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts.css">
 <style>
   /* Carol sheet style guide (vault: Music teaching/Characters and art/Carol sheet style guide):
      lots of white space, 4 bars a line, big music, Didone title + quiet sans, colour only in the pictures. */
   :root { --ink: #1d1a17; --soft: #5b5650; --red: #c8102e; --green: #1f7a4d; --paper: #ffffff; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #e9e6e1; font-family: Nunito, system-ui, sans-serif; color: var(--ink); }
+  body { margin: 0; background: #e9e6e1; font-family: Quicksand, system-ui, sans-serif; color: var(--ink); }
   #fit { margin: 0 auto; transform-origin: top left; }
   .printbar { text-align: center; padding: 14px 12px; }
-  .printbar button { font: 700 18px Nunito, sans-serif; background: #1f7a4d; color: #fff; border: 0; border-radius: 30px; padding: 10px 26px; cursor: pointer; }
+  .printbar button { font: 700 18px Quicksand, sans-serif; background: #1f7a4d; color: #fff; border: 0; border-radius: 30px; padding: 10px 26px; cursor: pointer; }
   .printbar a { margin-left: 14px; color: #5b5650; font-size: 16px; }
   @media print {
     @page { size: A4; margin: 0; }
@@ -30,13 +30,13 @@
   .lesson { margin: 22px 0 0; display: flex; gap: 18px; align-items: baseline; font-size: 24px; color: var(--soft); }
   .lesson b { color: var(--green); font-weight: 700; letter-spacing: .5px; text-transform: uppercase; font-size: 19px; }
   #music { margin-top: 18px; }
-  #music svg text.lyric { font-family: Academico, "Century Schoolbook", serif; font-weight: bold; font-size: 11.5px; fill: var(--ink); }
-  #music svg text.tempo { font-family: Academico, "Century Schoolbook", serif; font-weight: bold; font-size: 14px; fill: var(--ink); }
-  #music svg text.ital { font-family: Academico, "Century Schoolbook", serif; font-style: italic; font-size: 11.5px; fill: var(--ink); }
+  #music svg text.lyric { font-family: Quicksand, system-ui, sans-serif; font-weight: 600; font-size: 17px; fill: var(--ink); }
+  #music svg text.tempo { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 16px; fill: var(--ink); }
+  #music svg text.ital { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 15px; fill: var(--ink); }
   #music svg text.hand { fill: var(--green); }
-  #music svg text.finger { font-family: Academico, serif; font-weight: bold; font-size: 11px; fill: var(--ink); }
-  #music svg text.puzzle { font-family: Academico, serif; font-weight: bold; font-size: 11.5px; fill: var(--red); }
-  #music svg text.barno { font-family: Academico, serif; font-size: 8.5px; fill: var(--ink); }
+  #music svg text.finger { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 16px; fill: var(--ink); }
+  #music svg text.puzzle { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 16px; fill: var(--red); }
+  #music svg text.barno { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 11px; fill: var(--ink); }
   #music svg text.dyn { font-family: Bravura; font-size: 30px; fill: var(--ink); }
   .look { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 12px; }
   .look div { border: 2.5px solid #e4ded5; border-radius: 18px; padding: 12px 18px 14px; font-size: 18px; line-height: 1.3; color: var(--soft); }
@@ -136,14 +136,14 @@ document.getElementById("pals").innerHTML = withHat(MASCOTS.barnaby({ pose: "poi
   for (let i = 0; i < 8; i++) {
     const on = i < 5;
     el(k, "rect", { x: 30 + i * W, y: 10, width: W - 3, height: 128, rx: 6, fill: on ? "#fff6e8" : "#fff", stroke: "#1d1a17", "stroke-width": 2.5 });
-    el(k, "text", { x: 30 + i * W + (W - 3) / 2, y: 126, "text-anchor": "middle", "font-family": "Nunito", "font-size": 19, "font-weight": 700, fill: on ? "#1d1a17" : "#b5afa7" }, names[i]);
+    el(k, "text", { x: 30 + i * W + (W - 3) / 2, y: 126, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 19, "font-weight": 700, fill: on ? "#1d1a17" : "#b5afa7" }, names[i]);
     if (on) {
       el(k, "circle", { cx: 30 + i * W + (W - 3) / 2, cy: 92, r: 15, fill: i === 0 ? "#c8102e" : "#1f7a4d" });
-      el(k, "text", { x: 30 + i * W + (W - 3) / 2, y: 99, "text-anchor": "middle", "font-family": "Nunito", "font-size": 19, "font-weight": 700, fill: "#fff" }, i + 1);
+      el(k, "text", { x: 30 + i * W + (W - 3) / 2, y: 99, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 19, "font-weight": 700, fill: "#fff" }, i + 1);
     }
   }
   [0, 1, 3, 4, 5].forEach(i => el(k, "rect", { x: 30 + i * W + W - 15, y: 10, width: 26, height: 78, rx: 4, fill: "#1d1a17" }));
-  el(k, "text", { x: 30 + (W - 3) / 2, y: 148, "text-anchor": "middle", "font-family": "Nunito", "font-size": 15, "font-weight": 700, fill: "#c8102e" }, "Middle C");
+  el(k, "text", { x: 30 + (W - 3) / 2, y: 148, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 15, "font-weight": 700, fill: "#c8102e" }, "Middle C");
 })();
 
 // ---------- the music ----------
@@ -151,7 +151,7 @@ document.getElementById("pals").innerHTML = withHat(MASCOTS.barnaby({ pose: "poi
   const VF = VexFlow;
   await VF.loadFonts("Bravura", "Academico");
   VF.setFonts("Bravura", "Academico");
-  await document.fonts.ready;
+  await document.fonts.load("600 17px Quicksand"); await document.fonts.ready;
   const { Renderer, Stave, StaveNote, Voice, Formatter, Dot, Beam, Barline } = VF;
 
   const SYSH = 158, S = 860 / (56 + SYSH * 4 - 40), W = 1040, H = 860;                 // page pixels; drawing units = pixels / S
@@ -182,9 +182,11 @@ document.getElementById("pals").innerHTML = withHat(MASCOTS.barnaby({ pose: "poi
   // children's-book spacing: almost even, a long note gets only a little more room; never so tight the words collide
   const BEATS = { "8": .5, q: 1, qd: 1.5, h: 2, w: 4 };
   const space = d => Math.max(0.9, 1 + 0.45 * Math.log2(BEATS[d]));
-  const meas = document.createElement("canvas").getContext("2d"); meas.font = "bold 11.5px Academico";
+  const meas = document.createElement("canvas").getContext("2d"); meas.font = "600 17px Quicksand";
   // the room each note needs: its rhythm share, but never less than its word (plus a hyphen gap)
-  const need = n => Math.max(29 * space(n[1]), meas.measureText(n[2] || "").width * 1.08 + (n[4] ? 16 : 10));
+  const wid = n => meas.measureText(n[2] || "").width;
+  // centre to centre, a note needs half its own word plus half the next word plus a gap (more if a hyphen sits between)
+  const need = (n, nx) => Math.max(29 * space(n[1]), (wid(n) + (nx ? wid(nx) : wid(n))) / 2 + (n[4] ? 20 : 12));
   const SYS = [0, 1, 2, 3].map(i => ({ y: 56 + i * SYSH, from: i * 4 }));
   const svg = host.querySelector("svg");
   const overlay = [];                                   // text we add after drawing, in drawing units
@@ -192,7 +194,7 @@ document.getElementById("pals").innerHTML = withHat(MASCOTS.barnaby({ pose: "poi
   SYS.forEach((sys, si) => {
     const head = si === 0 ? 62 : 34;                    // room for clef (+ time signature)
     // bar widths follow the number of notes (and syllables) in each bar, so the words never collide
-    const wts = [0, 1, 2, 3].map(b => BARS[sys.from + b].reduce((a, n) => a + need(n), 0) + 8);
+    const wts = [0, 1, 2, 3].map(b => BARS[sys.from + b].reduce((a, n, i, all) => a + need(n, all[i + 1]), 0) + 34);
     const tot = wts.reduce((a, c) => a + c, 0);
     let x = L;
     for (let b = 0; b < 4; b++) {
@@ -212,10 +214,10 @@ document.getElementById("pals").innerHTML = withHat(MASCOTS.barnaby({ pose: "poi
       const beams = [];
       for (let i = 0; i < spec.length - 1; i++) if (spec[i][1] === "8" && spec[i + 1][1] === "8") { beams.push(new Beam([notes[i], notes[i + 1]])); i++; }
       // place each note ourselves (VexFlow's formatter crowds the start of the bar)
-      const pad = 10, avail = w - (st.getNoteStartX() - x) - pad - 14;
-      const sum = spec.reduce((a, n) => a + need(n), 0);
-      let off = pad;
-      notes.forEach((n, i) => { n.getTickContext().setX(off); off += avail * need(spec[i]) / sum; });
+      const pad = 10, avail = w - (st.getNoteStartX() - x) - Math.max(pad, wid(spec[0]) / 2 - 2) - 14 - wid(spec[spec.length - 1]) / 4;
+      const sum = spec.reduce((a, n, i) => a + need(n, spec[i + 1]), 0);
+      let off = Math.max(pad, wid(spec[0]) / 2 - 2);
+      notes.forEach((n, i) => { n.getTickContext().setX(off); off += avail * need(spec[i], spec[i + 1]) / sum; });
       voice.draw(ctx, st);
       beams.forEach(bm => bm.setContext(ctx).draw());
       const top = st.getYForLine(0), bottom = st.getYForLine(4);
