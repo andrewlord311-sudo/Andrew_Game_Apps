@@ -6,6 +6,8 @@ videos. Plain HTML and JavaScript, published straight to GitHub Pages.
 
 **Live:** https://melodyandbarnaby.com/ (the old GitHub address redirects here)
 
+`index.html` is the Melody & Barnaby front page. `arcade/index.html` is the Tiny Games Arcade (all the games, music and others).
+
 ## Layout
 
 | Folder | What it is |

@@ -1,352 +1,495 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <link rel="icon" sizes="192x192" href="assets/icon-192.png">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tiny Games Arcade</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melody &amp; Barnaby's Music Nuggets: learn to read music</title>
+<meta name="description" content="Short, friendly music lessons and free piano games for children aged about 4 to 7, with Melody the songbird and Barnaby the bear.">
+<meta name="theme-color" content="#9fd6fb">
+<link rel="canonical" href="https://melodyandbarnaby.com/">
+<meta property="og:title" content="Melody &amp; Barnaby's Music Nuggets">
+<meta property="og:description" content="Learn to read music, one little nugget at a time. Short lessons and free games for ages 4 to 7.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melodyandbarnaby.com/">
+<meta property="og:image" content="https://melodyandbarnaby.com/channel/banner_2560x1440.png">
+<link rel="icon" href="/channel/profile_800.png">
+<link rel="preload" href="/music/fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/music/fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/music/fonts.css">
 <style>
-  :root{
-    --bg-top:#ffe9c7;
-    --bg-bot:#ffd3e0;
-    --ink:#4a3728;
-    --card-shadow:rgba(90,60,30,0.22);
-  }
-  *{box-sizing:border-box;}
-  html,body{
-    margin:0; padding:0; min-height:100%;
-    font-family:'Trebuchet MS','Segoe UI',sans-serif;
-    color:var(--ink);
-    background:
-      radial-gradient(circle at 15% 10%, #fff6d8 0%, transparent 45%),
-      radial-gradient(circle at 85% 15%, #ffe0ec 0%, transparent 45%),
-      linear-gradient(180deg, var(--bg-top), var(--bg-bot) 70%);
-    min-height:100vh;
-  }
-  .wrap{ max-width:1100px; margin:0 auto; padding:36px 20px 60px; }
+/* The page runs from morning (top) to bedtime (bottom). Every outline is the characters' own ink, so the page and the
+   mascots look drawn by the same hand. Paths are root-absolute, so this file works from any folder. */
+:root{
+  color-scheme:light;
+  --ink:#2b2250; --ink-soft:#574f7d; --line:2.5px solid var(--ink);
+  --sky:#9fd6fb; --sky-pale:#e6f5ff; --sun:#fff0b8; --hill:#36b39c; --hill-far:#8fdcc3;
+  --bow:#ff9a4d; --bow-deep:#ea580c; --teal:#2dd4bf; --bear:#6c6ff2; --pink:#f472b6; --gold:#fbbf24; --night:#1d1740;
+  --pad:clamp(20px,5vw,72px); --wide:1240px;
+  --display:'Fredoka One',Quicksand,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:600 clamp(17px,1.25vw,19px)/1.55 Quicksand,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1.06}
+h2{font-size:clamp(32px,4.2vw,54px)}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+svg{display:block}
+svg text{font-weight:400}
+.in{max-width:var(--wide);margin:0 auto;padding-inline:var(--pad)}
+:focus-visible{outline:4px solid var(--bow-deep);outline-offset:3px;border-radius:12px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 16px;z-index:9}
+.skip:focus{left:12px}
 
-  header{ text-align:center; margin-bottom:8px; }
-  header h1{
-    font-size:38px; margin:0 0 6px;
-    color:#7a3f5a;
-    text-shadow:0 2px 0 rgba(255,255,255,0.6);
-  }
-  header p{ margin:0; font-size:15px; color:#8a5c6f; opacity:0.9; }
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 26px;border-radius:99px;border:var(--line);
+  background:#fff;color:var(--ink);font:700 18px/1.1 Quicksand,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+.btn.main{background:var(--bow)}
+.btn svg{width:18px;height:18px;flex:none}
 
-  .bunting{
-    display:flex; justify-content:center; gap:6px; margin:18px 0 34px;
-  }
-  .bunting span{
-    width:0; height:0;
-    border-left:14px solid transparent;
-    border-right:14px solid transparent;
-    border-top:22px solid;
-  }
-  .bunting span:nth-child(1){ border-top-color:#ef6f8e; }
-  .bunting span:nth-child(2){ border-top-color:#f4c542; }
-  .bunting span:nth-child(3){ border-top-color:#4a9d5f; }
-  .bunting span:nth-child(4){ border-top-color:#3fa7d6; }
-  .bunting span:nth-child(5){ border-top-color:#9b6fd6; }
-  .bunting span:nth-child(6){ border-top-color:#ef6f8e; }
-  .bunting span:nth-child(7){ border-top-color:#f4c542; }
-  .bunting span:nth-child(8){ border-top-color:#4a9d5f; }
+/* ---------- morning: hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(#93d0fa 0%,#c4e8fd 42%,var(--sun) 78%);display:flex;flex-direction:column;min-height:min(100svh,940px)}
+.scenery{position:absolute;inset:0;pointer-events:none}
+.sunball{position:absolute;right:19%;bottom:25%;width:clamp(170px,25vw,380px);aspect-ratio:1;border-radius:50%;background:#fff9df;box-shadow:0 0 0 clamp(24px,3.4vw,52px) rgba(255,249,223,.42),0 0 0 clamp(52px,7.4vw,114px) rgba(255,249,223,.28)}
+.cloud{position:absolute;overflow:visible;fill:#fff;opacity:.95;animation:drift 60s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(70px)}}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
+header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding-block:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:400;font-size:clamp(17px,1.6vw,22px);line-height:1.05;white-space:nowrap}
+.logo span span{display:block;color:#b93f04}
+.logo .faces{display:flex}
+.logo .faces svg{width:46px;height:46px}
+.logo .faces svg+svg{margin-left:-10px}
+nav{display:flex;gap:clamp(14px,2.4vw,34px);font-weight:700}
+nav a{white-space:nowrap;text-decoration:none;padding:10px 2px;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--ink)}
+.copy{position:relative;z-index:3;width:100%;padding-top:clamp(8px,2.4vh,30px)}
+h1{font-size:clamp(40px,min(6vw,8.5vh),84px);line-height:1;max-width:11.5em;letter-spacing:-.005em}
+.copy p{max-width:31em;margin:clamp(12px,2vh,20px) 0 clamp(16px,2.6vh,26px);font-size:clamp(18px,1.5vw,21px)}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
 
-  /* Tabs. Phonics, Maths and Colours are separate apps on their own GitHub
-     Pages sites, so those cards link out by full URL rather than to a file
-     sitting next to this page. */
-  .tabs{
-    display:flex; flex-wrap:wrap; justify-content:center; gap:10px;
-    margin:0 0 26px;
-  }
-  .tab{
-    font-family:inherit; font-size:16px; font-weight:bold;
-    color:#7a3f5a;
-    background:rgba(255,255,255,0.75);
-    border:2px solid rgba(255,255,255,0.9);
-    border-radius:999px;
-    padding:10px 20px;
-    cursor:pointer;
-    box-shadow:0 3px 0 var(--card-shadow);
-    transition:transform 0.1s ease, background 0.15s ease;
-  }
-  .tab:hover{ background:#fff; }
-  .tab:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--card-shadow); }
-  .tab.active{
-    background:linear-gradient(180deg,#ef6f8e,#e0567c);
-    color:#fff; border-color:#e0567c;
-  }
+.stage{position:relative;z-index:2;margin-top:auto;padding-top:6px}
+#wires{width:100%;overflow:visible}
+.mel,.barn{position:absolute;transition:transform .18s}
+.mel.hop,.barn.hop{transform:translateY(-9px)}
+.hint{position:absolute;z-index:4;right:var(--pad);bottom:10px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px}
+.hint button{min-height:44px;padding:6px 18px;font-size:16px;box-shadow:0 3px 0 var(--ink)}
+.hint button[hidden]{display:none}
 
-  .panel{ display:none; }
-  .panel.active{ display:block; }
+/* the piano: the hero's floor */
+.piano{position:relative;z-index:3;background:var(--ink);padding:12px 0 0}
+.piano:before{content:"";position:absolute;left:0;right:0;top:7px;height:6px;background:#c8324f}
+.keys{position:relative;display:flex;height:clamp(116px,16.5vh,168px);padding:0 4px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.k{appearance:none;border:0;margin:0;padding:0 0 12px;cursor:pointer;font:400 clamp(18px,1.8vw,25px)/1 var(--display);color:var(--ink-soft)}
+.k.w{flex:1;min-width:0;margin:0 1.5px;border-radius:0 0 12px 12px;background:#fff;box-shadow:inset 0 -9px 0 #dfe3f2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px;transition:background .25s}
+.k.b{position:absolute;top:0;height:60%;background:#2b2250;border:3px solid #17112f;border-top:0;border-radius:0 0 9px 9px;box-shadow:inset 0 -8px 0 #4a4080;transform:translateX(-50%);z-index:2}
+.k:focus-visible{outline-offset:-6px}
+.k.on{background:var(--c);transition:none}
+.k.w.on{box-shadow:inset 0 -4px 0 rgba(43,34,80,.25);color:var(--ink)}
+.k.b.on{box-shadow:inset 0 -3px 0 rgba(43,34,80,.35)}
 
-  /* A tab holding a single app would otherwise leave one lonely card in a
-     three-column grid. */
-  .grid.single{ grid-template-columns:minmax(0,360px); justify-content:center; }
+/* ---------- newest nugget ---------- */
+.new{padding-block:clamp(60px,9vw,120px) clamp(44px,6vw,80px)}
+.feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);align-items:center}
+.screen{position:relative;display:block;border:var(--line);border-radius:28px;overflow:hidden;background:var(--bg);box-shadow:0 8px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.screen:hover{transform:translateY(-4px);box-shadow:0 12px 0 var(--ink)}
+.screen>svg{width:100%;height:auto}
+.playdot{position:absolute;right:20px;bottom:20px;width:74px;height:74px;border-radius:50%;background:var(--bow);border:var(--line);display:grid;place-items:center}
+.playdot svg{width:30px;margin-left:5px}
+.when{font-weight:700;color:#b93f04;margin-bottom:10px}
+.feature h2+p{margin:16px 0 26px;font-size:1.1em;max-width:27em}
 
-  h2.section-heading{
-    text-align:center; font-size:22px; margin:8px 0 18px;
-    color:#7a3f5a; text-shadow:0 2px 0 rgba(255,255,255,0.6);
-  }
+/* ---------- all the nuggets ---------- */
+.all{background:var(--sky-pale);padding-block:clamp(52px,7vw,96px)}
+.headrow{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:clamp(26px,3.4vw,44px)}
+.headrow p{max-width:27em}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,228px),1fr));gap:clamp(18px,2vw,28px)}
+.nug{display:flex;flex-direction:column;background:#fff;border:var(--line);border-radius:22px;overflow:hidden}
+.nug .art{background:var(--bg);border-bottom:var(--line)}
+.nug .art svg{width:100%;height:auto}
+.nug .t{display:flex;gap:12px;align-items:baseline;padding:15px 16px 6px}
+.nug .t b{font:400 19px/1 var(--display);color:#b93f04;min-width:1.1em}
+.nug h3{font-size:20px;line-height:1.15}
+.nug .go{display:flex;margin-top:auto;padding:8px 10px 12px;gap:8px}
+.nug .go a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;text-decoration:none;font-weight:700;font-size:16px;background:#f0eefb}
+.nug .go a:hover{background:var(--ink);color:#fff}
+.nug .go svg{width:14px;height:14px}
+.more{display:flex;justify-content:center;margin-top:36px}
 
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(4, 1fr);
-    gap:22px;
-    margin-bottom:36px;
-  }
-  @media (max-width:900px){ .grid{ grid-template-columns:repeat(2,1fr); } }
-  @media (max-width:520px){ .grid{ grid-template-columns:1fr; } }
+/* ---------- print ---------- */
+.print{padding-block:clamp(60px,8vw,112px)}
+.print .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.print p{margin-top:18px;max-width:27em}
+.print .soon{font-weight:700;color:#b93f04}
 
-  .card{
-    position:relative;
-    border-radius:22px;
-    padding:22px 18px 20px;
-    background:#fffdf6;
-    box-shadow:0 10px 0 var(--card-shadow), 0 18px 30px rgba(90,60,30,0.15);
-    display:flex; flex-direction:column; align-items:center; text-align:center;
-    transition:transform .15s ease, box-shadow .15s ease;
-    border:3px solid rgba(255,255,255,0.7);
-  }
-  .card:hover{
-    transform:translateY(-6px) rotate(-0.5deg);
-    box-shadow:0 14px 0 var(--card-shadow), 0 22px 36px rgba(90,60,30,0.2);
-  }
-  .card .icon-badge{
-    width:78px; height:78px;
-    border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    font-size:38px;
-    margin-bottom:12px;
-    box-shadow:inset 0 -6px 10px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.12);
-  }
-  .card h2{
-    font-size:18px; margin:2px 0 8px;
-    color:#4a3728;
-  }
-  .card p{
-    font-size:13px; line-height:1.45;
-    color:#6b5745;
-    margin:0 0 16px;
-    min-height:56px;
-  }
-  .play-btn{
-    appearance:none; border:none; cursor:pointer;
-    text-decoration:none;
-    font-family:inherit; font-size:14px; font-weight:800; color:#fff;
-    padding:10px 22px; border-radius:14px;
-    box-shadow:0 5px 0 rgba(0,0,0,0.18), 0 8px 14px rgba(0,0,0,0.15);
-    transition:transform .08s ease, box-shadow .08s ease, filter .15s ease;
-    display:inline-block;
-  }
-  .play-btn:active{ transform:translateY(4px); box-shadow:0 1px 0 rgba(0,0,0,0.18), 0 3px 6px rgba(0,0,0,0.15); }
-  .play-btn.disabled{
-    filter:grayscale(0.5) brightness(0.95);
-    cursor:not-allowed;
-    pointer-events:none;
-  }
-  .badge-soon{
-    position:absolute; top:14px; right:14px;
-    background:#f4c542; color:#5a4308;
-    font-size:10px; font-weight:800; letter-spacing:0.5px;
-    padding:4px 8px; border-radius:8px;
-    text-transform:uppercase;
-  }
+/* ---------- sunset: the band ---------- */
+.band{position:relative;background:linear-gradient(#ffd9a0,#ffb48a 55%,#f58fa0);padding-block:clamp(56px,7vw,100px) 0;overflow:hidden}
+.band h2{max-width:13em}
+.trio{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,4vw,60px);margin-top:clamp(24px,3vw,40px);text-align:center;align-items:end}
+.mate{display:flex;flex-direction:column;align-items:center}
+.mate p{max-width:17em;min-height:4.7em}
+.mate h3{font-size:clamp(25px,2.4vw,34px);margin-bottom:6px}
+.mate button{appearance:none;background:none;border:0;padding:0;cursor:pointer;margin-top:14px;width:min(100%,250px);color:var(--ink);font:700 16px Quicksand,sans-serif}
+.mate button svg{width:100%;height:auto;transition:transform .2s}
+.mate button:hover svg{transform:translateY(-8px)}
+.mate .say{display:inline-flex;align-items:center;min-height:44px;padding:4px 18px;margin-bottom:8px;background:#fff;border:var(--line);border-radius:99px}
+.band .floor{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(70px,10vw,130px)}
 
-  footer{
-    text-align:center; margin-top:40px;
-    font-size:11px; color:#8a5c6f; opacity:0.8;
-  }
+/* ---------- night: grown-ups ---------- */
+.night{background:var(--night);color:#efeaff;padding-block:clamp(60px,8vw,110px) 0;position:relative;overflow:hidden}
+.night .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(30px,6vw,90px)}
+.night h2{color:#fff}
+.night .lead{margin-top:18px;font-size:1.1em;max-width:25em;color:#d5cdf5}
+dl{margin:0}
+dl div{padding:18px 0;border-top:1.5px solid #4b4383}
+dl div:last-child{border-bottom:1.5px solid #4b4383}
+dt{font:400 21px/1.2 var(--display);color:var(--gold);margin-bottom:5px}
+dd{margin:0;color:#e2dcfb;max-width:36em}
+#sleepers{width:100%;margin-top:clamp(30px,5vw,60px)}
+footer{position:relative;background:#140f2e;padding-block:26px 34px;font-size:16px;color:#d5cdf5}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer nav{flex-wrap:wrap;gap:4px 24px}
+footer nav a:hover{border-color:var(--gold)}
+footer .logo{color:#fff}
+footer .logo span span{color:var(--bow)}
+
+@media(max-width:860px){
+  .feature,.print .in,.night .two{grid-template-columns:minmax(0,1fr)}
+  .print .sheets{order:2}
+}
+@media(max-width:700px){
+  header nav a:not(:last-child){display:none}
+  .logo .faces svg{width:40px;height:40px}
+  .hero{min-height:0}
+  .cloud{display:none}
+  .copy{padding-top:10px}
+  .copy .btn{flex:1 1 150px;padding-inline:14px}
+  .stage{margin-top:26px}
+  
+  .hint span{font-size:15px}
+  .sunball{bottom:27%;right:12%}
+  .trio{grid-template-columns:minmax(0,1fr);gap:34px;padding-bottom:10px}
+  .mate{display:grid;grid-template-columns:128px 1fr;column-gap:18px;text-align:left;align-items:center}
+  .mate .words{grid-column:2;grid-row:1}
+  .mate button{grid-column:1;grid-row:1;width:128px;margin:0}
+  .mate p{min-height:0}
+  .mate .say{font-size:13px;white-space:nowrap;padding:2px 11px;min-height:34px;margin-bottom:6px}
+}
+@media(min-width:1000px) and (max-height:860px){h1{max-width:15em;font-size:clamp(40px,min(5.2vw,9vh),72px)} .copy p{max-width:35em} .cloud:first-of-type{left:76%!important;top:9%!important}}
+@media(max-width:540px){
+  .grid{gap:12px}
+  .nug{display:grid;grid-template-columns:38% 1fr;grid-template-rows:1fr auto;border-radius:18px}
+  .nug .art{grid-row:1/3;border-bottom:0;border-right:var(--line);display:grid;align-items:center}
+  .nug .t{padding:12px 12px 4px;gap:8px;align-self:center}
+  .nug h3{font-size:18px}
+  .nug .go{padding:4px 10px 10px;gap:6px}
+  .nug .go a{min-height:44px;font-size:15px;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cloud{animation:none}.btn,.screen,.mel,.barn,.mate button svg{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>🎪 Tiny Games Arcade</h1>
-    <p>Pick a game below to play!</p>
-  </header>
+<a class="skip" href="#newest">Skip to the lessons</a>
 
-  <div class="bunting">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+<div class="hero" id="top">
+  <div class="scenery" aria-hidden="true">
+    <div class="sunball"></div>
+    <svg class="cloud" style="left:62%;top:13%;width:clamp(84px,13vw,190px)" viewBox="0 0 170 62"><path d="M28 62a24 24 0 0 1-3-48 34 34 0 0 1 61-6 26 26 0 0 1 41 14 20 20 0 0 1 14 40z"/></svg>
+    <svg class="cloud" style="right:5%;top:22%;width:clamp(60px,8vw,118px);animation-duration:80s" viewBox="0 0 170 62"><path d="M28 62a24 24 0 0 1-3-48 34 34 0 0 1 61-6 26 26 0 0 1 41 14 20 20 0 0 1 14 40z"/></svg>
+    <svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="none">
+      <path fill="#c9efd2" d="M0 170C200 70 380 90 600 160S1080 60 1440 150V420H0z"/>
+      <path fill="#8fdcc3" d="M0 260C260 170 480 250 760 230S1220 130 1440 220V420H0z"/>
+      <path fill="#56c7ab" d="M0 330C320 270 620 360 900 320S1300 270 1440 310V420H0z"/>
+    </svg>
   </div>
-
-  <nav class="tabs" id="tabs">
-    <button class="tab" data-tab="music">🎵 Music</button>
-    <button class="tab" data-tab="fun">🎲 Games</button>
-    <button class="tab" data-tab="phonics">🔤 Phonics</button>
-    <button class="tab" data-tab="tables">✖️ Maths</button>
-    <button class="tab" data-tab="colours">🎨 Colours</button>
-  </nav>
-
-  <section class="panel" data-panel="music">
-    <h2 class="section-heading">🎵 Music Games</h2>
-    <div class="grid" id="grid-music"></div>
-  </section>
-
-  <section class="panel" data-panel="fun">
-    <h2 class="section-heading">🎲 Fun &amp; Pretend Play</h2>
-    <div class="grid" id="grid-fun"></div>
-  </section>
-
-  <section class="panel" data-panel="phonics">
-    <h2 class="section-heading">🔤 Phonics</h2>
-    <div class="grid single" id="grid-phonics"></div>
-  </section>
-
-  <section class="panel" data-panel="tables">
-    <h2 class="section-heading">✖️ Maths</h2>
-    <div class="grid" id="grid-tables"></div>
-  </section>
-
-  <section class="panel" data-panel="colours">
-    <h2 class="section-heading">🎨 Colours</h2>
-    <div class="grid single" id="grid-colours"></div>
-  </section>
-
-  <footer>Made with ❤️ — edit the MUSIC_GAMES / FUN_GAMES / PHONICS / MATHS / COLOURS lists in the page source to add your own games.</footer>
+  <header class="in">
+    <a class="logo" href="#top"><span class="faces" aria-hidden="true"></span><span>Melody &amp; Barnaby's<span>Music Nuggets</span></span></a>
+    <nav aria-label="Main"><a href="#nuggets">Lessons</a><a href="/music/arcade.html">Games</a><a href="#print">Print</a><a href="#grown-ups">Grown-ups</a></nav>
+  </header>
+  <div class="in copy">
+    <h1>Learn to read music, one little nugget at a time</h1>
+    <p>Short lessons and free piano games for ages 4 to 7, with Melody the songbird and Barnaby the bear.</p>
+    <div class="acts">
+      <a class="btn main" href="https://youtu.be/flZFzHgGaAw"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>Watch Nugget 1</a>
+      <a class="btn" href="/music/arcade.html">Play the games</a>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <svg id="wires" role="img" aria-label="Five telegraph wires make a music stave. Little birds sit on them as notes."></svg>
+    <div class="mel" id="mel" aria-hidden="true"></div>
+    <div class="barn" id="barn" aria-hidden="true"></div>
+    <div class="hint"><span id="hint">Play the piano!</span><button class="btn" id="again" hidden>Hear it back</button></div>
+  </div>
+  <div class="piano"><div class="keys" id="keys" role="group" aria-label="A piano you can play"></div></div>
 </div>
 
+<main>
+  <section class="new in" id="newest">
+    <div class="feature">
+      <a class="screen" id="fArt"></a>
+      <div><p class="when" id="fWhen"></p><h2 id="fTitle"></h2><p id="fText"></p><div class="acts" id="fActs"></div></div>
+    </div>
+  </section>
+
+  <section class="all" id="nuggets">
+    <div class="in">
+      <div class="headrow"><h2>Start at number one</h2><p>Each Nugget is one small idea. Watch the lesson, then play its game.</p></div>
+      <ol class="grid" id="grid"></ol>
+      <div class="more"><button class="btn" id="more"></button></div>
+    </div>
+  </section>
+
+  <section class="print" id="print">
+    <div class="in">
+      <div class="sheets" aria-hidden="true"><svg id="sheets" viewBox="0 0 520 380"></svg></div>
+      <div><h2>Music to print and put on the piano</h2>
+        <p>Big, clear sheets for small hands, to go with the lessons and games.</p>
+        <p class="soon">The first ones are coming soon.</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="band">
+    <div class="in">
+      <h2>Meet the band</h2>
+      <div class="trio" id="trio"></div>
+    </div>
+    <svg class="floor" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path fill="#7a4b8f" d="M0 60C300 0 560 70 820 40S1260 10 1440 50V130H0z"/><path fill="#1d1740" d="M0 100C380 60 700 120 1000 90S1340 70 1440 95V130H0z"/></svg>
+  </section>
+
+  <section class="night" id="grown-ups">
+    <div class="in two">
+      <div><h2>For grown-ups</h2><p class="lead">A gentle first step into reading music, for children at home, in a class or having piano lessons.</p></div>
+      <dl>
+        <div><dt>What does it cost?</dt><dd>Nothing. The lessons are free on YouTube, and the games are free here, with no sign-up and no adverts in them.</dd></div>
+        <div><dt>Do we need a piano?</dt><dd>No. The games have a piano on the screen. If you have a real one, even better.</dd></div>
+        <div><dt>Crotchet or quarter note?</dt><dd>Both. We use the British names and give the American ones too.</dd></div>
+        <div><dt>When is the next one?</dt><dd>New Nuggets come out on Wednesdays and Saturdays.</dd></div>
+      </dl>
+    </div>
+    <svg id="sleepers" role="img" aria-label="Night time. The little birds are asleep on the wires."></svg>
+  </section>
+</main>
+<footer>
+  <div class="in">
+    <a class="logo" href="#top"><span class="faces" aria-hidden="true"></span><span>Melody &amp; Barnaby's<span>Music Nuggets</span></span></a>
+    <nav aria-label="More"><a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a><a href="https://www.instagram.com/melodyandbarnaby">Instagram</a><a href="/music/arcade.html">Music games</a><a href="/arcade/">Tiny Games Arcade</a></nav>
+  </div>
+</footer>
+
+<script src="/music/mascots.js"></script>
 <script>
-/* ======================================================================
-   EDIT THIS LIST TO ADD / CHANGE YOUR GAMES
-   ----------------------------------------------------------------------
-   Each entry needs:
-     title       - the game's name, shown on the card
-     description - a short one or two sentence blurb
-     emoji       - a single emoji shown in the round icon badge
-     color       - hex color used for the icon badge + play button
-     file        - the filename (or full path/URL) of the game's HTML file
-                   Put the actual game .html file in the SAME FOLDER as
-                   this hub page (or change the path if it lives elsewhere).
-     comingSoon  - set to true to grey out the "Play" button and show a
-                   "Coming soon" ribbon instead of linking anywhere yet.
+"use strict";
+const $=s=>document.querySelector(s), INK="#2b2250", calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.querySelectorAll(".faces").forEach(f=>f.innerHTML=MASCOTS.html("melody")+MASCOTS.html("barnaby"));
 
-   To add a 9th, 10th... game, just copy one of the {...} blocks below,
-   paste it into the array, and fill in your own details.
-   ====================================================================== */
-  const MUSIC_GAMES = [
-    { title: "Meet Melody & Barnaby", description: "Say hello to your two music friends before you start playing!", emoji: "👋", color: "#f5a623", file: "music/meet_the_mascots.html", comingSoon: false },
-    { title: "Alphabet Elevator", description: "The music alphabet only has 7 letters — A to G! Ride the elevator to the right one.", emoji: "🛗", color: "#f0a63f", file: "music/alphabet_elevator.html", comingSoon: false },
-    { title: "Black Key Patterns", description: "Spot the groups of 2 and 3 black keys — they're your landmarks on the keyboard.", emoji: "⚫", color: "#2fb6c4", file: "music/black_key_patterns.html", comingSoon: false },
-    { title: "C Hunt", description: "Find C and F on the keyboard: C is just below a group of two black keys, F just below a group of three.", emoji: "🔍", color: "#3fbf7a", file: "music/c_hunt.html", comingSoon: false },
-    { title: "Octave Hunt", description: "Find every C and every F, then spot the octaves between them.", emoji: "🎼", color: "#0d9488", file: "music/octave_hunt.html", comingSoon: false },
-    { title: "Clef Detective", description: "Crack the case — can you name that clef?", emoji: "🕵️", color: "#8a6fd6", file: "music/clef_detective.html", comingSoon: false },
-    { title: "Finger Number Fun", description: "Thumb is 1, pinky is 5 — find the right key for each finger.", emoji: "✋", color: "#d64fae", file: "music/finger_numbers.html", comingSoon: false },
-    { title: "Twinkle, Twinkle: left hand", description: "Play the whole tune with five fingers of your left hand.", emoji: "⭐", color: "#0ea5e9", file: "music/twinkle_left_hand.html", comingSoon: false },
-    { title: "Higher, Lower or Same?", description: "Compare two notes on the stave — which one's higher?", emoji: "📊", color: "#3f8fd6", file: "music/higher_lower_same.html", comingSoon: false },
-    { title: "Line & Space Safari", description: "Help the animal friends sort musical notes onto lines and spaces.", emoji: "🦁", color: "#e0793f", file: "music/line_and_space_safari.html", comingSoon: false },
-    { title: "Name That Part", description: "Something on the stave is glowing — name it: stave, clef, note, line, space or ledger line!", emoji: "🏷️", color: "#e8567e", file: "music/name_that_part.html", comingSoon: false },
-    { title: "Stave Explorer", description: "Can you find the notes on the stave?", emoji: "🎼", color: "#ef6f8e", file: "music/stave_explorer_game.html", comingSoon: false },
-    { title: "Stave Piano Explorer", description: "Press the correct key on the piano keyboard to match the note.", emoji: "🎹", color: "#3fa860", file: "music/stave_piano_explorer.html", comingSoon: false },
-    { title: "White Note Step or Skip", description: "Using only the white keys — is it a step or a skip?", emoji: "🪜", color: "#9d5cd6", file: "music/step_or_skip.html", comingSoon: false }
-  ];
+/* ================= notes: one colour per letter, everywhere on the page ================= */
+const COL={C:"#ff6f6f",D:"#ffa14a",E:"#ffd23f",F:"#58d68d",G:"#45b7f5",A:"#8c8ffb",B:"#f78ac4"}, L="CDEFGAB";
+const SEMI=[0,2,4,5,7,9,11];
+const freq=(st,sharp)=>261.63*2**((Math.floor(st/7)*12+SEMI[st%7]+(sharp?1:0))/12);   // st: 0 = middle C, counting white keys
+let ac;
+function tone(f,when=0,len=1.1,vol=.26){
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==="suspended")ac.resume();
+  const t=ac.currentTime+when,g=ac.createGain(),lp=ac.createBiquadFilter(); lp.type="lowpass"; lp.frequency.setValueAtTime(Math.min(7000,f*9),t); lp.frequency.exponentialRampToValueAtTime(f*2.5,t+len);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.006); g.gain.exponentialRampToValueAtTime(vol*.3,t+.28); g.gain.exponentialRampToValueAtTime(.0006,t+len);
+  [[1,1],[2,.38],[3,.16],[4,.07]].forEach(([m,a])=>{const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f*m*(1+m*m*.00012);v.gain.value=a;o.connect(v).connect(g);o.start(t);o.stop(t+len+.05)});
+  g.connect(lp).connect(ac.destination);
+}
 
-  const FUN_GAMES = [
-    { title: "Biscuit's Playroom", description: "Play ball, run the tunnel, tuck Biscuit into bed, or serve up dinner.", emoji: "🐹", color: "#e8834a", file: "fun/Fun6.html", comingSoon: false },
-    { title: "Rex's Letter Adventure", description: "Rex the dino calls out a letter — click the right one to make him do a trick!", emoji: "🦕", color: "#4a9d5f", file: "fun/Fun7.html", comingSoon: false },
-    { title: "Guinea pig playground", description: "Look after your guinea pig.", emoji: "💓", color: "#3fa7d6", file: "fun/Fun4.html", comingSoon: false },
-    { title: "Dino playground", description: "Look after your dino.", emoji: "🦖", color: "#9b6fd6", file: "fun/Fun5.html", comingSoon: false }
-  ];
-  // These two live in their OWN repos with their own GitHub Pages sites, so
-  // they need full URLs -- a relative path would look for them next to this
-  // page and 404. Each is one app with its own menu inside, hence one card.
-  const PHONICS = [
-    { title: "Phonics", description: "Letter sounds, blending and tricky words — six games, following the school's Essential Letters and Sounds order.", emoji: "🔤", color: "#3fa7d6", file: "https://andrewlord311-sudo.github.io/PhonicsApp/", comingSoon: false }
-  ];
+/* a note that is a bird: the body is the note head, the tail is the stem. r = half a stave space */
+function bird(letter,r,{sharp=false,down=false,asleep=false,flip=false}={}){
+  const s=r/10,x=down?-11.2:11.2;
+  const eye=asleep?`<path d="M-8 -1q2.4 2.4 4.8 0" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`
+                  :`<circle cx="-5" cy="-2.4" r="3.3" fill="#fff"/><circle cx="-5.6" cy="-2.2" r="1.9" fill="${INK}"/>`;
+  return `<g transform="scale(${s*(flip?-1:1)} ${s})">
+   <path d="M${flip?-x:x} ${down?3:-3}V${down?62:-62}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+   <path d="M-12 -1.5L-20 1.2L-12 4z" fill="#ff9a4d" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>
+   <ellipse rx="13.4" ry="9.6" transform="rotate(-14)" fill="${COL[letter]}" stroke="${INK}" stroke-width="2.4"/>
+   <path d="M1 -1.5q9 -3.5 9 2.5q-4 5.5 -9 -2.5z" fill="#fff" opacity=".6"/>${eye}</g>`+
+   (sharp?`<g transform="translate(${-r*3.1} 0) scale(${s})" stroke="${INK}" stroke-linecap="round"><path d="M-3.5 -14V16M3.5 -16V14" stroke-width="2.6"/><path d="M-8 -3.6L8 -7.6M-8 7.6L8 3.6" stroke-width="4.4"/></g>`:"");
+}
+/* a treble clef, drawn (no font needed). Its curl is centred on 0,0 = the G line. One stave space = 10 units */
+const CLEF=`<path d="M1.5 4.2C-3.4 3.6-4-3 1.6-4.3C8.6-5.6 12 1 9.6 5.6C6.4 11.4-4.6 11.2-8.2 4.6C-12.4-3.6-6.2-11.6.6-17.4C6-22 8.6-27 7.6-32.6C6.6-38.4 2.6-38 .6-32.6C-1.2-27.4-.4-21 .9-14L5 12.6C6.4 21.6-.6 25.4-4.8 22.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-3.6" cy="19.6" r="3.3" fill="currentColor"/>`;
 
-  // Pip's Paint Pots: its own repo and Pages site, one app with its own menu.
-  const COLOURS = [
-    { title: "Pip's Paint Pots", description: "Mix paint to colour the guinea pigs' hutch, bows and coats — then warm and cool colours, opposites, and mixing light. Earns stars for the garden.", emoji: "🎨", color: "#e0567c", file: "https://andrewlord311-sudo.github.io/PipsPaintPots/", comingSoon: false }
-  ];
+/* ================= the wires ================= */
+const stage=$("#stage"), wires=$("#wires");
+let G={}, notes=[], demo=true, layer;
+const wy=(x,i)=>{const t=(x-G.x0)/(G.x1-G.x0);return G.top+i*G.gap+G.sag*4*t*(1-t)};
+function layout(){
+  const w=stage.clientWidth, small=w<700, tall=innerHeight;
+  const gap=small?17:Math.max(19,Math.min(27,tall/37,w/34)), sag=small?12:30;
+  const x0=small?w*.05:Math.max(132,w*.14), x1=small?w*.95:w-Math.max(90,w*.075);
+  const top=gap*(small?5.4:1.9), H=top+gap*4+sag+gap*(small?4.4:2.5);
+  G={w,gap,sag,x0,x1,top,H,small,first:x0+gap*(small?4.6:5.4)};
+  const room=x1-gap*1.6-G.first; G.step=Math.max(gap*2.3,Math.min(gap*3.4,room/7)); G.cap=Math.min(14,Math.floor(room/G.step+.01)+1);
+  wires.setAttribute("viewBox",`0 0 ${w} ${H}`); wires.setAttribute("height",H);
+  const pole=(x,h)=>`<path d="M${x} ${H+30}V${h}" stroke="${INK}" stroke-width="${small?9:13}" stroke-linecap="round"/><path d="M${x} ${H+30}V${h}" stroke="#a9713f" stroke-width="${small?4.5:8}" stroke-linecap="round"/>`+
+    [0,1,2,3,4].map(i=>`<circle cx="${x}" cy="${top+i*gap}" r="${small?4:5.5}" fill="#fff" stroke="${INK}" stroke-width="2.2"/>`).join("");
+  let s="";
+  for(let i=0;i<5;i++)s+=`<path d="M${x0} ${top+i*gap}Q${(x0+x1)/2} ${top+i*gap+sag*2} ${x1} ${top+i*gap}" fill="none" stroke="${INK}" stroke-width="${small?2:2.6}"/>`;
+  const cx=x0+gap*(small?2.1:2.5);
+  wires.innerHTML=s+pole(x0,top-gap*.9)+pole(x1,top-gap*.9)+`<g transform="translate(${cx} ${wy(cx,3)}) scale(${gap/10})" color="${INK}">${CLEF}</g><g id="birds"></g>`;
+  layer=$("#birds");
+  const m=small?82:Math.min(230,gap*9), b=small?86:Math.min(230,x0*1.02);
+  Object.assign($("#mel").style,{width:m+"px",left:Math.min(w-m-2,x1-m/2)+"px",top:(6+top-gap*.9-m*1.17)+"px"});
+  Object.assign($("#barn").style,{width:b+"px",left:(small?w*.05:Math.max(8,x0*.5-b*.5-6))+"px",bottom:(small?-b*.5:-b*.16)+"px"});
+  $(".hint").style.right=(w-x1+(small?14:26))+"px";
+  const keep=notes; notes=[]; keep.slice(0,G.cap).forEach(n=>land(n.st,n.sharp,false)); buildKeys();
+}
+function land(st,sharp,fly=true){
+  if(notes.length>=G.cap){ flyOff(); }
+  const i=notes.length,x=G.first+i*G.step,s=st-2,y=wy(x,4)-s*G.gap/2,down=s>=4;         // st 2 = E, the bottom line
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("transform",`translate(${x} ${y})`);
+  g.innerHTML=(st===0?`<path d="M${-G.gap*1.15} 0H${G.gap*1.15}" stroke="${INK}" stroke-width="${G.small?2:2.6}" stroke-linecap="round"/>`:"")+`<g class="f">${bird(L[st%7],G.gap/2,{sharp,down})}</g>`;
+  layer.appendChild(g); notes.push({st,sharp,g});
+  if(fly&&!calm)g.querySelector(".f").animate([{transform:`translate(${90+Math.random()*80}px,${-G.H*.95}px) rotate(24deg)`},{transform:"translate(0,5px) rotate(-5deg)",offset:.78},{transform:"none"}],{duration:430,easing:"cubic-bezier(.2,.75,.35,1)"});
+}
+function flyOff(){
+  notes.forEach((n,i)=>{ if(calm){n.g.remove();return}
+    n.g.querySelector(".f").animate([{transform:"none"},{transform:`translate(${-60+i*14}px,${-G.H*1.6-160}px) rotate(-18deg)`}],{duration:600,delay:i*18,easing:"ease-in",fill:"forwards"}).onfinish=()=>n.g.remove(); });
+  notes=[];
+}
 
-  // Five separate games inside one app, reached by deep link (?game=...).
-  // The app's own home screen is still there via its back button, so nobody
-  // arriving this way is stuck in one game.
-  const MATHS = [
-    { title: "Feed Pip", description: "Answer eight questions to fill Pip up — clear a stage and a new guinea pig joins the farm.", emoji: "🥕", color: "#e8834a", file: "https://andrewlord311-sudo.github.io/TimesTables/app/?game=feed", comingSoon: false },
-    { title: "Guinea Pig Jigsaw", description: "Every right answer uncovers another piece of a hidden guinea pig photo.", emoji: "🧩", color: "#3fa860", file: "https://andrewlord311-sudo.github.io/TimesTables/app/?game=jigsaw", comingSoon: false },
-    { title: "Guinea Pig Run", description: "Just the 2, 5 and 10 times tables — ten questions to hop Evie over every obstacle to the finish flag.", emoji: "🏃", color: "#3fa7d6", file: "https://andrewlord311-sudo.github.io/TimesTables/app/?game=run", comingSoon: false },
-    { title: "Column Maths", description: "Column addition and subtraction: fill in the answer and the carries and exchanges. Earns stars for the garden.", emoji: "➕", color: "#a06cd5", file: "https://andrewlord311-sudo.github.io/TimesTables/app/?game=columns", comingSoon: false },
-    { title: "My Garden", description: "A 3D garden for your guinea pigs. Spend the stars you earn on trees, flowers, a hutch and more.", emoji: "🌳", color: "#4cb35a", file: "https://andrewlord311-sudo.github.io/TimesTables/app/?game=garden", comingSoon: false }
-  ];
-/* ==================================================================== */
+/* ================= the piano ================= */
+const keysEl=$("#keys"); let nKeys=0;
+function buildKeys(){
+  const n=G.small?8:G.w<1000?10:12; if(n===nKeys)return; nKeys=n; keysEl.innerHTML="";
+  const add=(st,sharp)=>{const k=document.createElement("button"),l=L[st%7]; k.type="button"; k.className="k "+(sharp?"b":"w"); k.dataset.st=st; k.dataset.sh=sharp?1:0; k.style.setProperty("--c",COL[l]);
+    k.setAttribute("aria-label",sharp?l+" sharp":st===0?"Middle C":l+(st>6?", higher":"")); k.tabIndex=(st||sharp)?-1:0; if(!sharp)k.textContent=l; else{k.style.left=(st+1)/n*100+"%";k.style.width=58/n+"%"}
+    k.addEventListener("pointerdown",e=>{e.preventDefault();press(st,sharp)}); k.addEventListener("click",e=>{if(e.detail===0)press(st,sharp)}); keysEl.appendChild(k)};
+  for(let s=0;s<n;s++){add(s,false); if([0,1,3,4,5].includes(s%7)&&s<n-1)add(s,true)}
+}
+keysEl.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(!d)return; e.preventDefault(); const a=[...keysEl.children],t=a[a.indexOf(document.activeElement)+d]; if(t)t.focus()});
+const lit=(st,sharp)=>{const k=keysEl.querySelector(`[data-st="${st}"][data-sh="${sharp?1:0}"]`); if(!k)return; k.classList.add("on"); setTimeout(()=>k.classList.remove("on"),230)};
+let turn=0, shut={};
+function draw(who,pose,mouth,blink=0){$(who==="melody"?"#mel":"#barn").innerHTML=MASCOTS[who]({pose,mouth,blink})}
+const REST={melody:"idle",barnaby:"waveL"};
+function sing(who){const el=$(who==="melody"?"#mel":"#barn"); draw(who,"cheer",.85); el.classList.add("hop"); clearTimeout(shut[who]); shut[who]=setTimeout(()=>{draw(who,REST[who],0);el.classList.remove("hop")},300)}
+let replaying=[];
+function press(st,sharp){
+  replaying.forEach(clearTimeout); replaying=[];
+  if(demo){demo=false;demoT.forEach(clearTimeout);flyOff();$("#hint").textContent=""}
+  tone(freq(st,sharp)); lit(st,sharp); land(st,sharp); sing(turn++%2?"barnaby":"melody");
+  $("#again").hidden=notes.length<3;
+}
+$("#again").onclick=()=>{ replaying.forEach(clearTimeout); replaying=[];
+  notes.slice().forEach((n,i)=>replaying.push(setTimeout(()=>{tone(freq(n.st,n.sharp));lit(n.st,n.sharp);sing(i%2?"barnaby":"melody");
+    if(!calm)n.g.querySelector(".f").animate([{transform:"none"},{transform:`translateY(${-G.gap*.8}px)`},{transform:"none"}],{duration:280,easing:"ease-out"})},i*400))) };
+draw("melody","idle",0); draw("barnaby","waveL",0);
+if(!calm)setInterval(()=>{["melody","barnaby"].forEach((w,i)=>setTimeout(()=>{if(!$(w==="melody"?"#mel":"#barn").classList.contains("hop")){draw(w,REST[w],0,1);setTimeout(()=>draw(w,REST[w],0),130)}},i*900))},4600);
+layout();
+let lw=innerWidth; addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;layout();night();if(!open)grid()}});
+/* on arrival, silently: the first line of Twinkle, Twinkle comes in to land */
+const demoT=[0,0,4,4,5,5,4].map((st,i)=>calm?(land(st,false,false),0):setTimeout(()=>{land(st,false);lit(st,false)},500+i*330));
 
-  function hexToRgba(hex, alpha){
-    const h = hex.replace('#','');
-    const r = parseInt(h.substring(0,2),16);
-    const g = parseInt(h.substring(2,4),16);
-    const b = parseInt(h.substring(4,6),16);
-    return `rgba(${r},${g},${b},${alpha})`;
-  }
+/* ================= the nuggets: each appears by itself once its video is public ================= */
+const N=[
+ ["Some Musical Names","flZFzHgGaAw","name_that_part","Stave, clef, note, line and space: the words every musician uses.","2026-10-24"],
+ ["Where Notes Live","Ngp-1WmKWgo","line_and_space_safari","Some notes sit on a line. Some sit in a space.","2026-10-24"],
+ ["The Music Alphabet","grovb5cDimM","alphabet_elevator","It only has seven letters, A to G.","2026-10-24"],
+ ["Higher, Lower or Same?","eStu2rEHTmY","higher_lower_same","Use your ears. Did the note go up, down or nowhere?","2026-10-24"],
+ ["Feel the Beat","Mgs8PvpF7Vk","beat_tapper","Steady as a heartbeat: one, two, three, four.","2026-10-28"],
+ ["Black-Key Groups","hBvuliCKjDQ","black_key_patterns","Twos and threes show you the way round the piano.","2026-10-31"],
+ ["Left, Right, Higher, Lower","5j1Mm2eOUSs","left_right_high_low","Two hands, and two ways to travel along the keys.","2026-11-04"],
+ ["Finding C and F","T6qBY0y5Sd4","c_hunt","Two handy places to start, all over the piano.","2026-11-07"],
+ ["Octaves","da4JFaXguM4","octave_hunt","The same note, higher and lower.","2026-11-11"],
+ ["Bars and Four Beats","qfpomW09eVQ","fill_the_bar","Music comes in little boxes. Fill each one with four beats.","2026-11-14"],
+ ["Middle C","MIm0v0ckAzk","note_ladder","Where your two hands meet.","2026-11-18"],
+ ["Steps and Skips","W7inSAtI3Ng","step_or_skip","Next door, or jump over one?","2026-11-21"],
+ ["Long and Short Notes","yMQNnNaeaYs","note_lengths","Some notes are quick. Some you hold and hold.","2026-11-25"],
+ ["F on the Staves","d61T7QOYWpE","space_face","There is a FACE hiding in the spaces.","2026-11-28"],
+ ["Notes Together","8O5GYnn1jQo","together_or_one_by_one","One after another, or all at once?","2026-12-02"],
+ ["Quavers","NEbh4BebvPw","ti_ti_beats","Two sounds in one beat: ti-ti.","2026-12-05"],
+ ["Thumb on C","DHhlIupc0gE","finger_numbers","Five fingers, five keys: C, D, E, F and G.","2026-12-09"],
+ ["The C Major Chord","tljGQNEy1i8","build_the_chord","C, E and G, all at the same time.","2026-12-12T08:00Z"],
+ ["Next-Door Notes","8DtbxbmFjxI","semitone_or_tone","The smallest step on the piano, and the one after it.","2026-12-19T08:00Z"],
+ ["Sharps and Flats","-oQdh9H5xV0","sharp_or_flat","The black keys get their names.","2026-12-23T15:00Z"],
+ ["Melody Shapes","94DIsJ2gNcI","draw_the_tune","Tunes climb, slide and hop.","2026-12-26T08:00Z"],
+ ["The Curly Clef Secret","Ahazurj2CD0","landmark_g","Why the treble clef curls where it does.","2026-12-30T15:00Z"]
+].map((a,i)=>({n:i+1,title:a[0],yt:"https://youtu.be/"+a[1],game:"/music/"+a[2]+".html",text:a[3],date:new Date(a[4])}));
+const BG=["#d3efff","#ffeab0","#d2f5e6","#e4e3ff","#ffdfe9","#ffe0c7"];
 
-  function renderGrid(games, gridEl){
-    games.forEach(game=>{
-      const card = document.createElement('div');
-      card.className = 'card';
+/* little pictures, all drawn from the same parts. Canvas 320 x 190 */
+const A=(()=>{
+  const st=(y=55,g=20,x0=24,x1=296)=>[0,1,2,3,4].map(i=>`<path d="M${x0} ${y+i*g}H${x1}" stroke="${INK}" stroke-width="2.4"/>`).join("");
+  const b=(x,y,l,o={},r=10)=>`<g transform="translate(${x} ${y})">${bird(l,r,o)}</g>`;
+  const clef=(x,y,k=2)=>`<g transform="translate(${x} ${y}) scale(${k})" color="${INK}">${CLEF}</g>`;
+  const t=(x,y,s,size=24,f=INK)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Fredoka One,sans-serif" font-size="${size}" fill="${f}">${s}</text>`;
+  const keys=(hot={},n=7,lab=true,bhot={})=>{const w=272/n,x0=24;let s="";
+    for(let i=0;i<n;i++){const l=L[i%7],c=hot[i];s+=`<rect x="${x0+i*w}" y="38" width="${w}" height="122" rx="7" fill="${c?COL[l]:"#fff"}" stroke="${INK}" stroke-width="2.5"/>`+(lab&&c?t(x0+i*w+w/2,148,c===true?l:c,n>8?17:22):"")}
+    for(let i=0;i<n-1;i++)if([0,1,3,4,5].includes(i%7)){const c=bhot[i];s+=`<rect x="${x0+(i+1)*w-w*.3}" y="38" width="${w*.6}" height="70" rx="5" fill="${c||INK}" stroke="${INK}" stroke-width="2.5"/>`}
+    return s};
+  const up=(x,y,d)=>`<path d="M${x} ${y+d*16}V${y-d*16}M${x-9} ${y-d*7}L${x} ${y-d*17}L${x+9} ${y-d*7}" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const note=(x,y,c,o={})=>`<ellipse cx="${x}" cy="${y}" rx="17" ry="12.5" transform="rotate(-16 ${x} ${y})" fill="${o.open?"#fff":c}" stroke="${o.open?c:INK}" stroke-width="${o.open?6.5:2.8}"/>`+(o.stem===false?"":`<path d="M${x+15.6} ${y-4}V${y-70}" stroke="${o.open?c:INK}" stroke-width="4" stroke-linecap="round"/>`);
+  return [
+   st()+clef(62,115)+b(160,95,"B",{down:true})+b(240,125,"F"),
+   st()+b(110,95,"B",{down:true},10)+b(215,105,"A",{},10)+t(110,32,"line",19)+t(228,32,"space",19),
+   [..."ABCDEFG"].map((l,i)=>`<circle cx="${42+i*39.5}" cy="${142-i*15}" r="20" fill="${COL[l]}" stroke="${INK}" stroke-width="2.5"/>`+t(42+i*39.5,150-i*15,l,23)).join(""),
+   st()+b(70,135,"E")+b(150,105,"A")+b(235,75,"E",{down:true})+up(285,28,1),
+   [0,1,2,3].map(i=>`<circle cx="${52+i*72}" cy="92" r="${i?25:32}" fill="${["#ff6f6f","#ffd23f","#45b7f5","#58d68d"][i]}" stroke="${INK}" stroke-width="2.8"/>`+t(52+i*72,i?101:103,i+1,i?26:32)).join("")+`<path d="M22 150h60l10-18 12 34 10-16h186" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+   keys({},7,false,{0:"#ff9a4d",1:"#ff9a4d",3:"#2dd4bf",4:"#2dd4bf",5:"#2dd4bf"})+t(104,28,2,24)+t(220,28,3,24),
+   keys({0:"L",1:"L",2:"L",4:"R",5:"R",6:"R"},7)+`<path d="M130 22H46M58 12L45 22L58 32M190 22H274M262 12L275 22L262 32" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+   keys({0:true,3:true}),
+   keys({0:true,7:true},8)+`<path d="M42 30Q160 -8 278 30" fill="none" stroke="${INK}" stroke-width="3.5" stroke-dasharray="1 9" stroke-linecap="round"/>`,
+   st(55,20,24,296)+[60,118,176,234].map((x,i)=>b(x,[125,105,115,125][i],"FAGF"[i])).join("")+`<path d="M24 55V135M280 55V135" stroke="${INK}" stroke-width="3"/><path d="M294 55V135" stroke="${INK}" stroke-width="6"/>`,
+   st(38)+clef(62,98)+`<path d="M166 138H214" stroke="${INK}" stroke-width="2.6"/>`+b(190,138,"C")+t(258,150,"C",34,"#d63d3d"),
+   [0,1,2,3].map(i=>`<rect x="${34+i*63}" y="${146-i*25}" width="63" height="${24+i*25}" fill="${["#ff6f6f","#ffa14a","#ffd23f","#58d68d"][i]}" stroke="${INK}" stroke-width="2.5"/>`).join("")+b(64,134,"G",{},11)+b(190,84,"A",{},11)+`<path d="M84 78Q124 20 164 64" fill="none" stroke="${INK}" stroke-width="3.5" stroke-dasharray="1 9" stroke-linecap="round"/>`,
+   [["#ea580c",{open:true,stem:false},188],["#5a5de0",{open:true},94],["#0f9f8d",{},47]].map(([c,o,w],i)=>`<g transform="translate(62 ${[44,104,162][i]}) scale(.56)">${note(0,0,c,o)}</g><rect x="100" y="${[34,94,152][i]}" width="${w}" height="20" rx="10" fill="${c}"/>`).join(""),
+   st(42,24)+[..."FACE"].map((l,i)=>`<circle cx="${92+i*54}" cy="${126-i*24}" r="11.5" fill="${COL[l]}" stroke="${INK}" stroke-width="2"/>`+t(92+i*54,131.5-i*24,l,15)).join(""),
+   st()+b(70,135,"E")+b(118,115,"G")+`<path d="M166 40V150" stroke="${INK}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`+b(232,95,"B",{},10)+b(232,115,"G",{},10)+b(232,135,"E",{},10),
+   note(112,138,"#ff9a4d",{})+note(196,138,"#2dd4bf",{})+`<path d="M125.6 60H213.6V78H125.6z" fill="${INK}"/>`,
+   keys({0:1,1:2,2:3,3:4,4:5}),
+   keys({0:true,2:true,4:true}),
+   keys({2:true,3:true}),
+   `<g transform="translate(100 95) scale(3.4)" stroke="${INK}" stroke-linecap="round"><path d="M-4.5 -15V17M4.5 -17V15" stroke-width="2.6"/><path d="M-10 -4L10 -9M-10 9L10 4" stroke-width="5"/></g><path d="M196 36V146C236 122 240 84 196 104" fill="none" stroke="${INK}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`,
+   st()+`<path d="M50 135Q110 50 160 85T285 60" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>`+b(52,135,"E")+b(112,95,"B",{down:true})+b(176,85,"C",{down:true})+b(250,65,"E",{down:true}),
+   st()+`<path d="M24 115H296" stroke="#ea580c" stroke-width="6"/>`+clef(90,115)+b(200,115,"G")+t(264,124,"G",30,"#1577b3")
+  ].map(s=>`<svg viewBox="0 0 320 190" aria-hidden="true">${s}</svg>`);
+})();
+const PLAY=`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>`;
+const PREVIEW=new URLSearchParams(location.search).has("all");
+const live=N.filter(x=>PREVIEW||x.date<=Date.now()), top1=live[live.length-1];
+$("#fArt").innerHTML=A[top1.n-1]+`<span class="playdot">${PLAY}</span>`; $("#fArt").href=top1.yt; $("#fArt").style.setProperty("--bg",BG[(top1.n-1)%6]); $("#fArt").setAttribute("aria-label","Watch "+top1.title);
+$("#fWhen").textContent="The newest Nugget, number "+top1.n; $("#fTitle").textContent=top1.title; $("#fText").textContent=top1.text;
+$("#fActs").innerHTML=`<a class="btn main" href="${top1.yt}">${PLAY}Watch it</a><a class="btn" href="${top1.game}">Play its game</a>`;
+let open=false,SHOW=8;
+function grid(){
+  if(!open)SHOW=getComputedStyle($("#grid")).gridTemplateColumns.split(" ").length===3?9:8;
+  $("#grid").innerHTML=live.slice(0,open?99:SHOW).map(x=>`<li class="nug" style="--bg:${BG[(x.n-1)%6]}"><div class="art">${A[x.n-1]}</div><div class="t"><b>${x.n}</b><h3>${x.title}</h3></div><div class="go"><a href="${x.yt}" aria-label="Watch ${x.title}">${PLAY}Watch</a><a href="${x.game}" aria-label="Play the ${x.title} game">Play</a></div></li>`).join("");
+  $("#more").hidden=open||live.length<=SHOW; $("#more").style.display=$("#more").hidden?"none":""; $("#more").textContent=`Show all ${live.length} Nuggets`;
+}
+$("#more").onclick=()=>{open=true;grid();const a=$("#grid").children[SHOW].querySelector("a");a.focus({preventScroll:true})}; grid();
 
-      if(game.comingSoon){
-        const ribbon = document.createElement('div');
-        ribbon.className = 'badge-soon';
-        ribbon.textContent = 'Coming soon';
-        card.appendChild(ribbon);
-      }
+/* ================= printed sheets ================= */
+$("#sheets").innerHTML=(()=>{
+  const page=(x,y,r,inner)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="7" y="9" width="232" height="300" rx="10" fill="${INK}"/><rect width="232" height="300" rx="10" fill="#fff" stroke="${INK}" stroke-width="2.6"/>${inner}</g>`;
+  const line=(y,ns)=>[0,1,2,3,4].map(i=>`<path d="M20 ${y+i*11}H212" stroke="${INK}" stroke-width="1.4"/>`).join("")+`<g transform="translate(36 ${y+33}) scale(1.1)" color="${INK}">${CLEF}</g>`+
+    ns.map((s,i)=>{const X=66+i*(140/(ns.length-1)),Y=y+44-(s-2)*5.5;return (s===0?`<path d="M${X-12} ${Y}H${X+12}" stroke="${INK}" stroke-width="1.4"/>`:"")+`<ellipse cx="${X}" cy="${Y}" rx="7.2" ry="5.2" transform="rotate(-16 ${X} ${Y})" fill="${COL[L[s%7]]}" stroke="${INK}" stroke-width="1.6"/><path d="M${X+6.6} ${Y-2}V${Y-31}" stroke="${INK}" stroke-width="1.8"/>`}).join("");
+  return page(30,52,-9,`<rect x="40" y="26" width="152" height="12" rx="6" fill="#cfcbe6"/>`+line(80,[4,4,3,3])+line(170,[2,2,1,1]))+
+         page(232,26,5,`<rect x="30" y="24" width="172" height="14" rx="7" fill="#ff9a4d"/><rect x="72" y="46" width="88" height="8" rx="4" fill="#cfcbe6"/>`+line(88,[0,0,4,4])+line(172,[5,5,4,4])+`<rect x="62" y="268" width="108" height="8" rx="4" fill="#cfcbe6"/>`);
+})();
 
-      const icon = document.createElement('div');
-      icon.className = 'icon-badge';
-      icon.style.background = `linear-gradient(180deg, ${hexToRgba(game.color,0.35)}, ${hexToRgba(game.color,0.7)})`;
-      icon.textContent = game.emoji;
-      card.appendChild(icon);
+/* ================= the band ================= */
+const MATES=[["melody","Melody","A songbird with a treble clef for a crest. She loves high notes.","Hear her sing","cheer",[[9,0],[11,.16],[14,.32],[11,.5],[14,.66]],.5],
+ ["barnaby","Barnaby","A bear with a bass clef on his tummy. He likes low notes, and taking his time.","Hear him hum","cheer",[[0,0],[4,.34],[2,.68],[0,1.02]],2],
+ ["harmony","Harmony","A rabbit who never says a word. She plays notes together instead.","Hear her chord","cheer",[[0,0],[2,.02],[4,.04],[7,.06]],1]];
+$("#trio").innerHTML=MATES.map((m,i)=>`<div class="mate"><div class="words"><h3>${m[1]}</h3><p>${m[2]}</p></div><button data-i="${i}" aria-label="${m[3]}"><span class="say">${m[3]}</span><span class="pic">${MASCOTS[m[0]]({pose:i===0?"wave":"idle",mouth:0})}</span></button></div>`).join("");
+$("#trio").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b)return; const m=MATES[b.dataset.i],pic=b.querySelector(".pic");
+  m[5].forEach(([s,t])=>tone(freq(s)/(m[0]==="barnaby"?2:1),t,m[0]==="melody"?.6:1.6,m[0]==="harmony"?.15:.24));
+  pic.innerHTML=MASCOTS[m[0]]({pose:"cheer",mouth:.8}); clearTimeout(b._t); b._t=setTimeout(()=>pic.innerHTML=MASCOTS[m[0]]({pose:b.dataset.i==="0"?"wave":"idle",mouth:0}),1500)});
 
-      const h2 = document.createElement('h2');
-      h2.textContent = game.title;
-      card.appendChild(h2);
-
-      const p = document.createElement('p');
-      p.textContent = game.description;
-      card.appendChild(p);
-
-      const btn = document.createElement('a');
-      btn.textContent = game.comingSoon ? 'Coming soon' : 'Play ▶';
-      btn.className = 'play-btn' + (game.comingSoon ? ' disabled' : '');
-      btn.style.background = `linear-gradient(180deg, ${game.color}, ${hexToRgba(game.color,0.85)})`;
-      if(!game.comingSoon){
-        btn.href = game.file;
-        btn.rel = 'noopener';
-      } else {
-        btn.href = '#';
-        btn.addEventListener('click', e=> e.preventDefault());
-      }
-      card.appendChild(btn);
-
-      gridEl.appendChild(card);
-    });
-  }
-
-  renderGrid(MUSIC_GAMES, document.getElementById('grid-music'));
-  renderGrid(FUN_GAMES, document.getElementById('grid-fun'));
-  renderGrid(PHONICS, document.getElementById('grid-phonics'));
-  renderGrid(MATHS, document.getElementById('grid-tables'));
-  renderGrid(COLOURS, document.getElementById('grid-colours'));
-
-  // ---- Tabs ----
-  // The chosen tab is remembered, so a tablet left on Phonics opens on
-  // Phonics next time rather than making her find it again. localStorage can
-  // throw outright in a private window, hence the try/catch.
-  const TAB_KEY = 'arcade_tab';
-  const tabs = [...document.querySelectorAll('.tab')];
-  const panels = [...document.querySelectorAll('.panel')];
-
-  function showTab(name){
-    const known = tabs.some(t => t.dataset.tab === name) ? name : 'music';
-    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === known));
-    panels.forEach(p => p.classList.toggle('active', p.dataset.panel === known));
-    try { localStorage.setItem(TAB_KEY, known); } catch (e) {}
-  }
-
-  tabs.forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
-
-  let saved = 'music';
-  try { saved = localStorage.getItem(TAB_KEY) || 'music'; } catch (e) {}
-  showTab(saved);
+/* ================= bedtime ================= */
+function night(){
+  const el=$("#sleepers"),w=el.parentNode.clientWidth,g=w<700?15:22,H=g*4+150,top=64,sag=w<700?14:34,yy=(x,i)=>top+i*g+sag*4*(x/w)*(1-x/w); el.setAttribute("viewBox",`0 0 ${w} ${H}`); el.setAttribute("height",H);
+  let s=""; for(let i=0;i<Math.round(w/34);i++){const r=Math.abs(Math.sin(i*91.7)*1e4)%1,q=Math.abs(Math.sin(i*47.3)*1e4)%1;s+=`<circle cx="${r*w}" cy="${q*H*.8}" r="${1+q*1.6}" fill="#fff" opacity="${.35+r*.5}"/>`}
+  s+=`<path transform="translate(${w*.84} 40) scale(${w<700?.8:1.25})" d="M0 -26A27 27 0 1 0 24 14A22 22 0 0 1 0 -26z" fill="#ffe9a8"/>`;
+  for(let i=0;i<5;i++)s+=`<path d="M0 ${top+i*g}Q${w/2} ${top+i*g+sag*2} ${w} ${top+i*g}" fill="none" stroke="#8279bd" stroke-width="2.2"/>`;
+  const tune=[4,3,2,1,0],n=w<700?5:5,gapx=w<700?w*.15:w*.085,x0=w<700?w*.14:w*.14;
+  tune.forEach((st,i)=>{const x=x0+i*gapx,y=yy(x,4)-(st-2)*g/2;s+=`<g transform="translate(${x} ${y})">${st===0?`<path d="M${-g*1.15} 0H${g*1.15}" stroke="#8279bd" stroke-width="2.2"/>`:""}${bird(L[st],g/2,{asleep:true}).replace(INK,"#a79fe0").replaceAll(INK,"#0c0820")}</g>`});
+  const zx=x0+4*gapx+g*1.6,zy=yy(zx,2)-g*1.2; s+=[0,1,2].map(i=>`<text x="${zx+i*g*.9}" y="${zy-i*g*.8}" font-family="Fredoka One,sans-serif" font-size="${g*(.75+i*.28)}" fill="#d5cdf5">z</text>`).join("");
+  el.innerHTML=s;
+}
+night();
 </script>
 </body>
 </html>
