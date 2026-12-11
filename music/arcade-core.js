@@ -7,7 +7,7 @@
         // Games that have a published video. The PUBLIC arcade (arcade.html) lists only these; the full
         // arcade (music_arcade.html, for teacher/testing devices) lists everything. Add a file name here
         // the day its video goes live.
-        const PUBLISHED = ['name_that_part.html', 'line_and_space_safari.html', 'alphabet_elevator.html', 'higher_lower_same.html', 'beat_tapper.html', 'black_key_patterns.html', 'left_right_high_low.html', 'c_hunt.html', 'octave_hunt.html', 'fill_the_bar.html', 'note_ladder.html', 'step_or_skip.html', 'note_lengths.html', 'space_face.html', 'together_or_one_by_one.html', 'ti_ti_beats.html', 'finger_numbers.html'];
+        const PUBLISHED = ['name_that_part.html', 'line_and_space_safari.html', 'alphabet_elevator.html', 'higher_lower_same.html', 'beat_tapper.html', 'black_key_patterns.html', 'left_right_high_low.html', 'c_hunt.html', 'octave_hunt.html', 'fill_the_bar.html', 'note_ladder.html', 'step_or_skip.html', 'note_lengths.html', 'space_face.html', 'together_or_one_by_one.html', 'ti_ti_beats.html', 'finger_numbers.html', 'twinkle_left_hand.html'];
 
         const GAMES = [
             {
@@ -104,6 +104,14 @@
                 emoji: "🖐️",
                 color: "#d946ef", // Fuchsia accent
                 file: "finger_numbers.html",
+                comingSoon: false
+            },
+            {
+                title: "Twinkle, Twinkle: left hand",
+                description: "Play the whole tune with five fingers of your left hand, with one note for the right. Meet your fingers, follow the glow, read the numbers, then play from memory.",
+                emoji: "⭐",
+                color: "#0ea5e9", // Sky blue accent
+                file: "twinkle_left_hand.html",
                 comingSoon: false
             },
             {

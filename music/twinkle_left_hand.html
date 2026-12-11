@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twinkle, Twinkle: left hand</title>
+<link rel="preload" href="fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<style>
+ *{box-sizing:border-box}
+ :root{--c5:#a78bfa;--c4:#60a5fa;--c3:#4ade80;--c2:#facc15;--c1:#fb923c;--rh:#f472b6}
+ body{margin:0;font-family:'Quicksand',sans-serif;background:radial-gradient(circle,#e0f2fe 0%,#fde68a 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:8px;color:#334155}
+ #card{max-width:640px;width:100%;background:#fff;border-radius:28px;border:4px solid #38bdf8;box-shadow:0 20px 40px rgba(0,0,0,.15);padding:14px;position:relative;overflow:hidden}
+ h1{font-family:'Fredoka One',cursive;font-weight:400;font-size:24px;color:#0284c7;text-align:center;margin:2px 0 4px}
+ .top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+ .pill{background:#fef9c3;color:#854d0e;border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px}
+ .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#f0f9ff;border-radius:16px;padding:5px;margin:4px 0}
+ .stages button{border:0;border-radius:12px;padding:8px 2px;font:700 12.5px 'Quicksand',sans-serif;background:#e2e8f0;color:#475569;cursor:pointer;line-height:1.15}
+ .stages button.on{background:#38bdf8;color:#fff;border-bottom:4px solid #0284c7}
+ #goal{background:#ecfccb;border:2px solid #bef264;border-radius:14px;padding:5px 10px;font-weight:700;font-size:13.5px;color:#3f6212;margin-bottom:6px;text-align:center}
+ .coach{display:flex;gap:10px;align-items:center;background:#f0f9ff;border-radius:16px;padding:6px 8px;margin-bottom:6px}
+ #avatar{flex:0 0 52px;height:52px;animation:bob 2s ease-in-out infinite alternate}
+ @keyframes bob{to{transform:translateY(-6px)}}
+ #say{background:#fff;border:1px solid #bae6fd;border-radius:12px;padding:8px 10px;font-weight:700;font-size:15px;line-height:1.25;flex:1;min-height:44px}
+ /* the tune: one line of cards per phrase, scrolling as you play */
+ #tunebox{position:relative;height:180px;overflow:hidden;border-radius:16px;background:#f8fafc;border:2px solid #e2e8f0;margin-bottom:8px}
+ #tunebox:before,#tunebox:after{content:"";position:absolute;left:0;right:0;height:34px;z-index:2;pointer-events:none}
+ #tunebox:before{top:0;background:linear-gradient(#f8fafc,rgba(248,250,252,0))}
+ #tunebox:after{bottom:0;background:linear-gradient(rgba(248,250,252,0),#f8fafc)}
+ #tune{position:absolute;left:0;right:0;top:10px;transition:transform .6s cubic-bezier(.3,.9,.3,1)}
+ .tline{height:60px;display:flex;align-items:center;justify-content:center;gap:14px;transition:opacity .4s,transform .4s;opacity:.38;transform:scale(.92)}
+ .tline.cur{opacity:1;transform:scale(1)}
+ .tline.past{opacity:.28}
+ .lnum{font-weight:800;font-size:12px;color:#94a3b8;width:42px;text-align:right}
+ .pair{display:flex;gap:4px;background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:4px}
+ .ncard{width:44px;height:50px;border-radius:11px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:all .2s;border:2px solid transparent}
+ .ncard .fn{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:17px;color:#1e293b}
+ .ncard .nl{font-weight:800;font-size:13px;color:#64748b;height:15px}
+ .ncard.hide .fn{background:#e2e8f0!important;color:transparent}
+ .ncard.hide .nl{color:transparent}
+ .ncard.now{transform:translateY(-4px) scale(1.12);border-color:#f59e0b;box-shadow:0 0 0 3px rgba(251,191,36,.5);animation:pulse .7s ease-in-out infinite alternate}
+ @keyframes pulse{to{transform:translateY(-8px) scale(1.15)}}
+ .ncard.done{opacity:.55}
+ .ncard.done .fn:after{content:"✓";position:absolute;font-size:15px;color:#14532d;opacity:.0}
+ .ncard.rhc{background:#fdf2f8}
+ /* the hand */
+ #stage{position:relative;margin-top:2px;user-select:none}
+ #handrow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;height:100px;align-items:end;padding:0 2px}
+ .finger{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:transform .15s}
+ .finger .pad{width:62%;border-radius:30px 30px 14px 14px;border:3px solid rgba(0,0,0,.18);display:flex;align-items:flex-start;justify-content:center;padding-top:4px;font-family:'Fredoka One',cursive;font-size:19px;color:#1e293b}
+ .finger.f5 .pad{height:42px;background:var(--c5)}.finger.f4 .pad{height:58px;background:var(--c4)}.finger.f3 .pad{height:70px;background:var(--c3)}.finger.f2 .pad{height:62px;background:var(--c2)}.finger.f1 .pad{height:44px;background:var(--c1)}
+ .finger.rh .pad{width:84%;background:var(--rh);height:70px;font-size:12px;padding-top:8px;text-align:center;line-height:1.15;color:#500724}
+ .finger.glow .pad{box-shadow:0 0 0 5px #fbbf24,0 0 22px 8px rgba(251,191,36,.7);animation:pulse2 .7s ease-in-out infinite alternate}
+ @keyframes pulse2{to{transform:translateY(-6px)}}
+ .hand-label{text-align:center;font-weight:700;font-size:11.5px;color:#94a3b8;margin-bottom:2px}
+ /* the keys */
+ #keys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 2px}
+ .key{height:84px;border-radius:0 0 14px 14px;background:#fff;border:3px solid #cbd5e1;border-top:10px solid var(--kc);box-shadow:inset 0 -10px 0 #e2e8f0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-family:'Fredoka One',cursive;font-size:24px;color:#64748b;cursor:pointer;transition:transform .05s,background .12s;touch-action:manipulation}
+ .key.down{transform:translateY(4px);box-shadow:inset 0 -4px 0 #e2e8f0}
+ .key.glow{background:#fef3c7;box-shadow:inset 0 -10px 0 #fbbf24,0 0 0 4px rgba(245,158,11,.4)}
+ .key.good{background:#bbf7d0!important}
+ .key.bad{background:#fecaca!important;animation:shake .35s}
+ @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+ .row{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+ .btn{border:0;border-radius:99px;padding:8px 16px;font:700 14px 'Quicksand',sans-serif;background:#38bdf8;color:#fff;border-bottom:4px solid #0284c7;cursor:pointer}
+ .btn.alt{background:#a5b4fc;border-color:#6366f1}
+ #overlay{position:absolute;inset:0;background:rgba(255,255,255,.95);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:5}
+ #overlay h2{font-family:'Fredoka One',cursive;font-weight:400;font-size:32px;color:#0284c7;margin:8px 0}
+ .conf{position:absolute;width:12px;height:12px;border-radius:50%;pointer-events:none;animation:blow 1s ease-out forwards;z-index:6}
+ @keyframes blow{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+ .back{position:fixed;left:8px;top:8px;background:#fff;border:2px solid #38bdf8;border-radius:99px;padding:4px 10px;font:700 13px 'Quicksand',sans-serif;color:#0284c7;text-decoration:none;z-index:9}
+ small{display:block;text-align:center;color:#94a3b8;font-weight:600;margin-top:6px;font-size:11.5px}
+ .cols{display:block}
+ @media (min-width:900px){#card{max-width:1040px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}#tunebox{height:240px}}
+</style>
+</head>
+<body>
+<a class="back" href="arcade.html">← Games</a>
+<div id="card">
+ <div class="top"><span class="pill">⭐ Lines done: <span id="stars">0</span> / 6</span><span class="pill" id="where">Stage 1</span></div>
+ <h1>Twinkle, Twinkle: left hand!</h1>
+ <div class="stages">
+  <button id="s1" class="on" onclick="setStage(1)">1 · Meet your fingers</button>
+  <button id="s2" onclick="setStage(2)">2 · Follow the glow</button>
+  <button id="s3" onclick="setStage(3)">3 · Read the numbers</button>
+  <button id="s4" onclick="setStage(4)">4 · From memory</button>
+ </div>
+ <div class="cols"><div class="colL">
+ <div id="goal"></div>
+ <div class="coach"><div id="avatar"></div><div id="say"></div></div>
+
+ <div id="tunebox"><div id="tune"></div></div>
+ </div><div class="colR">
+ <div id="stage">
+  <div class="hand-label">LEFT hand: 5 on C … 1 on G · pink = RIGHT hand</div>
+  <div id="handrow"></div>
+  <div id="keys"></div>
+ </div>
+ <div class="row">
+  <button class="btn alt" onclick="listen()">🔊 Listen to the tune</button>
+  <button class="btn" onclick="restart()">↺ Start again</button>
+ </div>
+ <small>Tap the keys, or use the keyboard (A S D F G for the left hand, J for the right-hand note), or play a real piano plugged into Chrome.</small>
+ </div></div>
+
+ <div id="overlay">
+  <div id="ov-avatar"></div>
+  <h2 id="ov-title">You did it!</h2>
+  <p id="ov-text" style="font-weight:700;max-width:420px"></p>
+  <div class="row"><button class="btn" id="ov-next" onclick="nextStage()">Next stage</button><button class="btn alt" onclick="restart();closeOv()">Again from the start</button></div>
+ </div>
+</div>
+
+<script src="mascots.js"></script>
+<script>
+"use strict";
+// the tune, one phrase per line: C C G G A A G / F F E E D D C / G G F F E E D / G G F F E E D / C C G G A A G / F F E E D D C
+const NOTES = {C:{f:261.63,finger:5,hand:'L'},D:{f:293.66,finger:4,hand:'L'},E:{f:329.63,finger:3,hand:'L'},F:{f:349.23,finger:2,hand:'L'},G:{f:392.00,finger:1,hand:'L'},A:{f:440.00,finger:0,hand:'R'}};
+const ORDER = ['C','D','E','F','G','A'];
+const COL = {C:'var(--c5)',D:'var(--c4)',E:'var(--c3)',F:'var(--c2)',G:'var(--c1)',A:'var(--rh)'};
+const PHRASES = ["CCGGAAG","FFEEDDC","GGFFEED","GGFFEED","CCGGAAG","FFEEDDC"];
+const TUNE = PHRASES.join("").split("");
+const GROUPS = [2,2,2,1];          // cards sit in pairs, so the repeats are easy to see
+const KEYMAP = {a:'C',s:'D',d:'E',f:'F',g:'G',j:'A'};
+const MIDIMAP = {0:'C',2:'D',4:'E',5:'F',7:'G',9:'A'};   // any octave
+const GOALS = {
+ 1:"You are learning: every finger has its own number, and every number has its own key.",
+ 2:"You are learning: press the key that the glowing finger sits on.",
+ 3:"You are learning: read the finger number on the card, then find the key yourself.",
+ 4:"You are learning: play the whole tune from memory, one finger at a time."};
+const ROW = 60;
+
+let stage = 1, idx = 0, lines = 0, locked = false, demoTimer = null, waitHint = null;
+const $ = id => document.getElementById(id);
+let ctx = null;
+function audio(){ if(!ctx) ctx = new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended') ctx.resume(); return ctx; }
+function tone(name, dur=0.9){
+  const c = audio(), t = c.currentTime, f = NOTES[name].f, g = c.createGain();
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.34,t+.012); g.gain.exponentialRampToValueAtTime(.0008,t+dur+.5);
+  [[1,'sine',1],[2,'triangle',.3],[3,'sine',.1]].forEach(([m,type,v])=>{ const o=c.createOscillator(), og=c.createGain(); o.type=type; o.frequency.value=f*m; og.gain.value=v; o.connect(og); og.connect(g); o.start(t); o.stop(t+dur+.6); });
+  g.connect(c.destination);
+}
+function chime(){ ['C','E','G','A'].forEach((n,i)=>setTimeout(()=>tone(n,.5),i*110)); }
+function say(t){ $('say').textContent = t; }
+const fingerText = n => NOTES[n].hand==='R' ? "the RIGHT hand, on A" : "finger "+NOTES[n].finger+" (note "+n+")";
+
+// ---- build the hand, keys and the scrolling lines of cards
+function build(){
+  const hr = $('handrow'), ks = $('keys');
+  ORDER.forEach(n=>{
+    const d = NOTES[n], fg = document.createElement('div');
+    fg.className = 'finger ' + (d.hand==='R' ? 'rh' : 'f'+d.finger); fg.id = 'fg-'+n;
+    fg.innerHTML = '<div class="pad">'+(d.hand==='R' ? 'right<br>hand<br>one<br>note' : d.finger)+'</div>';
+    hr.appendChild(fg);
+    const k = document.createElement('div'); k.className='key'; k.id='k-'+n; k.textContent=n; k.style.setProperty('--kc',COL[n]);
+    k.addEventListener('pointerdown',e=>{e.preventDefault();press(n)});
+    ks.appendChild(k);
+  });
+  const t = $('tune'); t.innerHTML='';
+  PHRASES.forEach((p,pi)=>{
+    const ln=document.createElement('div'); ln.className='tline'; ln.id='L'+pi;
+    ln.innerHTML='<div class="lnum">Line '+(pi+1)+'</div>';
+    let k=0;
+    GROUPS.forEach(sz=>{ const pr=document.createElement('div'); pr.className='pair';
+      for(let j=0;j<sz;j++){ const n=p[k], i=pi*7+k; k++;
+        const c=document.createElement('div'); c.className='ncard'+(NOTES[n].hand==='R'?' rhc':''); c.id='c'+i;
+        c.innerHTML='<div class="fn" style="background:'+COL[n]+'">'+(NOTES[n].hand==='R'?'RH':NOTES[n].finger)+'</div><div class="nl">'+n+'</div>'; pr.appendChild(c); }
+      ln.appendChild(pr); });
+    t.appendChild(ln); });
+  const mel=(typeof MASCOTS!=='undefined')?MASCOTS.html('melody','',{bust:true}):null;
+  $('avatar').innerHTML = mel || '🎹'; $('ov-avatar').innerHTML = (typeof MASCOTS!=='undefined')?MASCOTS.html('melody','',{pose:'cheer'}):'🌟';
+  for(const [id,w] of [['avatar',52],['ov-avatar',110]]){ const sv=$(id).querySelector('svg'); if(sv){sv.setAttribute('width',w);sv.setAttribute('height',w);sv.removeAttribute('class');sv.style.width=w+'px';sv.style.height=w+'px'} }
+}
+function glow(n,on){ $('k-'+n).classList.toggle('glow',on); $('fg-'+n).classList.toggle('glow',on); }
+function clearGlow(){ ORDER.forEach(n=>glow(n,false)); }
+function flash(n,cls){ const k=$('k-'+n); k.classList.add(cls); setTimeout(()=>k.classList.remove(cls),380); }
+
+// the cards: past ones tick off, the current one bounces, the lines slide up as you go
+function paint(){
+  const cur=Math.min(5,Math.floor(idx/7));
+  PHRASES.forEach((_,pi)=>{ const ln=$('L'+pi); ln.className='tline'+(pi===cur&&stage>1?' cur':pi<cur?' past':''); });
+  TUNE.forEach((n,i)=>{ const c=$('c'+i); const hide=(stage===4&&i>=idx);
+    c.classList.toggle('done',i<idx); c.classList.toggle('now',i===idx&&stage>1&&idx<TUNE.length); c.classList.toggle('hide',hide);
+    c.querySelector('.nl').style.visibility=(stage===3&&i>=idx)?'hidden':'visible'; });
+  $('tune').style.transform='translateY('+(-Math.max(0,(stage>1?cur-1:0))*ROW)+'px)';
+}
+const STAGE_DONE_TEXT = {
+ 2:"You followed the glow all the way through, with just one right-hand note. In stage 3 the glow goes away: you read the finger numbers instead.",
+ 3:"You read the finger numbers and found every key. For the last stage the numbers hide as you go: can you play it from memory?",
+ 4:"All from memory! Your left hand knows the tune. You can play it to someone at home."};
+
+// ---- stages
+function setStage(s){
+  stage=s; idx=0; locked=false; clearTimeout(waitHint); clearInterval(demoTimer); clearTimeout(demoTimer); clearGlow(); closeOv();
+  ['s1','s2','s3','s4'].forEach((id,i)=>$(id).classList.toggle('on',i+1===s)); $('where').textContent='Stage '+s; $('goal').textContent=GOALS[s];
+  lines=0; $('stars').textContent=0;
+  if(s===1){ say("Tap each key to hear it. Every finger has a colour and a number. 5 is your little finger on C. 1 is your thumb on G. The pink hand is your right hand: it plays A."); ORDER.forEach(n=>glow(n,true)); paint(); }
+  else next();
+}
+function next(){
+  clearGlow(); clearTimeout(waitHint);
+  if(idx>=TUNE.length){ paint(); finish(); return; }
+  const n=TUNE[idx];
+  if(stage===2) glow(n,true);
+  if(idx%7===0) say(["Line 1: start with your little finger on C.","Line 2: it walks down the steps.","Line 3: a new line begins on your thumb.","Line 4: the same as line 3.","Line 5: back to the start!","Line 6: the last line, just like line 2."][idx/7]);
+  if(stage>=3){ waitHint=setTimeout(()=>{ glow(n,true); say("Here is a hint: "+fingerText(n)+"."); },stage===3?6000:4000); }
+  paint();
+}
+function press(n){
+  tone(n,.7); const k=$('k-'+n); k.classList.add('down'); setTimeout(()=>k.classList.remove('down'),120);
+  if(stage===1){ say(NOTES[n].hand==='R'?"A is played by your RIGHT hand: any finger you like.":"That key is for finger "+NOTES[n].finger+" of your left hand. It plays the note "+n+"."); return; }
+  if(locked||idx>=TUNE.length) return;
+  const want=TUNE[idx];
+  if(n===want){ flash(n,'good'); idx++;
+    if(idx%7===0){ lines++; $('stars').textContent=lines; confetti($('k-'+n)); chime(); say(["Line 1 done!","Line 2 done!","Halfway there!","Line 4 done!","One more line!","The whole tune!"][idx/7-1]); }
+    else say(["Yes!","Good!","That's it!","Smooth!"][idx%4]);
+    next();
+  } else { flash(n,'bad'); say("Not that one. Look for "+fingerText(want)+"."); if(stage>=3) glow(want,true); }
+}
+function finish(){
+  clearGlow(); chime(); setTimeout(chime,500);
+  $('ov-title').textContent='You played Twinkle Twinkle!';
+  $('ov-text').textContent=STAGE_DONE_TEXT[stage];
+  $('ov-next').style.display=stage<4?'inline-block':'none';
+  $('overlay').style.display='flex'; confetti($('card'),30);
+}
+function nextStage(){ closeOv(); setStage(Math.min(4,stage+1)); }
+function closeOv(){ $('overlay').style.display='none'; }
+function restart(){ setStage(stage); }
+function confetti(el,n=14){ const r=el.getBoundingClientRect(),cr=$('card').getBoundingClientRect(); const cols=['#fbbf24','#38bdf8','#f472b6','#86efac','#a5b4fc'];
+  for(let i=0;i<n;i++){ const c=document.createElement('div'); c.className='conf'; c.style.left=(r.left-cr.left+r.width/2)+'px'; c.style.top=(r.top-cr.top+r.height/2)+'px'; c.style.background=cols[i%5]; c.style.setProperty('--dx',(Math.random()*240-120)+'px'); c.style.setProperty('--dy',(Math.random()*-200-20)+'px'); $('card').appendChild(c); setTimeout(()=>c.remove(),1000);} }
+
+// ---- the tune plays by itself, slowly, and the lines scroll with it
+function listen(){
+  clearTimeout(demoTimer); clearTimeout(waitHint); clearGlow(); locked=true; const keep=idx; idx=0; let i=0;
+  say("Listen, and watch which finger plays each note.");
+  const step=()=>{ clearGlow(); if(i>=TUNE.length){ locked=false; idx=(stage>1)?0:0; say("That is the whole tune. Your turn!"); if(stage>1) next(); else paint(); return; }
+    const n=TUNE[i],last=(i%7===6); idx=i; const was=stage; paintDemo(i); glow(n,true); tone(n,last?1.1:.5); i++; demoTimer=setTimeout(step,last?1250:640); };
+  step();
+}
+function paintDemo(i){ const cur=Math.floor(i/7);
+  PHRASES.forEach((_,pi)=>{ const ln=$('L'+pi); ln.className='tline'+(pi===cur?' cur':pi<cur?' past':''); });
+  TUNE.forEach((n,j)=>{ const c=$('c'+j); c.classList.toggle('done',j<i); c.classList.toggle('now',j===i); c.classList.remove('hide'); c.querySelector('.nl').style.visibility='visible'; });
+  $('tune').style.transform='translateY('+(-Math.max(0,cur-1)*ROW)+'px)'; }
+document.addEventListener('keydown',e=>{ if(e.repeat) return; const n=KEYMAP[e.key.toLowerCase()]; if(n) press(n); });
+// a real piano plugged in (Chrome): any octave of C D E F G A plays the matching key
+if(navigator.requestMIDIAccess){ navigator.requestMIDIAccess().then(m=>{ m.inputs.forEach(inp=>{ inp.onmidimessage=ev=>{ const [s,note,vel]=ev.data; if((s&0xf0)===0x90&&vel>0){ const n=MIDIMAP[note%12]; if(n) press(n); } }; }); }).catch(()=>{}); }
+build(); setStage(1);
+</script>
+</body>
+</html>
