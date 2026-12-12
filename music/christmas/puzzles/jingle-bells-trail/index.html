@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jingle Bells Trail: a Christmas music puzzle for kids – Melody &amp; Barnaby</title>
+<meta name="description" content="A free Christmas music puzzle for children aged 4 to 7: follow Melody the songbird along a snowy trail of 11 stepping stones, playing the opening of Jingle Bells with five fingers. No sign-up, nothing stored.">
+<link rel="canonical" href="https://melodyandbarnaby.com/music/christmas/puzzles/jingle-bells-trail/">
+<meta property="og:title" content="Jingle Bells Trail: a Christmas music puzzle for kids – Melody &amp; Barnaby">
+<meta property="og:description" content="Follow Melody along a snowy trail of 11 stepping stones and play the opening of Jingle Bells with five fingers. Free, for ages 4 to 7.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melodyandbarnaby.com/music/christmas/puzzles/jingle-bells-trail/">
+<meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jingle Bells Trail: a Christmas music puzzle for kids – Melody &amp; Barnaby">
+<meta name="twitter:description" content="Follow Melody along a snowy trail of 11 stepping stones and play the opening of Jingle Bells with five fingers. Free, for ages 4 to 7.">
+<meta name="twitter:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+<link rel="stylesheet" href="../../fonts.css">
+<style>
+  :root {
+    --ink: #1d1a17; --soft: #5b5650; --red: #c8102e; --green: #1f7a4d;
+    --gold: #ffd25a; --night: #2e2a6b; --paper: #fffdf8; --line: #e9e2d6;
+    --sky: #bae6fd; --teal: #2dd4bf;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Quicksand', Nunito, system-ui, sans-serif; font-size: 19px; line-height: 1.5; }
+  a { color: var(--night); }
+  .display { font-family: 'Fredoka One', 'Bodoni Moda', serif; font-weight: normal; }
+
+  /* Snow, gentle; off entirely under reduced motion */
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+  #snow i { position: absolute; top: -16px; color: #fff; text-shadow: 0 0 4px rgba(56,120,190,.55); font-style: normal; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(200deg); } }
+
+  header.hero { background: linear-gradient(180deg, #221f57, var(--night) 60%, #3d3a86); color: #fff; padding: 34px 20px 30px; text-align: center; position: relative; overflow: hidden; }
+  header.hero .kicker { font-family: 'Fredoka One', sans-serif; color: var(--gold); font-size: clamp(16px, 2.4vw, 22px); letter-spacing: .5px; }
+  header.hero h1 { font-family: 'Bodoni Moda', Didot, serif; font-weight: 800; font-size: clamp(34px, 6vw, 64px); line-height: 1.05; margin: 10px 0 8px; }
+  header.hero p { margin: 0 auto; max-width: 34em; opacity: .94; font-size: clamp(16px, 2vw, 20px); }
+  .crumbs { max-width: 1100px; margin: 0 auto; padding: 16px 20px 0; font-size: 16px; color: var(--soft); }
+  .crumbs a { color: var(--soft); }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 12px 20px 60px; }
+  .friends { display: flex; gap: 18px; justify-content: center; align-items: flex-end; margin: 18px 0 4px; }
+  .friends figure { margin: 0; text-align: center; width: 130px; }
+  .friends figure svg { width: 100%; height: auto; display: block; }
+  .friends figcaption { font-family: 'Fredoka One', sans-serif; font-size: 17px; margin-top: 2px; }
+  .friends figcaption small { display: block; font-family: 'Quicksand', sans-serif; font-size: 14px; color: var(--soft); }
+
+  #status { min-height: 64px; margin: 18px auto 6px; max-width: 640px; text-align: center; font-family: 'Fredoka One', sans-serif; font-size: clamp(21px, 3vw, 28px); color: var(--night); }
+  #status small { display: block; font-family: 'Quicksand', sans-serif; font-size: 16px; color: var(--soft); margin-top: 2px; }
+
+  /* The trail: 11 stepping stones, winding */
+  .trail { list-style: none; margin: 14px auto 8px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; max-width: 860px; }
+  .stone { width: 104px; min-height: 132px; border: 3px solid var(--line); border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 10px 6px 8px; position: relative; transition: background .2s, border-color .2s, transform .2s; }
+  .stone:nth-child(even) { transform: translateY(16px); }
+  .stone .num { font-size: 13px; font-weight: 800; color: var(--soft); }
+  .stone .letter { font-family: 'Fredoka One', sans-serif; font-size: 34px; line-height: 1.1; color: var(--night); }
+  .stone .finger { font-size: 14px; font-weight: 800; color: var(--green); }
+  .stone .word { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .stone .len { font-size: 13px; color: var(--soft); }
+  .stone .mel { width: 52px; height: 52px; margin-top: -4px; }
+  .stone .mel svg { width: 100%; height: 100%; display: block; }
+  .stone.done { background: #fff7d6; border-color: var(--gold); }
+  .stone.done .letter { color: var(--green); }
+  .stone.now { background: #e8f6ee; border-color: var(--green); box-shadow: 0 0 0 4px rgba(31,122,77,.18); animation: bob 1.6s ease-in-out infinite alternate; }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+  .stone.now:nth-child(even) { animation-name: bobEven; }
+  @keyframes bobEven { from { transform: translateY(16px); } to { transform: translateY(10px); } }
+  .stone.wrong { animation: shake .4s; border-color: var(--red); }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+  .present { text-align: center; margin: 26px auto 6px; max-width: 420px; }
+  .present .barn { width: 150px; margin: 0 auto; }
+  .present .barn svg { width: 100%; height: auto; display: block; }
+  .present .gift { font-size: 64px; line-height: 1; }
+  .present p { margin: 4px 0 0; font-weight: 700; color: var(--soft); }
+
+  /* Five-finger piano */
+  .piano-wrap { margin: 30px auto 0; max-width: 720px; text-align: center; }
+  .piano-wrap h2 { font-family: 'Fredoka One', sans-serif; font-weight: normal; font-size: 26px; margin: 0 0 4px; }
+  .piano-wrap p { margin: 0 0 14px; color: var(--soft); }
+  .piano { display: flex; gap: 8px; }
+  .key { flex: 1; min-height: 120px; min-width: 52px; border: 3px solid var(--night); border-radius: 14px; background: #fff; cursor: pointer; font-family: 'Quicksand', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 12px 4px; touch-action: manipulation; }
+  .key .k-letter { font-family: 'Fredoka One', sans-serif; font-size: 34px; line-height: 1; color: var(--night); }
+  .key .k-finger { font-size: 15px; font-weight: 800; color: var(--green); margin-top: 4px; }
+  .key .k-num { font-size: 13px; color: var(--soft); }
+  .key:hover { background: #f2f7ff; }
+  .key:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+  .key.kbd-focus { outline: 4px solid var(--gold); outline-offset: 2px; }
+  .key.lit { background: var(--gold); }
+  .key.next { box-shadow: 0 0 0 4px rgba(31,122,77,.35); }
+  .key:active { transform: translateY(2px); }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 22px 0 0; }
+  .btn { min-height: 56px; min-width: 52px; padding: 12px 26px; border-radius: 40px; border: none; cursor: pointer; font-family: 'Fredoka One', sans-serif; font-size: 20px; background: var(--night); color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.2); touch-action: manipulation; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(2px); box-shadow: none; }
+  .btn:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+  .btn.alt { background: #fff; color: var(--night); border: 3px solid var(--night); box-shadow: none; }
+  .btn.green { background: var(--green); }
+  .btn:disabled { opacity: .45; cursor: default; transform: none; }
+  .kbd-hint { text-align: center; color: var(--soft); font-size: 15px; margin: 12px 0 0; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 34px 0 0; }
+  .links a { display: inline-block; min-height: 52px; padding: 13px 22px; border: 2px solid var(--line); border-radius: 40px; background: #fff; text-decoration: none; font-weight: 800; }
+  .links a:hover { border-color: var(--night); }
+
+  .grown { background: #f3efe6; border-radius: 28px; padding: 26px 28px; margin-top: 40px; }
+  .grown h2 { font-family: 'Fredoka One', sans-serif; font-weight: normal; font-size: 24px; margin: 0 0 8px; }
+  .grown p, .grown li { color: var(--soft); }
+  .grown ul { margin: 8px 0 0; padding-left: 22px; }
+  footer { border-top: 2px solid var(--line); padding: 24px 20px 40px; text-align: center; color: #9a948c; font-size: 15px; }
+  footer a { color: #9a948c; }
+
+  /* Cheer overlay */
+  #cheer { position: fixed; inset: 0; z-index: 60; display: none; place-items: center; background: rgba(46,42,107,.82); padding: 20px; }
+  #cheer.go { display: grid; }
+  #cheer .box { background: #fff; border-radius: 32px; max-width: 560px; width: 100%; padding: 34px 28px; text-align: center; position: relative; overflow: hidden; }
+  #cheer h2 { font-family: 'Bodoni Moda', serif; font-weight: 800; font-size: clamp(30px, 5vw, 44px); margin: 0 0 6px; color: var(--night); }
+  #cheer p { margin: 6px 0; color: var(--soft); }
+  #cheer .burst { font-size: 44px; letter-spacing: 6px; }
+  #cheer .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
+  #cheer .row a { display: inline-block; min-height: 52px; padding: 13px 22px; border-radius: 40px; background: var(--green); color: #fff; text-decoration: none; font-family: 'Fredoka One', sans-serif; font-size: 18px; }
+
+  /* Print worksheet: hidden on screen, shown when printing */
+  #print-sheet { display: none; }
+  @media print {
+    header.hero, .crumbs, .friends, .piano-wrap, .controls, .kbd-hint, .links, #snow, #cheer, .grown, footer, .btn { display: none !important; }
+    body { font-size: 14pt; background: #fff; }
+    main { max-width: none; padding: 0; }
+    #status { min-height: 0; font-size: 18pt; }
+    .stone { width: 30%; min-height: 0; border-radius: 12px; padding: 8px; }
+    .stone:nth-child(even) { transform: none; }
+    .stone .mel { display: none; }
+    #print-sheet { display: block; margin-top: 18px; }
+    #print-sheet h2 { font-family: 'Fredoka One', sans-serif; font-size: 18pt; }
+    #print-sheet table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    #print-sheet th, #print-sheet td { border: 1.5px solid #999; padding: 8px 10px; text-align: left; font-size: 13pt; }
+    #print-sheet p { margin: 6px 0; }
+  }
+
+  @media (max-width: 640px) {
+    .stone { width: 88px; min-height: 122px; }
+    .key { min-height: 104px; }
+    .key .k-letter { font-size: 28px; }
+    .friends figure { width: 104px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #snow { display: none; }
+    .stone.now, .stone { animation: none !important; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="kicker">🎄 Melody &amp; Barnaby's Music Nuggets</div>
+  <h1>The Jingle Bells Trail</h1>
+  <p>Melody has flown ahead to hide a present for Barnaby — but the way there is a trail of stepping stones, and each stone only lights up when you play its note. Follow the opening of <i>Jingle Bells</i>, one note at a time.</p>
+</header>
+
+<nav class="crumbs" aria-label="You are here"><a href="/">Melody &amp; Barnaby</a> › <a href="../">Christmas activities</a> › Jingle Bells Trail</nav>
+
+<main>
+  <div class="friends">
+    <figure><span id="melody-big" aria-hidden="true"></span><figcaption>Melody<small>The songbird · loves high notes</small></figcaption></figure>
+    <figure><span id="barnaby-big" aria-hidden="true"></span><figcaption>Barnaby<small>The bear · likes low notes, and taking his time</small></figcaption></figure>
+  </div>
+
+  <p id="status" role="status" aria-live="polite">Melody is waiting on stone 1.<small>Play the <b>E</b> key — finger 3 — to light it up.</small></p>
+
+  <ol class="trail" id="trail" aria-label="The trail of 11 stepping stones"></ol>
+
+  <div class="present" id="present">
+    <div class="barn" id="barnaby-present" aria-hidden="true"></div>
+    <div class="gift" id="gift" aria-hidden="true">🎁</div>
+    <p id="present-label">Barnaby is waiting at the end of the trail with his present.</p>
+  </div>
+
+  <section class="piano-wrap" aria-label="Five-finger piano">
+    <h2>Your five-finger piano</h2>
+    <p>Thumb (1) on Middle C. One finger for each note — just like in the Jingle Bells video.</p>
+    <div class="piano" id="piano" role="group" aria-label="Piano keys C to G"></div>
+    <div class="controls">
+      <button class="btn alt" id="hear" type="button">👂 Hear it</button>
+      <button class="btn alt" id="sofar" type="button">▶ Play the tune so far</button>
+      <button class="btn" id="again" type="button">↺ Start again</button>
+      <button class="btn alt" id="print" type="button">🖨️ Print the trail</button>
+    </div>
+    <p class="kbd-hint">On a keyboard: press <b>1–5</b> to play C–G, or use the <b>← →</b> arrow keys and <b>Enter</b>.</p>
+  </section>
+
+  <div id="print-sheet" aria-hidden="true">
+    <h2>The Jingle Bells Trail — print and play</h2>
+    <p>Thumb (1) on Middle C. Play each stone in order, holding the long notes for longer. Words: <i>Jingle bells, jingle bells, jingle all the way!</i></p>
+    <table>
+      <tr><th>Stone</th><th>Note</th><th>Finger</th><th>Word</th><th>How long</th></tr>
+      <tr><td>1</td><td>E</td><td>3</td><td>Jin-</td><td>Short</td></tr>
+      <tr><td>2</td><td>E</td><td>3</td><td>-gle</td><td>Short</td></tr>
+      <tr><td>3</td><td>E</td><td>3</td><td>bells</td><td>Long</td></tr>
+      <tr><td>4</td><td>E</td><td>3</td><td>Jin-</td><td>Short</td></tr>
+      <tr><td>5</td><td>E</td><td>3</td><td>-gle</td><td>Short</td></tr>
+      <tr><td>6</td><td>E</td><td>3</td><td>bells</td><td>Long</td></tr>
+      <tr><td>7</td><td>E</td><td>3</td><td>Jin-</td><td>Short</td></tr>
+      <tr><td>8</td><td>G</td><td>5</td><td>-gle</td><td>Short</td></tr>
+      <tr><td>9</td><td>C</td><td>1</td><td>all</td><td>Long-ish</td></tr>
+      <tr><td>10</td><td>D</td><td>2</td><td>the</td><td>Quick</td></tr>
+      <tr><td>11</td><td>E</td><td>3</td><td>way!</td><td>Longest — hold it!</td></tr>
+    </table>
+    <p>Melody &amp; Barnaby's Music Nuggets · melodyandbarnaby.com · The opening of Jingle Bells (traditional).</p>
+  </div>
+
+  <nav class="links" aria-label="Keep playing">
+    <a href="../jingle_bells_sheet.html">🖨️ Jingle Bells to print and play</a>
+    <a href="../carol_keys.html">🎹 Carol Keys</a>
+    <a href="../">🎄 All Christmas activities</a>
+  </nav>
+
+  <section class="grown" aria-label="For grown-ups">
+    <h2>For grown-ups</h2>
+    <p><b>What it teaches:</b> five-finger position (thumb on Middle C), the note names C to G, finger numbers 1 to 5, and long and short notes — “jingle bells” is short, short, long. The trail is the opening of <i>Jingle Bells</i> only (“Jingle bells, jingle bells, jingle all the way”), played exactly as in our Jingle Bells video and the Carol Keys game.</p>
+    <ul>
+      <li>About 5 minutes. Best played together the first time: read the stone aloud, then let your child find the key.</li>
+      <li>A wrong key is never a mistake to worry about — Barnaby snores, Melody gives a hint, and they try again. There is no score and nothing to lose.</li>
+      <li>Free, no account, no adverts, and nothing about your child is stored or sent anywhere. The sound is made on the device itself.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  Melody &amp; Barnaby's Music Nuggets · free music lessons for young children · arrangements © Andrew Lord 2026<br>
+  <a href="/privacy/">Privacy and contact — what we do and don't collect</a>
+</footer>
+
+<div id="cheer" role="dialog" aria-modal="true" aria-labelledby="cheer-title">
+  <div class="box">
+    <div class="burst" aria-hidden="true">❄️ 🎄 ❄️</div>
+    <h2 id="cheer-title">You did it!</h2>
+    <p>You played the whole opening of <i>Jingle Bells</i> — all 11 notes, from “Jingle bells” to “jingle all the way!”</p>
+    <p>Barnaby has opened his present. Melody says you are ready to play it for the family on Christmas Day.</p>
+    <div class="row">
+      <button class="btn green" id="play-again" type="button">▶ Play it again</button>
+      <a href="../jingle_bells_sheet.html">🖨️ Print the music</a>
+      <a href="../">🎄 Christmas activities</a>
+    </div>
+  </div>
+</div>
+
+<script src="../../mascots.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* The opening of Jingle Bells, as in music/christmas/carols.js (notes: [midi, beats],
+     60 = Middle C, beat = 0.42s). Only the opening: "Jingle bells, jingle bells,
+     jingle all the way" — not the whole song. */
+  var BEAT = 0.42;
+  var TRAIL = [
+    { midi: 64, beats: 1,   letter: "E", finger: 3, word: "Jin-",  len: "Short" },
+    { midi: 64, beats: 1,   letter: "E", finger: 3, word: "-gle",  len: "Short" },
+    { midi: 64, beats: 2,   letter: "E", finger: 3, word: "bells", len: "Long" },
+    { midi: 64, beats: 1,   letter: "E", finger: 3, word: "Jin-",  len: "Short" },
+    { midi: 64, beats: 1,   letter: "E", finger: 3, word: "-gle",  len: "Short" },
+    { midi: 64, beats: 2,   letter: "E", finger: 3, word: "bells", len: "Long" },
+    { midi: 64, beats: 1,   letter: "E", finger: 3, word: "Jin-",  len: "Short" },
+    { midi: 67, beats: 1,   letter: "G", finger: 5, word: "-gle",  len: "Short" },
+    { midi: 60, beats: 1.5, letter: "C", finger: 1, word: "all",   len: "Long-ish" },
+    { midi: 62, beats: 0.5, letter: "D", finger: 2, word: "the",   len: "Quick" },
+    { midi: 64, beats: 4,   letter: "E", finger: 3, word: "way!",  len: "Longest" }
+  ];
+  var KEYS = [
+    { midi: 60, letter: "C", finger: 1 },
+    { midi: 62, letter: "D", finger: 2 },
+    { midi: 64, letter: "E", finger: 3 },
+    { midi: 65, letter: "F", finger: 4 },
+    { midi: 67, letter: "G", finger: 5 }
+  ];
+
+  /* --- Mascots (the site's own drawings) with Santa hats, as on the Christmas hub --- */
+  var HAT = '<g transform="translate(50 6) rotate(-8)"><path d="M-27,12 C-22,-12 6,-30 30,-26 L27,-16 C16,-16 12,-6 27,12 Z" fill="#e8392c" stroke="#2b2250" stroke-width="2.3" stroke-linejoin="round"/>'
+    + '<rect x="-31" y="6" width="62" height="13" rx="6.5" fill="#fff" stroke="#2b2250" stroke-width="2.3"/><circle cx="31" cy="-25" r="7" fill="#fff" stroke="#2b2250" stroke-width="2.3"/></g>';
+  function withHat(svg) { return svg.replace("</svg>", HAT + "</svg>"); }
+  function drawMascots() {
+    if (!window.MASCOTS) return;
+    $("melody-big").innerHTML = withHat(window.MASCOTS.melody({ pose: "cheer" }));
+    $("barnaby-big").innerHTML = withHat(window.MASCOTS.barnaby({ pose: "wave" }));
+    $("barnaby-present").innerHTML = withHat(window.MASCOTS.barnaby({ pose: "wave" }));
+  }
+  function melodyBust() {
+    if (!window.MASCOTS) return "";
+    return withHat(window.MASCOTS.melody({ pose: "cheer", bust: true }));
+  }
+
+  /* --- Snow --- */
+  (function snow() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = $("snow"), html = "";
+    for (var i = 0; i < 30; i++) {
+      var s = 10 + Math.random() * 14;
+      html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + s.toFixed(0)
+        + 'px;opacity:' + (0.5 + Math.random() * 0.5).toFixed(2)
+        + ';animation-duration:' + (9 + Math.random() * 12).toFixed(1)
+        + 's;animation-delay:-' + (Math.random() * 20).toFixed(1) + 's">❄</i>';
+    }
+    box.innerHTML = html;
+  })();
+
+  /* --- Sound: real piano samples where they exist, triangle oscillator fallback ---
+     Same approach as Carol Keys: samples live at music/christmas/piano/<midi>.mp3. */
+  var ctx = null, buf = {};
+  function unlock() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") return ctx.resume();
+    return Promise.resolve();
+  }
+  function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function playNote(midi, dur, when) {
+    if (!ctx) return;
+    var at = when || ctx.currentTime;
+    var g = ctx.createGain();
+    g.connect(ctx.destination);
+    if (buf[midi]) {
+      var s = ctx.createBufferSource();
+      s.buffer = buf[midi];
+      s.connect(g);
+      g.gain.setValueAtTime(0.9, at);
+      g.gain.setTargetAtTime(0, at + Math.max(0.3, dur), 0.15);
+      s.start(at); s.stop(at + dur + 1);
+    } else {
+      var o = ctx.createOscillator();
+      o.type = "triangle";
+      o.frequency.value = midiFreq(midi);
+      o.connect(g);
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(0.28, at + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, at + dur + 0.3);
+      o.start(at); o.stop(at + dur + 0.4);
+    }
+  }
+  function loadSamples() {
+    if (!ctx) return;
+    TRAIL.concat(KEYS).forEach(function (n) {
+      var m = n.midi;
+      if (buf[m] || buf[m] === null) return;
+      buf[m] = null;
+      fetch("../../christmas/piano/" + m + ".mp3").then(function (r) {
+        if (!r.ok) return;
+        return r.arrayBuffer();
+      }).then(function (ab) {
+        if (!ab) return;
+        return ctx.decodeAudioData(ab);
+      }).then(function (decoded) { if (decoded) buf[m] = decoded; })
+      .catch(function () { /* keep the oscillator fallback */ });
+    });
+  }
+
+  /* --- Trail and piano --- */
+  var pos = 0, finished = false, focusIdx = 2, playing = false;
+  var trailEl = $("trail"), pianoEl = $("piano"), statusEl = $("status");
+
+  function buildTrail() {
+    trailEl.innerHTML = "";
+    TRAIL.forEach(function (step, i) {
+      var li = document.createElement("li");
+      li.className = "stone";
+      li.id = "stone-" + (i + 1);
+      li.innerHTML = '<span class="num">Stone ' + (i + 1) + '</span>'
+        + '<span class="mel" aria-hidden="true"></span>'
+        + '<span class="letter">' + step.letter + '</span>'
+        + '<span class="finger">finger ' + step.finger + '</span>'
+        + '<span class="word">' + step.word + '</span>'
+        + '<span class="len">' + step.len + ' note</span>';
+      trailEl.appendChild(li);
+    });
+  }
+  function buildPiano() {
+    pianoEl.innerHTML = "";
+    KEYS.forEach(function (k, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "key";
+      b.dataset.midi = k.midi;
+      b.setAttribute("aria-label", "Play " + k.letter + ", finger " + k.finger + " (keyboard key " + (i + 1) + ")");
+      b.innerHTML = '<span class="k-letter">' + k.letter + '</span>'
+        + '<span class="k-finger">finger ' + k.finger + '</span>'
+        + '<span class="k-num">key ' + (i + 1) + '</span>';
+      b.addEventListener("click", function () { pressKey(k.midi, b); });
+      pianoEl.appendChild(b);
+    });
+  }
+  function keyButton(midi) {
+    return pianoEl.querySelector('[data-midi="' + midi + '"]');
+  }
+  function render() {
+    var stones = trailEl.children;
+    for (var i = 0; i < stones.length; i++) {
+      stones[i].classList.remove("done", "now", "wrong");
+      stones[i].querySelector(".mel").innerHTML = "";
+      if (i < pos) stones[i].classList.add("done");
+      if (i === pos && !finished) stones[i].classList.add("now");
+    }
+    if (!finished && stones[pos]) stones[pos].querySelector(".mel").innerHTML = melodyBust();
+    var next = TRAIL[pos];
+    var keys = pianoEl.children;
+    for (var j = 0; j < keys.length; j++) {
+      keys[j].classList.toggle("next", !!next && +keys[j].dataset.midi === next.midi);
+      keys[j].classList.toggle("kbd-focus", j === focusIdx);
+    }
+    $("sofar").disabled = pos === 0 || playing;
+    $("hear").disabled = finished || playing;
+  }
+  function say(main, sub) {
+    statusEl.innerHTML = main + (sub ? "<small>" + sub + "</small>" : "");
+  }
+
+  function pressKey(midi, btn) {
+    if (finished || playing) return;
+    unlock().then(loadSamples);
+    var step = TRAIL[pos];
+    var dur = Math.max(0.45, step.beats * BEAT);
+    if (midi === step.midi) {
+      playNote(midi, dur);
+      if (btn) { btn.classList.add("lit"); setTimeout(function () { btn.classList.remove("lit"); }, 450); }
+      pos++;
+      if (pos >= TRAIL.length) { finish(); return; }
+      var next = TRAIL[pos];
+      say("Lovely! Melody hops to stone " + (pos + 1) + ".",
+        "Next: <b>" + next.letter + "</b> — finger " + next.finger + " — “" + next.word + "”" + (next.len !== "Short" ? " (" + next.len.toLowerCase() + " note — hold it a little longer)" : ""));
+      render();
+    } else {
+      var tried = KEYS.filter(function (k) { return k.midi === midi; })[0];
+      playNote(midi, 0.3);
+      var stone = $("stone-" + (pos + 1));
+      stone.classList.add("wrong");
+      setTimeout(function () { stone.classList.remove("wrong"); }, 450);
+      say("Barnaby snores… <span aria-hidden=\"true\">💤</span> that was " + tried.letter + ".",
+        "Try the <b>" + step.letter + "</b> key — finger " + step.finger + ". No rush, Barnaby likes taking his time.");
+    }
+  }
+
+  function hearNext() {
+    if (finished || playing) return;
+    unlock().then(loadSamples);
+    var step = TRAIL[pos];
+    playNote(step.midi, Math.max(0.45, step.beats * BEAT));
+    say("That was the next note: <b>" + step.letter + "</b>.",
+      "Now find the " + step.letter + " key — finger " + step.finger + ".");
+  }
+  function playSoFar() {
+    if (pos === 0 || playing) return;
+    unlock().then(loadSamples);
+    playing = true; render();
+    var t = ctx.currentTime + 0.1;
+    TRAIL.slice(0, pos).forEach(function (step) {
+      playNote(step.midi, Math.max(0.45, step.beats * BEAT), t);
+      t += step.beats * BEAT;
+    });
+    var total = (t - ctx.currentTime) * 1000 + 300;
+    setTimeout(function () { playing = false; render(); }, total);
+  }
+  function playFullTune() {
+    unlock().then(loadSamples);
+    var t = ctx.currentTime + 0.15;
+    TRAIL.forEach(function (step) {
+      playNote(step.midi, Math.max(0.45, step.beats * BEAT), t);
+      t += step.beats * BEAT;
+    });
+  }
+  function finish() {
+    finished = true;
+    render();
+    $("gift").textContent = "🎉";
+    $("present-label").textContent = "Barnaby opened his present — it was a shiny new bell!";
+    $("barnaby-present").innerHTML = window.MASCOTS ? withHat(window.MASCOTS.barnaby({ pose: "cheer" })) : "";
+    say("You finished the trail! <span aria-hidden=\"true\">🎄</span>",
+      "All 11 notes — jingle bells, jingle bells, jingle all the way!");
+    playFullTune();
+    setTimeout(function () { $("cheer").classList.add("go"); $("play-again").focus(); }, 2400);
+  }
+  function reset() {
+    pos = 0; finished = false; playing = false;
+    $("cheer").classList.remove("go");
+    $("gift").textContent = "🎁";
+    $("present-label").textContent = "Barnaby is waiting at the end of the trail with his present.";
+    $("barnaby-present").innerHTML = window.MASCOTS ? withHat(window.MASCOTS.barnaby({ pose: "wave" })) : "";
+    say("Melody is waiting on stone 1.", "Play the <b>E</b> key — finger 3 — to light it up.");
+    render();
+  }
+
+  /* --- Controls and keyboard --- */
+  $("hear").addEventListener("click", hearNext);
+  $("sofar").addEventListener("click", playSoFar);
+  $("again").addEventListener("click", reset);
+  $("print").addEventListener("click", function () { window.print(); });
+  $("play-again").addEventListener("click", reset);
+  document.addEventListener("keydown", function (e) {
+    if ($("cheer").classList.contains("go")) {
+      if (e.key === "Escape") reset();
+      return;
+    }
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= 5) { pressKey(KEYS[n - 1].midi, keyButton(KEYS[n - 1].midi)); return; }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      focusIdx = (focusIdx + (e.key === "ArrowRight" ? 1 : KEYS.length - 1)) % KEYS.length;
+      render();
+      keyButton(KEYS[focusIdx].midi).focus();
+      return;
+    }
+    if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.classList.contains("key")) {
+      e.preventDefault();
+      pressKey(+document.activeElement.dataset.midi, document.activeElement);
+    }
+  });
+
+  buildTrail();
+  buildPiano();
+  drawMascots();
+  render();
+})();
+</script>
+</body>
+</html>
