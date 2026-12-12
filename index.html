@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Melody &amp; Barnaby's Music Nuggets: learn to read music</title>
-<meta name="description" content="Short, friendly music lessons and free piano games for children aged about 4 to 7, with Melody the songbird and Barnaby the bear.">
+<title>Melody &amp; Barnaby: free learning adventures for children</title>
+<meta name="description" content="Free learning adventures for children aged about 4 to 8 — music, phonics and maths with Melody the songbird and Barnaby the bear. No sign-up, no adverts.">
 <meta name="theme-color" content="#9fd6fb">
 <link rel="canonical" href="https://melodyandbarnaby.com/">
-<meta property="og:title" content="Melody &amp; Barnaby's Music Nuggets">
-<meta property="og:description" content="Learn to read music, one little nugget at a time. Short lessons and free games for ages 4 to 7.">
+<meta property="og:title" content="Melody &amp; Barnaby: free learning adventures for children">
+<meta property="og:description" content="Free learning adventures for children aged about 4 to 8 — music, phonics and maths with Melody the songbird and Barnaby the bear. No sign-up, no adverts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://melodyandbarnaby.com/">
 <meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
@@ -61,8 +61,8 @@ header{position:relative;z-index:3;display:flex;align-items:center;justify-conte
 .logo .faces{display:flex}
 .logo .faces svg{width:46px;height:46px}
 .logo .faces svg+svg{margin-left:-10px}
-nav{display:flex;gap:clamp(14px,2.4vw,34px);font-weight:700}
-nav a{white-space:nowrap;text-decoration:none;padding:10px 2px;border-bottom:3px solid transparent}
+nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.4vw,34px);font-weight:700}
+nav a{white-space:nowrap;text-decoration:none;padding:10px 2px;border-bottom:3px solid transparent;min-height:52px;display:inline-flex;align-items:center}
 nav a:hover{border-color:var(--ink)}
 .copy{position:relative;z-index:3;width:100%;padding-top:clamp(8px,2.4vh,30px)}
 h1{font-size:clamp(40px,min(6vw,8.5vh),84px);line-height:1;max-width:11.5em;letter-spacing:-.005em}
@@ -117,6 +117,26 @@ h1{font-size:clamp(40px,min(6vw,8.5vh),84px);line-height:1;max-width:11.5em;lett
 .nug .go svg{width:14px;height:14px}
 .more{display:flex;justify-content:center;margin-top:36px}
 
+/* ---------- choose a subject ---------- */
+.subjects{padding-block:clamp(52px,7vw,96px)}
+.subjects .lead{margin-top:16px;max-width:32em}
+.cards{list-style:none;margin:clamp(26px,3.4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(18px,2vw,28px)}
+.card{display:flex;flex-direction:column;background:#fff;border:var(--line);border-radius:22px;padding:24px 24px 20px;box-shadow:0 8px 0 var(--ink)}
+.card .tag{font-weight:700;color:#b93f04}
+.card h3{font-size:clamp(25px,2.4vw,32px);margin:6px 0 8px}
+.card p{flex:1}
+.card a{margin-top:18px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;text-decoration:none;font-weight:700;font-size:17px;background:var(--bg,#f0eefb)}
+.card a:hover{background:var(--ink);color:#fff}
+.card.c-music{--bg:#ff9a4d}
+.card.c-phonics{--bg:#2dd4bf}
+.card.c-maths{--bg:#8c8ffb}
+.card.c-maths a{color:#fff}
+
+/* ---------- puzzles ---------- */
+.puzzles{background:#fff7e6;padding-block:clamp(52px,7vw,96px)}
+.puzzles p{margin-top:16px;max-width:30em}
+.puzzles .acts{margin-top:22px}
+
 /* ---------- print ---------- */
 .print{padding-block:clamp(60px,8vw,112px)}
 .print .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);align-items:center}
@@ -159,7 +179,6 @@ footer .logo span span{color:var(--bow)}
   .print .sheets{order:2}
 }
 @media(max-width:700px){
-  header nav a:not(:last-child){display:none}
   .logo .faces svg{width:40px;height:40px}
   .hero{min-height:0}
   .cloud{display:none}
@@ -204,15 +223,15 @@ footer .logo span span{color:var(--bow)}
     </svg>
   </div>
   <header class="in">
-    <a class="logo" href="#top"><span class="faces" aria-hidden="true"></span><span>Melody &amp; Barnaby's<span>Music Nuggets</span></span></a>
-    <nav aria-label="Main"><a href="#nuggets">Lessons</a><a href="/music/arcade.html">Games</a><a href="/print/">Print</a><a href="#grown-ups">Grown-ups</a></nav>
+    <a class="logo" href="/"><span class="faces" aria-hidden="true"></span><span>Melody &amp; Barnaby<span>Learning adventures</span></span></a>
+    <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav>
   </header>
   <div class="in copy">
-    <h1>Learn to read music, one little nugget at a time</h1>
-    <p>Short lessons and free piano games for ages 4 to 7, with Melody the songbird and Barnaby the bear.</p>
+    <h1>Learn, play and explore, one little adventure at a time</h1>
+    <p>Free learning adventures for children aged about 4 to 8 — music, phonics and maths with Melody the songbird and Barnaby the bear. No sign-up, no adverts.</p>
     <div class="acts">
-      <a class="btn main" href="https://youtu.be/flZFzHgGaAw"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>Watch Nugget 1</a>
-      <a class="btn" href="/music/arcade.html">Play the games</a>
+      <a class="btn main" href="/#nuggets"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>Start with music</a>
+      <a class="btn" href="#subjects">Explore the subjects</a>
     </div>
   </div>
   <div class="stage" id="stage">
@@ -232,6 +251,18 @@ footer .logo span span{color:var(--bow)}
     </div>
   </section>
 
+  <section class="subjects" id="subjects">
+    <div class="in">
+      <h2>Choose a subject</h2>
+      <p class="lead">Three subjects to explore, all free, all with Melody and Barnaby along for the ride.</p>
+      <ul class="cards">
+        <li class="card c-music"><span class="tag">Ages 4 to 7</span><h3>Music</h3><p>The Music Nuggets pathway: learn to read music, one little Nugget at a time. Watch the lesson, then play its game.</p><a href="/#nuggets">Start with music</a></li>
+        <li class="card c-phonics"><span class="tag">Ages 4 to 5</span><h3>Phonics</h3><p>Letter sounds, blending and first reading, with games that build up step by step.</p><a href="/phonics/">Start with phonics</a></li>
+        <li class="card c-maths"><span class="tag">Ages 7 to 8</span><h3>Maths</h3><p>Times tables and column sums, practised little and often until they stick.</p><a href="/maths/">Start with maths</a></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="all" id="nuggets">
     <div class="in">
       <div class="headrow"><h2>Start at number one</h2><p>Each Nugget is one small idea. Watch the lesson, then play its game.</p></div>
@@ -240,12 +271,20 @@ footer .logo span span{color:var(--bow)}
     </div>
   </section>
 
+  <section class="puzzles" id="puzzles">
+    <div class="in">
+      <h2>Puzzles to play and print</h2>
+      <p>Word searches, crosswords, listening games and more to play online or print out — including four Christmas puzzles with Melody, Barnaby and Harmony.</p>
+      <div class="acts"><a class="btn main" href="/puzzles/">See the puzzles</a></div>
+    </div>
+  </section>
+
   <section class="print" id="print">
     <div class="in">
       <div class="sheets" aria-hidden="true"><svg id="sheets" viewBox="0 0 520 380"></svg></div>
-      <div><h2>Music to print and put on the piano</h2>
-        <p>Jingle Bells, Ode to Joy and colouring sheets of Melody, Barnaby and Harmony, free to download and print.</p>
-        <div class="acts" style="margin-top:22px"><a class="btn main" href="/print/">See the sheets</a></div></div>
+      <div><h2>Print it out and play</h2>
+        <p>Music sheets, colouring sheets of Melody, Barnaby and Harmony, and printable puzzles — free to download and print.</p>
+        <div class="acts" style="margin-top:22px"><a class="btn main" href="/print/">See what to print</a></div></div>
     </div>
   </section>
 
@@ -259,9 +298,9 @@ footer .logo span span{color:var(--bow)}
 
   <section class="night" id="grown-ups">
     <div class="in two">
-      <div><h2>For grown-ups</h2><p class="lead">A gentle first step into reading music, for children at home, in a class or having piano lessons.</p></div>
+      <div><h2>For grown-ups</h2><p class="lead">A gentle first step into learning, for children at home, in a class or having piano lessons.</p></div>
       <dl>
-        <div><dt>What does it cost?</dt><dd>Nothing. The lessons are free on YouTube, and the games are free here, with no sign-up and no adverts in them. <a href="/privacy/" style="color:inherit">Read what we do and don't collect.</a></dd></div>
+        <div><dt>What does it cost?</dt><dd>Nothing. The lessons are free on YouTube, and the games are free here, with no sign-up and no adverts in them. The same free, no-sign-up promise covers phonics and maths too. <a href="/privacy/" style="color:inherit">Read what we do and don't collect.</a></dd></div>
         <div><dt>Do we need a piano?</dt><dd>No. The games have a piano on the screen. If you have a real one, even better.</dd></div>
         <div><dt>Crotchet or quarter note?</dt><dd>Both. We use the British names and give the American ones too.</dd></div>
         <div><dt>When is the next one?</dt><dd>New Nuggets come out on Wednesdays and Saturdays.</dd></div>
@@ -272,8 +311,8 @@ footer .logo span span{color:var(--bow)}
 </main>
 <footer>
   <div class="in">
-    <a class="logo" href="#top"><span class="faces" aria-hidden="true"></span><span>Melody &amp; Barnaby's<span>Music Nuggets</span></span></a>
-    <nav aria-label="More"><a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a><a href="https://www.instagram.com/melodyandbarnaby">Instagram</a><a href="/music/arcade.html">Music games</a><a href="/arcade/">Tiny Games Arcade</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/privacy/">Privacy and contact</a></nav>
+    <p>Melody &amp; Barnaby — free learning adventures for young children &middot; melodyandbarnaby.com &middot; © Andrew Lord 2026</p>
+    <nav aria-label="More"><a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a><a href="https://www.instagram.com/melodyandbarnaby">Instagram</a><a href="/music/arcade.html">Lesson games</a><a href="/arcade/">Arcade — all games</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/privacy/">Privacy and contact</a></nav>
   </div>
 </footer>
 
