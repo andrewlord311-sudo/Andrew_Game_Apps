@@ -54,7 +54,7 @@
   /* The trail: one horizontal strip of 11 small stones, all visible at once.
      11 stones must fit a ~360px phone with no scrolling: each stone is a
      small circle, letter only, with the current one enlarged and green. */
-  .trail { list-style: none; margin: 30px auto 0; padding: 0; display: flex; justify-content: space-between; gap: 3px; max-width: 640px; }
+  .trail { list-style: none; margin: 48px auto 0; padding: 0; display: flex; justify-content: space-between; gap: 3px; max-width: 640px; }
   .stone { flex: 1 1 0; min-width: 0; aspect-ratio: 1; max-width: 44px; border: 2px solid var(--line); border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; position: relative; transition: background .2s, border-color .2s, transform .2s; }
   .stone .letter { font-family: 'Fredoka One', sans-serif; font-size: 17px; line-height: 1; color: var(--night); }
   .stone .mel { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); width: 34px; height: 34px; margin-bottom: -4px; }
@@ -70,8 +70,8 @@
      pinned piano on a phone. Melody and Barnaby sit on it as small busts. */
   #now-card { max-width: 640px; margin: 16px auto 0; background: #fff; border: 3px solid var(--green); border-radius: 28px; padding: 14px 18px 16px; text-align: center; box-shadow: 0 6px 0 rgba(31,122,77,.15); }
   #now-card .pals { display: flex; justify-content: center; gap: 10px; align-items: flex-end; }
-  #now-card .pals span { width: 72px; height: 72px; display: block; }
-  #now-card .pals-note { font-size: 14px; font-weight: 700; color: var(--soft); margin: 4px 0 0; }
+  #now-card .pals span { width: 72px; height: 90px; display: block; }
+  #now-card .pals-note { font-size: 14px; font-weight: 700; color: var(--soft); margin: 8px 0 0; }
   #now-card .pals svg { width: 100%; height: 100%; display: block; overflow: visible; }
   #now-card .now-num { font-size: 14px; font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: 1px; }
   #now-card .now-letter { font-family: 'Fredoka One', sans-serif; font-size: clamp(56px, 15vw, 84px); line-height: 1; color: var(--night); margin: 2px 0; }
@@ -170,7 +170,8 @@
     #status small { font-size: 15px; }
     .stone .letter { font-size: 15px; }
     .stone .mel { width: 46px; height: 46px; }
-    #now-card .pals span { width: 84px; height: 84px; }
+    .trail { margin-top: 64px; }
+    #now-card .pals span { width: 84px; height: 106px; }
     #now-card { margin-top: 12px; padding: 10px 14px 12px; }
     #now-card .now-letter { font-size: 56px; }
     .key { min-height: 76px; }
