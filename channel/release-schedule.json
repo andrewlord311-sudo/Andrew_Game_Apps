@@ -100,6 +100,13 @@
       "videoId": "Ahazurj2CD0",
       "publishAfter": "2026-12-30T15:00:00Z",
       "done": false
+    },
+    {
+      "game": "climb_the_ladder.html",
+      "video": 24,
+      "videoId": "5iyVi0J4E0E",
+      "publishAfter": "2027-01-06T15:00:00Z",
+      "done": false
     }
   ]
 }

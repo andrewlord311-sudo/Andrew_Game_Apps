@@ -155,6 +155,14 @@
                 comingSoon: false
             },
             {
+                title: "Note Ladder: Climb the Ladder",
+                description: "Every C has the same name! Tap all the Cs on the keys, spot them on the stave, and count them up the piano.",
+                emoji: "🪜",
+                color: "#0d9488", // Teal accent, like Note Ladder
+                file: "climb_the_ladder.html",
+                comingSoon: false
+            },
+            {
                 title: "Beat Tapper",
                 description: "Feel the beat! Tap along with the drum, keep the beat going when it stops, and decide: steady or wobbly?",
                 emoji: "🥁",
