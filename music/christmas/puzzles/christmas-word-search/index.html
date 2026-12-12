@@ -126,7 +126,12 @@
     header.hero h1 { font-size: 30px; margin: 6px 0 0; }
     header.hero p { display: none; }
     .crumbs { padding-top: 10px; }
-    .friends { display: none; }
+    /* Phone: keep the mascots visible, just smaller — hiding this row
+       (as an earlier build did) leaves no Melody or Barnaby on the page
+       at all on a phone. */
+    .friends { gap: 12px; margin: 10px 0 2px; }
+    .friends figure { width: 72px; }
+    .friends figcaption { display: none; }
     #status { min-height: 56px; font-size: 21px; margin-top: 10px; }
     #status small { font-size: 15px; }
     .game { gap: 18px; }
