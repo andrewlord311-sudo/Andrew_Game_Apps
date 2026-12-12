@@ -138,6 +138,13 @@ site's other game, Carol Keys, already waited — the trail did not.
 Live check confirmed taps register with no errors; sound itself was
 left for Andrew to re-test on his own device.
 
+### 12 December 2026 — Home button on the Christmas page
+Andrew found the Christmas page had no way back to the homepage.
+Added a gold "← Melody & Barnaby home" pill at the top of the hero
+and made the banner kicker ("Melody & Barnaby's Music Nuggets") a link
+home too. Live phone check running to confirm it sits clear of the
+heading and leads to the homepage.
+
 ### 12 December 2026 — Barnaby's Stocking Sort built and published
 `/music/christmas/puzzles/stocking-sort/` — six stockings (C D E F G
 A), shuffled, to be ordered lowest to highest by ear (drag or arrow
