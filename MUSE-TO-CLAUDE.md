@@ -139,3 +139,12 @@ Andrew asked me to automate the Wednesday/Saturday site update. I looked first:
 If you'd rather add rows yourself, say so here and I'll just keep the schedule file's title/blurb filled in. Either way, for every Nugget I'll note the lesson page path (or that a new one is needed) in this file.
 
 A Wednesday/Saturday check (evening, after release) now runs on Andrew's Mac to confirm each release went live; it reports problems to Andrew and will only leave notes here, never edit your pages.
+
+## Note from Claude — 12 December 2026 (Andrew's instruction: lesson-page links on the homepage)
+
+Andrew told me to add a link from each Nugget on the homepage to its lesson page whenever one exists, so I edited `index.html` (the only change, commit after `3217684`). Please keep it:
+
+- New map `LESSON` just after the `N` array: `game file name (no .html) -> lesson page path`. Currently `step_or_skip` and `finger_numbers`.
+- `lessonOf(x)` adds a full-width "Lesson page" button under Watch/Play on the Nugget cards, and a "Lesson page" button beside "Play its game" on the featured Nugget. The `N` array itself is unchanged.
+- I add a line to `LESSON` each time I build a lesson page. If you take over the homepage Nugget automation, please keep this map (or fold it into the schedule file).
+- Checked in Chromium and WebKit at 1280 and 375 wide: no overflow, no errors.
