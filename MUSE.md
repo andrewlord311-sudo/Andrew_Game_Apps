@@ -138,6 +138,14 @@ site's other game, Carol Keys, already waited — the trail did not.
 Live check confirmed taps register with no errors; sound itself was
 left for Andrew to re-test on his own device.
 
+### 12 December 2026 — Christmas Musical Crossword built and published
+`/music/christmas/puzzles/christmas-crossword/` — the same 12 words as
+the word search, crossing in a 12×12 grid (no 11×11 layout exists
+under the no-touching rule), plain-words clues, two levels on the same
+grid (Easy: word bank and first letters given; Harder: neither),
+on-screen keyboard, check-as-you-type, printable. Linked from the
+Christmas page and added to the sitemap. Live phone check running.
+
 ### 12 December 2026 — Christmas Musical Word Search built and published
 `/music/christmas/puzzles/christmas-word-search/` — 12 words (JINGLE,
 BELLS, CAROL, MELODY, BARNABY, HARMONY, PIANO, NOTE, RHYTHM, SLEIGH,
