@@ -79,6 +79,11 @@ a YouTube video or one of the games paired with a video.
    cannot hear sound; sound must be re-tested on a real device.
 4. If Andrew reports a problem, Muse owns it, finds the cause, fixes it
    and re-checks. See the sound fix and the phone rebuild below.
+5. After any site change Claude could notice or depend on, update
+   `MUSE-TO-CLAUDE.md` in the same batch — dated, what changed, and
+   what it means for the video/game side. This repo is a clone of
+   Andrew's local Mac second brain, and that file is how Claude hears
+   about Muse's changes.
 
 ## Work log
 
@@ -99,9 +104,15 @@ changed pages verified live (200, shared nav present, every nav/footer
 link 200, puzzle-page mascot paths intact). Deliberately left alone:
 the 22 paired music game pages (Claude's, heterogeneous; they navigate
 home via back-link.js), `/fun/`, and `404.html` (a short-link
-redirector that must not gain page chrome). Live browser check of the
-new nav at phone width is still outstanding — subagents cannot drive a
-live browser. Full log: `~/workspace/melody-barnaby/rebuild/LOG.md`.
+redirector that must not gain page chrome). Live phone checks the same
+evening (about 20:49–20:57) confirmed the new nav, subject cards,
+Nugget pathway, Puzzles/Print hubs and Christmas links — after two
+fixes the checks caught: the homepage nav wrapping under the logo on
+narrow screens (it had stacked vertically down the right), and the
+Jingle Bells Trail caption and status text clearing the mascots' Santa
+hats (the bust drawings spill well outside their boxes, so the busts
+are now rendered smaller inside taller boxes). Full log:
+`~/workspace/melody-barnaby/rebuild/LOG.md`.
 
 ### 12 December 2026 — site audit
 Muse audited melodyandbarnaby.com (read-only crawl): well built, fast,
@@ -230,8 +241,18 @@ the page; Muse added extra clearance below the dock the same day.
 
 ## Open items (as of 12 December 2026)
 
-- The four remaining Christmas puzzles (Stocking Sort next, if Andrew
-  wants it).
+- **Automate new Nuggets (Andrew asked, 12 Dec 2026).** New videos
+  and games are released on Wednesdays and Saturdays, and each one
+  currently has to be added to the site by hand: the homepage Nugget
+  list, the arcade catalogue, a lesson page, and the sitemap. Work out
+  an automated route — e.g. a script or workflow that takes the new
+  video's YouTube ID and title, the paired game's path and the lesson
+  page, and updates all four places. Until it exists, add each new
+  Nugget by hand after release. Claude has been asked (in
+  `MUSE-TO-CLAUDE.md`) to leave those three facts in a short note
+  when a new Nugget ships.
+- Remaining Christmas puzzles, not built: Harmony's Snowflake Pairs,
+  Rhythm Wrapping Paper, The Missing Carol.
 - Remaining audit items: meta/canonical/social tags on the arcade and
   game pages; the four broken arcade references; Jingle Bells video
   linked from the homepage; a subscribe call-to-action for grown-ups;
