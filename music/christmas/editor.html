@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music sheet editor</title>
+    <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* A very simple music editor: type the tune on the left, see the printable page on the right.
+     The page follows the Carol sheet style guide (vault: Music teaching/Characters and art). */
+  :root { --ink: #1d1a17; --soft: #5b5650; --red: #c8102e; --green: #1f7a4d; --paper: #ffffff; --panel: #f5f2ec; --line: #ddd5c8; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #e9e6e1; font-family: Nunito, system-ui, sans-serif; color: var(--ink); display: grid; grid-template-columns: 430px 1fr; }
+
+  /* ---------- the editor panel ---------- */
+  #panel { background: var(--panel); border-right: 2px solid var(--line); display: flex; flex-direction: column; height: 100vh; }
+  #panel header { padding: 14px 16px 10px; }
+  #panel h1 { font-size: 20px; margin: 0 0 10px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tools button, .tools label { font: inherit; font-size: 15px; font-weight: 700; border: 2px solid var(--ink); background: #fff; border-radius: 20px; padding: 5px 13px; cursor: pointer; }
+  .tools button.main { background: var(--green); border-color: var(--green); color: #fff; }
+  .tools button:hover, .tools label:hover { background: #fff6e8; }
+  .tools button.main:hover { background: #17633e; }
+  .tools input[type=file] { display: none; }
+  #status { margin: 10px 0 0; font-size: 14px; min-height: 20px; color: var(--green); font-weight: 700; }
+  #status.bad { color: var(--red); }
+  #src { flex: 1; margin: 0 16px; border: 2px solid var(--line); border-radius: 12px; padding: 12px; font: 15px/1.55 ui-monospace, Menlo, monospace; color: var(--ink); background: #fff; resize: none; tab-size: 8; }
+  #src:focus { outline: none; border-color: var(--green); }
+  details { margin: 10px 16px 14px; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; line-height: 1.45; max-height: 42vh; overflow: auto; }
+  details summary { font-weight: 700; cursor: pointer; }
+  details code { background: var(--panel); padding: 0 4px; border-radius: 4px; font-size: 13px; }
+  details table { border-collapse: collapse; margin: 6px 0; }
+  details td { padding: 1px 10px 1px 0; vertical-align: top; }
+
+  /* ---------- the preview ---------- */
+  #view { overflow: auto; height: 100vh; padding: 24px; }
+  #scaler { transform-origin: top left; }
+  .page { width: 1240px; height: 1754px; background: var(--paper); padding: 90px 100px 70px; position: relative; overflow: hidden; box-shadow: 0 6px 30px rgba(0,0,0,.12); }
+  .page header { display: grid; grid-template-columns: 430px 1fr; gap: 40px; align-items: center; }
+  .page header svg.banner { width: 430px; height: 190px; display: block; }
+  .page h1#title { font-family: "Bodoni Moda", Didot, serif; font-weight: 800; font-size: 92px; line-height: 1; margin: 0; letter-spacing: -1px; }
+  .credits { text-align: right; font-size: 25px; line-height: 1.45; color: var(--soft); margin-top: 22px; white-space: pre-line; }
+  .lesson { margin: 22px 0 0; display: flex; gap: 18px; align-items: baseline; font-size: 24px; color: var(--soft); min-height: 34px; }
+  .lesson b { color: var(--green); font-weight: 700; letter-spacing: .5px; text-transform: uppercase; font-size: 19px; }
+  #music { margin-top: 18px; }
+  #music svg text.lyric { font-family: Academico, "Century Schoolbook", serif; font-weight: bold; font-size: 11.5px; fill: var(--ink); }
+  #music svg text.tempo { font-family: Academico, "Century Schoolbook", serif; font-weight: bold; font-size: 14px; fill: var(--ink); }
+  #music svg text.hand { fill: var(--green); }
+  #music svg text.finger { font-family: Academico, serif; font-weight: bold; font-size: 11px; fill: var(--ink); }
+  #music svg text.puzzle { font-family: Academico, serif; font-weight: bold; font-size: 11.5px; fill: var(--red); }
+  #music svg text.barno { font-family: Academico, serif; font-size: 8.5px; fill: var(--ink); }
+  .look { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 12px; }
+  .look:empty { display: none; }
+  .look div { border: 2.5px solid #e4ded5; border-radius: 18px; padding: 12px 18px 14px; font-size: 18px; line-height: 1.3; color: var(--soft); }
+  .look b { display: block; color: var(--ink); font-size: 21px; margin-bottom: 4px; }
+  .page footer { position: absolute; left: 100px; right: 100px; bottom: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+  .hand { border-top: 3px solid var(--ink); padding-top: 18px; }
+  .hand h2, .friends h2 { margin: 0 0 12px; font-size: 19px; text-transform: uppercase; letter-spacing: 1px; color: var(--green); }
+  .hand p { margin: 12px 0 0; font-size: 21px; color: var(--soft); line-height: 1.4; }
+  .friends { display: flex; align-items: flex-end; gap: 10px; border-top: 3px solid var(--ink); padding-top: 18px; }
+  .friends .pals svg { width: 120px; height: 150px; }
+  .bubble { position: relative; background: #fff6e8; border: 2.5px solid var(--ink); border-radius: 22px; padding: 16px 20px; font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 60px; }
+  .bubble small { display: block; font-weight: 400; font-size: 18px; color: var(--soft); margin-top: 6px; }
+  .bubble:after { content: ""; position: absolute; left: -16px; bottom: 26px; border: 14px solid transparent; border-right-color: var(--ink); border-left: 0; }
+  .brand { position: absolute; left: 100px; right: 100px; bottom: 26px; display: flex; justify-content: space-between; font-size: 16px; color: #9a948c; }
+
+  @media print {
+    @page { size: A4; margin: 0; }
+    body { display: block; background: #fff; }
+    #panel { display: none; }
+    #view { padding: 0; overflow: visible; height: auto; }
+    #scaler { transform: none !important; zoom: 0.64; }
+    .page { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<section id="panel">
+  <header>
+    <h1>🎼 Music sheet editor</h1>
+    <div class="tools">
+      <button class="main" id="play">▶ Play</button>
+      <button id="print">🖨 Print / PDF</button>
+      <button id="save">💾 Save file</button>
+      <label>📂 Open file<input type="file" id="open" accept=".txt,text/plain"></label>
+      <button id="example">↺ Jingle Bells</button>
+    </div>
+    <div id="status"></div>
+  </header>
+  <textarea id="src" spellcheck="false"></textarea>
+  <details>
+    <summary>How to write the music</summary>
+    <p><b>One note per line:</b> the note, how long, then the word. A line with just <code>|</code> is a bar line.</p>
+    <table>
+      <tr><td><code>E q Jin-</code></td><td>E, a crotchet, the word "Jin" joined to the next word by a hyphen</td></tr>
+      <tr><td><code>G q gle [5]</code></td><td>finger 5 written above the note</td></tr>
+      <tr><td><code>E q Jin- [3?]</code></td><td>a puzzle above the note: "3 on __?"</td></tr>
+      <tr><td><code>C5 h</code></td><td>the C above Middle C (no word)</td></tr>
+      <tr><td><code>F# q</code> · <code>Bb q</code></td><td>sharp and flat</td></tr>
+      <tr><td><code>R q</code></td><td>a crotchet rest</td></tr>
+    </table>
+    <p><b>Lengths:</b> <code>e</code> quaver · <code>q</code> crotchet · <code>q.</code> dotted crotchet · <code>h</code> minim · <code>h.</code> dotted minim · <code>w</code> semibreve.</p>
+    <p><b>Notes:</b> <code>C D E F G A B</code> are the notes from Middle C upwards. Add <code>5</code> for the octave above (<code>C5</code>), <code>3</code> for the octave below (<code>G3</code>).</p>
+    <p><b>The top lines</b> (<code>title:</code>, <code>credits:</code>, <code>tempo:</code>, <code>play with:</code>, <code>time:</code>, <code>speed:</code>, <code>bars per line:</code>, <code>hand:</code>, <code>tip:</code>, <code>bubble:</code>) set the words around the music. Use <code>/</code> for a new line in the credits, and <code>Title | text</code> in a tip. Delete a line to leave it out.</p>
+    <p>Everything is saved in this browser as you type. Use <b>Save file</b> to keep a copy.</p>
+  </details>
+</section>
+
+<section id="view"><div id="scaler">
+<div class="page">
+  <header>
+    <svg class="banner" viewBox="0 0 430 190" aria-hidden="true" id="banner"></svg>
+    <div>
+      <h1 id="title"></h1>
+      <div class="credits" id="credits"></div>
+    </div>
+  </header>
+  <div class="lesson" id="lesson"></div>
+  <div id="music"></div>
+  <div class="look" id="tips"></div>
+  <footer>
+    <div class="hand">
+      <h2>Ready, steady…</h2>
+      <svg id="keys" viewBox="0 0 470 150" width="470" height="150" aria-label="Right hand on C D E F G, fingers 1 to 5"></svg>
+      <p>Thumb on Middle C. Each finger has its own key.</p>
+    </div>
+    <div class="friends">
+      <div class="pals" id="pals"></div>
+      <div class="bubble" id="bubble"></div>
+    </div>
+  </footer>
+  <div class="brand"><span>Melody &amp; Barnaby's Music Nuggets</span><span id="copy"></span></div>
+</div>
+</div></section>
+
+<script src="../mascots.js"></script>
+<script src="../../video-pipeline/vendor/vexflow.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const el = (parent, tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.appendChild(e); return e; };
+
+const EXAMPLE = `title: Jingle Bells
+credits: Words and music by James Lord Pierpont / Arranged by Andrew Lord
+tempo: Merrily
+play with: Right hand
+time: 4/4
+speed: 110
+bars per line: 4
+hand: Right hand | Thumb on Middle C · five fingers, five notes
+tip: Spot the twins | Bars 1 and 2 are exactly the same. Can you find them?
+tip: The longest note | Which note lasts for four beats? Hold it while you count 1, 2, 3, 4.
+tip: Step or skip? | In bar 3, E to G is a skip. D to E is a step. Find another step!
+bubble: Play it with me! | The numbers above the notes tell you which finger to use.
+
+E q Jin- [3]
+E q gle
+E h bells,
+|
+E q jin-
+E q gle
+E h bells,
+|
+E q jin-
+G q gle [5]
+C q all [1]
+D q the [2]
+|
+E w way! [3]
+|
+F q Oh, [4]
+F q what
+F q fun
+F q it
+|
+F q is
+E q to [3]
+E q ride
+E q in a
+|
+E q one-
+D q horse [2]
+D q o-
+E q pen [3]
+|
+D h sleigh, [2]
+G h hey! [5]
+|
+E q Jin- [3]
+E q gle
+E h bells,
+|
+E q jin-
+E q gle
+E h bells,
+|
+E q jin-
+G q gle [5]
+C q all [1]
+D q the [2]
+|
+E w way! [3]
+|
+F q Oh, [4]
+F q what
+F q fun
+F q it
+|
+F q is
+E q to [3]
+E q ride
+E q in a
+|
+G q one- [5]
+G q horse
+F q o- [4]
+D q pen [2]
+|
+C w sleigh! [1]
+`;
+
+// ---------- the static art: banner, keyboard, Barnaby (drawn once) ----------
+const HAT = `<g transform="translate(50 6) rotate(-8)"><path d="M-27,12 C-22,-12 6,-30 30,-26 L27,-16 C16,-16 12,-6 27,12 Z" fill="#e8392c" stroke="#2b2250" stroke-width="2.3" stroke-linejoin="round"/>
+  <rect x="-31" y="6" width="62" height="13" rx="6.5" fill="#fff" stroke="#2b2250" stroke-width="2.3"/><circle cx="31" cy="-25" r="7" fill="#fff" stroke="#2b2250" stroke-width="2.3"/></g>`;
+const withHat = svg => svg.replace(/<\/svg>$/, HAT + "</svg>");
+$("banner").innerHTML = `
+  <defs><clipPath id="bc"><path d="M0,34 Q0,8 26,8 L150,8 Q190,-6 240,10 L404,10 Q430,10 430,36 L430,190 L0,190 Z"/></clipPath></defs>
+  <g clip-path="url(#bc)">
+    <rect width="430" height="190" fill="#2e2a6b"/>
+    <path d="M0,70 Q120,40 230,62 T430,52 L430,190 L0,190Z" fill="#3d3a86"/>
+    ${[[30,30],[75,22],[120,40],[178,18],[262,28],[300,16],[350,34],[395,24],[215,44],[60,54]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.6:2.4}" fill="#fff6c9"/>`).join("")}
+    <path d="M330,20 a13,13 0 1,0 12,18 a10,10 0 1,1 -12,-18z" fill="#fff1b0"/>
+    <path d="M0,118 Q100,92 210,110 T430,98 L430,190 L0,190Z" fill="#5a5fb0"/>
+    <rect x="22" y="104" width="46" height="40" fill="#28356f"/><path d="M16,106 L45,82 L74,106Z" fill="#fff"/>
+    <rect x="36" y="116" width="10" height="11" fill="#ffd25a"/><rect x="52" y="116" width="10" height="11" fill="#ffd25a"/>
+    <rect x="80" y="96" width="34" height="48" fill="#1f2a5c"/><path d="M75,98 L97,76 L119,98Z" fill="#fff"/><rect x="91" y="110" width="12" height="14" fill="#ffd25a"/>
+    <rect x="128" y="74" width="20" height="70" fill="#28356f"/><path d="M124,76 L138,40 L152,76Z" fill="#fff"/><rect x="133" y="88" width="10" height="16" rx="5" fill="#ffd25a"/>
+    <rect x="146" y="102" width="44" height="42" fill="#1f2a5c"/><path d="M142,104 L168,86 L194,104Z" fill="#fff"/><rect x="160" y="116" width="12" height="13" fill="#ffd25a"/>
+    <path d="M0,146 Q110,126 220,142 T430,134 L430,190 L0,190Z" fill="#ffffff"/>
+    <path d="M0,166 Q140,150 260,164 T430,160 L430,190 L0,190Z" fill="#e6ecfb"/>
+    ${[...Array(34)].map((_,i)=>`<circle cx="${(i*53)%430}" cy="${(i*37)%140+6}" r="${1.2+(i%3)*.7}" fill="#fff" opacity=".85"/>`).join("")}
+    <path d="M232,40 l4,10 l11,1 l-8,7 l3,11 l-10,-6 l-10,6 l3,-11 l-8,-7 l11,-1z" fill="#ffd25a"/>
+  </g>
+  <svg x="232" y="40" width="110" height="140" viewBox="0 -40 100 163">${withHat(MASCOTS.melody({ pose: "cheer" })).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>
+  <svg x="318" y="34" width="118" height="150" viewBox="0 -40 100 163">${withHat(MASCOTS.barnaby({ pose: "wave" })).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>`;
+$("pals").innerHTML = withHat(MASCOTS.barnaby({ pose: "point" })).replace(/viewBox="[^"]*"/, 'viewBox="0 -40 100 163"');
+(function keys() {
+  const k = $("keys"), W = 52, names = ["C","D","E","F","G","A","B","C"];
+  for (let i = 0; i < 8; i++) {
+    const on = i < 5;
+    el(k, "rect", { x: 30 + i * W, y: 10, width: W - 3, height: 128, rx: 6, fill: on ? "#fff6e8" : "#fff", stroke: "#1d1a17", "stroke-width": 2.5 });
+    el(k, "text", { x: 30 + i * W + (W - 3) / 2, y: 126, "text-anchor": "middle", "font-family": "Nunito", "font-size": 19, "font-weight": 700, fill: on ? "#1d1a17" : "#b5afa7" }, names[i]);
+    if (on) {
+      el(k, "circle", { cx: 30 + i * W + (W - 3) / 2, cy: 92, r: 15, fill: i === 0 ? "#c8102e" : "#1f7a4d" });
+      el(k, "text", { x: 30 + i * W + (W - 3) / 2, y: 99, "text-anchor": "middle", "font-family": "Nunito", "font-size": 19, "font-weight": 700, fill: "#fff" }, i + 1);
+    }
+  }
+  [0, 1, 3, 4, 5].forEach(i => el(k, "rect", { x: 30 + i * W + W - 15, y: 10, width: 26, height: 78, rx: 4, fill: "#1d1a17" }));
+  el(k, "text", { x: 30 + (W - 3) / 2, y: 148, "text-anchor": "middle", "font-family": "Nunito", "font-size": 15, "font-weight": 700, fill: "#c8102e" }, "Middle C");
+})();
+
+// ---------- reading the text ----------
+const LEN = { "e": ["8", .5], "q": ["q", 1], "q.": ["qd", 1.5], "h": ["h", 2], "h.": ["hd", 3], "w": ["w", 4] };
+const SEMI = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
+function parse(text) {
+  const head = { tips: [] }, bars = [[]], errors = [];
+  text.split("\n").forEach((raw, i) => {
+    const line = raw.trim(), at = `Line ${i + 1}`;
+    if (!line || line.startsWith("#")) return;
+    const hm = line.match(/^([a-z ]+):\s*(.*)$/i);
+    if (hm && !/^[A-GR][#b]?\d?\s/i.test(line)) {
+      const k = hm[1].toLowerCase().trim(), v = hm[2].trim();
+      if (k === "tip") head.tips.push(v); else head[k] = v;
+      return;
+    }
+    if (line === "|") { if (bars[bars.length - 1].length) bars.push([]); return; }
+    const m = line.match(/^([A-GR])([#b]?)(\d?)\s+(e|q\.?|h\.?|w)(?=\s|$)\s*(.*)$/i);
+    if (!m) { errors.push(`${at}: I can't read "${line}". Write the note, how long, then the word, e.g. "E q Jin-".`); return; }
+    let [, letter, acc, oct, len, rest] = m;
+    let finger = null, puzzle = null;
+    rest = rest.replace(/\[(\d)(\?)?\]\s*$/, (_, n, q) => { if (q) puzzle = `${n} on __?`; else finger = n; return ""; }).trim();
+    const hyphen = rest.endsWith("-") && rest.length > 1;
+    const word = (hyphen ? rest.slice(0, -1) : rest).replace(/^_$/, "");
+    const rest_ = letter.toUpperCase() === "R";
+    const o = oct ? +oct : 4;
+    const midi = rest_ ? null : 12 * (o + 1) + SEMI[letter.toLowerCase()] + (acc === "#" ? 1 : acc === "b" ? -1 : 0);
+    bars[bars.length - 1].push({ key: rest_ ? "b/4" : `${letter.toLowerCase()}${acc}/${o}`, acc, rest: rest_, len: LEN[len.toLowerCase()], word, hyphen, finger, puzzle, midi, line: i + 1 });
+  });
+  if (!bars[bars.length - 1].length) bars.pop();
+  const [num, den] = (head.time || "4/4").split("/").map(Number);
+  const beats = num * 4 / (den || 4);
+  bars.forEach((b, i) => {
+    const sum = b.reduce((a, n) => a + n.len[1], 0);
+    if (Math.abs(sum - beats) > 1e-6) errors.push(`Bar ${i + 1} (from line ${b[0].line}) has ${sum} beats, but ${head.time || "4/4"} needs ${beats}.`);
+  });
+  return { head, bars, errors, num: num || 4, den: den || 4 };
+}
+
+// ---------- drawing the page ----------
+let VF = null;
+const meas = document.createElement("canvas").getContext("2d");
+function draw(doc) {
+  const { head, bars } = doc;
+  $("title").textContent = head.title || "";
+  $("credits").textContent = (head.credits || "").split("/").map(s => s.trim()).join("\n");
+  const [hl, ht] = (head.hand || "").split("|").map(s => s.trim());
+  $("lesson").innerHTML = ""; if (hl) { const b = document.createElement("b"); b.textContent = hl; $("lesson").append(b, " " + (ht || "")); }
+  $("tips").innerHTML = "";
+  head.tips.slice(0, 3).forEach(t => { const [a, z] = t.split("|").map(s => s.trim()); const d = document.createElement("div"), b = document.createElement("b"); b.textContent = a; d.append(b, z || ""); $("tips").append(d); });
+  const [ba, bz] = (head.bubble || "").split("|").map(s => s.trim());
+  $("bubble").innerHTML = ""; $("bubble").style.display = ba ? "" : "none";
+  if (ba) { const sm = document.createElement("small"); sm.textContent = bz || ""; $("bubble").append(ba, sm); }
+  $("copy").textContent = `this arrangement © Andrew Lord ${new Date().getFullYear()}`;
+
+  const { Renderer, Stave, StaveNote, Voice, Formatter, Dot, Beam, Barline, Accidental } = VF;
+  const per = Math.max(1, Math.min(6, +(head["bars per line"] || 4)));
+  const systems = []; for (let i = 0; i < bars.length; i += per) systems.push(i);
+  const SYSH = systems.length > 2 ? 158 : 194, TOP = 56, W = 1040;
+  const units = TOP + SYSH * Math.max(1, systems.length) - 40;
+  const maxH = head.tips.length ? 860 : 1060;
+  const S = Math.min(1.8, maxH / units), H = Math.ceil(units * S);
+  const host = $("music"); host.innerHTML = "";
+  const r = new Renderer(host, Renderer.Backends.SVG); r.resize(W, H);
+  const ctx = r.getContext(); ctx.scale(S, S);
+  const UW = W / S, L = 2, R = UW - 4;
+  const BEATS = n => n.len[1];
+  const space = n => Math.max(0.9, 1 + 0.45 * Math.log2(BEATS(n)));
+  meas.font = "bold 11.5px Academico";
+  const need = n => Math.max(29 * space(n), meas.measureText(n.word || "").width * 1.08 + (n.hyphen ? 16 : 10));
+  const svg = host.querySelector("svg"), overlay = [];
+
+  systems.forEach((from, si) => {
+    const y = TOP + si * SYSH;
+    const headW = si === 0 ? 62 : 34;
+    const idx = [...Array(Math.min(per, bars.length - from)).keys()].map(k => from + k);
+    // a short last line keeps the same bar widths as a full one, so it doesn't stretch
+    const slots = Math.max(idx.length, si === systems.length - 1 && systems.length > 1 ? per : idx.length);
+    const wts = idx.map(b => bars[b].reduce((a, n) => a + need(n), 0) + 8);
+    const avgW = wts.reduce((a, c) => a + c, 0) / wts.length;
+    const tot = wts.reduce((a, c) => a + c, 0) + avgW * (slots - idx.length);
+    let x = L;
+    idx.forEach((b, j) => {
+      const w = (R - L - headW) * wts[j] / tot + (j === 0 ? headW : 0);
+      const st = new Stave(x, y, w);
+      if (j === 0) { st.addClef("treble"); if (si === 0) st.addTimeSignature(`${doc.num}/${doc.den}`); }
+      if (b === bars.length - 1) st.setEndBarType(Barline.type.END);
+      st.setContext(ctx).draw();
+      const spec = bars[b];
+      const notes = spec.map(n => {
+        const sn = new StaveNote({ keys: [n.key], duration: n.len[0] + (n.rest ? "r" : ""), autoStem: !n.rest });
+        if (n.len[0].endsWith("d")) Dot.buildAndAttach([sn], { all: true });
+        if (n.acc) sn.addModifier(new Accidental(n.acc), 0);
+        return sn;
+      });
+      const voice = new Voice({ numBeats: doc.num, beatValue: doc.den }).setStrict(false).addTickables(notes);
+      new Formatter().joinVoices([voice]).format([voice], w - (st.getNoteStartX() - x) - 16);
+      const beams = [];
+      for (let i = 0; i < spec.length - 1; i++) if (spec[i].len[0] === "8" && spec[i + 1].len[0] === "8" && !spec[i].rest && !spec[i + 1].rest) { beams.push(new Beam([notes[i], notes[i + 1]])); i++; }
+      const pad = 10, avail = w - (st.getNoteStartX() - x) - pad - 14, sum = spec.reduce((a, n) => a + need(n), 0);
+      let off = pad;
+      notes.forEach((sn, i) => { sn.getTickContext().setX(off); off += avail * need(spec[i]) / sum; });
+      voice.draw(ctx, st);
+      beams.forEach(bm => bm.setContext(ctx).draw());
+      const top = st.getYForLine(0), bottom = st.getYForLine(4);
+      notes.forEach((sn, i) => {
+        const n = spec[i], cx = (sn.getNoteHeadBeginX() + sn.getNoteHeadEndX()) / 2;
+        if (n.word) overlay.push({ cls: "lyric", x: cx, y: bottom + 34, t: n.word, hyphen: n.hyphen });
+        else overlay.push({ cls: "lyric", x: cx, y: bottom + 34, t: "", hyphen: false });
+        if (n.puzzle) overlay.push({ cls: "puzzle", x: cx - 4, y: top - 16, t: n.puzzle, anchor: "start" });
+        else if (n.finger) overlay.push({ cls: "finger", x: cx, y: top - 10, t: n.finger });
+      });
+      if (si === 0 && j === 0 && head.tempo) overlay.push({ cls: "tempo", x: st.getX(), y: top - 40, t: head.tempo, anchor: "start" });
+      if (si === 0 && j === idx.length - 1 && head["play with"]) overlay.push({ cls: "tempo hand", x: st.getX() + st.getWidth(), y: top - 40, t: head["play with"], anchor: "end" });
+      if (si > 0 && j === 0) overlay.push({ cls: "barno", x: st.getX() + 4, y: top - 20, t: String(b + 1) });
+      x += w;
+    });
+  });
+
+  const g = el(svg, "g");
+  overlay.forEach(o => {
+    if (o.cls === "barno") { el(g, "rect", { x: o.x - 6, y: o.y - 10, width: 13, height: 13, fill: "none", stroke: "#1d1a17", "stroke-width": .8 }); el(g, "text", { class: o.cls, x: o.x + .5, y: o.y, "text-anchor": "middle" }, o.t); return; }
+    if (o.t) el(g, "text", { class: o.cls, x: o.x, y: o.y, "text-anchor": o.anchor || "middle" }, o.t);
+  });
+  const lyr = overlay.filter(o => o.cls === "lyric"), wd = t => meas.measureText(t).width;
+  lyr.forEach((o, i) => { const nx = lyr[i + 1]; if (o.hyphen && nx && nx.y === o.y) el(g, "text", { class: "lyric", x: ((o.x + wd(o.t) / 2) + (nx.x - wd(nx.t) / 2)) / 2, y: o.y, "text-anchor": "middle" }, "-"); });
+}
+
+// ---------- playing it ----------
+let audio = null, stopAt = 0, playTimer = null;
+function play(doc) {
+  if (audio && audio.state === "running" && performance.now() < stopAt) { audio.close(); audio = null; clearTimeout(playTimer); $("play").textContent = "▶ Play"; return; }
+  audio = new (window.AudioContext || window.webkitAudioContext)();
+  const beat = 60 / Math.max(40, Math.min(220, +(doc.head.speed || 100)));
+  let t = audio.currentTime + 0.1;
+  doc.bars.flat().forEach(n => {
+    const d = n.len[1] * beat;
+    if (!n.rest) {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = "triangle"; o.frequency.value = 440 * Math.pow(2, (n.midi - 69) / 12);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.35, t + .01); g.gain.exponentialRampToValueAtTime(.002, t + Math.max(.15, d * .95));
+      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + d);
+    }
+    t += d;
+  });
+  const ms = (t - audio.currentTime) * 1000;
+  stopAt = performance.now() + ms; $("play").textContent = "■ Stop";
+  playTimer = setTimeout(() => { $("play").textContent = "▶ Play"; }, ms);
+}
+
+// ---------- wiring ----------
+const KEY = "music-sheet-editor:text:v6";
+const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, v); } catch {} } };
+let current = null, timer = null;
+function update() {
+  const text = $("src").value; store.set(text);
+  const doc = parse(text);
+  if (!doc.bars.length) { $("status").className = "bad"; $("status").textContent = "No notes yet."; return; }
+  try { draw(doc); current = doc; }
+  catch (e) { $("status").className = "bad"; $("status").textContent = "Couldn't draw that: " + e.message; return; }
+  $("status").className = doc.errors.length ? "bad" : "";
+  $("status").textContent = doc.errors.length ? "⚠ " + doc.errors[0] + (doc.errors.length > 1 ? ` (and ${doc.errors.length - 1} more)` : "") : `✓ ${doc.bars.length} bars, all adding up.`;
+}
+function fit() { const v = $("view"), s = Math.min(1, (v.clientWidth - 48) / 1240); $("scaler").style.transform = `scale(${s})`; $("scaler").style.height = 1754 * s + "px"; }
+$("src").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(update, 250); });
+$("play").onclick = () => current && play(current);
+$("print").onclick = () => window.print();
+$("example").onclick = () => { if (confirm("Replace what's in the editor with the Jingle Bells example?")) { $("src").value = EXAMPLE; update(); } };
+$("save").onclick = () => {
+  const name = (current?.head.title || "music").replace(/[^\w ]+/g, "").trim() || "music";
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([$("src").value], { type: "text/plain" })); a.download = name + ".txt"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("open").onchange = async e => { const f = e.target.files[0]; if (!f) return; $("src").value = await f.text(); update(); e.target.value = ""; };
+addEventListener("resize", fit);
+
+(async () => {
+  VF = VexFlow; await VF.loadFonts("Bravura", "Academico"); VF.setFonts("Bravura", "Academico"); await document.fonts.ready;
+  $("src").value = store.get() || EXAMPLE;
+  fit(); update();
+  document.body.dataset.ready = "1";
+})().catch(e => { $("status").className = "bad"; $("status").textContent = "Couldn't start: " + e.message; document.body.dataset.ready = "error " + e; });
+</script>
+</body>
+</html>
