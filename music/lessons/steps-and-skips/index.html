@@ -113,4 +113,5 @@ keys.forEach((k,i)=>k.addEventListener("click",()=>{
 }));
 $("#stv").innerHTML=[[0,1,"Line to space: a step"],[0,2,"Line to line: a skip"],[1,2,"Space to line: a step"],[1,3,"Space to space: a skip"]]
  .map(([a,b,c])=>`<figure>${STAVE.svg({notes:[a,b],w:260,sp:15,label:true})}<figcaption>${c}</figcaption></figure>`).join("");
-</script></body></html>
+</script><script src="/music/hit-counter.js" defer></script>
+</body></html>

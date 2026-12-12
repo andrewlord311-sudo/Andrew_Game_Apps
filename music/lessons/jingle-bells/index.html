@@ -121,4 +121,5 @@ btns.forEach((b,i)=>b.addEventListener("click",()=>{run++;words.forEach(w=>w.cla
 $("#hear").addEventListener("click",async()=>{const me=++run;$("#hear").disabled=true;
   for(let k=0;k<TUNE.length;k++){if(me!==run)break;const [m,b]=TUNE[k];words.forEach((w,j)=>w.classList.toggle("on",j===k));light(FINGER(m),b*BEAT*1000-40);note(m,Math.max(b*BEAT+.3,.7));await new Promise(r=>setTimeout(r,b*BEAT*1000));}
   words.forEach(w=>w.classList.remove("on"));light(-1);$("#hear").disabled=false;});
-</script></body></html>
+</script><script src="/music/hit-counter.js" defer></script>
+</body></html>

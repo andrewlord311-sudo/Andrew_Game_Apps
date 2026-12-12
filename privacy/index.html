@@ -67,8 +67,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 <h2>What the games remember on your device</h2>
 <p>The games save the stars a child earns in the browser on that device (this is called local storage). It never leaves the device, and clearing the browser's site data removes it. Stars are kept separately for each web address.</p>
 
-<h2>Counting how many times a game is opened</h2>
-<p>Each game page sends one small message to a counter so we can see which games are used. The message holds the game's file name, and a yes or no for whether it is the first page opened in this visit. Nothing else. It uses no cookies, no identifying number, and we do not keep IP addresses. We never see who played.</p>
+<h2>Counting how many times a page is opened</h2>
+<p>Each page sends one small message to a counter, so we can see which games and pages are used. The message holds the page's name, a yes or no for whether it is the first page opened in this visit, and, for that first page only, one rough word for how you arrived: <em>search</em>, <em>YouTube</em>, <em>social</em>, <em>direct</em> or <em>other</em>. We never receive or keep the address of the page you came from. Nothing else is sent. It uses no cookies and no identifying number, and we do not keep IP addresses. <strong>No personal data is recorded.</strong> We never see who visited.</p>
 
 <h2>No pupil accounts</h2>
 <p>There is no login, and we keep no names, PINs or records of what a child has answered. An earlier teacher-only pupil mode was removed on 12 December 2026. The site no longer reads or stores any pupil information, and the stored records were deleted.</p>
@@ -84,4 +84,5 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 <footer><div class="in"><span>Melody &amp; Barnaby's Music Nuggets · melodyandbarnaby.com</span><span><a href="/privacy/">Privacy and contact</a> · Arrangements © Andrew Lord 2026</span></div></footer>
 <script src="/music/mascots.js"></script>
 <script>document.querySelector(".faces").innerHTML=MASCOTS.html("melody")+MASCOTS.html("barnaby")</script>
+<script src="/music/hit-counter.js" defer></script>
 </body></html>
