@@ -440,7 +440,7 @@
     /* Do NOT capture the pointer here: capturing on touch-down swallows
        vertical swipes, so scrolling the page on a phone dragged the
        stocking instead. Capture only once a real horizontal drag starts. */
-    drag = { note: note, startX: e.clientX, startY: e.clientY, moved: false, el: li, pointerId: e.pointerId };
+    drag = { note: note, startX: e.clientX, startY: e.clientY, moved: false, el: li, pointerId: e.pointerId, fromIndex: order.indexOf(note) };
     li.addEventListener("pointermove", onDragMove);
     li.addEventListener("pointerup", onDragEnd, { once: true });
     li.addEventListener("pointercancel", onDragCancel, { once: true });
@@ -481,10 +481,14 @@
   }
   function endDrag() {
     if (!drag) return;
-    var note = drag.note, moved = drag.moved;
+    var note = drag.note, moved = drag.moved, from = drag.fromIndex;
     if (drag.el) drag.el.classList.remove("dragging");
     drag = null;
-    if (moved) {
+    /* Only announce a move if the stocking actually changed place: a drag
+       that started sideways and then went vertical (or was abandoned as a
+       scroll) used to announce "You moved it — now in place N" even when
+       nothing had moved. */
+    if (moved && order.indexOf(note) !== from) {
       var i = order.indexOf(note);
       say("You moved the " + note.colour + " stocking — now in place " + (i + 1) + ".",
         "Tap it to hear its note, then check your order when you are ready.");
