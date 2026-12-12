@@ -25,7 +25,7 @@
   }
   * { box-sizing: border-box; }
   html { scroll-padding-bottom: calc(var(--dock) + 16px); }
-  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Quicksand', Nunito, system-ui, sans-serif; font-size: 19px; line-height: 1.5; padding-bottom: var(--dock); }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Quicksand', Nunito, system-ui, sans-serif; font-size: 19px; line-height: 1.5; /* Dock height varies when its buttons wrap on narrow screens, so keep a generous clearance above it: the footer and grown-ups text must clear the bar at the bottom of the page. */ padding-bottom: calc(var(--dock) + 80px); }
   a { color: var(--night); }
   .display { font-family: 'Fredoka One', 'Bodoni Moda', serif; font-weight: normal; }
 
