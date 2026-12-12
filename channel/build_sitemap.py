@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://melodyandbarnaby.com/'
 PUBLIC = ['index.html', 'arcade/index.html', 'print/index.html', 'privacy/index.html', 'teachers/index.html',
-          'music/*.html', 'phonics/*.html', 'maths/*.html', 'history/*.html']          # * also matches sub-folders
+          'music/*.html', 'phonics/*.html', 'maths/*.html', 'puzzles/*.html', 'history/*.html']          # * also matches sub-folders
 SKIP = ['music/christmas/*_sheet.html', 'music/christmas/shorts/*']                     # sources for the print PDFs, and clips
 
 git = lambda *a: subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
