@@ -144,7 +144,13 @@ A), shuffled, to be ordered lowest to highest by ear (drag or arrow
 buttons), two levels (Easy: note letters shown; Harder: by ear only),
 gentle hint naming the first stocking out of place, printable.
 Linked from the Christmas page and added to the sitemap. Live phone
-check running.
+check confirmed all six stockings, tapping and the Easy/Harder switch.
+Andrew then reported that on a phone it was hard to scroll without
+changing the order — the stockings swallowed every touch (`touch-action:
+none` plus pointer capture on touch-down). Fixed the same day:
+`touch-action: pan-y`, pointer captured only once a real drag starts,
+and the first movement decides: mostly vertical scrolls the page,
+mostly horizontal reorders. Live phone check running on the fix.
 
 ### 12 December 2026 — Christmas Musical Crossword built and published
 `/music/christmas/puzzles/christmas-crossword/` — the same 12 words as
