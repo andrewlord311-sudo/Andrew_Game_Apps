@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barnaby Tiptoes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap">
+<style>
+/* One look on purpose: a printed page from a children's piano book, lying on a warm table, with a keyboard underneath. */
+:root{color-scheme:light;--ink:#1d1b2a;--mute:#6b6880;--page:#fffdf8;--table:#f4e7cf;--plum:#6a2c8f;--go:#1f9d57;--glow:#ffd54a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--table);color:var(--ink);font:700 15px/1.4 Quicksand,system-ui,sans-serif;padding:12px}
+h1{font:400 clamp(26px,4vw,40px)/1.1 'Fredoka One',sans-serif;margin:0;text-align:center}
+.page{max-width:1100px;margin:0 auto;background:var(--page);border-radius:6px 18px 18px 6px;box-shadow:0 14px 34px rgba(60,40,10,.22),inset 14px 0 18px -16px rgba(60,40,10,.35);padding:16px clamp(8px,3vw,36px) 10px;position:relative}
+.sub{text-align:center;color:var(--mute);margin:2px 0 0}
+.line{width:100%;height:auto;display:block}
+.helper{position:absolute;right:8px;top:4px;width:86px;height:98px}
+.helper svg{width:100%;height:100%}
+.say{text-align:center;min-height:24px;font-size:17px;color:var(--plum)}
+.controls{max-width:1100px;margin:10px auto;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;justify-content:center}
+button{font:700 15px Quicksand,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:999px;padding:8px 15px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:#fff}
+button.big{background:var(--go);color:#fff;border-color:#10603a;font-size:17px}
+button.big[aria-pressed="true"]{background:#10603a}
+button:focus-visible{outline:4px solid #7c3aed;outline-offset:2px}
+.group{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+.keys{max-width:760px;margin:0 auto;display:flex;position:relative;height:170px;touch-action:none;user-select:none;-webkit-user-select:none}
+.white{flex:1;background:#fff;border:2px solid var(--ink);border-radius:0 0 10px 10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font:400 20px 'Fredoka One',sans-serif;color:var(--mute);cursor:pointer}
+.white.down{background:var(--glow)}
+.black{position:absolute;top:0;width:8%;height:60%;background:var(--ink);border-radius:0 0 7px 7px;cursor:pointer;z-index:2}
+.black.down{background:#c99700}
+.thumbs{max-width:760px;margin:4px auto 0;display:flex;font-size:13px;color:var(--plum)}
+.thumbs span{flex:1;text-align:center;min-height:18px}
+.foot{max-width:760px;margin:10px auto;color:var(--mute);font-size:13px;text-align:center;font-weight:500}
+</style></head><body>
+<div class="page">
+  <div class="helper" id="helper" aria-hidden="true"></div>
+  <h1>Barnaby Tiptoes</h1>
+  <p class="sub">Right hand. Thumb on C.</p>
+  <div id="score"></div>
+  <div class="say" id="say" aria-live="polite">Press "Hear it first", then have your turn.</div>
+</div>
+<div class="controls">
+  <div class="group"><button id="hear" class="big" aria-pressed="false">▶ Hear it first</button><button id="turn" class="big" aria-pressed="false">★ My turn</button></div>
+  <div class="group" role="group" aria-label="Finger numbers">Finger numbers: <button data-f="heavy" aria-pressed="true">Lots</button><button data-f="medium" aria-pressed="false">Some</button><button data-f="light" aria-pressed="false">One</button></div>
+  <div class="group"><button id="marks" aria-pressed="false">Step or skip?</button><button id="midi" hidden>🎹 Connect piano</button></div>
+</div>
+<div class="keys" id="keys"></div>
+<div class="thumbs" id="thumbs"></div>
+<p class="foot">Prototype. Play on the keys above, on the computer keys A S D F G H J K (W E T Y U for the black ones), or on a MIDI piano where the browser allows it. Long notes must be held until they fill. Nothing is recorded or saved.</p>
+<script>/*MASCOTS*/</script>
+<script>
+const NAMES=["C","D","E","F","G","A","B","C"], MIDIS=[60,62,64,65,67,69,71,72, 61,63,66,68,70], BEAT=0.62;
+/* keys 8..12 are the black ones: C# D# F# G# A#. PITCH = where each key sits, in white-key steps */
+const BLACKS=[[1,"C sharp"],[2,"D sharp"],[4,"F sharp"],[5,"G sharp"],[6,"A sharp"]], PITCH=[0,1,2,3,4,5,6,7, .5,1.5,3.5,4.5,5.5];
+/* [step above middle C, beats] — 8 bars of 4/4, all inside five fingers */
+const BARS=[[[0,1],[1,1],[2,2]],[[2,1],[3,1],[4,2]],[[4,1],[2,1],[3,1],[1,1]],[[0,4]],[[0,1],[2,1],[4,2]],[[3,1],[1,1],[3,2]],[[2,1],[1,1],[0,1],[1,1]],[[0,4]]];
+const NOTES=BARS.flatMap((b,bar)=>b.map(([p,beats])=>({p,beats,bar})));
+let picked=1, fingering="heavy", showMarks=false, mode="idle", at=0, fill=[], timers=[], held=null, longOk=0, longTries=0;
+/* "Some" finger numbers, by Andrew's four rules (7 Dec 2026) */
+const AWAY=3;                       /* rule iv: not played for this many bars (so absent for two whole bars) */
+function numberShown(i){
+  const n=NOTES[i];
+  if(i===0) return true;                                      /* i  the first note */
+  if(fingering==="light") return false;
+  if(fingering==="heavy") return true;
+  const earlier=NOTES.slice(0,i).filter(x=>x.p===n.p);
+  if(!earlier.length) return true;                            /* ii  first time this note is used */
+  if(Math.abs(n.p-NOTES[i-1].p)>1) return true;               /* iii reached by a skip */
+  return n.bar-earlier[earlier.length-1].bar>=AWAY;           /* iv  not played for a few bars */
+}
+const W=1000, X0=96, BARW=(W-X0-12)/4, yOf=p=>96-p*7+ (0);       /* p=0 middle C sits on its ledger line */
+function layout(i){
+  const n=NOTES[i], line=n.bar<4?0:1, col=n.bar%4;
+  let before=0; for(let j=0;j<i;j++) if(NOTES[j].bar===n.bar) before+=NOTES[j].beats;
+  const x=X0+col*BARW+24+(before/4)*(BARW-34);
+  return {line,x,y:yOf(n.p)};
+}
+function draw(){
+  let html="";
+  for(let line=0;line<2;line++){
+    let s=`<svg class="line" viewBox="0 0 ${W} 150" role="img" aria-label="Music, line ${line+1}">`;
+    for(let k=0;k<5;k++){const y=82-k*14; s+=`<line x1="10" x2="${W-10}" y1="${y}" y2="${y}" stroke="#2b2940" stroke-width="1.4"/>`;}
+    s+=`<text x="14" y="88" font-size="76" fill="#1d1b2a" font-family="Apple Symbols,Bravura,serif">&#119070;</text>`;
+    if(line===0) s+=`<text x="68" y="53" font-size="28" fill="#1d1b2a">4</text><text x="68" y="81" font-size="28" fill="#1d1b2a">4</text>`;
+    for(let c=1;c<=4;c++){const x=X0+c*BARW; s+=`<line x1="${x}" x2="${x}" y1="26" y2="82" stroke="#2b2940" stroke-width="${line===1&&c===4?5:1.6}"/>`;}
+    const mine=NOTES.map((n,i)=>({...n,i,...layout(i)})).filter(n=>n.line===line);
+    if(showMarks){                                              /* one move at a time, never the whole page */
+      const t=mode!=="idle"?at:picked, to=mine.find(n=>n.i===t), from=to&&mine.find(n=>n.i===t-1)||(to&&t>0?{p:NOTES[t-1].p,x:to.x-70}:null);
+      if(to&&from){ const d=to.p-from.p, label=d===0?"same":(Math.abs(d)===1?"step":"skip")+(d>0?" up":" down");
+        s+=`<path d="M${from.x},112 Q${(from.x+to.x)/2},134 ${to.x},112" fill="none" stroke="#6a2c8f" stroke-width="3.5" stroke-linecap="round"/><text x="${(from.x+to.x)/2}" y="141" text-anchor="middle" font-size="17" fill="#6a2c8f">${label}</text>`; }
+    }
+    mine.forEach(n=>{
+      const hollow=n.beats>=2, done=fill[n.i]||0, cur=mode!=="idle"&&n.i===at, y=n.y;
+      if(cur) s+=`<circle cx="${n.x}" cy="${y}" r="19" fill="#ffd54a" opacity=".45" style="mix-blend-mode:multiply"/>`;
+      if(n.beats>1){const len=(n.beats/4)*(BARW-34)-6;           /* how long the note lasts, drawn UNDER the stave */
+        s+=`<rect x="${n.x-9}" y="104" width="${len}" height="7" rx="3.5" fill="#e6e1f3"/><rect id="f${n.i}" x="${n.x-9}" y="104" width="${len*done}" height="7" rx="3.5" fill="#1f9d57" data-len="${len}"/>`;}
+      if(n.p===0) s+=`<line x1="${n.x-16}" x2="${n.x+16}" y1="96" y2="96" stroke="#2b2940" stroke-width="1.6"/>`;
+      const col=done>=1?"#1f9d57":"#1d1b2a";
+      s+=hollow
+        ? `<path transform="translate(${n.x} ${y}) rotate(-18)" fill="${col}" fill-rule="evenodd" d="M-11,0 a11,7.8 0 1,0 22,0 a11,7.8 0 1,0 -22,0 Z M-6.6,2.6 a7,3.7 -14 1,0 13.2,-5.2 a7,3.7 -14 1,0 -13.2,5.2 Z"/>`
+        : `<ellipse cx="${n.x}" cy="${y}" rx="10.5" ry="7.6" transform="rotate(-18 ${n.x} ${y})" fill="${col}"/>`;
+      s+=`<circle data-n="${n.i}" cx="${n.x}" cy="${y}" r="20" fill="transparent" style="cursor:pointer"/>`;
+      if(n.beats<4) s+=`<line x1="${n.x+9.4}" x2="${n.x+9.4}" y1="${y-3}" y2="${y-44}" stroke="${col}" stroke-width="2.2"/>`;
+      if(numberShown(n.i)) s+=`<text x="${n.x}" y="18" text-anchor="middle" font-size="19" fill="#6a2c8f" font-family="Fredoka One,sans-serif">${n.p+1}</text>`;
+    });
+    html+=s+"</svg>";
+  }
+  document.getElementById("score").innerHTML=html;
+  document.querySelectorAll("[data-n]").forEach(c=>c.onclick=()=>{ if(showMarks&&mode==="idle"){picked=+c.dataset.n;draw();} });
+}
+function helper(who,pose){ if(window.MASCOTS) document.getElementById("helper").innerHTML=window.MASCOTS[who]({pose,mouth:pose==="cheer"?.7:.15}); }
+const say=t=>document.getElementById("say").textContent=t;
+/* ---------- sound ---------- */
+let ac; const voices={};
+function audio(){ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state!=="running") ac.resume(); return ac; }
+function on(m){ const a=audio(), f=440*Math.pow(2,(m-69)/12), g=a.createGain(); off(m);
+  g.gain.setValueAtTime(0,a.currentTime); g.gain.linearRampToValueAtTime(.28,a.currentTime+.012); g.gain.exponentialRampToValueAtTime(.09,a.currentTime+1.4); g.connect(a.destination);
+  const os=[[1,"triangle",1],[2,"sine",.28],[3,"sine",.09]].map(([h,t,v])=>{const o=a.createOscillator(),k=a.createGain();o.type=t;o.frequency.value=f*h;k.gain.value=v;o.connect(k).connect(g);o.start();return o;});
+  voices[m]={g,os}; }
+function off(m){ const v=voices[m]; if(!v||!ac)return; const t=ac.currentTime; v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value,t); v.g.gain.exponentialRampToValueAtTime(.0001,t+.18); v.os.forEach(o=>o.stop(t+.2)); delete voices[m]; }
+const keyEl=i=>document.querySelector(`#keys [data-i="${i}"]`);
+/* ---------- hear it first ---------- */
+function stop(){ timers.forEach(clearTimeout); timers=[]; Object.keys(voices).forEach(m=>off(+m)); cancelAnimationFrame(raf); held=null; mode="idle"; document.querySelectorAll("#keys [data-i]").forEach(k=>k.classList.remove("down"));
+  document.getElementById("hear").setAttribute("aria-pressed","false"); document.getElementById("turn").setAttribute("aria-pressed","false"); }
+function hear(){
+  if(mode==="hear"){stop();draw();return;} stop(); mode="hear"; fill=[]; at=0; audio();
+  document.getElementById("hear").setAttribute("aria-pressed","true"); say("Listen. Count the long ones."); helper("barnaby","point");
+  let t=0.15;
+  NOTES.forEach((n,i)=>{ const dur=n.beats*BEAT;
+    timers.push(setTimeout(()=>{at=i;draw();on(MIDIS[n.p]);keyEl(n.p).classList.add("down");grow(i,dur);},t*1000));
+    timers.push(setTimeout(()=>{off(MIDIS[n.p]);keyEl(n.p).classList.remove("down");fill[i]=1;},(t+dur*.92)*1000));
+    t+=dur; });
+  timers.push(setTimeout(()=>{stop();fill=[];draw();say("Now you try. The music will wait for you.");helper("barnaby","wave");},t*1000+200));
+}
+/* ---------- my turn: the page waits ---------- */
+let raf=0;
+function grow(i,dur,whenFull){
+  cancelAnimationFrame(raf); const start=performance.now();
+  const step=now=>{ const k=Math.min(1,(now-start)/(dur*1000)); fill[i]=k; const r=document.getElementById("f"+i); if(r) r.setAttribute("width",r.dataset.len*k); if(k<1) raf=requestAnimationFrame(step); else if(whenFull) whenFull(); };
+  raf=requestAnimationFrame(step);
+}
+function turn(){
+  if(mode==="turn"){stop();fill=[];draw();say("Stopped.");return;} stop(); mode="turn"; fill=[]; at=0; longOk=0; longTries=0; audio();
+  document.getElementById("turn").setAttribute("aria-pressed","true"); draw(); helper("barnaby","point"); say("Find the glowing note. I'll wait.");
+}
+function advance(){
+  fill[at]=1; held=null; cancelAnimationFrame(raf); at++;
+  if(at>=NOTES.length){ const l=longOk, t=longTries; stop(); draw(); say(t===l?"You did it, and you held every long note!":"You got to the end! Next time, hold the long ones till they fill."); helper("melody","cheer"); fill=[]; return; }
+  draw();
+  const bar=NOTES[at].bar; if(bar!==NOTES[at-1].bar&&bar===4){say("Halfway. Look out for the skips.");helper("melody","wave");} else say("Yes!");
+}
+function press(i){
+  on(MIDIS[i]); keyEl(i).classList.add("down");
+  if(mode!=="turn"||held!==null) return;
+  const n=NOTES[at];
+  if(i!==n.p){ const d=n.p-PITCH[i]; say(d>0?"Not quite. Go up.":"Not quite. Go down."); helper("barnaby","think"); return; }
+  if(n.beats===1){ advance(); return; }
+  held=i; longTries++; say(n.beats===4?"Hold it… 2… 3… 4…":"Hold it for two…"); helper("barnaby","point");
+  grow(at,n.beats*BEAT*.9,()=>{ longOk++; say("Full! Lovely."); advance(); });
+}
+function release(i){
+  off(MIDIS[i]); keyEl(i).classList.remove("down");
+  if(mode==="turn"&&held===i){ held=null; cancelAnimationFrame(raf); fill[at]=0; longTries--; draw(); say("Oh, too soon! Hold on until the green line is full."); helper("barnaby","think"); }
+}
+/* ---------- keyboard ---------- */
+const keys=document.getElementById("keys");
+keys.innerHTML=NAMES.map((n,i)=>`<div class="white" data-i="${i}" role="button" tabindex="0" aria-label="${n}">${n}</div>`).join("")+BLACKS.map(([w,name],k)=>`<div class="black" data-i="${8+k}" role="button" tabindex="0" aria-label="${name}" style="left:${w*12.5-4}%"></div>`).join("");
+document.getElementById("thumbs").innerHTML=NAMES.map((n,i)=>`<span>${i===0?"thumb":""}</span>`).join("");
+const down=new Map();
+keys.addEventListener("pointerdown",e=>{const k=e.target.closest("[data-i]"); if(!k)return; e.preventDefault(); const i=+k.dataset.i; down.set(e.pointerId,i); press(i);});
+["pointerup","pointercancel"].forEach(ev=>window.addEventListener(ev,e=>{if(down.has(e.pointerId)){release(down.get(e.pointerId));down.delete(e.pointerId);}}));
+const COMP="asdfghjkwetyu";     /* the row above plays the black keys */
+window.addEventListener("keydown",e=>{const i=COMP.indexOf(e.key.toLowerCase()); if(i>=0&&!e.repeat&&!e.metaKey&&!e.ctrlKey) press(i);});
+window.addEventListener("keyup",e=>{const i=COMP.indexOf(e.key.toLowerCase()); if(i>=0) release(i);});
+if(navigator.requestMIDIAccess){ const b=document.getElementById("midi"); b.hidden=false;
+  b.onclick=()=>navigator.requestMIDIAccess().then(a=>{ let n=0; a.inputs.forEach(inp=>{n++; inp.onmidimessage=ev=>{const [s,note,v]=ev.data, i=MIDIS.indexOf(note); if(i<0)return; if((s&240)===144&&v>0) press(i); else if((s&240)===128||((s&240)===144&&v===0)) release(i);};}); say(n?"Piano connected.":"No piano found. Plug it in and try again."); }).catch(()=>say("This page isn't allowed to use a piano here.")); }
+document.getElementById("hear").onclick=hear;
+document.getElementById("turn").onclick=turn;
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{fingering=b.dataset.f; document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b)); draw();});
+document.getElementById("marks").onclick=e=>{showMarks=!showMarks; picked=1; e.currentTarget.setAttribute("aria-pressed",showMarks); draw(); if(showMarks&&mode==="idle") say("Tap any note to see how you get to it.");};
+draw(); helper("barnaby","wave");
+</script></body></html>

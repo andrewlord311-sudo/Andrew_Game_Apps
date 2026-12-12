@@ -1,0 +1,927 @@
+{
+ "title": "Melody shapes",
+ "titleAt": "melody",
+ "nugget": 21,
+ "game": "Draw the Tune",
+ "gameFile": "draw_the_tune.html",
+ "todayLead": "Today we are going to learn about",
+ "beats": [],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "qLower": 2.2,
+  "qSame": 2.2,
+  "a1": 5.5,
+  "a2": 6.1,
+  "qwell": 1.0
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today <break time=\"0.3s\" /> we are going to learn about… <break time=\"0.4s\" /> melody shapes.",
+   "show": "Today we are going to learn about… melody shapes.",
+   "speed": 0.88
+  },
+  {
+   "id": "qHigher",
+   "who": "melody",
+   "text": "Higher!",
+   "src": "../video4/qHigher"
+  },
+  {
+   "id": "qLower",
+   "who": "melody",
+   "text": "Lower!",
+   "src": "../video4/qLower"
+  },
+  {
+   "id": "qSame",
+   "who": "melody",
+   "text": "The same!",
+   "src": "../video4/qSame"
+  },
+  {
+   "id": "shape",
+   "who": "barnaby",
+   "text": "A tune… <break time=\"0.3s\" /> is a line of notes… <break time=\"0.5s\" /> and it has a shape.",
+   "show": "A tune is a line of notes… and it has a shape.",
+   "speed": 0.84
+  },
+  {
+   "id": "up",
+   "who": "melody",
+   "text": "This tune goes up.",
+   "speed": 0.88
+  },
+  {
+   "id": "down",
+   "who": "barnaby",
+   "text": "This one goes down.",
+   "speed": 0.88
+  },
+  {
+   "id": "same",
+   "who": "melody",
+   "text": "This one stays the same.",
+   "speed": 0.88
+  },
+  {
+   "id": "wavy",
+   "who": "barnaby",
+   "text": "And this one goes up and down… <break time=\"0.4s\" /> like a wave.",
+   "show": "And this one goes up and down… like a wave.",
+   "speed": 0.88
+  },
+  {
+   "id": "walk",
+   "who": "melody",
+   "text": "A tune can walk… <break time=\"0.5s\" /> one step at a time.",
+   "show": "A tune can walk… one step at a time.",
+   "src": "../video12/walk"
+  },
+  {
+   "id": "jump",
+   "who": "barnaby",
+   "text": "Or a tune can jump… <break time=\"0.5s\" /> and miss one out.",
+   "show": "Or a tune can jump… and miss one out.",
+   "src": "../video12/jump"
+  },
+  {
+   "id": "yourturn21",
+   "who": "melody",
+   "text": "Your turn! <break time=\"0.4s\" /> Listen and look.",
+   "show": "Your turn! Listen and look.",
+   "src": "../video12/yourturn12"
+  },
+  {
+   "id": "whichq",
+   "who": "barnaby",
+   "text": "Which shape?",
+   "speed": 0.9
+  },
+  {
+   "id": "a1",
+   "who": "melody",
+   "text": "Up!",
+   "prev": "Which shape?"
+  },
+  {
+   "id": "whichq2",
+   "who": "barnaby",
+   "text": "Which shape?",
+   "src": "whichq"
+  },
+  {
+   "id": "a2",
+   "who": "melody",
+   "text": "Wavy!",
+   "prev": "Which shape?"
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "game21",
+   "who": "barnaby",
+   "text": "Play Draw the Tune… <break time=\"0.4s\" /> and draw what you hear!",
+   "show": "Play Draw the Tune… and draw what you hear!",
+   "speed": 0.88
+  },
+  {
+   "id": "sub21",
+   "who": "melody",
+   "text": "Grown-ups, <break time=\"0.4s\" /> subscribe so you never miss a Nugget. <break time=\"0.5s\" /> New ones every Wednesday and Saturday.",
+   "show": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "v21rem",
+   "clips": [
+    "qHigher",
+    "qLower",
+    "qSame"
+   ],
+   "lead": 2.2,
+   "gap": 0.0,
+   "tail": 2.2
+  },
+  {
+   "id": "v21line",
+   "clips": [
+    "shape"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 5.4
+  },
+  {
+   "id": "v21up",
+   "clips": [
+    "up"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 5.4
+  },
+  {
+   "id": "v21down",
+   "clips": [
+    "down"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 5.4
+  },
+  {
+   "id": "v21same",
+   "clips": [
+    "same"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 5.4
+  },
+  {
+   "id": "v21wavy",
+   "clips": [
+    "wavy"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 5.4
+  },
+  {
+   "id": "v21walk",
+   "clips": [
+    "walk"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.8
+  },
+  {
+   "id": "v21jump",
+   "clips": [
+    "jump"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.8
+  },
+  {
+   "id": "v21q0",
+   "clips": [
+    "yourturn21"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.6
+  },
+  {
+   "id": "v21q1",
+   "clips": [
+    "whichq",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.6
+  },
+  {
+   "id": "v21q2",
+   "clips": [
+    "whichq2",
+    "a2",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "outro21",
+   "clips": [
+    "game1",
+    "game21"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.6
+  },
+  {
+   "id": "outro21b",
+   "clips": [
+    "sub21",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "qHigher",
+   "from": "start",
+   "off": -1.7,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21rem"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "qHigher",
+   "from": "start",
+   "off": -1.0,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21rem"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "qLower",
+   "from": "start",
+   "off": -1.7,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21rem"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "qLower",
+   "from": "start",
+   "off": -1.0,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21rem"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "qSame",
+   "from": "start",
+   "off": -1.7,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21rem"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "qSame",
+   "from": "start",
+   "off": -1.0,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21rem"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "shape",
+   "from": "end",
+   "off": 0.6,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21line"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "shape",
+   "from": "end",
+   "off": 1.2,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21line"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "shape",
+   "from": "end",
+   "off": 1.8,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21line"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "shape",
+   "from": "end",
+   "off": 2.4,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21line"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "shape",
+   "from": "end",
+   "off": 3.0,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21line"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "up",
+   "from": "end",
+   "off": 0.6,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21up"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "up",
+   "from": "end",
+   "off": 1.2,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21up"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "up",
+   "from": "end",
+   "off": 1.8,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21up"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "up",
+   "from": "end",
+   "off": 2.4,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21up"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "up",
+   "from": "end",
+   "off": 3.0,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21up"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "down",
+   "from": "end",
+   "off": 0.6,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21down"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "down",
+   "from": "end",
+   "off": 1.2,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21down"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "down",
+   "from": "end",
+   "off": 1.8,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21down"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "down",
+   "from": "end",
+   "off": 2.4,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21down"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "down",
+   "from": "end",
+   "off": 3.0,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21down"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "same",
+   "from": "end",
+   "off": 0.6,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21same"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "same",
+   "from": "end",
+   "off": 1.2,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21same"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "same",
+   "from": "end",
+   "off": 1.8,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21same"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "same",
+   "from": "end",
+   "off": 2.4,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21same"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "same",
+   "from": "end",
+   "off": 3.0,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21same"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "wavy",
+   "from": "end",
+   "off": 0.6,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21wavy"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "wavy",
+   "from": "end",
+   "off": 1.2,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21wavy"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "wavy",
+   "from": "end",
+   "off": 1.8,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21wavy"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "wavy",
+   "from": "end",
+   "off": 2.4,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21wavy"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "wavy",
+   "from": "end",
+   "off": 3.0,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21wavy"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "walk",
+   "from": "end",
+   "off": 0.6,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21walk"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "walk",
+   "from": "end",
+   "off": 1.2,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21walk"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "walk",
+   "from": "end",
+   "off": 1.8,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21walk"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "walk",
+   "from": "end",
+   "off": 2.4,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21walk"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "jump",
+   "from": "end",
+   "off": 0.6,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21jump"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "jump",
+   "from": "end",
+   "off": 1.2,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21jump"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "jump",
+   "from": "end",
+   "off": 1.8,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21jump"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "jump",
+   "from": "end",
+   "off": 2.4,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21jump"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "whichq",
+   "from": "end",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21q1"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "whichq",
+   "from": "end",
+   "off": 1.1,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21q1"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "whichq",
+   "from": "end",
+   "off": 1.7,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21q1"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "whichq",
+   "from": "end",
+   "off": 2.3,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21q1"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "whichq2",
+   "from": "end",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21q2"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "whichq2",
+   "from": "end",
+   "off": 1.1,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21q2"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "whichq2",
+   "from": "end",
+   "off": 1.7,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21q2"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "whichq2",
+   "from": "end",
+   "off": 2.3,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21q2"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "whichq2",
+   "from": "end",
+   "off": 2.9,
+   "vol": 0.45,
+   "dur": 1.1,
+   "sc": "v21q2"
+  }
+ ]
+}

@@ -122,7 +122,11 @@ def piano(note, dur=1.8, vol=0.5):   # 'c3', 'fs4' ... -> a sampled piano note (
     import re
     m = re.match(r'^([a-g]s?)(\d)$', note); midi = (int(m.group(2)) + 1) * 12 + NOTE_SEMI[m.group(1)]
     if midi not in _PIANO:
-        w = load(HERE / 'audio' / 'piano' / f'{midi}.wav'); _PIANO[midi] = w / (np.abs(w).max() + 1e-9)
+        if (HERE / 'audio' / 'piano' / f'{midi}.wav').exists(): w = load(HERE / 'audio' / 'piano' / f'{midi}.wav')
+        else:   # beyond the sampled range: shift the nearest octave by resampling (half speed = an octave down, double speed = up)
+            base = midi + 12 if midi < 36 else midi - 12; sw = load(HERE / 'audio' / 'piano' / f'{base}.wav'); f = 0.5 if midi < 36 else 2.0
+            w = np.interp(np.arange(int(len(sw) / f)) * f, np.arange(len(sw)), sw).astype(np.float32)
+        _PIANO[midi] = w / (np.abs(w).max() + 1e-9)
     w = _PIANO[midi][:int(dur * SR)].copy(); n = len(w); fade = min(int(0.4 * SR), n)
     w[n - fade:] *= np.linspace(1, 0, fade); return (w * vol).astype(np.float32)
 def drum(vol=0.55):
@@ -146,6 +150,38 @@ def heart(vol=0.4):
         n = int(0.16 * SR); x = np.arange(n) / SR; f = 48 + 40 * np.exp(-x * 30)
         put(out, at, (np.sin(2 * math.pi * np.cumsum(f) / SR) * np.exp(-x / 0.05) * vol * g).astype(np.float32), 1)
     return out
+# --- real instrument recordings (VSCO 2 Community Edition, CC0: ~/Projects/instrument-sounds) for the Christmas instruments video ---
+VSCO = pathlib.Path.home() / 'Projects/instrument-sounds/VSCO-2-CE/Percussion'
+_SMP = {}
+BELLTREE = pathlib.Path.home() / 'Projects/instrument-sounds/VSCO-2-CE/VSCO 1 Percussion/varMetal/various/bell_tree_scrape2.wav'
+BELLTREE_SLOW = pathlib.Path.home() / 'Projects/instrument-sounds/derived/bell_tree_scrape2_half_speed.wav'
+if not BELLTREE_SLOW.exists():
+    import subprocess; BELLTREE_SLOW.parent.mkdir(exist_ok=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(BELLTREE), '-af', 'atempo=0.5', str(BELLTREE_SLOW)], check=True)
+def wav(rel):
+    if rel not in _SMP: w = load(VSCO / rel); _SMP[rel] = w / (np.abs(w).max() + 1e-9)
+    return _SMP[rel]
+def shifted(w, semis):   # pitch shift by resampling (also shortens/lengthens a little: fine for single struck notes)
+    if not semis: return w
+    r = 2 ** (semis / 12); idx = np.arange(0, len(w) - 1, r); return np.interp(idx, np.arange(len(w)), w).astype(np.float32)
+def trimmed(w, dur, vol, fout=0.4):
+    w = w[:int(dur * SR)].copy() if dur else w.copy(); n = len(w); f = min(int(fout * SR), n)
+    w[n - f:] *= np.linspace(1, 0, f); return (w * vol).astype(np.float32)
+GLOCK = {67: 'G4', 72: 'C5', 79: 'G5', 84: 'C6', 91: 'G6', 96: 'C7'}
+def glock(note, dur=1.6, vol=0.5):   # written c4..g4 -> sounds an octave up (c5..g5), from the nearest C or G sample
+    import re
+    m = re.match(r'^([a-g]s?)(\d)$', note); midi = (int(m.group(2)) + 1) * 12 + NOTE_SEMI[m.group(1)] + 12
+    base = min(GLOCK, key=lambda k: (abs(k - midi), k))
+    return trimmed(shifted(wav(f'Glock/glock_medium_{GLOCK[base]}.wav'), midi - base), dur, vol * 0.9, 0.5)
+def inst_sample(e):
+    i, vol, dur = e['inst'], e.get('vol', 0.7), e.get('dur')
+    if i == 'sleigh': return trimmed(wav(f"Sleighbells_Hit_v1_rr{e.get('rr', 1)}_Mid.wav"), dur or 1.2, vol * 1.5)   # x1.5: Andrew, 8 Dec: a bit louder
+    if i == 'triangle': return trimmed(wav('Triangle3-Hit_v1_rr1_Sum.wav'), dur or 4.0, vol, 1.0)
+    if i == 'trimute': return trimmed(wav('Triangle3-HitM_v1_rr1_Sum.wav'), dur or 1.5, vol)
+    if i == 'belltree':   # a real bell tree scrape, top to bottom (VSCO 1). Andrew, 8 Dec: the old Stroke1 sample jangled at random, no sweep.
+        # slow=True: the same scrape stretched to twice the length, pitch unchanged (ffmpeg atempo), so children can follow the fall
+        return trimmed(wav(BELLTREE_SLOW if e.get('slow') else BELLTREE), dur or 3.6, vol, 0.8)
+    raise ValueError('unknown instrument ' + i)
 FREQ = {'e4': 329.6, 'f4': 349.2, 'g4': 392.0, 'a4': 440.0, 'b4': 493.9, 'c5': 523.3, 'd5': 587.3, 'e5': 659.3, 'f5': 698.5, 'g5': 784.0, 'a5': 880.0, 'cs4': 277.2, 'ds4': 311.1, 'fs4': 370.0, 'gs4': 415.3, 'as4': 466.2, 'cs5': 554.4, 'ds5': 622.3, 'c3': 130.8, 'g3': 196.0, 'c6': 1046.5}
 events = []   # also written to timeline.json so the page can sync visuals if wanted
 def ev(kind, at, **kw): events.append({'kind': kind, 'at': round(at, 3), **kw})
@@ -153,14 +189,17 @@ for s in scenes[1:-0]: ev('whoosh', s['start'] + 0.2)
 for r in script.get('events', []):
     c = clips[r['clip']]
     base = W(r['clip'], r['word'], r.get('nth', 0)) if 'word' in r else (c['end'] if r.get('from') == 'end' else c['start'])
-    extra = {k: v for k, v in r.items() if k in ('f', 'dur', 'note', 'vol')}
+    extra = {k: v for k, v in r.items() if k in ('f', 'dur', 'note', 'vol', 'sc', 'ci', 'inst', 'rr', 'band', 'slow')}
+    tag = {k: r[k] for k in ('sc', 'syl', 'fing', 'ln', 'ix', 'len', 'beat', 'inst', 'lh') if k in r}   # song notes carry their word and finger for the page
     if r['kind'] == 'run':    # a run of single piano notes, one every `step` seconds, e.g. a finger running up the keys
-        for i, nt in enumerate(r['notes']): ev('pno', base + r.get('off', 0) + i * r['step'], note=nt, vol=r.get('vol', 0.5), dur=r.get('dur', 1.2))
+        for i, nt in enumerate(r['notes']): ev('pno', base + r.get('off', 0) + i * r['step'], note=nt, vol=r.get('vol', 0.5), dur=r.get('dur', 1.2), **tag)
     else: ev(r['kind'], base + r.get('off', 0), **extra)
 for e in events:
     k = e['kind']
     if k == 'tone' and script.get('pianoTones') and e.get('f') and __import__('re').match(r'^[a-g]s?\d$', e['f']):   # an old synthetic tone event, played as a real piano note instead
         put(mix, e['at'], piano(e['f'], 1.2, 0.45), 1.0); continue
+    if k == 'smp': put(mix, e['at'], inst_sample(e), 1.0); continue
+    if k == 'pno' and e.get('inst') == 'glock': put(mix, e['at'], glock(e['note'], e.get('dur', 1.6), e.get('vol', 0.5)), 1.0); continue
     sig = {'whoosh': whoosh, 'tick': tick, 'pop': pop, 'sparkle': sparkle, 'slide': lambda: slide(e.get('dur', 3.4)), 'pno': lambda: piano(e['note'], e.get('dur', 1.8), e.get('vol', 0.5))}.get(k, lambda: tone(FREQ.get(e.get('f'), 440), 0.9 if e.get('f') not in ('c3','g3') else 1.3, 0.2 if e.get('f') in ('c3','g3') else 0.13))()
     put(mix, e['at'], sig, 1.0)
 
@@ -213,7 +252,7 @@ def levels(sig):
     r = np.array([np.sqrt(np.mean(sig[i * h:(i + 1) * h] ** 2)) for i in range(n)])
     r = r / (np.percentile(r, 92) + 1e-9); r = np.clip(r, 0, 1)
     return np.convolve(r, [0.25, 0.5, 0.25], 'same')
-out = {'fps': FPS, 'duration': round(DURATION, 3), 'scenes': scenes, 'events': events, 'beats': beats, 'master': master_out, 'titleAt': script.get('titleAt'), 'todayLead': script.get('todayLead'), 'dry': DRY, 'game': script['game'], 'gameFile': script['gameFile'], 'title': script['title'], 'nugget': script['nugget'],
+out = {'fps': FPS, 'duration': round(DURATION, 3), 'scenes': scenes, 'events': events, 'beats': beats, 'master': master_out, 'titleAt': script.get('titleAt'), 'todayLead': script.get('todayLead'), 'dry': DRY, 'game': script['game'], 'gameFile': script['gameFile'], 'title': script['title'], 'nugget': script['nugget'], 'xmas': script.get('xmas', False),
        'clips': {cid: {'who': c['who'], 'text': c.get('show', c['text']), 'quiet': c.get('quiet', False), 'words': c['words'], 'start': round(c['start'], 3), 'end': round(c['end'], 3), 'env': [round(float(v), 2) for v in levels(c['wave'])]} for cid, c in clips.items()}}
 json.dump(out, open(OUT / 'timeline.json', 'w'))
 print(f"duration {DURATION:.1f}s; scenes:", ', '.join(f"{s['id']} {s['start']:.1f}-{s['end']:.1f}" for s in scenes))

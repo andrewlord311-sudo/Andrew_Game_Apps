@@ -17,6 +17,7 @@ fix, note = [], []
 real = not T.get('dry')
 for i, sc in enumerate(scenes):
     dur = sc['end'] - sc['start']; ids = sc['clips']
+    if not ids: continue                                   # a music-only scene (e.g. a title over the tune): nothing spoken to check
     first, last = clips[ids[0]], clips[ids[-1]]
     lead, tail = first['start'] - sc['start'], sc['end'] - last['end']
     opening = 0 < i <= 3                                   # the first scenes after the opener carry the idea in: slowest of all

@@ -1,0 +1,554 @@
+{
+ "title": "The Squiggle That Says Shh!",
+ "titleAt": "shh",
+ "nugget": 23,
+ "game": "Sound or Shh?",
+ "gameFile": "sound_or_shh.html",
+ "todayLead": "Today we are going to learn about",
+ "beats": [
+  {
+   "track": "q1",
+   "sound": "clap",
+   "at": {
+    "clip": "quiet",
+    "from": "end",
+    "off": 0.6
+   },
+   "offsets": [
+    0,
+    0.75,
+    2.25
+   ]
+  },
+  {
+   "track": "r1",
+   "sound": "clap",
+   "at": {
+    "clip": "rest",
+    "from": "end",
+    "off": 0.6
+   },
+   "offsets": [
+    0,
+    0.75,
+    2.25
+   ]
+  },
+  {
+   "track": "ka1",
+   "sound": "clap",
+   "at": {
+    "clip": "ka1",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "ka2",
+   "sound": "clap",
+   "at": {
+    "clip": "ka2",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "ka4",
+   "sound": "clap",
+   "at": {
+    "clip": "ka4",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "kb1",
+   "sound": "clap",
+   "at": {
+    "clip": "kb1",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "kb2",
+   "sound": "clap",
+   "at": {
+    "clip": "kb2",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "kb4",
+   "sound": "clap",
+   "at": {
+    "clip": "kb4",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "q3c",
+   "sound": "clap",
+   "at": {
+    "clip": "q3ask",
+    "from": "end",
+    "off": 0.5
+   },
+   "offsets": [
+    0,
+    1.5,
+    2.25
+   ]
+  }
+ ],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "rc1": 0.5,
+  "ka1": 0.8,
+  "kb1": 1.6,
+  "q1ask": 0.8,
+  "a1": 4.6,
+  "a2": 4.4,
+  "a3": 4.4,
+  "qwell": 1.2
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today <break time=\"0.3s\" /> we are going to learn about… <break time=\"0.4s\" /> the squiggle that says… <break time=\"0.3s\" /> shh!",
+   "show": "Today we are going to learn about… the squiggle that says… shh!",
+   "speed": 0.88
+  },
+  {
+   "id": "remember",
+   "who": "melody",
+   "text": "Remember the beat? <break time=\"0.5s\" /> We count four beats in every bar.",
+   "show": "Remember the beat? We count four beats in every bar.",
+   "src": "../video16/remember"
+  },
+  {
+   "id": "rc1",
+   "who": "melody",
+   "text": "One.",
+   "src": "../video5/c1"
+  },
+  {
+   "id": "rc2",
+   "who": "melody",
+   "text": "Two.",
+   "src": "../video5/c2"
+  },
+  {
+   "id": "rc3",
+   "who": "melody",
+   "text": "Three.",
+   "src": "../video5/c3"
+  },
+  {
+   "id": "rc4",
+   "who": "melody",
+   "text": "Four.",
+   "src": "../video5/c4"
+  },
+  {
+   "id": "cro3",
+   "who": "melody",
+   "text": "Four crotchets… <break time=\"0.5s\" /> fill the bar.",
+   "show": "Four crotchets… fill the bar.",
+   "src": "../video16/cro3"
+  },
+  {
+   "id": "quiet",
+   "who": "melody",
+   "text": "But sometimes… <break time=\"0.5s\" /> the music goes quiet.",
+   "show": "But sometimes… the music goes quiet.",
+   "speed": 0.88
+  },
+  {
+   "id": "rest",
+   "who": "barnaby",
+   "text": "That quiet beat is called… <break time=\"0.5s\" /> a rest.",
+   "show": "That quiet beat is called… a rest.",
+   "speed": 0.88
+  },
+  {
+   "id": "nose",
+   "who": "melody",
+   "text": "Look… <break time=\"0.4s\" /> it has a nose! <break time=\"0.4s\" /> It is a sleepy face.",
+   "show": "Look… it has a nose! It is a sleepy face.",
+   "speed": 0.88
+  },
+  {
+   "id": "cnt",
+   "who": "barnaby",
+   "text": "Shh… <break time=\"0.4s\" /> Mister Shh is having a nap.",
+   "show": "Shh… Mr Shh is having a nap.",
+   "speed": 0.88
+  },
+  {
+   "id": "cnt2",
+   "who": "melody",
+   "text": "He still lasts one beat… <break time=\"0.5s\" /> so we still count it.",
+   "show": "He still lasts one beat… so we still count it.",
+   "speed": 0.88
+  },
+  {
+   "id": "clapintro",
+   "who": "melody",
+   "text": "Clap the notes… <break time=\"0.5s\" /> and count every beat!",
+   "show": "Clap the notes… and count every beat!",
+   "speed": 0.88
+  },
+  {
+   "id": "ka1",
+   "who": "melody",
+   "text": "One.",
+   "src": "../video5/c1"
+  },
+  {
+   "id": "ka2",
+   "who": "melody",
+   "text": "Two.",
+   "src": "../video5/c2"
+  },
+  {
+   "id": "ka3",
+   "who": "melody",
+   "text": "Three.",
+   "src": "../video5/c3"
+  },
+  {
+   "id": "ka4",
+   "who": "melody",
+   "text": "Four.",
+   "src": "../video5/c4"
+  },
+  {
+   "id": "kb1",
+   "who": "melody",
+   "text": "One.",
+   "src": "../video5/c1"
+  },
+  {
+   "id": "kb2",
+   "who": "melody",
+   "text": "Two.",
+   "src": "../video5/c2"
+  },
+  {
+   "id": "kb3",
+   "who": "melody",
+   "text": "Three.",
+   "src": "../video5/c3"
+  },
+  {
+   "id": "kb4",
+   "who": "melody",
+   "text": "Four.",
+   "src": "../video5/c4"
+  },
+  {
+   "id": "silence",
+   "who": "barnaby",
+   "text": "Silence is part of the music too.",
+   "speed": 0.88
+  },
+  {
+   "id": "yourturn23",
+   "who": "barnaby",
+   "text": "Your turn! <break time=\"0.4s\" /> Look and listen.",
+   "show": "Your turn! Look and listen.",
+   "src": "../video14/yourturn14"
+  },
+  {
+   "id": "q1ask",
+   "who": "melody",
+   "text": "What is this sign?",
+   "speed": 0.88
+  },
+  {
+   "id": "a1",
+   "who": "barnaby",
+   "text": "A rest!",
+   "speed": 0.85,
+   "prev": "What is this sign?"
+  },
+  {
+   "id": "q2ask",
+   "who": "barnaby",
+   "text": "Is there a sound… <break time=\"0.4s\" /> on a rest?",
+   "show": "Is there a sound… on a rest?",
+   "speed": 0.88
+  },
+  {
+   "id": "a2",
+   "who": "melody",
+   "text": "No… <break time=\"0.4s\" /> but we still count it.",
+   "speed": 0.85,
+   "prev": "Is there a sound… on a rest?"
+  },
+  {
+   "id": "q3ask",
+   "who": "melody",
+   "text": "Is this bar full?",
+   "show": "Is this bar full?",
+   "src": "../video16/q3ask"
+  },
+  {
+   "id": "a3",
+   "who": "barnaby",
+   "text": "Yes! <break time=\"0.4s\" /> The rest counts as a beat.",
+   "show": "Yes! The rest counts as a beat.",
+   "speed": 0.85,
+   "prev": "Is this bar full?"
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "game23",
+   "who": "barnaby",
+   "text": "Play Sound or Shh <break time=\"0.3s\" /> and keep the beat!",
+   "show": "Play Sound or Shh and keep the beat!",
+   "speed": 0.88
+  },
+  {
+   "id": "sub23",
+   "who": "melody",
+   "text": "Grown-ups, <break time=\"0.4s\" /> subscribe so you never miss a Nugget. <break time=\"0.5s\" /> New ones every Wednesday and Saturday.",
+   "show": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "v23rem",
+   "clips": [
+    "remember",
+    "rc1",
+    "rc2",
+    "rc3",
+    "rc4"
+   ],
+   "lead": 0.5,
+   "gap": 0.05,
+   "tail": 3.0
+  },
+  {
+   "id": "v23cro2",
+   "clips": [
+    "cro3"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v23quiet",
+   "clips": [
+    "quiet"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 5.0
+  },
+  {
+   "id": "v23rest",
+   "clips": [
+    "rest",
+    "nose"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 5.0
+  },
+  {
+   "id": "v23count",
+   "clips": [
+    "cnt",
+    "cnt2"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 4.0
+  },
+  {
+   "id": "v23clap",
+   "clips": [
+    "clapintro",
+    "ka1",
+    "ka2",
+    "ka3",
+    "ka4",
+    "kb1",
+    "kb2",
+    "kb3",
+    "kb4"
+   ],
+   "lead": 0.5,
+   "gap": 0.05,
+   "tail": 2.4
+  },
+  {
+   "id": "v23silence",
+   "clips": [
+    "silence"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v23q1",
+   "clips": [
+    "yourturn23",
+    "q1ask",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.8
+  },
+  {
+   "id": "v23q2",
+   "clips": [
+    "q2ask",
+    "a2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.8
+  },
+  {
+   "id": "v23q3",
+   "clips": [
+    "q3ask",
+    "a3",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.4
+  },
+  {
+   "id": "outro23",
+   "clips": [
+    "game1",
+    "game23"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.6
+  },
+  {
+   "id": "outro23b",
+   "clips": [
+    "sub23",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "b4",
+    "b4",
+    "b4",
+    "b4"
+   ],
+   "step": 0.75,
+   "clip": "cro3",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 0.6
+  },
+  {
+   "kind": "pop",
+   "clip": "rest",
+   "from": "end",
+   "off": -0.2
+  },
+  {
+   "kind": "tick",
+   "clip": "a1",
+   "off": -0.2
+  },
+  {
+   "kind": "pop",
+   "clip": "a2",
+   "off": -0.2
+  },
+  {
+   "kind": "tick",
+   "clip": "a3",
+   "off": -0.2
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell",
+   "off": -0.1
+  }
+ ]
+}

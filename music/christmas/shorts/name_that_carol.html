@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Name That Carol – Short</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,800&display=swap" rel="stylesheet">
+<style>
+  /* One 1080x1920 Short per carol: ?carol=<id>&day=<n>. window.renderAt(t) draws any moment; window.PLAN has the timings and sounds.
+     Timeline: hook → the tune plays (keys and notes light) → 5-second countdown → the answer, and the tune again. No voice. */
+  @font-face { font-family: Fredoka; src: url(../../fonts/fredoka-one.woff2); }
+  :root { --night: #2e2a6b; --red: #c8102e; --green: #1f7a4d; --gold: #ffd25a; --ink: #1d1a17; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; position: relative; font-family: Fredoka, system-ui, sans-serif; color: #fff;
+         background: linear-gradient(180deg, #221f57 0%, var(--night) 40%, #3d3a86 100%); }
+  #sky, #village { position: absolute; left: 0; width: 1080px; }
+  #sky { top: 0; height: 1920px; } #village { bottom: 0; height: 520px; }
+  .ribbon { position: absolute; top: 150px; left: 50%; transform: translateX(-50%); background: var(--red); color: #fff; font-size: 44px; padding: 14px 42px; border-radius: 60px; white-space: nowrap; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+  .hook { position: absolute; top: 262px; left: 30px; right: 30px; text-align: center; font-size: 92px; line-height: 1.08; text-shadow: 0 6px 0 rgba(0,0,0,.25); }
+  .hook b { color: var(--gold); font-weight: normal; }
+  .card { position: absolute; top: 540px; left: 50px; right: 50px; height: 650px; background: #fff; border-radius: 46px; box-shadow: 0 16px 0 rgba(0,0,0,.22); color: var(--ink); overflow: hidden; }
+  .holly { position: absolute; top: 18px; right: 26px; width: 120px; }
+  #music { position: absolute; top: 40px; left: 10px; }
+  #kb { position: absolute; left: 40px; right: 40px; bottom: 36px; height: 230px; }
+  .wk, .bk { position: absolute; top: 0; }
+  .wk { height: 230px; background: #fff; border: 4px solid var(--ink); border-radius: 0 0 12px 12px; }
+  .wk .nm { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: 30px; color: #b5afa7; }
+  .wk.mid .nm { color: var(--red); }
+  .bk { height: 140px; background: var(--ink); z-index: 2; border-radius: 0 0 8px 8px; }
+  .answer { position: absolute; left: 0; right: 0; top: 30px; height: 330px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+  .answer .em { font-size: 120px; line-height: 1; }
+  .answer h2 { font-family: "Bodoni Moda", Didot, serif; font-weight: 800; margin: 10px 30px 0; line-height: .98; color: var(--ink); }
+  .count { position: absolute; top: 1225px; left: 50%; margin-left: -115px; width: 230px; height: 230px; border-radius: 50%; background: var(--gold); color: var(--night); font-size: 170px; line-height: 236px; text-align: center; box-shadow: 0 10px 0 rgba(0,0,0,.25); opacity: 0; }
+  .pals { position: absolute; bottom: 225px; width: 1080px; display: flex; justify-content: center; gap: 130px; }
+  .pals svg { width: 290px; height: 380px; overflow: visible; }
+  .foot { position: absolute; top: 1222px; left: 0; right: 0; text-align: center; opacity: 0; }
+  .foot .a { display: inline-block; background: var(--red); color: #fff; font-size: 50px; border-radius: 60px; padding: 18px 50px; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+  .foot .b { margin-top: 22px; font-size: 40px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+<svg id="sky" viewBox="0 0 1080 1920"></svg>
+<svg id="village" viewBox="0 0 1080 520"></svg>
+<div class="ribbon">🎄 12 Days of Christmas · Day <span id="day">1</span></div>
+<div class="hook" id="hook"></div>
+<div class="card">
+  <svg class="holly" viewBox="0 0 120 80" aria-hidden="true"><path d="M60,40 C40,10 15,20 5,10 C12,28 2,42 10,52 C25,44 40,52 60,40Z" fill="#1f7a4d"/><path d="M60,40 C80,10 105,20 115,10 C108,28 118,42 110,52 C95,44 80,52 60,40Z" fill="#2a9461"/><circle cx="52" cy="46" r="9" fill="#c8102e"/><circle cx="66" cy="48" r="9" fill="#c8102e"/><circle cx="59" cy="34" r="9" fill="#e23a4f"/></svg>
+  <div id="music"></div>
+  <div class="answer" id="answer"><div class="em" id="aem"></div><h2 id="atitle"></h2></div>
+  <div id="kb"></div>
+</div>
+<div class="count" id="count"></div>
+<div class="pals" id="pals"></div>
+<div class="foot" id="foot"><div class="a">Play Name That Carol, free ▶</div><div class="b">🎵 Melody &amp; Barnaby's Music Nuggets</div></div>
+
+<script src="../../mascots.js"></script>
+<script src="../carols.js"></script>
+<script src="../../../video-pipeline/vendor/vexflow.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const C = CAROLS.find(c => c.id === (q.get("carol") || "deck")) || CAROLS[0];
+$("day").textContent = q.get("day") || "1";
+const NS = "http://www.w3.org/2000/svg";
+const el = (p, t, a = {}, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; p.appendChild(e); return e; };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, t0, d) => clamp((t - t0) / d);
+const easeBack = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+// ---------- the plan: every time and every sound ----------
+const D = C.notes.reduce((a, [, b]) => a + b * C.beat, 0);
+const T = {}; T.play = 1.8; T.count = T.play + D + 0.5; T.reveal = T.count + 5.2; T.again = T.reveal + 0.7; T.end = T.again + D + 1.8;
+const notesAt = t0 => { let t = t0; return C.notes.map(([m, b]) => { const n = { t, m, d: b * C.beat }; t += n.d; return n; }); };
+const N1 = notesAt(T.play), N2 = notesAt(T.again);
+window.PLAN = { duration: +T.end.toFixed(3), sounds: [
+  ...[...N1, ...N2].map(n => ({ kind: "piano", t: +n.t.toFixed(3), midi: n.m, dur: +n.d.toFixed(3) })),
+  ...[0, 1, 2, 3, 4].map(i => ({ kind: "tick", t: +(T.count + i).toFixed(3) })),
+  { kind: "sparkle", t: +(T.reveal + 0.05).toFixed(3) } ] };
+
+// ---------- art ----------
+const HAT = `<g transform="translate(50 6) rotate(-8)"><path d="M-27,12 C-22,-12 6,-30 30,-26 L27,-16 C16,-16 12,-6 27,12 Z" fill="#e8392c" stroke="#2b2250" stroke-width="2.3" stroke-linejoin="round"/><rect x="-31" y="6" width="62" height="13" rx="6.5" fill="#fff" stroke="#2b2250" stroke-width="2.3"/><circle cx="31" cy="-25" r="7" fill="#fff" stroke="#2b2250" stroke-width="2.3"/></g>`;
+const dressed = sv => sv.replace(/viewBox="[^"]*"/, 'viewBox="0 -40 100 163"').replace(/<\/svg>$/, HAT + "</svg>");
+let lastPose = "";
+function pals(pose) { if (pose === lastPose) return; lastPose = pose; $("pals").innerHTML = dressed(MASCOTS.melody({ pose: pose === "listen" ? "think" : pose })) + dressed(MASCOTS.barnaby({ pose: pose === "listen" ? "think" : pose === "point" ? "think" : pose })); }
+let rs = 7; const rnd = () => (rs = (rs * 9301 + 49297) % 233280) / 233280;
+for (let i = 0; i < 70; i++) el($("sky"), "circle", { cx: rnd() * 1080, cy: rnd() * 1300, r: 1.5 + rnd() * 2.5, fill: "#fff6c9", opacity: .5 + rnd() * .5 });
+el($("sky"), "path", { d: "M900,90 a46,46 0 1,0 42,64 a36,36 0 1,1 -42,-64z", fill: "#fff1b0" });
+const flakes = [...Array(60)].map(() => el($("sky"), "circle", { cx: rnd() * 1080, cy: 0, r: 3 + rnd() * 7, fill: "#fff", opacity: .35 + rnd() * .5, "data-y": rnd() * 1920, "data-s": 30 + rnd() * 50 }));
+$("village").innerHTML = `<path d="M0,170 Q270,100 540,150 T1080,120 L1080,520 L0,520Z" fill="#5a5fb0"/>
+  ${[[40,210,120,110],[180,190,90,130],[300,140,50,180,1],[360,215,120,105],[820,200,110,120],[950,180,100,140]].map(([x,y,w,h,c]) => c
+    ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#28356f"/><path d="M${x-8},${y+4} L${x+w/2},${y-80} L${x+w+8},${y+4}Z" fill="#fff"/><rect x="${x+15}" y="${y+30}" width="20" height="34" rx="10" fill="#ffd25a"/>`
+    : `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${w > 100 ? "#28356f" : "#1f2a5c"}"/><path d="M${x-10},${y+4} L${x+w/2},${y-48} L${x+w+10},${y+4}Z" fill="#fff"/><rect x="${x+w*.2}" y="${y+34}" width="${w*.22}" height="30" fill="#ffd25a"/><rect x="${x+w*.58}" y="${y+34}" width="${w*.22}" height="30" fill="#ffd25a"/>`).join("")}
+  <path d="M0,300 Q300,250 600,290 T1080,270 L1080,520 L0,520Z" fill="#fff"/><path d="M0,400 Q360,360 700,395 T1080,385 L1080,520 L0,520Z" fill="#e6ecfb"/>`;
+
+// keyboard G3..G5
+const LOW = 55, HIGH = 79, WHITE = [0, 2, 4, 5, 7, 9, 11], whites = [];
+for (let m = LOW; m <= HIGH; m++) if (WHITE.includes(m % 12)) whites.push(m);
+const keyEl = {};
+whites.forEach((m, i) => { const w = 100 / whites.length, d = document.createElement("div"); d.className = "wk" + (m === 60 ? " mid" : "");
+  d.style.left = (i * w) + "%"; d.style.width = `calc(${w}% - 3px)`; d.innerHTML = `<div class="nm">${NOTE_NAME(m)}</div>`; $("kb").appendChild(d); keyEl[m] = d;
+  if ([0, 2, 5, 7, 9].includes(m % 12) && m < HIGH) { const k = document.createElement("div"); k.className = "bk"; k.style.left = `calc(${(i + 1) * w}% - ${w * 0.3}%)`; k.style.width = (w * 0.6) + "%"; $("kb").appendChild(k); } });
+$("aem").textContent = C.emoji; $("atitle").textContent = C.title; $("atitle").style.fontSize = (C.title.length > 22 ? 70 : C.title.length > 14 ? 92 : 118) + "px";
+
+// the stave: clef and the notes only (no bar lines), drawn once; heads recoloured as they play
+let heads = [];
+async function stave() {
+  const VF = VexFlow; await VF.loadFonts("Bravura", "Academico"); VF.setFonts("Bravura", "Academico");
+  const { Renderer, Stave, StaveNote, Voice, Formatter, Dot, Beam } = VF;
+  const DUR = { 0.5: "8", 1: "q", 1.5: "qd", 2: "h", 3: "hd", 4: "w" };
+  const S = 2.35, W = 960, H = 330, r = new Renderer($("music"), Renderer.Backends.SVG); r.resize(W, H);
+  const ctx = r.getContext(); ctx.scale(S, S);
+  const st = new Stave(6, 22, W / S - 14); st.addClef("treble"); st.setContext(ctx).draw();
+  const name = m => ["c","c#","d","eb","e","f","f#","g","ab","a","bb","b"][m % 12] + "/" + (Math.floor(m / 12) - 1);
+  const notes = C.notes.map(([m, b]) => { const n = new StaveNote({ keys: [name(m)], duration: DUR[b], autoStem: true }); if (DUR[b].endsWith("d")) Dot.buildAndAttach([n], { all: true }); return n; });
+  const beams = Beam.generateBeams(notes);
+  const v = new Voice({ numBeats: C.notes.reduce((a, [, b]) => a + b, 0), beatValue: 4 }).setStrict(false).addTickables(notes);
+  new Formatter().joinVoices([v]).format([v], W / S - 70);
+  v.draw(ctx, st); beams.forEach(b => b.setContext(ctx).draw());
+  heads = notes.map(n => n.getSVGElement ? n.getSVGElement() : n.getAttribute("el"));
+}
+
+// ---------- one frame ----------
+function renderAt(t) {
+  flakes.forEach(f => { const y = (+f.dataset.y + t * +f.dataset.s) % 1960 - 20; f.setAttribute("cy", y); });
+  const inPlay = t >= T.play - 0.2 && t < T.count, counting = t >= T.count && t < T.reveal, answered = t >= T.reveal;
+  $("hook").innerHTML = answered ? "It's…" : counting ? "Got it yet? <b>Quick!</b>" : "Name the carol<br>in <b>5 seconds!</b>";
+  pals(answered ? "cheer" : counting ? "point" : inPlay ? "listen" : "wave");
+  // which note is sounding
+  const cur = [...N1, ...N2].find(n => t >= n.t - 0.02 && t < n.t + n.d * 0.92);
+  Object.entries(keyEl).forEach(([m, k]) => { const on = cur && cur.m === +m; k.style.background = on ? "#ffe066" : "#fff"; k.style.boxShadow = on ? "0 0 0 6px #ffd25a" : "none"; });
+  const idx = cur ? (N1.includes(cur) ? N1.indexOf(cur) : N2.indexOf(cur)) : -1;
+  heads.forEach((h, i) => { if (!h) return; const col = i === idx ? "#c8102e" : "#1d1a17"; h.querySelectorAll("path,text").forEach(p => { if (p.getAttribute("fill") !== "none") p.setAttribute("fill", col); if (p.getAttribute("stroke") && p.getAttribute("stroke") !== "none") p.setAttribute("stroke", col); }); });
+  // countdown 5 4 3 2 1
+  const ci = Math.floor(t - T.count), cq = t - T.count - ci;
+  $("count").style.opacity = counting ? "1" : "0"; $("count").textContent = counting ? 5 - ci : "";
+  $("count").style.transform = `scale(${counting ? 1 + 0.25 * Math.exp(-cq * 7) : 1})`;
+  // the answer replaces the stave
+  const a = prog(t, T.reveal, 0.5);
+  $("answer").style.opacity = String(a); $("answer").style.transform = `scale(${0.6 + 0.4 * easeBack(a)})`;
+  $("music").style.opacity = String(1 - a);
+  $("foot").style.opacity = String(prog(t, T.reveal + 1.0, 0.5));
+}
+window.renderAt = renderAt;
+stave().then(() => { renderAt(+(q.get("t") || 0)); document.body.dataset.ready = "1"; }).catch(e => { document.body.dataset.ready = "error " + e; });
+</script>
+</body>
+</html>

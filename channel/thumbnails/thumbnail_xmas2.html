@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Thumbnail: Sounds of Christmas</title>
+<style>
+  /* 1280x720 YouTube thumbnail for the Christmas special. Render: screenshot #thumb at 1280x720. */
+  @font-face { font-family: Fredoka; src: url(../../music/fonts/fredoka-one.woff2); }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #222; }
+  #thumb { width: 1280px; height: 720px; position: relative; overflow: hidden; font-family: Fredoka, sans-serif;
+           background: radial-gradient(circle at 30% 20%, #4a46a8 0%, #2e2a6b 55%, #1d1a4f 100%); }
+  svg.bg { position: absolute; inset: 0; }
+  .t1, .t2 { position: absolute; left: 50px; color: #fff; line-height: .9; letter-spacing: 1px;
+             -webkit-text-stroke: 10px #b00d26; paint-order: stroke fill; text-shadow: 0 12px 0 rgba(0,0,0,.35); }
+  .t1 { top: 46px; font-size: 120px; }
+  .t2 { top: 160px; font-size: 150px; }
+  .tag { position: absolute; left: 58px; top: 330px; background: #ffd25a; color: #2e2a6b; font-size: 52px; padding: 8px 30px 10px; border-radius: 60px; box-shadow: 0 8px 0 rgba(0,0,0,.3); }
+  .inst { position: absolute; left: 30px; top: 440px; display: flex; gap: 4px; } .inst div { width: 172px; height: 172px; }
+  .pals { position: absolute; right: 10px; bottom: -6px; display: flex; align-items: flex-end; }
+  .pals svg { width: 270px; height: 440px; }
+  .pals svg:last-child { width: 300px; height: 488px; margin-left: -40px; }
+</style></head>
+<body>
+<div id="thumb">
+  <svg class="bg" id="bg" viewBox="0 0 1280 720"></svg>
+  <div class="t1">SOUNDS OF</div>
+  <div class="t2">CHRISTMAS</div>
+  <div class="tag">🔔 PERCUSSION FOR KIDS</div>
+  <div class="inst" id="inst"></div>
+  <div class="pals" id="pals"></div>
+</div>
+<script src="../../music/mascots.js"></script>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const el = (p, t, a = {}, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; p.appendChild(e); return e; };
+const HAT = `<g transform="translate(50 6) rotate(-8)"><path d="M-27,12 C-22,-12 6,-30 30,-26 L27,-16 C16,-16 12,-6 27,12 Z" fill="#e8392c" stroke="#2b2250" stroke-width="2.3" stroke-linejoin="round"/><rect x="-31" y="6" width="62" height="13" rx="6.5" fill="#fff" stroke="#2b2250" stroke-width="2.3"/><circle cx="31" cy="-25" r="7" fill="#fff" stroke="#2b2250" stroke-width="2.3"/></g>`;
+const dressed = sv => sv.replace(/viewBox="[^"]*"/, 'viewBox="0 -40 100 163"').replace(/<\/svg>$/, HAT + "</svg>");
+document.getElementById("pals").innerHTML = dressed(MASCOTS.melody({ pose: "cheer" })) + dressed(MASCOTS.barnaby({ pose: "wave", mouth: 0.6 }));
+// background: stars, snowy hills, a few houses, falling snow
+(function () {
+  const b = document.getElementById("bg"); let r = 5; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 50; i++) el(b, "circle", { cx: rnd() * 1280, cy: rnd() * 430, r: 1.2 + rnd() * 2.2, fill: "#fff6c9", opacity: .5 + rnd() * .5 });
+  el(b, "path", { d: "M1120,60 a40,40 0 1,0 36,56 a31,31 0 1,1 -36,-56z", fill: "#fff1b0" });
+  el(b, "path", { d: "M0,560 Q320,500 640,545 T1280,520 L1280,720 L0,720Z", fill: "#5a5fb0" });
+  el(b, "path", { d: "M0,640 Q360,600 720,630 T1280,615 L1280,720 L0,720Z", fill: "#fff" });
+  for (let i = 0; i < 70; i++) el(b, "circle", { cx: rnd() * 1280, cy: rnd() * 720, r: 2 + rnd() * 5, fill: "#fff", opacity: .3 + rnd() * .5 });
+})();
+const N17=[['C','#7c3aed'],['D','#6366f1'],['E','#db2777'],['F','#f59e0b'],['G','#0d9488']];
+const XI_GOLD='#f5b301',XI_RED='#c8102e',XI_GREEN='#1f7a4d';
+function xiBell(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><circle r="20" fill="#f5b301" stroke="#8a5a00" stroke-width="3"/><path d="M-12,4 L12,4" stroke="#5b3a00" stroke-width="4" stroke-linecap="round"/><circle cy="9" r="3.5" fill="#5b3a00"/><circle cx="-7" cy="-8" r="5" fill="#fff" opacity=".6"/></g>`}
+const XI_DEFS='<defs><radialGradient id="xg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f5b301"/><stop offset="1" stop-color="#b57900"/></radialGradient><linearGradient id="xs" x1="0" x2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient></defs>';
+const XI_SVG={
+ sleigh:()=>{let b='';for(let i=0;i<7;i++){const a=Math.PI*(1.08-i*0.36/2.0);const x=150+105*Math.cos(a),y=150-105*Math.sin(a);b+=xiBell(x,y,1.25)}
+   return `<svg viewBox="0 0 300 300" width="100%" style="overflow:visible">${XI_DEFS}<path d="M150,150 m-105,0 a105,105 0 1,1 210,0" fill="none" stroke="#9f1239" stroke-width="30" stroke-linecap="round"/><rect x="122" y="150" width="56" height="120" rx="22" fill="#7c2d12" stroke="#2b2250" stroke-width="4"/><rect x="132" y="170" width="36" height="10" rx="5" fill="#a16207"/>${b}</svg>`},
+ triangle:()=>`<svg viewBox="0 0 300 300" width="100%" style="overflow:visible">${XI_DEFS}<path d="M150,40 C150,20 150,10 150,0" stroke="#dc2626" stroke-width="5"/><path d="M128,74 L60,250 L245,250 L160,58" fill="none" stroke="#94a3b8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M150,40 L144,62" stroke="#dc2626" stroke-width="5"/><g class="beat"><line x1="210" y1="110" x2="285" y2="40" stroke="#64748b" stroke-width="9" stroke-linecap="round"/></g></svg>`,
+ belltree:()=>{let b='';for(let i=0;i<8;i++){const y=48+i*27,w=22+i*7;b+=`<path class="tb" data-i="${i}" d="M${150-w},${y+16} Q${150-w},${y-8} 150,${y-10} Q${150+w},${y-8} ${150+w},${y+16} Z" fill="#f5b301" stroke="#8a5a00" stroke-width="3"/>`}
+   return `<svg viewBox="0 0 300 300" width="100%" style="overflow:visible">${XI_DEFS}<rect x="144" y="20" width="12" height="270" rx="6" fill="#7c2d12"/><circle cx="150" cy="22" r="11" fill="${XI_RED}"/>${b}</svg>`},
+ glock:()=>{let b='';N17.forEach(([l,c],i)=>{const x=40+i*46,h=200-i*18,y=50+i*9;b+=`<rect class="gb" data-i="${i}" x="${x}" y="${y}" width="36" height="${h}" rx="7" fill="${c}" stroke="#fff" stroke-width="4"/><circle cx="${x+18}" cy="${y+16}" r="4" fill="#fff"/><circle cx="${x+18}" cy="${y+h-16}" r="4" fill="#fff"/>`});
+   return `<svg viewBox="0 0 300 300" width="100%" style="overflow:visible"><path d="M24,52 L276,90 L276,232 L24,262 Z" fill="#7c2d12" stroke="#2b2250" stroke-width="4" stroke-linejoin="round"/>${b}<line x1="250" y1="250" x2="290" y2="292" stroke="#475569" stroke-width="7" stroke-linecap="round"/><circle cx="250" cy="250" r="13" fill="${XI_RED}"/></svg>`}};
+const XI_NAME={sleigh:'SLEIGH BELLS',triangle:'TRIANGLE',belltree:'BELL TREE',glock:'GLOCKENSPIEL'};
+document.getElementById('inst').innerHTML=['sleigh','triangle','belltree','glock'].map(k=>'<div>'+XI_SVG[k]()+'</div>').join('');
+document.body.dataset.ready = "1";
+</script>
+</body></html>

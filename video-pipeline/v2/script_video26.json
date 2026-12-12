@@ -1,0 +1,678 @@
+{
+ "title": "The Waltz Beat",
+ "titleAt": "waltz",
+ "nugget": 26,
+ "game": "Fill the Waltz Bar",
+ "gameFile": "fill_the_waltz_bar.html",
+ "todayLead": "Today we are going to learn about",
+ "beats": [
+  {
+   "track": "ca1",
+   "sound": "drum",
+   "at": {
+    "clip": "ca1",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "ca2",
+   "sound": "clap",
+   "at": {
+    "clip": "ca2",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "ca3",
+   "sound": "clap",
+   "at": {
+    "clip": "ca3",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "cb1",
+   "sound": "drum",
+   "at": {
+    "clip": "cb1",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "cb2",
+   "sound": "clap",
+   "at": {
+    "clip": "cb2",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "cb3",
+   "sound": "clap",
+   "at": {
+    "clip": "cb3",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "w1",
+   "sound": "drum",
+   "at": {
+    "clip": "waltz",
+    "from": "end",
+    "off": 0.4
+   },
+   "offsets": [
+    0,
+    2.25
+   ]
+  },
+  {
+   "track": "w2",
+   "sound": "clap",
+   "at": {
+    "clip": "waltz",
+    "from": "end",
+    "off": 0.4
+   },
+   "offsets": [
+    0.75,
+    1.5,
+    3.0,
+    3.75,
+    5.25,
+    6.0
+   ]
+  },
+  {
+   "track": "w3",
+   "sound": "drum",
+   "at": {
+    "clip": "waltz",
+    "from": "end",
+    "off": 0.4
+   },
+   "offsets": [
+    4.5
+   ]
+  },
+  {
+   "track": "ka1",
+   "sound": "drum",
+   "at": {
+    "clip": "ka1",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "ka2",
+   "sound": "clap",
+   "at": {
+    "clip": "ka2",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "ka3",
+   "sound": "clap",
+   "at": {
+    "clip": "ka3",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "kb1",
+   "sound": "drum",
+   "at": {
+    "clip": "kb1",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "kb2",
+   "sound": "clap",
+   "at": {
+    "clip": "kb2",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  },
+  {
+   "track": "kb3",
+   "sound": "clap",
+   "at": {
+    "clip": "kb3",
+    "from": "start",
+    "off": -0.12
+   },
+   "offsets": [
+    0
+   ]
+  }
+ ],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "rc1": 0.5,
+  "ca1": 0.8,
+  "cb1": 1.2,
+  "ka1": 0.8,
+  "kb1": 1.2,
+  "q1ask": 0.8,
+  "a1": 4.6,
+  "a2": 4.4,
+  "a3": 4.4,
+  "qwell": 1.2
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today <break time=\"0.3s\" /> we are going to learn about… <break time=\"0.4s\" /> the waltz beat!",
+   "show": "Today we are going to learn about… the waltz beat!",
+   "speed": 0.88
+  },
+  {
+   "id": "remember",
+   "who": "melody",
+   "text": "Remember the beat? <break time=\"0.5s\" /> We count four beats in every bar.",
+   "show": "Remember the beat? We count four beats in every bar.",
+   "src": "../video16/remember"
+  },
+  {
+   "id": "rc1",
+   "who": "melody",
+   "text": "One.",
+   "src": "../video5/c1"
+  },
+  {
+   "id": "rc2",
+   "who": "melody",
+   "text": "Two.",
+   "src": "../video5/c2"
+  },
+  {
+   "id": "rc3",
+   "who": "melody",
+   "text": "Three.",
+   "src": "../video5/c3"
+  },
+  {
+   "id": "rc4",
+   "who": "melody",
+   "text": "Four.",
+   "src": "../video5/c4"
+  },
+  {
+   "id": "three",
+   "who": "barnaby",
+   "text": "But some music… <break time=\"0.5s\" /> has only three beats in a bar.",
+   "show": "But some music… has only three beats in a bar.",
+   "speed": 0.88
+  },
+  {
+   "id": "countintro",
+   "who": "melody",
+   "text": "Count with me!",
+   "speed": 0.88
+  },
+  {
+   "id": "ca1",
+   "who": "melody",
+   "text": "One.",
+   "src": "../video5/c1"
+  },
+  {
+   "id": "ca2",
+   "who": "melody",
+   "text": "Two.",
+   "src": "../video5/c2"
+  },
+  {
+   "id": "ca3",
+   "who": "melody",
+   "text": "Three.",
+   "src": "../video5/c3"
+  },
+  {
+   "id": "cb1",
+   "who": "melody",
+   "text": "One.",
+   "src": "../video5/c1"
+  },
+  {
+   "id": "cb2",
+   "who": "melody",
+   "text": "Two.",
+   "src": "../video5/c2"
+  },
+  {
+   "id": "cb3",
+   "who": "melody",
+   "text": "Three.",
+   "src": "../video5/c3"
+  },
+  {
+   "id": "top",
+   "who": "barnaby",
+   "text": "The top number says how many beats… <break time=\"0.4s\" /> three.",
+   "show": "The top number says how many beats… three.",
+   "speed": 0.88
+  },
+  {
+   "id": "bot",
+   "who": "melody",
+   "text": "The bottom number says… <break time=\"0.4s\" /> each beat is a crotchet.",
+   "show": "The bottom number says… each beat is a crotchet.",
+   "speed": 0.88
+  },
+  {
+   "id": "name",
+   "who": "barnaby",
+   "text": "We call it… <break time=\"0.4s\" /> three-four time.",
+   "show": "We call it… three-four time.",
+   "speed": 0.88
+  },
+  {
+   "id": "waltz",
+   "who": "barnaby",
+   "text": "Three-four is the waltz beat. <break time=\"0.5s\" /> One is strong… <break time=\"0.4s\" /> two and three are soft.",
+   "show": "Three-four is the waltz beat. One is strong… two and three are soft.",
+   "speed": 0.88
+  },
+  {
+   "id": "fill1",
+   "who": "melody",
+   "text": "Three crotchets… <break time=\"0.5s\" /> fill the bar.",
+   "show": "Three crotchets… fill the bar.",
+   "speed": 0.88
+  },
+  {
+   "id": "min26",
+   "who": "barnaby",
+   "text": "A minim and a crotchet… <break time=\"0.5s\" /> fill it too.",
+   "show": "A minim and a crotchet… fill it too.",
+   "speed": 0.88
+  },
+  {
+   "id": "clapintro",
+   "who": "melody",
+   "text": "Clap and count with me!",
+   "show": "Clap and count with me!",
+   "speed": 0.88
+  },
+  {
+   "id": "ka1",
+   "who": "melody",
+   "text": "One.",
+   "src": "../video5/c1"
+  },
+  {
+   "id": "ka2",
+   "who": "melody",
+   "text": "Two.",
+   "src": "../video5/c2"
+  },
+  {
+   "id": "ka3",
+   "who": "melody",
+   "text": "Three.",
+   "src": "../video5/c3"
+  },
+  {
+   "id": "kb1",
+   "who": "melody",
+   "text": "One.",
+   "src": "../video5/c1"
+  },
+  {
+   "id": "kb2",
+   "who": "melody",
+   "text": "Two.",
+   "src": "../video5/c2"
+  },
+  {
+   "id": "kb3",
+   "who": "melody",
+   "text": "Three.",
+   "src": "../video5/c3"
+  },
+  {
+   "id": "yourturn26",
+   "who": "barnaby",
+   "text": "Your turn! <break time=\"0.4s\" /> Look and listen.",
+   "show": "Your turn! Look and listen.",
+   "src": "../video14/yourturn14"
+  },
+  {
+   "id": "q1ask",
+   "who": "melody",
+   "text": "How many beats are in this bar?",
+   "speed": 0.88
+  },
+  {
+   "id": "a1",
+   "who": "barnaby",
+   "text": "Three!",
+   "speed": 0.85,
+   "prev": "How many beats are in this bar?"
+  },
+  {
+   "id": "q2ask",
+   "who": "barnaby",
+   "text": "Is this bar full?",
+   "show": "Is this bar full?",
+   "src": "../video16/q3ask"
+  },
+  {
+   "id": "a2",
+   "who": "melody",
+   "text": "Yes! <break time=\"0.4s\" /> Two plus one makes three.",
+   "show": "Yes! Two plus one makes three.",
+   "speed": 0.85,
+   "prev": "Is this bar full?"
+  },
+  {
+   "id": "q3ask",
+   "who": "melody",
+   "text": "Is this bar full?",
+   "show": "Is this bar full?",
+   "src": "../video16/q3ask"
+  },
+  {
+   "id": "a3",
+   "who": "barnaby",
+   "text": "No! <break time=\"0.4s\" /> One beat is missing.",
+   "show": "No! One beat is missing.",
+   "speed": 0.85,
+   "prev": "Is this bar full?"
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "game26",
+   "who": "barnaby",
+   "text": "Play Fill the Waltz Bar <break time=\"0.3s\" /> and count to three!",
+   "show": "Play Fill the Waltz Bar and count to three!",
+   "speed": 0.88
+  },
+  {
+   "id": "sub26",
+   "who": "melody",
+   "text": "Grown-ups, <break time=\"0.4s\" /> subscribe so you never miss a Nugget. <break time=\"0.5s\" /> New ones every Wednesday and Saturday.",
+   "show": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "v26rem",
+   "clips": [
+    "remember",
+    "rc1",
+    "rc2",
+    "rc3",
+    "rc4"
+   ],
+   "lead": 0.5,
+   "gap": 0.05,
+   "tail": 3.0
+  },
+  {
+   "id": "v26three",
+   "clips": [
+    "three"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 5.5
+  },
+  {
+   "id": "v26count",
+   "clips": [
+    "countintro",
+    "ca1",
+    "ca2",
+    "ca3",
+    "cb1",
+    "cb2",
+    "cb3"
+   ],
+   "lead": 0.5,
+   "gap": 0.05,
+   "tail": 2.4
+  },
+  {
+   "id": "v26sig",
+   "clips": [
+    "top",
+    "bot",
+    "name"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 3.0
+  },
+  {
+   "id": "v26waltz",
+   "clips": [
+    "waltz"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 7.5
+  },
+  {
+   "id": "v26fill",
+   "clips": [
+    "fill1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v26min",
+   "clips": [
+    "min26"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v26clap",
+   "clips": [
+    "clapintro",
+    "ka1",
+    "ka2",
+    "ka3",
+    "kb1",
+    "kb2",
+    "kb3"
+   ],
+   "lead": 0.5,
+   "gap": 0.05,
+   "tail": 2.4
+  },
+  {
+   "id": "v26q1",
+   "clips": [
+    "yourturn26",
+    "q1ask",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.8
+  },
+  {
+   "id": "v26q2",
+   "clips": [
+    "q2ask",
+    "a2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.8
+  },
+  {
+   "id": "v26q3",
+   "clips": [
+    "q3ask",
+    "a3",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.4
+  },
+  {
+   "id": "outro26",
+   "clips": [
+    "game1",
+    "game26"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.6
+  },
+  {
+   "id": "outro26b",
+   "clips": [
+    "sub26",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "b4",
+    "b4",
+    "b4"
+   ],
+   "step": 0.75,
+   "clip": "fill1",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 0.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "b4",
+    "b4"
+   ],
+   "step": 1.5,
+   "clip": "min26",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 1.2
+  },
+  {
+   "kind": "tick",
+   "clip": "a1",
+   "off": -0.2
+  },
+  {
+   "kind": "tick",
+   "clip": "a2",
+   "off": -0.2
+  },
+  {
+   "kind": "pop",
+   "clip": "a3",
+   "off": -0.2
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell",
+   "off": -0.1
+  }
+ ]
+}

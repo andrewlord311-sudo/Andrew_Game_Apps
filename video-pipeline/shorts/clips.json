@@ -243,7 +243,7 @@
   "src": "videos/video15_notes_together.mp4",
   "srt": "channel/captions/video15.en-GB.srt",
   "start": 110.39,
-  "end": 123.96,
+  "end": 130.8,
   "hook": "Notes can play<br><b>at the same time!</b>",
   "footer": "Follow: a new Nugget every Wed & Sat ▶",
   "crop": [
@@ -284,7 +284,40 @@
    220,
    190
   ],
-  "gy": 450
+  "gy": 450,
+  "notes": [
+   [
+    53.15,
+    71,
+    0.6
+   ],
+   [
+    53.9,
+    71,
+    0.6
+   ],
+   [
+    54.65,
+    71,
+    0.34
+   ],
+   [
+    55.025,
+    71,
+    0.34
+   ],
+   [
+    55.4,
+    71,
+    0.7
+   ]
+  ],
+  "cuts": [
+   [
+    62.12,
+    62.42
+   ]
+  ]
  },
  {
   "id": "short30_which_finger",
@@ -323,7 +356,7 @@
   "src": "videos/video19_next_door_notes.mp4",
   "srt": "channel/captions/video19.en-GB.srt",
   "start": 21.68,
-  "end": 39.59,
+  "end": 32.6,
   "hook": "The <b>smallest step</b><br>on a piano",
   "footer": "Follow: a new Nugget every Wed & Sat ▶",
   "crop": [
@@ -339,7 +372,7 @@
   "src": "videos/video19_next_door_notes.mp4",
   "srt": "channel/captions/video19.en-GB.srt",
   "start": 47.69,
-  "end": 63.78,
+  "end": 67.6,
   "hook": "Two white keys with<br><b>NO</b> black key between!",
   "footer": "Follow: a new Nugget every Wed & Sat ▶",
   "crop": [
@@ -371,7 +404,7 @@
   "src": "videos/video20_sharps_and_flats.mp4",
   "srt": "channel/captions/video20.en-GB.srt",
   "start": 75.16,
-  "end": 88.37,
+  "end": 95.8,
   "hook": "Sharp… or <b>flat</b>?<br>Listen to the key!",
   "footer": "Follow: a new Nugget every Wed & Sat ▶",
   "crop": [
@@ -426,5 +459,68 @@
   "end": 101.0,
   "hook": "Where do your<br>two <b>hands</b> meet?",
   "footer": "Follow: a new Nugget every Wed & Sat ▶"
+ },
+ {
+  "id": "xmas_day04_fingers",
+  "src": "video-pipeline/v2/out/xmas1/xmas1_v2.mp4",
+  "srt": "channel/captions/xmas1.en-GB.srt",
+  "start": 27.8,
+  "end": 47.2,
+  "hook": "Number your fingers<br>for <b>Jingle Bells!</b>",
+  "footer": "Full video + free Christmas games ▶"
+ },
+ {
+  "id": "xmas_day07_line1",
+  "src": "video-pipeline/v2/out/xmas1/xmas1_v2.mp4",
+  "srt": "channel/captions/xmas1.en-GB.srt",
+  "start": 82.9,
+  "end": 101.9,
+  "hook": "Play the first line of<br><b>Jingle Bells</b> with me!",
+  "footer": "Full video + free Christmas games ▶"
+ },
+ {
+  "id": "xmas_day10_twin",
+  "src": "video-pipeline/v2/out/xmas1/xmas1_v2.mp4",
+  "srt": "channel/captions/xmas1.en-GB.srt",
+  "start": 140.1,
+  "end": 159.2,
+  "hook": "Jingle Bells has<br>a <b>secret twin!</b>",
+  "footer": "Full video + free Christmas games ▶"
+ },
+ {
+  "id": "xmas_day12_whole",
+  "src": "video-pipeline/v2/out/xmas1/xmas1_v2.mp4",
+  "srt": "channel/captions/xmas1.en-GB.srt",
+  "start": 197.2,
+  "end": 247.7,
+  "hook": "Play <b>Jingle Bells</b><br>for Christmas Eve! 🎄",
+  "footer": "Full video + free Christmas games ▶"
+ },
+ {
+  "id": "xmas3_line1",
+  "src": "video-pipeline/v2/out/xmas3/xmas3_v2.mp4",
+  "srt": "channel/captions/xmas3.en-GB.srt",
+  "footer": "Full video + free Christmas games ▶",
+  "start": 81.1,
+  "end": 98.7,
+  "hook": "Play <b>Ode to Joy</b><br>with five fingers!"
+ },
+ {
+  "id": "xmas3_lefthand",
+  "src": "video-pipeline/v2/out/xmas3/xmas3_v2.mp4",
+  "srt": "channel/captions/xmas3.en-GB.srt",
+  "footer": "Full video + free Christmas games ▶",
+  "start": 45.8,
+  "end": 65.6,
+  "hook": "Just <b>one note</b><br>for your left hand"
+ },
+ {
+  "id": "xmas3_line3",
+  "src": "video-pipeline/v2/out/xmas3/xmas3_v2.mp4",
+  "srt": "channel/captions/xmas3.en-GB.srt",
+  "footer": "Full video + free Christmas games ▶",
+  "start": 151.5,
+  "end": 169.2,
+  "hook": "Can you play the<br><b>quick notes?</b>"
  }
 ]

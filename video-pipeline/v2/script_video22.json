@@ -1,0 +1,442 @@
+{
+ "title": "The Curly Clef Secret",
+ "titleAt": "curly",
+ "nugget": 22,
+ "game": "Note Ladder",
+ "gameFile": "note_ladder.html",
+ "todayLead": "Today we are going to discover",
+ "beats": [],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "q1ask": 0.8,
+  "a1": 4.6,
+  "a2": 4.4,
+  "a3": 4.4,
+  "qwell": 1.2
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today <break time=\"0.3s\" /> we are going to discover… <break time=\"0.4s\" /> the curly clef secret.",
+   "show": "Today we are going to discover… the curly clef secret.",
+   "speed": 0.88
+  },
+  {
+   "id": "rem",
+   "who": "melody",
+   "text": "Remember your five fingers? <break time=\"0.5s\" /> Thumb on C… <break time=\"0.5s\" /> little finger on Gee.",
+   "show": "Remember your five fingers? Thumb on C… little finger on G.",
+   "speed": 0.88
+  },
+  {
+   "id": "t1",
+   "who": "barnaby",
+   "text": "Now let's find Gee… <break time=\"0.4s\" /> on the stave. <break time=\"0.5s\" /> Look at the treble clef.",
+   "show": "Now let's find G… on the stave. Look at the treble clef.",
+   "speed": 0.88
+  },
+  {
+   "id": "curl",
+   "who": "melody",
+   "text": "The clef curls round one line… <break time=\"0.6s\" /> That line is Gee.",
+   "show": "The clef curls round one line… That line is G.",
+   "speed": 0.88
+  },
+  {
+   "id": "curl2",
+   "who": "barnaby",
+   "text": "The clef curls round Gee… <break time=\"0.5s\" /> so Gee is easy to find.",
+   "show": "The clef curls round G… so G is easy to find.",
+   "speed": 0.88
+  },
+  {
+   "id": "bassrem",
+   "who": "melody",
+   "text": "Remember Eff on the bass stave? <break time=\"0.5s\" /> The line between the two dots.",
+   "show": "Remember F on the bass stave? The line between the two dots.",
+   "speed": 0.88
+  },
+  {
+   "id": "land",
+   "who": "barnaby",
+   "text": "Bass Eff… <break time=\"1.6s\" /> Middle C… <break time=\"1.6s\" /> and treble Gee.",
+   "show": "Bass F… Middle C… and treble G.",
+   "speed": 0.88
+  },
+  {
+   "id": "lm",
+   "who": "melody",
+   "text": "Three landmarks. <break time=\"0.5s\" /> Start at a landmark… <break time=\"0.4s\" /> and the next notes are easy.",
+   "show": "Three landmarks. Start at a landmark… and the next notes are easy.",
+   "speed": 0.88
+  },
+  {
+   "id": "nb",
+   "who": "barnaby",
+   "text": "One step down from Gee… <break time=\"0.4s\" /> is Eff. <break time=\"0.8s\" /> One step up… <break time=\"0.4s\" /> is A.",
+   "show": "One step down from G… is F. One step up… is A.",
+   "speed": 0.88
+  },
+  {
+   "id": "yourturn22",
+   "who": "barnaby",
+   "text": "Your turn! <break time=\"0.4s\" /> Look and listen.",
+   "show": "Your turn! Look and listen.",
+   "src": "../video14/yourturn14"
+  },
+  {
+   "id": "q1ask",
+   "who": "melody",
+   "text": "Which line <break time=\"0.3s\" /> does the clef <break time=\"0.2s\" /> curl round?",
+   "show": "Which line does the clef curl round?",
+   "speed": 0.88
+  },
+  {
+   "id": "a1",
+   "who": "barnaby",
+   "text": "Gee!",
+   "show": "G!",
+   "speed": 0.85,
+   "prev": "Which line does the clef curl round?"
+  },
+  {
+   "id": "q2ask",
+   "who": "melody",
+   "text": "Is this note… <break time=\"0.4s\" /> Gee?",
+   "show": "Is this note… G?",
+   "speed": 0.88
+  },
+  {
+   "id": "a2",
+   "who": "barnaby",
+   "text": "Yes!",
+   "speed": 0.85,
+   "prev": "Is this note… G?"
+  },
+  {
+   "id": "q3ask",
+   "who": "melody",
+   "text": "Is this note… <break time=\"0.4s\" /> Gee?",
+   "show": "Is this note… G?",
+   "src": "q2ask"
+  },
+  {
+   "id": "a3",
+   "who": "barnaby",
+   "text": "No!",
+   "speed": 0.85,
+   "prev": "Is this note… G?"
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "game22",
+   "who": "barnaby",
+   "text": "Play Note Ladder <break time=\"0.3s\" /> and climb from your landmarks!",
+   "show": "Play Note Ladder and climb from your landmarks!",
+   "speed": 0.88
+  },
+  {
+   "id": "sub22",
+   "who": "melody",
+   "text": "Grown-ups, <break time=\"0.4s\" /> subscribe so you never miss a Nugget. <break time=\"0.5s\" /> New ones every Wednesday and Saturday.",
+   "show": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "v22rem",
+   "clips": [
+    "rem"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.4
+  },
+  {
+   "id": "v22t1",
+   "clips": [
+    "t1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.6
+  },
+  {
+   "id": "v22t2",
+   "clips": [
+    "curl"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.4
+  },
+  {
+   "id": "v22t3",
+   "clips": [
+    "curl2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.8
+  },
+  {
+   "id": "v22b",
+   "clips": [
+    "bassrem"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.2
+  },
+  {
+   "id": "v22land",
+   "clips": [
+    "land"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.6
+  },
+  {
+   "id": "v22lm",
+   "clips": [
+    "lm"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v22nb",
+   "clips": [
+    "nb"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.2
+  },
+  {
+   "id": "v22q1",
+   "clips": [
+    "yourturn22",
+    "q1ask",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.6
+  },
+  {
+   "id": "v22q2",
+   "clips": [
+    "q2ask",
+    "a2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.6
+  },
+  {
+   "id": "v22q3",
+   "clips": [
+    "q3ask",
+    "a3",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.4
+  },
+  {
+   "id": "outro22",
+   "clips": [
+    "game1",
+    "game22"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.6
+  },
+  {
+   "id": "outro22b",
+   "clips": [
+    "sub22",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "rem",
+   "from": "start",
+   "off": 6.35,
+   "vol": 0.45,
+   "dur": 1.2
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "curl",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.2
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f3"
+   ],
+   "step": 1,
+   "clip": "bassrem",
+   "from": "end",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 1.2
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f3"
+   ],
+   "step": 1,
+   "clip": "land",
+   "from": "start",
+   "off": 0.95,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "land",
+   "from": "start",
+   "off": 3.8,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "land",
+   "from": "start",
+   "off": 6.75,
+   "vol": 0.45,
+   "dur": 1.2
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "nb",
+   "from": "start",
+   "off": -0.2,
+   "vol": 0.45,
+   "dur": 1.2
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "nb",
+   "from": "start",
+   "off": 3.2,
+   "vol": 0.45,
+   "dur": 0.8
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "a4"
+   ],
+   "step": 1,
+   "clip": "nb",
+   "from": "start",
+   "off": 6.4,
+   "vol": 0.45,
+   "dur": 1.2
+  },
+  {
+   "kind": "tick",
+   "clip": "a1",
+   "off": -0.2
+  },
+  {
+   "kind": "tick",
+   "clip": "a2",
+   "off": -0.2
+  },
+  {
+   "kind": "pop",
+   "clip": "a3",
+   "off": -0.2
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell",
+   "off": -0.1
+  }
+ ]
+}

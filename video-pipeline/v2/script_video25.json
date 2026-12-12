@@ -1,0 +1,475 @@
+{
+ "title": "Jumping Over Notes",
+ "titleAt": "jumping",
+ "nugget": 25,
+ "game": "How Far Apart",
+ "gameFile": "how_far_apart.html",
+ "todayLead": "Today we are going to learn about",
+ "beats": [],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "q1ask": 0.8,
+  "a1": 4.6,
+  "a2": 5.0,
+  "a3": 4.4,
+  "qwell": 3.2
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today <break time=\"0.3s\" /> we are going to learn about… <break time=\"0.4s\" /> jumping over notes.",
+   "show": "Today we are going to learn about… jumping over notes.",
+   "speed": 0.88
+  },
+  {
+   "id": "walk",
+   "who": "melody",
+   "text": "A tune can walk… <break time=\"0.5s\" /> one step at a time.",
+   "show": "A tune can walk… one step at a time.",
+   "src": "../video12/walk"
+  },
+  {
+   "id": "jump",
+   "who": "melody",
+   "text": "Or a tune can jump… <break time=\"0.5s\" /> and miss one out.",
+   "show": "Or a tune can jump… and miss one out.",
+   "src": "../video12/jump"
+  },
+  {
+   "id": "dist",
+   "who": "barnaby",
+   "text": "The distance between two notes… <break time=\"0.5s\" /> is called an interval.",
+   "show": "The distance between two notes… is called an interval.",
+   "speed": 0.88
+  },
+  {
+   "id": "cnt",
+   "who": "melody",
+   "text": "To find it… <break time=\"0.4s\" /> count the letters. <break time=\"0.5s\" /> Start on the first one.",
+   "show": "To find it… count the letters. Start on the first one.",
+   "speed": 0.88
+  },
+  {
+   "id": "sec",
+   "who": "barnaby",
+   "text": "Cee… <break time=\"0.5s\" /> Dee. <break time=\"0.5s\" /> That is two letters… <break time=\"0.5s\" /> a second. <break time=\"0.6s\" /> Right next door.",
+   "show": "C… D. That is two letters… a second. Right next door.",
+   "speed": 0.88
+  },
+  {
+   "id": "third",
+   "who": "melody",
+   "text": "Cee… <break time=\"0.5s\" /> Dee… <break time=\"0.5s\" /> Ee. <break time=\"0.5s\" /> Three letters… <break time=\"0.5s\" /> a third. <break time=\"0.6s\" /> We jump over one note.",
+   "show": "C… D… E. Three letters… a third. We jump over one note.",
+   "speed": 0.88
+  },
+  {
+   "id": "fifth",
+   "who": "barnaby",
+   "text": "Cee… <break time=\"0.4s\" /> Dee… <break time=\"0.4s\" /> Ee… <break time=\"0.4s\" /> Eff… <break time=\"0.4s\" /> Gee. <break time=\"0.5s\" /> Five letters… <break time=\"0.5s\" /> a fifth! <break time=\"0.6s\" /> We jump over three notes.",
+   "show": "C… D… E… F… G. Five letters… a fifth! We jump over three notes.",
+   "speed": 0.88
+  },
+  {
+   "id": "hear",
+   "who": "melody",
+   "text": "A second is close… <break time=\"0.5s\" /> a third is sweet… <break time=\"0.5s\" /> a fifth is open.",
+   "show": "A second is close… a third is sweet… a fifth is open.",
+   "speed": 0.88
+  },
+  {
+   "id": "yourturn25",
+   "who": "barnaby",
+   "text": "Your turn! <break time=\"0.4s\" /> Look and listen.",
+   "show": "Your turn! Look and listen.",
+   "src": "../video14/yourturn14"
+  },
+  {
+   "id": "q1ask",
+   "who": "melody",
+   "text": "Cee to Ee… <break time=\"0.4s\" /> what interval?",
+   "show": "C to E… what interval?",
+   "speed": 0.88
+  },
+  {
+   "id": "a1",
+   "who": "barnaby",
+   "text": "A third!",
+   "speed": 0.85,
+   "prev": "C to E, what interval?"
+  },
+  {
+   "id": "q2ask",
+   "who": "barnaby",
+   "text": "Cee to Gee… <break time=\"0.4s\" /> what interval?",
+   "show": "C to G… what interval?",
+   "speed": 0.88
+  },
+  {
+   "id": "a2",
+   "who": "melody",
+   "text": "A fifth!",
+   "speed": 0.85,
+   "prev": "C to G, what interval?"
+  },
+  {
+   "id": "q3ask",
+   "who": "melody",
+   "text": "Dee to Ee… <break time=\"0.4s\" /> what interval?",
+   "show": "D to E… what interval?",
+   "speed": 0.88
+  },
+  {
+   "id": "a3",
+   "who": "barnaby",
+   "text": "A second!",
+   "speed": 0.85,
+   "prev": "D to E, what interval?"
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "game25",
+   "who": "barnaby",
+   "text": "Play How Far Apart <break time=\"0.3s\" /> and count the letters!",
+   "show": "Play How Far Apart and count the letters!",
+   "speed": 0.88
+  },
+  {
+   "id": "sub25",
+   "who": "melody",
+   "text": "Grown-ups, <break time=\"0.4s\" /> subscribe so you never miss a Nugget. <break time=\"0.5s\" /> New ones every Wednesday and Saturday.",
+   "show": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "v25rem",
+   "clips": [
+    "walk",
+    "jump"
+   ],
+   "lead": 0.5,
+   "gap": 1.0,
+   "tail": 3.6
+  },
+  {
+   "id": "v25dist",
+   "clips": [
+    "dist"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.8
+  },
+  {
+   "id": "v25count",
+   "clips": [
+    "cnt"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.8
+  },
+  {
+   "id": "v25sec",
+   "clips": [
+    "sec"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.6
+  },
+  {
+   "id": "v25third",
+   "clips": [
+    "third"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.8
+  },
+  {
+   "id": "v25fifth",
+   "clips": [
+    "fifth"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.8
+  },
+  {
+   "id": "v25hear",
+   "clips": [
+    "hear"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v25q1",
+   "clips": [
+    "yourturn25",
+    "q1ask",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.8
+  },
+  {
+   "id": "v25q2",
+   "clips": [
+    "q2ask",
+    "a2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.8
+  },
+  {
+   "id": "v25q3",
+   "clips": [
+    "q3ask",
+    "a3",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.4
+  },
+  {
+   "id": "outro25",
+   "clips": [
+    "game1",
+    "game25"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.6
+  },
+  {
+   "id": "outro25b",
+   "clips": [
+    "sub25",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "walk",
+   "from": "start",
+   "off": 1.5,
+   "vol": 0.45,
+   "dur": 1.0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "walk",
+   "from": "start",
+   "off": 2.1,
+   "vol": 0.45,
+   "dur": 1.0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "jump",
+   "from": "start",
+   "off": 1.5,
+   "vol": 0.45,
+   "dur": 1.0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "jump",
+   "from": "start",
+   "off": 2.1,
+   "vol": 0.45,
+   "dur": 1.0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "d4"
+   ],
+   "step": 0.0,
+   "clip": "sec",
+   "from": "end",
+   "off": 0.6,
+   "vol": 0.4,
+   "dur": 1.4
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "sec",
+   "from": "end",
+   "off": 2.0,
+   "vol": 0.45,
+   "dur": 1.0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "sec",
+   "from": "end",
+   "off": 2.7,
+   "vol": 0.45,
+   "dur": 1.0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4"
+   ],
+   "step": 0.0,
+   "clip": "third",
+   "from": "end",
+   "off": 0.6,
+   "vol": 0.4,
+   "dur": 1.4
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "g4"
+   ],
+   "step": 0.0,
+   "clip": "fifth",
+   "from": "end",
+   "off": 0.6,
+   "vol": 0.4,
+   "dur": 1.4
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "d4"
+   ],
+   "step": 0.0,
+   "clip": "hear",
+   "from": "start",
+   "off": 0.2,
+   "vol": 0.4,
+   "dur": 1.4
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4"
+   ],
+   "step": 0.0,
+   "clip": "hear",
+   "from": "start",
+   "off": 2.6,
+   "vol": 0.4,
+   "dur": 1.4
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "g4"
+   ],
+   "step": 0.0,
+   "clip": "hear",
+   "from": "start",
+   "off": 5.0,
+   "vol": 0.4,
+   "dur": 1.4
+  },
+  {
+   "kind": "tick",
+   "clip": "a1",
+   "off": -0.2
+  },
+  {
+   "kind": "pop",
+   "clip": "a2",
+   "off": -0.2
+  },
+  {
+   "kind": "tick",
+   "clip": "a3",
+   "off": -0.2
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell",
+   "off": -0.1
+  }
+ ]
+}

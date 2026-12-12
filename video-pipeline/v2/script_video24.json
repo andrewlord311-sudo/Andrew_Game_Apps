@@ -1,0 +1,875 @@
+{
+ "title": "Climb the Piano's Secret Ladder",
+ "titleAt": "climb",
+ "nugget": 24,
+ "game": "Note Ladder",
+ "gameFile": "note_ladder.html",
+ "todayLead": "Today we are going to",
+ "beats": [],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "q1ask": 0.8,
+  "a1": 3.8,
+  "a2": 3.6,
+  "a3": 3.6,
+  "qwell": 3.6
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today <break time=\"0.3s\" /> we are going to… <break time=\"0.4s\" /> climb the piano's secret ladder.",
+   "show": "Today we are going to… climb the piano's secret ladder.",
+   "speed": 0.88
+  },
+  {
+   "id": "why1",
+   "who": "melody",
+   "text": "Did you know… <break time=\"0.6s\" /> every Cee on the piano… <break time=\"0.5s\" /> has the very same name?",
+   "show": "Did you know… every C on the piano… has the very same name?",
+   "speed": 0.88
+  },
+  {
+   "id": "why2",
+   "who": "barnaby",
+   "text": "Why? <break time=\"0.7s\" /> Because they sound the same… <break time=\"0.6s\" /> only higher… or lower.",
+   "show": "Why? Because they sound the same… only higher… or lower.",
+   "speed": 0.88
+  },
+  {
+   "id": "cc",
+   "who": "barnaby",
+   "text": "Listen… <break time=\"0.6s\" /> a low Cee… <break time=\"0.7s\" /> and a high Cee… <break time=\"0.7s\" /> together.",
+   "show": "Listen… a low C… and a high C… together.",
+   "speed": 0.88
+  },
+  {
+   "id": "ccb",
+   "who": "melody",
+   "text": "They blend… <break time=\"0.5s\" /> into one smooth sound.",
+   "show": "They blend… into one smooth sound.",
+   "speed": 0.88
+  },
+  {
+   "id": "cd",
+   "who": "melody",
+   "text": "Now Cee… <break time=\"0.6s\" /> and Dee… <break time=\"0.8s\" /> together.",
+   "show": "Now C… and D… together.",
+   "speed": 0.88
+  },
+  {
+   "id": "cdb",
+   "who": "barnaby",
+   "text": "They rub against each other… <break time=\"0.5s\" /> because they are different notes. <break time=\"0.6s\" /> But every Cee blends with every other Cee… <break time=\"0.5s\" /> so they all share one name… Cee!",
+   "show": "They rub against each other… because they are different notes. But every C blends with every other C… so they all share one name… C!",
+   "speed": 0.88
+  },
+  {
+   "id": "count",
+   "who": "melody",
+   "text": "Let us count the Cees… <break time=\"0.7s\" /> all the way up the piano.",
+   "show": "Let us count the Cs… all the way up the piano.",
+   "speed": 0.88
+  },
+  {
+   "id": "eight",
+   "who": "barnaby",
+   "text": "Eight Cees! <break time=\"0.8s\" /> That is the piano's secret ladder.",
+   "show": "Eight Cs! That is the piano's secret ladder.",
+   "speed": 0.88
+  },
+  {
+   "id": "two",
+   "who": "barnaby",
+   "text": "On paper we use two staves. <break time=\"0.7s\" /> The treble stave is for high notes… <break time=\"0.6s\" /> the bass stave is for low notes.",
+   "show": "On paper we use two staves. The treble stave is for high notes… the bass stave is for low notes.",
+   "speed": 0.88
+  },
+  {
+   "id": "join",
+   "who": "melody",
+   "text": "Put them together… <break time=\"0.6s\" /> and they make one long ladder.",
+   "show": "Put them together… and they make one long ladder.",
+   "speed": 0.88
+  },
+  {
+   "id": "meet",
+   "who": "barnaby",
+   "text": "Where do they meet? <break time=\"0.8s\" /> At Middle Cee.",
+   "show": "Where do they meet? At Middle C.",
+   "speed": 0.88
+  },
+  {
+   "id": "c5",
+   "who": "melody",
+   "text": "Here is the next Cee up… <break time=\"0.6s\" /> in the treble stave.",
+   "show": "Here is the next C up… in the treble stave.",
+   "speed": 0.88
+  },
+  {
+   "id": "c3",
+   "who": "barnaby",
+   "text": "And the next Cee down… <break time=\"0.6s\" /> in the bass stave.",
+   "show": "And the next C down… in the bass stave.",
+   "speed": 0.88
+  },
+  {
+   "id": "outer",
+   "who": "melody",
+   "text": "Two more Cees… <break time=\"0.5s\" /> one very high… <break time=\"0.6s\" /> one very low. <break time=\"0.7s\" /> They sit on little extra lines.",
+   "show": "Two more Cs… one very high… one very low. They sit on little extra lines.",
+   "speed": 0.88
+  },
+  {
+   "id": "five",
+   "who": "barnaby",
+   "text": "Five of the eight Cees… <break time=\"0.6s\" /> fit on our two staves!",
+   "show": "Five of the eight Cs… fit on our two staves!",
+   "speed": 0.88
+  },
+  {
+   "id": "yourturn24",
+   "who": "barnaby",
+   "text": "Your turn! <break time=\"0.4s\" /> Look and listen.",
+   "show": "Your turn! Look and listen.",
+   "src": "../video14/yourturn14"
+  },
+  {
+   "id": "q1ask",
+   "who": "melody",
+   "text": "Where do the two staves meet?",
+   "speed": 0.88
+  },
+  {
+   "id": "a1",
+   "who": "barnaby",
+   "text": "At Middle Cee!",
+   "show": "At Middle C!",
+   "speed": 0.85,
+   "prev": "Where do the two staves meet?"
+  },
+  {
+   "id": "q2ask",
+   "who": "barnaby",
+   "text": "Which Cee is this?",
+   "show": "Which C is this?",
+   "speed": 0.88
+  },
+  {
+   "id": "a2",
+   "who": "melody",
+   "text": "The Cee above Middle Cee!",
+   "show": "The C above Middle C!",
+   "speed": 0.85,
+   "prev": "Which Cee is this?"
+  },
+  {
+   "id": "q3ask",
+   "who": "melody",
+   "text": "How many Cees are on a whole piano?",
+   "show": "How many Cs are on a whole piano?",
+   "speed": 0.88
+  },
+  {
+   "id": "a3",
+   "who": "barnaby",
+   "text": "Eight!",
+   "speed": 0.85,
+   "prev": "How many Cees are on a whole piano?"
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "game24",
+   "who": "barnaby",
+   "text": "Play Note Ladder <break time=\"0.3s\" /> and climb the whole ladder!",
+   "show": "Play Note Ladder and climb the whole ladder!",
+   "speed": 0.88
+  },
+  {
+   "id": "sub24",
+   "who": "melody",
+   "text": "Grown-ups, <break time=\"0.4s\" /> subscribe so you never miss a Nugget. <break time=\"0.5s\" /> New ones every Wednesday and Saturday.",
+   "show": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "v24why1",
+   "clips": [
+    "why1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.8
+  },
+  {
+   "id": "v24why2",
+   "clips": [
+    "why2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.2
+  },
+  {
+   "id": "v24cc",
+   "clips": [
+    "cc",
+    "ccb"
+   ],
+   "lead": 0.5,
+   "gap": 0.8,
+   "tail": 3.6
+  },
+  {
+   "id": "v24cd",
+   "clips": [
+    "cd",
+    "cdb"
+   ],
+   "lead": 0.5,
+   "gap": 0.8,
+   "tail": 3.6
+  },
+  {
+   "id": "v24count",
+   "clips": [
+    "count",
+    "eight"
+   ],
+   "lead": 0.5,
+   "gap": 6.6,
+   "tail": 3.8
+  },
+  {
+   "id": "v24two",
+   "clips": [
+    "two"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v24join",
+   "clips": [
+    "join"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.4
+  },
+  {
+   "id": "v24meet",
+   "clips": [
+    "meet"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v24c5",
+   "clips": [
+    "c5"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v24c3",
+   "clips": [
+    "c3"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v24outer",
+   "clips": [
+    "outer"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v24five",
+   "clips": [
+    "five"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.2
+  },
+  {
+   "id": "v24q1",
+   "clips": [
+    "yourturn24",
+    "q1ask",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.8
+  },
+  {
+   "id": "v24q2",
+   "clips": [
+    "q2ask",
+    "a2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.8
+  },
+  {
+   "id": "v24q3",
+   "clips": [
+    "q3ask",
+    "a3",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.4
+  },
+  {
+   "id": "outro24",
+   "clips": [
+    "game1",
+    "game24"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.6
+  },
+  {
+   "id": "outro24b",
+   "clips": [
+    "sub24",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "c3"
+   ],
+   "step": 0.0,
+   "clip": "why2",
+   "off": 0.3,
+   "vol": 0.45,
+   "dur": 1.4,
+   "word": "sound",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c5"
+   ],
+   "step": 0.0,
+   "clip": "why2",
+   "off": 0.1,
+   "vol": 0.45,
+   "dur": 1.4,
+   "word": "higher",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c3"
+   ],
+   "step": 0.0,
+   "clip": "cc",
+   "off": 0.1,
+   "vol": 0.45,
+   "dur": 1.4,
+   "word": "low",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c5"
+   ],
+   "step": 0.0,
+   "clip": "cc",
+   "off": 0.1,
+   "vol": 0.45,
+   "dur": 1.4,
+   "word": "high",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c3",
+    "c5"
+   ],
+   "step": 0.0,
+   "clip": "cc",
+   "off": 0.3,
+   "vol": 0.45,
+   "dur": 2.4,
+   "word": "together",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c3",
+    "c5"
+   ],
+   "step": 0.0,
+   "clip": "ccb",
+   "off": 0.9,
+   "vol": 0.45,
+   "dur": 2.4,
+   "word": "blend",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 0.0,
+   "clip": "cd",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 1.4,
+   "word": "now",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 0.0,
+   "clip": "cd",
+   "off": 0.2,
+   "vol": 0.45,
+   "dur": 1.4,
+   "word": "and",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "d4"
+   ],
+   "step": 0.0,
+   "clip": "cd",
+   "off": 0.3,
+   "vol": 0.45,
+   "dur": 2.4,
+   "word": "together",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "d4"
+   ],
+   "step": 0.0,
+   "clip": "cdb",
+   "off": 0.9,
+   "vol": 0.45,
+   "dur": 2.4,
+   "word": "rub",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c1"
+   ],
+   "step": 0.0,
+   "clip": "count",
+   "off": 0.7,
+   "vol": 0.45,
+   "dur": 0.9,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c2"
+   ],
+   "step": 0.0,
+   "clip": "count",
+   "off": 1.4,
+   "vol": 0.45,
+   "dur": 0.9,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c3"
+   ],
+   "step": 0.0,
+   "clip": "count",
+   "off": 2.0999999999999996,
+   "vol": 0.45,
+   "dur": 0.9,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 0.0,
+   "clip": "count",
+   "off": 2.8,
+   "vol": 0.45,
+   "dur": 0.9,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c5"
+   ],
+   "step": 0.0,
+   "clip": "count",
+   "off": 3.5,
+   "vol": 0.45,
+   "dur": 0.9,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c6"
+   ],
+   "step": 0.0,
+   "clip": "count",
+   "off": 4.2,
+   "vol": 0.45,
+   "dur": 0.9,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c7"
+   ],
+   "step": 0.0,
+   "clip": "count",
+   "off": 4.8999999999999995,
+   "vol": 0.45,
+   "dur": 0.9,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c8"
+   ],
+   "step": 0.0,
+   "clip": "count",
+   "off": 5.6,
+   "vol": 0.45,
+   "dur": 0.9,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 0.0,
+   "clip": "meet",
+   "off": 0.8,
+   "vol": 0.45,
+   "dur": 1.4,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c5"
+   ],
+   "step": 0.0,
+   "clip": "c5",
+   "off": 0.9,
+   "vol": 0.45,
+   "dur": 1.4,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c3"
+   ],
+   "step": 0.0,
+   "clip": "c3",
+   "off": 0.9,
+   "vol": 0.45,
+   "dur": 1.4,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c6"
+   ],
+   "step": 0.0,
+   "clip": "outer",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 1.4,
+   "word": "high",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c2"
+   ],
+   "step": 0.0,
+   "clip": "outer",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 1.4,
+   "word": "low",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c2"
+   ],
+   "step": 0.0,
+   "clip": "five",
+   "off": 1.8,
+   "vol": 0.45,
+   "dur": 0.9,
+   "word": "five",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c3"
+   ],
+   "step": 0.0,
+   "clip": "five",
+   "off": 2.6,
+   "vol": 0.45,
+   "dur": 0.9,
+   "word": "five",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 0.0,
+   "clip": "five",
+   "off": 3.4000000000000004,
+   "vol": 0.45,
+   "dur": 0.9,
+   "word": "five",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c5"
+   ],
+   "step": 0.0,
+   "clip": "five",
+   "off": 4.2,
+   "vol": 0.45,
+   "dur": 0.9,
+   "word": "five",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c6"
+   ],
+   "step": 0.0,
+   "clip": "five",
+   "off": 5.0,
+   "vol": 0.45,
+   "dur": 0.9,
+   "word": "five",
+   "nth": 0
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c1"
+   ],
+   "step": 0.0,
+   "clip": "a3",
+   "off": 0.1,
+   "vol": 0.45,
+   "dur": 0.8,
+   "from": "start"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c2"
+   ],
+   "step": 0.0,
+   "clip": "a3",
+   "off": 0.55,
+   "vol": 0.45,
+   "dur": 0.8,
+   "from": "start"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c3"
+   ],
+   "step": 0.0,
+   "clip": "a3",
+   "off": 1.0,
+   "vol": 0.45,
+   "dur": 0.8,
+   "from": "start"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 0.0,
+   "clip": "a3",
+   "off": 1.4500000000000002,
+   "vol": 0.45,
+   "dur": 0.8,
+   "from": "start"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c5"
+   ],
+   "step": 0.0,
+   "clip": "a3",
+   "off": 1.9000000000000001,
+   "vol": 0.45,
+   "dur": 0.8,
+   "from": "start"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c6"
+   ],
+   "step": 0.0,
+   "clip": "a3",
+   "off": 2.35,
+   "vol": 0.45,
+   "dur": 0.8,
+   "from": "start"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c7"
+   ],
+   "step": 0.0,
+   "clip": "a3",
+   "off": 2.8000000000000003,
+   "vol": 0.45,
+   "dur": 0.8,
+   "from": "start"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c8"
+   ],
+   "step": 0.0,
+   "clip": "a3",
+   "off": 3.25,
+   "vol": 0.45,
+   "dur": 0.8,
+   "from": "start"
+  },
+  {
+   "kind": "tick",
+   "clip": "a1",
+   "off": -0.2
+  },
+  {
+   "kind": "pop",
+   "clip": "a2",
+   "off": -0.2
+  },
+  {
+   "kind": "tick",
+   "clip": "a3",
+   "off": -0.2
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell",
+   "off": -0.1
+  }
+ ]
+}

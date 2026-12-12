@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Thumbnail: Jingle Bells special</title>
+<style>
+  /* 1280x720 YouTube thumbnail for the Christmas special. Render: screenshot #thumb at 1280x720. */
+  @font-face { font-family: Fredoka; src: url(../../music/fonts/fredoka-one.woff2); }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #222; }
+  #thumb { width: 1280px; height: 720px; position: relative; overflow: hidden; font-family: Fredoka, sans-serif;
+           background: radial-gradient(circle at 30% 20%, #4a46a8 0%, #2e2a6b 55%, #1d1a4f 100%); }
+  svg.bg { position: absolute; inset: 0; }
+  .t1, .t2 { position: absolute; left: 50px; color: #fff; line-height: .9; letter-spacing: 1px;
+             -webkit-text-stroke: 10px #b00d26; paint-order: stroke fill; text-shadow: 0 12px 0 rgba(0,0,0,.35); }
+  .t1 { top: 50px; font-size: 168px; }
+  .t2 { top: 205px; font-size: 168px; }
+  .tag { position: absolute; left: 58px; top: 392px; background: #ffd25a; color: #2e2a6b; font-size: 52px; padding: 8px 30px 10px; border-radius: 60px; box-shadow: 0 8px 0 rgba(0,0,0,.3); }
+  .kb { position: absolute; left: 50px; top: 500px; }
+  .pals { position: absolute; right: 10px; bottom: -6px; display: flex; align-items: flex-end; }
+  .pals svg { width: 270px; height: 440px; }
+  .pals svg:last-child { width: 300px; height: 488px; margin-left: -40px; }
+</style></head>
+<body>
+<div id="thumb">
+  <svg class="bg" id="bg" viewBox="0 0 1280 720"></svg>
+  <div class="t1">JINGLE</div>
+  <div class="t2">BELLS</div>
+  <div class="tag">EASY PIANO · 5 FINGERS 🖐️</div>
+  <svg class="kb" id="kb" width="660" height="200" viewBox="0 0 660 200"></svg>
+  <div class="pals" id="pals"></div>
+</div>
+<script src="../../music/mascots.js"></script>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const el = (p, t, a = {}, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; p.appendChild(e); return e; };
+const HAT = `<g transform="translate(50 6) rotate(-8)"><path d="M-27,12 C-22,-12 6,-30 30,-26 L27,-16 C16,-16 12,-6 27,12 Z" fill="#e8392c" stroke="#2b2250" stroke-width="2.3" stroke-linejoin="round"/><rect x="-31" y="6" width="62" height="13" rx="6.5" fill="#fff" stroke="#2b2250" stroke-width="2.3"/><circle cx="31" cy="-25" r="7" fill="#fff" stroke="#2b2250" stroke-width="2.3"/></g>`;
+const dressed = sv => sv.replace(/viewBox="[^"]*"/, 'viewBox="0 -40 100 163"').replace(/<\/svg>$/, HAT + "</svg>");
+document.getElementById("pals").innerHTML = dressed(MASCOTS.melody({ pose: "cheer" })) + dressed(MASCOTS.barnaby({ pose: "wave", mouth: 0.6 }));
+// background: stars, snowy hills, a few houses, falling snow
+(function () {
+  const b = document.getElementById("bg"); let r = 5; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 50; i++) el(b, "circle", { cx: rnd() * 1280, cy: rnd() * 430, r: 1.2 + rnd() * 2.2, fill: "#fff6c9", opacity: .5 + rnd() * .5 });
+  el(b, "path", { d: "M1120,60 a40,40 0 1,0 36,56 a31,31 0 1,1 -36,-56z", fill: "#fff1b0" });
+  el(b, "path", { d: "M0,560 Q320,500 640,545 T1280,520 L1280,720 L0,720Z", fill: "#5a5fb0" });
+  el(b, "path", { d: "M0,640 Q360,600 720,630 T1280,615 L1280,720 L0,720Z", fill: "#fff" });
+  for (let i = 0; i < 70; i++) el(b, "circle", { cx: rnd() * 1280, cy: rnd() * 720, r: 2 + rnd() * 5, fill: "#fff", opacity: .3 + rnd() * .5 });
+})();
+// the keyboard: thumb on C, finger 3 on E lit (Jingle Bells starts on E)
+(function () {
+  const k = document.getElementById("kb"), W = 82, col = ["#7c3aed", "#6366f1", "#db2777", "#f59e0b", "#0d9488"];
+  for (let i = 0; i < 8; i++) {
+    const lit = i === 2;
+    el(k, "rect", { x: 2 + i * W, y: 2, width: W - 6, height: 190, rx: 12, fill: lit ? "#ffe3ee" : "#fff", stroke: lit ? "#db2777" : "#1d1a17", "stroke-width": lit ? 7 : 4 });
+    if (i < 5) { el(k, "circle", { cx: 2 + i * W + (W - 6) / 2, cy: 150, r: 26, fill: col[i], stroke: "#fff", "stroke-width": 4 });
+      el(k, "text", { x: 2 + i * W + (W - 6) / 2, y: 163, "text-anchor": "middle", "font-family": "Fredoka", "font-size": 36, fill: "#fff" }, i + 1); }
+  }
+  [0, 1, 3, 4, 5].forEach(i => el(k, "rect", { x: 2 + i * W + W - 25, y: 2, width: 42, height: 112, rx: 7, fill: "#1d1a17" }));
+})();
+document.body.dataset.ready = "1";
+</script>
+</body></html>
