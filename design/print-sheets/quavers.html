@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Quavers worksheet</title>
+<link rel="stylesheet" href="/music/fonts.css">
+<style>
+@font-face{font-family:'Noto Music';src:url(/music/fonts/noto-music.woff2) format('woff2')}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+@media print{html,body{margin:0;height:1122px;overflow:hidden}.page{zoom:.6395}}
+:root{--ink:#2b2250}
+body{margin:0;background:#fff;color:var(--ink);font:600 27px/1.35 Quicksand,sans-serif}
+.page{width:1240px;height:1754px;position:relative;overflow:hidden;padding:60px 84px}
+h1{font:400 92px/1 'Fredoka One',sans-serif;text-align:center;margin:0}
+.sub{text-align:center;font-size:31px;margin:10px 0 0}
+h2{font:400 40px/1.1 'Fredoka One',sans-serif;margin:0}
+p{margin:0}
+.rule{display:flex;gap:30px;margin-top:26px}
+.rule div{flex:1;border:4px solid var(--ink);border-radius:26px;padding:14px 22px}
+.rule b{font:400 36px 'Fredoka One',sans-serif;display:block}
+.sec{position:absolute;left:84px;right:84px}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:16px}
+.q{text-align:center}
+.q .pic{padding:6px 4px}
+.tick{display:flex;justify-content:center;gap:16px;margin-top:6px;font-size:25px}
+.tick span{display:flex;align-items:center;gap:8px}
+.tick i{width:30px;height:30px;border:4px solid var(--ink);border-radius:8px;display:block}
+.draw{display:grid;grid-template-columns:repeat(2,1fr);gap:50px;margin-top:16px}
+.draw p{font-size:27px;margin-bottom:4px;text-align:center}
+.foot{position:absolute;left:84px;right:84px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-size:23px}
+.foot .q2{display:flex;align-items:center;gap:16px;text-align:right}.foot img{width:112px;height:112px}
+.ans{position:absolute;left:84px;right:84px;bottom:152px;font-size:17px;opacity:.7}
+.draw2{margin-top:6px}.draw2 .r{display:flex;align-items:center;justify-content:center;gap:26px;margin:0 0 6px}.draw2 .r>div:not(.ar){flex:none;width:350px}.ar{font-size:60px;line-height:1}
+.join{display:flex;justify-content:space-between;margin-top:16px;padding:0 20px}.join .col{display:flex;flex-direction:column;gap:20px;width:46%}
+.join .b{display:flex;align-items:center;justify-content:space-between;gap:16px;border:4px solid #2b2250;border-radius:22px;padding:12px 24px;font:400 33px/1.15 'Fredoka One',sans-serif}
+.join .col:last-child .b{font:600 26px/1.2 Quicksand,sans-serif}.join i{width:26px;height:26px;border-radius:50%;border:4px solid #2b2250;flex:none}
+.s1{top:372px}.s2{top:838px}.s3{top:1290px}.tick{flex-direction:row;gap:16px;justify-content:center}.rg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 40px;margin-top:10px}
+.rg .q{padding:0 4px}
+</style></head><body>
+<div class="page">
+<h1>Quavers and crotchets</h1>
+<p class="sub">Count four beats in every bar.</p>
+<div class="rule"><div><b>Ta</b>a crotchet: one beat.</div><div><b>Ti-ti</b>two quavers: one beat.</div></div>
+<div class="sec s1"><h2>1. Say it: ta or ti-ti?</h2><p>Clap each bar. Write ta or ti-ti under every beat.</p><div class="rg" id="say"></div></div>
+<div class="sec s2"><h2>2. Is the bar full?</h2><p>A full bar has four beats. Tick yes or no.</p><div class="rg" id="full"></div></div>
+<div class="sec s3"><h2>3. Draw it</h2><p>Draw the rhythm in each bar. Each beat has its own box.</p><div class="rg" id="draw3"></div></div>
+<div class="ans">Answers. 1: ta ti-ti ta ta / ti-ti ti-ti ta ta / ta ta ta ti-ti / ti-ti ta ti-ti ta. 2: yes, no (3 beats), no (3 beats), yes. 3: a crotchet, two beamed quavers, a crotchet, a crotchet; then two pairs of beamed quavers, a crotchet, a crotchet.</div>
+<div class="foot"><span><b>Melody &amp; Barnaby's Music Nuggets</b><br>melodyandbarnaby.com</span><span class="q2"><span>Scan for the video<br>and the free game</span><img src="/music/lessons/quavers/qr.svg" alt=""></span></div>
+</div>
+<script src="/music/lessons/rhythm.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const tick=`<div class="tick"><span><i></i>yes</span><span><i></i>no</span></div>`;
+$("#say").innerHTML=[["ta","titi","ta","ta"],["titi","titi","ta","ta"],["ta","ta","ta","titi"],["titi","ta","titi","ta"]].map(b=>`<div class="q">${RHYTHM.svg({beats:b,w:480,numbers:true,blanks:true})}</div>`).join("");
+$("#full").innerHTML=[["ta","titi","ta","ta"],["ta","titi","ta"],["titi","titi","titi"],["titi","ta","titi","ta"]].map(b=>`<div class="q">${RHYTHM.svg({beats:b,slots:4,w:480,dash:true})}${tick}</div>`).join("");
+$("#draw3").innerHTML=[["ta, ti-ti, ta, ta"],["ti-ti, ti-ti, ta, ta"]].map(t=>`<div class="q"><p style="font:400 30px 'Fredoka One',sans-serif;margin-bottom:4px">${t[0]}</p>${RHYTHM.svg({slots:4,w:480,dash:true})}</div>`).join("");
+document.body.dataset.ready=1;
+</script></body></html>

@@ -162,3 +162,10 @@ Andrew told me to add a link from each Nugget on the homepage to its lesson page
 - **Print hub (yours):** please add a card for this worksheet and for `/print/c-major-chord.pdf` (the C major chord one, from the previous note). Sources: `design/print-sheets/melody-and-harmony.html` and `c-major-chord.html`.
 - `STAVE.chord()` now accepts an empty `notes` list (blank stave for the worksheet).
 - Next in Andrew's alternating order: Nugget 19 (Next-Door Notes, Sat 19 Dec), then 16 Quavers.
+
+## Note from Claude — 12 December 2026 (new lesson page: Quavers and crotchets, Nugget 16)
+
+- New page `/music/lessons/quavers/` (video `NEbh4BebvPw` "Quavers", game `/music/ti_ti_beats.html`, worksheet `/print/quavers.pdf`, preview `/print/previews/quavers.png`). In the sitemap; homepage Nugget 16 card has a "Lesson page" button (`LESSON` map).
+- New shared file `music/lessons/rhythm.js` (`RHYTHM.svg`, draws crotchet / beamed quavers / flag / rest bars). Later rhythm lesson pages (Long and Short Notes, Bars, Rests) will use it.
+- **Print hub (yours):** please add a card for `/print/quavers.pdf` too (source `design/print-sheets/quavers.html`).
+- Nugget 19 (Next-Door Notes) isn't public until Sat 19 Dec, so its lesson page goes in on release day. Next early one after Quavers: 11 Middle C.
