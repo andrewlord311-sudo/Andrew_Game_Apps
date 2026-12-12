@@ -21,6 +21,10 @@
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: Nunito, system-ui, sans-serif; font-size: 18px; line-height: 1.5; }
   a { color: inherit; }
   .hero { background: linear-gradient(180deg, #221f57, var(--night) 60%, #3d3a86); color: #fff; position: relative; overflow: hidden; }
+  .home-link { position: absolute; top: 14px; left: 6vw; z-index: 3; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 30px; background: var(--gold); color: var(--night); font-family: Fredoka, sans-serif; font-size: 17px; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .home-link:hover, .home-link:focus-visible { text-decoration: underline; outline: 3px solid #fff; outline-offset: 2px; }
+  .kicker a { color: inherit; text-decoration: none; }
+  .kicker a:hover, .kicker a:focus-visible { text-decoration: underline; }
   .hero svg.scene { display: block; width: 100%; height: auto; }
   .hero .text { position: absolute; inset: 0 0 18% 0; display: flex; flex-direction: column; justify-content: center; padding: 0 6vw; max-width: 62%; }
   .kicker { font-family: Fredoka, sans-serif; color: var(--gold); font-size: clamp(16px, 2vw, 24px); letter-spacing: .5px; }
@@ -78,9 +82,10 @@
 </head>
 <body>
 <header class="hero">
+  <a class="home-link" href="/">← Melody &amp; Barnaby home</a>
   <svg class="scene" id="scene" viewBox="0 0 1200 520" aria-hidden="true"></svg>
   <div class="text">
-    <div class="kicker">🎄 Melody &amp; Barnaby's Music Nuggets</div>
+    <div class="kicker"><a href="/">🎄 Melody &amp; Barnaby's Music Nuggets</a></div>
     <h1>Christmas music activities</h1>
     <p>Free, for children aged 4 to 8. Open a window of the nativity advent calendar every day, play your first carol and train your ears, learning real music as you go.</p>
   </div>
