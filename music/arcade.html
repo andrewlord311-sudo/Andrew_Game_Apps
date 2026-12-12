@@ -65,11 +65,24 @@
             transform: translateY(4px);
             box-shadow: 0 0px 0 rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.1);
         }
+        /* Shared site nav */
+        .site-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:2px 20px; background:rgba(255,255,255,.9); border:4px solid #bbf7d0; border-radius:24px; padding:6px 18px; margin-bottom:24px; text-align:center; }
+        .site-nav .site-logo { font-family:'Fredoka One',cursive; font-size:19px; line-height:1.1; color:#047857; text-decoration:none; min-height:52px; display:inline-flex; flex-direction:column; justify-content:center; }
+        .site-nav .site-logo small { font-family:'Quicksand',sans-serif; font-size:13px; font-weight:700; }
+        .site-nav nav { display:flex; flex-wrap:wrap; justify-content:center; gap:0 18px; }
+        .site-nav nav a { color:#047857; font-weight:700; text-decoration:none; min-height:52px; display:inline-flex; align-items:center; padding:4px 2px; border-bottom:3px solid transparent; }
+        .site-nav nav a:hover { text-decoration:underline; }
+        .site-nav nav a[aria-current="page"] { border-color:#047857; }
+        .site-foot { text-align:center; margin-top:16px; font-size:15px; color:#065f46; font-weight:600; }
+        .site-foot a { color:#065f46; }
     </style>
 </head>
 <body class="py-10 px-4">
 
     <div class="max-w-6xl mx-auto">
+        <div class="site-nav"><a class="site-logo" href="/">Melody &amp; Barnaby<small>Learning adventures</small></a>
+        <nav aria-label="Main"><a href="/">Home</a><a href="/#nuggets" aria-current="page">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav></div>
+
         
         <!-- Header Section with Melody and Barnaby flanking the title -->
         <header class="flex flex-col md:flex-row items-center justify-center gap-6 mb-10 text-center">
@@ -83,6 +96,7 @@
                 <h1 class="kids-title text-4xl md:text-5xl text-emerald-600 mb-2">Music Arcade</h1>
                 <p class="text-emerald-800 text-lg font-bold">With Melody & Barnaby!</p>
                 <p class="text-slate-600 text-sm font-semibold mt-2">Help your child master the stave, rhythms, and ear-training concepts with interactive guided adventures!</p>
+                <p class="text-emerald-800 text-base font-bold mt-2">Lesson games — the games from the Music Nuggets · <a href="/arcade/" class="underline">Arcade — all games</a></p>
             </div>
 
             <!-- Barnaby (Right) -->
@@ -112,6 +126,9 @@
         <footer class="text-center mt-12 text-sm text-emerald-800 font-bold opacity-80">
             🎹 Music Arcade Studio — Expand or customize this catalog inside the source code array! 🎶
         </footer>
+
+        <p class="site-foot">Melody &amp; Barnaby — free learning adventures for young children · melodyandbarnaby.com<br>
+        <a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a> · <a href="https://www.instagram.com/melodyandbarnaby">Instagram</a> · <a href="/music/arcade.html">Lesson games</a> · <a href="/arcade/">Arcade — all games</a> · <a href="/#nuggets">Music</a> · <a href="/phonics/">Phonics</a> · <a href="/maths/">Maths</a> · <a href="/puzzles/">Puzzles</a> · <a href="/print/">Print</a> · <a href="/privacy/">Privacy and contact</a></p>
 
     </div>
     <script src="auth.js"></script>
