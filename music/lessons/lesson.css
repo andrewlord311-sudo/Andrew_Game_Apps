@@ -1,3 +1,4 @@
+@font-face{font-family:'Noto Music';src:url(/music/fonts/noto-music.woff2) format('woff2');font-display:swap}
 /* Shared by every lesson page. Same ink, type and buttons as the home page. */
 :root{color-scheme:light;--ink:#2b2250;--soft:#574f7d;--deep:#b93f04;--bow:#ff9a4d;--teal:#2dd4bf;--gold:#fbbf24;--night:#1d1740;--line:2.5px solid var(--ink);--display:'Fredoka One',Quicksand,system-ui,sans-serif;--pad:clamp(20px,5vw,60px)}
 *{box-sizing:border-box}

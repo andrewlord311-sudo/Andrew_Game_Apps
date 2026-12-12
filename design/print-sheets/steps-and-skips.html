@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Steps and skips worksheet</title>
+<link rel="stylesheet" href="/music/fonts.css">
+<style>
+@font-face{font-family:'Noto Music';src:url(/music/fonts/noto-music.woff2) format('woff2')}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+@media print{html,body{margin:0;height:1122px;overflow:hidden}.page{zoom:.6395}}
+:root{--ink:#2b2250}
+body{margin:0;background:#fff;color:var(--ink);font:600 27px/1.35 Quicksand,sans-serif}
+.page{width:1240px;height:1754px;position:relative;overflow:hidden;padding:60px 84px}
+h1{font:400 92px/1 'Fredoka One',sans-serif;text-align:center;margin:0}
+.sub{text-align:center;font-size:31px;margin:10px 0 0}
+h2{font:400 40px/1.1 'Fredoka One',sans-serif;margin:0}
+p{margin:0}
+.rule{display:flex;gap:30px;margin-top:26px}
+.rule div{flex:1;border:4px solid var(--ink);border-radius:26px;padding:14px 22px}
+.rule b{font:400 36px 'Fredoka One',sans-serif;display:block}
+.sec{position:absolute;left:84px;right:84px}
+.s1{top:372px}.s2{top:790px}.s3{top:1218px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:16px}
+.q{text-align:center}
+.q .pic{padding:6px 4px}
+.tick{display:flex;justify-content:center;gap:16px;margin-top:6px;font-size:25px}
+.tick span{display:flex;align-items:center;gap:8px}
+.tick i{width:30px;height:30px;border:4px solid var(--ink);border-radius:8px;display:block}
+.draw{display:grid;grid-template-columns:repeat(2,1fr);gap:50px;margin-top:16px}
+.draw p{font-size:27px;margin-bottom:4px;text-align:center}
+.foot{position:absolute;left:84px;right:84px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-size:23px}
+.foot .q2{display:flex;align-items:center;gap:16px;text-align:right}.foot img{width:112px;height:112px}
+.ans{position:absolute;left:84px;bottom:152px;font-size:17px;opacity:.7}
+</style></head><body>
+<div class="page">
+<h1>Steps and skips</h1>
+<p class="sub">Notes can move in two ways.</p>
+<div class="rule"><div><b>A step</b>moves to the very next note.</div><div><b>A skip</b>misses one note out.</div></div>
+<div class="sec s1"><h2>1. On the piano: step or skip?</h2><p>Look at the two marked keys. Tick one box.</p><div class="grid" id="keys"></div></div>
+<div class="sec s2"><h2>2. On the stave: step or skip?</h2><p>Line to space is a step. Line to line is a skip.</p><div class="grid" id="staves"></div></div>
+<div class="sec s3"><h2>3. Draw the next note</h2><div class="draw" id="draw"></div></div>
+<div class="ans">Answers. 1: step, skip, step, skip. 2: step, skip, step, skip. 3: A (step), then C (skip).</div>
+<div class="foot"><span><b>Melody &amp; Barnaby's Music Nuggets</b><br>melodyandbarnaby.com</span><span class="q2"><span>Scan for the video<br>and the free game</span><img src="/music/lessons/steps-and-skips/qr.svg" alt=""></span></div>
+</div>
+<script src="/music/lessons/stave.js"></script>
+<script>
+const INK="#2b2250",$=s=>document.querySelector(s),W="CDEFGABC";
+const keyboard=hot=>{let s=`<svg viewBox="0 0 280 120" width="100%" role="img" aria-label="Eight piano keys">`;for(let i=0;i<8;i++)s+=`<rect x="${4+i*34}" y="4" width="34" height="112" fill="#fff" stroke="${INK}" stroke-width="3"/>`;
+ [0,1,3,4,5].forEach(i=>s+=`<rect x="${4+(i+1)*34-10}" y="4" width="20" height="64" rx="3" fill="${INK}"/>`);
+ hot.forEach(i=>s+=`<circle cx="${21+i*34}" cy="92" r="13" fill="${INK}"/>`);return s+"</svg>"};
+const tick=`<div class="tick"><span><i></i>step</span><span><i></i>skip</span></div>`;
+$("#keys").innerHTML=[[1,2],[0,2],[4,5],[2,4]].map(h=>`<div class="q"><div class="pic">${keyboard(h)}</div>${tick}</div>`).join("");
+$("#staves").innerHTML=[[0,1],[0,2],[2,3],[4,6]].map(n=>`<div class="q"><div class="pic">${STAVE.svg({notes:n,w:280,sp:15})}</div>${tick}</div>`).join("");
+$("#draw").innerHTML=`<div class="q"><p>One <b>step</b> up from G</p>${STAVE.svg({notes:[2],ghost:3,w:420,sp:17})}</div><div class="q"><p>One <b>skip</b> up from A</p>${STAVE.svg({notes:[3],ghost:5,w:420,sp:17})}</div>`;
+document.fonts.load('40px "Noto Music"','\u{1D11E}').then(()=>document.fonts.ready).then(()=>document.body.dataset.ready=1);
+</script></body></html>
