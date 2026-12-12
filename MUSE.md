@@ -138,6 +138,17 @@ site's other game, Carol Keys, already waited — the trail did not.
 Live check confirmed taps register with no errors; sound itself was
 left for Andrew to re-test on his own device.
 
+### 12 December 2026 — Christmas Musical Word Search built and published
+`/music/christmas/puzzles/christmas-word-search/` — 12 words (JINGLE,
+BELLS, CAROL, MELODY, BARNABY, HARMONY, PIANO, NOTE, RHYTHM, SLEIGH,
+SNOW, STAR) in a 12×12 grid, fresh layout every load, two levels
+(Easy: across and down; Harder: backwards and diagonal), tap/drag or
+tap-tap selection, printable with the word list on one page. Linked
+from the Christmas page and added to the sitemap. Generator tested for
+300 puzzles per level (all 12 words placed, directions correct). Live
+phone check running to confirm the grid fits, mascots show, and a word
+ticks off.
+
 ### 12 December 2026 — mascot bug (the real cause of the phone problem)
 Andrew could not see Melody or Barnaby on the game at all. The live
 check confirmed it: blank space where the mascots should be. Cause:
