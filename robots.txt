@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /music/dashboard.html
+Disallow: /music/christmas/editor.html
+
+Sitemap: https://melodyandbarnaby.com/sitemap.xml
