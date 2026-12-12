@@ -21,8 +21,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:20px;pa
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 21px/1.05 'Fredoka One',sans-serif;white-space:nowrap}
 .logo svg{width:44px;height:44px}.logo svg+svg{margin-left:-10px}
 .logo span span{display:block;color:var(--deep)}
-nav{display:flex;gap:clamp(14px,2.4vw,30px);font-weight:700}
-nav a{text-decoration:none;padding:10px 2px;border-bottom:3px solid transparent;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:4px clamp(14px,2.4vw,30px);font-weight:700}
+nav a{text-decoration:none;padding:10px 2px;border-bottom:3px solid transparent;white-space:nowrap;min-height:52px;display:inline-flex;align-items:center}
 nav a:hover,nav a[aria-current]{border-color:var(--ink)}
 h1{font:400 clamp(40px,6vw,76px)/1.03 'Fredoka One',sans-serif;margin:clamp(24px,5vw,56px) 0 12px;text-wrap:balance}
 .lead{max-width:30em;font-size:1.12em}
@@ -44,14 +44,14 @@ h1{font:400 clamp(40px,6vw,76px)/1.03 'Fredoka One',sans-serif;margin:clamp(24px
 .tips p{margin:0;font-size:17px}
 footer{background:#140f2e;color:#d5cdf5;padding:26px 0 34px;font-size:16px}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-@media(max-width:600px){nav a:not(:last-child){display:none}.logo{font-size:17px}.logo svg{width:38px;height:38px}footer .in span{overflow-wrap:anywhere}}
+@media(max-width:600px){.logo{font-size:17px}.logo svg{width:38px;height:38px}footer .in span{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
 .prose{max-width:40em;margin:0 0 clamp(40px,6vw,70px)}.prose h2{font:400 28px/1.15 'Fredoka One',sans-serif;margin:1.6em 0 .3em;color:var(--deep)}.prose p,.prose li{font-size:18px}.prose li{margin:.35em 0}.updated{font-size:15px;opacity:.8}</style>
 </head>
 <body>
 <div class="in"><header>
- <a class="logo" href="/"><span class="faces" aria-hidden="true"></span><span>Melody &amp; Barnaby's<span>Music Nuggets</span></span></a>
- <nav aria-label="Main"><a href="/#nuggets">Lessons</a><a href="/music/arcade.html">Games</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav>
+ <a class="logo" href="/"><span class="faces" aria-hidden="true"></span><span>Melody &amp; Barnaby's<span>Learning adventures</span></span></a>
+ <nav aria-label="Main"><a href="/">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav>
 </header>
 <main id="top">
 <h1>Privacy and contact</h1>
@@ -81,7 +81,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 <p class="updated">Written by Andrew Lord. Last updated 12 December 2026.</p>
 </div>
 </main></div>
-<footer><div class="in"><span>Melody &amp; Barnaby's Music Nuggets · melodyandbarnaby.com</span><span><a href="/privacy/">Privacy and contact</a> · Arrangements © Andrew Lord 2026</span></div></footer>
+<footer><div class="in"><span>Melody &amp; Barnaby — free learning adventures for young children · melodyandbarnaby.com</span><span><a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a> · <a href="https://www.instagram.com/melodyandbarnaby">Instagram</a> · <a href="/music/arcade.html">Lesson games</a> · <a href="/arcade/">Arcade — all games</a> · <a href="/#nuggets">Music</a> · <a href="/phonics/">Phonics</a> · <a href="/maths/">Maths</a> · <a href="/puzzles/">Puzzles</a> · <a href="/print/">Print</a> · <a href="/privacy/">Privacy and contact</a> · Arrangements © Andrew Lord 2026</span></div></footer>
 <script src="/music/mascots.js"></script>
 <script>document.querySelector(".faces").innerHTML=MASCOTS.html("melody")+MASCOTS.html("barnaby")</script>
 <script src="/music/hit-counter.js" defer></script>
