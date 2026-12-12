@@ -70,7 +70,8 @@
      pinned piano on a phone. Melody and Barnaby sit on it as small busts. */
   #now-card { max-width: 640px; margin: 16px auto 0; background: #fff; border: 3px solid var(--green); border-radius: 28px; padding: 14px 18px 16px; text-align: center; box-shadow: 0 6px 0 rgba(31,122,77,.15); }
   #now-card .pals { display: flex; justify-content: center; gap: 10px; align-items: flex-end; }
-  #now-card .pals span { width: 56px; height: 56px; display: block; }
+  #now-card .pals span { width: 72px; height: 72px; display: block; }
+  #now-card .pals-note { font-size: 14px; font-weight: 700; color: var(--soft); margin: 4px 0 0; }
   #now-card .pals svg { width: 100%; height: 100%; display: block; overflow: visible; }
   #now-card .now-num { font-size: 14px; font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: 1px; }
   #now-card .now-letter { font-family: 'Fredoka One', sans-serif; font-size: clamp(56px, 15vw, 84px); line-height: 1; color: var(--night); margin: 2px 0; }
@@ -168,7 +169,8 @@
     #status { min-height: 56px; font-size: 21px; margin-top: 10px; }
     #status small { font-size: 15px; }
     .stone .letter { font-size: 15px; }
-    .stone .mel { width: 30px; height: 30px; }
+    .stone .mel { width: 46px; height: 46px; }
+    #now-card .pals span { width: 84px; height: 84px; }
     #now-card { margin-top: 12px; padding: 10px 14px 12px; }
     #now-card .now-letter { font-size: 56px; }
     .key { min-height: 76px; }
@@ -206,6 +208,7 @@
   <!-- The note to play now, big and clear, always on screen with the piano -->
   <section id="now-card" aria-label="The note to play now">
     <div class="pals" aria-hidden="true"><span id="melody-now"></span><span id="barnaby-now"></span></div>
+    <p class="pals-note">Melody and Barnaby are playing along with you</p>
     <div class="now-num" id="now-num">Stone 1 of 11</div>
     <div class="now-letter" id="now-letter">E</div>
     <div class="now-detail" id="now-detail">finger 3</div>
