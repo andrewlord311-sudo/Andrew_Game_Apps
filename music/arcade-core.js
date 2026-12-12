@@ -171,6 +171,14 @@
                 comingSoon: false
             },
             {
+                title: "How Far Apart?",
+                description: "Count the letters, starting on the one you stand on, to tell a second, a third and a fifth, on the stave and on the keys.",
+                emoji: "↔️",
+                color: "#7c3aed", // Purple
+                file: "how_far_apart.html",
+                comingSoon: false
+            },
+            {
                 title: "Beat Tapper",
                 description: "Feel the beat! Tap along with the drum, keep the beat going when it stops, and decide: steady or wobbly?",
                 emoji: "🥁",
