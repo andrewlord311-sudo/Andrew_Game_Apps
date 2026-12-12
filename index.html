@@ -450,7 +450,7 @@ const N=[
  ["The Curly Clef Secret","Ahazurj2CD0","landmark_g","Why the treble clef curls where it does.","2026-12-30T15:00Z"]
 ].map((a,i)=>({n:i+1,title:a[0],yt:"https://youtu.be/"+a[1],game:"/music/"+a[2]+".html",text:a[3],date:new Date(a[4])}));
 /* lesson pages: add "game_file": "/music/lessons/plain-words/" when a lesson page goes live; a Learn button then appears on that Nugget */
-const LESSON={step_or_skip:"/music/lessons/steps-and-skips/",finger_numbers:"/music/lessons/finger-numbers/",build_the_chord:"/music/lessons/c-major-chord/"};
+const LESSON={step_or_skip:"/music/lessons/steps-and-skips/",finger_numbers:"/music/lessons/finger-numbers/",build_the_chord:"/music/lessons/c-major-chord/",together_or_one_by_one:"/music/lessons/melody-and-harmony/"};
 const lessonOf=x=>LESSON[x.game.split("/").pop().replace(".html","")]||"";
 const BG=["#d3efff","#ffeab0","#d2f5e6","#e4e3ff","#ffdfe9","#ffe0c7"];
 

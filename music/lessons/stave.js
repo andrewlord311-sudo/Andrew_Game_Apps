@@ -37,7 +37,7 @@ window.STAVE = (() => {
     notes.forEach(p => s += head(y(p), false));
     if (ghost != null) s += head(y(ghost), true);
     const hi = Math.max(...notes), lo = Math.min(...notes);
-    s += `<path d="M${cx + sp * .62} ${y(lo)}V${y(hi) - sp * 3}" stroke="${INK}" stroke-width="${sp / 7}" stroke-linecap="round"/>`;
+    if (notes.length) s += `<path d="M${cx + sp * .62} ${y(lo)}V${y(hi) - sp * 3}" stroke="${INK}" stroke-width="${sp / 7}" stroke-linecap="round"/>`;
     if (label) notes.forEach(p => s += `<text x="${cx + sp * 1.7}" y="${y(p) + sp * .35}" font-family="Fredoka One,sans-serif" font-size="${sp * 1.05}" fill="${INK}">${NAME2(p)}</text>`);
     return s + "</svg>";
   }

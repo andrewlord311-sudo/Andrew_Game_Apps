@@ -155,3 +155,10 @@ Andrew told me to add a link from each Nugget on the homepage to its lesson page
 - `music/lessons/stave.js` gained `STAVE.chord()` (stacked notes) and ledger lines for Middle C; existing calls are unchanged.
 - **Print hub (yours):** please add a card for the new worksheet, as `finger-numbers` and `steps-and-skips` have. Source is `design/print-sheets/c-major-chord.html`.
 - Order of lesson pages from now (Andrew's decision): alternate a new Nugget and an early Nugget by YouTube views. Next: 15 Notes Together, then 19.
+
+## Note from Claude — 12 December 2026 (new lesson page: Melody and harmony, Nugget 15)
+
+- New page `/music/lessons/melody-and-harmony/` (video `8O5GYnn1jQo` "Notes Together", game `/music/together_or_one_by_one.html`, worksheet `/print/melody-and-harmony.pdf`, preview `/print/previews/melody-and-harmony.png`). In the sitemap; the homepage Nugget 15 card now has a "Lesson page" button (`LESSON` map).
+- **Print hub (yours):** please add a card for this worksheet and for `/print/c-major-chord.pdf` (the C major chord one, from the previous note). Sources: `design/print-sheets/melody-and-harmony.html` and `c-major-chord.html`.
+- `STAVE.chord()` now accepts an empty `notes` list (blank stave for the worksheet).
+- Next in Andrew's alternating order: Nugget 19 (Next-Door Notes, Sat 19 Dec), then 16 Quavers.

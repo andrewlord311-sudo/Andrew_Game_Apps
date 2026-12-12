@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melody and harmony for kids: free worksheet, video and game</title>
+<meta name="description" content="Teach melody and harmony: notes one after another make a tune, notes together make harmony. A free printable worksheet, a short video and a game, for ages 4 to 7. No sign-up.">
+<link rel="canonical" href="https://melodyandbarnaby.com/music/lessons/melody-and-harmony/">
+<meta property="og:title" content="Melody and harmony for kids: free worksheet, video and game">
+<meta property="og:description" content="One after another is a melody. Together is harmony. A free worksheet, a short video and a game for ages 4 to 7.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://melodyandbarnaby.com/music/lessons/melody-and-harmony/">
+<meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/channel/profile_800.png">
+<link rel="preload" href="/music/fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/music/fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/music/fonts.css">
+<link rel="stylesheet" href="/music/lessons/lesson.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Melody and harmony","url":"https://melodyandbarnaby.com/music/lessons/melody-and-harmony/","description":"A short video, a game and a printable worksheet that teach melody (notes one after another) and harmony (notes together) on the keys and the stave.","learningResourceType":["Worksheet","Video","Game"],"teaches":"Melody and harmony: notes one after another and notes played together","typicalAgeRange":"4-7","inLanguage":"en-GB","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Melody & Barnaby's Music Nuggets","url":"https://melodyandbarnaby.com/"}}</script>
+<style>
+.play{max-width:520px;width:100%;margin:0 auto}
+.kb{display:flex;position:relative;height:clamp(150px,22vw,200px)}
+.kb button{flex:1;border:var(--line);border-right-width:0;background:#fff;color:var(--ink);font:400 clamp(18px,2.4vw,24px)/1 var(--display);display:flex;align-items:flex-end;justify-content:center;padding:0 0 10px;cursor:pointer;touch-action:manipulation;border-radius:0 0 12px 12px;transition:background .12s}
+.kb button:last-of-type{border-right-width:2.5px}
+.kb button:hover{background:#fff6dc}.kb button.a{background:var(--gold)}
+.blk{position:absolute;top:0;height:58%;background:var(--ink);border-radius:0 0 7px 7px;width:7%;transform:translateX(-50%);pointer-events:none}
+.say{text-align:center;font:400 clamp(24px,3vw,32px)/1.2 var(--display);margin-top:16px;min-height:2.5em}
+.say small{display:block;font:600 17px/1.4 Quicksand,sans-serif;margin-top:4px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.row button{min-height:52px;cursor:pointer;touch-action:manipulation}
+.stv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px;margin-top:24px}
+.stv figure{margin:0;text-align:center;font:400 22px var(--display)}.stv figcaption{margin-top:6px}
+.stv .one{max-width:300px;margin:0 auto;width:100%}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<div class="top"><div class="in">
+ <header><a class="logo" href="/"><span class="faces" aria-hidden="true"></span><span>Melody &amp; Barnaby's<span>Learning adventures</span></span></a>
+ <nav aria-label="Main"><a href="/">Home</a><a href="/#nuggets" aria-current="page">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav></header>
+ <main id="main" class="hero">
+  <div><h1>Melody and harmony</h1>
+   <p class="lead">Play notes <strong>one after another</strong> and you make a tune. That is a <strong>melody</strong>. Play the same notes <strong>together</strong> and you make <strong>harmony</strong>. Try both on the keys.</p>
+   <div class="acts"><a class="btn main" href="/print/melody-and-harmony.pdf">Print the worksheet</a><a class="btn" href="https://youtu.be/8O5GYnn1jQo">Watch the video</a><a class="btn" href="/music/together_or_one_by_one.html">Play the game</a></div></div>
+  <div class="play" role="group" aria-label="Pick up to three keys, then hear them one by one or together">
+   <div class="kb" id="kb"></div>
+   <p class="say" id="say" aria-live="polite">We picked C, E and G for you. Press a button!</p>
+   <div class="row"><button type="button" class="btn main" id="oneby">One by one: melody</button><button type="button" class="btn main" id="together">Together: harmony</button><button type="button" class="btn" id="clear">Pick new keys</button></div>
+  </div>
+ </main>
+</div></div>
+
+<section class="part"><div class="in">
+ <h2>On the stave: side by side, or stacked</h2>
+ <p style="max-width:40em;margin-top:12px">Music is written in time order from left to right. Notes one after another go <strong>side by side</strong>. Notes that sound together are <strong>stacked on top of each other</strong>. A group of notes played together has a special name: a <strong>chord</strong>.</p>
+ <div class="stv" id="stv"></div>
+</div></section>
+
+<section class="part tint"><div class="in">
+ <h2>Watch it, play it, print it</h2>
+ <ul class="trio">
+  <li><a class="pic" href="https://youtu.be/8O5GYnn1jQo" tabindex="-1" aria-hidden="true"><img src="/channel/thumbnails/thumbnail_video15.jpg" width="1280" height="720" alt="" loading="lazy"></a>
+   <div><h3>The video</h3><p>Melody and Barnaby play three notes one by one, then all at once, and meet their friend Harmony, who loves notes that play together. They show both on the stave, then a quick quiz. On YouTube.</p><a class="btn" href="https://youtu.be/8O5GYnn1jQo">Watch on YouTube</a></div></li>
+  <li><a class="pic" href="/music/together_or_one_by_one.html" tabindex="-1" aria-hidden="true"><img src="/music/lessons/melody-and-harmony/game.jpg" width="800" height="450" alt="" loading="lazy"></a>
+   <div><h3>The game</h3><p>Together or One by One has three stages. Stage 1: listen, and say whether the notes played together or one by one. Stage 2: look at the stave and decide. Stage 3: melody or harmony?</p><a class="btn" href="/music/together_or_one_by_one.html">Play the game</a></div></li>
+  <li><a class="pic" href="/print/melody-and-harmony.pdf" tabindex="-1" aria-hidden="true"><img src="/print/previews/melody-and-harmony.png" width="640" height="905" alt="" loading="lazy"></a>
+   <div><h3>The worksheet</h3><p>One A4 page: tick together or one by one on the stave, draw side-by-side notes stacked up, then join each word to what it means. Answers are at the bottom.</p><a class="btn" href="/print/melody-and-harmony.pdf" download="Melody-and-harmony-Melody-and-Barnaby.pdf">Download the PDF</a></div></li>
+ </ul></div></section>
+
+<section class="part"><div class="in">
+ <h2>Try it together in five minutes</h2>
+ <ol class="steps">
+  <li>Sit at a piano or keyboard. Pick any three white keys that are a skip apart, such as <strong>C, E and G</strong>.</li>
+  <li>Play them <strong>one after another</strong>, slowly. Ask: is that a tune? Tell your child that a tune is also called a <strong>melody</strong>.</li>
+  <li>Now press all three keys <strong>at the same time</strong>. Ask: what is different? It sounds fuller, a bit like a hug of notes. That is <strong>harmony</strong>.</li>
+  <li>Close your eyes. Can your child say whether you played together or one by one?</li>
+  <li>Swap over. Finish with the worksheet or the game.</li>
+ </ol>
+</div></section>
+
+<section class="part tint"><div class="in">
+ <h2>Questions grown-ups ask</h2>
+ <dl class="qa">
+  <dt>What is the difference between melody and harmony?</dt><dd>A melody is the tune: notes one after another. Harmony is notes played at the same time, which makes the sound fuller. Most songs have both.</dd>
+  <dt>Is a chord the same as harmony?</dt><dd>A chord is a group of notes played together, so a chord is one way of making harmony. The C major chord lesson looks at the most famous one.</dd>
+  <dt>How do you write notes that play together?</dt><dd>On the stave they are stacked on top of each other. Notes one after another go side by side, from left to right.</dd>
+  <dt>Does my child need to name the notes?</dt><dd>Not yet. This lesson is about listening and spotting the difference. Names come from the Music Alphabet and the stave lessons.</dd>
+  <dt>Do we need a piano?</dt><dd>No. The keys on this page and in the game are enough, and the worksheet needs only a pencil.</dd>
+ </dl>
+</div></section>
+
+<section class="part"><div class="in">
+ <h2>What next?</h2>
+ <p>Ready to build a chord? The C major chord is three notes a skip apart, played together.</p>
+ <div class="next"><a class="btn" href="/music/lessons/c-major-chord/">The C major chord</a><a class="btn" href="/music/lessons/steps-and-skips/">Steps and skips</a><a class="btn" href="/music/lessons/finger-numbers/">Piano finger numbers</a><a class="btn" href="/print/">More to print</a><a class="btn" href="https://www.youtube.com/@MelodyAndBarnaby">All our videos on YouTube</a></div>
+</div></section>
+
+<footer><div class="in"><span>Melody &amp; Barnaby — free learning adventures for young children · melodyandbarnaby.com</span><span><a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a> · <a href="https://www.instagram.com/melodyandbarnaby">Instagram</a> · <a href="/music/arcade.html">Lesson games</a> · <a href="/arcade/">Arcade — all games</a> · <a href="/#nuggets">Music</a> · <a href="/phonics/">Phonics</a> · <a href="/maths/">Maths</a> · <a href="/puzzles/">Puzzles</a> · <a href="/print/">Print</a> · <a href="/privacy/">Privacy and contact</a> · © Andrew Lord 2026</span></div></footer>
+<script src="/music/mascots.js"></script>
+<script src="/music/lessons/stave.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+$(".faces").innerHTML=MASCOTS.html("melody")+MASCOTS.html("barnaby");
+const NAMES="CDEFGABC".split(""),MIDI=[60,62,64,65,67,69,71,72],buf={};let ac,sel=[0,2,4];
+$("#kb").innerHTML=NAMES.map(n=>`<button type="button" aria-label="${n}">${n}</button>`).join("")+[1,2,4,5,6].map(i=>`<span class="blk" style="left:${i/8*100}%"></span>`).join("");
+const keys=[...document.querySelectorAll("#kb button")];
+const load=m=>buf[m]||(buf[m]=fetch(`/music/christmas/piano/${m}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))));
+async function play(m,delay=0,len=1.6){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();const b=await load(m),s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime+delay;s.buffer=b;g.gain.setValueAtTime(.7,t+len-.5);g.gain.linearRampToValueAtTime(.0001,t+len);s.connect(g).connect(ac.destination);s.start(t);s.stop(t+len+.05);}catch(e){}}
+function say(t,s=""){$("#say").innerHTML=t+(s?`<small>${s}</small>`:"")}
+function show(){keys.forEach((k,i)=>k.className=sel.includes(i)?"a":"")}
+function judge(){
+  const n=sel.length;
+  if(n===0)return say("Tap up to three keys.","Then choose one by one, or together.");
+  say(`${[...sel].sort((x,y)=>x-y).map(i=>NAMES[i]).join(", ")}.`,"Press one by one for a melody, or together for harmony.");
+}
+keys.forEach((k,i)=>k.addEventListener("click",()=>{
+  play(MIDI[i]);
+  if(sel.includes(i))sel=sel.filter(x=>x!==i);else{if(sel.length===3)sel=[];sel.push(i)}
+  show();judge();
+}));
+$("#together").onclick=()=>{if(sel.length){sel.forEach(i=>play(MIDI[i],0,2.2));say("Together: harmony!","All the notes at the same moment: a fuller sound.")}else say("Tap some keys first.","Try C, E and G.")};
+$("#oneby").onclick=()=>{const s=[...sel].sort((a,b)=>a-b);if(s.length){s.forEach((i,j)=>play(MIDI[i],j*.6,1.2));say("One by one: a melody!","Notes one after another make a tune.")}else say("Tap some keys first.","Try C, E and G.")};
+$("#clear").onclick=()=>{sel=[];show();judge()};
+judge();
+$("#stv").innerHTML=`<figure><div class="one">${STAVE.svg({notes:[-2,0,2],w:260,sp:15,label:true})}</div><figcaption>One by one: a melody</figcaption></figure>
+<figure><div class="one">${STAVE.chord({notes:[-2,0,2],w:200,sp:15,label:true})}</div><figcaption>Together: harmony (a chord)</figcaption></figure>`;
+</script><script src="/music/hit-counter.js" defer></script>
+</body></html>
