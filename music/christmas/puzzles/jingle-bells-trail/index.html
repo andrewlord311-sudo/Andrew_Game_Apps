@@ -21,9 +21,11 @@
     --ink: #1d1a17; --soft: #5b5650; --red: #c8102e; --green: #1f7a4d;
     --gold: #ffd25a; --night: #2e2a6b; --paper: #fffdf8; --line: #e9e2d6;
     --sky: #bae6fd; --teal: #2dd4bf;
+    --dock: 192px; /* height of the pinned piano bar; body padding matches it */
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Quicksand', Nunito, system-ui, sans-serif; font-size: 19px; line-height: 1.5; }
+  html { scroll-padding-bottom: calc(var(--dock) + 16px); }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Quicksand', Nunito, system-ui, sans-serif; font-size: 19px; line-height: 1.5; padding-bottom: var(--dock); }
   a { color: var(--night); }
   .display { font-family: 'Fredoka One', 'Bodoni Moda', serif; font-weight: normal; }
 
@@ -49,25 +51,33 @@
   #status { min-height: 64px; margin: 18px auto 6px; max-width: 640px; text-align: center; font-family: 'Fredoka One', sans-serif; font-size: clamp(21px, 3vw, 28px); color: var(--night); }
   #status small { display: block; font-family: 'Quicksand', sans-serif; font-size: 16px; color: var(--soft); margin-top: 2px; }
 
-  /* The trail: 11 stepping stones, winding */
-  .trail { list-style: none; margin: 14px auto 8px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; max-width: 860px; }
-  .stone { width: 104px; min-height: 132px; border: 3px solid var(--line); border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 10px 6px 8px; position: relative; transition: background .2s, border-color .2s, transform .2s; }
-  .stone:nth-child(even) { transform: translateY(16px); }
-  .stone .num { font-size: 13px; font-weight: 800; color: var(--soft); }
-  .stone .letter { font-family: 'Fredoka One', sans-serif; font-size: 34px; line-height: 1.1; color: var(--night); }
-  .stone .finger { font-size: 14px; font-weight: 800; color: var(--green); }
-  .stone .word { font-size: 15px; font-weight: 700; color: var(--ink); }
-  .stone .len { font-size: 13px; color: var(--soft); }
-  .stone .mel { width: 52px; height: 52px; margin-top: -4px; }
-  .stone .mel svg { width: 100%; height: 100%; display: block; }
+  /* The trail: one horizontal strip of 11 small stones, all visible at once.
+     11 stones must fit a ~360px phone with no scrolling: each stone is a
+     small circle, letter only, with the current one enlarged and green. */
+  .trail { list-style: none; margin: 30px auto 0; padding: 0; display: flex; justify-content: space-between; gap: 3px; max-width: 640px; }
+  .stone { flex: 1 1 0; min-width: 0; aspect-ratio: 1; max-width: 44px; border: 2px solid var(--line); border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; position: relative; transition: background .2s, border-color .2s, transform .2s; }
+  .stone .letter { font-family: 'Fredoka One', sans-serif; font-size: 17px; line-height: 1; color: var(--night); }
+  .stone .mel { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); width: 34px; height: 34px; margin-bottom: -4px; }
+  .stone .mel svg { width: 100%; height: 100%; display: block; overflow: visible; }
   .stone.done { background: #fff7d6; border-color: var(--gold); }
   .stone.done .letter { color: var(--green); }
-  .stone.now { background: #e8f6ee; border-color: var(--green); box-shadow: 0 0 0 4px rgba(31,122,77,.18); animation: bob 1.6s ease-in-out infinite alternate; }
-  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
-  .stone.now:nth-child(even) { animation-name: bobEven; }
-  @keyframes bobEven { from { transform: translateY(16px); } to { transform: translateY(10px); } }
+  .stone.now { background: #e8f6ee; border-color: var(--green); box-shadow: 0 0 0 3px rgba(31,122,77,.25); transform: scale(1.28); z-index: 2; animation: bob 1.6s ease-in-out infinite alternate; }
+  @keyframes bob { from { transform: scale(1.28) translateY(0); } to { transform: scale(1.28) translateY(-4px); } }
   .stone.wrong { animation: shake .4s; border-color: var(--red); }
   @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+  /* The note to play now: one big card, visible at the same time as the
+     pinned piano on a phone. Melody and Barnaby sit on it as small busts. */
+  #now-card { max-width: 640px; margin: 16px auto 0; background: #fff; border: 3px solid var(--green); border-radius: 28px; padding: 14px 18px 16px; text-align: center; box-shadow: 0 6px 0 rgba(31,122,77,.15); }
+  #now-card .pals { display: flex; justify-content: center; gap: 10px; align-items: flex-end; }
+  #now-card .pals span { width: 56px; height: 56px; display: block; }
+  #now-card .pals svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  #now-card .now-num { font-size: 14px; font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: 1px; }
+  #now-card .now-letter { font-family: 'Fredoka One', sans-serif; font-size: clamp(56px, 15vw, 84px); line-height: 1; color: var(--night); margin: 2px 0; }
+  #now-card .now-detail { font-family: 'Fredoka One', sans-serif; font-size: clamp(20px, 4.5vw, 26px); color: var(--green); }
+  #now-card .now-word { font-size: 18px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+  #now-card .now-len { font-size: 15px; color: var(--soft); }
+  #now-card.wrong { animation: shake .4s; border-color: var(--red); }
 
   .present { text-align: center; margin: 26px auto 6px; max-width: 420px; }
   .present .barn { width: 150px; margin: 0 auto; }
@@ -75,22 +85,31 @@
   .present .gift { font-size: 64px; line-height: 1; }
   .present p { margin: 4px 0 0; font-weight: 700; color: var(--soft); }
 
-  /* Five-finger piano */
-  .piano-wrap { margin: 30px auto 0; max-width: 720px; text-align: center; }
-  .piano-wrap h2 { font-family: 'Fredoka One', sans-serif; font-weight: normal; font-size: 26px; margin: 0 0 4px; }
-  .piano-wrap p { margin: 0 0 14px; color: var(--soft); }
-  .piano { display: flex; gap: 8px; }
-  .key { flex: 1; min-height: 120px; min-width: 52px; border: 3px solid var(--night); border-radius: 14px; background: #fff; cursor: pointer; font-family: 'Quicksand', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 12px 4px; touch-action: manipulation; }
-  .key .k-letter { font-family: 'Fredoka One', sans-serif; font-size: 34px; line-height: 1; color: var(--night); }
-  .key .k-finger { font-size: 15px; font-weight: 800; color: var(--green); margin-top: 4px; }
-  .key .k-num { font-size: 13px; color: var(--soft); }
+  /* Pinned piano dock: fixed to the bottom of the viewport on every screen,
+     so the piano is always visible and thumb-reachable while playing.
+     Body padding-bottom (see --dock) keeps it from covering content. */
+  #dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--night); color: #fff; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px rgba(0,0,0,.3); }
+  #dock .dock-inner { max-width: 760px; margin: 0 auto; }
+  #dock .dock-title { font-family: 'Fredoka One', sans-serif; font-size: 15px; margin: 0 0 6px; text-align: center; opacity: .9; }
+  .piano { display: flex; gap: 6px; }
+  .key { flex: 1; min-height: 84px; min-width: 52px; border: 3px solid #fff; border-radius: 14px; background: #fff; cursor: pointer; font-family: 'Quicksand', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 8px 4px; touch-action: manipulation; }
+  .key .k-letter { font-family: 'Fredoka One', sans-serif; font-size: 30px; line-height: 1; color: var(--night); }
+  .key .k-finger { font-size: 13px; font-weight: 800; color: var(--green); margin-top: 2px; }
+  .key .k-num { font-size: 12px; color: var(--soft); }
   .key:hover { background: #f2f7ff; }
   .key:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
   .key.kbd-focus { outline: 4px solid var(--gold); outline-offset: 2px; }
   .key.lit { background: var(--gold); }
-  .key.next { box-shadow: 0 0 0 4px rgba(31,122,77,.35); }
+  .key.next { box-shadow: 0 0 0 4px rgba(255,210,90,.9); }
   .key:active { transform: translateY(2px); }
+  .dock-controls { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+  .dock-controls .btn { min-height: 52px; padding: 8px 18px; font-size: 17px; flex: 1; max-width: 260px; background: rgba(255,255,255,.16); box-shadow: none; }
+  .dock-controls .btn:disabled { opacity: .45; }
 
+  /* Start again / print live in the page body, under the game. */
+  .piano-wrap { margin: 30px auto 0; max-width: 720px; text-align: center; }
+  .piano-wrap h2 { font-family: 'Fredoka One', sans-serif; font-weight: normal; font-size: 26px; margin: 0 0 4px; }
+  .piano-wrap p { margin: 0 0 14px; color: var(--soft); }
   .controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 22px 0 0; }
   .btn { min-height: 56px; min-width: 52px; padding: 12px 26px; border-radius: 40px; border: none; cursor: pointer; font-family: 'Fredoka One', sans-serif; font-size: 20px; background: var(--night); color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.2); touch-action: manipulation; }
   .btn:hover { transform: translateY(-2px); }
@@ -125,13 +144,10 @@
   /* Print worksheet: hidden on screen, shown when printing */
   #print-sheet { display: none; }
   @media print {
-    header.hero, .crumbs, .friends, .piano-wrap, .controls, .kbd-hint, .links, #snow, #cheer, .grown, footer, .btn { display: none !important; }
-    body { font-size: 14pt; background: #fff; }
+    header.hero, .crumbs, .friends, .piano-wrap, .controls, .kbd-hint, .links, #snow, #cheer, .grown, footer, .btn, #dock, .trail, #now-card, .present { display: none !important; }
+    body { font-size: 14pt; background: #fff; padding-bottom: 0; }
     main { max-width: none; padding: 0; }
     #status { min-height: 0; font-size: 18pt; }
-    .stone { width: 30%; min-height: 0; border-radius: 12px; padding: 8px; }
-    .stone:nth-child(even) { transform: none; }
-    .stone .mel { display: none; }
     #print-sheet { display: block; margin-top: 18px; }
     #print-sheet h2 { font-family: 'Fredoka One', sans-serif; font-size: 18pt; }
     #print-sheet table { width: 100%; border-collapse: collapse; margin-top: 8px; }
@@ -140,10 +156,24 @@
   }
 
   @media (max-width: 640px) {
-    .stone { width: 88px; min-height: 122px; }
-    .key { min-height: 104px; }
+    /* Phone: shrink the header and hide the big friends row — the mascots
+       already sit on the current-stone card — so the strip, the current
+       stone and the pinned piano all fit in one screen (~360x640). */
+    :root { --dock: 184px; }
+    header.hero { padding: 16px 16px 14px; }
+    header.hero h1 { font-size: 30px; margin: 6px 0 0; }
+    header.hero p { display: none; }
+    .crumbs { padding-top: 10px; }
+    .friends { display: none; }
+    #status { min-height: 56px; font-size: 21px; margin-top: 10px; }
+    #status small { font-size: 15px; }
+    .stone .letter { font-size: 15px; }
+    .stone .mel { width: 30px; height: 30px; }
+    #now-card { margin-top: 12px; padding: 10px 14px 12px; }
+    #now-card .now-letter { font-size: 56px; }
+    .key { min-height: 76px; }
     .key .k-letter { font-size: 28px; }
-    .friends figure { width: 104px; }
+    .dock-controls .btn { font-size: 16px; padding: 8px 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
     #snow { display: none; }
@@ -173,19 +203,26 @@
 
   <ol class="trail" id="trail" aria-label="The trail of 11 stepping stones"></ol>
 
+  <!-- The note to play now, big and clear, always on screen with the piano -->
+  <section id="now-card" aria-label="The note to play now">
+    <div class="pals" aria-hidden="true"><span id="melody-now"></span><span id="barnaby-now"></span></div>
+    <div class="now-num" id="now-num">Stone 1 of 11</div>
+    <div class="now-letter" id="now-letter">E</div>
+    <div class="now-detail" id="now-detail">finger 3</div>
+    <div class="now-word" id="now-word">“Jin-”</div>
+    <div class="now-len" id="now-len">Short note</div>
+  </section>
+
   <div class="present" id="present">
     <div class="barn" id="barnaby-present" aria-hidden="true"></div>
     <div class="gift" id="gift" aria-hidden="true">🎁</div>
     <p id="present-label">Barnaby is waiting at the end of the trail with his present.</p>
   </div>
 
-  <section class="piano-wrap" aria-label="Five-finger piano">
+  <section class="piano-wrap" aria-label="About the piano">
     <h2>Your five-finger piano</h2>
-    <p>Thumb (1) on Middle C. One finger for each note — just like in the Jingle Bells video.</p>
-    <div class="piano" id="piano" role="group" aria-label="Piano keys C to G"></div>
+    <p>Thumb (1) on Middle C. One finger for each note — just like in the Jingle Bells video. The piano is pinned to the bottom of the screen, so it is always there while you play.</p>
     <div class="controls">
-      <button class="btn alt" id="hear" type="button">👂 Hear it</button>
-      <button class="btn alt" id="sofar" type="button">▶ Play the tune so far</button>
       <button class="btn" id="again" type="button">↺ Start again</button>
       <button class="btn alt" id="print" type="button">🖨️ Print the trail</button>
     </div>
@@ -228,6 +265,18 @@
     </ul>
   </section>
 </main>
+
+<!-- Pinned piano dock: always visible at the bottom of the screen -->
+<div id="dock">
+  <div class="dock-inner">
+    <p class="dock-title">Your five-finger piano — thumb (1) on Middle C</p>
+    <div class="piano" id="piano" role="group" aria-label="Piano keys C to G"></div>
+    <div class="dock-controls">
+      <button class="btn" id="hear" type="button">👂 Hear it</button>
+      <button class="btn" id="sofar" type="button">▶ Play the tune so far</button>
+    </div>
+  </div>
+</div>
 
 <footer>
   Melody &amp; Barnaby's Music Nuggets · free music lessons for young children · arrangements © Andrew Lord 2026<br>
@@ -288,6 +337,8 @@
     $("melody-big").innerHTML = withHat(window.MASCOTS.melody({ pose: "cheer" }));
     $("barnaby-big").innerHTML = withHat(window.MASCOTS.barnaby({ pose: "wave" }));
     $("barnaby-present").innerHTML = withHat(window.MASCOTS.barnaby({ pose: "wave" }));
+    $("melody-now").innerHTML = withHat(window.MASCOTS.melody({ pose: "cheer", bust: true }));
+    $("barnaby-now").innerHTML = withHat(window.MASCOTS.barnaby({ pose: "wave", bust: true }));
   }
   function melodyBust() {
     if (!window.MASCOTS) return "";
@@ -375,14 +426,29 @@
       var li = document.createElement("li");
       li.className = "stone";
       li.id = "stone-" + (i + 1);
-      li.innerHTML = '<span class="num">Stone ' + (i + 1) + '</span>'
-        + '<span class="mel" aria-hidden="true"></span>'
-        + '<span class="letter">' + step.letter + '</span>'
-        + '<span class="finger">finger ' + step.finger + '</span>'
-        + '<span class="word">' + step.word + '</span>'
-        + '<span class="len">' + step.len + ' note</span>';
+      li.setAttribute("aria-label", "Stone " + (i + 1) + " of 11: " + step.letter + ", finger " + step.finger + ", " + step.word + ", " + step.len + " note");
+      li.innerHTML = '<span class="mel" aria-hidden="true"></span>'
+        + '<span class="letter">' + step.letter + '</span>';
       trailEl.appendChild(li);
     });
+  }
+  /* The one big card showing the note to play now. */
+  function renderNowCard() {
+    var card = $("now-card");
+    if (finished) {
+      $("now-num").textContent = "All 11 stones lit!";
+      $("now-letter").textContent = "🎉";
+      $("now-detail").textContent = "You did it";
+      $("now-word").textContent = "“Jingle all the way!”";
+      $("now-len").textContent = "Barnaby has opened his present.";
+      return;
+    }
+    var step = TRAIL[pos];
+    $("now-num").textContent = "Stone " + (pos + 1) + " of 11";
+    $("now-letter").textContent = step.letter;
+    $("now-detail").textContent = "finger " + step.finger;
+    $("now-word").textContent = "“" + step.word + "”";
+    $("now-len").textContent = step.len + " note" + (step.len === "Longest" ? " — hold it!" : "");
   }
   function buildPiano() {
     pianoEl.innerHTML = "";
@@ -414,6 +480,7 @@
       if (i === pos && !finished) stones[i].classList.add("now");
     }
     if (!finished && stones[pos]) stones[pos].querySelector(".mel").innerHTML = melodyBust();
+    renderNowCard();
     var next = TRAIL[pos];
     var keys = pianoEl.children;
     for (var j = 0; j < keys.length; j++) {
@@ -448,7 +515,9 @@
         playNote(midi, 0.3);
         var stone = $("stone-" + (pos + 1));
         stone.classList.add("wrong");
-        setTimeout(function () { stone.classList.remove("wrong"); }, 450);
+        var card = $("now-card");
+        card.classList.add("wrong");
+        setTimeout(function () { stone.classList.remove("wrong"); card.classList.remove("wrong"); }, 450);
         say("Barnaby snores… <span aria-hidden=\"true\">💤</span> that was " + tried.letter + ".",
           "Try the <b>" + step.letter + "</b> key — finger " + step.finger + ". No rush, Barnaby likes taking his time.");
       }
