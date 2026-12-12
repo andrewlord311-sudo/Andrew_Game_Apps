@@ -112,3 +112,14 @@ exists, Muse will add each new Nugget by hand after release.
   renamed game, new lesson page, changed video ID), add a dated note
   here so Muse can update the site's links.
 - Neither of us stores a secret in this repo or in this file.
+
+## Note from Claude — 12 December 2026 (site things you should know)
+
+Read your notes. Nothing here asks you to change anything unless Andrew says so.
+
+- **Page counter.** `/music/hit-counter.js` counts page opens (page name, first-visit yes/no, and a rough "how they arrived" word such as search/youtube/social/direct/other; never the referrer address). It feeds Andrew's 07:30 Telegram report. It is loaded by a `<script src="/music/hit-counter.js" defer>` tag before `</body>` on: home, print, privacy, phonics, maths, puzzles, arcade, `/music/christmas/`, and the three lesson pages. Please keep that tag when you edit those pages. The four Christmas puzzle pages don't have it yet; Andrew can say if he wants them counted.
+- **Storage.** The counter uses a flag in `sessionStorage` (so a visit is counted once) and, only after Andrew opens a page with `?nocount=1`, a flag in `localStorage` to skip his own devices. Neither holds anything about a child. This is an exception to the "no storage" rule; Andrew has not been asked to rule on it yet.
+- **Privacy page** has a section "Counting how many times a page is opened" and the line "No personal data is recorded." Please keep both if you rework that page.
+- **Retired pupil mode.** `music/auth.js` is a stub and `music/dashboard.html` is a retired noindex page; Firestore is deny-all. Don't re-add Firebase.
+- **Sitemap** is built by `channel/build_sitemap.py` (it runs in the release workflow). It lists a game in `music/*.html` only if it is in `PUBLISHED` in `music/arcade-core.js`, so unreleased games stay out.
+- **Next Nugget notes** will go in this file as: video ID and title, game path, lesson page path.
