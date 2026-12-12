@@ -263,7 +263,8 @@
         // then "build the bar": pick a crotchet (1 beat) or a minim (2 beats) to fill what is left, until the bar holds exactly 3.
         const COUNT_ROUNDS = 2;
         let s1Round = 0, build = null;
-        const STARTS = [[], [], [1], [2], [1, 1], [1], [2]];       // notes already in the bar (1 = crotchet, 2 = minim)
+        // [notes already in the bar (1 = crotchet, 2 = minim), how many MORE notes the child must use]: most rounds need a minim
+        const STARTS = [[[], 2], [[], 2], [[1], 1], [[1], 1], [[], 3], [[2], 1], [[1, 1], 1], [[], 2]];
         function buildNoteButtons() {
             const box = $('note-area'); box.innerHTML = '';
             const crot = `<svg viewBox="0 0 30 40" width="26" height="34"><ellipse cx="11" cy="31" rx="8" ry="6" transform="rotate(-18 11 31)" fill="#fff"/><line x1="18" x2="18" y1="29" y2="4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`;
@@ -286,11 +287,11 @@
                 if (hintsEnabled) $('mascot-dialog').innerText = `Next is ${bar.have + 1}. Tap ${bar.have + 1}!`;
                 else $('mascot-dialog').innerText = DIALOG[1];
             } else {
-                let st; do { st = pick(STARTS); } while (build && JSON.stringify(st) === JSON.stringify(build.start));
-                build = { start: st, placed: st.slice() };
-                $('prompt').innerHTML = 'Fill the bar with exactly 3 beats!';
+                let st; do { st = pick(STARTS); } while (build && JSON.stringify(st[0]) === JSON.stringify(build.start) && st[1] === build.n0);
+                build = { start: st[0], n0: st[1], placed: st[0].slice(), notes: st[1] };
+                $('prompt').innerHTML = `Fill the bar with exactly ${build.notes} note${build.notes > 1 ? 's' : ''}!`;
                 renderBuild();
-                $('mascot-dialog').innerText = hintsEnabled ? 'A crotchet is 1 beat, a minim is 2 beats. Count what is left!' : 'Build the bar! A crotchet is 1 beat and a minim is 2. Fill the empty beats so the bar holds exactly three.';
+                $('mascot-dialog').innerText = hintsEnabled ? 'A crotchet is 1 beat, a minim is 2 beats. Count the beats left, and the notes you may use!' : 'Build the bar! A crotchet is 1 beat and a minim is 2. Use exactly the number of notes asked for, so the bar holds three beats.';
             }
             $('beat-dots').innerHTML = '';
         }
@@ -314,8 +315,16 @@
                 avatarReact('mascot-sad');
                 return;
             }
+            const r = left - d, n = build.notes - 1;             // beats and notes left after this one
+            if (!(r === 0 ? n === 0 : (n >= 1 && n <= r && r <= 2 * n))) {
+                playTone(180, 'sine', 0.2);
+                Tracking.logAnswer({ correct: false, stage: 1 });
+                say(n === 0 ? `That leaves ${r} beat${r > 1 ? 's' : ''} empty. Use a minim (2 beats)!` : `You must use exactly ${build.notes} note${build.notes > 1 ? 's' : ''}: the minim helps fill the bar.`, 'text-rose-500');
+                avatarReact('mascot-sad');
+                return;
+            }
             const from = sum(build.placed);
-            build.placed.push(d); renderBuild(true);
+            build.notes--; build.placed.push(d); renderBuild(true);
             for (let i = 1; i <= d; i++) setTimeout(() => sayCount(from + i), (i - 1) * 380);
             playTone(from === 0 ? 523 : 392, 'triangle', d * 0.35);
             if (sum(build.placed) >= 3) {
@@ -324,7 +333,7 @@
                 $('mascot-dialog').innerText = 'ONE, two, three. Crotchets and minims add up to a waltz bar!';
                 setTimeout(() => playBar(build.placed.map(x => ({ d: x }))), 500);
                 setTimeout(scoreUp, 900); s1Round++; setTimeout(newBar, 3200);
-            } else say(`${3 - sum(build.placed)} beat${3 - sum(build.placed) > 1 ? 's' : ''} left. What fits?`, 'text-slate-700');
+            } else { $('prompt').innerHTML = `Fill the bar with exactly ${build.notes} more note${build.notes > 1 ? 's' : ''}!`; say(`${3 - sum(build.placed)} beat${3 - sum(build.placed) > 1 ? 's' : ''} left. What fits?`, 'text-slate-700'); }
         }
         function tapNumber(n) {
             if (locked) return;
