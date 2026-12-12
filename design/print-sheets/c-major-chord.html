@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>The C major chord worksheet</title>
+<link rel="stylesheet" href="/music/fonts.css">
+<style>
+@font-face{font-family:'Noto Music';src:url(/music/fonts/noto-music.woff2) format('woff2')}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+@media print{html,body{margin:0;height:1122px;overflow:hidden}.page{zoom:.6395}}
+:root{--ink:#2b2250}
+body{margin:0;background:#fff;color:var(--ink);font:600 27px/1.35 Quicksand,sans-serif}
+.page{width:1240px;height:1754px;position:relative;overflow:hidden;padding:60px 84px}
+h1{font:400 92px/1 'Fredoka One',sans-serif;text-align:center;margin:0}
+.sub{text-align:center;font-size:31px;margin:10px 0 0}
+h2{font:400 40px/1.1 'Fredoka One',sans-serif;margin:0}
+p{margin:0}
+.rule{display:flex;gap:30px;margin-top:26px}
+.rule div{flex:1;border:4px solid var(--ink);border-radius:26px;padding:14px 22px}
+.rule b{font:400 36px 'Fredoka One',sans-serif;display:block}
+.sec{position:absolute;left:84px;right:84px}
+.s1{top:372px}.s2{top:800px}.s3{top:1196px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:16px}
+.q{text-align:center}
+.q .pic{padding:6px 4px}
+.tick{display:flex;justify-content:center;gap:16px;margin-top:6px;font-size:25px}
+.tick span{display:flex;align-items:center;gap:8px}
+.tick i{width:30px;height:30px;border:4px solid var(--ink);border-radius:8px;display:block}
+.draw{display:grid;grid-template-columns:repeat(2,1fr);gap:50px;margin-top:16px}
+.draw p{font-size:27px;margin-bottom:4px;text-align:center}
+.foot{position:absolute;left:84px;right:84px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-size:23px}
+.foot .q2{display:flex;align-items:center;gap:16px;text-align:right}.foot img{width:112px;height:112px}
+.ans{position:absolute;left:84px;bottom:152px;font-size:17px;opacity:.7}
+</style></head><body>
+<div class="page">
+<h1>The C major chord</h1>
+<p class="sub">Notes played together make a chord.</p>
+<div class="rule"><div><b>A chord</b>is notes played at the same time.</div><div><b>Two skips</b>stacked up make a chord.</div></div>
+<div class="sec s1"><h2>1. Colour the chord</h2><p>Colour the keys C, E and G. Then write each name under its key.</p><div id="keys" style="margin-top:14px"></div></div>
+<div class="sec s2"><h2>2. Is it a chord?</h2><p>Tick yes or no. A chord is stacked in skips. Notes side by side are not a chord.</p><div class="grid" id="staves"></div></div>
+<div class="sec s3"><h2>3. Draw the top note</h2><p>Add one more skip on top. Draw the note and say its name.</p><div class="draw" id="draw"></div></div>
+<div class="ans">Answers. 1: the 1st, 3rd and 5th keys are C, E and G. 2: chord, not a chord, chord, not a chord. 3: G (second line), then D (fourth line).</div>
+<div class="foot"><span><b>Melody &amp; Barnaby's Music Nuggets</b><br>melodyandbarnaby.com</span><span class="q2"><span>Scan for the video<br>and the free game</span><img src="/music/lessons/c-major-chord/qr.svg" alt=""></span></div>
+</div>
+<script src="/music/lessons/stave.js"></script>
+<script>
+const INK="#2b2250",$=s=>document.querySelector(s);
+const keyboard=()=>{let s=`<svg viewBox="0 0 560 120" width="100%" role="img" aria-label="Eight piano keys, C to C">`;for(let i=0;i<8;i++)s+=`<rect x="${4+i*68}" y="4" width="68" height="112" fill="#fff" stroke="${INK}" stroke-width="3"/>`;
+ [0,1,3,4,5].forEach(i=>s+=`<rect x="${4+(i+1)*68-20}" y="4" width="40" height="66" rx="4" fill="${INK}"/>`);return s+"</svg>"};
+const lines=()=>`<div style="display:grid;grid-template-columns:repeat(8,1fr);margin:10px 0 0 0">${Array(8).fill('<span style="border-bottom:4px solid '+INK+';margin:0 14px;height:34px"></span>').join("")}</div>`;
+$("#keys").innerHTML=keyboard()+lines();
+const tick=`<div class="tick"><span><i></i>yes</span><span><i></i>no</span></div>`;
+const cells=[["chord",[-2,0,2]],["side",[0,1,2]],["chord",[2,4,6]],["side",[3,4,5]]];
+$("#staves").innerHTML=cells.map(([k,n])=>`<div class="q"><div class="pic" style="max-width:240px;margin:0 auto">${k==="chord"?STAVE.chord({notes:n,w:240,sp:14}):STAVE.svg({notes:n,w:240,sp:14})}</div>${tick}</div>`).join("");
+$("#draw").innerHTML=`<div class="q"><p>Two skips from <b>C</b>: C, E, and?</p><div style="max-width:260px;margin:0 auto">${STAVE.chord({notes:[-2,0],ghost:2,w:260,sp:19})}</div></div><div class="q"><p>Two skips from <b>G</b>: G, B, and?</p><div style="max-width:260px;margin:0 auto">${STAVE.chord({notes:[2,4],ghost:6,w:260,sp:19})}</div></div>`;
+document.fonts.load('40px "Noto Music"','\u{1D11E}').then(()=>document.fonts.ready).then(()=>document.body.dataset.ready=1);
+</script></body></html>
