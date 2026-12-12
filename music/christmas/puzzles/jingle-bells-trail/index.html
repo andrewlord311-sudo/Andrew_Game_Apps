@@ -316,6 +316,14 @@
     if (ctx.state === "suspended") return ctx.resume();
     return Promise.resolve();
   }
+  /* Sound must wait until the audio context is actually running: on the
+     first tap most browsers create it suspended, and a note scheduled
+     while it is suspended is dropped silently. So every sound path awaits
+     this before playing anything. */
+  function ensureAudio() { return unlock().then(loadSamples); }
+  /* Unlock on the very first touch/click anywhere, so the context is
+     already running by the time a piano key is pressed. */
+  document.addEventListener("pointerdown", function () { unlock().then(loadSamples); }, { once: true });
   function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   function playNote(midi, dur, when) {
     if (!ctx) return;
@@ -387,7 +395,10 @@
       b.innerHTML = '<span class="k-letter">' + k.letter + '</span>'
         + '<span class="k-finger">finger ' + k.finger + '</span>'
         + '<span class="k-num">key ' + (i + 1) + '</span>';
-      b.addEventListener("click", function () { pressKey(k.midi, b); });
+      /* pointerdown, not click: it fires at once on touch screens and is
+         the gesture that unlocks audio. preventDefault stops the later
+         click firing a second note. */
+      b.addEventListener("pointerdown", function (e) { e.preventDefault(); pressKey(k.midi, b); });
       pianoEl.appendChild(b);
     });
   }
@@ -418,55 +429,61 @@
 
   function pressKey(midi, btn) {
     if (finished || playing) return;
-    unlock().then(loadSamples);
-    var step = TRAIL[pos];
-    var dur = Math.max(0.45, step.beats * BEAT);
-    if (midi === step.midi) {
-      playNote(midi, dur);
-      if (btn) { btn.classList.add("lit"); setTimeout(function () { btn.classList.remove("lit"); }, 450); }
-      pos++;
-      if (pos >= TRAIL.length) { finish(); return; }
-      var next = TRAIL[pos];
-      say("Lovely! Melody hops to stone " + (pos + 1) + ".",
-        "Next: <b>" + next.letter + "</b> — finger " + next.finger + " — “" + next.word + "”" + (next.len !== "Short" ? " (" + next.len.toLowerCase() + " note — hold it a little longer)" : ""));
-      render();
-    } else {
-      var tried = KEYS.filter(function (k) { return k.midi === midi; })[0];
-      playNote(midi, 0.3);
-      var stone = $("stone-" + (pos + 1));
-      stone.classList.add("wrong");
-      setTimeout(function () { stone.classList.remove("wrong"); }, 450);
-      say("Barnaby snores… <span aria-hidden=\"true\">💤</span> that was " + tried.letter + ".",
-        "Try the <b>" + step.letter + "</b> key — finger " + step.finger + ". No rush, Barnaby likes taking his time.");
-    }
+    /* Wait for the audio context to be running before sounding the note,
+       otherwise the first tap is silent (see ensureAudio above). */
+    ensureAudio().then(function () {
+      var step = TRAIL[pos];
+      var dur = Math.max(0.45, step.beats * BEAT);
+      if (midi === step.midi) {
+        playNote(midi, dur);
+        if (btn) { btn.classList.add("lit"); setTimeout(function () { btn.classList.remove("lit"); }, 450); }
+        pos++;
+        if (pos >= TRAIL.length) { finish(); return; }
+        var next = TRAIL[pos];
+        say("Lovely! Melody hops to stone " + (pos + 1) + ".",
+          "Next: <b>" + next.letter + "</b> — finger " + next.finger + " — “" + next.word + "”" + (next.len !== "Short" ? " (" + next.len.toLowerCase() + " note — hold it a little longer)" : ""));
+        render();
+      } else {
+        var tried = KEYS.filter(function (k) { return k.midi === midi; })[0];
+        playNote(midi, 0.3);
+        var stone = $("stone-" + (pos + 1));
+        stone.classList.add("wrong");
+        setTimeout(function () { stone.classList.remove("wrong"); }, 450);
+        say("Barnaby snores… <span aria-hidden=\"true\">💤</span> that was " + tried.letter + ".",
+          "Try the <b>" + step.letter + "</b> key — finger " + step.finger + ". No rush, Barnaby likes taking his time.");
+      }
+    });
   }
 
   function hearNext() {
     if (finished || playing) return;
-    unlock().then(loadSamples);
-    var step = TRAIL[pos];
-    playNote(step.midi, Math.max(0.45, step.beats * BEAT));
-    say("That was the next note: <b>" + step.letter + "</b>.",
-      "Now find the " + step.letter + " key — finger " + step.finger + ".");
+    ensureAudio().then(function () {
+      var step = TRAIL[pos];
+      playNote(step.midi, Math.max(0.45, step.beats * BEAT));
+      say("That was the next note: <b>" + step.letter + "</b>.",
+        "Now find the " + step.letter + " key — finger " + step.finger + ".");
+    });
   }
   function playSoFar() {
     if (pos === 0 || playing) return;
-    unlock().then(loadSamples);
-    playing = true; render();
-    var t = ctx.currentTime + 0.1;
-    TRAIL.slice(0, pos).forEach(function (step) {
-      playNote(step.midi, Math.max(0.45, step.beats * BEAT), t);
-      t += step.beats * BEAT;
+    ensureAudio().then(function () {
+      playing = true; render();
+      var t = ctx.currentTime + 0.1;
+      TRAIL.slice(0, pos).forEach(function (step) {
+        playNote(step.midi, Math.max(0.45, step.beats * BEAT), t);
+        t += step.beats * BEAT;
+      });
+      var total = (t - ctx.currentTime) * 1000 + 300;
+      setTimeout(function () { playing = false; render(); }, total);
     });
-    var total = (t - ctx.currentTime) * 1000 + 300;
-    setTimeout(function () { playing = false; render(); }, total);
   }
   function playFullTune() {
-    unlock().then(loadSamples);
-    var t = ctx.currentTime + 0.15;
-    TRAIL.forEach(function (step) {
-      playNote(step.midi, Math.max(0.45, step.beats * BEAT), t);
-      t += step.beats * BEAT;
+    ensureAudio().then(function () {
+      var t = ctx.currentTime + 0.15;
+      TRAIL.forEach(function (step) {
+        playNote(step.midi, Math.max(0.45, step.beats * BEAT), t);
+        t += step.beats * BEAT;
+      });
     });
   }
   function finish() {
