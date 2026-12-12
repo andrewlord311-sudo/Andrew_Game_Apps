@@ -138,6 +138,14 @@ site's other game, Carol Keys, already waited — the trail did not.
 Live check confirmed taps register with no errors; sound itself was
 left for Andrew to re-test on his own device.
 
+### 12 December 2026 — Barnaby's Stocking Sort built and published
+`/music/christmas/puzzles/stocking-sort/` — six stockings (C D E F G
+A), shuffled, to be ordered lowest to highest by ear (drag or arrow
+buttons), two levels (Easy: note letters shown; Harder: by ear only),
+gentle hint naming the first stocking out of place, printable.
+Linked from the Christmas page and added to the sitemap. Live phone
+check running.
+
 ### 12 December 2026 — Christmas Musical Crossword built and published
 `/music/christmas/puzzles/christmas-crossword/` — the same 12 words as
 the word search, crossing in a 12×12 grid (no 11×11 layout exists
