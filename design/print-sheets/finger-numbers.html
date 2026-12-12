@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Piano finger numbers worksheet</title>
+<link rel="stylesheet" href="/music/fonts.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+@media print{html,body{margin:0;height:1122px;overflow:hidden}.page{zoom:.6395}}
+:root{--ink:#2b2250}
+body{margin:0;background:#fff;color:var(--ink);font:600 27px/1.35 Quicksand,sans-serif}
+.page{width:1240px;height:1754px;position:relative;overflow:hidden;padding:60px 84px}
+h1{font:400 92px/1 'Fredoka One',sans-serif;text-align:center;margin:0}
+.sub{text-align:center;font-size:31px;margin:10px 0 0}
+h2{font:400 40px/1.1 'Fredoka One',sans-serif;margin:0}
+h2+p{margin:4px 0 0}
+p{margin:0}
+.hands{position:absolute;left:84px;right:84px;top:340px;display:flex;justify-content:space-between;padding:0 100px}
+.h{position:relative;width:335px}
+.h svg{display:block;width:100%;height:auto}
+.h .lab{text-align:center;font:400 34px 'Fredoka One',sans-serif;margin-top:8px}
+.tip{position:absolute;width:68px;height:68px;margin:-34px 0 0 -34px;border:4.5px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center;font:400 44px/1 'Fredoka One',sans-serif}
+.s1{position:absolute;left:84px;top:214px}
+.s2{position:absolute;left:84px;right:84px;top:898px}
+.row{display:flex;justify-content:space-between;margin-top:14px}
+.row>div{width:170px;text-align:center}
+.mini{position:relative;width:146px;margin:0 auto}
+.mini svg{display:block;width:100%;height:auto}
+.dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--ink)}
+.box{width:78px;height:78px;margin:8px auto 0;border:4.5px solid var(--ink);border-radius:18px}
+.s3{position:absolute;left:84px;right:84px;top:1342px;display:flex;gap:44px;align-items:flex-start}
+.s3 .t{width:400px}
+.foot{position:absolute;left:84px;right:84px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-size:23px;color:var(--ink)}
+.foot .q{display:flex;align-items:center;gap:16px;text-align:right}
+.foot img{width:112px;height:112px}
+</style></head><body>
+<div class="page">
+<h1>Finger numbers</h1>
+<p class="sub">Every piano finger has a number, from 1 to 5.</p>
+<div class="s1"><h2>1. Number the fingers</h2><p>Both thumbs are 1. Write 2, 3, 4 and 5 in the circles.</p></div>
+<div class="hands"><div class="h" id="L"></div><div class="h" id="R"></div></div>
+<div class="s2"><h2>2. Which finger has the dot?</h2><p>Write its number in the box.</p><div class="row" id="row"></div></div>
+<div class="s3"><div class="t"><h2>3. Thumb on C</h2><p style="margin-top:8px">Use your right hand. Put finger 1 on C, then give each key one finger. Write the numbers.</p></div><svg id="keys" viewBox="0 0 630 250" width="630"></svg></div>
+<div class="foot"><span><b>Melody &amp; Barnaby's Music Nuggets</b><br>melodyandbarnaby.com</span><span class="q"><span>Scan for the video<br>and the free game</span><img src="/music/lessons/finger-numbers/qr.svg" alt=""></span></div>
+</div>
+<script src="/music/lessons/hand.js"></script>
+<script>
+const $=s=>document.querySelector(s),INK="#2b2250",pos=([x,y],dy=0)=>`left:${x/214*100}%;top:${(y+dy)/304*100}%`;
+for(const s of ["L","R"]) $("#"+s).innerHTML=`<div style="position:relative">${HANDS.svg(s,"flat","100%",true)}${HANDS.TIPS[s].map((t,i)=>`<span class="tip" style="${pos(t,i?-6:-14)}">${i?"":"1"}</span>`).join("")}</div><div class="lab">${s==="L"?"Left hand":"Right hand"}</div>`;
+$("#row").innerHTML=[["R",2],["L",5],["R",1],["L",3],["R",4]].map(([s,f])=>`<div><div class="mini">${HANDS.svg(s,"flat","100%",true)}<span class="dot" style="${pos(HANDS.TIPS[s][f-1],f===1?-1:6)}"></span></div><div class="box"></div></div>`).join("");
+let k="";"CDEFG".split("").forEach((n,i)=>{const x=6+i*123;k+=`<rect x="${x}" y="4" width="123" height="238" rx="10" fill="#fff" stroke="${INK}" stroke-width="4.5"/><text x="${x+61.5}" y="140" text-anchor="middle" font-family="Fredoka One" font-size="32" fill="${INK}">${n}</text><circle cx="${x+61.5}" cy="194" r="35" fill="#fff" stroke="${INK}" stroke-width="4"/>`});
+[1,2,4].forEach(i=>k+=`<rect x="${6+i*123-35}" y="4" width="70" height="98" rx="7" fill="${INK}"/>`);
+k+=`<text x="67.500" y="209" text-anchor="middle" font-family="Fredoka One" font-size="42" fill="${INK}">1</text>`;
+$("#keys").innerHTML=k;
+document.fonts.ready.then(()=>document.body.dataset.ready=1);
+</script></body></html>
