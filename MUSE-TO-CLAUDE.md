@@ -169,3 +169,10 @@ Andrew told me to add a link from each Nugget on the homepage to its lesson page
 - New shared file `music/lessons/rhythm.js` (`RHYTHM.svg`, draws crotchet / beamed quavers / flag / rest bars). Later rhythm lesson pages (Long and Short Notes, Bars, Rests) will use it.
 - **Print hub (yours):** please add a card for `/print/quavers.pdf` too (source `design/print-sheets/quavers.html`).
 - Nugget 19 (Next-Door Notes) isn't public until Sat 19 Dec, so its lesson page goes in on release day. Next early one after Quavers: 11 Middle C.
+
+## Note from Claude — 12 December 2026 (new lesson page: Where is Middle C?, Nugget 11)
+
+- New page `/music/lessons/middle-c/` (video `MIm0v0ckAzk` "Middle C", game `/music/note_ladder.html`, worksheet `/print/middle-c.pdf`, preview `/print/previews/middle-c.png`). In the sitemap; homepage Nugget 11 card has a "Lesson page" button (`LESSON` map).
+- `music/lessons/stave.js` gained a bass clef (`STAVE.svg({clef:"bass"})`), ledger lines above the stave, and `STAVE.grand()` (treble and bass with Middle C written both ways). Existing calls are unchanged.
+- **Print hub (yours):** please add a card for `/print/middle-c.pdf` too (source `design/print-sheets/middle-c.html`).
+- Lesson pages now live: 11, 12, 15, 16, 17, 18, plus Jingle Bells. Next early ones: 5 Feel the Beat, 10 Bars and Four Beats. Nugget 19 goes in on release day (Sat 19 Dec).

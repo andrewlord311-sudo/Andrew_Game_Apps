@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Middle C worksheet</title>
+<link rel="stylesheet" href="/music/fonts.css">
+<style>
+@font-face{font-family:'Noto Music';src:url(/music/fonts/noto-music.woff2) format('woff2')}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+@media print{html,body{margin:0;height:1122px;overflow:hidden}.page{zoom:.6395}}
+:root{--ink:#2b2250}
+body{margin:0;background:#fff;color:var(--ink);font:600 27px/1.35 Quicksand,sans-serif}
+.page{width:1240px;height:1754px;position:relative;overflow:hidden;padding:60px 84px}
+h1{font:400 92px/1 'Fredoka One',sans-serif;text-align:center;margin:0}
+.sub{text-align:center;font-size:31px;margin:10px 0 0}
+h2{font:400 40px/1.1 'Fredoka One',sans-serif;margin:0}
+p{margin:0}
+.rule{display:flex;gap:30px;margin-top:26px}
+.rule div{flex:1;border:4px solid var(--ink);border-radius:26px;padding:14px 22px}
+.rule b{font:400 36px 'Fredoka One',sans-serif;display:block}
+.sec{position:absolute;left:84px;right:84px}
+.s1{top:372px}.s2{top:760px}.s3{top:1180px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:16px}
+.q{text-align:center}
+.q .pic{padding:6px 4px}
+.tick{display:flex;justify-content:center;gap:16px;margin-top:6px;font-size:25px}
+.tick span{display:flex;align-items:center;gap:8px}
+.tick i{width:30px;height:30px;border:4px solid var(--ink);border-radius:8px;display:block}
+.draw{display:grid;grid-template-columns:repeat(2,1fr);gap:50px;margin-top:16px}
+.draw p{font-size:27px;margin-bottom:4px;text-align:center}
+.foot{position:absolute;left:84px;right:84px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-size:23px}
+.foot .q2{display:flex;align-items:center;gap:16px;text-align:right}.foot img{width:112px;height:112px}
+.ans{position:absolute;left:84px;bottom:152px;font-size:17px;opacity:.7}
+</style></head><body>
+<div class="page">
+<h1>Where is Middle C?</h1>
+<p class="sub">The C nearest the middle of the piano.</p>
+<div class="rule"><div><b>Treble clef</b>higher notes: right hand.</div><div><b>Bass clef</b>lower notes: left hand.</div></div>
+<div class="sec s1"><h2>1. Find Middle C</h2><p>Colour Middle C. Then put a dot on the other C. Hint: C is left of the two black keys.</p><div id="keys" style="margin-top:14px"></div></div>
+<div class="sec s2"><h2>2. Right hand or left hand?</h2><p>Treble clef is the right hand. Bass clef is the left hand. Tick one box.</p><div class="grid" id="hands"></div></div>
+<div class="sec s3"><h2>3. Is it Middle C? Tick yes or no.</h2><div class="grid" id="mid"></div></div>
+<div class="ans">Answers. 1: colour the 1st key (the left C); dot the 8th key. 2: right hand, left hand, right hand, left hand. 3: yes, no, yes, no.</div>
+<div class="foot"><span><b>Melody &amp; Barnaby's Music Nuggets</b><br>melodyandbarnaby.com</span><span class="q2"><span>Scan for the video<br>and the free game</span><img src="/music/lessons/middle-c/qr.svg" alt=""></span></div>
+</div>
+<script src="/music/lessons/stave.js"></script>
+<script>
+const INK="#2b2250",$=s=>document.querySelector(s);
+const keyboard=()=>{let s=`<svg viewBox="0 0 560 130" width="100%" role="img" aria-label="Eight piano keys, C to C">`;for(let i=0;i<8;i++)s+=`<rect x="${4+i*68}" y="4" width="68" height="122" fill="#fff" stroke="${INK}" stroke-width="3"/>`;
+ [0,1,3,4,5].forEach(i=>s+=`<rect x="${4+(i+1)*68-20}" y="4" width="40" height="72" rx="4" fill="${INK}"/>`);return s+"</svg>"};
+$("#keys").innerHTML=keyboard();
+const tick=(a,b)=>`<div class="tick"><span><i></i>${a}</span><span><i></i>${b}</span></div>`;
+const wrap=h=>`<div class="pic" style="max-width:250px;margin:0 auto">${h}</div>`;
+// right/left: treble G (pos 2), bass F (pos 6), treble C-above (pos 5), bass D (pos 4)
+$("#hands").innerHTML=[["t",[2]],["b",[6]],["t",[5]],["b",[3]]].map(([c,n])=>`<div class="q">${wrap(STAVE.svg({notes:n,w:240,sp:14,clef:c==="b"?"bass":"treble"}))}<div class="tick" style="flex-direction:column;align-items:flex-start;gap:6px;padding-left:34px"><span><i></i>right hand</span><span><i></i>left hand</span></div></div>`).join("");
+// Is it Middle C: treble ledger C (-2) yes; treble E bottom line (0) no; bass above-top C (10) yes; bass top line A (8) no
+$("#mid").innerHTML=[["t",[-2]],["t",[0]],["b",[10]],["b",[8]]].map(([c,n])=>`<div class="q">${wrap(STAVE.svg({notes:n,w:240,sp:14,clef:c==="b"?"bass":"treble"}))}${tick("yes","no")}</div>`).join("");
+document.fonts.load('40px "Noto Music"','\u{1D11E}').then(()=>document.fonts.load('40px "Noto Music"','\u{1D122}')).then(()=>document.fonts.ready).then(()=>document.body.dataset.ready=1);
+</script></body></html>
