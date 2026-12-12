@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas music crossword for kids – Melody &amp; Barnaby</title>
+<meta name="description" content="A free Christmas music crossword for children aged 4 to 7: 12 musical words — Jingle, Bells, Carol, Melody, Barnaby and more — to solve on screen or print out. No sign-up, nothing stored.">
+<link rel="canonical" href="https://melodyandbarnaby.com/music/christmas/puzzles/christmas-crossword/">
+<meta property="og:title" content="Christmas music crossword for kids – Melody &amp; Barnaby">
+<meta property="og:description" content="Solve 12 musical Christmas words with Melody and Barnaby — on screen or printed out. Free, for ages 4 to 7.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melodyandbarnaby.com/music/christmas/puzzles/christmas-crossword/">
+<meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Christmas music crossword for kids – Melody &amp; Barnaby">
+<meta name="twitter:description" content="Solve 12 musical Christmas words with Melody and Barnaby — on screen or printed out. Free, for ages 4 to 7.">
+<meta name="twitter:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+<link rel="stylesheet" href="../../../fonts.css">
+<style>
+  :root {
+    --ink: #1d1a17; --soft: #5b5650; --red: #c8102e; --green: #1f7a4d;
+    --gold: #ffd25a; --night: #2e2a6b; --paper: #fffdf8; --line: #e9e2d6;
+    --sky: #bae6fd; --teal: #2dd4bf;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Quicksand', Nunito, system-ui, sans-serif; font-size: 19px; line-height: 1.5; }
+  a { color: var(--night); }
+  .display { font-family: 'Fredoka One', 'Bodoni Moda', serif; font-weight: normal; }
+
+  /* Snow, gentle; off entirely under reduced motion */
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+  #snow i { position: absolute; top: -16px; color: #fff; text-shadow: 0 0 4px rgba(56,120,190,.55); font-style: normal; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(200deg); } }
+
+  header.hero { background: linear-gradient(180deg, #221f57, var(--night) 60%, #3d3a86); color: #fff; padding: 34px 20px 30px; text-align: center; position: relative; overflow: hidden; }
+  header.hero .kicker { font-family: 'Fredoka One', sans-serif; color: var(--gold); font-size: clamp(16px, 2.4vw, 22px); letter-spacing: .5px; }
+  header.hero h1 { font-family: 'Bodoni Moda', Didot, serif; font-weight: 800; font-size: clamp(34px, 6vw, 64px); line-height: 1.05; margin: 10px 0 8px; }
+  header.hero p { margin: 0 auto; max-width: 34em; opacity: .94; font-size: clamp(16px, 2vw, 20px); }
+  .crumbs { max-width: 1100px; margin: 0 auto; padding: 16px 20px 0; font-size: 16px; color: var(--soft); }
+  .crumbs a { color: var(--soft); }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 12px 20px 60px; }
+  .friends { display: flex; gap: 18px; justify-content: center; align-items: flex-end; margin: 18px 0 4px; }
+  .friends figure { margin: 0; text-align: center; width: 130px; }
+  .friends figure svg { width: 100%; height: auto; display: block; }
+  .friends figcaption { font-family: 'Fredoka One', sans-serif; font-size: 17px; margin-top: 2px; }
+  .friends figcaption small { display: block; font-family: 'Quicksand', sans-serif; font-size: 14px; color: var(--soft); }
+
+  #status { min-height: 64px; margin: 18px auto 6px; max-width: 640px; text-align: center; font-family: 'Fredoka One', sans-serif; font-size: clamp(21px, 3vw, 28px); color: var(--night); }
+  #status small { display: block; font-family: 'Quicksand', sans-serif; font-size: 16px; color: var(--soft); margin-top: 2px; }
+
+  /* Level + action controls */
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 22px 0 0; }
+  .btn { min-height: 56px; min-width: 52px; padding: 12px 26px; border-radius: 40px; border: none; cursor: pointer; font-family: 'Fredoka One', sans-serif; font-size: 20px; background: var(--night); color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.2); touch-action: manipulation; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(2px); box-shadow: none; }
+  .btn:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+  .btn.alt { background: #fff; color: var(--night); border: 3px solid var(--night); box-shadow: none; }
+  .btn.green { background: var(--green); }
+  .btn[aria-pressed="true"] { background: var(--green); box-shadow: 0 4px 0 rgba(0,0,0,.2); }
+  .btn:disabled { opacity: .45; cursor: default; transform: none; }
+
+  /* Game layout: grid and clues side by side on wide screens */
+  .game { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: flex-start; margin-top: 26px; }
+  .grid-wrap { width: min(560px, 100%); }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; width: 100%; user-select: none; -webkit-user-select: none; }
+  .cell { aspect-ratio: 1; min-width: 0; min-height: 28px; border: 2px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; font-family: 'Fredoka One', sans-serif; font-size: clamp(15px, 3.4vw, 24px); line-height: 1; color: var(--night); padding: 0; position: relative; display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
+  .cell .num { position: absolute; top: 1px; left: 4px; font-size: 10px; font-family: 'Quicksand', sans-serif; font-weight: 800; color: var(--soft); line-height: 1; }
+  .cell .let { line-height: 1; }
+  .cell.block { background: transparent; border-color: transparent; cursor: default; }
+  .cell:hover:not(.block) { background: #f2f7ff; }
+  .cell:focus-visible { outline: 4px solid var(--gold); outline-offset: 1px; z-index: 2; }
+  .cell.in-word { background: #eef4ff; border-color: #9db8e8; }
+  .cell.current { background: var(--gold); border-color: var(--night); }
+  .cell.given { background: #e8f6ee; color: var(--green); }
+  .cell.correct { color: var(--green); }
+  .cell.wrong { border-color: var(--red); color: var(--red); animation: shake .4s; }
+  .cell.word-done { background: #e8f6ee; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .grid-hint { text-align: center; color: var(--soft); font-size: 15px; margin: 12px 0 0; }
+
+  /* On-screen keyboard */
+  .keyboard { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .keyboard .row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .key { min-width: 44px; min-height: 52px; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-family: 'Fredoka One', sans-serif; font-size: 20px; color: var(--night); cursor: pointer; touch-action: manipulation; }
+  .key:hover { background: #f2f7ff; }
+  .key:focus-visible { outline: 4px solid var(--gold); outline-offset: 1px; }
+  .key.wide { min-width: 76px; }
+
+  /* Clues */
+  .clues { width: min(380px, 100%); }
+  .clues section { background: #fff; border: 3px solid var(--green); border-radius: 28px; padding: 18px 22px 20px; margin-bottom: 18px; }
+  .clues h2 { font-family: 'Fredoka One', sans-serif; font-weight: normal; font-size: 24px; margin: 0 0 4px; color: var(--night); }
+  .clues p { margin: 0 0 10px; color: var(--soft); font-size: 16px; }
+  .clues ol { list-style: none; margin: 0; padding: 0; }
+  .clues li { margin: 0 0 6px; }
+  .clues li button { display: block; width: 100%; text-align: left; background: #f7f3ea; border: 2px solid transparent; border-radius: 12px; padding: 10px 12px; font-family: 'Quicksand', sans-serif; font-size: 17px; line-height: 1.35; color: var(--ink); cursor: pointer; }
+  .clues li button:hover { border-color: var(--night); }
+  .clues li button:focus-visible { outline: 4px solid var(--gold); outline-offset: 1px; }
+  .clues li button.active { background: #eef4ff; border-color: var(--night); }
+  .clues li button.done { background: #e8f6ee; color: var(--green); }
+  .clues li button.done .clue-word { text-decoration: line-through; }
+  .clues li button b { color: var(--night); margin-right: 6px; }
+  .clues li button .clue-word { font-family: 'Fredoka One', sans-serif; letter-spacing: 1px; }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bank span { font-family: 'Fredoka One', sans-serif; font-size: 18px; letter-spacing: 1px; padding: 6px 12px; border-radius: 12px; background: #f7f3ea; }
+  .bank span.used { background: #e8f6ee; color: var(--green); text-decoration: line-through; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 34px 0 0; }
+  .links a { display: inline-block; min-height: 52px; padding: 13px 22px; border: 2px solid var(--line); border-radius: 40px; background: #fff; text-decoration: none; font-weight: 800; }
+  .links a:hover { border-color: var(--night); }
+
+  .grown { background: #f3efe6; border-radius: 28px; padding: 26px 28px; margin-top: 40px; }
+  .grown h2 { font-family: 'Fredoka One', sans-serif; font-weight: normal; font-size: 24px; margin: 0 0 8px; }
+  .grown p, .grown li { color: var(--soft); }
+  .grown ul { margin: 8px 0 0; padding-left: 22px; }
+  footer { border-top: 2px solid var(--line); padding: 24px 20px 40px; text-align: center; color: #9a948c; font-size: 15px; }
+  footer a { color: #9a948c; }
+
+  /* Celebration overlay */
+  #cheer { position: fixed; inset: 0; z-index: 60; display: none; place-items: center; background: rgba(46,42,107,.82); padding: 20px; }
+  #cheer.go { display: grid; }
+  #cheer .box { background: #fff; border-radius: 32px; max-width: 560px; width: 100%; padding: 34px 28px; text-align: center; position: relative; overflow: hidden; }
+  #cheer h2 { font-family: 'Bodoni Moda', serif; font-weight: 800; font-size: clamp(30px, 5vw, 44px); margin: 0 0 6px; color: var(--night); }
+  #cheer p { margin: 6px 0; color: var(--soft); }
+  #cheer .burst { font-size: 44px; letter-spacing: 6px; }
+  #cheer .pals { display: flex; justify-content: center; gap: 10px; align-items: flex-end; margin-bottom: 8px; }
+  #cheer .pals span { width: 84px; height: 84px; display: block; }
+  #cheer .pals svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  #cheer .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
+  #cheer .row a { display: inline-block; min-height: 52px; padding: 13px 22px; border-radius: 40px; background: var(--green); color: #fff; text-decoration: none; font-family: 'Fredoka One', sans-serif; font-size: 18px; }
+
+  /* Print sheet: hidden on screen, shown when printing */
+  #print-sheet { display: none; }
+  @media print {
+    header.hero, .crumbs, .friends, .controls, .grid-hint, .links, #snow, #cheer, .grown, footer, .btn, .keyboard, .game, #status { display: none !important; }
+    body { font-size: 12pt; background: #fff; }
+    main { max-width: none; padding: 0; }
+    #print-sheet { display: block; }
+    #print-sheet h2 { font-family: 'Fredoka One', sans-serif; font-size: 18pt; margin: 0 0 4px; }
+    #print-sheet h3 { font-family: 'Fredoka One', sans-serif; font-size: 14pt; margin: 14px 0 4px; }
+    #print-sheet p { margin: 4px 0 10px; }
+    #print-sheet table.grid-print { border-collapse: collapse; margin: 0 auto; }
+    #print-sheet table.grid-print td { width: 30px; height: 30px; text-align: center; vertical-align: middle; font-family: 'Fredoka One', sans-serif; font-size: 15pt; border: 1.5px solid #999; position: relative; }
+    #print-sheet table.grid-print td.block { border-color: transparent; }
+    #print-sheet table.grid-print td .num { position: absolute; top: 1px; left: 3px; font-size: 8pt; font-family: 'Quicksand', sans-serif; font-weight: 800; }
+    #print-sheet ol { margin: 4px 0 0; padding-left: 22px; font-size: 12pt; }
+    #print-sheet ol li { margin-bottom: 4px; }
+    #print-sheet .bank-print { font-size: 12pt; }
+  }
+
+  @media (max-width: 640px) {
+    header.hero { padding: 16px 16px 14px; }
+    header.hero h1 { font-size: 30px; margin: 6px 0 0; }
+    header.hero p { display: none; }
+    .crumbs { padding-top: 10px; }
+    .friends { display: none; }
+    #status { min-height: 56px; font-size: 21px; margin-top: 10px; }
+    #status small { font-size: 15px; }
+    .game { gap: 18px; }
+    .btn { font-size: 18px; padding: 10px 18px; }
+    .key { min-width: 38px; min-height: 52px; font-size: 18px; }
+    .cell .num { font-size: 8px; left: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #snow { display: none; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="kicker">🎄 Melody &amp; Barnaby's Music Nuggets</div>
+  <h1>Christmas Musical Crossword</h1>
+  <p>Twelve musical words are hiding in the crossword. Read the clues, fill in the letters, and watch Melody and Barnaby cheer you on — on screen, or print it out and solve it with a pencil.</p>
+</header>
+
+<nav class="crumbs" aria-label="You are here"><a href="/">Melody &amp; Barnaby</a> › <a href="../../">Christmas activities</a> › Christmas Musical Crossword</nav>
+
+<main>
+  <div class="friends">
+    <figure><span id="melody-big" aria-hidden="true"></span><figcaption>Melody<small>The songbird · loves high notes</small></figcaption></figure>
+    <figure><span id="barnaby-big" aria-hidden="true"></span><figcaption>Barnaby<small>The bear · likes low notes, and taking his time</small></figcaption></figure>
+  </div>
+
+  <p id="status" role="status" aria-live="polite">Tap a clue, then type the letters.<small>12 words to find — tap a square to choose it, tap again to turn the word around.</small></p>
+
+  <div class="controls" role="group" aria-label="Puzzle level">
+    <button class="btn" id="level-easy" type="button" aria-pressed="true">😊 Easy — word bank and first letters</button>
+    <button class="btn" id="level-hard" type="button" aria-pressed="false">⭐ Harder — no help at all</button>
+  </div>
+  <div class="controls">
+    <button class="btn green" id="check" type="button">✔ Check the puzzle</button>
+    <button class="btn alt" id="reveal" type="button">💡 Reveal a letter (3 left)</button>
+    <button class="btn alt" id="clear" type="button">↺ Start again</button>
+    <button class="btn alt" id="print" type="button">🖨️ Print the crossword</button>
+  </div>
+
+  <div class="game">
+    <div class="grid-wrap">
+      <div class="grid" id="grid" role="grid" aria-label="Crossword grid, 12 rows by 12 columns"></div>
+      <p class="grid-hint">Tip: tap a clue to jump to that word. Type on the keyboard below, or use your own keyboard — arrow keys move along the word.</p>
+      <div class="keyboard" id="keyboard" aria-label="On-screen keyboard"></div>
+    </div>
+
+    <div class="clues">
+      <section aria-label="Word bank" id="bank-section">
+        <h2>Word bank</h2>
+        <p>Every answer is in here — find the one that fits the clue.</p>
+        <div class="bank" id="word-bank"></div>
+      </section>
+      <section aria-label="Across clues">
+        <h2>Across</h2>
+        <ol id="clues-across"></ol>
+      </section>
+      <section aria-label="Down clues">
+        <h2>Down</h2>
+        <ol id="clues-down"></ol>
+      </section>
+    </div>
+  </div>
+
+  <div id="print-sheet" aria-hidden="true">
+    <h2>Christmas Musical Crossword — Melody &amp; Barnaby</h2>
+    <p>Read each clue and write the letters in the grid. <span id="print-bank-note"></span></p>
+    <table class="grid-print" id="print-grid" aria-hidden="true"></table>
+    <h3>Across</h3>
+    <ol id="print-across"></ol>
+    <h3>Down</h3>
+    <ol id="print-down"></ol>
+    <div id="print-bank-wrap">
+      <h3>Word bank</h3>
+      <p class="bank-print" id="print-bank"></p>
+    </div>
+    <p>Melody &amp; Barnaby's Music Nuggets · melodyandbarnaby.com · Free, no sign-up.</p>
+  </div>
+
+  <nav class="links" aria-label="Keep playing">
+    <a href="../../puzzles/jingle-bells-trail/">⛄ The Jingle Bells Trail</a>
+    <a href="../../puzzles/christmas-word-search/">🔍 Christmas Musical Word Search</a>
+    <a href="../../">🎄 All Christmas activities</a>
+  </nav>
+
+  <section class="grown" aria-label="For grown-ups">
+    <h2>For grown-ups</h2>
+    <p><b>What it teaches:</b> reading clues, spelling musical and Christmas words, and using crossings to check a guess — the same 12 words as the Christmas word search (JINGLE, BELLS, CAROL, MELODY, BARNABY, HARMONY, PIANO, NOTE, RHYTHM, SLEIGH, SNOW and STAR).</p>
+    <ul>
+      <li>Easy level: the word bank is shown and the first letter of every word is given. Harder level: no word bank, no given letters. Switching levels starts the same puzzle again, with more or less help — the grid never changes.</li>
+      <li>Letters turn green as soon as they are right. "Check the puzzle" gently marks any wrong letters. "Reveal a letter" can be used three times per puzzle.</li>
+      <li>About 15 minutes. A wrong letter is never a mistake to worry about — nothing is lost, just try again.</li>
+      <li>Free, no account, no adverts, and nothing about your child is stored or sent anywhere.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  Melody &amp; Barnaby's Music Nuggets · free music lessons for young children · arrangements © Andrew Lord 2026<br>
+  <a href="/privacy/">Privacy and contact — what we do and don't collect</a>
+</footer>
+
+<div id="cheer" role="dialog" aria-modal="true" aria-labelledby="cheer-title">
+  <div class="box">
+    <div class="burst" aria-hidden="true">❄️ 🎄 ❄️</div>
+    <div class="pals" aria-hidden="true"><span id="melody-cheer"></span><span id="barnaby-cheer"></span></div>
+    <h2 id="cheer-title">You solved it!</h2>
+    <p>All 12 musical words — from JINGLE to STAR. Melody and Barnaby say well done!</p>
+    <p>🎁 Barnaby has a present for you: a shiny new bell, just like in Jingle Bells.</p>
+    <div class="row">
+      <button class="btn green" id="play-again" type="button">▶ Play again</button>
+      <a href="../../puzzles/christmas-word-search/">🔍 Christmas Musical Word Search</a>
+    </div>
+  </div>
+</div>
+
+<script src="../../../mascots.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* LAYOUT-START — the crossword layout. Found by a solver script
+     (/tmp/crossword_solve2.py): every crossing letter agrees, the grid
+     is fully connected, and no two words touch except at crossings.
+     The check script extracts this block and verifies it in node. */
+  var SIZE = 12;
+  var ROWS = [
+    "............",
+    ".....HARMONY",
+    "........E...",
+    ".....P..L...",
+    ".....I.NOTE.",
+    "...C.A..D...",
+    "..BARNABY.J.",
+    "...R.O.E..I.",
+    ".SNOW..L..N.",
+    ".T.L..SLEIGH",
+    ".A.....S..L.",
+    ".RHYTHM...E."
+  ];
+  /* number, answer, direction, start row, start col, clue */
+  var WORDS = [
+    { n: 1,  word: "HARMONY", dir: "across", r: 1, c: 5,  clue: "Our rabbit friend, who plays notes together" },
+    { n: 2,  word: "MELODY",  dir: "down",   r: 1, c: 8,  clue: "Our songbird friend" },
+    { n: 3,  word: "PIANO",   dir: "down",   r: 3, c: 5,  clue: "Barnaby plays the ___ with five fingers" },
+    { n: 4,  word: "NOTE",    dir: "across", r: 4, c: 7,  clue: "One sound in a tune — E is one" },
+    { n: 5,  word: "CAROL",   dir: "down",   r: 5, c: 3,  clue: "A song we sing at Christmas" },
+    { n: 6,  word: "BARNABY", dir: "across", r: 6, c: 2,  clue: "Our bear friend, who likes low notes" },
+    { n: 7,  word: "BELLS",   dir: "down",   r: 6, c: 7,  clue: "Sleigh ___ — they ring when the horses run" },
+    { n: 8,  word: "JINGLE",  dir: "down",   r: 6, c: 10, clue: "The first word of the song that goes '___ bells, ___ bells'" },
+    { n: 9,  word: "SNOW",    dir: "across", r: 8, c: 1,  clue: "White and cold, it falls at Christmas" },
+    { n: 9,  word: "STAR",    dir: "down",   r: 8, c: 1,  clue: "It shone over Bethlehem" },
+    { n: 10, word: "SLEIGH",  dir: "across", r: 9, c: 6,  clue: "Father Christmas rides in one" },
+    { n: 11, word: "RHYTHM",  dir: "across", r: 11, c: 1, clue: "The beat of the music — clap it!" }
+  ];
+  /* LAYOUT-END */
+
+  /* Cells of a word, in order. */
+  function wordCells(w) {
+    var cells = [];
+    for (var k = 0; k < w.word.length; k++) {
+      cells.push(w.dir === "across" ? [w.r, w.c + k] : [w.r + k, w.c]);
+    }
+    return cells;
+  }
+  function answerAt(r, c) { return ROWS[r][c] === "." ? null : ROWS[r][c]; }
+  /* Standard crossword numbering, computed from the layout: a cell is
+     numbered if it starts an across word (left is a block/edge, right is
+     a letter) or a down word (above is a block/edge, below is a letter). */
+  function computeNumbers() {
+    var nums = {}, n = 0;
+    for (var r = 0; r < SIZE; r++) {
+      for (var c = 0; c < SIZE; c++) {
+        if (answerAt(r, c) === null) continue;
+        var startsAcross = (c === 0 || answerAt(r, c - 1) === null) && c + 1 < SIZE && answerAt(r, c + 1) !== null;
+        var startsDown = (r === 0 || answerAt(r - 1, c) === null) && r + 1 < SIZE && answerAt(r + 1, c) !== null;
+        if (startsAcross || startsDown) { n++; nums[r + "," + c] = n; }
+      }
+    }
+    return nums;
+  }
+
+  /* --- Mascots (the site's own drawings) with Santa hats, as on the other Christmas puzzles --- */
+  var HAT = '<g transform="translate(50 6) rotate(-8)"><path d="M-27,12 C-22,-12 6,-30 30,-26 L27,-16 C16,-16 12,-6 27,12 Z" fill="#e8392c" stroke="#2b2250" stroke-width="2.3" stroke-linejoin="round"/>'
+    + '<rect x="-31" y="6" width="62" height="13" rx="6.5" fill="#fff" stroke="#2b2250" stroke-width="2.3"/><circle cx="31" cy="-25" r="7" fill="#fff" stroke="#2b2250" stroke-width="2.3"/></g>';
+  function withHat(svg) { return svg.replace("</svg>", HAT + "</svg>"); }
+  function drawMascots() {
+    if (!window.MASCOTS) return;
+    $("melody-big").innerHTML = withHat(window.MASCOTS.melody({ pose: "cheer" }));
+    $("barnaby-big").innerHTML = withHat(window.MASCOTS.barnaby({ pose: "wave" }));
+    $("melody-cheer").innerHTML = withHat(window.MASCOTS.melody({ pose: "cheer" }));
+    $("barnaby-cheer").innerHTML = withHat(window.MASCOTS.barnaby({ pose: "cheer" }));
+  }
+
+  /* --- Snow --- */
+  (function snow() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = $("snow"), html = "";
+    for (var i = 0; i < 30; i++) {
+      var s = 10 + Math.random() * 14;
+      html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + s.toFixed(0)
+        + 'px;opacity:' + (0.5 + Math.random() * 0.5).toFixed(2)
+        + ';animation-duration:' + (9 + Math.random() * 12).toFixed(1)
+        + 's;animation-delay:-' + (Math.random() * 20).toFixed(1) + 's">❄</i>';
+    }
+    box.innerHTML = html;
+  })();
+
+  /* --- Game state --- */
+  var level = "easy";
+  var entries = {};      /* "r,c" -> typed letter (user entries only) */
+  var givens = {};       /* "r,c" -> true, first letter of each word on Easy */
+  var doneWords = {};    /* word -> true */
+  var hintsLeft = 3;
+  var current = { word: 0, pos: 0 };  /* index into WORDS, position within it */
+  var gridEl = $("grid"), statusEl = $("status");
+  var numbers = computeNumbers();
+
+  function say(main, sub) {
+    statusEl.innerHTML = main + (sub ? "<small>" + sub + "</small>" : "");
+  }
+  function key(r, c) { return r + "," + c; }
+  function cellEl(r, c) { return gridEl.querySelector('[data-r="' + r + '"][data-c="' + c + '"]'); }
+  function isGiven(r, c) { return !!givens[key(r, c)]; }
+  function letterAt(r, c) {
+    if (isGiven(r, c)) return answerAt(r, c);
+    return entries[key(r, c)] || "";
+  }
+  function wordsThrough(r, c) {
+    var out = [];
+    WORDS.forEach(function (w, i) {
+      wordCells(w).forEach(function (cell) {
+        if (cell[0] === r && cell[1] === c) out.push(i);
+      });
+    });
+    return out;
+  }
+  function wordLabel(w) { return w.n + " " + w.dir; }
+
+  /* --- Build the grid, clues, word bank and keyboard once --- */
+  function buildGrid() {
+    gridEl.innerHTML = "";
+    for (var r = 0; r < SIZE; r++) {
+      for (var c = 0; c < SIZE; c++) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.dataset.r = r; b.dataset.c = c;
+        var ans = answerAt(r, c);
+        if (ans === null) {
+          b.className = "cell block";
+          b.tabIndex = -1;
+          b.setAttribute("aria-hidden", "true");
+        } else {
+          b.className = "cell";
+          var num = numbers[key(r, c)];
+          var through = wordsThrough(r, c);
+          var label = "Row " + (r + 1) + ", column " + (c + 1)
+            + (num ? ", number " + num : "")
+            + (through.length ? ", " + through.map(function (i) { return wordLabel(WORDS[i]); }).join(" and ") : "");
+          b.setAttribute("aria-label", label);
+          b.innerHTML = (num ? '<span class="num" aria-hidden="true">' + num + '</span>' : "")
+            + '<span class="let" aria-hidden="true"></span>';
+        }
+        gridEl.appendChild(b);
+      }
+    }
+  }
+  function buildClues() {
+    [["across", "clues-across"], ["down", "clues-down"]].forEach(function (pair) {
+      var dir = pair[0], ul = $(pair[1]);
+      ul.innerHTML = "";
+      WORDS.forEach(function (w, i) {
+        if (w.dir !== dir) return;
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "clue-" + i;
+        btn.innerHTML = "<b>" + w.n + "</b>" + w.clue
+          + ' <span class="clue-word">(' + w.word.length + ' letters)</span>';
+        btn.addEventListener("click", function () { selectWord(i, 0); focusCurrent(); });
+        li.appendChild(btn);
+        ul.appendChild(li);
+      });
+    });
+  }
+  function buildBank() {
+    var bank = $("word-bank");
+    bank.innerHTML = "";
+    WORDS.forEach(function (w) {
+      var s = document.createElement("span");
+      s.id = "bank-" + w.word;
+      s.textContent = w.word;
+      bank.appendChild(s);
+    });
+  }
+  function buildKeyboard() {
+    var kb = $("keyboard");
+    kb.innerHTML = "";
+    ["ABCDEFGHIJKLM", "NOPQRSTUVWXYZ"].forEach(function (row) {
+      var div = document.createElement("div");
+      div.className = "row";
+      row.split("").forEach(function (ch) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "key";
+        b.textContent = ch;
+        b.setAttribute("aria-label", "Letter " + ch);
+        b.addEventListener("click", function () { typeLetter(ch); });
+        div.appendChild(b);
+      });
+      kb.appendChild(div);
+    });
+    var div = document.createElement("div");
+    div.className = "row";
+    var back = document.createElement("button");
+    back.type = "button";
+    back.className = "key wide";
+    back.textContent = "⌫ Delete";
+    back.setAttribute("aria-label", "Delete letter");
+    back.addEventListener("click", function () { backspace(); });
+    div.appendChild(back);
+    kb.appendChild(div);
+  }
+
+  /* --- Rendering --- */
+  function render() {
+    for (var r = 0; r < SIZE; r++) {
+      for (var c = 0; c < SIZE; c++) {
+        var ans = answerAt(r, c);
+        if (ans === null) continue;
+        var el = cellEl(r, c);
+        var letEl = el.querySelector(".let");
+        letEl.textContent = letterAt(r, c);
+        el.classList.toggle("given", isGiven(r, c));
+        el.classList.toggle("correct", letterAt(r, c) !== "" && letterAt(r, c) === ans);
+        el.classList.remove("wrong");
+        el.classList.remove("in-word");
+        el.classList.remove("current");
+        el.classList.remove("word-done");
+      }
+    }
+    /* Highlight the current word, and the current square. */
+    var w = WORDS[current.word];
+    var cells = wordCells(w);
+    cells.forEach(function (cell, i) {
+      var el = cellEl(cell[0], cell[1]);
+      if (!el) return;
+      el.classList.add("in-word");
+      if (doneWords[w.word]) el.classList.add("word-done");
+      if (i === current.pos) el.classList.add("current");
+    });
+    /* Clue buttons: active + done states. */
+    WORDS.forEach(function (w2, i) {
+      var btn = $("clue-" + i);
+      if (!btn) return;
+      btn.classList.toggle("active", i === current.word);
+      btn.classList.toggle("done", !!doneWords[w2.word]);
+      var bank = $("bank-" + w2.word);
+      if (bank) bank.classList.toggle("used", !!doneWords[w2.word]);
+    });
+  }
+
+  /* --- Selection --- */
+  function selectWord(i, pos) {
+    current.word = i;
+    current.pos = Math.max(0, Math.min(WORDS[i].word.length - 1, pos || 0));
+    render();
+    var w = WORDS[i];
+    say("<b>" + w.n + " " + w.dir + "</b> — " + w.clue,
+      "Type the letters. " + w.word.length + " letters.");
+  }
+  function focusCurrent() {
+    var cell = wordCells(WORDS[current.word])[current.pos];
+    var el = cellEl(cell[0], cell[1]);
+    if (el) el.focus();
+  }
+  function advanceInWord() {
+    var w = WORDS[current.word], cells = wordCells(w);
+    var pos = current.pos;
+    for (var step = 1; step <= w.word.length; step++) {
+      var next = pos + step;
+      if (next >= w.word.length) { current.pos = w.word.length - 1; render(); return; }
+      var cell = cells[next];
+      if (!isGiven(cell[0], cell[1])) { current.pos = next; render(); return; }
+    }
+    render();
+  }
+
+  /* --- Typing --- */
+  function typeLetter(ch) {
+    var w = WORDS[current.word], cells = wordCells(w);
+    var cell = cells[current.pos];
+    if (isGiven(cell[0], cell[1])) { advanceInWord(); return; }
+    entries[key(cell[0], cell[1])] = ch;
+    render();
+    checkWordDone(w);
+    advanceInWord();
+    if (isComplete()) celebrate();
+  }
+  function backspace() {
+    var w = WORDS[current.word], cells = wordCells(w);
+    var cell = cells[current.pos];
+    if (entries[key(cell[0], cell[1])]) {
+      delete entries[key(cell[0], cell[1])];
+      render();
+      return;
+    }
+    /* Nothing in this square: step back and clear that one instead. */
+    for (var pos = current.pos - 1; pos >= 0; pos--) {
+      var prev = cells[pos];
+      if (isGiven(prev[0], prev[1])) continue;
+      current.pos = pos;
+      delete entries[key(prev[0], prev[1])];
+      render();
+      return;
+    }
+    render();
+  }
+  function checkWordDone(w) {
+    if (doneWords[w.word]) return;
+    var cells = wordCells(w);
+    for (var i = 0; i < cells.length; i++) {
+      if (letterAt(cells[i][0], cells[i][1]) !== answerAt(cells[i][0], cells[i][1])) return;
+    }
+    doneWords[w.word] = true;
+    var count = Object.keys(doneWords).length;
+    say("You finished <b>" + w.word + "</b>! — " + count + " of 12 words.",
+      count === 12 ? "That was the last one!" : "Keep going — " + (12 - count) + " more to find.");
+    render();
+  }
+  function isComplete() {
+    return WORDS.every(function (w) { return doneWords[w.word]; });
+  }
+  function celebrate() {
+    setTimeout(function () {
+      $("cheer").classList.add("go");
+      $("play-again").focus();
+    }, 600);
+  }
+
+  /* --- Check, reveal, reset --- */
+  function checkPuzzle() {
+    var wrong = [];
+    for (var r = 0; r < SIZE; r++) {
+      for (var c = 0; c < SIZE; c++) {
+        var ans = answerAt(r, c);
+        if (ans === null) continue;
+        var got = entries[key(r, c)];
+        if (got && got !== ans) wrong.push([r, c]);
+      }
+    }
+    wrong.forEach(function (cell) {
+      var el = cellEl(cell[0], cell[1]);
+      if (el) el.classList.add("wrong");
+    });
+    if (wrong.length === 0) {
+      var filled = 0, total = 0;
+      for (var r2 = 0; r2 < SIZE; r2++) {
+        for (var c2 = 0; c2 < SIZE; c2++) {
+          if (answerAt(r2, c2) === null) continue;
+          total++;
+          if (letterAt(r2, c2) !== "") filled++;
+        }
+      }
+      if (filled === total) { say("Every letter is right — well done!", "You solved the whole crossword."); celebrate(); }
+      else say("No wrong letters so far — lovely!", "Keep filling in the empty squares.");
+    } else {
+      say(wrong.length + (wrong.length === 1 ? " letter" : " letters") + " not quite right — have another go.",
+        "The red squares need a different letter. No rush, nothing is lost.");
+    }
+  }
+  function revealLetter() {
+    if (hintsLeft <= 0) return;
+    var options = [];
+    for (var r = 0; r < SIZE; r++) {
+      for (var c = 0; c < SIZE; c++) {
+        var ans = answerAt(r, c);
+        if (ans === null || isGiven(r, c)) continue;
+        if (letterAt(r, c) !== ans) options.push([r, c]);
+      }
+    }
+    if (options.length === 0) { say("Nothing left to reveal!", "Every letter is already right."); return; }
+    var pick = options[Math.floor(Math.random() * options.length)];
+    entries[key(pick[0], pick[1])] = answerAt(pick[0], pick[1]);
+    hintsLeft--;
+    var btn = $("reveal");
+    btn.textContent = hintsLeft === 0 ? "💡 Reveal a letter (none left)" : "💡 Reveal a letter (" + hintsLeft + " left)";
+    if (hintsLeft === 0) btn.disabled = true;
+    render();
+    WORDS.forEach(function (w) { checkWordDone(w); });
+    say("Here's a letter for you — <b>" + answerAt(pick[0], pick[1]) + "</b>.",
+      hintsLeft === 0 ? "That was the last reveal." : hintsLeft + (hintsLeft === 1 ? " reveal" : " reveals") + " left.");
+    if (isComplete()) celebrate();
+  }
+  function resetPuzzle() {
+    entries = {};
+    doneWords = {};
+    hintsLeft = 3;
+    givens = {};
+    if (level === "easy") {
+      WORDS.forEach(function (w) {
+        var first = wordCells(w)[0];
+        givens[key(first[0], first[1])] = true;
+      });
+    }
+    var btn = $("reveal");
+    btn.disabled = false;
+    btn.textContent = "💡 Reveal a letter (3 left)";
+    $("cheer").classList.remove("go");
+    current = { word: 0, pos: 0 };
+    /* On Easy the first square is a given letter, so start on the next one. */
+    var w = WORDS[0], cells = wordCells(w);
+    if (isGiven(cells[0][0], cells[0][1])) current.pos = 1;
+    render();
+    buildPrintSheet();
+    say("Tap a clue, then type the letters.",
+      level === "easy"
+        ? "Easy: the word bank is below, and the first letter of every word is given."
+        : "Harder: no word bank, no given letters — just you and the clues.");
+  }
+  function setLevel(lv) {
+    level = lv;
+    $("level-easy").setAttribute("aria-pressed", lv === "easy" ? "true" : "false");
+    $("level-hard").setAttribute("aria-pressed", lv === "hard" ? "true" : "false");
+    $("bank-section").style.display = lv === "easy" ? "" : "none";
+    resetPuzzle();
+  }
+
+  /* --- Print sheet --- */
+  function buildPrintSheet() {
+    var t = $("print-grid");
+    t.innerHTML = "";
+    for (var r = 0; r < SIZE; r++) {
+      var tr = document.createElement("tr");
+      for (var c = 0; c < SIZE; c++) {
+        var td = document.createElement("td");
+        if (answerAt(r, c) === null) {
+          td.className = "block";
+        } else {
+          var num = numbers[key(r, c)];
+          if (num) td.innerHTML = '<span class="num">' + num + '</span>';
+        }
+        tr.appendChild(td);
+      }
+      t.appendChild(tr);
+    }
+    [["across", "print-across"], ["down", "print-down"]].forEach(function (pair) {
+      var dir = pair[0], ol = $(pair[1]);
+      ol.innerHTML = "";
+      WORDS.forEach(function (w) {
+        if (w.dir !== dir) return;
+        var li = document.createElement("li");
+        li.textContent = w.n + ". " + w.clue + " (" + w.word.length + ")";
+        ol.appendChild(li);
+      });
+    });
+    var showBank = level === "easy";
+    $("print-bank-wrap").style.display = showBank ? "" : "none";
+    $("print-bank").textContent = WORDS.map(function (w) { return w.word; }).join("  ·  ");
+    $("print-bank-note").textContent = showBank
+      ? "The word bank is at the bottom of the page."
+      : "No word bank on the harder puzzle — just the clues.";
+  }
+
+  /* --- Grid interaction --- */
+  gridEl.addEventListener("click", function (e) {
+    var el = e.target.closest(".cell");
+    if (!el || el.classList.contains("block")) return;
+    var r = +el.dataset.r, c = +el.dataset.c;
+    var through = wordsThrough(r, c);
+    if (through.length === 0) return;
+    if (through.length === 1) {
+      var w = WORDS[through[0]];
+      var pos = wordCells(w).findIndex(function (cell) { return cell[0] === r && cell[1] === c; });
+      selectWord(through[0], pos);
+      return;
+    }
+    /* Crossing: tapping the square already selected turns the word around. */
+    var cur = WORDS[current.word];
+    var curCells = wordCells(cur);
+    var inCurrent = curCells.some(function (cell) { return cell[0] === r && cell[1] === c; });
+    if (inCurrent) {
+      var other = through.filter(function (i) { return i !== current.word; })[0];
+      var ow = WORDS[other];
+      var opos = wordCells(ow).findIndex(function (cell) { return cell[0] === r && cell[1] === c; });
+      selectWord(other, opos);
+    } else {
+      var first = WORDS[through[0]];
+      var fpos = wordCells(first).findIndex(function (cell) { return cell[0] === r && cell[1] === c; });
+      selectWord(through[0], fpos);
+    }
+  });
+
+  /* --- Physical keyboard --- */
+  document.addEventListener("keydown", function (e) {
+    if ($("cheer").classList.contains("go")) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "BUTTON" && e.target.classList && e.target.classList.contains("cell")) {
+      if (/^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); typeLetter(e.key.toUpperCase()); return; }
+      if (e.key === "Backspace") { e.preventDefault(); backspace(); return; }
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        var w = WORDS[current.word], cells = wordCells(w);
+        var dir = w.dir === "across" ? [0, 1] : [1, 0];
+        var step = (e.key === "ArrowRight" || e.key === "ArrowDown") ? 1 : -1;
+        var cell = cells[current.pos];
+        var nr = cell[0] + dir[0] * step, nc = cell[1] + dir[1] * step;
+        /* Arrow along the word moves within it; arrow across it turns the word around at a crossing. */
+        var along = (w.dir === "across" && (e.key === "ArrowRight" || e.key === "ArrowLeft"))
+          || (w.dir === "down" && (e.key === "ArrowDown" || e.key === "ArrowUp"));
+        if (along) {
+          var nextPos = current.pos + step;
+          if (nextPos >= 0 && nextPos < cells.length) { current.pos = nextPos; render(); focusCurrent(); }
+        } else {
+          var through = wordsThrough(cell[0], cell[1]);
+          if (through.length > 1) {
+            var other = through.filter(function (i) { return i !== current.word; })[0];
+            var ow = WORDS[other];
+            var opos = wordCells(ow).findIndex(function (cl) { return cl[0] === cell[0] && cl[1] === cell[1]; });
+            selectWord(other, opos); focusCurrent();
+          }
+        }
+        return;
+      }
+    }
+  });
+
+  /* --- Controls --- */
+  $("level-easy").addEventListener("click", function () { setLevel("easy"); });
+  $("level-hard").addEventListener("click", function () { setLevel("hard"); });
+  $("check").addEventListener("click", function () { checkPuzzle(); });
+  $("reveal").addEventListener("click", function () { revealLetter(); });
+  $("clear").addEventListener("click", function () { resetPuzzle(); });
+  $("print").addEventListener("click", function () { buildPrintSheet(); window.print(); });
+  $("play-again").addEventListener("click", function () { resetPuzzle(); });
+  $("cheer").addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { $("cheer").classList.remove("go"); }
+  });
+  window.addEventListener("beforeprint", function () { buildPrintSheet(); });
+
+  drawMascots();
+  buildGrid();
+  buildClues();
+  buildBank();
+  buildKeyboard();
+  resetPuzzle();
+})();
+</script>
+</body>
+</html>
