@@ -70,7 +70,8 @@
       "video": 18,
       "videoId": "tljGQNEy1i8",
       "publishAfter": "2026-12-12T08:00:00Z",
-      "done": false
+      "done": true,
+      "wiredAt": "2026-12-12T08:09:27Z"
     },
     {
       "game": "semitone_or_tone.html",
@@ -93,12 +94,12 @@
       "publishAfter": "2026-12-26T08:00:00Z",
       "done": false
     },
-  {
-   "game": "landmark_g.html",
-   "video": 22,
-   "videoId": "Ahazurj2CD0",
-   "publishAfter": "2026-12-30T15:00:00Z",
-   "done": false
-  }
+    {
+      "game": "landmark_g.html",
+      "video": 22,
+      "videoId": "Ahazurj2CD0",
+      "publishAfter": "2026-12-30T15:00:00Z",
+      "done": false
+    }
   ]
 }
