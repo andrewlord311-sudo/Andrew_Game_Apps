@@ -179,6 +179,14 @@
                 comingSoon: false
             },
             {
+                title: "Fill the Waltz Bar",
+                description: "Count 1, 2, 3 and fill the bar! A waltz bar has three beats: crotchets and minims have to add up to 3.",
+                emoji: "💃",
+                color: "#be185d", // Purple
+                file: "fill_the_waltz_bar.html",
+                comingSoon: false
+            },
+            {
                 title: "Beat Tapper",
                 description: "Feel the beat! Tap along with the drum, keep the beat going when it stops, and decide: steady or wobbly?",
                 emoji: "🥁",

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fill the Waltz Bar | Free music game for kids | Melody &amp; Barnaby</title>
+    <meta name="description" content="A free rhythm game for children: fill a waltz bar of three beats with crotchets and minims, and learn what 3/4 means.">
+    <link rel="canonical" href="https://melodyandbarnaby.com/music/fill_the_waltz_bar.html">
+    <meta property="og:title" content="Fill the Waltz Bar | Free music game for kids | Melody &amp; Barnaby">
+    <meta property="og:description" content="A free rhythm game for children: fill a waltz bar of three beats with crotchets and minims, and learn what 3/4 means.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://melodyandbarnaby.com/music/fill_the_waltz_bar.html">
+    <meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="tailwind.css">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle, #fef3c7 0%, #bae6fd 100%);
+            min-height: 100vh;
+        }
+        .kids-title { font-family: 'Fredoka One', cursive; }
+
+        .mascot-bounce { animation: idle-bounce 2s ease-in-out infinite alternate; }
+        @keyframes idle-bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+        .mascot-spin { animation: happy-spin 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1; }
+        @keyframes happy-spin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.3); } 100% { transform: rotate(360deg) scale(1); } }
+        .mascot-sad { animation: sad-shake 0.5s ease-in-out 1; }
+        @keyframes sad-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-10px) rotate(-5deg); } 40%, 80% { transform: translateX(10px) rotate(5deg); } }
+
+        .confetti { position: absolute; pointer-events: none; width: 12px; height: 12px; border-radius: 50%; animation: blow-up 1s ease-out forwards; }
+        @keyframes blow-up { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+
+        button { touch-action: manipulation; }
+
+        /* the beat circles, like the video: 1 2 3 4 (blue for the first bar, orange for the next) */
+        .beat-dot { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #94a3b8; display: flex; align-items: center; justify-content: center;
+            font-family: 'Fredoka One', cursive; font-size: 24px; box-shadow: 0 4px 0 rgba(0,0,0,.14); transition: transform .12s, background .12s, color .12s; }
+        .beat-dot.lit { color: #fff; transform: scale(1.15); }
+        .note-pop { animation: pop .25s ease-out 1; transform-box: fill-box; transform-origin: center; }
+        @keyframes pop { 0% { transform: scale(.2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .big-btn { font-family: 'Fredoka One', cursive; }
+    </style>
+</head>
+<body class="py-2 px-4 flex items-center justify-center">
+
+    <div id="game-card" class="max-w-xl w-full bg-white rounded-3xl shadow-2xl border-4 border-amber-400 p-3 relative overflow-hidden">
+
+        <!-- Scoreboard Header -->
+        <div class="flex justify-between items-center mb-2">
+            <div class="flex gap-2">
+                <span class="bg-yellow-100 text-yellow-800 px-3 py-1.5 rounded-full font-bold text-sm shadow-sm flex items-center gap-1">
+                    ⭐ Score: <span id="score">0</span>
+                </span>
+                <span class="bg-orange-100 text-orange-800 px-3 py-1.5 rounded-full font-bold text-sm shadow-sm flex items-center gap-1">
+                    🔥 Streak: <span id="streak">0</span>
+                </span>
+            </div>
+            <div class="flex items-center gap-1 text-2xl" id="hearts-container">❤️❤️❤️</div>
+        </div>
+
+        <h1 class="kids-title text-2xl text-amber-600 text-center mb-1">Fill the Waltz Bar</h1>
+
+        <!-- Difficulty Stages -->
+        <div class="grid grid-cols-3 gap-2 bg-amber-50 p-2 rounded-2xl mb-2 border border-amber-100">
+            <button id="btn-stage-1" onclick="setStage(1)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">☀️ 1: Count 1, 2, 3</button>
+            <button id="btn-stage-2" onclick="setStage(2)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🌴 2: Missing beat</button>
+            <button id="btn-stage-3" onclick="setStage(3)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🚀 3: Full, or not?</button>
+        </div>
+
+        <!-- Mascot Dialog -->
+        <div class="flex items-center gap-3 bg-sky-50 p-2 rounded-2xl border border-sky-100 mb-2">
+            <div id="mascot-avatar" class="mascot-bounce shrink-0 transition-transform"></div>
+            <div class="relative bg-white border border-sky-100 p-2 rounded-xl shadow-sm w-full">
+                <div class="absolute top-1/2 -left-2 w-4 h-4 -translate-y-1/2 rotate-45 bg-white border-l border-b border-sky-50"></div>
+                <p id="mascot-dialog" class="text-slate-700 font-bold text-sm leading-snug"></p>
+            </div>
+        </div>
+
+        <!-- Play area -->
+        <div class="relative bg-slate-50 rounded-2xl p-2 border-2 border-slate-200 mb-2 flex flex-col items-center">
+            <div id="prompt" class="kids-title text-xl text-amber-600 min-h-[28px] text-center">&nbsp;</div>
+            <div id="stave-holder" class="w-full"></div>
+            <div id="beat-dots" class="flex gap-3 my-1 min-h-[42px]"></div>
+            <div id="confetti-holder" class="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"></div>
+
+            <div id="overlay" class="absolute inset-0 bg-white/95 backdrop-blur-sm rounded-2xl flex flex-col justify-center items-center p-6 text-center hidden transition-opacity">
+                <div id="overlay-mascot" class="mb-3 mascot-bounce"></div>
+                <h3 id="overlay-title" class="kids-title text-3xl text-amber-600 mb-2">Stage Passed!</h3>
+                <p id="overlay-msg" class="text-slate-600 font-bold mb-4">Incredible job!</p>
+                <button id="overlay-btn" onclick="dismissOverlay()" class="bg-yellow-400 text-slate-800 font-extrabold px-8 py-3 rounded-full border-b-4 border-yellow-600 shadow-lg">Continue</button>
+            </div>
+        </div>
+
+        <div id="feedback" class="text-center text-base font-bold min-h-[24px] text-slate-700 mb-1">&nbsp;</div>
+
+        <!-- Stages 1 and 2: tap the beat numbers -->
+        <div id="num-area" class="grid grid-cols-3 gap-2 mb-1"></div>
+
+        <!-- Stage 3 answers -->
+        <div id="answers" class="grid gap-3 mb-1 hidden"></div>
+
+        <div class="flex justify-between items-center text-xs">
+            <button onclick="toggleHints()" class="bg-purple-100 text-purple-700 border-b-2 border-purple-300 font-bold px-4 py-2 rounded-xl hover:bg-purple-200">
+                💡 <span id="hint-btn-text">Turn Hints On</span>
+            </button>
+            <button onclick="resetGame()" class="bg-rose-100 text-rose-700 border-b-2 border-rose-300 font-bold px-4 py-2 rounded-xl hover:bg-rose-200">🔄 Reset Score</button>
+        </div>
+    </div>
+
+    <script src="mascots.js"></script>
+    <script src="auth.js"></script>
+    <script src="back-link.js"></script>
+    <script src="reward-system.js"></script>
+    <script>window.GP_TOTAL_STAGES = 3;</script>
+    <script src="hit-counter.js"></script>
+    <script src="game-progress.js"></script>
+    <script>
+        // ======================================================================== state
+        // Same pictures, colours and words as video 26 (the waltz beat): a bar in 3/4 holds three beats.
+        // A bar is a list of items: { d: 1 (crotchet) or 2 (minim), gap: true if this place is empty }
+        let currentStage = 1;
+        let score = 0, streak = 0, lives = 3;
+        let hintsEnabled = false, locked = false;
+        let bar = null, round = null, mround = null;
+        const $ = id => document.getElementById(id);
+        const WALTZ = '#be185d', PURPLE = '#7c3aed', COLOURS = [WALTZ, PURPLE, '#16a34a', '#ea580c'];
+        const pick = a => a[Math.floor(Math.random() * a.length)];
+
+        const SVG_MELODY = MASCOTS.html('melody', 'w-16 h-16 drop-shadow-md');
+        const AV_MELODY = MASCOTS.html('melody', 'w-12 h-12 drop-shadow-md');
+        const SVG_BARNABY = MASCOTS.html('barnaby', 'w-16 h-16 drop-shadow-md');
+        const AV_BARNABY = MASCOTS.html('barnaby', 'w-12 h-12 drop-shadow-md');
+
+        const DIALOG = {
+            1: "Count the waltz! Tap the numbers in order, 1, 2, 3, to fill the bar. In 3/4 time a bar holds three beats.",
+            2: "One place is empty! Count along the bar, 1, 2, 3, then tap the number of the empty place.",
+            3: "Is the bar full? Count the beats: a crotchet is 1, a minim is 2. A full waltz bar has 3!"
+        };
+
+        // ======================================================================== sound
+        let audioCtx = null;
+        function ac() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+        function playTone(freq, type = 'triangle', duration = 0.5) {
+            try {
+                const c = ac(), osc = c.createOscillator(), gain = c.createGain();
+                osc.type = type; osc.frequency.setValueAtTime(freq, c.currentTime);
+                gain.gain.setValueAtTime(0, c.currentTime);
+                gain.gain.linearRampToValueAtTime(0.3, c.currentTime + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.01, c.currentTime + duration);
+                osc.connect(gain); gain.connect(c.destination); osc.start(); osc.stop(c.currentTime + duration);
+            } catch (e) {}
+        }
+        function playSuccessArpeggio() {
+            try {
+                const c = ac(), now = c.currentTime;
+                [261.63, 329.63, 392.00, 523.25].forEach((freq, i) => {
+                    const osc = c.createOscillator(), gain = c.createGain();
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                    gain.gain.setValueAtTime(0.15, now + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.08 + 0.25);
+                    osc.connect(gain); gain.connect(c.destination); osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.25);
+                });
+            } catch (e) {}
+        }
+        function playFailBuzz() { playTone(110, 'sawtooth', 0.35); }
+        const COUNT_AUDIO = {};
+        function sayCount(n) {
+            if (n < 1 || n > 4) return;
+            try { if (!COUNT_AUDIO[n]) COUNT_AUDIO[n] = new Audio('audio/counts/c' + n + '.mp3'); const a = COUNT_AUDIO[n]; a.currentTime = 0; a.play().catch(() => {}); } catch (e) {}
+        }
+        // play a whole bar: a crotchet is one tick, a minim sounds for two ticks (beat 1 accented, like a waltz)
+        function playBar(items) {
+            let t = 0;
+            items.forEach(it => { const at = t; if (!it.gap) setTimeout(() => playTone(at === 0 ? 523 : 392, 'triangle', it.d * 0.35), at * 380); t += it.d; });
+        }
+
+        // ======================================================================== drawing: a stave with 3/4, bars, crotchets and minims
+        // bars: [{ items: [{d, gap}], colour }]; beats under the places are numbered 1, 2, 3
+        function barBeats(b) { return Math.max(3, b.items.reduce((s, it) => s + it.d, 0)); }
+        function staveSvg(bars, opts = {}) {
+            const W = 360, H = 120, top = 34, gap = 12, left = 10, right = 350, tsW = 34;
+            const start = left + tsW + 6, w = (right - start) / bars.length;
+            let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:150px" xmlns="http://www.w3.org/2000/svg">`;
+            for (let i = 0; i < 5; i++) s += `<line x1="${left}" x2="${right}" y1="${top + i * gap}" y2="${top + i * gap}" stroke="#334155" stroke-width="1.6"/>`;
+            s += `<line x1="${left}" x2="${left}" y1="${top}" y2="${top + 4 * gap}" stroke="#334155" stroke-width="2.4"/>`;
+            s += `<text x="${left + 17}" y="${top + 21}" text-anchor="middle" font-family="Fredoka One, sans-serif" font-size="28" fill="#1f2937">3</text>`;
+            s += `<text x="${left + 17}" y="${top + 45}" text-anchor="middle" font-family="Fredoka One, sans-serif" font-size="28" fill="#1f2937">4</text>`;
+            bars.forEach((b, bi) => {
+                const x0 = start + bi * w, col = b.colour || COLOURS[bi % COLOURS.length], nb = barBeats(b);
+                const bx = beat => x0 + w * (beat + 0.5) / nb;      // centre of a beat
+                let pos = 0;
+                b.items.forEach((it, ii) => {
+                    const cx = bx(pos), cy = top + 2 * gap;
+                    if (it.gap) {
+                        s += `<circle cx="${cx}" cy="${cy}" r="9" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>`;
+                    } else {
+                        const pop = (opts.pop && opts.pop.bar === bi && opts.pop.item === ii) ? ' note-pop' : '';
+                        const fill = it.d === 2 ? '#ffffff' : col;
+                        s += `<g class="${pop}"><ellipse cx="${cx}" cy="${cy}" rx="8" ry="6" transform="rotate(-18 ${cx} ${cy})" fill="${fill}" stroke="${col}" stroke-width="2.4"/>` +
+                             `<line x1="${cx - 7.4}" x2="${cx - 7.4}" y1="${cy + 1}" y2="${cy + 34}" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/></g>`;
+                        if (it.d === 2) s += `<line x1="${cx + 11}" x2="${bx(pos + 1) + 3}" y1="${cy}" y2="${cy}" stroke="${col}" stroke-width="2.4" stroke-dasharray="2 4" stroke-linecap="round"/>`;
+                    }
+                    pos += it.d;
+                });
+                if (opts.nums) {                                  // beat numbers under the places
+                    for (let j = 0; j < 3; j++) {
+                        const cx = bx(j), isNext = opts.next === j;
+                        if (isNext) s += `<circle cx="${cx}" cy="${top + 4 * gap + 17}" r="13" fill="#fde68a"/>`;
+                        s += `<text x="${cx}" y="${top + 4 * gap + 23}" text-anchor="middle" font-family="Fredoka One, sans-serif" font-size="18" fill="${isNext ? '#b45309' : (opts.numCol || col)}">${j + 1}</text>`;
+                    }
+                }
+                s += `<line x1="${x0 + w}" x2="${x0 + w}" y1="${top}" y2="${top + 4 * gap}" stroke="#1f2937" stroke-width="${bi === bars.length - 1 && opts.final ? 4 : 2.4}"/>`;
+                if (opts.labels) s += `<text x="${x0 + w / 2}" y="${top + 4 * gap + 20}" text-anchor="middle" font-family="Fredoka One, sans-serif" font-size="${bars.length > 3 ? 11 : 13}" fill="${col}">bar ${bi + 1}</text>`;
+            });
+            return s + '</svg>';
+        }
+        function drawDots(n, total, colour) {
+            const box = $('beat-dots'); box.innerHTML = '';
+            for (let i = 1; i <= total; i++) {
+                const d = document.createElement('div'); d.className = 'beat-dot' + (i <= n ? ' lit' : ''); d.innerText = i;
+                if (i <= n) d.style.background = colour;
+                box.appendChild(d);
+            }
+        }
+        function say(t, cls = 'text-slate-700') { const f = $('feedback'); f.className = 'text-center text-base font-bold min-h-[24px] mb-1 ' + cls; f.innerText = t; }
+        function avatarReact(cls) { const a = $('mascot-avatar'); a.className = cls + ' shrink-0'; setTimeout(() => a.className = 'mascot-bounce shrink-0', 600); }
+
+        function scoreUp() {
+            score += 10; streak++; $('score').innerText = score; $('streak').innerText = streak;
+            Tracking.logAnswer({ correct: true, stage: currentStage });
+            triggerConfetti(); playTone(660, 'triangle', 0.2);
+            avatarReact('mascot-spin'); RewardSystem.correct();
+        }
+        function missed() {
+            streak = 0; lives--; $('streak').innerText = streak; updateHearts();
+            Tracking.logAnswer({ correct: false, stage: currentStage });
+            playFailBuzz(); avatarReact('mascot-sad');
+            if (lives <= 0) setTimeout(triggerGameOver, 1400);
+        }
+
+        // ======================================================================== stage 1: count the waltz (tap 1, 2, 3 in order)
+        function buildNumButtons() {
+            const box = $('num-area'); box.innerHTML = '';
+            const grads = ['from-sky-400 to-sky-500', 'from-green-400 to-green-500', 'from-pink-400 to-pink-500'];
+            [1, 2, 3].forEach((n, i) => {
+                const b = document.createElement('button');
+                b.className = `big-btn bg-gradient-to-b ${grads[i]} text-white text-3xl py-3 rounded-2xl border-b-4 border-black/30 shadow-lg active:brightness-90`;
+                b.innerText = n; b.dataset.n = n; b.onclick = () => tapNumber(n); box.appendChild(b);
+            });
+        }
+        function newBar() {
+            locked = false;
+            bar = { have: pick([0, 0, 1]) };
+            $('prompt').innerHTML = 'Count the waltz: tap the numbers in order!';
+            say('');
+            renderBar();
+            if (hintsEnabled) $('mascot-dialog').innerText = `Next is ${bar.have + 1}. Tap ${bar.have + 1}!`;
+        }
+        function renderBar(popNote) {
+            const items = [0, 1, 2].map(i => ({ d: 1, gap: i >= bar.have }));
+            $('stave-holder').innerHTML = staveSvg([{ items, colour: WALTZ }], { pop: popNote === undefined ? null : { bar: 0, item: popNote }, final: true, nums: true, next: bar.have < 3 ? bar.have : null });
+            $('beat-dots').innerHTML = '';
+        }
+        function tapNumber(n) {
+            if (locked) return;
+            if (currentStage === 1) {
+                if (n === bar.have + 1) {
+                    bar.have++; renderBar(bar.have - 1);
+                    sayCount(bar.have); playTone(bar.have === 1 ? 520 : 400, 'triangle', 0.18);
+                    if (bar.have >= 3) {
+                        locked = true;
+                        say('⭐ The waltz bar is full: three beats! ⭐', 'text-green-600');
+                        $('mascot-dialog').innerText = 'ONE, two, three. A waltz bar has three beats.';
+                        setTimeout(scoreUp, 700); setTimeout(newBar, 2600);
+                    } else say(`${n}! Now tap ${bar.have + 1}.`, 'text-green-600');
+                } else {
+                    playTone(180, 'sine', 0.2);
+                    say(n <= bar.have ? `Beat ${n} is already in. Tap ${bar.have + 1} next.` : `Not yet! Count in order: tap ${bar.have + 1} next.`, 'text-amber-600');
+                }
+            } else if (currentStage === 2) answerMissing(n);
+        }
+
+        // ======================================================================== stage 2: which place is empty? (tap its number)
+        const MISSING = [
+            () => [{ d: 1, gap: 1 }, { d: 1 }, { d: 1 }],
+            () => [{ d: 1 }, { d: 1, gap: 1 }, { d: 1 }],
+            () => [{ d: 1 }, { d: 1 }, { d: 1, gap: 1 }],
+            () => [{ d: 2 }, { d: 1, gap: 1 }],                  // minim, then an empty beat 3
+            () => [{ d: 1, gap: 1 }, { d: 2 }]                   // an empty beat 1, then a minim
+        ];
+        const gapBeat = items => { let p = 0; for (const it of items) { if (it.gap) return p; p += it.d; } return 0; };
+        function newMissing() {
+            locked = false; say('');
+            let k; do { k = Math.floor(Math.random() * MISSING.length); } while (mround && k === mround.k);
+            const items = MISSING[k]();
+            mround = { k, items, g: gapBeat(items) };
+            $('prompt').innerHTML = 'One beat is missing! Which number?';
+            renderMissing(false);
+            $('beat-dots').innerHTML = '';
+            if (hintsEnabled) $('mascot-dialog').innerText = 'Count along: 1, 2, 3. A minim counts for 2 beats. Which place is empty?';
+        }
+        function renderMissing(revealed, popIt, showNext) {
+            const items = mround.items.map(it => ({ d: it.d, gap: revealed ? false : it.gap }));
+            const gi = mround.items.findIndex(it => it.gap);
+            $('stave-holder').innerHTML = staveSvg([{ items, colour: WALTZ }], { final: true, nums: hintsEnabled || revealed || showNext, next: showNext ? mround.g : null, pop: popIt ? { bar: 0, item: gi } : null });
+        }
+        function answerMissing(n) {
+            locked = true;
+            if (n === mround.g + 1) {
+                renderMissing(true, true); sayCount(n); playTone(520 + n * 30, 'triangle', 0.2);
+                say(`⭐ Yes! Beat ${n} was missing! ⭐`, 'text-green-600');
+                $('mascot-dialog').innerText = 'ONE, two, three: now every beat is there, and the bar is full!';
+                setTimeout(scoreUp, 500); setTimeout(newMissing, 2800);
+            } else {
+                renderMissing(false, false, true);
+                say(`Count again: 1, 2, 3. The empty place is beat ${mround.g + 1}.`, 'text-rose-500');
+                $('mascot-dialog').innerText = 'Count carefully, then try the next one!';
+                missed(); if (lives > 0) setTimeout(newMissing, 3600);
+            }
+        }
+
+        // ======================================================================== stage 3: full, too empty or too full? How many bars?
+        const FULLS = [   // items, total beats
+            [[1, 1], 2], [[1], 1], [[2], 2], [[1, 1, 1], 3], [[2, 1], 3], [[1, 2], 3], [[1, 1, 1, 1], 4], [[2, 2], 4], [[2, 1, 1], 4], [[1, 1, 1, 1, 1], 5]
+        ];
+        const mk = ds => ds.map(d => ({ d }));
+        function newRound() {
+            locked = false; say('');
+            const kind = Math.random() < 0.7 ? 'full' : 'count';
+            if (kind === 'full') {
+                let f; do { f = pick(FULLS); } while (round && round.kind === 'full' && round.f === f);
+                const total = f[1];
+                round = { kind, f, total, answer: total < 3 ? 'empty' : total === 3 ? 'full' : 'over' };
+                $('prompt').innerHTML = 'Is this waltz bar full?';
+                $('stave-holder').innerHTML = staveSvg([{ items: mk(f[0]), colour: WALTZ }], { final: true });
+                $('beat-dots').innerHTML = '';
+                setAnswers([['empty', 'Too empty', 'from-sky-400 to-sky-500'], ['full', 'Full!', 'from-green-400 to-green-500'], ['over', 'Too full', 'from-pink-400 to-pink-500']]);
+                if (hintsEnabled) $('mascot-dialog').innerText = 'Add it up: a crotchet is 1, a minim is 2. A full waltz bar has 3.';
+            } else {
+                let n; do { n = pick([2, 3, 4]); } while (round && round.kind === 'count' && round.n === n);
+                round = { kind, n, answer: String(n) };
+                $('prompt').innerHTML = 'How many bars?';
+                $('stave-holder').innerHTML = staveSvg(Array.from({ length: n }, (_, i) => ({ items: mk(i % 2 ? [2, 1] : [1, 1, 1]), colour: COLOURS[i % COLOURS.length] })), { final: true, labels: hintsEnabled });
+                $('beat-dots').innerHTML = '';
+                setAnswers([['2', '2', 'from-sky-400 to-sky-500'], ['3', '3', 'from-green-400 to-green-500'], ['4', '4', 'from-pink-400 to-pink-500']]);
+                if (hintsEnabled) $('mascot-dialog').innerText = 'Count the spaces between the bar lines.';
+            }
+        }
+        function setAnswers(list) {
+            const box = $('answers'); box.innerHTML = ''; box.className = 'grid gap-3 mb-1 grid-cols-3';
+            list.forEach(([key, label, grad]) => {
+                const b = document.createElement('button');
+                b.className = `big-btn bg-gradient-to-b ${grad} text-white text-lg py-3 rounded-2xl border-b-4 border-black/30 shadow-lg active:brightness-90`;
+                b.innerText = label; b.onclick = () => answer(key, b); b.dataset.key = key; box.appendChild(b);
+            });
+        }
+        function answer(key, btn) {
+            if (locked) return; locked = true;
+            if (key === round.answer) {
+                if (round.kind === 'full') {
+                    say(round.total === 3 ? '⭐ Yes! Three beats: the bar is full! ⭐' : round.total < 3 ? `⭐ Yes! Only ${round.total} beat${round.total > 1 ? 's' : ''}: too empty! ⭐` : `⭐ Yes! ${round.total} beats: too full! ⭐`, 'text-green-600');
+                    $('mascot-dialog').innerText = 'A full waltz bar has exactly three beats.';
+                    playBar(mk(round.f[0]));
+                } else {
+                    say(`⭐ Yes! ${round.n} bars! ⭐`, 'text-green-600');
+                    $('mascot-dialog').innerText = 'Each bar line ends a bar. Count the bars, not the lines!';
+                }
+                scoreUp(); setTimeout(newRound, 2400);
+            } else {
+                if (round.kind === 'full') {
+                    say(`Add it up: ${round.total} beat${round.total > 1 ? 's' : ''}. A full waltz bar has 3.`, 'text-rose-500');
+                    drawDots(Math.min(round.total, 5), Math.max(3, round.total), WALTZ);
+                } else {
+                    say(`Look again: there are ${round.n} bars.`, 'text-rose-500');
+                    $('stave-holder').innerHTML = staveSvg(Array.from({ length: round.n }, (_, i) => ({ items: mk(i % 2 ? [2, 1] : [1, 1, 1]), colour: COLOURS[i % COLOURS.length] })), { final: true, labels: true });
+                }
+                $('mascot-dialog').innerText = 'Count carefully, then try the next one!';
+                missed(); if (lives > 0) setTimeout(newRound, 3200);
+            }
+        }
+
+        // ======================================================================== stages
+        function setStage(n) {
+            currentStage = n; locked = false;
+            for (let i = 1; i <= 3; i++) {
+                $('btn-stage-' + i).className = 'py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200 ' +
+                    (i === n ? 'bg-amber-400 text-white border-b-2 border-amber-600 shadow' : 'bg-slate-100 text-slate-600 hover:bg-slate-200');
+            }
+            $('mascot-avatar').innerHTML = n >= 2 ? AV_BARNABY : AV_MELODY;
+            $('mascot-dialog').innerText = DIALOG[n];
+            $('num-area').classList.toggle('hidden', n === 3);
+            $('answers').classList.toggle('hidden', n !== 3);
+            resetStats();
+            $('hearts-container').style.visibility = n >= 2 ? 'visible' : 'hidden';
+            $('beat-dots').innerHTML = '';
+            if (n === 1) newBar(); else if (n === 2) newMissing(); else newRound();
+        }
+
+        // ======================================================================== common game furniture (same as the other nuggets)
+        if (typeof RewardSystem !== 'undefined') RewardSystem.onAnimalComplete(() => { triggerStageComplete(); });
+
+        function triggerConfetti() {
+            const holder = $('confetti-holder'), colors = ['#f43f5e', '#3b82f6', '#10b981', '#eab308', '#a855f7', '#ff7849'];
+            for (let i = 0; i < 40; i++) {
+                const p = document.createElement('div'); p.className = 'confetti';
+                const a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 120;
+                p.style.setProperty('--dx', `${Math.cos(a) * d}px`); p.style.setProperty('--dy', `${Math.sin(a) * d}px`);
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)]; p.style.left = '50%'; p.style.top = '50%';
+                holder.appendChild(p); setTimeout(() => p.remove(), 1000);
+            }
+        }
+        function updateHearts() {
+            const c = $('hearts-container'); c.innerHTML = '';
+            for (let i = 0; i < 3; i++) c.innerHTML += i < lives ? '❤️' : '🖤';
+        }
+        function triggerStageComplete() {
+            locked = true;
+            GameProgress.stageCleared(currentStage, 3);
+            playSuccessArpeggio();
+            $('overlay-mascot').innerHTML = SVG_MELODY;
+            $('overlay-title').innerText = '🌟 Sensational! 🌟';
+            const oMsg = $('overlay-msg'), oBtn = $('overlay-btn');
+            if (currentStage < 3) {
+                oMsg.innerText = `You completed Stage ${currentStage}! Ready for Stage ${currentStage + 1}?`;
+                oBtn.innerText = 'Go to Next Stage!';
+                oBtn.onclick = () => { dismissOverlay(); setStage(currentStage + 1); };
+            } else {
+                oMsg.innerText = 'Outstanding! You can count a waltz, find the missing beat, and tell when a bar of three beats is full!';
+                oBtn.innerText = 'Back to Arcade!';
+                oBtn.onclick = () => { dismissOverlay(); location.href = (window.ARCADE_URL || 'music_arcade.html'); };
+            }
+            $('overlay').classList.remove('hidden');
+        }
+        function triggerGameOver() {
+            locked = true;
+            $('overlay-mascot').innerHTML = SVG_BARNABY;
+            $('overlay-title').innerText = 'No More Hearts!';
+            $('overlay-msg').innerText = "Let's fill your hearts and try this stage again together!";
+            const oBtn = $('overlay-btn'); oBtn.innerText = 'Restart Stage';
+            oBtn.onclick = () => { dismissOverlay(); setStage(currentStage); };
+            $('overlay').classList.remove('hidden');
+        }
+        function dismissOverlay() { $('overlay').classList.add('hidden'); }
+        function resetStats() { streak = 0; lives = 3; $('streak').innerText = streak; updateHearts(); }
+        function resetGame() { score = 0; $('score').innerText = score; setStage(1); }
+        function toggleHints() {
+            hintsEnabled = !hintsEnabled;
+            $('hint-btn-text').innerText = hintsEnabled ? 'Turn Hints Off' : 'Turn Hints On';
+            if (currentStage === 1) newBar(); else if (currentStage === 2) newMissing(); else newRound();
+            $('mascot-dialog').innerText = hintsEnabled ? $('mascot-dialog').innerText : DIALOG[currentStage];
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (VIDEO_URL) { const a = document.createElement('a'); a.href = VIDEO_URL; a.target = '_blank'; a.rel = 'noopener'; a.className = 'block text-center text-xs font-bold text-orange-600 underline mt-2'; a.innerText = '▶ Watch the video: The Waltz Beat'; $('game-card').appendChild(a); }
+            buildNumButtons();
+            setStage(1);
+        });
+        // set to the video's address once it is published, and a "Watch the video" link appears
+        const VIDEO_URL = '';
+    </script>
+</body>
+</html>
