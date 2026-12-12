@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Rebuild sitemap.xml: the list of pages we want Google to find. Run by the release job, or by hand after adding a page:
     git add <new page> && python3 channel/build_sitemap.py
-A page is listed when it is in git, sits in one of the public places below, has no `noindex` tag, and is not a game still
-waiting for its video (channel/release-schedule.json). Drafts not yet in git are left out on purpose.
+A page is listed when it is in git, sits in one of the public places below, has no `noindex` tag, and, if it is a game, is in
+the public arcade (PUBLISHED in music/arcade-core.js, which the release job fills in when the video goes public) or in EXTRA.
+Games built but not yet released stay out, so Google only hears about what we have decided to show. Drafts not yet in git are left out on purpose.
 Dates: a page keeps its old date unless the file has changed and not been committed yet, so dates stay honest.
 """
 import fnmatch, json, re, subprocess
@@ -16,14 +17,16 @@ PUBLIC = ['index.html', 'arcade/index.html', 'print/index.html', 'privacy/index.
 SKIP = ['music/christmas/*_sheet.html', 'music/christmas/shorts/*']                     # sources for the print PDFs, and clips
 
 git = lambda *a: subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
-waiting = {'music/' + g['game'] for g in json.loads((ROOT / 'channel/release-schedule.json').read_text())['games'] if not g.get('done')}
+published = {'music/' + n for n in re.findall(r"'([a-z_0-9]+\.html)'", re.search(r"const PUBLISHED = \[[^\]]*\]", (ROOT / 'music/arcade-core.js').read_text()).group(0))}
+EXTRA = {'music/arcade.html', 'music/which_instrument.html'}      # public pages that are not numbered Nugget games
+GAME_DIR = re.compile(r'^music/[^/]+\.html$')
 edited = {l[3:].strip('"') for l in git('status', '--porcelain').splitlines()}
 out = ROOT / 'sitemap.xml'
 old = dict(re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', out.read_text())) if out.exists() else {}
 
 rows = []
 for f in git('ls-files', '*.html').splitlines():
-    if not any(fnmatch.fnmatch(f, p) for p in PUBLIC) or any(fnmatch.fnmatch(f, p) for p in SKIP) or f in waiting or not (ROOT / f).exists():
+    if not any(fnmatch.fnmatch(f, p) for p in PUBLIC) or any(fnmatch.fnmatch(f, p) for p in SKIP) or (GAME_DIR.match(f) and f not in published | EXTRA) or not (ROOT / f).exists():
         continue
     if re.search(r'<meta[^>]+name="robots"[^>]+noindex', (ROOT / f).read_text()):
         continue
