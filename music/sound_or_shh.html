@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound or Shh? | Free music rests game for kids | Melody &amp; Barnaby</title>
+    <meta name="description" content="A free music game for children: what is a rest? Spot the notes and the Shh rests, find the silent beat, and decide if a bar is full.">
+    <link rel="canonical" href="https://melodyandbarnaby.com/music/sound_or_shh.html">
+    <meta property="og:title" content="Sound or Shh? | Free music rests game for kids | Melody &amp; Barnaby">
+    <meta property="og:description" content="A free music game for children: what is a rest? Spot the notes and the Shh rests, find the silent beat, and decide if a bar is full.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://melodyandbarnaby.com/music/sound_or_shh.html">
+    <meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/noto-music.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="tailwind.css">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle, #ccfbf1 0%, #fef9c3 100%);
+            min-height: 100vh;
+        }
+        .kids-title { font-family: 'Fredoka One', cursive; }
+        .mascot-bounce { animation: idle-bounce 2s ease-in-out infinite alternate; }
+        @keyframes idle-bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+        .mascot-spin { animation: happy-spin 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1; }
+        @keyframes happy-spin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.3); } 100% { transform: rotate(360deg) scale(1); } }
+        .confetti { position: absolute; pointer-events: none; width: 12px; height: 12px; border-radius: 50%; animation: blow-up 1s ease-out forwards; }
+        @keyframes blow-up { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+        button { touch-action: manipulation; }
+
+        .white-key { box-shadow: inset 0 -8px 0 #e2e8f0, 0 4px 6px rgba(0,0,0,0.05); transition: background-color 0.15s; }
+        .white-key.found { background-color: #86efac !important; box-shadow: inset 0 -8px 0 #16a34a, 0 4px 6px rgba(0,0,0,0.05); }
+        .white-key.wrong-flash { background-color: #fca5a5 !important; }
+        .white-key.lit { background-color: #fde68a !important; box-shadow: inset 0 -8px 0 #f59e0b, 0 0 0 3px #f59e0b; }
+        .black-key { box-shadow: inset 0 -6px 0 #000000, 0 3px 5px rgba(0,0,0,0.3); }
+        .key-badge { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 2px 6px; border-radius: 9999px; background: #0d9488; color: #fff;
+            font-family: 'Fredoka One', cursive; font-size: 0.7rem; line-height: 1.1rem; text-align: center; border: 2px solid #fff; box-shadow: 0 2px 0 rgba(0,0,0,.2); pointer-events: none; white-space: nowrap; }
+    </style>
+</head>
+<body class="py-2 px-4 flex items-center justify-center">
+
+    <div id="game-card" class="max-w-xl w-full bg-white rounded-3xl shadow-2xl border-4 border-teal-400 p-4 relative overflow-hidden">
+
+        <div class="flex justify-between items-center mb-2">
+            <div class="flex gap-2">
+                <span class="bg-yellow-100 text-yellow-800 px-3 py-1.5 rounded-full font-bold text-sm shadow-sm flex items-center gap-1">
+                    ⭐ Score: <span id="score">0</span>
+                </span>
+                <span class="bg-orange-100 text-orange-800 px-3 py-1.5 rounded-full font-bold text-sm shadow-sm flex items-center gap-1">
+                    🔥 Streak: <span id="streak">0</span>
+                </span>
+            </div>
+            <div class="flex items-center gap-1 text-2xl" id="hearts-container">❤️❤️❤️</div>
+        </div>
+
+        <h1 class="kids-title text-3xl text-teal-600 text-center mb-1">Sound or Shh?</h1>
+        <p class="text-slate-500 text-center text-sm font-semibold mb-2">A rest is a Shh… but we still count it! Spot the rests and count the beats.</p>
+
+        <div class="grid grid-cols-3 gap-2 bg-teal-50 p-2 rounded-2xl mb-2 border border-teal-100">
+            <button id="btn-stage-1" onclick="setStage(1)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">👆 Stage 1: Sound or Shh?</button>
+            <button id="btn-stage-2" onclick="setStage(2)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🎼 Stage 2: Which beat?</button>
+            <button id="btn-stage-3" onclick="setStage(3)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🌟 Stage 3: Is the bar full?</button>
+        </div>
+
+        <div class="flex items-center gap-3 bg-teal-50 p-2 rounded-2xl border border-teal-100 mb-2">
+            <div id="mascot-avatar" class="mascot-bounce shrink-0"></div>
+            <div class="relative bg-white border border-teal-100 p-2 rounded-xl shadow-sm w-full">
+                <div class="absolute top-1/2 -left-2 w-4 h-4 -translate-y-1/2 rotate-45 bg-white border-l border-b border-teal-50"></div>
+                <p id="mascot-dialog" class="text-slate-700 font-bold text-sm leading-snug">Hi, I'm Melody! Let's find the Shh!</p>
+            </div>
+        </div>
+
+        <div class="relative bg-slate-50 rounded-2xl p-2 border-2 border-slate-200 mb-2 flex justify-center items-center">
+            <canvas id="canvas" width="320" height="214" class="max-h-52 w-auto rounded-xl bg-white shadow-inner cursor-pointer"></canvas>
+            <div id="confetti-holder" class="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"></div>
+            <div id="overlay" class="absolute inset-0 bg-white/95 backdrop-blur-sm rounded-2xl flex flex-col justify-center items-center p-6 text-center hidden transition-opacity duration-300 z-50">
+                <div id="overlay-mascot" class="mb-3 mascot-bounce"></div>
+                <h3 id="overlay-title" class="kids-title text-3xl text-teal-600 mb-2">Stage Passed!</h3>
+                <p id="overlay-msg" class="text-slate-600 font-bold mb-4">Incredible job!</p>
+                <button id="overlay-btn" onclick="dismissOverlay()" class="bg-yellow-400 text-slate-800 font-extrabold px-8 py-3 rounded-full border-b-4 border-yellow-600 hover:brightness-105 active:scale-95 transition-all text-lg">Next Challenge!</button>
+            </div>
+        </div>
+
+        <div id="question-text" class="text-center text-lg font-black text-slate-800 mb-1">&nbsp;</div>
+
+
+        <div class="flex flex-wrap justify-center gap-3 mb-2" id="answer-buttons"></div>
+
+        <div id="feedback" class="text-center text-base font-bold min-h-[24px] text-slate-700 mb-2">&nbsp;</div>
+
+        <div class="flex justify-between items-center text-xs">
+            <button onclick="toggleHints()" class="bg-purple-100 text-purple-700 border-b-2 border-purple-300 font-bold px-4 py-2 rounded-xl hover:bg-purple-200">
+                💡 <span id="hint-btn-text">Turn Hints On</span>
+            </button>
+            <button onclick="resetGame()" class="bg-rose-100 text-rose-700 border-b-2 border-rose-300 font-bold px-4 py-2 rounded-xl hover:bg-rose-200">
+                🔄 Reset Score
+            </button>
+        </div>
+
+    </div>
+    <script src="mascots.js"></script>
+    <script src="auth.js"></script>
+    <script src="back-link.js"></script>
+    <script src="reward-system.js"></script>
+    <script src="hit-counter.js"></script>
+    <script src="game-progress.js"></script>
+    <script>
+        const $ = id => document.getElementById(id);
+        const canvas = $('canvas'), ctx = canvas.getContext('2d');
+
+        let currentStage = 1, score = 0, streak = 0, lives = 3;
+        let hintsEnabled = false, controlLock = false, roundTimer = null;
+        let round = null;              // the current question
+        let lastKey = null;
+        let playing = false, playTimers = [];
+
+        // ---- the one-bar stave ------------------------------------------
+        // A bar of four crotchet beats: each beat is a note ('N', it makes a sound) or a rest ('R', a Shh).
+        const GAP = 12, TOP = 64, BOT = TOP + 4 * GAP, MID = TOP + 2 * GAP;
+        const SLOT_X = [128, 174, 220, 266], ONE_X = 190, BAR_END = 296, BEAT_SEC = 0.66;
+
+        function line(x1, y, x2, w = 2.5, col = '#334155') { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); }
+        function drawNoteSym(x, col) {
+            ctx.save(); ctx.translate(x, MID); ctx.rotate(-0.25); ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, 11, 7.5, 0, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x - 10, MID); ctx.lineTo(x - 10, MID + 40); ctx.stroke();
+        }
+        function drawRestSym(x, col) {
+            ctx.fillStyle = col; ctx.font = `${GAP * 4}px "Noto Music", serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+            ctx.fillText('\u{1D13D}', x, BOT);
+        }
+        // syms: array of 'N'/'R' (at most 4). opts: single (one big symbol, no clef or time), numbers, hi (the beat lighting up as it plays)
+        function drawBar(syms, opts = {}) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const xs = opts.single ? [ONE_X] : SLOT_X;
+            if (opts.hi != null && opts.hi >= 0) { ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.roundRect(xs[opts.hi] - 22, TOP - 26, 44, BOT - TOP + 76, 10); ctx.fill(); }
+            const x0 = 18, x1 = opts.single ? 316 : BAR_END;
+            for (let i = 0; i < 5; i++) line(x0, TOP + i * GAP, x1);
+            line(x0, TOP, x0, BOT); line(x1, TOP, x1, BOT, opts.single ? 2.5 : 4);
+            ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.fillStyle = '#1e293b';
+            if (!opts.single) {
+                ctx.font = `${GAP * 4}px "Noto Music", serif`; ctx.fillText('\u{1D11E}', x0 + 6, BOT);
+                ctx.font = 'bold 30px Quicksand, sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('4', 84, MID - 2); ctx.fillText('4', 84, BOT - 2);
+            }
+            syms.forEach((s, i) => {
+                const x = xs[i]; const lit = opts.hi === i;
+                if (s === 'N') drawNoteSym(x, lit ? '#0d9488' : '#2563eb'); else drawRestSym(x, lit ? '#be185d' : '#7c3aed');
+                if (opts.numbers) { ctx.fillStyle = lit ? '#b45309' : '#475569'; ctx.font = 'bold 22px Fredoka One, Quicksand, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), x, BOT + 46); }
+                if (hintsEnabled) {
+                    ctx.textAlign = 'center'; ctx.font = 'bold 14px Quicksand, sans-serif';
+                    if (s === 'R') { ctx.fillStyle = '#7c3aed'; ctx.fillText(opts.single ? '😴 Zzz… Shh!' : 'Shh', x, BOT + (opts.numbers ? 66 : 50)); }
+                    else if (opts.single) { ctx.fillStyle = '#2563eb'; ctx.fillText('🔊 a sound!', x, BOT + 50); }
+                }
+            });
+        }
+
+        // ---- sounds ----------------------------------------------------
+        let audioCtx = null;
+        function getAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
+        function playTone(freq, type = 'triangle', dur = 0.6, vol = 0.3, when = 0) {
+            try { const a = getAudio(), t = a.currentTime + when, o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(freq, t);
+                g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.04); g.gain.exponentialRampToValueAtTime(0.01, t + dur);
+                o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur); } catch (e) {}
+        }
+        const tick = (when = 0) => playTone(1500, 'square', 0.05, 0.05, when);       // the quiet beat tick: it keeps going on a rest
+        function playSuccessArpeggio() {
+            try { const a = getAudio(), now = a.currentTime;
+                [261.63, 329.63, 392.00, 523.25].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f, now + i * 0.08);
+                    g.gain.setValueAtTime(0.15, now + i * 0.08); g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.08 + 0.25); o.connect(g); g.connect(a.destination); o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.25); });
+            } catch (e) {}
+        }
+        const playFailBuzz = () => playTone(110, 'sawtooth', 0.35);
+        // play the bar: a tick on every beat, and a note only where there is a note. A rest is silent, but the beat goes on.
+        function playBar(syms, opts) {
+            stopBar(); playing = true;
+            syms.forEach((s, i) => {
+                playTimers.push(setTimeout(() => { drawBar(syms, Object.assign({}, opts, { hi: i })); tick(); if (s === 'N') playTone(261.63, 'triangle', 0.5, 0.3); }, i * BEAT_SEC * 1000));
+            });
+            playTimers.push(setTimeout(() => { playing = false; drawBar(syms, opts); }, syms.length * BEAT_SEC * 1000));
+        }
+        function stopBar() { playTimers.forEach(clearTimeout); playTimers = []; playing = false; }
+
+        const SVG_MELODY = MASCOTS.html('melody', 'w-16 h-16 drop-shadow-md');
+
+        // ---- the questions ---------------------------------------------
+        // Stage 1: one symbol: is it a Sound (a note) or a Shh (a rest)?
+        // Stage 2: a bar with one rest in it: which beat is the Shh? (Listen to hear that the beat still goes on.)
+        // Stage 3: a bar: is it full (four beats, rests count!), or is a beat missing?
+        const FULL = ['NNNN', 'NRNN', 'NNRN', 'NNNR', 'RNNN', 'NRNR', 'RNRN', 'NNRR', 'RNNR'];
+        const NOT_FULL = ['NNN', 'NRN', 'NNR', 'RNN', 'NRR', 'NN', 'NR', 'RN'];
+        const shuffle = arr => { const x = arr.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+        // Two-answer stages use a shuffled bag: every 8 rounds hold 4 of each kind, never more than 2 of a kind in a row.
+        let kindBag = [], lastKinds = [], bagFull = [], bagNot = [], bagPos = [];
+        function nextKind() { // true = the "A" answer (rest in stage 1, full bar in stage 3)
+            if (!kindBag.length) {
+                let tries = 0, bag;
+                do { bag = shuffle([true, true, true, true, false, false, false, false]); tries++; }
+                while (tries < 200 && lastKinds.concat(bag).some((v, i, c) => i >= 2 && v === c[i - 1] && v === c[i - 2]));
+                kindBag = bag;
+            }
+            const k = kindBag.shift(); lastKinds = lastKinds.concat(k).slice(-2); return k;
+        }
+        function nextFrom(bag, source) { if (!bag.length) bag.push(...shuffle(source)); return bag.shift(); }
+
+        function setStage(n) {
+            currentStage = n; stopBar();
+            for (let i = 1; i <= 3; i++) $(`btn-stage-${i}`).className = 'py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200 ' + (i === n ? 'bg-teal-400 text-white border-b-2 border-teal-600 shadow' : 'bg-slate-100 text-slate-600 hover:bg-slate-200');
+            kindBag = []; lastKinds = []; bagFull = []; bagNot = []; bagPos = [];
+            resetStats(); newRound();
+        }
+
+        if (typeof RewardSystem !== 'undefined') RewardSystem.onAnimalComplete(() => { triggerStageComplete(); });
+
+        function mkBtn(text, cls, w, fn) {
+            const b = document.createElement('button'); b.innerHTML = text;
+            b.className = `bg-gradient-to-b ${cls} text-white font-black text-2xl ${w} h-14 rounded-2xl border-b-4 active:translate-y-0.5 active:border-b-2 transition-all shadow-md`;
+            b.onclick = fn; $('answer-buttons').appendChild(b); return b;
+        }
+        const GREEN = 'from-green-500 to-green-600 border-green-800', ROSE = 'from-rose-500 to-rose-600 border-rose-800', PURPLE = 'from-purple-500 to-purple-600 border-purple-800', BLUE = 'from-blue-500 to-blue-600 border-blue-800', TEAL = 'from-teal-400 to-teal-600 border-teal-800';
+
+        function newRound() {
+            clearTimeout(roundTimer); stopBar(); controlLock = false;
+            $('answer-buttons').innerHTML = '';
+            const fb = $('feedback'); fb.className = 'text-center text-base font-bold min-h-[24px] text-slate-700 mb-2'; fb.innerHTML = '&nbsp;';
+            if (currentStage === 1) {
+                const isRest = nextKind();
+                round = { syms: [isRest ? 'R' : 'N'], isRest };
+                lastKey = null; drawBar(round.syms, { single: true });
+                $('question-text').innerText = 'Is it a Sound or a Shh?';
+                $('mascot-dialog').innerText = 'A note makes a sound. A rest is a Shh. Which one is this?';
+                mkBtn('🔊 Sound', BLUE, 'w-36 text-xl', () => answerSound(false));
+                mkBtn('🤫 Shh', PURPLE, 'w-36 text-xl', () => answerSound(true));
+            } else if (currentStage === 2) {
+                let p, tries = 0; do { p = nextFrom(bagPos, [0, 1, 2, 3, 0, 1, 2, 3]); } while (++tries < 8 && String(p) === lastKey);
+                lastKey = String(p);
+                const syms = ['N', 'N', 'N', 'N']; syms[p] = 'R';
+                round = { syms, rest: p };
+                drawBar(syms, { numbers: true });
+                $('question-text').innerText = 'Which beat is the Shh?';
+                $('mascot-dialog').innerText = 'Count the beats: 1, 2, 3, 4. Which beat is a rest? Press Listen to hear it!';
+                [1, 2, 3, 4].forEach(n => mkBtn(n, TEAL, 'w-14', () => answerBeat(n - 1)));
+                mkBtn('🔊 Listen', 'from-amber-400 to-amber-500 border-amber-700', 'w-28 text-lg', () => playBar(round.syms, { numbers: true }));
+            } else {
+                const isFull = nextKind();
+                let pat, tries = 0;
+                do { pat = isFull ? nextFrom(bagFull, FULL) : nextFrom(bagNot, NOT_FULL); } while (++tries < 8 && pat === lastKey);
+                lastKey = pat; round = { syms: pat.split(''), full: isFull };
+                drawBar(round.syms, {});
+                $('question-text').innerText = 'Is this bar full?';
+                $('mascot-dialog').innerText = 'A bar here has 4 beats. Count every beat, even the Shh ones. Is it full?';
+                mkBtn('Yes', GREEN, 'w-28', () => answerFull(true));
+                mkBtn('No', ROSE, 'w-28', () => answerFull(false));
+            }
+        }
+
+        function answerSound(saidRest) {
+            if (controlLock) return;
+            if (saidRest === round.isRest) {
+                if (round.isRest) right('Yes! A rest is a Shh… but we still count it!');
+                else { playTone(261.63, 'triangle', 0.6); right('Yes! A note makes a sound!'); }
+            } else wrong(round.isRest ? 'That is a rest, a Shh. No sound, but we still count it!' : 'That is a note. It makes a sound!');
+        }
+        function answerBeat(i) {
+            if (controlLock) return;
+            if (i === round.rest) right(`Yes! Beat ${i + 1} is the Shh. No sound, but we still count it!`, true);
+            else wrong(`Beat ${i + 1} is a note, and it makes a sound. Look for the squiggle: that is the Shh!`);
+        }
+        function answerFull(v) {
+            if (controlLock) return;
+            const n = round.syms.length, rests = round.syms.filter(s => s === 'R').length;
+            if (v === round.full) {
+                if (round.full) right(rests ? 'Yes! The rest counts as a beat, so the bar is full!' : 'Yes! 4 beats. The bar is full!', true);
+                else right(`Right! Only ${n} ${n === 1 ? 'beat' : 'beats'}. A beat is missing.`, true);
+            } else wrong(round.full ? 'It is full! Count every beat, even the rest: 1, 2, 3, 4.' : `Count again: ${n} beats. It needs 4, so a beat is missing.`);
+        }
+
+        function right(msg, play) {
+            score += 10; streak++;
+            Tracking.logAnswer({ correct: true, stage: currentStage });
+            RewardSystem.correct();
+            $('score').innerText = score; $('streak').innerText = streak;
+            const fb = $('feedback'); fb.className = 'text-center text-base font-bold min-h-[24px] text-green-600 mb-2'; fb.innerText = `⭐ ${msg} ⭐`;
+            $('mascot-dialog').innerText = msg;
+            triggerConfetti();
+            const av = $('mascot-avatar'); av.className = 'mascot-spin shrink-0'; setTimeout(() => { av.className = 'mascot-bounce shrink-0'; }, 600);
+            controlLock = true;
+            if (play) playBar(round.syms, { numbers: currentStage === 2 });
+            roundTimer = setTimeout(newRound, play ? 3400 : 2000);
+        }
+        function wrong(msg) {
+            streak = 0; lives--;
+            Tracking.logAnswer({ correct: false, stage: currentStage });
+            $('streak').innerText = streak; updateHearts();
+            const fb = $('feedback'); fb.className = 'text-center text-base font-bold min-h-[24px] text-rose-500 mb-2'; fb.innerText = 'Not quite!';
+            $('mascot-dialog').innerText = msg;
+            playFailBuzz();
+            if (lives <= 0) { controlLock = true; setTimeout(triggerGameOver, 900); }
+        }
+
+        function triggerConfetti() {
+            const holder = $('confetti-holder'), colors = ['#f43f5e', '#3b82f6', '#10b981', '#eab308', '#a855f7', '#ff7849'];
+            for (let i = 0; i < 40; i++) {
+                const p = document.createElement('div'); p.className = 'confetti';
+                const a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 120;
+                p.style.setProperty('--dx', `${Math.cos(a) * d}px`); p.style.setProperty('--dy', `${Math.sin(a) * d}px`);
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)]; p.style.left = '50%'; p.style.top = '50%';
+                holder.appendChild(p); setTimeout(() => p.remove(), 1000);
+            }
+        }
+        function updateHearts() { let h = ''; for (let i = 0; i < 3; i++) h += i < lives ? '❤️' : '🖤'; $('hearts-container').innerHTML = h; }
+
+        function triggerStageComplete() {
+            GameProgress.stageCleared(currentStage);
+            playSuccessArpeggio();
+            $('overlay-mascot').innerHTML = SVG_MELODY;
+            $('overlay-title').innerText = '🌟 Sensational! 🌟';
+            const m = $('overlay-msg'), b = $('overlay-btn');
+            if (currentStage < 3) { m.innerText = `You completed Stage ${currentStage}! Ready for Stage ${currentStage + 1}?`; b.innerText = 'Go to Next Stage!'; b.onclick = () => { dismissOverlay(); setStage(currentStage + 1); }; }
+            else { m.innerText = 'Incredible! You know that a rest is a Shh, and that we still count it!'; b.innerText = 'Back to Arcade!'; b.onclick = () => { dismissOverlay(); location.href = (window.ARCADE_URL || 'music_arcade.html'); }; }
+            $('overlay').classList.remove('hidden');
+        }
+        function triggerGameOver() {
+            $('overlay-mascot').innerHTML = SVG_MELODY;
+            $('overlay-title').innerText = 'No More Hearts!';
+            $('overlay-msg').innerText = "Let's look at the rests again and try this stage once more!";
+            const b = $('overlay-btn'); b.innerText = 'Restart Stage'; b.onclick = () => { dismissOverlay(); resetStats(); newRound(); };
+            $('overlay').classList.remove('hidden');
+        }
+        function dismissOverlay() { $('overlay').classList.add('hidden'); controlLock = false; }
+        function resetStats() { streak = 0; lives = 3; $('streak').innerText = streak; updateHearts(); }
+        function resetGame() { score = 0; $('score').innerText = score; setStage(1); }
+        function toggleHints() {
+            hintsEnabled = !hintsEnabled; $('hint-btn-text').innerText = hintsEnabled ? 'Turn Hints Off' : 'Turn Hints On';
+            if (round && !playing) drawBar(round.syms, currentStage === 1 ? { single: true } : currentStage === 2 ? { numbers: true } : {});
+        }
+
+        const VIDEO_URL = '';
+        document.addEventListener('DOMContentLoaded', async () => {
+            $('mascot-avatar').innerHTML = SVG_MELODY;
+            if (VIDEO_URL) { const a = document.createElement('a'); a.href = VIDEO_URL; a.target = '_blank'; a.rel = 'noopener'; a.className = 'block text-center text-xs font-bold text-orange-600 underline mt-2'; a.innerText = '▶ Watch the video: The Squiggle That Says Shh!'; $('game-card').appendChild(a); }
+            try { const f = new FontFace('Noto Music', 'url(fonts/noto-music.woff2)'); document.fonts.add(f); await f.load(); } catch (e) { console.warn('Noto Music failed to load'); }
+            setStage(1);
+        });
+    </script>
+</body>
+</html>

@@ -155,6 +155,14 @@
                 comingSoon: false
             },
             {
+                title: "Sound or Shh?",
+                description: "A rest is a Shh, but we still count it! Spot the notes and the rests, find the silent beat, and decide if the bar is full.",
+                emoji: "🤫",
+                color: "#7c3aed", // Purple, like the rest
+                file: "sound_or_shh.html",
+                comingSoon: false
+            },
+            {
                 title: "Note Ladder: Climb the Ladder",
                 description: "Every C has the same name! Tap all the Cs on the keys, spot them on the stave, and count them up the piano.",
                 emoji: "🪜",
