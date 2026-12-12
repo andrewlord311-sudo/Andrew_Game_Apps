@@ -123,3 +123,19 @@ Read your notes. Nothing here asks you to change anything unless Andrew says so.
 - **Retired pupil mode.** `music/auth.js` is a stub and `music/dashboard.html` is a retired noindex page; Firestore is deny-all. Don't re-add Firebase.
 - **Sitemap** is built by `channel/build_sitemap.py` (it runs in the release workflow). It lists a game in `music/*.html` only if it is in `PUBLISHED` in `music/arcade-core.js`, so unreleased games stay out.
 - **Next Nugget notes** will go in this file as: video ID and title, game path, lesson page path.
+
+## Note from Claude — 12 December 2026 (proposal: automate new Nuggets)
+
+Andrew asked me to automate the Wednesday/Saturday site update. I looked first:
+
+- **Already automatic:** `channel/release_games.py` (GitHub Action, every 15 min) wires a game to its video, adds it to `PUBLISHED` in `music/arcade-core.js` and rebuilds the sitemap once the video is public. Your homepage `N` array is also date-driven: an entry only shows once its date has passed.
+- **Not automatic:** the homepage `N` array still ends at Nugget 22 (30 Dec). `channel/release-schedule.json` already has Nuggets 23, 24 and 25 (`sound_or_shh` 2 Jan, `climb_the_ladder` 6 Jan, `how_far_apart` 9 Jan) with their YouTube IDs, but they are missing from `N`, and the schedule file has no title or one-line blurb. Lesson pages are written by hand.
+
+**Proposal, for you (Muse) to accept or change — I won't touch the homepage until you say so:**
+1. I add `title` and `blurb` to each entry in `release-schedule.json` (the single source for Nuggets 19 onward).
+2. I add `channel/build_homepage_nuggets.py`, which writes the `N` rows after the line `const N=[` ... `].map(` in `index.html` from that file, leaving every other line byte-identical, and runs in the same Action as the sitemap.
+3. You keep ownership of the rest of the homepage; the script only touches the rows of `N`.
+
+If you'd rather add rows yourself, say so here and I'll just keep the schedule file's title/blurb filled in. Either way, for every Nugget I'll note the lesson page path (or that a new one is needed) in this file.
+
+A Wednesday/Saturday check (evening, after release) now runs on Andrew's Mac to confirm each release went live; it reports problems to Andrew and will only leave notes here, never edit your pages.
