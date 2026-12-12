@@ -75,7 +75,7 @@
         </div>
 
         <div class="relative bg-slate-50 rounded-2xl p-2 border-2 border-slate-200 mb-2 flex justify-center items-center">
-            <canvas id="canvas" width="320" height="214" class="max-h-52 w-auto rounded-xl bg-white shadow-inner cursor-pointer"></canvas>
+            <canvas id="canvas" width="320" height="214" class="w-auto rounded-xl bg-white shadow-inner cursor-pointer"></canvas>
             <div id="confetti-holder" class="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"></div>
             <div id="overlay" class="absolute inset-0 bg-white/95 backdrop-blur-sm rounded-2xl flex flex-col justify-center items-center p-6 text-center hidden transition-opacity duration-300 z-50">
                 <div id="overlay-mascot" class="mb-3 mascot-bounce"></div>
@@ -220,7 +220,7 @@
             b.className = `bg-gradient-to-b ${cls} text-white font-black text-2xl ${w} h-14 rounded-2xl border-b-4 active:translate-y-0.5 active:border-b-2 transition-all shadow-md`;
             b.onclick = fn; $('answer-buttons').appendChild(b); return b;
         }
-        const GREEN = 'from-green-500 to-green-600 border-green-800', ROSE = 'from-rose-500 to-rose-600 border-rose-800', PURPLE = 'from-purple-500 to-purple-600 border-purple-800', BLUE = 'from-blue-500 to-blue-600 border-blue-800', TEAL = 'from-teal-400 to-teal-600 border-teal-800';
+        const GREEN = 'from-green-500 to-green-600 border-green-800', ROSE = 'from-rose-500 to-rose-600 border-rose-800', PURPLE = 'from-purple-400 to-purple-500 border-purple-700', BLUE = 'from-cyan-400 to-cyan-500 border-cyan-700', TEAL = 'from-teal-400 to-teal-500 border-teal-700';
 
         function newRound() {
             clearTimeout(roundTimer); stopBar(); controlLock = false;
@@ -232,8 +232,8 @@
                 lastKey = null; drawBar(round.syms, { single: true });
                 $('question-text').innerText = 'Is it a Sound or a Shh?';
                 $('mascot-dialog').innerText = 'A note makes a sound. A rest is a Shh. Which one is this?';
-                mkBtn('🔊 Sound', BLUE, 'w-36 text-xl', () => answerSound(false));
-                mkBtn('🤫 Shh', PURPLE, 'w-36 text-xl', () => answerSound(true));
+                mkBtn('🔊 Sound', BLUE, 'w-28 text-xl', () => answerSound(false));
+                mkBtn('🤫 Shh', PURPLE, 'w-28 text-xl', () => answerSound(true));
             } else if (currentStage === 2) {
                 let p, tries = 0; do { p = nextFrom(bagPos, [0, 1, 2, 3, 0, 1, 2, 3]); } while (++tries < 8 && String(p) === lastKey);
                 lastKey = String(p);
@@ -242,7 +242,7 @@
                 drawBar(syms, { numbers: true });
                 $('question-text').innerText = 'Which beat is the Shh?';
                 $('mascot-dialog').innerText = 'Count the beats: 1, 2, 3, 4. Which beat is a rest? Press Listen to hear it!';
-                [1, 2, 3, 4].forEach(n => mkBtn(n, TEAL, 'w-14', () => answerBeat(n - 1)));
+                [1, 2, 3, 4].forEach(n => mkBtn(n, TEAL, 'w-16', () => answerBeat(n - 1)));
                 mkBtn('🔊 Listen', 'from-amber-400 to-amber-500 border-amber-700', 'w-28 text-lg', () => playBar(round.syms, { numbers: true }));
             } else {
                 const isFull = nextKind();
