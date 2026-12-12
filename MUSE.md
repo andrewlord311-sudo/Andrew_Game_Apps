@@ -82,6 +82,27 @@ a YouTube video or one of the games paired with a video.
 
 ## Work log
 
+### 12 December 2026 — subjects-first rebuild
+Andrew's objective is children's education, broader than music, so the
+site was rebuilt subjects-first with the shared nav Home · Music ·
+Phonics · Maths · Puzzles · Print · Grown-ups on every page and the
+homepage restructured around Music, Phonics and Maths as equals (Music
+Nuggets is now the name of the music strand, not the whole site).
+Puzzles and Print became cross-subject hubs; the Christmas page is
+linked from both; the arcades are labelled "Lesson games"
+(`/music/arcade.html`) and "Arcade — all games" (`/arcade/`). 17 files
+changed (shared `lesson.css`, homepage, puzzles, print, phonics,
+maths, Christmas, both arcades, four Christmas puzzle pages — nav bar
+only, paths untouched — three lesson pages and the privacy page). No
+page was renamed, moved or deleted and no new page was needed. All 16
+changed pages verified live (200, shared nav present, every nav/footer
+link 200, puzzle-page mascot paths intact). Deliberately left alone:
+the 22 paired music game pages (Claude's, heterogeneous; they navigate
+home via back-link.js), `/fun/`, and `404.html` (a short-link
+redirector that must not gain page chrome). Live browser check of the
+new nav at phone width is still outstanding — subagents cannot drive a
+live browser. Full log: `~/workspace/melody-barnaby/rebuild/LOG.md`.
+
 ### 12 December 2026 — site audit
 Muse audited melodyandbarnaby.com (read-only crawl): well built, fast,
 22-Nugget pathway, all live YouTube links verified, all 22 games loading,
