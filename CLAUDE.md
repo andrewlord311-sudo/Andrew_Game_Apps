@@ -35,3 +35,6 @@ The site is meant to be found in Google for years, and addresses are printed on 
 - Every public page needs: a title in the words a parent would type, a description, a canonical link, share tags, the privacy link, and at least one ordinary link to it from another page.
 - Private or unfinished page: add `<meta name="robots" content="noindex">`. Don't block it in `robots.txt`, or Google can't read the tag.
 - After adding a page: `git add` it, then `python3 channel/build_sitemap.py`. The release job does this for new games.
+
+## Music tests (decided 12 Dec 2026)
+The website is where well-designed music tests live. Address pattern: `/music/tests/<plain-words>/index.html`, with a hub at `/music/tests/`. Tests store nothing about the child: results stay on the device, there are no accounts, and nothing is sent anywhere. Each test page follows the lesson-page rules above.
