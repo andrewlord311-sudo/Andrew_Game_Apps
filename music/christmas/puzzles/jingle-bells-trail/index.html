@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="Jingle Bells Trail: a Christmas music puzzle for kids – Melody &amp; Barnaby">
 <meta name="twitter:description" content="Follow Melody along a snowy trail of 11 stepping stones and play the opening of Jingle Bells with five fingers. Free, for ages 4 to 7.">
 <meta name="twitter:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
-<link rel="stylesheet" href="../../fonts.css">
+<link rel="stylesheet" href="../../../fonts.css">
 <style>
   :root {
     --ink: #1d1a17; --soft: #5b5650; --red: #c8102e; --green: #1f7a4d;
@@ -193,7 +193,7 @@
   <p>Melody has flown ahead to hide a present for Barnaby — but the way there is a trail of stepping stones, and each stone only lights up when you play its note. Follow the opening of <i>Jingle Bells</i>, one note at a time.</p>
 </header>
 
-<nav class="crumbs" aria-label="You are here"><a href="/">Melody &amp; Barnaby</a> › <a href="../">Christmas activities</a> › Jingle Bells Trail</nav>
+<nav class="crumbs" aria-label="You are here"><a href="/">Melody &amp; Barnaby</a> › <a href="../../">Christmas activities</a> › Jingle Bells Trail</nav>
 
 <main>
   <div class="friends">
@@ -253,9 +253,9 @@
   </div>
 
   <nav class="links" aria-label="Keep playing">
-    <a href="../jingle_bells_sheet.html">🖨️ Jingle Bells to print and play</a>
-    <a href="../carol_keys.html">🎹 Carol Keys</a>
-    <a href="../">🎄 All Christmas activities</a>
+    <a href="../../jingle_bells_sheet.html">🖨️ Jingle Bells to print and play</a>
+    <a href="../../carol_keys.html">🎹 Carol Keys</a>
+    <a href="../../">🎄 All Christmas activities</a>
   </nav>
 
   <section class="grown" aria-label="For grown-ups">
@@ -294,13 +294,13 @@
     <p>Barnaby has opened his present. Melody says you are ready to play it for the family on Christmas Day.</p>
     <div class="row">
       <button class="btn green" id="play-again" type="button">▶ Play it again</button>
-      <a href="../jingle_bells_sheet.html">🖨️ Print the music</a>
-      <a href="../">🎄 Christmas activities</a>
+      <a href="../../jingle_bells_sheet.html">🖨️ Print the music</a>
+      <a href="../../">🎄 Christmas activities</a>
     </div>
   </div>
 </div>
 
-<script src="../../mascots.js"></script>
+<script src="../../../mascots.js"></script>
 <script>
 (function () {
   "use strict";
@@ -408,7 +408,7 @@
       var m = n.midi;
       if (buf[m] || buf[m] === null) return;
       buf[m] = null;
-      fetch("../../christmas/piano/" + m + ".mp3").then(function (r) {
+      fetch("../../../christmas/piano/" + m + ".mp3").then(function (r) {
         if (!r.ok) return;
         return r.arrayBuffer();
       }).then(function (ab) {
