@@ -1,6 +1,8 @@
+# Private pages carry a noindex tag instead of being blocked here: Google must be able to open a page to read that tag.
 User-agent: *
 Allow: /
-Disallow: /music/dashboard.html
-Disallow: /music/christmas/editor.html
+Disallow: /design/
+Disallow: /video-pipeline/
+Disallow: /voice_samples/
 
 Sitemap: https://melodyandbarnaby.com/sitemap.xml

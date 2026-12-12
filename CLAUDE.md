@@ -26,3 +26,12 @@ Whenever anything changes on Nuggets (a video, game, Short/Reel, upload, credit 
 
 ## Video pacing (read before touching a Nugget video)
 Children's videos must never rush. Rules, history of complaints and the workflow are in the `video-pacing` skill (`~/.claude/skills/video-pacing/SKILL.md`). Run `python3 video-pipeline/v2/pacing_check.py <video>` after building any timeline, and use `build_timeline.py <video> --dry` for a free silent preview before voicing.
+
+## Web addresses are permanent (agreed plan, 12 Dec 2026)
+The site is meant to be found in Google for years, and addresses are printed on paper as QR codes. So:
+- One site for every subject: `https://melodyandbarnaby.com/`. Subjects are folders: `/music/`, later `/phonics/`, `/maths/`, `/history/`.
+- Lesson pages live at `/<subject>/lessons/<plain-words>/` (an `index.html` in a folder). Never put a Nugget number or a year in the address.
+- **Never rename or delete a published page.** If one must move, leave a page at the old address that forwards to the new one.
+- Every public page needs: a title in the words a parent would type, a description, a canonical link, share tags, the privacy link, and at least one ordinary link to it from another page.
+- Private or unfinished page: add `<meta name="robots" content="noindex">`. Don't block it in `robots.txt`, or Google can't read the tag.
+- After adding a page: `git add` it, then `python3 channel/build_sitemap.py`. The release job does this for new games.
