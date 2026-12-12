@@ -156,13 +156,28 @@
     text-align:center; margin-top:40px;
     font-size:11px; color:#8a5c6f; opacity:0.8;
   }
+  /* Shared site nav */
+  .site-nav{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 20px; background:rgba(255,255,255,0.8); border:2px solid rgba(255,255,255,0.9); border-radius:22px; padding:8px 18px; margin-bottom:20px; box-shadow:0 3px 0 var(--card-shadow); }
+  .site-nav .site-logo{ font-size:19px; font-weight:bold; color:#7a3f5a; line-height:1.1; text-align:center; }
+  .site-nav .site-logo small{ display:block; font-size:13px; color:#8a5c6f; font-weight:normal; }
+  .site-nav nav{ display:flex; flex-wrap:wrap; justify-content:center; gap:0 18px; }
+  .site-nav nav a{ color:#7a3f5a; font-weight:bold; text-decoration:none; min-height:52px; display:inline-flex; align-items:center; padding:4px 2px; border-bottom:3px solid transparent; }
+  .site-nav nav a:hover{ text-decoration:underline; }
+  .site-nav nav a[aria-current="page"]{ border-color:#7a3f5a; }
+  header p a{ color:#7a3f5a; font-weight:bold; }
+  .site-foot{ font-size:14px; line-height:1.8; }
+  .site-foot a{ color:#7a3f5a; font-weight:bold; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="site-nav"><span class="site-logo">Melody &amp; Barnaby<small>Learning adventures</small></span>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav></div>
+
   <header>
     <h1>🎪 Tiny Games Arcade</h1>
     <p>Pick a game below to play!</p>
+    <p>All our games in one place — music, phonics, maths and just-for-fun · <a href="/music/arcade.html">Lesson games</a></p>
   </header>
 
   <div class="bunting">
@@ -202,7 +217,9 @@
     <div class="grid single" id="grid-colours"></div>
   </section>
 
-  <footer>Made with ❤️ — edit the MUSIC_GAMES / FUN_GAMES / PHONICS / MATHS / COLOURS lists in the page source to add your own games.</footer>
+  <footer>Made with ❤️ — edit the MUSIC_GAMES / FUN_GAMES / PHONICS / MATHS / COLOURS lists in the page source to add your own games.
+  <p class="site-foot">Melody &amp; Barnaby — free learning adventures for young children · melodyandbarnaby.com<br>
+  <a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a> · <a href="https://www.instagram.com/melodyandbarnaby">Instagram</a> · <a href="/music/arcade.html">Lesson games</a> · <a href="/arcade/">Arcade — all games</a> · <a href="/#nuggets">Music</a> · <a href="/phonics/">Phonics</a> · <a href="/maths/">Maths</a> · <a href="/puzzles/">Puzzles</a> · <a href="/print/">Print</a> · <a href="/privacy/">Privacy and contact</a></p></footer>
 </div>
 
 <script>
