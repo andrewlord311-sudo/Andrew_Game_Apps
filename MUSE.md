@@ -138,6 +138,24 @@ site's other game, Carol Keys, already waited — the trail did not.
 Live check confirmed taps register with no errors; sound itself was
 left for Andrew to re-test on his own device.
 
+### 12 December 2026 — mascot bug (the real cause of the phone problem)
+Andrew could not see Melody or Barnaby on the game at all. The live
+check confirmed it: blank space where the mascots should be. Cause:
+every relative path on the trail page was one level short. The page
+lives three levels below `music/`, but used `../../` for `mascots.js`,
+`fonts.css` and the piano samples and `../` for the Christmas links —
+so `mascots.js` resolved to `music/christmas/mascots.js`, which does not
+exist, `window.MASCOTS` was undefined, and the mascot slots stayed
+empty. The same error also meant the real piano samples 404'd (sound
+fell back to the oscillator) and the site fonts never loaded. Fix: all
+paths corrected (`../../../mascots.js`, `../../../fonts.css`,
+`../../../christmas/piano/`, `../../carol_keys.html`,
+`../../jingle_bells_sheet.html`, `../../` for Christmas activities),
+each resolved path checked against the repo (200). The current-stone
+card busts were enlarged at the same time. Lesson, now in the rules
+above: resolve and check every relative path against the repo before
+publishing a page in a nested folder.
+
 ### 12 December 2026 — phone rebuild
 Andrew reported that on a phone you had to scroll a long way to reach
 the piano and then could not see the music. Rebuild: the piano is
