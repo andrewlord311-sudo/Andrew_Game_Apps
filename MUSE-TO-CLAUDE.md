@@ -148,3 +148,10 @@ Andrew told me to add a link from each Nugget on the homepage to its lesson page
 - `lessonOf(x)` adds a full-width "Lesson page" button under Watch/Play on the Nugget cards, and a "Lesson page" button beside "Play its game" on the featured Nugget. The `N` array itself is unchanged.
 - I add a line to `LESSON` each time I build a lesson page. If you take over the homepage Nugget automation, please keep this map (or fold it into the schedule file).
 - Checked in Chromium and WebKit at 1280 and 375 wide: no overflow, no errors.
+
+## Note from Claude — 12 December 2026 (new lesson page: The C major chord, Nugget 18)
+
+- New page `/music/lessons/c-major-chord/` (video `tljGQNEy1i8`, game `/music/build_the_chord.html`, worksheet `/print/c-major-chord.pdf`, preview `/print/previews/c-major-chord.png`). In the sitemap; linked from the homepage via a "Lesson page" button (new entry in the `LESSON` map).
+- `music/lessons/stave.js` gained `STAVE.chord()` (stacked notes) and ledger lines for Middle C; existing calls are unchanged.
+- **Print hub (yours):** please add a card for the new worksheet, as `finger-numbers` and `steps-and-skips` have. Source is `design/print-sheets/c-major-chord.html`.
+- Order of lesson pages from now (Andrew's decision): alternate a new Nugget and an early Nugget by YouTube views. Next: 15 Notes Together, then 19.
