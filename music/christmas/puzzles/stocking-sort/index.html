@@ -61,7 +61,7 @@
 
   /* Six stockings in a row (three per row on a phone) */
   .row { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 900px; }
-  .stocking { flex: 1 1 120px; max-width: 140px; min-width: 104px; background: #fff; border: 3px solid var(--line); border-radius: 22px; padding: 10px 8px 12px; text-align: center; position: relative; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .stocking { flex: 1 1 120px; max-width: 140px; min-width: 104px; background: #fff; border: 3px solid var(--line); border-radius: 22px; padding: 10px 8px 12px; text-align: center; position: relative; cursor: grab; /* pan-y: a vertical swipe scrolls the page (the old touch-action: none swallowed every touch, so scrolling on a phone dragged the stocking instead). Horizontal drags still reach the JS below. */ touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
   .stocking:hover { border-color: var(--night); }
   .stocking:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
   .stocking .place { font-family: 'Fredoka One', sans-serif; font-size: 14px; font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: 1px; }
@@ -437,8 +437,10 @@
   function onDragStart(e, li, note) {
     if (e.target.closest("button")) return;
     if (playing) return;
-    drag = { note: note, startX: e.clientX, startY: e.clientY, moved: false, el: li };
-    li.setPointerCapture(e.pointerId);
+    /* Do NOT capture the pointer here: capturing on touch-down swallows
+       vertical swipes, so scrolling the page on a phone dragged the
+       stocking instead. Capture only once a real horizontal drag starts. */
+    drag = { note: note, startX: e.clientX, startY: e.clientY, moved: false, el: li, pointerId: e.pointerId };
     li.addEventListener("pointermove", onDragMove);
     li.addEventListener("pointerup", onDragEnd, { once: true });
     li.addEventListener("pointercancel", onDragCancel, { once: true });
@@ -447,7 +449,14 @@
     if (!drag) return;
     var dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
     if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 12) return;
-    if (!drag.moved) { drag.moved = true; drag.el.classList.add("dragging"); }
+    if (!drag.moved) {
+      /* Decide the gesture's direction first: mostly vertical means the
+         child is scrolling the page — abandon the drag and let the
+         browser scroll. Mostly horizontal means a reorder drag. */
+      if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+      drag.moved = true; drag.el.classList.add("dragging");
+      try { drag.el.setPointerCapture(drag.pointerId); } catch (err) { /* pointer already released */ }
+    }
     /* Find the stocking under the pointer and move the dragged one there. */
     var target = document.elementFromPoint(e.clientX, e.clientY);
     var over = target ? target.closest(".stocking") : null;
