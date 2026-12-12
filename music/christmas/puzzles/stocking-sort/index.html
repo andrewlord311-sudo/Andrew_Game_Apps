@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barnaby's Stocking Sort: order notes from low to high – Melody &amp; Barnaby</title>
+<meta name="description" content="A free Christmas listening game for children aged 4 to 7: tap Barnaby's six stockings to hear their notes, then sort them from the lowest note to the highest. No sign-up, nothing stored.">
+<link rel="canonical" href="https://melodyandbarnaby.com/music/christmas/puzzles/stocking-sort/">
+<meta property="og:title" content="Barnaby's Stocking Sort: order notes from low to high – Melody &amp; Barnaby">
+<meta property="og:description" content="Six stockings, six notes — all mixed up! Listen to each one and sort them from the lowest note to the highest. Free, for ages 4 to 7.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melodyandbarnaby.com/music/christmas/puzzles/stocking-sort/">
+<meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Barnaby's Stocking Sort: order notes from low to high – Melody &amp; Barnaby">
+<meta name="twitter:description" content="Six stockings, six notes — all mixed up! Listen to each one and sort them from the lowest note to the highest. Free, for ages 4 to 7.">
+<meta name="twitter:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+<link rel="stylesheet" href="../../../fonts.css">
+<style>
+  :root {
+    --ink: #1d1a17; --soft: #5b5650; --red: #c8102e; --green: #1f7a4d;
+    --gold: #ffd25a; --night: #2e2a6b; --paper: #fffdf8; --line: #e9e2d6;
+    --sky: #bae6fd; --teal: #2dd4bf;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Quicksand', Nunito, system-ui, sans-serif; font-size: 19px; line-height: 1.5; }
+  a { color: var(--night); }
+  .display { font-family: 'Fredoka One', 'Bodoni Moda', serif; font-weight: normal; }
+
+  /* Snow, gentle; off entirely under reduced motion */
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+  #snow i { position: absolute; top: -16px; color: #fff; text-shadow: 0 0 4px rgba(56,120,190,.55); font-style: normal; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(200deg); } }
+
+  header.hero { background: linear-gradient(180deg, #221f57, var(--night) 60%, #3d3a86); color: #fff; padding: 34px 20px 30px; text-align: center; position: relative; overflow: hidden; }
+  header.hero .kicker { font-family: 'Fredoka One', sans-serif; color: var(--gold); font-size: clamp(16px, 2.4vw, 22px); letter-spacing: .5px; }
+  header.hero h1 { font-family: 'Bodoni Moda', Didot, serif; font-weight: 800; font-size: clamp(34px, 6vw, 64px); line-height: 1.05; margin: 10px 0 8px; }
+  header.hero p { margin: 0 auto; max-width: 34em; opacity: .94; font-size: clamp(16px, 2vw, 20px); }
+  .crumbs { max-width: 1100px; margin: 0 auto; padding: 16px 20px 0; font-size: 16px; color: var(--soft); }
+  .crumbs a { color: var(--soft); }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 12px 20px 60px; }
+  .friends { display: flex; gap: 18px; justify-content: center; align-items: flex-end; margin: 18px 0 4px; }
+  .friends figure { margin: 0; text-align: center; width: 130px; }
+  .friends figure svg { width: 100%; height: auto; display: block; }
+  .friends figcaption { font-family: 'Fredoka One', sans-serif; font-size: 17px; margin-top: 2px; }
+  .friends figcaption small { display: block; font-family: 'Quicksand', sans-serif; font-size: 14px; color: var(--soft); }
+
+  #status { min-height: 64px; margin: 18px auto 6px; max-width: 640px; text-align: center; font-family: 'Fredoka One', sans-serif; font-size: clamp(21px, 3vw, 28px); color: var(--night); }
+  #status small { display: block; font-family: 'Quicksand', sans-serif; font-size: 16px; color: var(--soft); margin-top: 2px; }
+
+  /* Level switch */
+  .levels { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 18px 0 4px; }
+  .level-btn { min-height: 56px; padding: 12px 22px; border-radius: 40px; border: 3px solid var(--night); background: #fff; color: var(--night); font-family: 'Fredoka One', sans-serif; font-size: 19px; cursor: pointer; touch-action: manipulation; }
+  .level-btn[aria-pressed="true"] { background: var(--night); color: #fff; }
+  .level-btn:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+
+  /* The washing line the stockings hang from */
+  .line { position: relative; height: 14px; margin: 26px auto 0; max-width: 900px; }
+  .line::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 3px; background: #b9a06a; border-radius: 2px; }
+
+  /* Six stockings in a row (three per row on a phone) */
+  .row { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 900px; }
+  .stocking { flex: 1 1 120px; max-width: 140px; min-width: 104px; background: #fff; border: 3px solid var(--line); border-radius: 22px; padding: 10px 8px 12px; text-align: center; position: relative; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .stocking:hover { border-color: var(--night); }
+  .stocking:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+  .stocking .place { font-family: 'Fredoka One', sans-serif; font-size: 14px; font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: 1px; }
+  .stocking .sock { width: 92px; height: 118px; margin: 4px auto 2px; }
+  .stocking .sock svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .stocking .colour { font-weight: 800; font-size: 17px; margin-top: 2px; }
+  .stocking .letter { font-family: 'Fredoka One', sans-serif; font-size: 34px; line-height: 1; color: var(--night); min-height: 38px; margin-top: 2px; }
+  .stocking .letter.hidden { visibility: hidden; }
+  .stocking .hint { font-size: 14px; color: var(--soft); margin-top: 2px; }
+  .stocking .moves { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
+  .stocking .moves button { min-width: 52px; min-height: 52px; border-radius: 14px; border: 2px solid var(--night); background: #fff; font-size: 22px; line-height: 1; cursor: pointer; touch-action: manipulation; }
+  .stocking .moves button:disabled { opacity: .35; cursor: default; }
+  .stocking .moves button:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+  .stocking.dragging { opacity: .85; transform: scale(1.06) rotate(-2deg); box-shadow: 0 10px 24px rgba(0,0,0,.25); border-color: var(--gold); cursor: grabbing; z-index: 5; }
+  .stocking.wrong { animation: shake .4s; border-color: var(--red); }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .stocking.right { border-color: var(--green); box-shadow: 0 0 0 3px rgba(31,122,77,.25); }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 26px 0 0; }
+  .btn { min-height: 56px; min-width: 52px; padding: 12px 26px; border-radius: 40px; border: none; cursor: pointer; font-family: 'Fredoka One', sans-serif; font-size: 20px; background: var(--night); color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.2); touch-action: manipulation; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(2px); box-shadow: none; }
+  .btn:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+  .btn.alt { background: #fff; color: var(--night); border: 3px solid var(--night); box-shadow: none; }
+  .btn.green { background: var(--green); }
+  .btn:disabled { opacity: .45; cursor: default; transform: none; }
+  .kbd-hint { text-align: center; color: var(--soft); font-size: 15px; margin: 12px 0 0; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 34px 0 0; }
+  .links a { display: inline-block; min-height: 52px; padding: 13px 22px; border: 2px solid var(--line); border-radius: 40px; background: #fff; text-decoration: none; font-weight: 800; }
+  .links a:hover { border-color: var(--night); }
+
+  .grown { background: #f3efe6; border-radius: 28px; padding: 26px 28px; margin-top: 40px; }
+  .grown h2 { font-family: 'Fredoka One', sans-serif; font-weight: normal; font-size: 24px; margin: 0 0 8px; }
+  .grown p, .grown li { color: var(--soft); }
+  .grown ul { margin: 8px 0 0; padding-left: 22px; }
+  footer { border-top: 2px solid var(--line); padding: 24px 20px 40px; text-align: center; color: #9a948c; font-size: 15px; }
+  footer a { color: #9a948c; }
+
+  /* Cheer overlay */
+  #cheer { position: fixed; inset: 0; z-index: 60; display: none; place-items: center; background: rgba(46,42,107,.82); padding: 20px; }
+  #cheer.go { display: grid; }
+  #cheer .box { background: #fff; border-radius: 32px; max-width: 560px; width: 100%; padding: 34px 28px; text-align: center; position: relative; overflow: hidden; }
+  #cheer h2 { font-family: 'Bodoni Moda', serif; font-weight: 800; font-size: clamp(30px, 5vw, 44px); margin: 0 0 6px; color: var(--night); }
+  #cheer p { margin: 6px 0; color: var(--soft); }
+  #cheer .burst { font-size: 44px; letter-spacing: 6px; }
+  #cheer .pals { display: flex; justify-content: center; gap: 10px; align-items: flex-end; }
+  #cheer .pals span { width: 84px; height: 84px; display: block; }
+  #cheer .pals svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  #cheer .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
+  #cheer .row a { display: inline-block; min-height: 52px; padding: 13px 22px; border-radius: 40px; background: var(--green); color: #fff; text-decoration: none; font-family: 'Fredoka One', sans-serif; font-size: 18px; }
+
+  /* Print sheet: hidden on screen, shown when printing */
+  #print-sheet { display: none; }
+  @media print {
+    header.hero, .crumbs, .friends, .levels, .controls, .kbd-hint, .links, #snow, #cheer, .grown, footer, .btn { display: none !important; }
+    body { font-size: 14pt; background: #fff; }
+    main { max-width: none; padding: 0; }
+    #status { min-height: 0; font-size: 18pt; }
+    .stocking { cursor: default; }
+    .stocking .moves, .stocking .hint { display: none !important; }
+    .stocking .letter { visibility: hidden !important; }
+    #print-sheet { display: block; margin-top: 18px; }
+    #print-sheet h2 { font-family: 'Fredoka One', sans-serif; font-size: 18pt; }
+    #print-sheet table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    #print-sheet th, #print-sheet td { border: 1.5px solid #999; padding: 10px; text-align: left; font-size: 13pt; }
+    #print-sheet td.box { width: 60px; height: 44px; }
+    #print-sheet p { margin: 6px 0; }
+  }
+
+  @media (max-width: 640px) {
+    header.hero { padding: 16px 16px 14px; }
+    header.hero h1 { font-size: 30px; margin: 6px 0 0; }
+    header.hero p { display: none; }
+    .crumbs { padding-top: 10px; }
+    .friends { display: none; }
+    #status { min-height: 56px; font-size: 21px; margin-top: 10px; }
+    #status small { font-size: 15px; }
+    .stocking { flex-basis: 30%; min-width: 100px; }
+    .stocking .sock { width: 76px; height: 98px; }
+    .stocking .letter { font-size: 28px; min-height: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #snow { display: none; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="kicker">🎄 Melody &amp; Barnaby's Music Nuggets</div>
+  <h1>Barnaby's Stocking Sort</h1>
+  <p>Barnaby has hung six stockings on the line — but the notes inside them are all mixed up! Tap each stocking to hear its note, then sort them from the lowest note to the highest.</p>
+</header>
+
+<nav class="crumbs" aria-label="You are here"><a href="/">Melody &amp; Barnaby</a> › <a href="../../">Christmas activities</a> › Barnaby's Stocking Sort</nav>
+
+<main>
+  <div class="friends">
+    <figure><span id="melody-big" aria-hidden="true"></span><figcaption>Melody<small>The songbird · loves high notes</small></figcaption></figure>
+    <figure><span id="barnaby-big" aria-hidden="true"></span><figcaption>Barnaby<small>The bear · likes low notes, and taking his time</small></figcaption></figure>
+  </div>
+
+  <p id="status" role="status" aria-live="polite">Barnaby has mixed up his stockings!<small>Tap each stocking to hear its note.</small></p>
+
+  <div class="levels" role="group" aria-label="Choose how much help">
+    <button class="level-btn" id="easy" type="button" aria-pressed="true">😊 Easy — letters shown</button>
+    <button class="level-btn" id="harder" type="button" aria-pressed="false">⭐ Harder — by ear only</button>
+  </div>
+
+  <div class="line" aria-hidden="true"></div>
+  <ol class="row" id="row" aria-label="Six stockings, mixed up"></ol>
+
+  <div class="controls">
+    <button class="btn" id="play-all" type="button">▶ Play them in a row</button>
+    <button class="btn green" id="check" type="button">✓ Check my order</button>
+    <button class="btn alt" id="mix" type="button">🔀 Mix them up</button>
+    <button class="btn alt" id="print" type="button">🖨️ Print the game</button>
+  </div>
+  <p class="kbd-hint">Tap a stocking to hear its note. Drag a stocking to move it, or use its ← → buttons. On a keyboard: tab to a stocking, then use ← → to move it.</p>
+
+  <div id="print-sheet" aria-hidden="true">
+    <h2>Barnaby's Stocking Sort — print and play</h2>
+    <p>Listen to each stocking, then number them <b>1 to 6</b> from the <b>lowest</b> note to the <b>highest</b> note. Write the number in the box under each stocking. Lowest is 1, highest is 6.</p>
+    <table id="print-table">
+      <tr><th>Stocking</th><th>Colour</th><th>Number (1 = lowest, 6 = highest)</th></tr>
+    </table>
+    <p>Melody &amp; Barnaby's Music Nuggets · melodyandbarnaby.com · Notes from low to high: C, D, E, F, G, A.</p>
+  </div>
+
+  <nav class="links" aria-label="Keep playing">
+    <a href="../jingle-bells-trail/">⛄ The Jingle Bells Trail</a>
+    <a href="../christmas-word-search/">🔍 Christmas Musical Word Search</a>
+    <a href="../christmas-crossword/">✏️ Christmas Musical Crossword</a>
+    <a href="../../">🎄 All Christmas activities</a>
+  </nav>
+
+  <section class="grown" aria-label="For grown-ups">
+    <h2>For grown-ups</h2>
+    <p><b>What it teaches:</b> higher and lower — hearing whether one note is above or below another — and ordering six pitches from low to high (C, D, E, F, G, A). On Easy the note letters are shown, so children can check their ears against the letters; on Harder it is by ear only.</p>
+    <ul>
+      <li>About 5 minutes. Best played together the first time: tap two stockings and ask “which one is higher?” before sorting the whole row.</li>
+      <li>A wrong order is never a mistake to worry about — Barnaby only ever names the first stocking that is out of place, and there is no score and nothing to lose.</li>
+      <li>Free, no account, no adverts, and nothing about your child is stored or sent anywhere. The sound is made on the device itself.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  Melody &amp; Barnaby's Music Nuggets · free music lessons for young children · arrangements © Andrew Lord 2026<br>
+  <a href="/privacy/">Privacy and contact — what we do and don't collect</a>
+</footer>
+
+<div id="cheer" role="dialog" aria-modal="true" aria-labelledby="cheer-title">
+  <div class="box">
+    <div class="burst" aria-hidden="true">❄️ 🎄 ❄️</div>
+    <div class="pals" aria-hidden="true"><span id="melody-cheer"></span><span id="barnaby-cheer"></span></div>
+    <h2 id="cheer-title">You did it!</h2>
+    <p>Lowest to highest — C, D, E, F, G, A — every stocking in its right place. Barnaby says your ears are as good as his nose for presents.</p>
+    <div class="row">
+      <button class="btn green" id="play-again" type="button">🔀 Mix them up again</button>
+      <a href="../../">🎄 Christmas activities</a>
+    </div>
+  </div>
+</div>
+
+<script src="../../../mascots.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Six different pitches, low to high. All six piano samples exist in
+     music/christmas/piano/ (verified 12 Dec 2026: 60, 62, 64, 65, 67, 69
+     all return 200), so no note needs the oscillator fallback — but the
+     fallback is still there if a sample ever fails to load. */
+  var NOTES = [
+    { midi: 60, letter: "C", colour: "Red",    main: "#e8392c", dark: "#a31d18", pat: "stripes" },
+    { midi: 62, letter: "D", colour: "Green",  main: "#1f7a4d", dark: "#145c39", pat: "dots" },
+    { midi: 64, letter: "E", colour: "Gold",   main: "#f2a900", dark: "#b97e00", pat: "stars" },
+    { midi: 65, letter: "F", colour: "Blue",   main: "#2e6fd8", dark: "#1e4fa3", pat: "zigzag" },
+    { midi: 67, letter: "G", colour: "Purple", main: "#7b4bc4", dark: "#5a34a0", pat: "spots" },
+    { midi: 69, letter: "A", colour: "Teal",   main: "#17b8a6", dark: "#0f8a7d", pat: "plain" }
+  ];
+  var SORTED = NOTES.slice().sort(function (a, b) { return a.midi - b.midi; });
+  var level = "easy"; /* "easy" shows letters, "harder" hides them */
+  var order = [];     /* current row, left to right: NOTES entries */
+  var finished = false, playing = false;
+
+  /* --- Mascots (the site's own drawings) with Santa hats, as on the Christmas hub --- */
+  var HAT = '<g transform="translate(50 6) rotate(-8)"><path d="M-27,12 C-22,-12 6,-30 30,-26 L27,-16 C16,-16 12,-6 27,12 Z" fill="#e8392c" stroke="#2b2250" stroke-width="2.3" stroke-linejoin="round"/>'
+    + '<rect x="-31" y="6" width="62" height="13" rx="6.5" fill="#fff" stroke="#2b2250" stroke-width="2.3"/><circle cx="31" cy="-25" r="7" fill="#fff" stroke="#2b2250" stroke-width="2.3"/></g>';
+  function withHat(svg) { return svg.replace("</svg>", HAT + "</svg>"); }
+  function drawMascots() {
+    if (!window.MASCOTS) return;
+    $("melody-big").innerHTML = withHat(window.MASCOTS.melody({ pose: "cheer" }));
+    $("barnaby-big").innerHTML = withHat(window.MASCOTS.barnaby({ pose: "wave" }));
+    $("melody-cheer").innerHTML = withHat(window.MASCOTS.melody({ pose: "cheer" }));
+    $("barnaby-cheer").innerHTML = withHat(window.MASCOTS.barnaby({ pose: "cheer" }));
+  }
+
+  /* --- Snow --- */
+  (function snow() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = $("snow"), html = "";
+    for (var i = 0; i < 30; i++) {
+      var s = 10 + Math.random() * 14;
+      html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + s.toFixed(0)
+        + 'px;opacity:' + (0.5 + Math.random() * 0.5).toFixed(2)
+        + ';animation-duration:' + (9 + Math.random() * 12).toFixed(1)
+        + 's;animation-delay:-' + (Math.random() * 20).toFixed(1) + 's">❄</i>';
+    }
+    box.innerHTML = html;
+  })();
+
+  /* --- Sound: real piano samples where they exist, triangle oscillator fallback ---
+     Same approach as the Jingle Bells Trail: samples live at
+     music/christmas/piano/<midi>.mp3. */
+  var ctx = null, buf = {};
+  function unlock() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") return ctx.resume();
+    return Promise.resolve();
+  }
+  /* Sound must wait until the audio context is actually running: on the
+     first tap most browsers create it suspended, and a note scheduled
+     while it is suspended is dropped silently. So every sound path awaits
+     this before playing anything. */
+  function ensureAudio() { return unlock().then(loadSamples); }
+  /* Unlock on the very first touch/click anywhere, so the context is
+     already running by the time a stocking is tapped. */
+  document.addEventListener("pointerdown", function () { unlock().then(loadSamples); }, { once: true });
+  function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function playNote(midi, dur, when) {
+    if (!ctx) return;
+    var at = when || ctx.currentTime;
+    var g = ctx.createGain();
+    g.connect(ctx.destination);
+    if (buf[midi]) {
+      var s = ctx.createBufferSource();
+      s.buffer = buf[midi];
+      s.connect(g);
+      g.gain.setValueAtTime(0.9, at);
+      g.gain.setTargetAtTime(0, at + Math.max(0.3, dur), 0.15);
+      s.start(at); s.stop(at + dur + 1);
+    } else {
+      var o = ctx.createOscillator();
+      o.type = "triangle";
+      o.frequency.value = midiFreq(midi);
+      o.connect(g);
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(0.28, at + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, at + dur + 0.3);
+      o.start(at); o.stop(at + dur + 0.4);
+    }
+  }
+  function loadSamples() {
+    if (!ctx) return;
+    NOTES.forEach(function (n) {
+      var m = n.midi;
+      if (buf[m] || buf[m] === null) return;
+      buf[m] = null;
+      fetch("../../../christmas/piano/" + m + ".mp3").then(function (r) {
+        if (!r.ok) return;
+        return r.arrayBuffer();
+      }).then(function (ab) {
+        if (!ab) return;
+        return ctx.decodeAudioData(ab);
+      }).then(function (decoded) { if (decoded) buf[m] = decoded; })
+      .catch(function () { /* keep the oscillator fallback */ });
+    });
+  }
+  function hearNote(note) {
+    ensureAudio().then(function () { playNote(note.midi, 0.9); });
+  }
+
+  /* --- Stocking drawing (inline SVG, one per colour/pattern) --- */
+  function stockingSVG(note) {
+    var INK = "#2b2250";
+    var pat = "";
+    if (note.pat === "stripes") {
+      pat = '<path d="M28,58 L74,58 M28,72 L76,72 M30,86 L72,86" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/>';
+    } else if (note.pat === "dots") {
+      pat = '<circle cx="40" cy="62" r="5" fill="#fff" opacity=".85"/><circle cx="62" cy="70" r="5" fill="#fff" opacity=".85"/><circle cx="48" cy="84" r="5" fill="#fff" opacity=".85"/><circle cx="66" cy="56" r="4" fill="#fff" opacity=".85"/>';
+    } else if (note.pat === "stars") {
+      pat = '<path d="M50,56 l3,6 6,1 -4.5,4.5 1,6.5 -5.5,-3 -5.5,3 1,-6.5 -4.5,-4.5 6,-1 Z" fill="#fff" opacity=".9"/><path d="M66,76 l2,4 4.5,.7 -3.2,3.2 .8,4.5 -4.1,-2.2 -4.1,2.2 .8,-4.5 -3.2,-3.2 4.5,-.7 Z" fill="#fff" opacity=".9"/>';
+    } else if (note.pat === "zigzag") {
+      pat = '<path d="M28,60 L38,70 L48,60 L58,70 L68,60 L76,68" stroke="#fff" stroke-width="4" fill="none" opacity=".85"/><path d="M30,82 L40,72 L50,82 L60,72 L70,82" stroke="#fff" stroke-width="4" fill="none" opacity=".85"/>';
+    } else if (note.pat === "spots") {
+      pat = '<ellipse cx="42" cy="64" rx="8" ry="6" fill="#fff" opacity=".35"/><ellipse cx="62" cy="78" rx="9" ry="6" fill="#fff" opacity=".35"/><ellipse cx="48" cy="86" rx="6" ry="5" fill="#fff" opacity=".35"/>';
+    }
+    /* A hanging stocking: cuff at the top, leg down, foot pointing right. */
+    return '<svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+      + '<path d="M30,18 L72,18 L72,52 Q72,66 84,72 Q96,78 92,92 Q88,106 72,104 L46,102 Q30,100 30,84 L30,18 Z" fill="' + note.main + '" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>'
+      + '<path d="M30,52 L72,52 L72,66 Q72,78 84,84 Q92,88 90,96" fill="none" stroke="' + note.dark + '" stroke-width="3" opacity=".5"/>'
+      + pat
+      + '<rect x="26" y="6" width="50" height="16" rx="7" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>'
+      + '<circle cx="51" cy="2" r="4" fill="' + note.dark + '"/>'
+      + '</svg>';
+  }
+
+  /* --- Shuffle: never the correct order, never the same as the row it replaces --- */
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function isSorted(a) {
+    for (var i = 0; i < a.length; i++) if (a[i].midi !== SORTED[i].midi) return false;
+    return true;
+  }
+  function sameOrder(a, b) {
+    if (!b || b.length !== a.length) return false;
+    for (var i = 0; i < a.length; i++) if (a[i].midi !== b[i].midi) return false;
+    return true;
+  }
+  function newShuffle() {
+    var a;
+    do { a = shuffle(NOTES); } while (isSorted(a) || sameOrder(a, order));
+    return a;
+  }
+
+  /* --- Render the row --- */
+  var rowEl = $("row"), statusEl = $("status");
+  function say(main, sub) {
+    statusEl.innerHTML = main + (sub ? "<small>" + sub + "</small>" : "");
+  }
+  function render() {
+    rowEl.innerHTML = "";
+    order.forEach(function (note, i) {
+      var li = document.createElement("li");
+      li.className = "stocking";
+      li.dataset.midi = note.midi;
+      li.tabIndex = 0;
+      li.setAttribute("role", "button");
+      li.setAttribute("aria-label", "Stocking " + (i + 1) + " of 6, " + note.colour
+        + (level === "easy" ? ", note " + note.letter : ", plays a note")
+        + ". Tap to hear it. Use the arrow buttons, or drag, to move it.");
+      li.innerHTML = '<div class="place">Place ' + (i + 1) + ' of 6</div>'
+        + '<div class="sock">' + stockingSVG(note) + '</div>'
+        + '<div class="colour">' + note.colour + '</div>'
+        + '<div class="letter' + (level === "harder" ? " hidden" : "") + '">' + note.letter + '</div>'
+        + '<div class="hint">Tap to hear it</div>'
+        + '<div class="moves">'
+        + '<button type="button" class="mv-left" aria-label="Move the ' + note.colour + ' stocking one place to the left" ' + (i === 0 ? "disabled" : "") + '>←</button>'
+        + '<button type="button" class="mv-right" aria-label="Move the ' + note.colour + ' stocking one place to the right" ' + (i === order.length - 1 ? "disabled" : "") + '>→</button>'
+        + '</div>';
+      /* Tap (no drag) plays the note; dragging reorders. Buttons move it. */
+      li.addEventListener("pointerdown", function (e) { onDragStart(e, li, note); });
+      li.querySelector(".mv-left").addEventListener("click", function (e) { e.stopPropagation(); moveBy(note, -1); });
+      li.querySelector(".mv-right").addEventListener("click", function (e) { e.stopPropagation(); moveBy(note, 1); });
+      li.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); moveBy(note, -1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); moveBy(note, 1); }
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hearNote(note); }
+      });
+      rowEl.appendChild(li);
+    });
+  }
+
+  /* --- Drag to reorder (pointer events; a tap with no movement plays the note) --- */
+  var drag = null;
+  function onDragStart(e, li, note) {
+    if (e.target.closest("button")) return;
+    if (playing) return;
+    drag = { note: note, startX: e.clientX, startY: e.clientY, moved: false, el: li };
+    li.setPointerCapture(e.pointerId);
+    li.addEventListener("pointermove", onDragMove);
+    li.addEventListener("pointerup", onDragEnd, { once: true });
+    li.addEventListener("pointercancel", onDragCancel, { once: true });
+  }
+  function onDragMove(e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 12) return;
+    if (!drag.moved) { drag.moved = true; drag.el.classList.add("dragging"); }
+    /* Find the stocking under the pointer and move the dragged one there. */
+    var target = document.elementFromPoint(e.clientX, e.clientY);
+    var over = target ? target.closest(".stocking") : null;
+    if (over && over !== drag.el) {
+      var from = order.indexOf(drag.note);
+      var to = order.indexOf(NOTES.filter(function (n) { return n.midi === +over.dataset.midi; })[0]);
+      if (from !== -1 && to !== -1 && from !== to) {
+        order.splice(to, 0, order.splice(from, 1)[0]);
+        render();
+        /* Keep the dragged element under the pointer after re-rendering. */
+        var fresh = rowEl.querySelector('[data-midi="' + drag.note.midi + '"]');
+        if (fresh) {
+          fresh.classList.add("dragging");
+          drag.el = fresh;
+          fresh.addEventListener("pointermove", onDragMove);
+          fresh.addEventListener("pointerup", onDragEnd, { once: true });
+          fresh.addEventListener("pointercancel", onDragCancel, { once: true });
+          try { fresh.setPointerCapture(e.pointerId); } catch (err) { /* pointer already released */ }
+        }
+      }
+    }
+  }
+  function endDrag() {
+    if (!drag) return;
+    var note = drag.note, moved = drag.moved;
+    if (drag.el) drag.el.classList.remove("dragging");
+    drag = null;
+    if (moved) {
+      var i = order.indexOf(note);
+      say("You moved the " + note.colour + " stocking — now in place " + (i + 1) + ".",
+        "Tap it to hear its note, then check your order when you are ready.");
+    }
+  }
+  function onDragEnd(e) {
+    var wasDrag = drag && drag.moved, note = drag ? drag.note : null;
+    endDrag();
+    if (!wasDrag && note) hearNote(note);
+  }
+  function onDragCancel() { endDrag(); }
+
+  function moveBy(note, d) {
+    if (finished || playing) return;
+    var i = order.indexOf(note), j = i + d;
+    if (i < 0 || j < 0 || j >= order.length) return;
+    order.splice(j, 0, order.splice(i, 1)[0]);
+    render();
+    say("You moved the " + note.colour + " stocking — now in place " + (j + 1) + ".",
+      "Tap it to hear its note, then check your order when you are ready.");
+    var fresh = rowEl.querySelector('[data-midi="' + note.midi + '"]');
+    if (fresh) fresh.focus();
+  }
+
+  /* --- Check the order --- */
+  function checkOrder() {
+    if (finished || playing) return;
+    for (var i = 0; i < order.length; i++) {
+      if (order[i].midi !== SORTED[i].midi) {
+        var wrong = order[i];
+        var dir = wrong.midi > SORTED[i].midi ? "too high" : "too low";
+        var el = rowEl.querySelector('[data-midi="' + wrong.midi + '"]');
+        if (el) {
+          el.classList.add("wrong");
+          setTimeout(function () { el.classList.remove("wrong"); }, 450);
+        }
+        say("Not quite yet — the stocking in place " + (i + 1) + " is " + dir + ".",
+          "Try a " + (dir === "too high" ? "lower" : "higher") + " note there. Barnaby is in no hurry.");
+        return false;
+      }
+    }
+    finish();
+    return true;
+  }
+  function finish() {
+    finished = true;
+    var items = rowEl.children;
+    for (var i = 0; i < items.length; i++) items[i].classList.add("right");
+    say("You did it! Lowest to highest — C, D, E, F, G, A.",
+      "Every stocking in its right place.");
+    ensureAudio().then(function () {
+      var t = ctx.currentTime + 0.15;
+      SORTED.forEach(function (n) { playNote(n.midi, 0.7, t); t += 0.45; });
+    });
+    setTimeout(function () { $("cheer").classList.add("go"); $("play-again").focus(); }, 2200);
+  }
+  function playAll() {
+    if (playing || finished) return;
+    ensureAudio().then(function () {
+      playing = true;
+      var t = ctx.currentTime + 0.1;
+      order.forEach(function (n) { playNote(n.midi, 0.7, t); t += 0.55; });
+      setTimeout(function () { playing = false; }, order.length * 550 + 400);
+    });
+  }
+  function reset(newOrder) {
+    finished = false; playing = false;
+    $("cheer").classList.remove("go");
+    order = newOrder || newShuffle();
+    render();
+    say("Barnaby has mixed up his stockings!",
+      "Tap each stocking to hear its note, then sort them from the lowest note to the highest.");
+  }
+  function setLevel(l) {
+    level = l;
+    $("easy").setAttribute("aria-pressed", l === "easy" ? "true" : "false");
+    $("harder").setAttribute("aria-pressed", l === "harder" ? "true" : "false");
+    render();
+    say(l === "easy" ? "Easy — the note letters are showing." : "Harder — no letters now, just your ears.",
+      "The stockings stay in the same order.");
+  }
+
+  /* --- Print sheet: rebuilt from the current shuffled order, letters hidden --- */
+  function buildPrintSheet() {
+    var tbl = $("print-table");
+    while (tbl.rows.length > 1) tbl.deleteRow(1);
+    order.forEach(function (note) {
+      var tr = tbl.insertRow();
+      tr.insertCell().textContent = "🧦";
+      tr.insertCell().textContent = note.colour;
+      var box = tr.insertCell();
+      box.className = "box";
+      box.textContent = "";
+    });
+  }
+  window.addEventListener("beforeprint", buildPrintSheet);
+
+  /* --- Controls --- */
+  $("check").addEventListener("click", checkOrder);
+  $("play-all").addEventListener("click", playAll);
+  $("mix").addEventListener("click", function () { reset(); });
+  $("print").addEventListener("click", function () { buildPrintSheet(); window.print(); });
+  $("play-again").addEventListener("click", function () { reset(); });
+  $("easy").addEventListener("click", function () { setLevel("easy"); });
+  $("harder").addEventListener("click", function () { setLevel("harder"); });
+
+  buildPrintSheet();
+  drawMascots();
+  reset();
+})();
+</script>
+</body>
+</html>
