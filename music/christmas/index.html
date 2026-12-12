@@ -78,9 +78,21 @@
     .feature, .grown { padding: 20px; }
     .advent .txt { padding: 24px 22px 26px; grid-template-columns: 1fr; }
   }
+  /* Shared site nav: sits on the night sky above the hero, gold like the home pill. */
+  .site-nav { background: linear-gradient(180deg, #221f57, #2e2a6b); color: #fff; padding: 10px 6vw; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
+  .site-nav .site-logo { font-family: Fredoka, sans-serif; font-size: 19px; line-height: 1.15; white-space: nowrap; }
+  .site-nav .site-logo small { display: block; font-family: Nunito, sans-serif; font-size: 13px; font-weight: 700; color: var(--gold); }
+  .site-nav nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .site-nav nav a { color: #fff; text-decoration: none; font-weight: 700; min-height: 52px; display: inline-flex; align-items: center; padding: 4px 2px; border-bottom: 3px solid transparent; }
+  .site-nav nav a:hover { text-decoration: underline; }
+  .site-nav nav a[aria-current="page"] { border-color: var(--gold); color: var(--gold); }
+  .site-foot a { color: inherit; }
+  @media print { .site-nav { display: none !important; } }
 </style>
 </head>
 <body>
+<div class="site-nav"><span class="site-logo">Melody &amp; Barnaby<small>Learning adventures</small></span>
+<nav aria-label="Main"><a href="/">Home</a><a href="/#nuggets" aria-current="page">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav></div>
 <header class="hero">
   <a class="home-link" href="/">← Melody &amp; Barnaby home</a>
   <svg class="scene" id="scene" viewBox="0 0 1200 520" aria-hidden="true"></svg>
@@ -127,6 +139,7 @@
 
   <h2>Christmas activities</h2>
   <p class="lead">Each one practises something from our Nuggets lessons, so every bit of Christmas fun is also real learning.</p>
+  <p class="lead"><a href="/puzzles/">Find all our puzzles</a> · <a href="/print/">Print the Christmas puzzles</a></p>
   <div class="grid">
     <a class="card" href="jingle_bells_sheet.html">
       <div class="icon" style="background:#fdeaea">🖨️</div>
@@ -236,7 +249,9 @@
     </div>
   </div>
 </main>
-<footer>Melody &amp; Barnaby's Music Nuggets · free music lessons for young children · arrangements © Andrew Lord 2026</footer>
+<footer>Melody &amp; Barnaby — free learning adventures for young children · melodyandbarnaby.com<br>
+<a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a> · <a href="https://www.instagram.com/melodyandbarnaby">Instagram</a> · <a href="/music/arcade.html">Lesson games</a> · <a href="/arcade/">Arcade — all games</a> · <a href="/#nuggets">Music</a> · <a href="/phonics/">Phonics</a> · <a href="/maths/">Maths</a> · <a href="/puzzles/">Puzzles</a> · <a href="/print/">Print</a> · <a href="/privacy/">Privacy and contact</a><br>
+arrangements © Andrew Lord 2026</footer>
 
 <script src="../mascots.js"></script>
 <script>
