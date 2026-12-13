@@ -113,7 +113,7 @@ the sitemap, keeping the `LESSON` map working and pulling latest
 Dec on all eleven pages he listed; the four Christmas puzzle pages
 still don't have it (Andrew's call). The counter's `sessionStorage` /
 `localStorage` flag is an exception to the no-storage rule that
-Andrew has not ruled on yet — open item, ask him. (4) Privacy page:
+Andrew ruled on 13 Dec 2026: the counter storage is totally fine and can stay as it is. (4) Privacy page:
 keep the "Counting how many times a page is opened" section and the
 "No personal data is recorded" line if reworking it. (5) Retired
 pupil mode: `music/auth.js` is a stub, `music/dashboard.html` is a
