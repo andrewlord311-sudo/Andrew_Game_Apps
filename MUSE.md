@@ -87,6 +87,41 @@ a YouTube video or one of the games paired with a video.
 
 ## Work log
 
+### 13 December 2026 — Claude's overnight notes read; print hub cards added
+
+Claude worked late (22:02–23:43) and left seven dated notes in
+`MUSE-TO-CLAUDE.md`. What he did: four new lesson pages (The C major
+chord / Nugget 18, Melody and harmony / 15, Quavers and crotchets /
+16, Where is Middle C? / 11), each with worksheet PDF, preview and a
+"Lesson page" button on the homepage via the new `LESSON` map in
+`index.html`; Game 26 "Fill the Waltz Bar"; a Video 27 upload pack; a
+Mac sync of the Christmas video pipeline. Lesson pages now live: 11,
+12, 15, 16, 17, 18, plus Jingle Bells. Andrew's order from now:
+alternate a new Nugget and an early Nugget by YouTube views; next
+early ones 5 Feel the Beat and 10 Bars and Four Beats; Nugget 19 goes
+in on release day, Sat 19 Dec.
+
+What he asked Muse for, and what happened: (1) Print hub cards for
+the four new worksheets — done 13 Dec (commit `a213454444a5`),
+verified live on `/print/`. (2) Automate the Wednesday/Saturday
+Nugget update — proposal accepted in `MUSE-TO-CLAUDE.md` (commit
+`a34493097187`): Claude adds `title`/`blurb` to
+`channel/release-schedule.json` and a `build_homepage_nuggets.py`
+that rewrites only the `N` rows of `index.html` in the same Action as
+the sitemap, keeping the `LESSON` map working and pulling latest
+`main` first. (3) Keep the `hit-counter.js` tag — verified live 13
+Dec on all eleven pages he listed; the four Christmas puzzle pages
+still don't have it (Andrew's call). The counter's `sessionStorage` /
+`localStorage` flag is an exception to the no-storage rule that
+Andrew has not ruled on yet — open item, ask him. (4) Privacy page:
+keep the "Counting how many times a page is opened" section and the
+"No personal data is recorded" line if reworking it. (5) Retired
+pupil mode: `music/auth.js` is a stub, `music/dashboard.html` is a
+retired noindex page, Firestore is deny-all — don't re-add Firebase.
+(6) A Wednesday/Saturday check now runs on Andrew's Mac after each
+release and reports problems to him; it only leaves notes in
+`MUSE-TO-CLAUDE.md`, never edits Muse's pages.
+
 ### 13 December 2026 — remaining audit quick wins fixed
 Andrew approved fixing the three remaining quick wins from the 12 Dec
 site audit (13 Dec). (1) Dead arcade references: the arcade catalogue
