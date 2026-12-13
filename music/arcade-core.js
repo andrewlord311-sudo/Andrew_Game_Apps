@@ -273,31 +273,13 @@
                 color: "#dc2626", // Red accent
                 file: "moo_keys.html",
                 comingSoon: false
-            },
-            {
-                title: "Ear Training Island",
-                description: "Listen closely to beautiful melodic intervals played by our guides and try to match the correct sequence.",
-                emoji: "👂",
-                color: "#3b82f6", // Blue accent
-                file: "ear_island.html",
-                comingSoon: true
-            },
-            {
-                title: "Circle of Fifths Spin",
-                description: "Spin the magic wheel to discover chord matching families, relative key minors, and sharp/flat patterns.",
-                emoji: "🎡",
-                color: "#eab308", // Yellow accent
-                file: "circle_fifths.html",
-                comingSoon: true
-            },
-            {
-                title: "Mascots' Sandbox Piano",
-                description: "Play your favorite songs on a digital interactive mini-keyboard with feedback from Melody and Barnaby.",
-                emoji: "🎹",
-                color: "#8b5cf6", // Purple accent
-                file: "sandbox_piano.html",
-                comingSoon: true
             }
+            // NOTE (13 Dec 2026): Ear Training Island (ear_island.html),
+            // Circle of Fifths Spin (circle_fifths.html) and Mascots'
+            // Sandbox Piano (sandbox_piano.html) were removed from this
+            // catalogue — the files do not exist yet, so no card should
+            // point at them. Re-add an entry here the day its game file
+            // lands, with comingSoon: false once its video is live.
         ];
 
         function hexToRgba(hex, alpha) {
