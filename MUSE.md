@@ -87,6 +87,37 @@ a YouTube video or one of the games paired with a video.
 
 ## Work log
 
+### 13 December 2026 — remaining audit quick wins fixed
+Andrew approved fixing the three remaining quick wins from the 12 Dec
+site audit (13 Dec). (1) Dead arcade references: the arcade catalogue
+(`music/arcade-core.js`) listed three games whose files do not exist —
+Ear Training Island (`ear_island.html`), Circle of Fifths Spin
+(`circle_fifths.html`) and Mascots' Sandbox Piano
+(`sandbox_piano.html`). All 36 catalogue entries were checked against
+the repo: only those three were missing. They were removed from the
+catalogue (a dated note in the file says to re-add an entry the day
+its game file lands). Note: they never actually led a child to a dead
+end — the public arcade filters them out, and the all-games
+teacher/testing page shows them as locked, unclickable cards — but no
+reference to a non-existent file should remain. The `MASCOTS`
+reference was checked and left alone: it is a call to the `MASCOTS`
+object in `music/mascots.js`, not a file reference. (2) Jingle Bells
+video: the homepage now links the video
+(`https://www.youtube.com/watch?v=v_DTb43acnE`) with a "Watch Jingle
+Bells" button in the Print section, beside "See what to print", and
+the section names Jingle Bells and Ode to Joy. (3) Subscribe CTA: a
+"Subscribe on YouTube" button for grown-ups in the grown-ups section
+("Grown-ups — new Nuggets land on Wednesdays and Saturdays. Subscribe
+to the channel so you don't miss one."), linking to the channel; it
+never asks children to subscribe. The homepage `LESSON` map and
+`lessonOf()` function (Claude's) and the `hit-counter.js` tag before
+`</body>` were left exactly as they are. Verified live by fetching:
+homepage, both arcade pages, a sample game, Puzzles and Print all 200;
+the video link and CTA present once on the live homepage; no `file:`
+reference to any of the three dead games remains in the live
+catalogue; the Nugget data array untouched. A live visual phone check
+is still outstanding — subagents cannot drive a live browser.
+
 ### 12 December 2026 — subjects-first rebuild
 Andrew's objective is children's education, broader than music, so the
 site was rebuilt subjects-first with the shared nav Home · Music ·
@@ -254,9 +285,9 @@ the page; Muse added extra clearance below the dock the same day.
 - Remaining Christmas puzzles, not built: Harmony's Snowflake Pairs,
   Rhythm Wrapping Paper, The Missing Carol.
 - Remaining audit items: meta/canonical/social tags on the arcade and
-  game pages; the four broken arcade references; Jingle Bells video
-  linked from the homepage; a subscribe call-to-action for grown-ups;
-  verifying the Firestore rules (read-only, do not change).
+  game pages; verifying the Firestore rules (read-only, do not change).
+  Fixed 13 Dec 2026: the three dead arcade references, the Jingle
+  Bells video link on the homepage, and the grown-ups subscribe CTA.
 - Sounds of Christmas voicing/upload is a video matter — with Claude,
   not Muse — ahead of its Tuesday upload / Wednesday live date.
 
