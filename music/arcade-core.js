@@ -187,6 +187,14 @@
                 comingSoon: false
             },
             {
+                title: "Build the Scale",
+                description: "Climb the C major scale, spot tones and semitones, then build a major scale from any note with the pattern.",
+                emoji: "🪜",
+                color: "#7c3aed", // Purple
+                file: "build_the_scale.html",
+                comingSoon: false
+            },
+            {
                 title: "Beat Tapper",
                 description: "Feel the beat! Tap along with the drum, keep the beat going when it stops, and decide: steady or wobbly?",
                 emoji: "🥁",

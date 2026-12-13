@@ -128,6 +128,13 @@
       "videoId": "3z3qrHc1BIw",
       "publishAfter": "2027-01-16T08:00:00Z",
       "done": false
+    },
+    {
+      "game": "build_the_scale.html",
+      "video": 27,
+      "videoId": "1svN-byJXhU",
+      "publishAfter": "2027-01-23T08:00:00Z",
+      "done": false
     }
   ]
 }

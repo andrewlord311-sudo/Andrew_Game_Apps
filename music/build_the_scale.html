@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build the Scale | Free music game for kids | Melody &amp; Barnaby</title>
+    <meta name="description" content="A free music game for children: build the major scale one step at a time, with tones and semitones, starting on C, G, D or F.">
+    <link rel="canonical" href="https://melodyandbarnaby.com/music/build_the_scale.html">
+    <meta property="og:title" content="Build the Scale | Free music game for kids | Melody &amp; Barnaby">
+    <meta property="og:description" content="A free music game for children: build the major scale one step at a time, with tones and semitones, starting on C, G, D or F.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://melodyandbarnaby.com/music/build_the_scale.html">
+    <meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/noto-music.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="tailwind.css">
+    <style>
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle, #ccfbf1 0%, #ede9fe 100%);
+            min-height: 100vh;
+        }
+        .kids-title {
+            font-family: 'Fredoka One', cursive;
+        }
+        .mascot-bounce { animation: idle-bounce 2s ease-in-out infinite alternate; }
+        @keyframes idle-bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+        .mascot-spin { animation: happy-spin 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1; }
+        @keyframes happy-spin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.3); } 100% { transform: rotate(360deg) scale(1); } }
+        .mascot-sad { animation: sad-shake 0.5s ease-in-out 1; }
+        @keyframes sad-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-10px) rotate(-5deg); } 40%, 80% { transform: translateX(10px) rotate(5deg); } }
+        .confetti { position: absolute; pointer-events: none; width: 12px; height: 12px; border-radius: 50%; animation: blow-up 1s ease-out forwards; }
+        @keyframes blow-up { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+        button { touch-action: manipulation; }
+        .sg { font-family: 'Noto Music', 'Fredoka One', serif; font-size: 1.5em; line-height: 1; }
+    </style>
+
+</head>
+<body class="py-2 px-4 flex items-center justify-center">
+
+    <div id="game-card" class="max-w-xl w-full bg-white rounded-3xl shadow-2xl border-4 border-purple-400 p-4 relative overflow-hidden">
+
+        <div class="flex justify-between items-center mb-2">
+            <div class="flex gap-2">
+                <span class="bg-yellow-100 text-yellow-800 px-3 py-1.5 rounded-full font-bold text-sm shadow-sm flex items-center gap-1">⭐ Score: <span id="score">0</span></span>
+                <span class="bg-orange-100 text-orange-800 px-3 py-1.5 rounded-full font-bold text-sm shadow-sm flex items-center gap-1">🔥 Streak: <span id="streak">0</span></span>
+            </div>
+            <div class="flex items-center gap-1 text-2xl" id="hearts-container">❤️❤️❤️</div>
+        </div>
+
+        <h1 class="kids-title text-3xl text-purple-600 text-center mb-1">Build the Scale</h1>
+        <p class="text-slate-500 text-center text-sm font-semibold mb-3">Tone, tone, semitone, tone, tone, tone, semitone</p>
+
+        <div class="grid grid-cols-3 gap-2 bg-rose-50 p-2 rounded-2xl mb-2 border border-rose-100">
+            <button id="btn-stage-1" onclick="setStage(1)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🪜 Stage 1: Climb C</button>
+            <button id="btn-stage-2" onclick="setStage(2)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🔎 Stage 2: Tone or semitone?</button>
+            <button id="btn-stage-3" onclick="setStage(3)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🎹 Stage 3: Any note</button>
+        </div>
+
+        <div class="flex items-center gap-3 bg-rose-50 p-2 rounded-2xl border border-rose-100 mb-2">
+            <div id="mascot-avatar" class="mascot-bounce shrink-0 transition-transform"></div>
+            <div class="relative bg-white border border-rose-100 p-2 rounded-xl shadow-sm w-full">
+                <div class="absolute top-1/2 -left-2 w-4 h-4 -translate-y-1/2 rotate-45 bg-white border-l border-b border-rose-50"></div>
+                <p id="mascot-dialog" class="text-slate-700 font-bold text-sm leading-snug"></p>
+            </div>
+        </div>
+
+        <div class="relative bg-slate-50 rounded-2xl p-2 border-2 border-slate-200 mb-2 flex justify-center items-center">
+            <canvas id="canvas" width="360" height="200" class="w-full rounded-xl bg-white shadow-inner" style="touch-action:manipulation;max-height:230px"></canvas>
+            <div id="confetti-holder" class="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"></div>
+            <div id="overlay" class="absolute inset-0 bg-white/95 backdrop-blur-sm rounded-2xl flex flex-col justify-center items-center p-6 text-center hidden transition-opacity duration-300 z-50">
+                <div id="overlay-mascot" class="mb-3 mascot-bounce"></div>
+                <h3 id="overlay-title" class="kids-title text-3xl text-rose-600 mb-2">Stage Passed!</h3>
+                <p id="overlay-msg" class="text-slate-600 font-bold mb-4">Incredible job!</p>
+                <button id="overlay-btn" onclick="dismissOverlay()" class="bg-yellow-400 text-slate-800 font-extrabold px-8 py-3 rounded-full border-b-4 border-yellow-600 hover:brightness-105 active:scale-95 transition-all text-lg">Next Challenge!</button>
+            </div>
+        </div>
+
+        <div id="question-text" class="text-center text-lg font-black text-slate-800 mb-1">&nbsp;</div>
+        <div id="feedback" class="text-center text-base font-bold min-h-[24px] text-slate-700 mb-2">&nbsp;</div>
+
+        <div class="grid grid-cols-1 gap-2 mb-3" id="answer-buttons"></div>
+
+        <div class="flex justify-between items-center text-xs">
+            <button onclick="toggleHints()" class="bg-purple-100 text-purple-700 border-b-2 border-purple-300 font-bold px-4 py-2 rounded-xl hover:bg-purple-200">💡 <span id="hint-btn-text">Turn Hints On</span></button>
+            <button onclick="resetGame()" class="bg-rose-100 text-rose-700 border-b-2 border-rose-300 font-bold px-4 py-2 rounded-xl hover:bg-rose-200">🔄 Reset Score</button>
+        </div>
+    </div>
+    <script>window.GP_TOTAL_STAGES = 3;</script>
+    <script src="mascots.js"></script>
+    <script src="auth.js"></script>
+    <script src="back-link.js"></script>
+    <script src="reward-system.js"></script>
+    <script src="hit-counter.js"></script>
+    <script src="game-progress.js"></script>
+    <script>
+        const $ = id => document.getElementById(id);
+        const canvas = $('canvas'), ctx = canvas.getContext('2d');
+        let currentStage = 1, score = 0, streak = 0, lives = 3, hintsEnabled = false, controlLock = false;
+        let sc = null, step = 0, strip = [], round = null, askGap = -1, s1Msg = '';
+        const pick = a => a[Math.floor(Math.random() * a.length)];
+
+        // Same picture as video 27: the pattern T T S T T T S, tone = purple (two semitones), semitone = orange (next-door keys).
+        const PAT = [2, 2, 1, 2, 2, 2, 1];
+        const PUR = '#7c3aed', ORG = '#f59e0b', TEAL = '#2dd4bf';
+        const SCALES = {
+            C: { s: 0, names: ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C'] },
+            G: { s: 7, names: ['G', 'A', 'B', 'C', 'D', 'E', 'F♯', 'G'] },
+            D: { s: 2, names: ['D', 'E', 'F♯', 'G', 'A', 'B', 'C♯', 'D'] },
+            F: { s: 5, names: ['F', 'G', 'A', 'B♭', 'C', 'D', 'E', 'F'] }
+        };
+        function makeScale(key) { const d = SCALES[key], keys = [d.s]; PAT.forEach(p => keys.push(keys[keys.length - 1] + p)); return { key, keys, names: d.names }; }
+
+        const dialogs = {
+            1: "Climb the C major ladder! Tap the next note up. Each step is a tone (T) or a semitone (S): see the pattern fill in at the top.",
+            2: "Look at the two purple keys. Is there a black key between them? Then it is a tone. If not, it is a semitone.",
+            3: "A scale can start on any note! Use the pattern: a tone skips one key, a semitone is the very next key. Black keys will join in."
+        };
+
+        // ---- audio ----------------------------------------------------------------------------------------------
+        let audioCtx = null;
+        function getAudioContext() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
+        function playTone(freq, type = 'triangle', duration = 0.5, vol = 0.3, delay = 0) {
+            try { const ac = getAudioContext(), osc = ac.createOscillator(), gain = ac.createGain(), t0 = ac.currentTime + delay;
+                osc.type = type; osc.frequency.setValueAtTime(freq, t0); gain.gain.setValueAtTime(0, t0); gain.gain.linearRampToValueAtTime(vol, t0 + 0.05); gain.gain.exponentialRampToValueAtTime(0.01, t0 + duration);
+                osc.connect(gain); gain.connect(ac.destination); osc.start(t0); osc.stop(t0 + duration + 0.05); } catch (e) {}
+        }
+        function playFailBuzz() { playTone(110, 'sawtooth', 0.35); }
+        function playCheer() {
+            try { const ac = getAudioContext(), now = ac.currentTime, len = Math.floor(ac.sampleRate * 0.9), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.18 ? 1 : 0.15);
+                const src = ac.createBufferSource(); src.buffer = buf; const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.7;
+                const ng = ac.createGain(); ng.gain.setValueAtTime(0.0001, now); ng.gain.exponentialRampToValueAtTime(0.28, now + 0.05); ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+                src.connect(bp); bp.connect(ng); ng.connect(ac.destination); src.start(now); } catch (e) {}
+        }
+        function playSuccessArpeggio() { playCheer(); setTimeout(playCheer, 450); }
+        const NK = 20;                                   // keys 0..19 = C4 to G5 (piano samples 60 to 79)
+        const freq = k => 261.63 * Math.pow(2, k / 12);
+        const pianoBuf = {};
+        function loadPiano() { const ac = getAudioContext(); for (let k = 0; k < NK; k++) fetch('christmas/piano/' + (60 + k) + '.mp3').then(r => r.arrayBuffer()).then(ab => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej))).then(b => { pianoBuf[k] = b; }).catch(() => {}); }
+        function playKey(k, delay = 0) {
+            const b = pianoBuf[k];
+            if (!b) { playTone(freq(k), 'triangle', 0.7, 0.3, delay); return; }
+            try { const ac = getAudioContext(), src = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + delay, dur = 0.9;
+                src.buffer = b; g.gain.setValueAtTime(0.85, t); g.gain.setValueAtTime(0.85, t + 0.5); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+                src.connect(g); g.connect(ac.destination); src.start(t); src.stop(t + dur + 0.05); } catch (e) {}
+        }
+        function playScale(keys) { keys.forEach((k, i) => playKey(k, i * 0.42)); }
+
+        // ---- the keyboard picture ---------------------------------------------------------------------------------
+        const WI = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19], BI = [1, 3, 6, 8, 10, 13, 15, 18];
+        const KX0 = 12, KW = 28, KT = 54, KH = 116, BW = 18, BH = 72;
+        const isBlack = k => BI.includes(k);
+        const kx = k => isBlack(k) ? KX0 + (WI.indexOf(k - 1) + 1) * KW : KX0 + WI.indexOf(k) * KW + KW / 2;
+        function mix(hex, a) { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, f = v => Math.round(255 - (255 - v) * a); return `rgb(${f(r)},${f(g)},${f(b)})`; }
+        // lit: {k: colour}; names: {k: 'text'}; outline: key to ring (hint); strip: 7 entries (null, 'T', 'S'); cur: strip index to ring ('?')
+        function draw(lit, names, outline, stripCols, cur, pale) {
+            const c = ctx; c.clearRect(0, 0, 360, 200);
+            // the pattern strip: seven circles, T for a tone, S for a semitone
+            for (let i = 0; i < 7; i++) {
+                const x = 50 + i * 43.3, v = stripCols[i], semi = PAT[i] === 1;
+                c.beginPath(); c.arc(x, 24, 15, 0, 7);
+                if (v) { c.fillStyle = v === 'S' ? ORG : PUR; c.fill(); c.fillStyle = '#fff'; c.font = '19px "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(v, x, 25); }
+                else { c.fillStyle = '#f1f5f9'; c.fill(); c.strokeStyle = i === cur ? '#f59e0b' : '#cbd5e1'; c.lineWidth = i === cur ? 4 : 2; c.stroke();
+                    if (pale) { c.fillStyle = '#94a3b8'; c.font = '17px "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(semi ? 'S' : 'T', x, 25); }
+                    else if (i === cur) { c.fillStyle = '#f59e0b'; c.font = '20px "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', x, 25); } }
+            }
+            WI.forEach((k, i) => { const col = lit[k];
+                c.fillStyle = col ? mix(col, 0.45) : '#f8fafc'; c.strokeStyle = col || '#94a3b8'; c.lineWidth = col ? 4 : 2;
+                c.beginPath(); c.roundRect(KX0 + i * KW + 1, KT, KW - 2, KH, 5); c.fill(); c.stroke(); });
+            BI.forEach(k => { const col = lit[k];
+                c.fillStyle = col || '#241f3d'; c.strokeStyle = col ? '#fff' : '#241f3d'; c.lineWidth = col ? 3 : 1;
+                c.beginPath(); c.roundRect(kx(k) - BW / 2, KT, BW, BH, 4); c.fill(); c.stroke(); });
+            if (outline !== null && outline !== undefined) { c.strokeStyle = '#f59e0b'; c.lineWidth = 5; c.setLineDash([6, 4]); c.beginPath();
+                if (isBlack(outline)) c.roundRect(kx(outline) - BW / 2 - 2, KT - 2, BW + 4, BH + 4, 5); else c.roundRect(kx(outline) - KW / 2 + 1, KT - 2, KW - 2, KH + 4, 6); c.stroke(); c.setLineDash([]); }
+            Object.entries(names || {}).forEach(([k, t]) => { k = +k; c.font = '15px "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+                if (isBlack(k)) { c.fillStyle = '#fff'; c.fillText(t, kx(k), KT + BH - 14); } else { c.fillStyle = '#1f2937'; c.fillText(t, kx(k), KT + KH - 14); } });
+        }
+        function litFor(n) { const lit = {}, nm = {}; for (let i = 0; i < n; i++) { const k = sc.keys[i]; lit[k] = (i === 0 || i === 7) ? PUR : TEAL; nm[k] = sc.names[i]; } return [lit, nm]; }
+        const say = (t, cls = 'text-slate-700') => { const f = $('feedback'); f.className = 'text-center text-base font-bold min-h-[24px] mb-2 ' + cls; f.innerText = t; };
+        const dlg = t => { $('mascot-dialog').innerText = t; };
+
+        function scoreUp() {
+            score += 10; streak++; $('score').innerText = score; $('streak').innerText = streak;
+            Tracking.logAnswer({ correct: true, stage: currentStage }); RewardSystem.correct(); triggerConfetti();
+        }
+        function missed(msg) {
+            say(msg, 'text-rose-500'); playFailBuzz(); Tracking.logAnswer({ correct: false, stage: currentStage });
+            if (currentStage === 1) return;                // no hearts lost while climbing the ladder
+            streak = 0; lives--; $('streak').innerText = streak; updateHearts();
+            controlLock = true; setTimeout(() => { controlLock = false; }, 700);
+            if (lives <= 0) setTimeout(triggerGameOver, 900);
+        }
+
+        // ---- stage 1: climb the C major ladder (continue from some notes already in place) --------------------------
+        function newClimb() {
+            controlLock = false; sc = makeScale('C'); step = 1 + pick([0, 1, 2, 3]); strip = [null, null, null, null, null, null, null];
+            for (let i = 0; i < step - 1; i++) strip[i] = PAT[i] === 1 ? 'S' : 'T';
+            $('question-text').innerText = 'Tap the next note of the C major scale.';
+            say(''); drawClimb();
+        }
+        function drawClimb() { const [lit, nm] = litFor(step); draw(lit, nm, hintsEnabled && step < 8 ? sc.keys[step] : null, strip, step - 1); }
+        // ---- stage 2: is this step a tone or a semitone? (the C major steps, one at a time) --------------------------
+        let doneGaps = [];
+        function newGap() {
+            controlLock = false; sc = makeScale('C'); say('');
+            if (doneGaps.length >= 7) doneGaps = [];
+            const left = [0, 1, 2, 3, 4, 5, 6].filter(g => !doneGaps.includes(g));
+            const semis = left.filter(g => PAT[g] === 1), tones = left.filter(g => PAT[g] === 2);
+            let pool = (semis.length && (!tones.length || Math.random() < 0.45)) ? semis : tones;
+            let g; do { g = pick(pool); } while (pool.length > 1 && g === askGap); askGap = g;
+            strip = [0, 1, 2, 3, 4, 5, 6].map(i => doneGaps.includes(i) ? (PAT[i] === 1 ? 'S' : 'T') : null);
+            $('question-text').innerText = 'Look at the two purple keys. Tone or semitone?';
+            const lit = {}; const [l2, nm] = litFor(8); Object.keys(l2).forEach(k => lit[k] = TEAL); lit[sc.keys[g]] = PUR; lit[sc.keys[g + 1]] = PUR;
+            draw(lit, nm, null, strip, g); setTimeout(() => { playKey(sc.keys[g]); playKey(sc.keys[g + 1], 0.6); }, 250);
+            const box = $('answer-buttons'); box.className = 'grid grid-cols-2 gap-2 mb-3'; box.innerHTML = '';
+            [['S', 'Semitone'], ['T', 'Tone']].forEach(([k, label]) => { const b = document.createElement('button'); b.className = BTN; b.innerText = label; b.onclick = () => answerGap(k); box.appendChild(b); });
+            if (hintsEnabled) { const h = document.createElement('div'); h.className = 'col-span-2 text-center text-xs font-bold text-purple-600 bg-purple-50 rounded-xl py-1'; h.innerText = 'E to F and B to C have no black key between them: semitone!'; box.appendChild(h); }
+        }
+        function answerGap(a) {
+            if (controlLock) return; const g = askGap, right = PAT[g] === 1 ? 'S' : 'T';
+            if (a === right) {
+                controlLock = true; doneGaps.push(g); strip[g] = right;
+                const lit = {}, [l2, nm] = litFor(8); Object.keys(l2).forEach(k => lit[k] = TEAL); lit[sc.keys[g]] = PUR; lit[sc.keys[g + 1]] = PUR; if (right === 'T') lit[sc.keys[g] + 1] = ORG;
+                draw(lit, nm, null, strip, -1);
+                say(right === 'S' ? '⭐ A semitone: no black key between them! ⭐' : '⭐ A tone: two semitones, a black key between! ⭐', 'text-green-600');
+                dlg(right === 'S' ? 'Next-door keys: a semitone.' : 'One key in between: a tone.'); scoreUp(); setTimeout(newGap, 2600);
+            } else missed(PAT[g] === 1 ? 'Not quite. Is there a black key between them? No: so it is a semitone.' : 'Not quite. There is a black key between them: that makes it a tone.');
+        }
+        const BTN = 'bg-gradient-to-b from-purple-400 to-purple-500 hover:from-purple-500 hover:to-purple-600 text-white font-bold text-lg py-3 rounded-2xl border-b-4 border-purple-700 active:translate-y-1 active:border-b-0 transition-all';
+
+        // ---- stage 3: build a major scale from any note using the pattern ----------------------------------------------
+        let lastKey = '';
+        function newBuild() {
+            controlLock = false; let key; do { key = pick(['C', 'G', 'D', 'F']); } while (key === lastKey); lastKey = key;
+            sc = makeScale(key); step = 1; strip = [null, null, null, null, null, null, null]; say('');
+            drawBuild(); playKey(sc.keys[0]);
+        }
+        function drawBuild() {
+            const [lit, nm] = litFor(step); const i = step - 1;
+            const want = PAT[i] === 2 ? 'a TONE up (skip one key)' : 'a SEMITONE up (the very next key)';
+            $('question-text').innerText = step < 8 ? `${sc.names[0]} major: now ${want}` : '';
+            draw(lit, nm, hintsEnabled && step < 8 ? sc.keys[step] : null, strip, step < 8 ? i : -1, true);
+        }
+        // ---- taps on the keyboard (stages 1 and 3) -------------------------------------------------------------------
+        canvas.addEventListener('pointerdown', e => {
+            if (controlLock) return;
+            const rc = canvas.getBoundingClientRect(), x = (e.clientX - rc.left) * 360 / rc.width, y = (e.clientY - rc.top) * 200 / rc.height;
+            let hit = null; BI.forEach(k => { if (x >= kx(k) - BW / 2 && x <= kx(k) + BW / 2 && y >= KT && y <= KT + BH) hit = k; });
+            if (hit === null) WI.forEach((k, i) => { if (x >= KX0 + i * KW && x < KX0 + (i + 1) * KW && y >= KT && y <= KT + KH) hit = k; });
+            if (hit === null) return; playKey(hit);
+            if (currentStage === 1) tapClimb(hit); else if (currentStage === 3) tapBuild(hit);
+        });
+        function tapClimb(k) {
+            if (step >= 8) return; const want = sc.keys[step];
+            if (k === want) {
+                strip[step - 1] = PAT[step - 1] === 1 ? 'S' : 'T'; step++; drawClimb(); scoreUp();
+                say(`${sc.names[step - 1]}! ${PAT[step - 2] === 1 ? 'A semitone step.' : 'A tone step.'}`, 'text-green-600');
+                if (step >= 8) {
+                    controlLock = true; say('⭐ C major! Tone, tone, semitone, tone, tone, tone, semitone! ⭐', 'text-green-600');
+                    dlg('That is the C major scale: all the white keys from C to C. The semitones are E to F and B to C.');
+                    setTimeout(() => playScale(sc.keys), 400); setTimeout(newClimb, 4800);
+                }
+            } else missed(`Not that one. The next note after ${sc.names[step - 1]} is ${sc.names[step]}, the next white key.`);
+        }
+        function tapBuild(k) {
+            if (step >= 8) return; const want = sc.keys[step];
+            if (k === want) {
+                strip[step - 1] = PAT[step - 1] === 1 ? 'S' : 'T'; step++; drawBuild(); scoreUp();
+                say(`${sc.names[step - 1]}!`, 'text-green-600');
+                if (step >= 8) { controlLock = true; say(`⭐ ${sc.names[0]} major! The same pattern, different notes! ⭐`, 'text-green-600'); dlg(`${sc.names[0]} major: ${sc.names.join(' ')}. The pattern T T S T T T S made it a major scale!`); setTimeout(() => playScale(sc.keys), 400); setTimeout(newBuild, 5200); }
+            } else {
+                const d = k - sc.keys[step - 1], need = PAT[step - 1];
+                missed(d === need ? '' : need === 2 ? 'A tone skips one key: it is two semitones up.' : 'A semitone is the very next key, black or white.');
+            }
+        }
+
+        // ---- stages and furniture -----------------------------------------------------------------------------------------
+        const SVG_MELODY = MASCOTS.html('melody', 'w-16 h-16 drop-shadow-md');
+        function setStage(n) {
+            currentStage = n;
+            for (let i = 1; i <= 3; i++) $('btn-stage-' + i).className = 'py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200 ' + (i === n ? 'bg-rose-400 text-white border-b-2 border-rose-600 shadow' : 'bg-slate-100 text-slate-600 hover:bg-slate-200');
+            dlg(dialogs[n]); resetStats(); $('hearts-container').style.visibility = n >= 2 ? 'visible' : 'hidden';
+            if (n !== 2) { $('answer-buttons').innerHTML = ''; $('answer-buttons').className = ''; }
+            else doneGaps = [];
+            say(''); if (n === 1) newClimb(); else if (n === 2) newGap(); else newBuild();
+        }
+        if (typeof RewardSystem !== 'undefined') RewardSystem.onAnimalComplete(() => { triggerStageComplete(); });
+        function triggerConfetti() {
+            const holder = $('confetti-holder'), colors = ['#f43f5e', '#3b82f6', '#10b981', '#eab308', '#a855f7', '#ff7849'];
+            for (let i = 0; i < 40; i++) { const p = document.createElement('div'); p.className = 'confetti'; const a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 120;
+                p.style.setProperty('--dx', `${Math.cos(a) * d}px`); p.style.setProperty('--dy', `${Math.sin(a) * d}px`); p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)]; p.style.left = '50%'; p.style.top = '50%'; holder.appendChild(p); setTimeout(() => p.remove(), 1000); }
+        }
+        function updateHearts() { const c = $('hearts-container'); c.innerHTML = ''; for (let i = 0; i < 3; i++) c.innerHTML += i < lives ? '❤️' : '🖤'; }
+        function triggerStageComplete() {
+            controlLock = true; GameProgress.stageCleared(currentStage); playSuccessArpeggio();
+            $('overlay-mascot').innerHTML = SVG_MELODY; $('overlay-title').innerText = '🌟 Sensational! 🌟';
+            const oMsg = $('overlay-msg'), oBtn = $('overlay-btn');
+            if (currentStage < 3) { oMsg.innerText = `You completed Stage ${currentStage}! Ready for Stage ${currentStage + 1}?`; oBtn.innerText = 'Go to Next Stage!'; oBtn.onclick = () => { dismissOverlay(); setStage(currentStage + 1); }; }
+            else { oMsg.innerText = 'Amazing! You can build a major scale on any note with the pattern tone, tone, semitone, tone, tone, tone, semitone!'; oBtn.innerText = 'Back to Arcade!'; oBtn.onclick = () => { dismissOverlay(); location.href = (window.ARCADE_URL || 'music_arcade.html'); }; }
+            $('overlay').classList.remove('hidden');
+        }
+        function triggerGameOver() {
+            controlLock = true; $('overlay-mascot').innerHTML = SVG_MELODY; $('overlay-title').innerText = 'No More Hearts!'; $('overlay-msg').innerText = "Let's take another look and try this stage again!";
+            const oBtn = $('overlay-btn'); oBtn.innerText = 'Restart Stage'; oBtn.onclick = () => { dismissOverlay(); setStage(currentStage); }; $('overlay').classList.remove('hidden');
+        }
+        function dismissOverlay() { $('overlay').classList.add('hidden'); controlLock = false; }
+        function resetStats() { streak = 0; lives = 3; $('streak').innerText = streak; updateHearts(); }
+        function resetGame() { score = 0; $('score').innerText = score; setStage(1); }
+        function toggleHints() {
+            hintsEnabled = !hintsEnabled; $('hint-btn-text').innerText = hintsEnabled ? 'Turn Hints Off' : 'Turn Hints On';
+            if (currentStage === 1) drawClimb(); else if (currentStage === 2) newGap(); else drawBuild();
+        }
+        document.addEventListener('DOMContentLoaded', async () => {
+            try { const f = new FontFace('Noto Music', 'url(fonts/noto-music.woff2)'); document.fonts.add(f); await f.load(); } catch (e) {}
+            $('mascot-avatar').innerHTML = SVG_MELODY; loadPiano(); setStage(1);
+        });
+        // set to the video's address once it is published (the release job does this), and a "Watch the video" link appears
+        const VIDEO_URL = '';
+        document.addEventListener('DOMContentLoaded', () => {
+            if (VIDEO_URL) { const a = document.createElement('a'); a.href = VIDEO_URL; a.target = '_blank'; a.rel = 'noopener'; a.className = 'block text-center text-xs font-bold text-purple-600 underline mt-2'; a.innerText = '▶ Watch the video: The major scale'; $('game-card').appendChild(a); }
+        });
+    </script>
+</body>
+</html>
