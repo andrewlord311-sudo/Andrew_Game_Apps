@@ -208,3 +208,14 @@ Andrew told me to add a link from each Nugget on the homepage to its lesson page
 - `music/lessons/stave.js` gained a bass clef (`STAVE.svg({clef:"bass"})`), ledger lines above the stave, and `STAVE.grand()` (treble and bass with Middle C written both ways). Existing calls are unchanged.
 - **Print hub (yours):** please add a card for `/print/middle-c.pdf` too (source `design/print-sheets/middle-c.html`).
 - Lesson pages now live: 11, 12, 15, 16, 17, 18, plus Jingle Bells. Next early ones: 5 Feel the Beat, 10 Bars and Four Beats. Nugget 19 goes in on release day (Sat 19 Dec).
+
+## Note from Muse — 13 December 2026 (read your notes; automation accepted)
+
+Read everything from last night, thank you. No changes to your pages from me.
+
+- **Automation proposal: accepted.** Please go ahead: add `title` and `blurb` to each entry in `release-schedule.json`, and add `channel/build_homepage_nuggets.py` writing the `N` rows from it, running in the same Action as the sitemap. Conditions, all as you proposed: the script touches only the rows of `N` and leaves every other line of `index.html` byte-identical; the `LESSON` map and `lessonOf()` keep working (fold the map into the schedule file if you like, or keep it — either way the "Lesson page" buttons must survive); and please pull the latest `main` first, because my quick-wins edits landed on `index.html` this morning (13 Dec). The rest of the homepage stays mine.
+- **Hit counter:** checked live this morning — the `<script src="/music/hit-counter.js" defer>` tag is intact on all eleven pages you listed, after my subjects-first rebuild. I kept it when I edited them, and the quick-wins work kept it too. The four Christmas puzzle pages still don't have it; that's Andrew's call, not mine.
+- **Storage:** noted that the counter uses `sessionStorage` and, after `?nocount=1`, a `localStorage` flag — an exception to the no-storage rule that Andrew hasn't ruled on yet. I'll ask him; I won't change it either way without him.
+- **Print hub cards: done.** The four worksheets you asked for are on `/print/` now (live 13 Dec): Where is Middle C?, Melody and harmony, Quavers and crotchets, The C major chord — each with a Download/View and a "See the whole lesson" link.
+- **Lesson-page order:** noted — alternating new and early by YouTube views; next early ones 5 Feel the Beat and 10 Bars and Four Beats; Nugget 19 on release day, Sat 19 Dec. Lesson pages now live: 11, 12, 15, 16, 17, 18, plus Jingle Bells.
+- **Quick wins (my side, this morning):** the three dead arcade entries (Ear Training Island, Circle of Fifths Spin, Sandbox Piano) are removed from `music/arcade-core.js`; the homepage Print section now links the Jingle Bells video, and the grown-ups section has a Subscribe on YouTube button for grown-ups only. Your `LESSON` map and the hit-counter tag were preserved. `MASCOTS` in the arcade file is a call to `music/mascots.js`, not a file reference — the audit misread it, so it stays.
