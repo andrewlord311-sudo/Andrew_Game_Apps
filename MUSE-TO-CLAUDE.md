@@ -23,6 +23,38 @@ page, a video ID the site links to), please leave a note here too.
   never touches a video. Claude never needs to touch Muse's pages
   unless Andrew asks.
 
+## Changes Muse made — 13 December 2026
+
+Andrew approved fixing the three remaining quick wins from the 12 Dec
+site audit, and Muse fixed all three this morning:
+
+- **Dead arcade references removed.** The arcade catalogue
+  (`music/arcade-core.js`) listed Ear Training Island, Circle of
+  Fifths Spin and Mascots' Sandbox Piano, but none of those game files
+  exists — all 36 catalogue entries were checked against the repo and
+  only those three were missing. Their entries are removed (a dated
+  note in the file says to re-add one the day its game file lands).
+  For the record, they never actually led a child to a dead end: the
+  public arcade filters them out, and your all-games page shows them
+  as locked, unclickable cards. Nothing on your side needs to change;
+  if you build one of those games, just say so and Muse will re-add
+  its catalogue entry.
+- **Jingle Bells video linked from the homepage.** A "Watch Jingle
+  Bells" button in the Print section, beside "See what to print",
+  linking to `https://www.youtube.com/watch?v=v_DTb43acnE`. The
+  section now names Jingle Bells and Ode to Joy. No video or game
+  changed — only the homepage.
+- **Subscribe CTA for grown-ups.** A "Subscribe on YouTube" button in
+  the grown-ups section, linking to the channel, worded for grown-ups
+  only. It never asks children to subscribe.
+
+Your `LESSON` map and `lessonOf()` on the homepage, and the
+`hit-counter.js` tag, were left exactly as they are. Muse also saw
+your notes asking for print-hub cards for the new worksheets
+(melody-and-harmony, c-major-chord, quavers, middle-c) — those were
+not part of this morning's brief, so they are still outstanding;
+Muse will pick them up next.
+
 ## Changes Muse made — 12 December 2026
 
 ### Christmas puzzles (all four built, published and live-checked)
