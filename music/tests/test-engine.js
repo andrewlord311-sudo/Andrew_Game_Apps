@@ -103,11 +103,18 @@ window.TEST_ENGINE = (() => {
     o.connect(g); g.connect(ctx.destination);
     o.start(at); o.stop(at + 0.12);
   }
-  function playPair(n1, n2) {
+  function playPair(n1, n2, gap) {
     ensureAudio().then(function () {
       var t = ctx.currentTime + 0.05;
       playNote(n1, t, 1.0);
-      playNote(n2, t + 0.8, 1.0);
+      playNote(n2, t + (gap || 0.8), 1.0);
+    });
+  }
+  // Play all the notes at once, like a chord (melody vs harmony, C major chord).
+  function playTogether(notes) {
+    ensureAudio().then(function () {
+      var t = ctx.currentTime + 0.05;
+      notes.forEach(function (m) { playNote(m, t, 1.2); });
     });
   }
   // Play a 4-beat pattern on a loop. Returns a stop function.
@@ -170,6 +177,21 @@ window.TEST_ENGINE = (() => {
       var s = '<svg viewBox="0 0 240 50" width="100%" role="img" aria-label="A row of four dots">';
       xs.forEach(function (x) { s += '<circle cx="' + x + '" cy="25" r="13" fill="#2b2250"/>'; });
       return s + "</svg>";
+    }
+    // Note values, drawn as plain shapes (no music font): a crotchet has a
+    // filled head and a stem; a minim has an open head and a stem; a
+    // semibreve is an open head with no stem; quavers are two filled heads
+    // joined by a beam.
+    if (key === "crotchet" || key === "minim" || key === "semibreve" || key === "quaver") {
+      var INK2 = "#2b2250";
+      // Kept small like the clef pictures: a nearly square viewBox at width
+      // 100% would fill the whole option button (seen in the 14 Dec WebKit
+      // screenshots — each note was ~700px tall).
+      var SZ = 'width="100%" style="display:block;max-width:140px;margin:0 auto"';
+      if (key === "crotchet") return '<svg viewBox="0 0 120 100" ' + SZ + ' role="img" aria-label="A crotchet"><ellipse cx="45" cy="62" rx="16" ry="11" fill="' + INK2 + '" transform="rotate(-20 45 62)"/><rect x="57" y="8" width="5" height="56" fill="' + INK2 + '"/></svg>';
+      if (key === "minim") return '<svg viewBox="0 0 120 100" ' + SZ + ' role="img" aria-label="A minim"><ellipse cx="45" cy="62" rx="16" ry="11" fill="#fff" stroke="' + INK2 + '" stroke-width="5" transform="rotate(-20 45 62)"/><rect x="57" y="8" width="5" height="56" fill="' + INK2 + '"/></svg>';
+      if (key === "semibreve") return '<svg viewBox="0 0 120 100" ' + SZ + ' role="img" aria-label="A semibreve"><ellipse cx="60" cy="55" rx="24" ry="16" fill="#fff" stroke="' + INK2 + '" stroke-width="6" transform="rotate(-12 60 55)"/></svg>';
+      return '<svg viewBox="0 0 120 100" ' + SZ + ' role="img" aria-label="Two quavers joined by a beam"><ellipse cx="32" cy="68" rx="15" ry="10" fill="' + INK2 + '" transform="rotate(-20 32 68)"/><ellipse cx="82" cy="68" rx="15" ry="10" fill="' + INK2 + '" transform="rotate(-20 82 68)"/><rect x="44" y="14" width="5" height="56" fill="' + INK2 + '"/><rect x="94" y="14" width="5" height="56" fill="' + INK2 + '"/><rect x="44" y="12" width="55" height="12" fill="' + INK2 + '"/></svg>';
     }
     return "";
   }
@@ -440,16 +462,22 @@ window.TEST_ENGINE = (() => {
     body.appendChild(el("p", "hint", "Tap a key on the piano. It will play its note."));
   }
   function renderListen(q, body) {
+    // How the notes sound: together (a chord) or one after another, with an
+    // optional gap — quavers are quick, two sounds in one beat (gap 0.3).
+    function playQ() {
+      if (q.together) { playTogether(q.notes); return; }
+      playPair(q.notes[0], q.notes[1] === undefined ? q.notes[0] : q.notes[1], q.gap);
+    }
     var play = el("button", "btn big-play", "▶ Hear it");
     play.type = "button";
-    play.addEventListener("click", function () { playPair(q.notes[0], q.notes[1] === undefined ? q.notes[0] : q.notes[1]); });
+    play.addEventListener("click", playQ);
     body.appendChild(play);
     var again = el("button", "btn", "Hear it again");
     again.type = "button";
-    again.addEventListener("click", function () { playPair(q.notes[0], q.notes[1] === undefined ? q.notes[0] : q.notes[1]); });
+    again.addEventListener("click", playQ);
     body.appendChild(again);
     // Auto-play once, now the audio context is unlocked by the Start/Next tap.
-    playPair(q.notes[0], q.notes[1] === undefined ? q.notes[0] : q.notes[1]);
+    playQ();
     renderOptions(q, body, q.options);
     // Sound-off fallback: a skip that never counts as wrong.
     if (q.fallback) {
