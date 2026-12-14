@@ -291,6 +291,7 @@ window.TEST_ENGINE = (() => {
     S.feedback.innerHTML = "";
     S.feedback.hidden = true;
     S.nextBtn.hidden = true;
+    S.nextBtn.disabled = true;
     // Progress
     if (S.progress) {
       var dots = "";
@@ -324,7 +325,7 @@ window.TEST_ENGINE = (() => {
       case "tap-beat": renderTapBeat(q, body); break;
       case "tap-dot": renderTapDot(q, body); break;
       case "matching": renderMatching(q, body); break;
-      default: body.appendChild(el("p", "", "This question could not be shown. Tap Next to carry on.")); S.nextBtn.hidden = false;
+      default: body.appendChild(el("p", "", "This question could not be shown. Tap Next to carry on.")); S.nextBtn.hidden = false; S.nextBtn.disabled = false;
     }
     // Dots display (bar-full questions)
     if (q.dots && q.format !== "tap-dot") {
@@ -593,6 +594,7 @@ window.TEST_ENGINE = (() => {
         : "<p><strong>Good try!</strong> Have another look at " + nuggetLink(q.nugget, q.nuggetTitle) + " — then try again next time.</p>") +
       "</div>";
     S.nextBtn.hidden = false;
+    S.nextBtn.disabled = false;
     S.nextBtn.textContent = S.index + 1 >= S.questions.length ? "See my result →" : "Next question →";
     S.nextBtn.focus();
   }
@@ -645,9 +647,9 @@ window.TEST_ENGINE = (() => {
         '<p class="cert-kicker">Melody &amp; Barnaby&rsquo;s Music Nuggets</p>' +
         "<h3>" + esc(S.pool.title) + "</h3>" +
         "<p>I checked what I know after Nuggets " + esc(S.pool.nuggets) + ".</p>" +
-        '<p class="cert-stars" aria-label="' + stars + ' stars">' + "★".repeat(stars) + "☆".repeat(3 - stars) + "</p>" +
+        '<p class="cert-stars" aria-label="' + stars + " star" + (stars > 1 ? "s" : "") + '">' + "★".repeat(stars) + "☆".repeat(3 - stars) + "</p>" +
         '<p class="cert-score">' + score + " out of " + total + " right</p>" +
-        '<p class="cert-name">Awarded to ______________________</p>' +
+        '<p class="cert-name">Awarded to __________</p>' +
         '<p class="cert-date">' + esc(today) + "</p>" +
         '<p class="cert-foot">Well done! Ask a grown-up to write your name on the line.</p>' +
         "</div>";
