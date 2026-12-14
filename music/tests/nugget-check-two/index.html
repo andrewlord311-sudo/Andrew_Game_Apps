@@ -59,7 +59,7 @@
   .checklist li { padding-left: 30px; position: relative; margin: 6px 0; }
   .checklist li::before { content: "☐"; position: absolute; left: 0; top: 0; font-size: 20px; line-height: 1.2; }
   /* Progress */
-  #progress { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
+  #progress { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; margin: 14px 0 4px; }
   .ptext { font-family: 'Fredoka One', sans-serif; font-size: 18px; margin-right: 6px; }
   .pdot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--night); display: inline-block; }
   .pdot.done { background: var(--teal); border-color: var(--teal); }
@@ -113,6 +113,7 @@
   #feedback .fb-mascot { width: 64px; height: auto; flex: 0 0 auto; }
   #feedback p { margin: 0; }
   #next-btn { display: block; margin: 10px auto; }
+  #next-btn[hidden] { display: none; }
   /* Result */
   .res-head { text-align: center; }
   .res-head h2 { font-family: 'Fredoka One', sans-serif; font-weight: normal; font-size: clamp(30px, 5vw, 44px); margin: 10px 0 4px; }
@@ -129,10 +130,16 @@
   .certificate h3 { font-family: 'Fredoka One', sans-serif; font-weight: normal; font-size: clamp(28px, 4.5vw, 40px); margin: 4px 0 8px; }
   .cert-stars { font-size: 40px; color: #e8a100; letter-spacing: 6px; margin: 8px 0; }
   .cert-score { font-size: 20px; }
-  .cert-name { font-family: 'Fredoka One', sans-serif; font-size: 24px; margin: 18px 0 4px; }
+  .cert-name { font-family: 'Fredoka One', sans-serif; font-size: 24px; margin: 18px 0 4px; overflow-wrap: anywhere; }
   .cert-date { color: var(--soft); }
   .cert-foot { color: var(--soft); font-size: 16px; }
   footer { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; text-align: center; color: var(--soft); font-size: 16px; }
+  @media (max-width: 480px) {
+    #progress { gap: 4px; }
+    .ptext { font-size: 15px; margin-right: 0; }
+    .pdot { width: 10px; height: 10px; }
+    .cert-name { font-size: 20px; }
+  }
   @media print {
     .site-nav, header.hero, .crumbs, .friends, #intro, #test, .grownups, footer, .btn { display: none !important; }
     body { background: #fff; }
