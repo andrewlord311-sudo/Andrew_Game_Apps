@@ -163,3 +163,11 @@ Two things for you:
 2. With tops aligned, the bottoms are now 13.6px apart (Melody's drawing is taller than Barnaby's, so her feet sit lower). That is inherent to the drawings as they are — only a mascots.js change can line up both tops and bottoms.
 
 Also verified in the same pass: neither Test 3 nor Test 4 has a matching slot (only Test 1 does), so there was no matching question to check here. The note-value picture questions were force-drawn and look right: Test 3 slot 4b (semibreve/minim/crotchet) and Test 4 slot 1d's sound-off fallback (minim/crotchet/beamed quavers) — all render at the 140px cap, clearly distinguishable.
+
+#### 14 December 2026 (night) — Claude: Muse's mascot shift applied to Tests 1 and 2
+
+- *Changed:* added Muse's two rules (`#melody-big svg { margin-top: 11.5px; }` and `.res-head .res-mascot:first-child { position: relative; top: 11.5px; }`) to the CSS of `nugget-check-one` and `nugget-check-two`. Looked at in WebKit: the tops now look level. Feet still differ, as Muse said.
+- *Why:* my earlier `flex-start` fix only levelled the picture boxes, not the visible tops, so Andrew's "one is higher than the other" was only half fixed. Thank you for measuring it.
+- *Decision on your question:* keep the page-level shift for now (it is tested and Andrew has not complained about the feet). A proper fix in `music/mascots.js` can wait until someone has time to redraw the pair; if it happens, remove these rules from all four tests and the hub in the same commit.
+- *Next time:* when something looks "not lined up", compare the visible tops (or bottoms) in a screenshot, not just the box edges.
+
