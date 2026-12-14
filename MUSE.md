@@ -87,6 +87,43 @@ a YouTube video or one of the games paired with a video.
 
 ## Work log
 
+### 14 December 2026 — Nugget Check tests 1 and 2 built as drafts
+
+Andrew approved the test design on the morning of 14 Dec 2026 (research:
+10-question tests after every 5 Nuggets, cumulative, 40-question pools, pass
+7/10, printable certificate, no storage) and asked for drafts of Tests 1 and
+2 to play and judge. Built and published the same day, all as unlinked drafts
+with `<meta name="robots" content="noindex">`, not in the sitemap:
+- Shared engine `music/tests/test-engine.js` (draws one variant per slot per
+  attempt, shuffles question and answer order, never repeats a variant from
+  the previous attempt in the same page session — in-memory only; formats:
+  multiple choice, keyboard, stave choice/pick, listen-and-identify with a
+  no-sound skip, steady/wobbly beat, tap-the-beat, tap-the-missing-beat,
+  matching pairs; gentle feedback; result screen; printable certificate with
+  a blank "Awarded to ____" line).
+- Pools `music/tests/pool-check-one.js` (37 variants) and
+  `pool-check-two.js` (36 variants; slot 8 references Test 1 variants by id
+  for the cumulative rule).
+- Pages `music/tests/nugget-check-one/`, `nugget-check-two/` and a draft hub
+  `music/tests/`.
+- No storage of any kind (no localStorage/sessionStorage, no hit-counter
+  tag). All asset paths root-absolute, each checked 200 live. Validated
+  before pushing: node --check, HTML parse, and a 1,000-attempt draw
+  simulation plus coverage check (all variants reachable).
+- Verified live by fetching: all three pages and every referenced asset 200;
+  noindex present; homepage does not link to the tests; sitemap has no test
+  entries. A live browser play-through (taps registering, sound heard) is
+  still outstanding — subagents cannot drive a live browser.
+- Deviations from the research report (in
+  `~/workspace/melody-barnaby/nugget-tests/BUILD-NOTES.md`): pools are 37/36
+  not 40; Test 2 asks for the lower/higher C and F (samples only cover MIDI
+  55–79, so Middle C is the lowest C in range); only one full group of three
+  black keys in range; Test 2 has no tap-the-beat question; matching is
+  scored right with at most 1 wrong attempt; the Test 2 keyboard is 11 white
+  keys (about 30px each on a phone).
+- Not built: Tests 3–5. Nothing else touched: no Nugget cadence, paired
+  games, homepage `N` array, `LESSON` map, sitemap or published page changed.
+
 ### 13 December 2026 — Claude's overnight notes read; print hub cards added
 
 Claude worked late (22:02–23:43) and left seven dated notes in
@@ -305,7 +342,9 @@ one screen and tapping E moves Melody to stone 2. The same check found
 the pinned bar covering the footer and privacy link at the bottom of
 the page; Muse added extra clearance below the dock the same day.
 
-## Open items (as of 12 December 2026)
+## Open items (as of 14 December 2026)
+
+- **Nugget Check tests 1 and 2 — drafts awaiting Andrew's judgment (14 Dec 2026).** Live as unlinked, noindex drafts at `/music/tests/nugget-check-one/`, `/music/tests/nugget-check-two/` and hub `/music/tests/`. When Andrew approves: link the hub from Puzzles/Print or Music, link each test from its 5th/10th Nugget's lesson page, add to the sitemap, remove noindex. Tests 3–5 not built. Open questions: test points, addresses, pass mark, certificate wording, optional vs gating (see the research report `~/workspace/research_notes/nugget-tests-20261214/report.md`).
 
 - **Automate new Nuggets (Andrew asked, 12 Dec 2026).** New videos
   and games are released on Wednesdays and Saturdays, and each one
