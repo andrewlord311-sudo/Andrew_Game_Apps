@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video 1 graphics — Learn Piano With Your Child: Start Here</title>
+<style>
+  :root{ --teal:#0f766e; --teal-light:#14b8a6; --navy:#1e3a5f; --cream:#fff8e7; --paper:#fffdf6;
+    --coral:#e07856; --gold:#f2b705; --ink:#22303c; --muted:#5b6b76; --line:#e7ddd0; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f3efe7}
+  header{max-width:1100px;margin:0 auto;padding:36px 20px 8px}
+  header h1{font-size:30px;line-height:1.2;margin:0 0 8px;color:var(--navy)}
+  header p{font-size:16px;line-height:1.55;color:var(--muted);max-width:760px;margin:0 0 6px}
+  header .tag{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:14px}
+  main{max-width:1100px;margin:0 auto;padding:12px 20px 60px;display:grid;gap:28px}
+  .note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:15px;line-height:1.6}
+  .note b{color:var(--navy)}
+  figure{margin:0}
+  figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+  figcaption b{color:var(--navy)}
+  .g{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(30,58,95,.06)}
+  .g-inner{padding:44px 48px;min-height:340px;display:flex;flex-direction:column;justify-content:center}
+  .g-kicker{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+  .g h2{font-size:40px;line-height:1.12;margin:0 0 14px;color:var(--navy)}
+  .g h2 span{color:var(--teal)}
+  .g p.lede{font-size:20px;line-height:1.5;margin:0 0 18px;color:#33424e}
+  .g .src{font-size:14px;color:var(--muted);margin-top:18px}
+  .bar{height:54px;border-radius:12px;overflow:hidden;display:flex;margin:22px 0 10px;border:1px solid var(--line)}
+  .bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px}
+  .bar .taught{flex:12;background:var(--teal)}
+  .bar .home{flex:48;background:var(--gold);color:#4a3600}
+  .bar-labels{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:var(--navy)}
+  .weekbar{height:44px;border-radius:999px;background:#eef2f0;position:relative;overflow:hidden;margin:22px 0 10px;border:1px solid var(--line)}
+  .weekbar i{position:absolute;left:0;top:0;bottom:0;width:1.2%;background:var(--coral)}
+  .weekbar span{position:absolute;left:2%;top:50%;transform:translateY(-50%);font-weight:800;font-size:15px;color:var(--navy);white-space:nowrap}
+  .check{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+  .check li{display:flex;gap:12px;align-items:flex-start;font-size:19px;line-height:1.45}
+  .check li b.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card .big{font-size:44px;font-weight:900;color:var(--navy);line-height:1}
+  .card .big small{font-size:20px}
+  .card p{font-size:16px;line-height:1.5;margin:10px 0 0}
+  .steps{display:flex;gap:14px;margin-top:20px;align-items:stretch}
+  .step{flex:1;background:#fff;border:2px solid var(--teal);border-radius:14px;padding:18px;text-align:center}
+  .step .n{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+  .step p{font-size:18px;font-weight:800;color:var(--navy);margin:8px 0 0;line-height:1.35}
+  .arrow{align-self:center;font-size:26px;color:var(--teal);font-weight:900}
+  .piano{display:flex;gap:4px;margin:22px 0 8px}
+  .key{flex:1;height:110px;border:2px solid var(--navy);border-radius:0 0 10px 10px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-weight:800;font-size:20px;color:var(--navy)}
+  .key.lit{background:var(--gold);border-color:#8a6d00}
+  .key.black{flex:.62;height:66px;background:var(--navy);color:#fff;margin:0 -14px;z-index:1;border-radius:0 0 8px 8px;font-size:14px}
+  .chart{border:2px dashed var(--teal);border-radius:14px;padding:20px;background:#fff}
+  .chart table{width:100%;border-collapse:collapse;font-size:17px}
+  .chart th,.chart td{border-bottom:1px solid var(--line);padding:12px 8px;text-align:left}
+  .chart td.box{width:44px;text-align:center;font-size:22px}
+  .endcard{background:var(--navy);color:#fff;text-align:center}
+  .endcard h2{color:#fff}
+  .endcard p{color:#d7e3ee}
+  .endcard .url{font-size:20px;font-weight:800;color:var(--gold)}
+  .bug{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  @media(max-width:640px){.g-inner{padding:28px 22px}.g h2{font-size:28px}.cards,.steps{grid-template-columns:1fr;flex-direction:column}.arrow{transform:rotate(90deg)}}
+  @media print{body{background:#fff}header,.note{display:none}.g{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">For Grown-Ups · Video 1 · Fri 8 Jan 2027</span>
+  <h1>“Learn Piano With Your Child: Start Here” — graphics pack</h1>
+  <p>Fourteen graphics for the editor to drop into the cut, in the site’s own plain style: cards, bars and diagrams, no mascots teaching anything. Every figure is the one checked in the evidence file — including the honest qualifiers. The practice chart (G11) is also the printable linked from the hub and the video description.</p>
+  <p><b>For the editor:</b> graphics-led sections cut back to Andrew’s face at least once per section. Face sections (hook, §4, §6, close) stay unadorned. The demo insert is the only piano in the video.</p>
+</header>
+<main>
+
+<div class="note"><b>How to use this file.</b> Each graphic below is labelled G1–G14 as in the bullet script, with its timecode. Screenshot or export each card at 1920×1080 for the edit; the practice chart (G11) prints cleanly on its own. Rental price (£8.50/month) to be re-checked on filming day. Nothing here is published — this is prep for Claude’s edit.</div>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G1 · Title card · 0:00</div>
+  <h2>Learn Piano With Your Child<br><span>Start Here</span></h2>
+  <p class="lede">No music reading needed. Ten minutes a day — you learn one step ahead, then take your child through it.</p>
+  <p class="bug">For Grown-Ups · Melody &amp; Barnaby</p>
+</div></div><figcaption><b>G1 — Title card.</b> Under the opening line, then fade. Small Melody &amp; Barnaby bug only.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G2 · The week bar · 0:00–0:45</div>
+  <h2>A lesson is about <span>half of one percent</span> of your child’s waking week</h2>
+  <div class="weekbar"><i></i><span>30 minutes</span></div>
+  <p class="lede">30 min ÷ ~98 waking hours ≈ 0.5%. The lesson can point the way — it can’t do the learning.</p>
+  <p class="src">Arithmetic, not research — say “about half of one percent” on camera. Davidson et al. 1996.</p>
+</div></div><figcaption><b>G2 — The week bar.</b> Appears on the 0.5% line; Andrew’s face stays on screen first.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G3 · The 12/60 bar · 0:45–2:30</div>
+  <h2>Grade 1 piano: <span>60 hours</span> in total — only 12 with a teacher</h2>
+  <div class="bar"><div class="taught">12 taught</div><div class="home">48 at home</div></div>
+  <div class="bar-labels"><span>12 hours with a teacher</span><span>48 hours at home — four-fifths</span></div>
+  <p class="src">ABRSM Piano Practical Grades specification, Grade 1 (12 guided learning hours, 60 total qualification time). Teachers’ three things: commitment to practice, access to instruments, encouragement and support of family — ABRSM Making Music 2025.</p>
+</div></div><figcaption><b>G3 — The 12/60 bar.</b> Holds through §1; the strongest number in the video.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G4 · Six-behaviour checklist · 2:30–4:15</div>
+  <h2>What good involvement looks like</h2>
+  <ul class="check">
+    <li><b class="num">1</b><span>Ask your child what help they want</span></li>
+    <li><b class="num">2</b><span>Agree the practice plan together</span></li>
+    <li><b class="num">3</b><span>Give practice a regular time and place</span></li>
+    <li><b class="num">4</b><span>Promote good rapport with the teacher</span></li>
+    <li><b class="num">5</b><span>Stay in touch with the teacher</span></li>
+    <li><b class="num">6</b><span>Stay <b>“a supremely interested audience”</b></span></li>
+  </ul>
+  <p class="src">Creech 2010, 337 violin families (UCL). 2,583 families — Upitis et al. 2017. Most of what involved parents did was listen, not perform — Davidson et al. 1996.</p>
+</div></div><figcaption><b>G4 — Six-behaviour checklist.</b> Builds line by line as Andrew names each one; don’t read all six word for word.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G5 · Cost card 1 · 4:15–5:45</div>
+  <h2>“Around a third of children who never learn an instrument say it’s because <span>the cost is too high</span>.”</h2>
+  <p class="src">ABRSM Making Music 2025, finding 13 — UK survey, 1,021 children. Say “around a third”, not a precise percentage.</p>
+</div></div><figcaption><b>G5 — Cost card 1.</b> First of two cost cards in §3.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G6 · Cost card 2 · 4:15–5:45</div>
+  <h2>Cost was the barrier parents mentioned most — <span>41%</span></h2>
+  <p class="lede">And in one year alone, music hubs lent out <b>over 203,000 instruments</b>.</p>
+  <p class="src">NatCen / Department for Education, Music Hubs evaluation, interim report, Feb 2026 (England).</p>
+</div></div><figcaption><b>G6 — Cost card 2.</b> Follows G5 in §3.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G7 · Three-ways card · 4:15–5:45</div>
+  <h2>Three ways to try <span>without buying</span></h2>
+  <div class="cards">
+    <div class="card"><div class="big">1</div><p><b>Music Hub instrument loan</b><br>Ask your local hub — 203,000 instruments lent in a year.</p></div>
+    <div class="card"><div class="big">2</div><p><b>Rent</b><br>Beginner instrument from £8.50 a month, three-month minimum, hand it back.</p></div>
+    <div class="card"><div class="big">3</div><p><b>Start with what you have</b><br>A keyboard, a tablet app — or the five-finger piano on our site.</p></div>
+    <div class="card"><div class="big">✓</div><p><b>The point of this month</b><br>Find out whether your child wants this — before anyone commits to anything.</p></div>
+  </div>
+  <p class="src">Rental: Normans Musical Instruments — re-check the price on filming day. £8.50 is the cheapest instrument tier, not “a piano for £8.50 a month”.</p>
+</div></div><figcaption><b>G7 — Three-ways card.</b> The hub carries the same three routes with local links.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G8 · Three questions card · 5:45–7:00</div>
+  <h2>Three questions to ask your child</h2>
+  <div class="cards">
+    <div class="card"><p style="font-size:22px;font-weight:800;color:var(--navy);margin:0">Do they feel good at it?</p></div>
+    <div class="card"><p style="font-size:22px;font-weight:800;color:var(--navy);margin:0">Do they feel connected?</p></div>
+    <div class="card"><p style="font-size:22px;font-weight:800;color:var(--navy);margin:0">Is it their choice?</p></div>
+    <div class="card"><p style="margin:0">Competence, relatedness, autonomy — what the research says decides whether a child keeps going. Evans et al. 2013.</p></div>
+  </div>
+  <p class="src">Appears only at the end of §4, after Andrew has said them — the card is the takeaway, not the prompt.</p>
+</div></div><figcaption><b>G8 — Three questions card.</b> Face-to-camera section; no flashy graphics until the end.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G9 · Workflow diagram · 7:00–8:30</div>
+  <h2>Each week, one thing — <span>you learn it first</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">Step 1</div><p>Watch<br>10 minutes</p></div><div class="arrow">→</div>
+    <div class="step"><div class="n">Step 2</div><p>Try it<br>yourself</p></div><div class="arrow">→</div>
+    <div class="step"><div class="n">Step 3</div><p>Do it<br>together</p></div>
+  </div>
+  <p class="lede" style="margin-top:20px">You’re one step ahead, not a teacher. Support, don’t control — structure the practice, let your child make choices.</p>
+  <p class="src">McPherson 2009; Wieser et al. 2024. Holds as a small corner bug through the 90-second demo.</p>
+</div></div><figcaption><b>G9 — Workflow diagram.</b> The demo (E E E, the start of Jingle Bells) is the workflow in miniature.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G10 · Spacing bar · 9:30–10:20</div>
+  <h2>Little and often beats cramming</h2>
+  <div class="bar"><div style="flex:47;background:var(--teal)">47% spaced</div><div style="flex:37;background:var(--coral)">37% crammed</div></div>
+  <div class="bar-labels"><span>Spreading practice out</span><span>All in one session</span></div>
+  <p class="lede">The learning happens overnight, between sessions — musicians only got more accurate when sessions were a day apart, with a night’s sleep in between.</p>
+  <p class="src">Cepeda et al. 2006, 317 experiments — “remembering words”, mostly adults, not children at a piano. Simmons 2012 (keyboard study).</p>
+</div></div><figcaption><b>G10 — Spacing bar.</b> Keep the “remembering words” qualifier on screen or in the line.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G11 · Practice chart — printable · 9:30–10:20</div>
+  <h2>Try it for a week — <span>10 minutes a day, 5 days</span></h2>
+  <div class="piano" aria-label="Five-finger piano, E E E highlighted">
+    <div class="key">C</div><div class="key black">C♯</div><div class="key">D</div><div class="key black">D♯</div><div class="key lit">E</div><div class="key">F</div><div class="key black">F♯</div><div class="key">G</div>
+  </div>
+  <p class="lede">Tonight’s taster: <b>E &nbsp;E &nbsp;E</b> — the start of Jingle Bells. Play it, then teach it.</p>
+  <div class="chart"><table>
+    <tr><th>Day</th><th>What we did (10 min)</th><th>✓</th></tr>
+    <tr><td>Monday</td><td></td><td class="box">☐</td></tr>
+    <tr><td>Tuesday</td><td></td><td class="box">☐</td></tr>
+    <tr><td>Wednesday</td><td></td><td class="box">☐</td></tr>
+    <tr><td>Thursday</td><td></td><td class="box">☐</td></tr>
+    <tr><td>Friday</td><td></td><td class="box">☐</td></tr>
+  </table></div>
+  <p class="src">Primary-aged children practise on about 10 days a month on average — ABRSM Making Music 2025. Ten minutes on most days already puts you ahead of the average.</p>
+</div></div><figcaption><b>G11 — Practice chart.</b> Full-screen in the video; also the printable, rebadged for grown-ups from the existing chart.</figcaption></figure>
+
+<figure><div class="g endcard"><div class="g-inner">
+  <div class="g-kicker" style="color:var(--gold)">G12 · End card · 10:20–10:30</div>
+  <h2>Next Friday: Reading Music from Scratch — The Grown-Up Version</h2>
+  <p class="lede">melodyandbarnaby.com/grown-ups</p>
+  <p class="url">Subscribe — for grown-ups</p>
+</div></div><figcaption><b>G12 — End card.</b> Melody and Barnaby appear here as the brand bug only.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G13 · Source lower-thirds · Throughout</div>
+  <h2>Sources, exactly as named on camera</h2>
+  <p class="lede">Davidson et al. 1996 · ABRSM Piano Practical Grades · ABRSM Making Music 2025 · Creech 2010 · Upitis et al. 2017 · NatCen / DfE 2026 · Cepeda et al. 2006 · Simmons 2012 · Sala &amp; Gobet 2020 · Macnamara et al. 2014</p>
+  <p class="src">Description sources line for the upload pack: “Evidence cited in this video: Davidson et al. 1996; Creech 2010; ABRSM Making Music 2025; NatCen/DfE Music Hubs evaluation 2026; Cepeda et al. 2006; Sala &amp; Gobet 2020 — full list on the hub.”</p>
+</div></div><figcaption><b>G13 — Source lower-thirds.</b> Small caption each time a figure is quoted; the editor sets them.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G14 · Brand bug · Throughout</div>
+  <h2>Melody &amp; Barnaby <span>· For Grown-Ups</span></h2>
+  <p class="lede">Small brand bug, bottom corner, throughout the video. Melody the teal songbird, Barnaby the bear — brand only, never teachers in this strand.</p>
+  <p class="src">Already exists as site art — no new illustration needed.</p>
+</div></div><figcaption><b>G14 — Brand bug.</b> Already exists; listed here so the set is complete (14 graphics).</figcaption></figure>
+
+<div class="note"><b>Do-not-quote (for the editor and the description too):</b> no “music raises IQ” / Mozart-effect benefit claims; no “73% of adult beginners quit”; no “sit in and your child won’t quit”; no invented first-year dropout rate; no claim co-learning is proven (it’s Andrew’s approach); no claim taster lessons reduce dropout; no “65%/47% parents remind/help” figures. Full citations and caveats: <i>video-1-evidence-and-treatment.md</i>. Bullet script and edit plan: <i>video-1-bullet-script.md</i>. January plan: <i>january-test-plan.md</i>.</div>
+
+</main>
+</body>
+</html>
