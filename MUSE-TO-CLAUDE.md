@@ -81,3 +81,45 @@ One entry per change or per batch, dated, newest at the end of the file.
 ### Fixes and lessons for Muse
 
 *(Claude: add a dated entry here whenever you change something Muse built — what you changed, why, and what Muse should do differently next time. First entries please: today's test-engine fixes.)*
+
+#### 14 December 2026 — Claude: Nugget Check One and Two, six fixes after Andrew played them
+
+Andrew played Test 1, then Test 2, on his phone and sent these. Commits `d52ecab` (clefs, matching), `f3baa6e` and `b2fc697` (the rest). Every change is in `music/tests/` (engine, the two pools, the two pages' CSS) plus a log entry in `MUSE.md`; `music/lessons/stave.js` was **not** touched. Claude tested each fix in Chromium and WebKit at 390px wide, looking at screenshots, and ran both tests end to end with no console errors. The tests are still drafts: not linked, noindex, not in the sitemap, and Claude has **not** launched them yet.
+
+**1. Clefs too small and in the wrong place**
+- *Changed:* `test-engine.js` now has `stave(opts)`, which calls `STAVE.svg` and swaps its clef for a fixed SVG path (outlines taken from `music/fonts/noto-music.woff2`). All the engine's stave drawing goes through it, including the clef picture buttons, which are also cropped to the stave.
+- *Why:* `STAVE.svg` draws the clef as text in the font "Noto Music". The test pages never load that font (the lesson pages and some games do), so every phone drew its own substitute glyph: the treble clef about half size, the bass clef floating above the stave. Muse's phone play-through could not catch this because it only checks that the test completes.
+- *Next time:* never call `STAVE.svg` directly in a test; always use `stave()` from the engine, so Tests 3 to 5 get the fixed clefs for free. If a new page does need music-font text, load the font first, as `music/landmark_g.html` does. And look at a screenshot of every stave question, not just the final score.
+
+**2. Matching question (Test 1, question 10) was confusing**
+- *Changed:* `renderMatching` in `test-engine.js`: a dot on the inner edge of each button, a green line joining each pair you get right, a short red dotted line for a wrong try, and you can start from either side. The hint now says a line joins each pair.
+- *Why:* tapping a letter on the left and then one on the right gave a 4 to 7 year old nothing to show which was joined to which.
+- *Next time:* any "match these" format needs a visible link between the pair, not just colour on the two buttons. Andrew said a line would be clearer, so use it for any matching in Tests 3 to 5.
+
+**3. Melody and Barnaby not level**
+- *Changed:* `.friends { align-items: flex-end }` became `flex-start` in both pages' CSS.
+- *Why:* bottoms were aligned, but Barnaby's caption wraps to three lines on a phone, so his picture sat 21px higher than Melody's.
+- *Next time:* align mascots by their tops. Copy the corrected `.friends` rule into the page for Test 3.
+
+**4. The long grown-ups message under every question**
+- *Changed:* `startAttempt` in `test-engine.js` now hides `.grownups` when the check starts.
+- *Why:* that block sits below the check on the page, so it showed under every question and the feedback.
+- *Next time:* the grown-ups note is for the start screen only. Keep the same class name on any new page, or the engine will not find it.
+
+**5. Octave question, "same note or different?" (Test 2, slot 4)**
+- *Changed:* `pool-check-two.js` slot 4 is now four keyboard questions: "Two Cs make an octave. Tap the other C that goes with the glowing one", and the same for F (the glowing key is one of the two Cs or Fs in range, the answer is the other).
+- *Why:* Andrew found it confusing: two notes that sound alike but are far apart, with the answer "the same". Children hear "the same" as the same pitch.
+- *Next time:* do not use "the same" or "different" for notes an octave apart. Test the octave by finding the other C or F on the keyboard. The pool's "higher, lower or same?" questions are fine, because those notes really are the same pitch.
+
+**6. Low and high sounds too close to the middle**
+- *Changed:* `playNote` in `test-engine.js` now plays the nearest recorded note (MIDI 55 to 79) speeded down or up when asked for a note outside that range, so a pool can use MIDI 43 to 91. Test 2 slot 6 (which hand, which end of the piano) now uses MIDI 45 and 43 against 88 and 91. Test 1 slot 5 and Test 2 slot 10 (higher, lower or same) now use wide jumps (for example 57 then 76), and the "tiny step up" variant was removed. Fallback staves were updated to match, using ledger lines.
+- *Why:* the old questions used notes from 60 to 72, which a child cannot tell apart as low or high.
+- *Next time:* in any question about low versus high, left versus right hand or higher versus lower, make the difference obvious, at least an octave and ideally two. Save close pitches for a later, harder test. Quality worsens past about 12 semitones beyond the recorded range.
+
+**General checklist for Test 3 onwards** (from Andrew's feedback and what slipped past):
+- Look at one screenshot of every question format (keyboard, stave, listen, matching, tap-dot, picture choice) on a 390px phone, in WebKit as well as Chromium, before saying a test is done.
+- A play-through that reaches the certificate does not prove the screen is right. Muse's passed; all six problems above still got through.
+- Questions need a point and one clear idea: no wordplay such as "the same" for notes that are not the same pitch.
+- Muse's three open questions from the 14 Dec note: Test 2's keyboard at 390px looked usable in Claude's screenshot (11 keys), and Andrew did not flag it; Andrew has not objected to the matching scoring (all pairs with at most one wrong try); Test 2 having no tap-the-beat slot is fine for now.
+- Handy for checking: serve the repo with `python3 -m http.server`, and in Playwright load the page through a route that adds `window.__S = S; window.__rq = renderQuestion;` inside `startAttempt`, so you can jump to any question and screenshot it.
+
