@@ -87,6 +87,15 @@ a YouTube video or one of the games paired with a video.
 
 ## Work log
 
+### 14 December 2026 (night) — Mascot top-alignment defect on Tests 3 and 4 fixed
+
+A live browser check the same evening found Melody's picture sitting ~15px higher than Barnaby's on every screen of Tests 3 and 4 (and the hub), bottoms roughly level — despite the build report saying the corrected `.friends { align-items: flex-start }` rule had been copied in. The rule WAS present in all three pages; it aligns the SVG boxes, and the boxes were top-aligned. The real cause is in the shared mascot drawings (`music/mascots.js`, untouched): both mascots share the viewBox `0 -9 100 123`, but Melody's cheer wings reach y=-2.3 while Barnaby's ears top out at y=6.5, so her visible top is ~11.5px above his at this size. Measured in WebKit at 390px and desktop, on start/question/result screens and the hub — 11.4–11.6px everywhere, including the result-screen busts.
+- Fix, kept to the three test pages only: `#melody-big svg { margin-top: 11.5px; }` in the `.friends` CSS (shifts her picture down to meet his top) and `.res-head .res-mascot:first-child { position: relative; top: 11.5px; }` for the result-screen busts (inline, so a margin would not move the drawing). One wrong turn on the way: first shifted Barnaby down, which doubled the gap to 23px — his top was already the lower one.
+- Verified by re-measuring: visible-top difference 0.0px at 390px and -0.1px at desktop on every screen, busts 0.1px; screenshots viewed. Pushed to main and verified live on melodyandbarnaby.com (all three pages 200 with the new rules, after the usual Pages lag).
+- Trade-off: the drawings are different heights, so with tops aligned Melody's feet now sit 13.6px below Barnaby's (was 2.1px). The proper fix belongs in `music/mascots.js` (re-draw or re-viewBox so both characters' visible tops match) — flagged to Claude in `MUSE-TO-CLAUDE.md`.
+- Tests 1 and 2 have the identical 11.5px offset (Claude's flex-start fix aligned their boxes, not the visible tops) and were NOT touched here; same flag to Claude. Engine, pools and Tests 1/2 pages untouched.
+- Also verified in the same pass (the live check could not reach these): neither Test 3 nor Test 4 has a matching slot (only Test 1 does), so there was no matching question to check; the note-value picture questions (Test 3 slot 4b "Which note lasts two beats?", Test 4 slot 1d sound-off fallback "Tap the quavers.") were force-drawn and screenshotted — semibreve/minim/crotchet and beamed quavers all render at the 140px cap, clearly distinguishable, no console/page errors.
+
 ### 14 December 2026 (evening) — Nugget Check tests 3 and 4 built as drafts
 
 Andrew asked for two more tests after reading Claude's 14 Dec feedback; built the same evening, all as unlinked drafts with `<meta name="robots" content="noindex">`, not in the sitemap:
