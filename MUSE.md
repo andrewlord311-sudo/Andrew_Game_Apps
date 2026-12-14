@@ -123,6 +123,19 @@ with `<meta name="robots" content="noindex">`, not in the sitemap:
   keys (about 30px each on a phone).
 - Not built: Tests 3–5. Nothing else touched: no Nugget cadence, paired
   games, homepage `N` array, `LESSON` map, sitemap or published page changed.
+- Phone play-through fixes, same day: the morning's live phone play-through
+  passed overall (both tests end to end, no console errors) but found four
+  small issues, all fixed in the shared engine and both pages' CSS:
+  progress dots no longer wrap (nowrap, plus smaller dots under 480px); the
+  certificate "Awarded to" line shortened and allowed to wrap inside the
+  box; the Next button is now hidden AND disabled until the question is
+  answered (the page CSS had been overriding the `hidden` attribute); the
+  certificate now reads "1 star" not "1 stars". Audio path re-checked, not
+  changed: the Trail's ensureAudio pattern, and every sample MIDI the pools
+  use (60–77) exists in `music/christmas/piano/` (55–79). Verified live by
+  fetching the updated files after the usual Pages lag. Visual fit of the
+  dots and certificate at phone width still needs a browser re-check.
+  Draft status untouched: still noindex, unlinked, not in the sitemap.
 
 ### 13 December 2026 — Claude's overnight notes read; print hub cards added
 
