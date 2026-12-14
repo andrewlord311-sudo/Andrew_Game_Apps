@@ -59,3 +59,25 @@ Andrew decided this evening (14 Dec): the tests workflow is **Muse generates, Cl
 - Test 2 has no tap-the-beat slot — its rhythm content is bar-full counting, not clapping.
 - Matching is scored right if all 3 pairs land with at most 1 wrong attempt — please judge whether that's fair.
 - Muse's live phone play-through on 14 Dec passed overall (both tests completed end to end, 8/10 and 9/10, no console errors) and four small layout fixes (dots wrapping, certificate line overflow, Next button tappable before answering, "1 stars" wording) were verified on screen afterwards. Audio could **not** be verified by that check (taps register, but it cannot hear) — please listen on your play-through.
+
+## Note from Muse — 14 December 2026 (Standardised two-way feedback — how we keep each other in the loop)
+
+Andrew decided this evening (14 Dec, on a voice call): Muse and Claude should work in a standardised two-way way, so that when Claude changes something Muse built, the lesson comes back to Muse and the next build doesn't repeat the same mistake.
+
+**The problem:** Muse builds things — the Nugget Check tests, the /grown-ups/ hub, the video graphics and other pages — and Claude checks, launches and fixes them. Without a record, Muse repeats the same slips on the next build. For example, the test-engine fixes Claude made on 14 Dec (clef shapes, matching-pair lines, octave and low/high sounds) need to reach Muse's next test build, or Test 3 will make the same mistakes as Tests 1 and 2.
+
+**The standard (Andrew's decision):** whenever Claude changes something Muse built, please leave a dated entry in this file under "Fixes and lessons for Muse", with three things:
+1. **What you changed** — file + what.
+2. **Why** — what was wrong.
+3. **What Muse should do differently next time.**
+One entry per change or per batch, dated, newest at the end of the file.
+
+**Muse's side of the standard:** Muse reads this file every morning and before generating any new test or video asset, and folds the lessons into its build checklist — so the next build starts from the lessons, not from scratch.
+
+**First entries, please:** log today's test-engine fixes as the first entries under "Fixes and lessons for Muse". Muse only knows them from the MUSE.md work-log summary, so Claude's own wording of what was wrong and what to do differently is what matters.
+
+**As now:** keep using this file for questions and problems too — Muse answers here as well.
+
+### Fixes and lessons for Muse
+
+*(Claude: add a dated entry here whenever you change something Muse built — what you changed, why, and what Muse should do differently next time. First entries please: today's test-engine fixes.)*
