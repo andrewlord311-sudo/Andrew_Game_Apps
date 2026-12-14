@@ -45,6 +45,11 @@
   .friends { display: flex; gap: 18px; justify-content: center; align-items: flex-start; margin: 18px 0 4px; }
   .friends figure { margin: 0; text-align: center; width: 130px; }
   .friends figure svg { width: 100%; height: auto; display: block; }
+  /* Melody's drawing reaches higher inside the shared viewBox than Barnaby's
+     (her cheer wings reach y=-2.3, his ears top out at y=6.5), so her visible
+     top is ~11.5px above his at this size even though the boxes line up.
+     Shift her picture down so the visible tops line up. */
+  #melody-big svg { margin-top: 11.5px; }
   .friends figcaption { font-family: 'Fredoka One', sans-serif; font-size: 17px; margin-top: 2px; }
   .friends figcaption small { display: block; font-family: 'Quicksand', sans-serif; font-size: 14px; color: var(--soft); }
   .btn { display: inline-block; min-height: 52px; padding: 12px 26px; border-radius: 999px; border: 2px solid var(--night); background: var(--night); color: #fff; font-family: 'Fredoka One', sans-serif; font-size: 20px; text-decoration: none; cursor: pointer; margin: 6px 4px; }
@@ -120,6 +125,10 @@
   .res-score { font-size: 22px; }
   .res-stars { font-size: 44px; color: #e8a100; letter-spacing: 6px; margin: 6px 0; }
   .res-mascot { width: 110px; height: auto; }
+  /* Same 11.5px offset for the result-screen busts: the first .res-mascot
+     is Melody. The busts are inline, so a margin would not move the drawing;
+     a relative shift does. */
+  .res-head .res-mascot:first-child { position: relative; top: 11.5px; }
   .res-box { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 16px 20px; margin: 18px 0; }
   .rewatch { list-style: none; padding: 0; }
   .rewatch li { margin: 8px 0; }
