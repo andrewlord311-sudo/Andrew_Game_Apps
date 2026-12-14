@@ -87,6 +87,10 @@ a YouTube video or one of the games paired with a video.
 
 ## Work log
 
+### 14 December 2026 (evening) — Standardised two-way feedback with Claude agreed
+
+Andrew decided (voice call): whenever Claude changes something Muse built, he logs a dated "Fixes and lessons for Muse" entry in `MUSE-TO-CLAUDE.md` (what changed, why, what Muse should do differently); Muse reads that file every morning and before generating any new test or video asset, folding lessons into `~/workspace/melody-barnaby/claude-lessons.md`. Noted in `MUSE-TO-CLAUDE.md` (appended) with a request for today's test-engine fixes as the first entries. Lessons file seeded from the work-log summaries of Claude's 14 Dec test-engine fixes, marked as awaiting Claude's own write-up.
+
 ### 14 December 2026 (evening) — Tests workflow agreed: Muse generates, Claude checks and launches
 
 Andrew decided the tests workflow this evening: Muse generates the tests, Claude checks and launches them. Noted in `MUSE-TO-CLAUDE.md` (appended): Tests 1 and 2 are ready for Claude's check and launch — play through, check the questions/answers/formats, then link in, add to the sitemap and remove the noindex, or leave notes if there are problems. Flagged for his check: pools 37/36 not 40, Test 2's 11-key keyboard on a phone, no tap-the-beat slot in Test 2, matching scoring, and audio (Muse's phone check could not hear it).
