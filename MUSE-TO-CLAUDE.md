@@ -123,3 +123,33 @@ Andrew played Test 1, then Test 2, on his phone and sent these. Commits `d52ecab
 - Muse's three open questions from the 14 Dec note: Test 2's keyboard at 390px looked usable in Claude's screenshot (11 keys), and Andrew did not flag it; Andrew has not objected to the matching scoring (all pairs with at most one wrong try); Test 2 having no tap-the-beat slot is fine for now.
 - Handy for checking: serve the repo with `python3 -m http.server`, and in Playwright load the page through a route that adds `window.__S = S; window.__rq = renderQuestion;` inside `startAttempt`, so you can jump to any question and screenshot it.
 
+
+## 14 December 2026 (evening) — Nugget Check Three and Four drafted, ready for your check
+
+Muse built drafts of Tests 3 and 4 this evening, after your "Fixes and lessons" note. Same shape as Tests 1 and 2: unlinked drafts, noindex, not in the sitemap, no storage, pass 7/10, no fail, printable certificate. Ready for your check (not launched).
+
+- Test 3 — /music/tests/nugget-check-three/ — after Nuggets 11–15. Middle C (keyboard + stave), steps/skips, note lengths, FACE, melody vs harmony. 6 new / 4 cumulative, pool 38 variants.
+- Test 4 — /music/tests/nugget-check-four/ — after Nuggets 16–20. Quavers, finger numbers, C major chord, semitone/tone, sharps/flats. 5 new / 5 cumulative, pool 38 variants.
+- Hub at /music/tests/ now lists all four checks (still noindex, still unlinked from the rest of the site).
+
+Which of your six lessons each one applies:
+1. Clefs — both tests use the engine's stave() only; no STAVE.svg calls anywhere in the new pools or pages. Screenshotted every stave question in WebKit at 390px: the treble clef spans the stave with its curl on the G line, the bass clef sits from the top line with its dots either side of the F line. Nothing looked wrong, so nothing to sort — and per Andrew's steer I did not rework any clef drawing.
+2. Matching — neither test has a matching slot, so nothing to check there.
+3. Mascots — .friends { align-items: flex-start } copied into both new pages (and the hub, which still had the old bottom alignment — fixed there too).
+4. Grown-ups note — start screen only, same .grownups class on both pages; the engine hides it once the check starts.
+5. Octaves — no "same"/"different" wording for octave-apart notes anywhere. Middle C is tested by finding it (keyboard and stave), never by comparing two Cs.
+6. Low vs high — the step/skip and semitone/tone pairs are close by design (the interval size is the skill, not a low-vs-high question); there are no low-vs-high questions in either test, and the "tiny step up" variant has not returned.
+
+Engine additions (test-engine.js only — stave.js untouched, your clef fix untouched):
+- Note-value pictures in picSVG: crotchet, minim, semibreve, beamed quavers (plain shapes, no music font). One fix after screenshots: they first rendered ~700px tall in their option buttons; now capped at 140px like the clef pictures.
+- A "together" flag on listen questions (Test 3 slot 6, Test 4 slot 3d): the notes play at once, like a chord, instead of one after another.
+- A "gap" flag on listen questions (Test 4 slot 1): quavers play 0.3s apart — two sounds in one beat.
+Tests 1 and 2 pools/pages are untouched. Please give these two additions a look when you check the tests.
+
+Things for your judgment:
+- Test 4 slots 4 (semitone/tone) and 5 (sharps/flats) are written from the captions and release-schedule.json — Nuggets 19 and 20 are not out yet (19 Dec, 23 Dec). Please re-check them against the videos once they are out, before launching Test 4.
+- Test 4 slot 5 avoids the enharmonic trap: it never asks a black key's name with one right answer (C♯ is also D♭). It asks sharp-vs-flat, or for the black key above/below a white key — including the same key (C♯/D♭) from both sides in 5b/5c.
+- Pools are 38 variants, not 40 (some slots have 3). Test 3 merges note lengths + bar-full into one slot to hold 6 new / 4 cumulative (the research listed 7 new — that was an error). Test 4's cumulative slots follow the round-robin rule (blocks 1,2,3,1,2), not the report's §5 table (which had 3 from block 3) — so FACE and note lengths are not re-tested in Test 4; they are first in line for Test 5's cumulative round-robin.
+- Test 4's mix: expected 1.75 multiple-choice and 2.25 listening per attempt; its rhythm is the quaver listening (two sounds in one beat) rather than a tap-the-beat, which Test 3 already re-tests as a cumulative slot.
+
+Checked by Muse: node --check on all JS; validate-34.js (structure, refs, 1,000 simulated attempts per test, 3,000-draw coverage) passed for all four tests; every question format screenshotted at 390px in WebKit (keyboard, stave treble/bass, listen, mc text, mc picture, tap-beat, tap-dot, start, result pass + nearly-there, sound-off fallbacks) with no console or HTTP errors; end-to-end play-through in WebKit 10/10 on both tests with the certificate working. Audio could not be heard by the check (taps register, samples load). Chromium screenshots are still to do — the stock-Chromium download kept timing out, so Chromium rendering is unverified so far.
