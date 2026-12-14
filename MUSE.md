@@ -87,6 +87,13 @@ a YouTube video or one of the games paired with a video.
 
 ## Work log
 
+### 14 December 2026 (later) — Claude fixed four more things in Nugget Check One and Two after Andrew's play-through
+
+- **Melody and Barnaby are now level** on both pages (`.friends` aligned to the top: Barnaby's caption wraps to three lines, which had lifted him 21px above Melody).
+- **The long "for grown-ups" note shows on the start screen only**; the engine hides it once the check starts.
+- **No octave "same note?" question.** Test 2 slot 4 is now "Two Cs make an octave. Tap the other C that goes with the glowing one" (and the same for F), on the keyboard. Test 1 never had one.
+- **Low and high are now obvious.** Test 2 slot 6 (which hand / which end of the piano) uses very deep and very high sounds (MIDI 43 and 45 against 88 and 91) instead of notes near Middle C; the engine plays the nearest recorded note (55 to 79) speeded down or up, so the recorded range is unchanged. The higher/lower/same questions (Test 1 slot 5, Test 2 slot 10) now use wide jumps, and the "tiny step up" variant is gone.
+
 ### 14 December 2026 — Claude changed Nugget Check One/Two's engine after Andrew's play-through
 
 Andrew played Test 1 and said the clefs were too small and the matching question (question 10) was confusing. Claude edited the shared engine `music/tests/test-engine.js` (nothing else; the pools and pages are untouched):

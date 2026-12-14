@@ -68,13 +68,18 @@ window.TEST_ENGINE = (() => {
       }).then(function (ab) { return ctx.decodeAudioData(ab); }).then(function (b) { buf[m] = b; }).catch(function () { /* oscillator fallback */ });
     }));
   }
+  // Recorded piano notes cover MIDI 55-79. Very low and very high questions play the nearest recorded
+  // note, speeded down or up, so "low" and "high" can be properly obvious.
+  function baseOf(m) { return Math.max(55, Math.min(79, m)); }
   function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   function playNote(midi, when, dur) {
     if (!ctx) return;
     var at = when || ctx.currentTime, d = dur || 0.9;
-    if (buf[midi]) {
+    var base = baseOf(midi);
+    if (buf[base]) {
       var s = ctx.createBufferSource(), g = ctx.createGain();
-      s.buffer = buf[midi];
+      s.buffer = buf[base];
+      s.playbackRate.value = Math.pow(2, (midi - base) / 12);
       g.gain.setValueAtTime(0.9, at);
       g.gain.exponentialRampToValueAtTime(0.001, at + d);
       s.connect(g); g.connect(ctx.destination);
@@ -290,7 +295,7 @@ window.TEST_ENGINE = (() => {
     cfg.pool.slots.forEach(function (slot) {
       slot.variants.forEach(function (v) {
         var r = resolveVariant(v, S.pools) || v;
-        (r.notes || []).forEach(function (m) { midis[m] = 1; });
+        (r.notes || []).forEach(function (m) { midis[baseOf(m)] = 1; });
         if (r.kb) keyboardMidis(r.kb.low, r.kb.high).forEach(function (m) { midis[m] = 1; });
         if (r.accept) r.accept.forEach(function (m) { midis[m] = 1; });
         if (r.glow) midis[r.glow] = 1;
@@ -304,6 +309,9 @@ window.TEST_ENGINE = (() => {
     S.questions = drawAttempt(S.pool, S.pools);
     S.index = 0; S.score = 0; S.results = [];
     if (S.intro) S.intro.hidden = true;
+    // The long "for grown-ups" note belongs on the start screen only.
+    var grown = document.querySelector(".grownups");
+    if (grown) grown.hidden = true;
     if (S.result) S.result.hidden = true;
     if (S.test) S.test.hidden = false;
     renderQuestion();

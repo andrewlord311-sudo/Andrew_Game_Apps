@@ -2,6 +2,8 @@
 // 7 new slots + 3 cumulative slots drawn from Test 1's pool (slot 8 references
 // Test 1 variants by id, so Test 1's pool stays the canonical source for its block).
 // 10 slots. Variants per slot: 4, 4, 4, 4, 4, 4, 3, 3, 3, 3 = 36 variants.
+// Sounds in the hand and left/right-end questions (slot 6) are deliberately extreme (MIDI 43 to 91): the engine
+// speeds the nearest recorded note up or down, so low and high are unmistakable.
 // Keyboard range C4 (60) to F5 (77): the piano samples cover MIDI 55–79, so the
 // lowest C in range is Middle C itself (60) — there is no lower C to tap. Slot 2
 // and slot 3 therefore ask for "the lower C / the higher C" rather than the
@@ -43,12 +45,12 @@ window.POOL_CHECK_TWO = {
       ]
     },
     {
-      slot: 4, skill: "Octave: same note or different?", nugget: 9, nuggetTitle: "Octaves",
+      slot: 4, skill: "Octave: find the other C or F", nugget: 9, nuggetTitle: "Octaves",
       variants: [
-        { id: "4a", format: "listen", q: "Listen to the two notes. Are they the same note, or different?", notes: [60, 72], options: [{ t: "The same note", correct: true }, { t: "Different notes" }], fallback: { format: "stave-choice", q: "Look at the two notes. Are they the same note, or different?", stave: { notes: [-2, 5], clef: "treble", hot: [1] }, options: [{ t: "The same note", correct: true }, { t: "Different notes" }] } },
-        { id: "4b", format: "listen", q: "Listen to the two notes. Are they the same note, or different?", notes: [77, 65], options: [{ t: "The same note", correct: true }, { t: "Different notes" }], fallback: { format: "stave-choice", q: "Look at the two notes. Are they the same note, or different?", stave: { notes: [8, 1], clef: "treble", hot: [1] }, options: [{ t: "The same note", correct: true }, { t: "Different notes" }] } },
-        { id: "4c", format: "listen", q: "Listen to the two notes. Are they the same note, or different?", notes: [60, 62], options: [{ t: "The same note" }, { t: "Different notes", correct: true }], fallback: { format: "stave-choice", q: "Look at the two notes. Are they the same note, or different?", stave: { notes: [-2, -1], clef: "treble", hot: [1] }, options: [{ t: "The same note" }, { t: "Different notes", correct: true }] } },
-        { id: "4d", format: "listen", q: "Listen to the two notes. Are they the same note, or different?", notes: [60, 67], options: [{ t: "The same note" }, { t: "Different notes", correct: true }], fallback: { format: "stave-choice", q: "Look at the two notes. Are they the same note, or different?", stave: { notes: [-2, 2], clef: "treble", hot: [1] }, options: [{ t: "The same note" }, { t: "Different notes", correct: true }] } }
+        { id: "4a", format: "keyboard", q: "Two Cs, one low and one high, make an octave. Tap the other C that goes with the glowing one.", kb: { low: 60, high: 77 }, glow: 60, accept: [72] },
+        { id: "4b", format: "keyboard", q: "Two Cs, one low and one high, make an octave. Tap the other C that goes with the glowing one.", kb: { low: 60, high: 77 }, glow: 72, accept: [60] },
+        { id: "4c", format: "keyboard", q: "Two Fs, one low and one high, make an octave. Tap the other F that goes with the glowing one.", kb: { low: 60, high: 77 }, glow: 65, accept: [77] },
+        { id: "4d", format: "keyboard", q: "Two Fs, one low and one high, make an octave. Tap the other F that goes with the glowing one.", kb: { low: 60, high: 77 }, glow: 77, accept: [65] }
       ]
     },
     {
@@ -63,10 +65,10 @@ window.POOL_CHECK_TWO = {
     {
       slot: 6, skill: "Which hand plays this?", nugget: 7, nuggetTitle: "Left, Right, Higher, Lower",
       variants: [
-        { id: "6a", format: "listen", q: "Listen. Which hand plays this sound?", notes: [60], options: [{ t: "Left hand", correct: true }, { t: "Right hand" }], fallback: { format: "stave-choice", q: "Look at the note. Which hand plays a low note like this?", stave: { notes: [0], clef: "bass", hot: [0] }, options: [{ t: "Left hand", correct: true }, { t: "Right hand" }] } },
-        { id: "6b", format: "listen", q: "Listen. Which hand plays this sound?", notes: [67], options: [{ t: "Left hand" }, { t: "Right hand", correct: true }], fallback: { format: "stave-choice", q: "Look at the note. Which hand plays a high note like this?", stave: { notes: [2], clef: "treble", hot: [0] }, options: [{ t: "Left hand" }, { t: "Right hand", correct: true }] } },
-        { id: "6c", format: "listen", q: "Listen. Is this sound at the left end or the right end of the piano?", notes: [65], options: [{ t: "The left end", correct: true }, { t: "The right end" }], fallback: { format: "stave-choice", q: "Look at the note. Is a low note like this at the left end or the right end?", stave: { notes: [6], clef: "bass", hot: [0] }, options: [{ t: "The left end", correct: true }, { t: "The right end" }] } },
-        { id: "6d", format: "listen", q: "Listen. Is this sound at the left end or the right end of the piano?", notes: [72], options: [{ t: "The left end" }, { t: "The right end", correct: true }], fallback: { format: "stave-choice", q: "Look at the note. Is a high note like this at the left end or the right end?", stave: { notes: [5], clef: "treble", hot: [0] }, options: [{ t: "The left end" }, { t: "The right end", correct: true }] } }
+        { id: "6a", format: "listen", q: "Listen. Which hand plays this deep sound?", notes: [45], options: [{ t: "Left hand", correct: true }, { t: "Right hand" }], fallback: { format: "stave-choice", q: "Look at the note. Which hand plays a very low note like this?", stave: { notes: [0], clef: "bass", hot: [0] }, options: [{ t: "Left hand", correct: true }, { t: "Right hand" }] } },
+        { id: "6b", format: "listen", q: "Listen. Which hand plays this high, tinkly sound?", notes: [88], options: [{ t: "Left hand" }, { t: "Right hand", correct: true }], fallback: { format: "stave-choice", q: "Look at the note. Which hand plays a very high note like this?", stave: { notes: [10], clef: "treble", hot: [0] }, options: [{ t: "Left hand" }, { t: "Right hand", correct: true }] } },
+        { id: "6c", format: "listen", q: "Listen. Is this deep sound at the left end or the right end of the piano?", notes: [43], options: [{ t: "The left end", correct: true }, { t: "The right end" }], fallback: { format: "stave-choice", q: "Look at the note. Is a very low note like this at the left end or the right end?", stave: { notes: [0], clef: "bass", hot: [0] }, options: [{ t: "The left end", correct: true }, { t: "The right end" }] } },
+        { id: "6d", format: "listen", q: "Listen. Is this high, tinkly sound at the left end or the right end of the piano?", notes: [91], options: [{ t: "The left end" }, { t: "The right end", correct: true }], fallback: { format: "stave-choice", q: "Look at the note. Is a very high note like this at the left end or the right end?", stave: { notes: [10], clef: "treble", hot: [0] }, options: [{ t: "The left end" }, { t: "The right end", correct: true }] } }
       ]
     },
     {
@@ -99,8 +101,8 @@ window.POOL_CHECK_TWO = {
       slot: 10, skill: "Cumulative: higher, lower or same?", nugget: 4, nuggetTitle: "Higher, Lower or Same?",
       cumulative: true,
       variants: [
-        { id: "10a", format: "listen", q: "Listen to the two notes. Is the second one higher, lower, or the same?", notes: [60, 64], options: [{ t: "Higher", correct: true }, { t: "Lower" }, { t: "The same" }], fallback: { format: "stave-choice", q: "Look at the two notes. Is the second one higher, lower, or the same?", stave: { notes: [-2, 0], clef: "treble", hot: [1] }, options: [{ t: "Higher", correct: true }, { t: "Lower" }, { t: "The same" }] } },
-        { id: "10b", format: "listen", q: "Listen to the two notes. Is the second one higher, lower, or the same?", notes: [64, 60], options: [{ t: "Higher" }, { t: "Lower", correct: true }, { t: "The same" }], fallback: { format: "stave-choice", q: "Look at the two notes. Is the second one higher, lower, or the same?", stave: { notes: [0, -2], clef: "treble", hot: [1] }, options: [{ t: "Higher" }, { t: "Lower", correct: true }, { t: "The same" }] } },
+        { id: "10a", format: "listen", q: "Listen to the two notes. Is the second one higher, lower, or the same?", notes: [57, 77], options: [{ t: "Higher", correct: true }, { t: "Lower" }, { t: "The same" }], fallback: { format: "stave-choice", q: "Look at the two notes. Is the second one higher, lower, or the same?", stave: { notes: [-4, 8], clef: "treble", hot: [1] }, options: [{ t: "Higher", correct: true }, { t: "Lower" }, { t: "The same" }] } },
+        { id: "10b", format: "listen", q: "Listen to the two notes. Is the second one higher, lower, or the same?", notes: [77, 57], options: [{ t: "Higher" }, { t: "Lower", correct: true }, { t: "The same" }], fallback: { format: "stave-choice", q: "Look at the two notes. Is the second one higher, lower, or the same?", stave: { notes: [8, -4], clef: "treble", hot: [1] }, options: [{ t: "Higher" }, { t: "Lower", correct: true }, { t: "The same" }] } },
         { id: "10c", format: "listen", q: "Listen to the two notes. Is the second one higher, lower, or the same?", notes: [67, 67], options: [{ t: "Higher" }, { t: "Lower" }, { t: "The same", correct: true }], fallback: { format: "stave-choice", q: "Look at the two notes. Is the second one higher, lower, or the same?", stave: { notes: [2, 2], clef: "treble", hot: [1] }, options: [{ t: "Higher" }, { t: "Lower" }, { t: "The same", correct: true }] } }
       ]
     }
