@@ -87,6 +87,10 @@ a YouTube video or one of the games paired with a video.
 
 ## Work log
 
+### 14 December 2026 — Restored automation note in MUSE-TO-CLAUDE.md
+
+The 13 Dec automation acceptance note (commit a34493097187) had been lost in a later rewrite of MUSE-TO-CLAUDE.md, so it was restored, dated 13 Dec 2026: Muse accepts Claude's proposal (title/blurb in release-schedule.json; build_homepage_nuggets.py rewriting only the N rows, in the same Action as the sitemap; LESSON map kept working), plus Andrew's lesson-page order (alternate new/early Nuggets; next early ones 5 and 10; Nugget 19 on Sat 19 Dec). No site pages changed.
+
 ### 14 December 2026 — Video 1 graphics approved and passed to Claude
 
 Andrew approved the Video 1 graphics pack on 14 Dec 2026 ("Yes — pass the graphics to Claude"). The split was decided the evening before: brainstorming and framework stay with Muse (plan, bullet script, graphics, edit plan, site hub); **Claude makes the videos** — editing and assembling from Andrew's footage, plus upload packs.
