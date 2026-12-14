@@ -4,9 +4,11 @@
 // and printable certificate. Data-driven: each test is a pool file (pool-check-one.js
 // etc.) with 10 slots; the engine never hard-codes a question.
 //
-// Privacy: everything runs in memory in this page. No localStorage, no
-// sessionStorage, no cookies, no accounts, nothing sent anywhere. Close the tab
-// and the result is gone — that is the privacy feature. The only in-memory
+// Privacy: everything runs in memory in this page. No cookies, no accounts, no
+// answers or names sent anywhere. Close the tab and the result is gone — that is
+// the privacy feature. The only thing sent is a bare count (see countEvent below):
+// that a check was started, finished and whether it was passed, so Andrew can see
+// whether the checks are used. It is the same anonymous counter as every other page. The only in-memory
 // carry-over is the list of variants seen in the immediately previous attempt
 // (so a retake is a genuinely different test); it resets if the page reloads.
 //
@@ -45,6 +47,20 @@ window.TEST_ENGINE = (() => {
       u.lang = "en-GB"; u.rate = 0.95;
       window.speechSynthesis.speak(u);
     } catch (e) { /* speech is a nicety, never a blocker */ }
+  }
+
+  // ---------- counting (anonymous; same counter as music/hit-counter.js) ----------
+  // Sends only a name such as p_check_one_start: no answers, no score, no ids, no cookies.
+  // Not counted on Andrew's own devices (?nocount=1 on any page) or when testing locally.
+  function countEvent(what) {
+    try {
+      if (localStorage.getItem("tga_no_count") === "1") return;
+      if (["andrewlord311-sudo.github.io", "melodyandbarnaby.com", "www.melodyandbarnaby.com"].indexOf(location.hostname) < 0) return;
+      var name = ("p_" + String((S.pool && S.pool.id) || "check") + "_" + what).replace(/[^a-z0-9_]/gi, "_").toLowerCase().slice(0, 38);
+      var u = "https://nuggets-hits.laura-work1306.workers.dev/hit?g=" + name + "&v=0";
+      if (navigator.sendBeacon) navigator.sendBeacon(u);
+      else fetch(u, { method: "POST", mode: "no-cors", keepalive: true });
+    } catch (e) { /* counting must never break a check */ }
   }
 
   // ---------- audio ----------
@@ -330,6 +346,7 @@ window.TEST_ENGINE = (() => {
   function startAttempt() {
     S.questions = drawAttempt(S.pool, S.pools);
     S.index = 0; S.score = 0; S.results = [];
+    countEvent("start");
     if (S.intro) S.intro.hidden = true;
     // The long "for grown-ups" note belongs on the start screen only.
     var grown = document.querySelector(".grownups");
@@ -721,6 +738,8 @@ window.TEST_ENGINE = (() => {
   function showResult() {
     var score = S.score, total = S.questions.length, stars = starsFor(score);
     lastVariantIds = S.questions.map(function (q) { return q.id; });
+    countEvent("done");
+    if (score >= S.passMark) countEvent("pass");
     if (S.test) S.test.hidden = true;
     var r = S.result;
     r.hidden = false;
