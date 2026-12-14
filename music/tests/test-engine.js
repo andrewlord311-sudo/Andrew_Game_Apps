@@ -129,11 +129,36 @@ window.TEST_ENGINE = (() => {
     });
   }
 
+  // ---------- clefs ----------
+  // The clefs are drawn from fixed outlines (taken from the Noto Music font), not as text, so they are the
+  // same size and in the same place on every phone and browser, whether or not a music font is installed.
+  // Glyph units: 1000 per em, y up; 1 staff space = 250 units.
+  var CLEF_TREBLE = "M314 801Q300 854 291.0 906.0Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341.0 1252.5Q362 1288 385.5 1311.0Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524.0 1156.0Q534 1106 534 1049Q534 978 515.0 907.5Q496 837 459.5 775.0Q423 713 372 666L407 498Q422 500 432.0 501.0Q442 502 447 502Q508 502 556.0 467.5Q604 433 632.5 377.0Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541.0 -164.5Q544 -182 545.0 -195.0Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376.0Q414 -398 363 -398Q311 -398 271.0 -378.5Q231 -359 208.0 -324.5Q185 -290 185 -245Q185 -197 211.5 -165.0Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357.0 -299.0Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472.0 -320.0Q511 -275 511 -205Q511 -188 507.0 -159.5Q503 -131 493 -91Q483 -51 477.5 -25.0Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96.0 184.0Q50 266 50 361Q50 451 91 530Q132 609 192.5 675.0Q253 741 314 801ZM341 826Q364 838 390.0 870.5Q416 903 440.0 945.0Q464 987 479.0 1029.5Q494 1072 494 1106Q494 1142 483.0 1163.0Q472 1184 445 1184Q421 1184 398.5 1162.0Q376 1140 358.5 1103.5Q341 1067 331.0 1022.0Q321 977 321 930Q321 898 327.5 872.0Q334 846 341 826ZM398 379Q371 373 347.0 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307.0 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151.0Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370.0Q271 410 302.5 442.0Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154.0 156.0Q188 100 247.0 65.5Q306 31 380 31Q400 31 420.5 35.0Q441 39 464 45ZM495 55Q593 97 593 227Q593 270 571.0 305.5Q549 341 512.0 362.0Q475 383 429 383Z";
+  var CLEF_BASS = "M50 123Q216 231 288 301Q336 348 373.0 408.5Q410 469 431.5 536.0Q453 603 453 669Q453 728 435.0 773.5Q417 819 383.0 845.0Q349 871 302 871Q284 871 264.5 867.0Q245 863 224 855Q181 839 158.0 813.5Q135 788 135 765Q135 756 143.0 752.0Q151 748 158 748Q168 748 183 752Q190 754 196.5 755.0Q203 756 210 756Q248 756 272.0 733.5Q296 711 296 674Q296 638 266.0 612.0Q236 586 195 586Q146 586 111.0 617.0Q76 648 76 697Q76 756 109.0 802.0Q142 848 198.5 874.0Q255 900 324 900Q400 900 460.0 867.0Q520 834 555.5 776.5Q591 719 591 646Q591 551 538 464Q511 419 476.5 379.0Q442 339 389.0 297.5Q336 256 256.0 208.0Q176 160 57 101ZM687 809Q710 809 726.0 793.0Q742 777 742 754Q742 731 726.0 715.5Q710 700 687 700Q664 700 648.0 715.5Q632 731 632 754Q632 777 648.0 793.0Q664 809 687 809ZM687 589Q710 589 726.0 573.0Q742 557 742 534Q742 511 726.0 495.5Q710 480 687 480Q664 480 648.0 495.5Q632 511 632 534Q632 557 648.0 573.0Q664 589 687 589Z";
+  var INK = "#2b2250";
+  function clefPath(clef, sp) {
+    var bottom = sp * 7.2, k = sp / 250;
+    if (clef === "bass") {
+      // glyph spans y 101..900: top of the clef on the top line, its two dots either side of the F line
+      return '<path transform="translate(' + (sp * 0.45 - 50 * k) + " " + (bottom - sp * 0.4) + ") scale(" + k + " " + (-k) + ')" d="' + CLEF_BASS + '" fill="' + INK + '"/>';
+    }
+    // treble: glyph spans y -398..1334, origin on the bottom line, curl round the G line
+    return '<path transform="translate(' + (sp * 0.45 - 50 * k) + " " + bottom + ") scale(" + k + " " + (-k) + ')" d="' + CLEF_TREBLE + '" fill="' + INK + '"/>';
+  }
+  // A stave from the shared drawing code, with its font-text clef swapped for the fixed clef shape.
+  function stave(opts) {
+    if (!window.STAVE) return "";
+    var svg = window.STAVE.svg(opts);
+    return svg.replace(/<text[^>]*Noto Music[^>]*>[^<]*<\/text>/, clefPath(opts.clef || "treble", opts.sp));
+  }
+
   // ---------- pictures (inline SVG, no files) ----------
   function picSVG(key) {
-    if (key === "treble-clef") return window.STAVE ? window.STAVE.svg({ notes: [], clef: "treble", w: 140, sp: 15 }) : "";
-    if (key === "bass-clef") return window.STAVE ? window.STAVE.svg({ notes: [], clef: "bass", w: 140, sp: 15 }) : "";
-    if (key === "note") return window.STAVE ? window.STAVE.svg({ notes: [4], clef: "treble", w: 140, sp: 15 }) : "";
+    if (key === "treble-clef" || key === "bass-clef" || key === "note") {
+      // cropped to the stave (the full drawing has lots of empty space) and kept to a sensible size
+      var sp = 15, o = { notes: key === "note" ? [4] : [], clef: key === "bass-clef" ? "bass" : "treble", w: 140, sp: sp };
+      return stave(o).replace(/viewBox="0 0 (\d+) [\d.]+"/, 'viewBox="0 ' + sp * 1.2 + ' $1 ' + sp * 8 + '"').replace('width="100%"', 'width="100%" style="display:block;max-width:190px;margin:0 auto"');
+    }
     if (key === "barline") return '<svg viewBox="0 0 60 100" width="60" height="100" role="img" aria-label="A bar line"><path d="M30 8V92" stroke="#2b2250" stroke-width="5" stroke-linecap="round"/></svg>';
     if (key === "dots-even" || key === "dots-uneven") {
       var xs = key === "dots-even" ? [30, 90, 150, 210] : [25, 70, 150, 215];
@@ -144,8 +169,7 @@ window.TEST_ENGINE = (() => {
     return "";
   }
   function staveHTML(spec) {
-    if (!window.STAVE) return "";
-    return window.STAVE.svg({ notes: spec.notes || [], clef: spec.clef || "treble", hot: spec.hot || [], w: 360, sp: 19 });
+    return stave({ notes: spec.notes || [], clef: spec.clef || "treble", hot: spec.hot || [], w: 360, sp: 19 });
   }
   function dotsHTML(dots) {
     var s = '<div class="beatdots" role="img" aria-label="A bar with ' + dots.filled + ' of ' + dots.total + ' beats filled">';
@@ -508,59 +532,107 @@ window.TEST_ENGINE = (() => {
     body.appendChild(el("p", "hint", "Tap the empty beat — the one that is missing."));
   }
   function renderMatching(q, body) {
+    var NS = "http://www.w3.org/2000/svg";
     var left = q.pairs.map(function (p) { return p[0]; });
     var right = shuffle(q.pairs.map(function (p) { return p[1]; }));
-    var matched = {}, wrong = 0, picked = null, done = 0;
+    var wrong = 0, picked = null, done = 0;
     var grid = el("div", "match-grid");
+    grid.style.position = "relative";
+    grid.style.columnGap = "clamp(56px, 22vw, 110px)";
     var colL = el("div", "match-col"), colR = el("div", "match-col");
-    var leftBtns = {}, rightBtns = {};
+    var lines = [];                       // joined pairs: { l: button, r: button }
+    var temp = null;                      // a wrong try, shown briefly in red
+    var overlay = document.createElementNS(NS, "svg");
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible";
+    var leftBtns = [], rightBtns = [];
+
+    function pt(b, side) {
+      var g = grid.getBoundingClientRect(), r = b.getBoundingClientRect();
+      return { x: (side === "L" ? r.right : r.left) - g.left, y: r.top + r.height / 2 - g.top };
+    }
+    function add(tag, attrs) {
+      var n = document.createElementNS(NS, tag);
+      Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+      overlay.appendChild(n);
+      return n;
+    }
+    function redraw() {
+      while (overlay.firstChild) overlay.removeChild(overlay.firstChild);
+      // a small dot on the inside edge of every button: where a line starts and ends
+      leftBtns.concat(rightBtns).forEach(function (b) {
+        var side = b.dataset.side, p = pt(b, side);
+        var cls = b.classList.contains("right") ? "#1f9d6b" : (b.classList.contains("picked") ? "#e8a100" : "#2b2250");
+        add("circle", { cx: p.x, cy: p.y, r: 7, fill: cls });
+      });
+      lines.forEach(function (ln) {
+        var a = pt(ln.l, "L"), c = pt(ln.r, "R");
+        add("line", { x1: a.x, y1: a.y, x2: c.x, y2: c.y, stroke: "#1f9d6b", "stroke-width": 6, "stroke-linecap": "round" });
+      });
+      if (temp) {
+        var a2 = pt(temp.l, "L"), c2 = pt(temp.r, "R");
+        add("line", { x1: a2.x, y1: a2.y, x2: c2.x, y2: c2.y, stroke: "#c8102e", "stroke-width": 5, "stroke-dasharray": "2 10", "stroke-linecap": "round" });
+      }
+    }
+    function clearPick() {
+      leftBtns.concat(rightBtns).forEach(function (x) { x.classList.remove("picked"); });
+      picked = null;
+    }
+    function choose(b, side, txt) {
+      if (b.disabled) return;
+      if (!picked || picked.side === side) {            // first pick, or change your mind on the same side
+        clearPick();
+        b.classList.add("picked");
+        picked = { side: side, text: txt, b: b };
+        redraw();
+        return;
+      }
+      var l = side === "R" ? picked : { text: txt, b: b };
+      var r = side === "R" ? { text: txt, b: b } : picked;
+      var want = q.pairs.find(function (p) { return p[0] === l.text; })[1];
+      if (r.text === want) {
+        l.b.disabled = true; r.b.disabled = true;
+        clearPick();
+        l.b.classList.add("right"); r.b.classList.add("right");
+        lines.push({ l: l.b, r: r.b });
+        done++;
+        redraw();
+        if (done === q.pairs.length) answer(wrong <= 1, q, null, null);
+      } else {
+        wrong++;
+        var pair = { l: l.b, r: r.b };
+        temp = pair;
+        l.b.classList.add("shake"); r.b.classList.add("shake");
+        clearPick();
+        redraw();
+        setTimeout(function () {
+          l.b.classList.remove("shake"); r.b.classList.remove("shake");
+          if (temp === pair) temp = null;
+          redraw();
+        }, 600);
+      }
+    }
     left.forEach(function (txt) {
       var b = el("button", "opt match", esc(txt));
-      b.type = "button";
-      b.addEventListener("click", function () {
-        if (b.disabled) return;
-        if (picked && picked.side === "L") picked.b.classList.remove("picked");
-        Object.keys(leftBtns).forEach(function (k) { leftBtns[k].classList.remove("picked"); });
-        b.classList.add("picked");
-        picked = { side: "L", text: txt, b: b };
-      });
-      leftBtns[txt] = b;
-      colL.appendChild(b);
+      b.type = "button"; b.dataset.side = "L";
+      b.addEventListener("click", function () { choose(b, "L", txt); });
+      leftBtns.push(b); colL.appendChild(b);
     });
     right.forEach(function (txt) {
       var b = el("button", "opt match", esc(txt));
-      b.type = "button";
-      b.addEventListener("click", function () {
-        if (b.disabled || !picked || picked.side !== "L") return;
-        var want = q.pairs.find(function (p) { return p[0] === picked.text; })[1];
-        if (txt === want) {
-          picked.b.disabled = true; b.disabled = true;
-          picked.b.classList.add("right"); b.classList.add("right");
-          matched[picked.text] = true;
-          done++;
-          picked = null;
-          if (done === q.pairs.length) {
-            answer(wrong <= 1, q, null, null);
-          }
-        } else {
-          wrong++;
-          b.classList.add("shake");
-          picked.b.classList.add("shake");
-          setTimeout(function () {
-            b.classList.remove("shake");
-            if (picked) picked.b.classList.remove("shake");
-            if (picked) picked.b.classList.remove("picked");
-            picked = null;
-          }, 450);
-        }
-      });
-      rightBtns[txt] = b;
-      colR.appendChild(b);
+      b.type = "button"; b.dataset.side = "R";
+      b.addEventListener("click", function () { choose(b, "R", txt); });
+      rightBtns.push(b); colR.appendChild(b);
     });
     grid.appendChild(colL);
     grid.appendChild(colR);
+    grid.appendChild(overlay);
     body.appendChild(grid);
-    body.appendChild(el("p", "hint", "Tap a letter on the left, then tap its match on the right."));
+    body.appendChild(el("p", "hint", "Tap a letter on the left, then the letter that goes with it on the right. A line joins each pair."));
+    var onResize = function () { if (grid.isConnected) redraw(); else window.removeEventListener("resize", onResize); };
+    window.addEventListener("resize", onResize);
+    requestAnimationFrame(redraw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
   }
 
   // ---------- answering / feedback / result ----------

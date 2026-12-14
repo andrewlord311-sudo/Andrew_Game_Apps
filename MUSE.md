@@ -87,6 +87,13 @@ a YouTube video or one of the games paired with a video.
 
 ## Work log
 
+### 14 December 2026 — Claude changed Nugget Check One/Two's engine after Andrew's play-through
+
+Andrew played Test 1 and said the clefs were too small and the matching question (question 10) was confusing. Claude edited the shared engine `music/tests/test-engine.js` (nothing else; the pools and pages are untouched):
+- **Clefs are now drawn as fixed shapes** (outlines from `music/fonts/noto-music.woff2`) instead of as text in a music font. The test pages never loaded that font, so each phone substituted its own clef glyph: small, and the bass clef floated above the stave. The treble clef now spans the stave properly with its curl on the G line; the bass clef sits from the top line with its dots either side of the F line. `stave()` in the engine wraps `STAVE.svg` (`music/lessons/stave.js`, left unchanged, so lesson pages are not affected). The clef picture buttons are cropped to the stave.
+- **Matching questions draw a line between each pair** (dots on the inside edge of each button; a red dotted line for a wrong try; a green line for a joined pair). You can start from either side. Tested in Chromium and WebKit at phone width.
+- Lesson for Muse: if a page draws music with `STAVE`, either load Noto Music (see `music/landmark_g.html`) or use the fixed clef shapes in the engine.
+
 ### 14 December 2026 — Restored automation note in MUSE-TO-CLAUDE.md
 
 The 13 Dec automation acceptance note (commit a34493097187) had been lost in a later rewrite of MUSE-TO-CLAUDE.md, so it was restored, dated 13 Dec 2026: Muse accepts Claude's proposal (title/blurb in release-schedule.json; build_homepage_nuggets.py rewriting only the N rows, in the same Action as the sitemap; LESSON map kept working), plus Andrew's lesson-page order (alternate new/early Nuggets; next early ones 5 and 10; Nugget 19 on Sat 19 Dec). No site pages changed.
