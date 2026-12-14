@@ -47,10 +47,10 @@ window.POOL_CHECK_TWO = {
     {
       slot: 4, skill: "Octave: find the other C or F", nugget: 9, nuggetTitle: "Octaves",
       variants: [
-        { id: "4a", format: "keyboard", q: "Two Cs, one low and one high, make an octave. Tap the other C that goes with the glowing one.", kb: { low: 60, high: 77 }, glow: 60, accept: [72] },
-        { id: "4b", format: "keyboard", q: "Two Cs, one low and one high, make an octave. Tap the other C that goes with the glowing one.", kb: { low: 60, high: 77 }, glow: 72, accept: [60] },
-        { id: "4c", format: "keyboard", q: "Two Fs, one low and one high, make an octave. Tap the other F that goes with the glowing one.", kb: { low: 60, high: 77 }, glow: 65, accept: [77] },
-        { id: "4d", format: "keyboard", q: "Two Fs, one low and one high, make an octave. Tap the other F that goes with the glowing one.", kb: { low: 60, high: 77 }, glow: 77, accept: [65] }
+        { id: "4a", format: "keyboard", q: "Two Cs make an octave. Tap the other C that goes with the glowing one.", kb: { low: 60, high: 77 }, glow: 60, accept: [72] },
+        { id: "4b", format: "keyboard", q: "Two Cs make an octave. Tap the other C that goes with the glowing one.", kb: { low: 60, high: 77 }, glow: 72, accept: [60] },
+        { id: "4c", format: "keyboard", q: "Two Fs make an octave. Tap the other F that goes with the glowing one.", kb: { low: 60, high: 77 }, glow: 65, accept: [77] },
+        { id: "4d", format: "keyboard", q: "Two Fs make an octave. Tap the other F that goes with the glowing one.", kb: { low: 60, high: 77 }, glow: 77, accept: [65] }
       ]
     },
     {
