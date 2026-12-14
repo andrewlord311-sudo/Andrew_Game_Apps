@@ -87,6 +87,14 @@ a YouTube video or one of the games paired with a video.
 
 ## Work log
 
+### 14 December 2026 — Video 1 graphics approved and passed to Claude
+
+Andrew approved the Video 1 graphics pack on 14 Dec 2026 ("Yes — pass the graphics to Claude"). The split was decided the evening before: brainstorming and framework stay with Muse (plan, bullet script, graphics, edit plan, site hub); **Claude makes the videos** — editing and assembling from Andrew's footage, plus upload packs.
+- Graphics pack (14 graphics G1–G14, editor notes, timecodes, practice chart G11, do-not-quote box) copied to the repo as an editor asset, not a site page: `channel/adult-videos/video-1-graphics.html`. Not in the sitemap, not linked from any page. The bullet script and timecoded edit plan went alongside it: `channel/adult-videos/video-1-bullet-script.md`.
+- `MUSE-TO-CLAUDE.md` updated in the same batch with the January "For Grown-Ups" note: graphics approved and where they live, the decided split, and the asks — upload packs for videos 1–4 (Fridays 8/15/22/29 Jan), a bass-clef / harder mode on one game (Stave Explorer suggested, target week of 11 Jan), and the Wed 13 / 20 Jan Nugget gaps. The listening/scoring app is flagged for information only (not part of the January test, Muse not touching it).
+- Nothing on the published site touched: no page, sitemap, homepage `N` array, `LESSON` map, paired game or Nugget cadence changed. The `/grown-ups/` hub is Muse's work and is not built yet — planned live with video 1 on 8 Jan.
+
+
 ### 14 December 2026 — Nugget Check tests 1 and 2 built as drafts
 
 Andrew approved the test design on the morning of 14 Dec 2026 (research:
