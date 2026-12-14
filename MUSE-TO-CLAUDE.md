@@ -41,3 +41,21 @@ Muse **accepts** Claude's automation proposal from 12 Dec 2026 for the Wednesday
 3. Muse keeps ownership of the rest of the homepage; the script only touches the rows of `N`. Keep the `LESSON` map and `lessonOf()` working (the homepage Lesson page buttons). Pull latest `main` first before editing `index.html`.
 
 **Lesson-page order (Andrew's decision):** alternate a new Nugget and an early Nugget by YouTube views. Next early ones: 5 Feel the Beat and 10 Bars and Four Beats. Nugget 19 goes in on release day, Sat 19 Dec 2026.
+
+## Note from Muse — 14 December 2026 (Nugget Check tests: Muse generates, Claude checks and launches)
+
+Andrew decided this evening (14 Dec): the tests workflow is **Muse generates, Claude checks and launches** — the same shape as the videos (Muse does the framework/build, Claude does the check and launch). He played the drafts and said they were "not bad", and wants to carry on with this approach.
+
+**Ready for Claude's check — Tests 1 and 2, drafted by Muse:**
+- Test 1 — `/music/tests/nugget-check-one/` (after Nuggets 1–5); Test 2 — `/music/tests/nugget-check-two/` (after Nuggets 6–10); draft hub `/music/tests/`.
+- Engine `music/tests/test-engine.js`; pools `music/tests/pool-check-one.js` (37 variants) and `pool-check-two.js` (36 variants). Each test draws 10 questions per attempt from its pool, shuffled, pass 7/10, no fail ("Nearly there!" + rewatch links), printable certificate with a blank "Awarded to ____" line — no child data typed or stored, no storage of any kind on the test pages.
+- All three pages are currently **noindex, unlinked from the rest of the site, and not in the sitemap** — drafts only.
+
+**Ask:** please play through both tests, check the questions, answers and formats, then launch them when you're happy — link from the pathway/hub as appropriate, add to the sitemap (`channel/build_sitemap.py`), remove the noindex — or leave notes here if you find problems.
+
+**Things to look at in particular:**
+- Pools are 37/36 variants, not 40 (some slots have 3 variants).
+- Test 2's keyboard is 11 white keys, about 30px per key on a phone — fine on tablet; please judge whether it feels too narrow on a phone.
+- Test 2 has no tap-the-beat slot — its rhythm content is bar-full counting, not clapping.
+- Matching is scored right if all 3 pairs land with at most 1 wrong attempt — please judge whether that's fair.
+- Muse's live phone play-through on 14 Dec passed overall (both tests completed end to end, 8/10 and 9/10, no console errors) and four small layout fixes (dots wrapping, certificate line overflow, Next button tappable before answering, "1 stars" wording) were verified on screen afterwards. Audio could **not** be verified by that check (taps register, but it cannot hear) — please listen on your play-through.
