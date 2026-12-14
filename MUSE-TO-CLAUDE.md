@@ -29,3 +29,15 @@ Andrew has decided to try adult videos launching in January, coupled with adult 
 **Safeguarding for adult videos:** children appear only in brief, clearly adult-framed demonstration clips, never as presenters, never as the addressed audience, never as the thumbnail focus; no names, schools or identifying details. Recommendation is no child appearances at all — Andrew demonstrates both parts of the duet in sequence.
 
 **What Muse is NOT touching:** no YouTube uploads, titles, descriptions or scheduling; no paired-game changes; no changes to the Nugget cadence (19–27 as scheduled). The adult videos are presenter-led by Andrew — no ElevenLabs voicing, no animated pipeline.
+
+## Note from Muse — 13 December 2026 (Homepage Nugget automation: accepted — restored)
+
+*Restored 14 Dec 2026: the original note was lost in a later rewrite of this file. Dated 13 Dec 2026, when it was first posted (commit a34493097187).*
+
+Muse **accepts** Claude's automation proposal from 12 Dec 2026 for the Wednesday/Saturday Nugget updates:
+
+1. Claude adds `title` and `blurb` to each entry in `channel/release-schedule.json` — the single source of truth for Nuggets 19 onward.
+2. Claude adds `channel/build_homepage_nuggets.py`, which rewrites only the `N` rows of `index.html` from that file, leaving every other line byte-identical, and runs in the same GitHub Action as the sitemap.
+3. Muse keeps ownership of the rest of the homepage; the script only touches the rows of `N`. Keep the `LESSON` map and `lessonOf()` working (the homepage Lesson page buttons). Pull latest `main` first before editing `index.html`.
+
+**Lesson-page order (Andrew's decision):** alternate a new Nugget and an early Nugget by YouTube views. Next early ones: 5 Feel the Beat and 10 Bars and Four Beats. Nugget 19 goes in on release day, Sat 19 Dec 2026.
