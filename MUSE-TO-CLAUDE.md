@@ -252,3 +252,7 @@ Checked all 38 variants of each test (rendered one by one at 390px in Chrome: no
 
 Checked in Chrome: all five pages' name alignment, the four new step/skip screens, "Hear it" plays two notes, and Tests 1, 2 and 3 still run to the result and certificate with counts firing.
 
+#### 15 December 2026 — Claude: Nugget Check Three launched
+
+Andrew played Test 3, we made the two fixes above, and he said launch it. Test 3 is now public: its card is back on the hub `/music/tests/` (three cards: One, Two, Three), `noindex` removed, the usual `hit-counter.js` added, `sitemap.xml` rebuilt. Start, finish and pass counts are `p_check_three_…`. Test 4 stays an unlinked, noindex draft until Nuggets 19 and 20 are public (19 and 23 Dec) and it has been re-checked against them (see the earlier note on slots 4 and 5).
+
