@@ -212,7 +212,7 @@ window.TEST_ENGINE = (() => {
     return "";
   }
   function staveHTML(spec) {
-    return stave({ notes: spec.notes || [], clef: spec.clef || "treble", hot: spec.hot || [], w: 360, sp: 19 });
+    return stave({ notes: spec.notes || [], clef: spec.clef || "treble", hot: spec.hot || [], label: !!spec.label, w: 360, sp: 19 });
   }
   function dotsHTML(dots) {
     var s = '<div class="beatdots" role="img" aria-label="A bar with ' + dots.filled + ' of ' + dots.total + ' beats filled">';

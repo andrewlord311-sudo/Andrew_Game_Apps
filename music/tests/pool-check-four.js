@@ -51,11 +51,13 @@ window.POOL_CHECK_FOUR = {
     },
     {
       slot: 4, skill: "Semitone or tone?", nugget: 19, nuggetTitle: "Semitones and Tones",
+      // Shown on a stave with letter names and a "Hear it" button: telling them apart by ear alone was too hard (Andrew, 15 Dec).
+      // The same question wording for all four, so the wording never gives the answer away.
       variants: [
-        { id: "4a", format: "listen", q: "Listen to the two notes. Is it a semitone or a tone? Remember — E to F has no key between them.", notes: [64, 65], options: [{ t: "A semitone", correct: true }, { t: "A tone" }], fallback: { format: "stave-choice", q: "Look at the two notes. Is it a semitone or a tone?", stave: { notes: [0, 1], clef: "treble", hot: [1] }, options: [{ t: "A semitone", correct: true }, { t: "A tone" }] } },
-        { id: "4b", format: "listen", q: "Listen to the two notes. Is it a semitone or a tone?", notes: [60, 62], options: [{ t: "A semitone" }, { t: "A tone", correct: true }], fallback: { format: "stave-choice", q: "Look at the two notes. Is it a semitone or a tone?", stave: { notes: [-2, -1], clef: "treble", hot: [1] }, options: [{ t: "A semitone" }, { t: "A tone", correct: true }] } },
-        { id: "4c", format: "listen", q: "Listen to the two notes. Is it a semitone or a tone? Remember — B to C has no key between them.", notes: [71, 72], options: [{ t: "A semitone", correct: true }, { t: "A tone" }], fallback: { format: "stave-choice", q: "Look at the two notes. Is it a semitone or a tone?", stave: { notes: [4, 5], clef: "treble", hot: [1] }, options: [{ t: "A semitone", correct: true }, { t: "A tone" }] } },
-        { id: "4d", format: "listen", q: "Listen to the two notes. Is it a semitone or a tone?", notes: [67, 69], options: [{ t: "A semitone" }, { t: "A tone", correct: true }], fallback: { format: "stave-choice", q: "Look at the two notes. Is it a semitone or a tone?", stave: { notes: [2, 3], clef: "treble", hot: [1] }, options: [{ t: "A semitone" }, { t: "A tone", correct: true }] } }
+        { id: "4a", format: "stave-choice", q: "Look at the two notes. Is it a semitone or a tone? E to F and B to C have no black key between them.", notes: [64, 65], stave: { notes: [0, 1], clef: "treble", label: true }, options: [{ t: "A semitone", correct: true }, { t: "A tone" }] },
+        { id: "4b", format: "stave-choice", q: "Look at the two notes. Is it a semitone or a tone? E to F and B to C have no black key between them.", notes: [60, 62], stave: { notes: [-2, -1], clef: "treble", label: true }, options: [{ t: "A semitone" }, { t: "A tone", correct: true }] },
+        { id: "4c", format: "stave-choice", q: "Look at the two notes. Is it a semitone or a tone? E to F and B to C have no black key between them.", notes: [71, 72], stave: { notes: [4, 5], clef: "treble", label: true }, options: [{ t: "A semitone", correct: true }, { t: "A tone" }] },
+        { id: "4d", format: "stave-choice", q: "Look at the two notes. Is it a semitone or a tone? E to F and B to C have no black key between them.", notes: [67, 69], stave: { notes: [2, 3], clef: "treble", label: true }, options: [{ t: "A semitone" }, { t: "A tone", correct: true }] }
       ]
     },
     {

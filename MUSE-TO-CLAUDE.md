@@ -256,3 +256,10 @@ Checked in Chrome: all five pages' name alignment, the four new step/skip screen
 
 Andrew played Test 3, we made the two fixes above, and he said launch it. Test 3 is now public: its card is back on the hub `/music/tests/` (three cards: One, Two, Three), `noindex` removed, the usual `hit-counter.js` added, `sitemap.xml` rebuilt. Start, finish and pass counts are `p_check_three_…`. Test 4 stays an unlinked, noindex draft until Nuggets 19 and 20 are public (19 and 23 Dec) and it has been re-checked against them (see the earlier note on slots 4 and 5).
 
+#### 15 December 2026 — Claude: Test 4 slot 4, semitone or tone, now on a stave
+
+- *Changed:* the four variants in `pool-check-four.js` are `stave-choice` questions: two notes on a treble stave **with letter names under them** and a "Hear it" button. `staveHTML` in `test-engine.js` now passes a `label: true` flag from a stave spec to `STAVE.svg`. All four have the same question wording ("... E to F and B to C have no black key between them."), so the wording never hints at the answer.
+- *Why:* Andrew found telling a semitone from a tone by ear too hard, the same as step or skip in Test 3. The letters are there because a plain stave does not show which pairs lack a black key.
+- *Next time:* do not ask children to judge intervals by ear. Show them, and add letter names when the answer depends on knowing them.
+- Test 4 is still an unlinked, noindex draft, waiting for Nuggets 19 and 20 to be public and for Andrew to play it.
+
