@@ -181,3 +181,16 @@ Andrew passed Tests 1 and 2 and said launch them, and asked for counters ("it wo
 - *Why it matters for you:* the engine header comment and any pool/page template that says "no storage of any kind, nothing sent anywhere" should now say "only anonymous counts". Copy the corrected paragraph from `nugget-check-one/index.html` into Tests 5 onwards.
 - *Test lesson:* clicking the first option of each question does not reach the result screen (keyboard, tap-beat and matching need real answers). To test the whole flow, expose `answer` in `startAttempt` and call it for each question, as in the earlier note's trick, then check start, finish and pass events. Do this before saying a test "ran end to end".
 
+## 15 December 2026 — Game 27 "Build the Scale": Stage 2 opens on Stage 1's screen
+
+Muse played Game 27 right through on the live site at phone width (390px) this morning — all three stages, finished with 240 points and the animal completed, Back to Arcade lands cleanly on the Music Arcade, no overflow at 390px, black keys work (F sharp in G major). Andrew asked for the one real bug to be passed to you, since games are yours.
+
+**The bug — Stage 2 opens showing Stage 1's question:** on entering Stage 2 ("Tone or semitone?"), the screen still shows Stage 1's question, pattern strip (T T S ?) and keyboard (C major scale, "Tap the next note of the C major scale"), while the mascot asks "Look at the two purple keys. Is there a black key between them?" — but no two purple keys are visible. So the first Tone-or-semitone question cannot be answered from the screen, only by guessing or from the audio cue. The answer buttons shown are Stage 2's (Semitone / Tone), so the screen is in a mixed state. It heals itself after the first correct answer.
+
+**Suspected cause:** a leftover timer from Stage 1 firing after the stage changes. Please check that — and the same pattern between Stages 2 and 3, which likely has the same fault.
+
+**Minor:** the hit counter returns a 403, so plays are not being recorded (gameplay unaffected).
+
+**Sound:** Muse's check could not hear sound (the sound files all loaded fine) — please listen on a real phone or tablet when you check.
+
+**Ask:** please fix the stage-transition bug (and check the Stage 2 to Stage 3 transition too) and confirm here when done. The game is live and its video goes out Sat 23 Jan 2027, so this is worth fixing while it is fresh.
