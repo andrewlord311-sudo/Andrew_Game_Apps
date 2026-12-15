@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Concert Hall – Melody &amp; Barnaby</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+:root{--ink:#2b2250;--line:2.5px solid var(--ink)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:Quicksand,system-ui,sans-serif;color:var(--ink);background:#3a1e46;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+h1,h2,.big{font-family:"Fredoka One",Quicksand,sans-serif;font-weight:400;margin:0}
+button{font:700 16px Quicksand,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.btn{min-height:44px;padding:6px 18px;border:var(--line);border-radius:99px;background:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font:700 16px Quicksand,sans-serif;color:var(--ink)}
+.btn.main,.btn[aria-pressed=true]{background:#ffd23f}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;color:#fff;flex-wrap:wrap}
+header h1{font-size:clamp(18px,3vw,28px);margin-right:auto}
+#stage{flex:1;min-height:0;margin:0 12px 8px;border-radius:20px;border:3px solid #ffd23f;background:#fffaf0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto;position:relative;padding:6px 10px}
+/* programme: the three pieces */
+#programme{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:auto}
+.piece{width:min(230px,28vw);min-width:170px;border:var(--line);border-radius:20px;background:#fff;padding:12px;box-shadow:0 6px 0 var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.piece .big{font-size:21px}
+.piece em{font-style:normal;font-size:34px;line-height:1.1}
+.piece[disabled]{opacity:.55;box-shadow:none;cursor:default}
+#hello{font-size:clamp(18px,2.6vw,24px);margin:auto 0 0;text-align:center}
+/* playing */
+#music{width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#music svg{width:100%;height:100%;max-height:250px}
+#cards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:center;flex:1}
+.card{min-width:46px;height:58px;border:var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;font:400 26px "Fredoka One",sans-serif;background:#fff}
+.card.long{min-width:80px}
+.card.done{opacity:.35}.card.now{transform:scale(1.18);box-shadow:0 5px 0 var(--ink)}
+#status{display:flex;align-items:center;gap:12px;width:100%;justify-content:space-between;font-weight:700;font-size:16px}
+#audience{display:flex;flex-wrap:wrap;gap:1px;font-size:17px;line-height:1.1;justify-content:flex-end;max-width:45%}
+#end{text-align:center;margin:auto}
+#end .roses{font-size:46px;letter-spacing:8px}
+#end p{margin:6px 0;font-size:18px}
+#end .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+#mascot{width:74px;height:90px;flex:none}
+/* the piano */
+#piano{position:relative;height:clamp(150px,42dvh,330px);flex:none;touch-action:none;background:var(--ink);border-top:8px solid #7a1f2b;padding-bottom:env(safe-area-inset-bottom)}
+.key{position:absolute;top:0;margin:0;padding:0;touch-action:none}
+.key.white{bottom:0;background:#fff;border:2px solid var(--ink);border-radius:0 0 12px 12px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;padding-bottom:8px}
+.key.white span{width:min(34px,80%);aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:400 17px "Fredoka One",sans-serif}
+.key.white i{font-style:normal;font-size:10px;white-space:nowrap;order:-1}
+.piano.nonames .key span{visibility:hidden}
+.key.black{height:60%;background:var(--ink);border:2px solid #000;border-radius:0 0 8px 8px;z-index:2}
+.key.white.down{background:#e4e3ff}.key.black.down{background:#6c6ff2}
+.key.glow{background:#ffd23f!important;animation:pulse .9s ease-in-out infinite alternate}
+@keyframes pulse{to{filter:brightness(1.18);box-shadow:0 0 22px 6px #ffd23f}}
+#turn{display:none;position:fixed;inset:0;z-index:9;background:#3a1e46;color:#fff;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:14px;padding:24px;font-size:22px}
+#turn b{font-size:70px}
+@media (orientation:portrait) and (max-width:1100px){#turn{display:flex}}
+@media (max-height:500px){header{padding:4px 8px;gap:5px;flex-wrap:nowrap}header h1{font-size:0}header h1::before{content:"🎭";font-size:22px}header .btn{padding:4px 10px;font-size:13px;white-space:nowrap}#audience{font-size:12px}#end h2{font-size:20px}#end .row{margin-top:4px}#end br{display:none}header{padding:4px 8px}.btn{min-height:36px;font-size:14px}#stage{margin-bottom:4px;border-width:2px}#piano{height:44dvh;min-height:130px}.piece em{display:none}.piece{box-shadow:0 4px 0 var(--ink);padding:8px}#mascot{display:none}.card{height:44px;font-size:20px;min-width:36px}.card.long{min-width:58px}#status{font-size:13px}#end .roses{font-size:30px}#end p{font-size:14px;margin:2px}}
+@media (prefers-reduced-motion:reduce){.key.glow{animation:none}}
+</style>
+</head>
+<body>
+<div id="turn"><b aria-hidden="true">🎹</b><div class="big">Turn your screen sideways</div><div>The Concert Hall piano needs the wide way round.</div><a class="btn" href="/">Back home</a></div>
+<div id="app">
+  <header>
+    <h1>🎭 The Concert Hall</h1>
+    <button class="btn" id="m-glow" aria-pressed="true">Follow the glow</button>
+    <button class="btn" id="m-read" aria-pressed="false">Read the music</button>
+    <button class="btn" id="m-view" aria-pressed="false">Letter cards</button>
+    <button class="btn" id="m-names" aria-pressed="true">Key letters</button>
+    <button class="btn" id="back">Programme</button>
+    <a class="btn" href="/">Home</a>
+  </header>
+  <main id="stage"></main>
+  <div id="piano"></div>
+</div>
+<script src="../mascots.js"></script>
+<script src="../piano-kit.js"></script>
+<script>
+var CLEF_TREBLE = "M314 801Q300 854 291.0 906.0Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341.0 1252.5Q362 1288 385.5 1311.0Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524.0 1156.0Q534 1106 534 1049Q534 978 515.0 907.5Q496 837 459.5 775.0Q423 713 372 666L407 498Q422 500 432.0 501.0Q442 502 447 502Q508 502 556.0 467.5Q604 433 632.5 377.0Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541.0 -164.5Q544 -182 545.0 -195.0Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376.0Q414 -398 363 -398Q311 -398 271.0 -378.5Q231 -359 208.0 -324.5Q185 -290 185 -245Q185 -197 211.5 -165.0Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357.0 -299.0Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472.0 -320.0Q511 -275 511 -205Q511 -188 507.0 -159.5Q503 -131 493 -91Q483 -51 477.5 -25.0Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96.0 184.0Q50 266 50 361Q50 451 91 530Q132 609 192.5 675.0Q253 741 314 801ZM341 826Q364 838 390.0 870.5Q416 903 440.0 945.0Q464 987 479.0 1029.5Q494 1072 494 1106Q494 1142 483.0 1163.0Q472 1184 445 1184Q421 1184 398.5 1162.0Q376 1140 358.5 1103.5Q341 1067 331.0 1022.0Q321 977 321 930Q321 898 327.5 872.0Q334 846 341 826ZM398 379Q371 373 347.0 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307.0 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151.0Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370.0Q271 410 302.5 442.0Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154.0 156.0Q188 100 247.0 65.5Q306 31 380 31Q400 31 420.5 35.0Q441 39 464 45ZM495 55Q593 97 593 227Q593 270 571.0 305.5Q549 341 512.0 362.0Q475 383 429 383Z";
+const INK="#2b2250", $=s=>document.querySelector(s);
+const MIDI={G3:55,A3:57,B3:59,C:60,D:62,E:64,F:65,G:67,A:69};
+const BEATS={e:.5,q:1,d:1.5,h:2,w:4};
+/* each piece is a list of lines; a note is Name + length (e quaver, q crotchet, d dotted crotchet, h minim, w semibreve), bars split by | */
+const parse=lines=>lines.map(l=>l.split("|").map(bar=>bar.trim().split(/\s+/).map(t=>{const k=t.slice(0,-1);return {m:MIDI[k],len:t.slice(-1)}})));
+const TW_A="Cq Cq Gq Gq | Aq Aq Gh | Fq Fq Eq Eq | Dq Dq Ch", TW_B="Gq Gq Fq Fq | Eq Eq Dh | Gq Gq Fq Fq | Eq Eq Dh";
+const PIECES=[
+ {id:"twinkle",title:"Twinkle Twinkle",by:"Traditional",icon:"⭐",lines:parse([TW_A,TW_B,TW_A])},
+ {id:"jingle",title:"Jingle Bells",by:"James Lord Pierpont",icon:"🔔",lines:parse([
+   "Eq Eq Eh | Eq Eq Eh | Eq Gq Cq Dq | Ew","Fq Fq Fq Fq | Fq Eq Eq Ee Ee | Eq Dq Dq Eq | Dh Gh",
+   "Eq Eq Eh | Eq Eq Eh | Eq Gq Cq Dq | Ew","Fq Fq Fq Fq | Fq Eq Eq Ee Ee | Gq Gq Fq Dq | Cw"])},
+ {id:"ode",title:"Ode to Joy",by:"Ludwig van Beethoven",icon:"👑",lines:parse([
+   "Eq Eq Fq Gq | Gq Fq Eq Dq | Cq Cq Dq Eq | Ed De Dh","Eq Eq Fq Gq | Gq Fq Eq Dq | Cq Cq Dq Eq | Dd Ce Ch",
+   "Dq Dq Eq Cq | Dq Ee Fe Eq Cq | Dq Ee Fe Eq Dq | Cq Dq G3h","Eq Eq Fq Gq | Gq Fq Eq Dq | Cq Cq Dq Eq | Dd Ce Ch"])},
+];
+/* not saved: each visit starts with the first piece open, and finishing a piece opens the next. ?all opens everything (for grown-ups testing). */
+let unlocked=new URLSearchParams(location.search).has("all")?PIECES.length:1;
+let mode="glow", cards=false, P=null, notes=[], idx=0, first=0, missed=false, hint=0, finished=false;
+const piano=PIANO.build($("#piano"),{low:55,high:76,onPlay:heard});
+
+function programme(){
+  P=null; clearTimeout(hint); piano.glow(null);
+  $("#stage").innerHTML=`<h2 id="hello">Tonight's programme. Choose your piece!</h2><div id="programme">${PIECES.map((p,i)=>{const open=i<unlocked;return `<button class="piece" data-i="${i}" ${open?"":"disabled"}><em aria-hidden="true">${open?p.icon:"🔒"}</em><span class="big">${p.title}</span><small>${open?p.by:"Finish "+PIECES[i-1].title+" to open"}</small></button>`}).join("")}</div>`;
+}
+$("#stage").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b)return;
+  if(b.dataset.i!=null)start(+b.dataset.i); else if(b.id==="again")start(PIECES.indexOf(P)); else if(b.id==="next")start(PIECES.indexOf(P)+1); else if(b.id==="prog")programme()});
+function start(i){
+  PIANO.unlock(); P=PIECES[i]; idx=0; first=0; missed=false; finished=false;
+  notes=[]; P.lines.forEach((line,l)=>line.forEach((bar,b)=>bar.forEach(n=>notes.push({...n,line:l,bar:b}))));
+  $("#stage").innerHTML=`<div id="music"></div><div id="status"><span id="mascot"></span><span id="say" aria-live="polite"></span><span id="audience" aria-label="Your audience"></span></div>`;
+  $("#mascot").innerHTML=MASCOTS.melody({pose:"wave",mouth:0});
+  $("#say").textContent=`${P.title}. ${mode==="glow"?"Play the glowing key.":"Read the note and find its key."}`;
+  paint();
+}
+/* the stave: one line (four bars) at a time, big enough to read */
+function stave(){
+  const L=notes[idx].line, mine=notes.map((n,i)=>({...n,i})).filter(n=>n.line===L), W=1000, S=22, bottom=150, x0=120;
+  const bars=P.lines[L].length, room=W-x0-10-bars*24, weight=n=>1+.45*Math.log2(BEATS[n.len]*2), total=mine.reduce((a,n)=>a+weight(n),0);
+  const step={55:-5,57:-4,59:-3,60:-2,62:-1,64:0,65:1,67:2,69:3}, y=p=>bottom-p*S/2;
+  let s=""; for(let i=0;i<5;i++)s+=`<path d="M4 ${bottom-i*S}H${W-4}" stroke="${INK}" stroke-width="2.4"/>`;
+  const k=S/250; s+=`<path transform="translate(${S*.45-50*k} ${bottom}) scale(${k} ${-k})" d="${CLEF_TREBLE}" fill="${INK}"/>`;
+  let x=x0, bar=0;
+  mine.forEach(n=>{
+    if(n.bar!==bar){bar=n.bar; s+=`<path d="M${x+10} ${bottom-4*S}V${bottom}" stroke="${INK}" stroke-width="2.4"/>`; x+=24}
+    const w=room*weight(n)/total, cx=x+Math.min(w*.4,34), p=step[n.m], cy=y(p), now=n.i===idx, done=n.i<idx;
+    const c=done?"#2dd4bf":now?"#ea580c":INK, open=n.len==="h"||n.len==="w";
+    for(let q=-2;q>=p;q-=2)s+=`<path d="M${cx-24} ${y(q)}H${cx+24}" stroke="${INK}" stroke-width="2.4"/>`;
+    if(now)s+=`<circle cx="${cx}" cy="${cy}" r="27" fill="#ffd23f" opacity=".6"/>`;
+    s+=`<ellipse cx="${cx}" cy="${cy}" rx="15" ry="11" transform="rotate(-18 ${cx} ${cy})" fill="${open?"#fff":c}" stroke="${c}" stroke-width="${open?5:2.5}"/>`;
+    if(n.len!=="w"){const up=p<4, sx=cx+(up?13.5:-13.5), ey=cy+(up?-66:66); s+=`<path d="M${sx} ${cy}V${ey}" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`;
+      if(n.len==="e")s+=`<path d="M${sx} ${ey}q${up?"2 18 18 24q6 10 2 24":"2 -18 18 -24q6 -10 2 -24"}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`}
+    if(n.len==="d")s+=`<circle cx="${cx+25}" cy="${p%2?cy:cy-S/2}" r="4" fill="${c}"/>`;
+    x+=w;
+  });
+  s+=`<path d="M${W-6} ${bottom-4*S}V${bottom}" stroke="${INK}" stroke-width="${L===P.lines.length-1?8:2.4}"/>`;
+  return `<svg viewBox="0 0 ${W} 232" role="img" aria-label="Line ${L+1} of ${P.lines.length} of ${P.title}">${s}<text x="${W-8}" y="24" text-anchor="end" font-family="Quicksand,sans-serif" font-weight="700" font-size="20" fill="${INK}">Line ${L+1} of ${P.lines.length}</text></svg>`;
+}
+function letters(){
+  const L=notes[idx].line;
+  return `<div id="cards">${notes.map((n,i)=>n.line!==L?"":`<div class="card ${BEATS[n.len]>1.5?"long":""} ${i<idx?"done":i===idx?"now":""}" style="background:${PIANO.COL[PIANO.name(n.m)]}">${PIANO.name(n.m)}</div>`).join("")}</div>`;
+}
+function paint(){
+  if(!P||finished)return;
+  $("#music").innerHTML=cards?letters():stave();
+  clearTimeout(hint);
+  if(mode==="glow")piano.glow(notes[idx].m); else {piano.glow(null); hint=setTimeout(()=>{piano.glow(notes[idx].m); missed=true},6000)}
+}
+/* Accuracy, kindly: every note found first time brings a guest into the audience. A wrong key takes nothing away. */
+const GUESTS=["🐦","🐻","🐰","🦉","🦊","🐸","🐱","🐭"];
+function heard(m){
+  if(!P||finished)return;
+  if(m!==notes[idx].m){missed=true; const want=notes[idx].m; if($("#say"))$("#say").textContent=m<want?"Nearly! Try a higher key, this way →":"Nearly! ← Try a lower key."; return}
+  if(!missed){first++; const g=document.createElement("span"); g.textContent=GUESTS[first%GUESTS.length]; $("#audience").appendChild(g)}
+  missed=false; idx++;
+  if(idx>=notes.length)return finish();
+  if(notes[idx].line!==notes[idx-1].line)$("#say").textContent="Lovely! On to the next line.";
+  else if($("#say").textContent.startsWith("Nearly"))$("#say").textContent="There it is!";
+  paint();
+}
+function finish(){
+  finished=true; clearTimeout(hint); piano.glow(null);
+  const i=PIECES.indexOf(P), share=first/notes.length, roses=share>=.9?3:share>=.7?2:1, fresh=unlocked<PIECES.length&&i+1===unlocked;
+  if(fresh)unlocked++;
+  $("#stage").innerHTML=`<div id="end"><div class="roses" aria-label="${roses} roses">${"🌹".repeat(roses)}</div><h2>${["A lovely concert!","A wonderful concert!","A dazzling concert!"][roses-1]}</h2>
+    <p>You played all ${notes.length} notes of ${P.title}. <br><b>${first}</b> of them on your very first try${roses<3?". Play it again to win more roses!":"!"}</p>
+    ${fresh?`<p>🔓 You have opened <b>${PIECES[i+1].title}</b>.</p>`:""}
+    <div class="row"><button class="btn" id="again">Play it again</button>${i+1<PIECES.length?`<button class="btn main" id="next">${PIECES[i+1].title} →</button>`:""}<button class="btn" id="prog">Programme</button></div></div>`;
+  [60,64,67,72].forEach((m,k)=>setTimeout(()=>PIANO.play(m,1.6),500+k*140));
+}
+const press=(id,on)=>$(id).setAttribute("aria-pressed",on);
+function setMode(m){mode=m; press("#m-glow",m==="glow"); press("#m-read",m==="read"); paint()}
+$("#m-glow").onclick=()=>setMode("glow"); $("#m-read").onclick=()=>setMode("read");
+$("#m-view").onclick=()=>{cards=!cards; press("#m-view",cards); paint()};
+$("#m-names").onclick=()=>{const off=$("#piano").classList.toggle("nonames"); press("#m-names",!off)};
+$("#back").onclick=programme;
+document.addEventListener("pointerdown",()=>PIANO.unlock(),{once:true});
+programme();
+</script>
+</body>
+</html>

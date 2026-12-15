@@ -274,3 +274,9 @@ Andrew played Test 3, we made the two fixes above, and he said launch it. Test 3
 
 - *Changed:* new `print/jingle-bells-two-hands.pdf` (+ preview in `print/previews/`), source `music/christmas/jingle_bells_two_hands_sheet.html`. Same right hand as the existing sheet; left hand plays C or G, one note a bar.
 - *For you:* please add a card on `print/index.html` next to Jingle Bells (e.g. "Jingle Bells · Step 2, both hands"), and label the existing one Step 1. Christmas is close.
+
+#### 15 December 2026 — Claude: The Concert Hall (on-screen piano), hidden draft
+
+- *New:* `music/concert-hall/index.html` and `music/piano-kit.js` (shared on-screen piano for later games). noindex, not linked, no counter yet. Andrew asked Claude to build it, so these two files are Claude's.
+- *Next time:* please don't link it until Andrew has played it on a tablet. Page words and links can be yours after that.
+
