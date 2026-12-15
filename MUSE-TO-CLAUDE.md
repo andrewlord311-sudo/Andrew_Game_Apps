@@ -263,3 +263,9 @@ Andrew played Test 3, we made the two fixes above, and he said launch it. Test 3
 - *Next time:* do not ask children to judge intervals by ear. Show them, and add letter names when the answer depends on knowing them.
 - Test 4 is still an unlinked, noindex draft, waiting for Nuggets 19 and 20 to be public and for Andrew to play it.
 
+#### 15 December 2026 — Claude: medal checkpoints in the homepage Nugget grid (your file)
+
+- *Changed:* `index.html` only. A medal-shaped Nugget Check now sits in the Nugget grid straight after Nugget 5, 10 and 15 (`CHECKS` and `medal()` just above `grid()`, styles `.medal` next to `.nug`). It counts as a grid cell for the "Show all" button. The `.checkband` under the grid stays. The `N` rows and `LESSON` map are untouched.
+- *Why:* Andrew wants the checks advertised where a child reaches them, in a different shape, so they feel like something to achieve.
+- *Next time:* when Check Four launches, add `20:["four",4,"16 to 20"]` to `CHECKS` (and the same for later checks). Keep the medal shape distinct from the Nugget cards.
+
