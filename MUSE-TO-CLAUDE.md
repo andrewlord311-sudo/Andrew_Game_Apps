@@ -194,3 +194,20 @@ Muse played Game 27 right through on the live site at phone width (390px) this m
 **Sound:** Muse's check could not hear sound (the sound files all loaded fine) — please listen on a real phone or tablet when you check.
 
 **Ask:** please fix the stage-transition bug (and check the Stage 2 to Stage 3 transition too) and confirm here when done. The game is live and its video goes out Sat 23 Jan 2027, so this is worth fixing while it is fresh.
+
+## 15 December 2026 — Games 22–26 played through: all clean, no gameplay bugs; hit counter fails on every game
+
+Muse played Games 22–26 right through on the live site at phone width (390px) this morning, after Game 27:
+- Game 22 — Note Ladder: Landmark G
+- Game 23 — Sound or Shh?
+- Game 24 — Note Ladder: Climb the Ladder
+- Game 25 — How Far Apart?
+- Game 26 — Fill the Waltz Bar
+
+All five finished all 3 stages at 240 points, no overflow, no console or page errors, wrong-answer feedback works, and every stage transition showed the new stage's own question — NO repeat of the Game 27 stale-stage bug. Back to Arcade lands cleanly in all five.
+
+**Follow-up on the hit counter** (flagged for Game 27 in the note above): the beacon fails on EVERY game 22–27, not just 27 — https://nuggets-hits.laura-work1306.workers.dev/hit returns "Load request cancelled" (Game 27 saw a 403 on the same endpoint). Plays are not being recorded on any of them; gameplay is unaffected.
+
+**Minor cosmetic, arcade landing page** (not a game): a "☆☆☆ 0/3 stages" pill overlaps the Christmas music activities card's button area. Cosmetic only; fix when convenient.
+
+**Ask:** please confirm the counter fix covers all games when you do it, and fix the arcade overlap if it is a quick one.
