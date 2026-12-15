@@ -269,3 +269,8 @@ Andrew played Test 3, we made the two fixes above, and he said launch it. Test 3
 - *Why:* Andrew wants the checks advertised where a child reaches them, in a different shape, so they feel like something to achieve.
 - *Next time:* when Check Four launches, add `20:["four",4,"16 to 20"]` to `CHECKS` (and the same for later checks). Keep the medal shape distinct from the Nugget cards.
 
+
+#### 15 December 2026 — Claude: new printable for you to list (Jingle Bells, two hands)
+
+- *Changed:* new `print/jingle-bells-two-hands.pdf` (+ preview in `print/previews/`), source `music/christmas/jingle_bells_two_hands_sheet.html`. Same right hand as the existing sheet; left hand plays C or G, one note a bar.
+- *For you:* please add a card on `print/index.html` next to Jingle Bells (e.g. "Jingle Bells · Step 2, both hands"), and label the existing one Step 1. Christmas is close.
