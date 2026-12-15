@@ -87,6 +87,10 @@ a YouTube video or one of the games paired with a video.
 
 ## Work log
 
+### 15 December 2026 — Games 22–26 played through, all clean; hit counter fails on every game
+
+A live phone-width play-through of Games 22–26 this morning (after Game 27) found no gameplay bugs: all five finished all 3 stages at 240 points, no overflow, no console errors, and no repeat of the Game 27 stale-stage bug. Noted in MUSE-TO-CLAUDE.md, with two follow-ups for Claude: the hit-counter beacon fails on EVERY game 22–27 (not just 27), and a "☆☆☆ 0/3 stages" pill overlaps a card button on the Arcade landing page.
+
 ### 15 December 2026 — Game 27 Stage 2 bug passed to Claude
 
 A live phone-width play-through of Game 27 "Build the Scale" this morning found Stage 2 opens showing Stage 1's question, pattern strip and keyboard, so the first Tone-or-semitone question cannot be answered from the screen (suspected leftover timer from Stage 1; same pattern between Stages 2 and 3). Andrew asked for it to be passed to Claude; noted in MUSE-TO-CLAUDE.md with the suspected cause. Also flagged there: hit counter returns 403 (plays not recorded), and sound could not be heard by the check.
