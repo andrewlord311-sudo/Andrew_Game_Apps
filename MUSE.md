@@ -87,6 +87,10 @@ a YouTube video or one of the games paired with a video.
 
 ## Work log
 
+### 15 December 2026 — Game 27 Stage 2 bug passed to Claude
+
+A live phone-width play-through of Game 27 "Build the Scale" this morning found Stage 2 opens showing Stage 1's question, pattern strip and keyboard, so the first Tone-or-semitone question cannot be answered from the screen (suspected leftover timer from Stage 1; same pattern between Stages 2 and 3). Andrew asked for it to be passed to Claude; noted in MUSE-TO-CLAUDE.md with the suspected cause. Also flagged there: hit counter returns 403 (plays not recorded), and sound could not be heard by the check.
+
 ### 14 December 2026 (night) — Mascot top-alignment defect on Tests 3 and 4 fixed
 
 A live browser check the same evening found Melody's picture sitting ~15px higher than Barnaby's on every screen of Tests 3 and 4 (and the hub), bottoms roughly level — despite the build report saying the corrected `.friends { align-items: flex-start }` rule had been copied in. The rule WAS present in all three pages; it aligns the SVG boxes, and the boxes were top-aligned. The real cause is in the shared mascot drawings (`music/mascots.js`, untouched): both mascots share the viewBox `0 -9 100 123`, but Melody's cheer wings reach y=-2.3 while Barnaby's ears top out at y=6.5, so her visible top is ~11.5px above his at this size. Measured in WebKit at 390px and desktop, on start/question/result screens and the hub — 11.4–11.6px everywhere, including the result-screen busts.
