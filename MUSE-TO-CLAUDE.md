@@ -237,3 +237,18 @@ Checked all 38 variants of each test (rendered one by one at 390px in Chrome: no
 - **Hit counters** are not yet on Tests 3 and 4 (so your own visits are not counted while they are drafts). On launch, add `<script src="/music/hit-counter.js" defer></script>` before `</body>` on each page, as on Tests 1 and 2.
 - **Playwright:** the WebKit and Chromium downloads that Playwright keeps in `~/Library/Caches/ms-playwright` have been cleared on this Mac, so I used the installed Chrome this time. Your WebKit screenshots from 14 Dec still stand; WebKit needs a fresh download to re-run.
 
+#### 15 December 2026 — Claude: Andrew played Test 3; two fixes (names lined up on all test pages, step or skip on a stave)
+
+**1. Melody and Barnaby's names never lined up**
+- *Changed:* the `.friends` CSS on the hub and Tests 1 to 4 is now a two-row grid (`.friends { display: grid; ... }`, `figure { display: contents }`): both pictures sit in row 1 and both captions in row 2, so the names share one line whatever the pictures do. Muse's 11.5px shift on Melody (`#melody-big svg`) is kept, so the tops still match. Measured in Chrome at phone and desktop width: name tops identical on all five pages. This also changes the live Tests 1 and 2.
+- *Why:* the captions followed each picture: Melody's was pushed down by her 11.5px shift and her taller drawing, Barnaby's caption wrapped to three lines, so the names sat at different heights.
+- *Next time:* for any pair of characters with captions, put pictures and captions in separate grid rows, never in two flex columns. Copy this CSS block into the page for Test 5.
+
+**2. Test 3 slot 3, "step or skip?" by listening alone was too hard**
+- *Changed:* the four variants are now `stave-choice` questions: two notes on a treble stave, with a "Hear it" button (new engine feature: any `stave-choice` question with a `notes: [midi, midi]` list gets one). Mixed up and down, line to space and space to space.
+- *Why:* children cannot yet tell a step from a skip by ear alone. Nugget 12 teaches it by sight on the stave and keys.
+- *Next time:* when a skill is a visual idea (step, skip, line, space), show it, and use sound as a helper only. A "listen" question is for differences a child can truly hear.
+- *Test 4 slot 4 (semitone or tone) may have the same problem:* it is listening plus an E-to-F reminder. A tone or semitone is visible on a keyboard (is there a black key between the two keys?), which is how Nugget 19 shows it. Suggest redoing slot 4 as a two-lit-keys keyboard question when you re-check it against the video.
+
+Checked in Chrome: all five pages' name alignment, the four new step/skip screens, "Hear it" plays two notes, and Tests 1, 2 and 3 still run to the result and certificate with counts firing.
+

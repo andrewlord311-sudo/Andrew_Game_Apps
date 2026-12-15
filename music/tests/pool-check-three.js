@@ -35,11 +35,12 @@ window.POOL_CHECK_THREE = {
     },
     {
       slot: 3, skill: "Step or skip?", nugget: 12, nuggetTitle: "Steps and Skips",
+      // Shown on a stave, with a "Hear it" button: telling a step from a skip by ear alone was too hard (Andrew, 15 Dec).
       variants: [
-        { id: "3a", format: "listen", q: "Listen to the two notes. Is it a step or a skip?", notes: [60, 62], options: [{ t: "A step", correct: true }, { t: "A skip" }], fallback: { format: "stave-choice", q: "Look at the two notes. Is it a step or a skip?", stave: { notes: [-2, -1], clef: "treble", hot: [1] }, options: [{ t: "A step", correct: true }, { t: "A skip" }] } },
-        { id: "3b", format: "listen", q: "Listen to the two notes. Is it a step or a skip?", notes: [60, 64], options: [{ t: "A step" }, { t: "A skip", correct: true }], fallback: { format: "stave-choice", q: "Look at the two notes. Is it a step or a skip?", stave: { notes: [-2, 0], clef: "treble", hot: [1] }, options: [{ t: "A step" }, { t: "A skip", correct: true }] } },
-        { id: "3c", format: "listen", q: "Listen to the two notes. Is it a step or a skip?", notes: [67, 69], options: [{ t: "A step", correct: true }, { t: "A skip" }], fallback: { format: "stave-choice", q: "Look at the two notes. Is it a step or a skip?", stave: { notes: [2, 3], clef: "treble", hot: [1] }, options: [{ t: "A step", correct: true }, { t: "A skip" }] } },
-        { id: "3d", format: "listen", q: "Listen to the two notes. Is it a step or a skip?", notes: [64, 67], options: [{ t: "A step" }, { t: "A skip", correct: true }], fallback: { format: "stave-choice", q: "Look at the two notes. Is it a step or a skip?", stave: { notes: [0, 2], clef: "treble", hot: [1] }, options: [{ t: "A step" }, { t: "A skip", correct: true }] } }
+        { id: "3a", format: "stave-choice", q: "Look at the two notes. Is it a step or a skip?", notes: [64, 65], stave: { notes: [0, 1], clef: "treble" }, options: [{ t: "A step", correct: true }, { t: "A skip" }] },
+        { id: "3b", format: "stave-choice", q: "Look at the two notes. Is it a step or a skip?", notes: [64, 67], stave: { notes: [0, 2], clef: "treble" }, options: [{ t: "A step" }, { t: "A skip", correct: true }] },
+        { id: "3c", format: "stave-choice", q: "Look at the two notes. Is it a step or a skip?", notes: [71, 69], stave: { notes: [4, 3], clef: "treble" }, options: [{ t: "A step", correct: true }, { t: "A skip" }] },
+        { id: "3d", format: "stave-choice", q: "Look at the two notes. Is it a step or a skip?", notes: [69, 65], stave: { notes: [3, 1], clef: "treble" }, options: [{ t: "A step" }, { t: "A skip", correct: true }] }
       ]
     },
     {

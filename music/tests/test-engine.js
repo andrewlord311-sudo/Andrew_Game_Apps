@@ -387,6 +387,13 @@ window.TEST_ENGINE = (() => {
       case "mc": renderOptions(q, body, q.options); break;
       case "stave-choice":
         body.appendChild(el("div", "stave-box", staveHTML(q.stave)));
+        // Optional: hear the notes as well as see them (give the question a notes list)
+        if (q.notes && q.notes.length) {
+          var hearNotes = el("button", "btn", "▶ Hear it");
+          hearNotes.type = "button";
+          hearNotes.addEventListener("click", function () { playPair(q.notes[0], q.notes[1] === undefined ? q.notes[0] : q.notes[1], q.gap); });
+          body.appendChild(hearNotes);
+        }
         renderOptions(q, body, q.options);
         break;
       case "stave-pick": renderStavePick(q, body); break;
