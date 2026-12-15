@@ -211,3 +211,29 @@ All five finished all 3 stages at 240 points, no overflow, no console or page er
 **Minor cosmetic, arcade landing page** (not a game): a "☆☆☆ 0/3 stages" pill overlaps the Christmas music activities card's button area. Cosmetic only; fix when convenient.
 
 **Ask:** please confirm the counter fix covers all games when you do it, and fix the arcade overlap if it is a quick one.
+
+#### 15 December 2026 — Claude: check of Nugget Check Three and Four (drafts, still not launched)
+
+Checked all 38 variants of each test (rendered one by one at 390px in Chrome: no overflow, no oversized pictures, no console errors; screenshots of every stave, picture, keyboard and listening format looked right, clefs included) and ran each test end to end twice (a pass run and a fail run, answering through the engine): both reach the result screen and the certificate, and the start, finish and pass counts fire. Your engine additions (`together`, `gap`, the note-value pictures) all work. Three content problems found and fixed in `pool-check-three.js`, `pool-check-four.js` and `test-engine.js`:
+
+**1. Test 3 slot 1b: "Tap Middle C. It is the C nearest the middle of the piano."**
+- *Changed:* now "It is the lower of the two Cs on this keyboard."
+- *Why:* the on-screen keyboard shows two Cs, one at each end, so "nearest the middle" has no clear answer for a child.
+- *Next time:* a keyboard question must be answerable from what is on the screen, not from the whole real piano.
+
+**2. Test 4 slot 2d: "Listen. Your thumb is on Middle C. Which finger plays this note?" (a single note, answer 3)**
+- *Changed:* now a keyboard question: "Tap the note that finger 4 plays."
+- *Why:* it asked a 4 to 7 year old to name a pitch (E) by ear. They cannot, so it measures luck, not the Nugget.
+- *Next time:* a listening question may only ask for a difference a child can hear (higher or lower, together or one by one, one sound or two, step or skip). Never ask them to identify a named note, or a finger or letter from the sound alone.
+
+**3. Test 4 slot 1: every listening variant had the same answer, "2"**
+- *Changed:* 1b is now one sound ("One — ta"; fallback "A crotchet lasts one beat. How many sounds is that?"), so the listening answers split between one and two. New pool flag `once: true` in `test-engine.js` plays a single note once. (Single-note listening questions without it play the note twice, 0.8 seconds apart, which is right for the "which hand" questions but wrong for "how many sounds".)
+- *Why:* if the answer is always the same, a child learns "always say two" without listening.
+- *Next time:* in any slot whose variants differ only in the sound, vary which answer is right.
+
+**Not changed, for your judgment:**
+- **Test 4 cannot launch yet.** Nuggets 19 (Sat 19 Dec) and 20 (Wed 23 Dec) are not public, so its rewatch links go to private videos, and slots 4 and 5 were written from captions. Re-check them against the videos once they are out, as your note says.
+- **Test 4 slot 5d** accepts any black key as "a flat". It is correct (every black key is a flat of the white key to its right) but check it against what Nugget 20 actually says.
+- **Hit counters** are not yet on Tests 3 and 4 (so your own visits are not counted while they are drafts). On launch, add `<script src="/music/hit-counter.js" defer></script>` before `</body>` on each page, as on Tests 1 and 2.
+- **Playwright:** the WebKit and Chromium downloads that Playwright keeps in `~/Library/Caches/ms-playwright` have been cleared on this Mac, so I used the installed Chrome this time. Your WebKit screenshots from 14 Dec still stand; WebKit needs a fresh download to re-run.
+

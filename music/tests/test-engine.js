@@ -483,6 +483,8 @@ window.TEST_ENGINE = (() => {
     // optional gap — quavers are quick, two sounds in one beat (gap 0.3).
     function playQ() {
       if (q.together) { playTogether(q.notes); return; }
+      // "once": a single sound (for "how many sounds?"), not the note twice
+      if (q.once) { ensureAudio().then(function () { playNote(q.notes[0], ctx.currentTime + 0.05, 1.0); }); return; }
       playPair(q.notes[0], q.notes[1] === undefined ? q.notes[0] : q.notes[1], q.gap);
     }
     var play = el("button", "btn big-play", "▶ Hear it");

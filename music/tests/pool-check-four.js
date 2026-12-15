@@ -26,7 +26,7 @@ window.POOL_CHECK_FOUR = {
       slot: 1, skill: "Quavers — two sounds in one beat", nugget: 16, nuggetTitle: "Quavers",
       variants: [
         { id: "1a", format: "listen", q: "Listen. How many sounds are in this one beat?", notes: [64, 67], gap: 0.3, options: [{ t: "2", correct: true }, { t: "1" }, { t: "3" }], fallback: { format: "mc", q: "Two quavers fit in one beat. How many sounds is that?", options: [{ t: "2", correct: true }, { t: "1" }, { t: "3" }] } },
-        { id: "1b", format: "listen", q: "Listen. Did you hear one sound or two sounds in one beat?", notes: [60, 64], gap: 0.3, options: [{ t: "Two — ti-ti!", correct: true }, { t: "One — ta" }], fallback: { format: "mc", q: "What do we call two quavers in one beat?", options: [{ t: "Ti-ti", correct: true }, { t: "Ta" }] } },
+        { id: "1b", format: "listen", q: "Listen. Did you hear one sound or two sounds in this one beat?", notes: [60], once: true, options: [{ t: "Two — ti-ti" }, { t: "One — ta", correct: true }], fallback: { format: "mc", q: "A crotchet lasts one beat. How many sounds is that?", options: [{ t: "1", correct: true }, { t: "2" }, { t: "3" }] } },
         { id: "1c", format: "mc", q: "Two quavers fit in one beat. How many beats do two quavers last?", options: [{ t: "1", correct: true }, { t: "2" }, { t: "4" }] },
         { id: "1d", format: "listen", q: "Listen. How many sounds are in this one beat?", notes: [72, 76], gap: 0.3, options: [{ t: "2", correct: true }, { t: "1" }, { t: "3" }], fallback: { format: "mc", q: "Tap the quavers.", options: [{ pic: "quaver", correct: true }, { pic: "crotchet" }, { pic: "minim" }] } }
       ]
@@ -37,7 +37,7 @@ window.POOL_CHECK_FOUR = {
         { id: "2a", format: "keyboard", q: "Your thumb is on Middle C. Tap the note that finger 3 plays.", kb: { low: 60, high: 67 }, accept: [64] },
         { id: "2b", format: "keyboard", q: "Your thumb is on Middle C. Tap the note that finger 5 plays.", kb: { low: 60, high: 67 }, accept: [67] },
         { id: "2c", format: "keyboard", q: "Your thumb is on Middle C. Tap the note that finger 2 plays.", kb: { low: 60, high: 67 }, accept: [62] },
-        { id: "2d", format: "listen", q: "Listen. Your thumb is on Middle C. Which finger plays this note?", notes: [64], options: [{ t: "3", correct: true }, { t: "1" }, { t: "5" }], fallback: { format: "keyboard", q: "Your thumb is on Middle C. Tap the note that finger 3 plays.", kb: { low: 60, high: 67 }, accept: [64] } }
+        { id: "2d", format: "keyboard", q: "Your thumb is on Middle C. Tap the note that finger 4 plays.", kb: { low: 60, high: 67 }, accept: [65] }
       ]
     },
     {

@@ -19,7 +19,7 @@ window.POOL_CHECK_THREE = {
       slot: 1, skill: "Find Middle C on the keyboard", nugget: 11, nuggetTitle: "Where Is Middle C?",
       variants: [
         { id: "1a", format: "keyboard", q: "Tap Middle C. It sits just to the left of the two black keys.", kb: { low: 60, high: 72 }, accept: [60] },
-        { id: "1b", format: "keyboard", q: "Tap Middle C. It is the C nearest the middle of the piano.", kb: { low: 60, high: 72 }, accept: [60] },
+        { id: "1b", format: "keyboard", q: "Tap Middle C. It is the lower of the two Cs on this keyboard.", kb: { low: 60, high: 72 }, accept: [60] },
         { id: "1c", format: "keyboard", q: "Tap Middle C — not the glowing one! The glowing one is the next C up.", kb: { low: 60, high: 72 }, glow: 72, accept: [60] },
         { id: "1d", format: "keyboard", q: "Tap Middle C. It is where the two hands meet.", kb: { low: 60, high: 72 }, accept: [60] }
       ]
