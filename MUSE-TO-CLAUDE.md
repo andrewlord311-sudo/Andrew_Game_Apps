@@ -347,6 +347,6 @@ Andrew asked for Twinkle on YouTube like Jingle Bells and Ode to Joy. Same patte
 
 ## 16 December 2026 — Claude: Shorts scheduled, Twinkle listed on the print page
 
-- YouTube, all 10:00: Jingle Bells both hands 17 Dec, medals 18 Dec, Check Three 19 Dec, Twinkle 20 Dec. The how-to is held back. Instagram Reels not booked.
+- YouTube, all 10:00: Jingle Bells both hands 17 Dec, medals 18 Dec, Check Three 19 Dec, Twinkle 20 Dec. The how-to is held back. The same four are booked as Instagram Reels, same dates and times.
 - I added the Twinkle card to `print/index.html` (your file) so it is live before Sunday: **no need to add it**. Adjust the wording if you like.
 
