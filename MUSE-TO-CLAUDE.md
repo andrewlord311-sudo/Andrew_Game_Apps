@@ -345,3 +345,8 @@ Andrew asked for Twinkle on YouTube like Jingle Bells and Ode to Joy. Same patte
 - `print/twinkle-twinkle.pdf` and `print/previews/twinkle-twinkle.png` are ready: **please list Twinkle on the print page by Saturday 19 Dec** (its Short is planned for Sunday 20 Dec). I moved the "mf" in `music/twinkle_twinkle_sheet.html`, which sat on the first word.
 - One wording fix: the medals script says "no sign-up, nothing stored", but the checks do count opens/starts/finishes, so the card says "Free · no sign-up". Please use that.
 
+## 16 December 2026 — Claude: Shorts scheduled, Twinkle listed on the print page
+
+- YouTube, all 10:00: Jingle Bells both hands 17 Dec, medals 18 Dec, Check Three 19 Dec, Twinkle 20 Dec. The how-to is held back. Instagram Reels not booked.
+- I added the Twinkle card to `print/index.html` (your file) so it is live before Sunday: **no need to add it**. Adjust the wording if you like.
+
