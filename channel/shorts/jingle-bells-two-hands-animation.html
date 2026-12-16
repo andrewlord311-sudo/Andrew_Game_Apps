@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jingle Bells Step 2 — animated piano (editor asset)</title>
+<!--
+  EDITOR ASSET — not a site page. Not in the sitemap, not linked anywhere.
+  Open on the live site and screen-record it with sound on:
+  https://melodyandbarnaby.com/channel/shorts/jingle-bells-two-hands-animation.html
+  It plays bars 1–8 of Jingle Bells Step 2 (both hands) on the site's own
+  on-screen piano, using the site's recorded piano samples
+  (/music/christmas/piano/*.mp3). The low C has no sample of its own, so it
+  plays the Middle C sample at half speed (one octave down).
+  Tap "Play" — the first tap unlocks the audio. 100 bpm, about 20 seconds.
+  The buttons above Play pick which hands play (Right hand / Left hand / Both hands) and the tempo (Slow = 70 bpm, Full speed = 100 bpm) — for the follow-up "how to play it" short, record each hand on its own, then both together, slowly.
+-->
+<style>
+  :root{ --teal:#0f766e; --navy:#1e3a5f; --cream:#fff8e7; --paper:#fffdf6;
+    --gold:#f2b705; --ink:#22303c; --muted:#5b6b76; --line:#e7ddd0; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--navy)}
+  .stage{max-width:1080px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);padding:28px 28px 36px}
+  h1{font-size:34px;line-height:1.15;margin:6px 0 4px;color:var(--navy)}
+  h1 span{color:var(--teal)}
+  .sub{font-size:17px;color:var(--muted);margin:0 0 20px;line-height:1.5}
+  .barline{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;font-weight:800;color:var(--navy);margin:0 0 6px}
+  .lyric{font-size:26px;font-weight:800;line-height:1.3;color:var(--navy);min-height:68px;margin:0 0 18px}
+  .lyric small{display:block;font-size:16px;font-weight:700;color:var(--muted);margin-top:4px}
+  /* Piano (built by music/piano-kit.js) */
+  .piano{position:relative;height:360px;border:3px solid var(--navy);border-radius:14px;overflow:hidden;background:#fff;touch-action:none}
+  .piano .key{position:absolute;top:0;bottom:0;padding:0;border:0;border-right:2px solid var(--navy);background:#fff;cursor:pointer}
+  .piano .key.white{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px}
+  .piano .key.white span{display:inline-block;min-width:34px;text-align:center;border-radius:999px;padding:3px 8px;color:#fff;font-weight:800;font-size:19px}
+  .piano .key.white i{font-style:normal;font-size:13px;font-weight:800;color:var(--navy);margin-top:6px}
+  .piano .key.black{height:58%;background:var(--navy);border-radius:0 0 8px 8px;z-index:2}
+  .piano .key.litR{background:var(--gold)}
+  .piano .key.litL{background:var(--teal-light)}
+  .piano .key.litR span,.piano .key.litL span{outline:3px solid #fff}
+  .piano.nonames .key.white span,.piano.nonames .key.white i{display:none}
+  .hands{display:flex;gap:14px;margin:16px 0 22px}
+  .hands div{flex:1;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.45;background:#fff}
+  .hands b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  .hands .rh b{color:var(--gold);filter:brightness(.75)}
+  .hands .lh b{color:var(--teal)}
+  .play{display:block;width:100%;border:0;border-radius:999px;background:var(--teal);color:#fff;font-size:26px;font-weight:800;padding:20px;cursor:pointer}
+  .play:disabled{background:var(--muted);cursor:default}
+  .modes{display:flex;gap:10px;margin:0 0 14px}
+  .modes .grp{flex:1;display:flex;gap:8px}
+  .modes button{flex:1;border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;font-size:17px;font-weight:800;padding:10px 6px;cursor:pointer}
+  .modes button.on{background:var(--teal);color:#fff}
+  .hint{text-align:center;font-size:15px;color:var(--muted);margin:14px 0 0;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="stage">
+  <h1>Jingle Bells · <span>Step 2, both hands</span></h1>
+  <p class="sub">The site’s own piano, playing bars 1–8. Right hand in gold, left hand in teal. Screen-record this page with sound on.</p>
+  <div class="barline"><span id="bar">Bar 1 of 8</span><span>♪ 100 bpm</span></div>
+  <p class="lyric" id="lyric">Jingle bells,<small>Right hand: E E E · Left hand: low C</small></p>
+  <div class="piano" id="piano"></div>
+  <div class="hands">
+    <div class="rh"><b>Right hand · gold</b>Thumb on Middle C. Plays the tune.</div>
+    <div class="lh"><b>Left hand · teal</b>One low note a bar — C or G.</div>
+  </div>
+  <div class="modes">
+    <div class="grp" id="hands">
+      <button type="button" data-mode="right">Right hand</button>
+      <button type="button" data-mode="left">Left hand</button>
+      <button type="button" data-mode="both" class="on">Both hands</button>
+    </div>
+    <div class="grp" id="tempo">
+      <button type="button" data-bpm="70">Slow</button>
+      <button type="button" data-bpm="100" class="on">Full speed</button>
+    </div>
+  </div>
+  <button class="play" id="play">▶&nbsp; Play bars 1–8</button>
+  <p class="hint">First tap unlocks the sound. About 20 seconds at full speed. Pick a hand and a tempo, then tap Play — the follow-up "how to play it" short records each hand on its own, then both together, slowly.</p>
+</div>
+<script src="/music/piano-kit.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* Bars 1–8, from music/christmas/jingle_bells_two_hands_sheet.html.
+     Right hand: [midi, beats, word]. Left hand: one whole note a bar. */
+  var bpm = 100, BEAT = 0.6; // seconds per crotchet (100 bpm); Slow = 70 bpm
+  var mode = "both"; // "right", "left" or "both" — for the how-to follow-up
+  var RIGHT = [
+    [[64,1,"Jin"],[64,1,"gle"],[64,2,"bells,"]],
+    [[64,1,"jin"],[64,1,"gle"],[64,2,"bells,"]],
+    [[64,1,"jin"],[67,1,"gle"],[60,1,"all"],[62,1,"the"]],
+    [[64,4,"way!"]],
+    [[65,1,"Oh,"],[65,1,"what"],[65,1,"fun"],[65,1,"it"]],
+    [[65,1,"is"],[64,1,"to"],[64,1,"ride"],[64,0.5,"in"],[64,0.5,"a"]],
+    [[64,1,"one"],[62,1,"horse"],[62,1,"o"],[64,1,"pen"]],
+    [[62,2,"sleigh,"],[67,2,"hey!"]]
+  ];
+  var LEFT = [48,48,48,48,55,48,55,55]; // low C (finger 5) or G (finger 1)
+  var LYRIC = ["Jingle bells,","jingle bells,","jingle all the","way!","Oh, what fun it","is to ride in a","one-horse o-pen","sleigh, hey!"];
+  var RH = "Right hand: ", LH = "Left hand: low ";
+
+  var piano = PIANO.build(document.getElementById("piano"), { low: 48, high: 72, names: true });
+  var barEl = document.getElementById("bar"), lyricEl = document.getElementById("lyric");
+  var btn = document.getElementById("play");
+  var actx = null, bufs = {}, timers = [];
+
+  function noteName(m){ return PIANO.name(m) + (m === 60 ? " (Middle C)" : ""); }
+  function loadSamples(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!actx) actx = new AC({ latencyHint: "interactive" });
+    if (actx.state !== "running") actx.resume();
+    // Samples that exist: 55–79. Low C (48) is the Middle C sample at half speed.
+    var need = [55, 60, 62, 64, 65, 67];
+    return Promise.all(need.map(function(m){
+      if (bufs[m]) return Promise.resolve();
+      return fetch("/music/christmas/piano/" + m + ".mp3").then(function(r){ return r.arrayBuffer(); })
+        .then(function(a){ return actx.decodeAudioData(a); })
+        .then(function(b){ bufs[m] = b; }).catch(function(){});
+    }));
+  }
+  function playNote(midi, when, secs){
+    if (!actx) return;
+    var src = actx.createBufferSource(), g = actx.createGain();
+    if (midi === 48) { // no 48.mp3 — Middle C sample at half speed
+      if (!bufs[60]) return;
+      src.buffer = bufs[60]; src.playbackRate.value = 0.5;
+    } else {
+      if (!bufs[midi]) return;
+      src.buffer = bufs[midi];
+    }
+    g.gain.setValueAtTime(0.9, when);
+    g.gain.exponentialRampToValueAtTime(0.001, when + secs);
+    src.connect(g); g.connect(actx.destination);
+    src.start(when); src.stop(when + secs + 0.05);
+  }
+  function light(midi, hand, ms){
+    var key = document.querySelector('#piano .key[data-m="' + midi + '"]');
+    if (!key) return;
+    key.classList.add(hand === "L" ? "litL" : "litR");
+    setTimeout(function(){ key.classList.remove("litL"); key.classList.remove("litR"); }, ms);
+  }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+
+  // Hands and tempo pickers
+  document.getElementById("hands").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    mode = b.dataset.mode;
+    document.querySelectorAll("#hands button").forEach(function(x){ x.classList.toggle("on", x === b); });
+  });
+  document.getElementById("tempo").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    bpm = +b.dataset.bpm;
+    document.querySelectorAll("#tempo button").forEach(function(x){ x.classList.toggle("on", x === b); });
+  });
+
+  btn.addEventListener("click", function(){
+    clearTimers();
+    BEAT = 60 / bpm;
+    btn.disabled = true; btn.textContent = "Playing…";
+    loadSamples().then(function(){
+      var t0 = actx.currentTime + 0.15;
+      var now = 0; // seconds from t0
+      for (var b = 0; b < 8; b++){
+        (function(b){
+          var barStart = now;
+          var words = RIGHT[b].map(function(n){ return n[2]; }).join(" ");
+          var small = mode === "right" ? RH + words
+                    : mode === "left"  ? LH + (LEFT[b] === 48 ? "C" : "G")
+                    : RH + words + " · " + LH + (LEFT[b] === 48 ? "C" : "G");
+          later(function(){
+            barEl.textContent = "Bar " + (b + 1) + " of 8";
+            lyricEl.innerHTML = LYRIC[b] + "<small>" + small + "</small>";
+          }, barStart * 1000);
+          // Left hand: whole note, sounds for the bar (not in Right-hand mode).
+          if (mode !== "right") {
+            playNote(LEFT[b], t0 + barStart, 2.3);
+            later(function(){ light(LEFT[b], "L", 2100); }, barStart * 1000);
+          }
+          // Right hand notes in sequence (not in Left-hand mode).
+          if (mode !== "left") {
+            var at = barStart;
+            RIGHT[b].forEach(function(n){
+              var midi = n[0], beats = n[1], dur = beats * BEAT;
+              playNote(midi, t0 + at, Math.min(dur + 0.5, 2.0));
+              later(function(){ light(midi, "R", Math.max(220, dur * 1000 * 0.9)); }, at * 1000);
+              at += dur;
+            });
+          }
+          now = barStart + 4 * BEAT;
+        })(b);
+      }
+      later(function(){
+        barEl.textContent = "Finished";
+        lyricEl.innerHTML = "That’s bars 1–8 — both hands.<small>Tap Play again for another take.</small>";
+        btn.disabled = false; btn.textContent = "▶  Play again";
+      }, (now + 0.6) * 1000);
+    });
+  });
+})();
+</script>
+</body>
+</html>
