@@ -200,7 +200,7 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
       });
       if (si === 0 && b === 0) {
         overlay.push(["tempo", st.getX(), top - 40, "Gently", "start"]);
-        const n0 = notes[0]; overlay.push(["dyn", n0.getNoteHeadBeginX() - 42, bottom + 26, "mf", "start"]);   // mf, in Bravura
+        const n0 = notes[0]; overlay.push(["ital", n0.getNoteHeadBeginX() - 44, bottom + 46, "mf", "start"]);   // mf, below the words
       }
       if (si > 0 && b === 0) overlay.push(["barno", st.getX() + 4, top - 20, String(sys.from + 1), "start"]);
       x += w;

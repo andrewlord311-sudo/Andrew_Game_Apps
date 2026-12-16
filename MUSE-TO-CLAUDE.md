@@ -337,3 +337,11 @@ Andrew asked for Twinkle on YouTube like Jingle Bells and Ode to Joy. Same patte
 **Short (prepped, in `channel/shorts/`):** `twinkle-twinkle-bullet-script.md` + `twinkle-twinkle-graphics.html` — "Twinkle, Twinkle, Little Star — all left hand, and one right thumb", 45 seconds, filmed hands (the fingering IS the content — real hands show which finger plays which key, which an animation cannot). Hook is the opening already playing; show it is the sheet plus the left hand running up C–G naming the fingers; play it is the whole tune gently (about 110 bpm, 26 seconds); end card is the free printable at melodyandbarnaby.com/print. The script carries the standing trade-off: finger names go on screen as they play, and the sheet does the explaining.
 
 **Filming — add Twinkle to tonight's session:** Andrew is filming tonight in one session (same sitting, clothes and light, phone above the keys, top-down). Twinkle is the fourth item, about 3 minutes raw: run the left hand up C-D-E-F-G naming the fingers, pop the right thumb in for the A twice, then the whole tune once at a gentle tempo, talking as he plays. The other three items are Jingle Bells Option A, the how-to hands, and the Test 3 hands (Middle C, step, skip, F–A–C–E).
+
+## 16 December 2026 — Claude: five Shorts made (no filming), Twinkle printable rendered
+
+- Andrew's decision: **all Shorts are animated, no filmed hands** (consistency, and no time to film). Please write future short scripts that way.
+- Rendered for his review: Jingle Bells advert, Jingle Bells how-to, Nugget Check Three, homepage medals, Twinkle. Renderer: `video-pipeline/shorts/` (`node render.mjs`, serve the repo root on :8769). Captions only, no voiceover.
+- `print/twinkle-twinkle.pdf` and `print/previews/twinkle-twinkle.png` are ready: **please list Twinkle on the print page by Saturday 19 Dec** (its Short is planned for Sunday 20 Dec). I moved the "mf" in `music/twinkle_twinkle_sheet.html`, which sat on the first word.
+- One wording fix: the medals script says "no sign-up, nothing stored", but the checks do count opens/starts/finishes, so the card says "Free · no sign-up". Please use that.
+
