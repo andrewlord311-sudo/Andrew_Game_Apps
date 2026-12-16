@@ -23,8 +23,8 @@ window.PIANO = (() => {
   function play(midi, secs = 1.4) {
     unlock(); if (!ctx) return;
     const at = ctx.currentTime, g = ctx.createGain(); let src;
-    // below the lowest recording (G3), play that recording a little slower
-    const near = buf[midi] ? midi : midi < 55 && buf[55] ? 55 : null;
+    // outside the recordings (G3 to G5), play the nearest one a little slower or faster
+    const near = buf[midi] ? midi : midi < 55 && buf[55] ? 55 : midi > 79 && buf[79] ? 79 : null;
     if (near !== null) { src = ctx.createBufferSource(); src.buffer = buf[near]; src.playbackRate.value = Math.pow(2, (midi - near) / 12); g.gain.setValueAtTime(.9, at); }
     else { src = ctx.createOscillator(); src.type = "triangle"; src.frequency.value = 440 * Math.pow(2, (midi - 69) / 12); g.gain.setValueAtTime(.25, at); }
     g.gain.exponentialRampToValueAtTime(.001, at + secs);

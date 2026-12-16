@@ -31,7 +31,21 @@ header .btn{padding:6px 12px}
 .curtain.left{left:0;border-radius:0 0 26px 0}.curtain.right{right:0;border-radius:0 0 0 26px}
 .valance{position:absolute;left:0;right:0;top:0;height:24px;z-index:2;background:radial-gradient(circle at 24px 0,#c0263f 23px,#e2b23a 24px,#e2b23a 26px,transparent 27px) 0 0/48px 28px repeat-x}
 #stage{flex:1;min-height:0;border-radius:14px 14px 4px 4px;border:4px solid #e2b23a;border-bottom:12px solid #9a5b2b;background:radial-gradient(ellipse at 50% 0,#fff 30%,#fdf0cf);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto;position:relative;padding:6px 10px;box-shadow:0 10px 30px rgba(255,214,120,.25)}
-#house{flex:none;display:flex;flex-direction:column;align-items:center;padding:4px 0 0}
+#house{flex:none;display:flex;flex-direction:column;align-items:center;padding:4px 42px 0}
+#wow{position:absolute;right:4px;bottom:6px;z-index:4;width:78px;height:78px;border-radius:50%;border:4px solid var(--ink);background:radial-gradient(circle at 35% 30%,#fff6b0,#ffd23f 45%,#ff8a3d);font:400 23px/1 "Fredoka One",Quicksand,sans-serif;box-shadow:0 6px 0 var(--ink),0 0 18px 4px rgba(255,210,63,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;touch-action:manipulation}
+#wow:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+#wow small{font:700 10px Quicksand,sans-serif}
+#toast{position:absolute;left:50%;top:30px;transform:translateX(-50%);margin:0;padding:6px 18px;border:var(--line);border-radius:99px;background:#ffd23f;font:400 20px "Fredoka One",Quicksand,sans-serif;white-space:nowrap;z-index:5;pointer-events:none;opacity:0;transition:opacity .25s}
+#toast.on{opacity:1}
+#sparks{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+/* lights down, so the fireworks show */
+#sparks.night{background:linear-gradient(rgba(18,8,48,.9) 62%,rgba(18,8,48,0) 80%)}
+#sparks span{position:absolute;font-style:normal;animation:burst 1.1s ease-out forwards}
+@keyframes burst{from{transform:translate(-50%,-50%) scale(.3);opacity:1}65%{opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1);opacity:0}}
+#sparks i{position:absolute;width:16px;height:16px;border-radius:50%;animation:burst 1.1s ease-out forwards;box-shadow:0 0 14px 5px currentColor;background:currentColor}
+#hall.party #stage{animation:party 1.2s linear infinite}
+@keyframes party{0%,100%{box-shadow:0 0 34px 8px #ff6f6f}33%{box-shadow:0 0 34px 8px #45b7f5}66%{box-shadow:0 0 34px 8px #58d68d}}
+.key.magic{background:#ffd23f!important}
 .row-seats{display:flex;justify-content:center;gap:4px;width:100%}
 .seat{flex:1;max-width:58px;height:clamp(30px,5.6dvh,50px);position:relative;display:flex;justify-content:center;align-items:flex-end}
 .seat::after{content:"";position:absolute;bottom:0;left:6%;right:6%;height:52%;border-radius:12px 12px 2px 2px;background:linear-gradient(#d13a52,#7a1024);border-top:2px solid #e2b23a;z-index:1}
@@ -78,8 +92,8 @@ header .btn{padding:6px 12px}
 #turn{display:none;position:fixed;inset:0;z-index:9;background:#3a1e46;color:#fff;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:14px;padding:24px;font-size:22px}
 #turn b{font-size:70px}
 @media (orientation:portrait) and (max-width:1100px){#turn{display:flex}}
-@media (max-height:500px){header{padding:4px 8px;gap:5px;flex-wrap:nowrap}header h1{font-size:0;margin-right:auto}header h1::before{content:"🎭";font-size:22px}header .btn{padding:4px 10px;font-size:13px;white-space:nowrap}#end h2{font-size:20px}#end .row{margin-top:4px}#end br{display:none}header{padding:3px 6px;gap:4px}.seg{padding:2px}.seg button{min-height:30px;padding:2px 8px;font-size:12px}.switch::after{display:none}.switch[aria-checked=true]{background:#d9f7e4}#hall{padding:9px 24px 0}.curtain{width:20px}.valance{height:12px;background-size:48px 14px}.row-seats.back{display:none}.row-seats.front{margin:0}.seat{height:28px}.seat b{font-size:19px}.btn{min-height:36px;font-size:14px}#stage{margin-bottom:4px;border-width:2px}#piano{height:42dvh;min-height:126px}.piece em{display:none}.piece{box-shadow:0 4px 0 var(--ink);padding:8px}#mascot{display:none}.card{height:44px;font-size:20px;min-width:36px}.card.long{min-width:58px}#status{font-size:13px;padding-left:6px;min-height:20px}#end .roses{font-size:30px}#end p{font-size:14px;margin:2px}}
-@media (prefers-reduced-motion:reduce){.key.glow,#house.clap .seat b{animation:none!important}#roses{display:none}}
+@media (max-height:500px){header{padding:4px 8px;gap:5px;flex-wrap:nowrap}header h1{font-size:0;margin-right:auto}header h1::before{content:"🎭";font-size:22px}header .btn{padding:4px 10px;font-size:13px;white-space:nowrap}#end h2{font-size:20px}#end .row{margin-top:4px}#end br{display:none}#wow{width:50px;height:50px;font-size:14px;border-width:3px;right:2px;bottom:2px}#wow small{display:none}#house{padding:4px 34px 0}#toast{top:12px;font-size:15px}header{padding:3px 6px;gap:4px}.seg{padding:2px}.seg button{min-height:30px;padding:2px 8px;font-size:12px}.switch::after{display:none}.switch[aria-checked=true]{background:#d9f7e4}#hall{padding:9px 24px 0}.curtain{width:20px}.valance{height:12px;background-size:48px 14px}.row-seats.back{display:none}.row-seats.front{margin:0}.seat{height:28px}.seat b{font-size:19px}.btn{min-height:36px;font-size:14px}#stage{margin-bottom:4px;border-width:2px}#piano{height:42dvh;min-height:126px}.piece em{display:none}.piece{box-shadow:0 4px 0 var(--ink);padding:8px}#mascot{display:none}.card{height:44px;font-size:20px;min-width:36px}.card.long{min-width:58px}#status{font-size:13px;padding-left:6px;min-height:20px}#end .roses{font-size:30px}#end p{font-size:14px;margin:2px}}
+@media (prefers-reduced-motion:reduce){.key.glow,#house.clap .seat b{animation:none!important}#roses,#sparks{display:none}#hall.party #stage{animation:none}}
 </style>
 </head>
 <body>
@@ -98,6 +112,9 @@ header .btn{padding:6px 12px}
     <main id="stage"></main>
     <div id="house" role="img" aria-label="Your audience: empty seats"></div>
     <div id="roses" aria-hidden="true"></div>
+    <div id="sparks" aria-hidden="true"></div>
+    <p id="toast" role="status"></p>
+    <button type="button" id="wow" aria-label="Wow button: do a trick">WOW!<small id="wow-n"></small></button>
   </div>
   <div id="piano"></div>
 </div>
@@ -123,7 +140,61 @@ const PIECES=[
 /* not saved: each visit starts with the first piece open, and finishing a piece opens the next. ?all opens everything (for grown-ups testing). */
 let unlocked=new URLSearchParams(location.search).has("all")?PIECES.length:1;
 let mode="glow", cards=false, P=null, notes=[], idx=0, first=0, missed=false, hint=0, finished=false;
-const piano=PIANO.build($("#piano"),{low:53,high:76,onPlay:heard});
+const piano=PIANO.build($("#piano"),{low:53,high:76,onPlay:m=>{if(magic)arpeggio(m); heard(m)}});
+
+/* ---- the WOW button: one trick to start with, one more for every piece you finish (not saved). ---- */
+const done=new Set(); let wowNext=0, magic=false, wowTimers=[];
+const later=(ms,f)=>wowTimers.push(setTimeout(f,ms));
+const tricksOpen=()=>new URLSearchParams(location.search).has("all")?TRICKS.length:1+done.size;
+const toast=(t,ms=2200)=>{$("#toast").textContent=t; $("#toast").classList.add("on"); later(ms,()=>$("#toast").classList.remove("on"))};
+const note=(m,at,secs=1.1)=>later(at,()=>{PIANO.play(m,secs); piano.press(m,220)});
+function spark(x,y,n,glyph){
+  for(let k=0;k<n;k++){const e=document.createElement(glyph?"span":"i"), a=2*Math.PI*k/n, r=60+Math.random()*90;
+    if(glyph){e.textContent=glyph; e.style.fontSize=(18+Math.random()*16)+"px"} else e.style.color=["#ff6f6f","#ffd23f","#58d68d","#45b7f5","#f78ac4"][k%5];
+    e.style.left=x+"%"; e.style.top=y+"%"; e.style.setProperty("--x",Math.cos(a)*r+"px"); e.style.setProperty("--y",Math.sin(a)*r+"px");
+    $("#sparks").appendChild(e); setTimeout(()=>e.remove(),1200)}
+}
+/* a chord run from one note: root, third, fifth, octave */
+function arpeggio(m){[4,7,12].forEach((up,k)=>note(m+up,(k+1)*95,.9))}
+function stopTricks(){wowTimers.forEach(clearTimeout); wowTimers=[]; magic=false; $("#hall").classList.remove("party"); $("#toast").classList.remove("on"); $("#sparks").innerHTML=""; $("#sparks").classList.remove("night"); $("#wow").disabled=false}
+function sweep(){
+  const up=[53,55,57,59,60,62,64,65,67,69,71,72,74,76];
+  [...up,...up.slice().reverse()].forEach((m,k)=>note(m,k*55,.8));
+  for(let k=0;k<7;k++)later(k*200,()=>spark(10+k*13,55-(k%2)*25,6,"✨"));
+  return 2200;
+}
+function magicKeys(){
+  magic=true; $("#hall").classList.add("party"); [60,64,67,72].forEach((m,k)=>note(m,k*110));
+  later(12000,()=>{magic=false; $("#hall").classList.remove("party"); toast("The magic has gone to sleep",1600)});
+  return 12000;
+}
+function fireworks(){
+  const boom=(at,x,y,root)=>{later(at,()=>spark(x,y,22)); [0,4,7,12].forEach(u=>note(root+u,at,1.6))};
+  boom(0,22,40,53); boom(500,75,30,55); boom(1000,50,25,60); boom(1500,30,28,62); boom(1800,68,45,64);
+  $("#hall").classList.add("party"); $("#sparks").classList.add("night"); later(3200,()=>{$("#hall").classList.remove("party"); $("#sparks").classList.remove("night")});
+  return 3200;
+}
+function finale(){
+  [[60,64,67,72],[53,57,60,65],[55,59,62,67],[60,64,67,72]].forEach((c,j)=>[...c,...c.map(m=>m+12).filter(m=>m<=79)].forEach((m,k)=>note(m,j*700+k*75,1.2)));
+  [60,64,67,72,76].forEach(m=>note(m,2900,3));
+  for(let k=0;k<9;k++)later(k*330,()=>spark(12+(k*29)%76,22+(k*17)%35,20));
+  $("#hall").classList.add("party"); $("#sparks").classList.add("night"); $("#house").classList.add("clap");
+  const full=[...document.querySelectorAll(".seat.full")];
+  seatsShown().forEach((e,k)=>later(k*60,()=>e.classList.add("full")));
+  later(2900,()=>{PIANO.applause(3.5); rain(18)});
+  later(3600,()=>$("#sparks").classList.remove("night"));
+  later(6500,()=>{$("#hall").classList.remove("party"); if(!finished){$("#house").classList.remove("clap"); seatsShown().forEach(e=>e.classList.toggle("full",full.includes(e)))}});
+  return 6500;
+}
+const TRICKS=[["Whoosh!",sweep],["Magic keys! Tap any note",magicKeys],["Fireworks!",fireworks],["The Grand Finale!",finale]];
+function rain(n){$("#roses").innerHTML=Array.from({length:n},(_,k)=>`<span style="left:${8+(k*83/n)}%;animation-delay:${(k*7%10)/10}s">🌹</span>`).join("")}
+function wowLabel(){$("#wow-n").textContent=`${tricksOpen()} of ${TRICKS.length}`}
+$("#wow").onclick=()=>{
+  PIANO.unlock(); stopTricks();
+  const [name,run]=TRICKS[wowNext%tricksOpen()]; wowNext++;
+  toast(name); $("#wow").disabled=true;
+  const busy=run(); later(run===magicKeys?900:busy,()=>$("#wow").disabled=false);
+};
 
 function programme(){
   P=null; clearTimeout(hint); piano.glow(null); hush();
@@ -188,7 +259,7 @@ function seat(share){
   $("#house").setAttribute("aria-label",n?`Your audience: ${n} guests`:"Your audience: empty seats");
   if($("#guests"))$("#guests").textContent=n?`${n} in the audience`:"";
 }
-function hush(){$("#house").classList.remove("clap"); $("#roses").innerHTML=""; seat(0)}
+function hush(){stopTricks(); $("#house").classList.remove("clap"); $("#roses").innerHTML=""; seat(0)}
 function heard(m){
   if(!P||finished)return;
   if(m!==notes[idx].m){missed=true; const want=notes[idx].m; if($("#say"))$("#say").textContent=m<want?"Nearly! Try a higher key, this way →":"Nearly! ← Try a lower key."; return}
@@ -203,12 +274,14 @@ function finish(){
   finished=true; clearTimeout(hint); piano.glow(null);
   const i=PIECES.indexOf(P), share=first/notes.length, roses=share>=.9?3:share>=.7?2:1, fresh=unlocked<PIECES.length&&i+1===unlocked;
   if(fresh)unlocked++;
+  const before=tricksOpen(); done.add(P.id); const gained=tricksOpen()>before; if(gained)wowNext=tricksOpen()-1; wowLabel();
   $("#stage").innerHTML=`<div id="end"><div class="roses" aria-label="${roses} roses">${"🌹".repeat(roses)}</div><h2>${["A lovely concert!","A wonderful concert!","A dazzling concert!"][roses-1]}</h2>
     <p>You played all ${notes.length} notes of ${P.title}. <br><b>${first}</b> of them on your very first try${roses<3?". Play it again to win more roses!":"!"}</p>
     ${fresh?`<p>🔓 You have opened <b>${PIECES[i+1].title}</b>.</p>`:""}
+    ${gained?`<p>✨ New trick on the <b>WOW</b> button!</p>`:""}
     <div class="row"><button class="btn" id="again">Play it again</button>${i+1<PIECES.length?`<button class="btn main" id="next">${PIECES[i+1].title} →</button>`:""}<button class="btn" id="prog">Programme</button></div></div>`;
   $("#house").classList.add("clap"); PIANO.applause(1+roses);
-  $("#roses").innerHTML=Array.from({length:roses*5},(_,k)=>`<span style="left:${8+(k*83/(roses*5))}%;animation-delay:${(k*7%10)/10}s">🌹</span>`).join("");
+  rain(roses*5);
   [60,64,67,72].forEach((m,k)=>setTimeout(()=>PIANO.play(m,1.6),500+k*140));
 }
 const press=(id,on)=>$(id).setAttribute("aria-pressed",on);
@@ -219,7 +292,7 @@ $("#v-stave").onclick=()=>setView(false); $("#m-view").onclick=()=>setView(true)
 $("#m-names").onclick=()=>{const off=$("#piano").classList.toggle("nonames"); $("#m-names").setAttribute("aria-checked",!off)};
 $("#back").onclick=programme;
 document.addEventListener("pointerdown",()=>PIANO.unlock(),{once:true});
-programme();
+programme(); wowLabel();
 </script>
 </body>
 </html>
