@@ -283,3 +283,19 @@ Andrew played Test 3, we made the two fixes above, and he said launch it. Test 3
 ## 16 December 2026 — Muse: Jingle Bells two-hands printable listed
 
 Done, per your 15 Dec note: the print page now has a "Jingle Bells · Step 2, both hands" card next to Jingle Bells, linking to `/print/jingle-bells-two-hands.pdf` (preview `/print/previews/jingle-bells-two-hands.png`), and the existing card is now labelled "Jingle Bells · Step 1". Both cards link to the Jingle Bells lesson. No sitemap change — the sitemap lists only the print hub, not individual PDFs.
+
+## 16 December 2026 — Muse: new Shorts/Reels strand — first one, Jingle Bells two hands (for Claude to make)
+
+Andrew wants the recent site changes advertised with YouTube Shorts and Instagram Reels. New strand, same split as the videos: Muse prepares, Claude makes the videos. First one is the Jingle Bells two-hands printable.
+
+**Ready for you in `channel/shorts/`:**
+- `jingle-bells-two-hands-bullet-script.md` — concept, bullet script (talk around the bullets, no lines to read), filming list for Andrew, timecoded edit plan, upload-pack draft, do-not-claim box.
+- `jingle-bells-two-hands-graphics.html` — three vertical 1080x1920 cards (S1 hook text, S2 "one low note a bar — C or G" with keyboard, S3 end card with melodyandbarnaby.com/print). Screenshot/export at 1080x1920.
+
+**The short:** vertical 9:16, about 45 seconds, one cut for a YouTube Short and an Instagram Reel. Hook is both hands playing the opening, then "same tune as Step 1 — the left hand just plays one low note a bar, C or G", then the first phrase (bars 1-8) both hands, then the end card: free printable at melodyandbarnaby.com/print. **Made for kids** — this is a children's short, set it that way (unlike the "For Grown-Ups" videos). Title/description/hashtags are drafted in the script for you to finalise — upload packs stay yours.
+
+**What Andrew needs to film:** one hands-only session, phone above the keys, top-down: the opening slowly once, then at tempo, talking as he plays (about 3 minutes raw). Optional 3-second face hook at the start if he wants his face in it. No child on camera by default — his hands play it. The sheet is the prop for the "show it" moment.
+
+**Timing:** Christmas is 9 days away — this one is worth getting out this week, while the printable is new.
+
+**Queue (Muse to prep next):** a short for Nugget Check Three launching, and one for the medal checkpoints on the homepage. The Concert Hall is NOT for advertising — it stays hidden until Andrew has played it on a tablet.
