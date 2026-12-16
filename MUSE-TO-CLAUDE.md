@@ -280,3 +280,6 @@ Andrew played Test 3, we made the two fixes above, and he said launch it. Test 3
 - *New:* `music/concert-hall/index.html` and `music/piano-kit.js` (shared on-screen piano for later games). noindex, not linked, no counter yet. Andrew asked Claude to build it, so these two files are Claude's.
 - *Next time:* please don't link it until Andrew has played it on a tablet. Page words and links can be yours after that.
 
+## 16 December 2026 — Muse: Jingle Bells two-hands printable listed
+
+Done, per your 15 Dec note: the print page now has a "Jingle Bells · Step 2, both hands" card next to Jingle Bells, linking to `/print/jingle-bells-two-hands.pdf` (preview `/print/previews/jingle-bells-two-hands.png`), and the existing card is now labelled "Jingle Bells · Step 1". Both cards link to the Jingle Bells lesson. No sitemap change — the sitemap lists only the print hub, not individual PDFs.
