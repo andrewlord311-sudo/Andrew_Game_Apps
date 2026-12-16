@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jingle Bells — how to play it with both hands — graphics (editor asset)</title>
+<!--
+  EDITOR ASSET — not a site page. Not in the sitemap, not linked anywhere.
+  Three vertical graphics for the editor to drop into the cut, in the site's own plain style.
+  Each card is 9:16 — screenshot or export at 1080x1920 for the edit.
+  The piano is the visual; the cards only carry the words and the link.
+  Nothing here is published — this is prep for Claude's edit.
+-->
+<style>
+  :root{ --teal:#0f766e; --navy:#1e3a5f; --gold:#f2b705; --cream:#fff8e7; --ink:#22303c; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f4ede1;padding:32px 16px 64px}
+  .note{max-width:1080px;margin:0 auto 32px;background:#fff;border:2px solid #e7ddd0;border-radius:14px;padding:18px 22px;font-size:17px;line-height:1.55}
+  .note p{margin:6px 0}
+  figure{max-width:1080px;margin:0 auto 48px}
+  figcaption{font-size:17px;line-height:1.5;color:#5b6b76;margin-top:12px}
+  .v{aspect-ratio:9/16;width:100%;border-radius:18px;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 40px;gap:18px}
+  .v-kicker{font-size:22px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+  .v h1{font-size:64px;line-height:1.08;margin:0;color:var(--navy)}
+  .v h1 em{font-style:normal;color:var(--teal)}
+  .v p{font-size:28px;line-height:1.4;margin:0;color:#3d4b57;max-width:760px}
+  .v .big{font-size:34px;font-weight:800;color:var(--navy)}
+  .v.cream{background:var(--cream)}
+  .v.white{background:#fffdf6}
+  .v.navy{background:var(--navy);color:#fff}
+  .v.navy h1{color:#fff}
+  .v.navy h1 em{color:var(--gold)}
+  .v.navy p{color:#d7e0ea}
+  .v.navy .url{color:var(--gold);font-size:40px;font-weight:800}
+  .v .url{font-size:36px;font-weight:800;color:var(--teal)}
+  .v .steps{display:flex;flex-direction:column;gap:16px;width:100%;max-width:720px}
+  .v .step{display:flex;align-items:center;gap:18px;background:#fff;border:2px solid #e7ddd0;border-radius:14px;padding:18px 22px;text-align:left}
+  .v .step b{font-size:26px;color:var(--navy)}
+  .v .step span{font-size:22px;color:#3d4b57;line-height:1.35}
+  .v .n{flex:0 0 56px;height:56px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .v .bug{position:absolute;bottom:36px;font-size:20px;font-weight:700;color:#8a97a3}
+  .v.navy .bug{color:#8fa6bd}
+</style>
+</head>
+<body>
+
+<div class="note">
+  <p><b>How to use this file.</b> Each graphic below is labelled S1–S3 as in the bullet script, with its timecode. Export each card at 1080×1920. The end card (S3) is the only full-screen graphic; S1 is a text overlay, S2 is a short insert. One hand at a time, then both together, slowly — that is the whole of the short.</p>
+  <p><b>For the editor:</b> S1 is burned in over the piano in the first 3 seconds. S2 appears as the left hand starts. S3 holds for the last 5 seconds with the music fading under it.</p>
+</div>
+
+<figure>
+  <div class="v-kicker">S1 · Hook text · 0:00–0:03</div>
+  <div class="v cream">
+    <h1>How to play it — <em>both hands</em></h1>
+    <p>One hand at a time, then together, slowly.</p>
+  </div>
+  <figcaption><b>S1 — Hook text.</b> Over the piano, first 3 seconds, then out. No title card before the playing.</figcaption>
+</figure>
+
+<figure>
+  <div class="v-kicker">S2 · One hand at a time · 0:18–0:28</div>
+  <div class="v white">
+    <div class="v-kicker">One hand at a time</div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><span><b>Right hand</b> — you know this one from Step 1</span></div>
+      <div class="step"><span class="n">2</span><span><b>Left hand</b> — one low note a bar, C or G</span></div>
+      <div class="step"><span class="n">3</span><span><b>Both hands</b> — together, slowly</span></div>
+    </div>
+  </div>
+  <figcaption><b>S2 — One hand at a time.</b> Appears as the left hand starts. The three steps are the whole method.</figcaption>
+</figure>
+
+<figure>
+  <div class="v-kicker" style="color:var(--gold)">S3 · End card · 0:50–0:55</div>
+  <div class="v navy">
+    <h1>How to play it — <em>both hands</em></h1>
+    <p class="big">Print Step 2 free</p>
+    <p class="url">melodyandbarnaby.com/print</p>
+    <p class="bug">Melody &amp; Barnaby's Music Nuggets</p>
+  </div>
+  <figcaption><b>S3 — End card.</b> Holds for the last 5 seconds with the music fading. The URL is the print page, where Step 2 lives.</figcaption>
+</figure>
+
+</body>
+</html>
