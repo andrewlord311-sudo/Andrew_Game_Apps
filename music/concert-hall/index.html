@@ -15,10 +15,34 @@ body{font-family:Quicksand,system-ui,sans-serif;color:var(--ink);background:#3a1
 h1,h2,.big{font-family:"Fredoka One",Quicksand,sans-serif;font-weight:400;margin:0}
 button{font:700 16px Quicksand,system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .btn{min-height:44px;padding:6px 18px;border:var(--line);border-radius:99px;background:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font:700 16px Quicksand,sans-serif;color:var(--ink)}
-.btn.main,.btn[aria-pressed=true]{background:#ffd23f}
-header{display:flex;align-items:center;gap:10px;padding:8px 12px;color:#fff;flex-wrap:wrap}
-header h1{font-size:clamp(18px,3vw,28px);margin-right:auto}
-#stage{flex:1;min-height:0;margin:0 12px 8px;border-radius:20px;border:3px solid #ffd23f;background:#fffaf0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto;position:relative;padding:6px 10px}
+.btn.main{background:#ffd23f}
+.seg{display:inline-flex;gap:3px;padding:3px;background:#fff;border:var(--line);border-radius:99px}
+.seg button{min-height:38px;padding:4px 14px;border:0;border-radius:99px;background:transparent;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#ffd23f;box-shadow:inset 0 0 0 2px var(--ink)}
+.switch{gap:8px;white-space:nowrap}
+.switch::after{content:"";width:34px;height:20px;border-radius:99px;border:2px solid var(--ink);background:radial-gradient(circle at 9px 50%,var(--ink) 6px,transparent 7px) #ddd}
+.switch[aria-checked=true]::after{background:radial-gradient(circle at 23px 50%,var(--ink) 6px,transparent 7px) #58d68d}
+header{display:flex;align-items:center;gap:8px;padding:6px 10px;color:#fff;flex-wrap:wrap}
+header h1{font-size:clamp(16px,2.1vw,26px);margin-right:auto;white-space:nowrap}
+header .btn{padding:6px 12px}
+@media (max-width:1100px){header h1{font-size:0}header h1::before{content:"🎭";font-size:24px}}
+#hall{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;padding:16px 44px 0;background:radial-gradient(ellipse at 50% 0,#6d3a78,#2a1234 75%);overflow:hidden}
+.curtain{position:absolute;top:0;bottom:0;width:38px;background:repeating-linear-gradient(90deg,#7a1024 0,#c0263f 9px,#7a1024 18px);box-shadow:0 0 14px rgba(0,0,0,.5);z-index:1}
+.curtain.left{left:0;border-radius:0 0 26px 0}.curtain.right{right:0;border-radius:0 0 0 26px}
+.valance{position:absolute;left:0;right:0;top:0;height:24px;z-index:2;background:radial-gradient(circle at 24px 0,#c0263f 23px,#e2b23a 24px,#e2b23a 26px,transparent 27px) 0 0/48px 28px repeat-x}
+#stage{flex:1;min-height:0;border-radius:14px 14px 4px 4px;border:4px solid #e2b23a;border-bottom:12px solid #9a5b2b;background:radial-gradient(ellipse at 50% 0,#fff 30%,#fdf0cf);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto;position:relative;padding:6px 10px;box-shadow:0 10px 30px rgba(255,214,120,.25)}
+#house{flex:none;display:flex;flex-direction:column;align-items:center;padding:4px 0 0}
+.row-seats{display:flex;justify-content:center;gap:4px;width:100%}
+.seat{flex:1;max-width:58px;height:clamp(30px,5.6dvh,50px);position:relative;display:flex;justify-content:center;align-items:flex-end}
+.seat::after{content:"";position:absolute;bottom:0;left:6%;right:6%;height:52%;border-radius:12px 12px 2px 2px;background:linear-gradient(#d13a52,#7a1024);border-top:2px solid #e2b23a;z-index:1}
+.seat b{font-weight:400;font-size:clamp(22px,4.6dvh,40px);line-height:1;margin-bottom:38%;transform:translateY(60%) scale(.4);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.seat.full b{transform:none;opacity:1}
+.row-seats.front{margin-top:0;position:relative;z-index:1}.row-seats.front .seat{max-width:66px}
+#house.clap .seat.full b{animation:bob .42s ease-in-out infinite alternate}
+#house.clap .seat.full:nth-child(2n) b{animation-delay:.21s}
+@keyframes bob{to{transform:translateY(-28%)}}
+#roses span{position:absolute;top:-40px;font-size:30px;animation:fall 2.6s ease-in forwards;z-index:3}
+@keyframes fall{to{transform:translateY(80vh) rotate(260deg);opacity:.2}}
 /* programme: the three pieces */
 #programme{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:auto}
 .piece{width:min(230px,28vw);min-width:170px;border:var(--line);border-radius:20px;background:#fff;padding:12px;box-shadow:0 6px 0 var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
@@ -33,15 +57,15 @@ header h1{font-size:clamp(18px,3vw,28px);margin-right:auto}
 .card{min-width:46px;height:58px;border:var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;font:400 26px "Fredoka One",sans-serif;background:#fff}
 .card.long{min-width:80px}
 .card.done{opacity:.35}.card.now{transform:scale(1.18);box-shadow:0 5px 0 var(--ink)}
-#status{display:flex;align-items:center;gap:12px;width:100%;justify-content:space-between;font-weight:700;font-size:16px}
-#audience{display:flex;flex-wrap:wrap;gap:1px;font-size:17px;line-height:1.1;justify-content:flex-end;max-width:45%}
+#status{padding:0 8px 0 66px;min-height:28px;display:flex;align-items:center;gap:12px;width:100%;justify-content:space-between;font-weight:700;font-size:16px}
+#guests{white-space:nowrap}
 #end{text-align:center;margin:auto}
 #end .roses{font-size:46px;letter-spacing:8px}
 #end p{margin:6px 0;font-size:18px}
 #end .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-#mascot{width:74px;height:90px;flex:none}
+#mascot{width:54px;height:66px;position:absolute;left:8px;bottom:2px}
 /* the piano */
-#piano{position:relative;height:clamp(150px,42dvh,330px);flex:none;touch-action:none;background:var(--ink);border-top:8px solid #7a1f2b;padding-bottom:env(safe-area-inset-bottom)}
+#piano{position:relative;height:clamp(150px,38dvh,320px);flex:none;touch-action:none;background:var(--ink);border-top:8px solid #7a1f2b;padding-bottom:env(safe-area-inset-bottom)}
 .key{position:absolute;top:0;margin:0;padding:0;touch-action:none}
 .key.white{bottom:0;background:#fff;border:2px solid var(--ink);border-radius:0 0 12px 12px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;padding-bottom:8px}
 .key.white span{width:min(34px,80%);aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:400 17px "Fredoka One",sans-serif}
@@ -54,8 +78,8 @@ header h1{font-size:clamp(18px,3vw,28px);margin-right:auto}
 #turn{display:none;position:fixed;inset:0;z-index:9;background:#3a1e46;color:#fff;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:14px;padding:24px;font-size:22px}
 #turn b{font-size:70px}
 @media (orientation:portrait) and (max-width:1100px){#turn{display:flex}}
-@media (max-height:500px){header{padding:4px 8px;gap:5px;flex-wrap:nowrap}header h1{font-size:0}header h1::before{content:"🎭";font-size:22px}header .btn{padding:4px 10px;font-size:13px;white-space:nowrap}#audience{font-size:12px}#end h2{font-size:20px}#end .row{margin-top:4px}#end br{display:none}header{padding:4px 8px}.btn{min-height:36px;font-size:14px}#stage{margin-bottom:4px;border-width:2px}#piano{height:44dvh;min-height:130px}.piece em{display:none}.piece{box-shadow:0 4px 0 var(--ink);padding:8px}#mascot{display:none}.card{height:44px;font-size:20px;min-width:36px}.card.long{min-width:58px}#status{font-size:13px}#end .roses{font-size:30px}#end p{font-size:14px;margin:2px}}
-@media (prefers-reduced-motion:reduce){.key.glow{animation:none}}
+@media (max-height:500px){header{padding:4px 8px;gap:5px;flex-wrap:nowrap}header h1{font-size:0;margin-right:auto}header h1::before{content:"🎭";font-size:22px}header .btn{padding:4px 10px;font-size:13px;white-space:nowrap}#end h2{font-size:20px}#end .row{margin-top:4px}#end br{display:none}header{padding:3px 6px;gap:4px}.seg{padding:2px}.seg button{min-height:30px;padding:2px 8px;font-size:12px}.switch::after{display:none}.switch[aria-checked=true]{background:#d9f7e4}#hall{padding:9px 24px 0}.curtain{width:20px}.valance{height:12px;background-size:48px 14px}.row-seats.back{display:none}.row-seats.front{margin:0}.seat{height:28px}.seat b{font-size:19px}.btn{min-height:36px;font-size:14px}#stage{margin-bottom:4px;border-width:2px}#piano{height:42dvh;min-height:126px}.piece em{display:none}.piece{box-shadow:0 4px 0 var(--ink);padding:8px}#mascot{display:none}.card{height:44px;font-size:20px;min-width:36px}.card.long{min-width:58px}#status{font-size:13px;padding-left:6px;min-height:20px}#end .roses{font-size:30px}#end p{font-size:14px;margin:2px}}
+@media (prefers-reduced-motion:reduce){.key.glow,#house.clap .seat b{animation:none!important}#roses{display:none}}
 </style>
 </head>
 <body>
@@ -63,14 +87,18 @@ header h1{font-size:clamp(18px,3vw,28px);margin-right:auto}
 <div id="app">
   <header>
     <h1>🎭 The Concert Hall</h1>
-    <button class="btn" id="m-glow" aria-pressed="true">Follow the glow</button>
-    <button class="btn" id="m-read" aria-pressed="false">Read the music</button>
-    <button class="btn" id="m-view" aria-pressed="false">Letter cards</button>
-    <button class="btn" id="m-names" aria-pressed="true">Key letters</button>
+    <div class="seg" role="group" aria-label="How to play"><button id="m-glow" aria-pressed="true">Follow the glow</button><button id="m-read" aria-pressed="false">Read the music</button></div>
+    <div class="seg" role="group" aria-label="What to show"><button id="v-stave" aria-pressed="true">Stave</button><button id="m-view" aria-pressed="false">Letters</button></div>
+    <button class="btn switch" id="m-names" role="switch" aria-checked="true">Key letters</button>
     <button class="btn" id="back">Programme</button>
     <a class="btn" href="/">Home</a>
   </header>
-  <main id="stage"></main>
+  <div id="hall">
+    <div class="curtain left" aria-hidden="true"></div><div class="curtain right" aria-hidden="true"></div><div class="valance" aria-hidden="true"></div>
+    <main id="stage"></main>
+    <div id="house" role="img" aria-label="Your audience: empty seats"></div>
+    <div id="roses" aria-hidden="true"></div>
+  </div>
   <div id="piano"></div>
 </div>
 <script src="../mascots.js"></script>
@@ -95,18 +123,18 @@ const PIECES=[
 /* not saved: each visit starts with the first piece open, and finishing a piece opens the next. ?all opens everything (for grown-ups testing). */
 let unlocked=new URLSearchParams(location.search).has("all")?PIECES.length:1;
 let mode="glow", cards=false, P=null, notes=[], idx=0, first=0, missed=false, hint=0, finished=false;
-const piano=PIANO.build($("#piano"),{low:55,high:76,onPlay:heard});
+const piano=PIANO.build($("#piano"),{low:53,high:76,onPlay:heard});
 
 function programme(){
-  P=null; clearTimeout(hint); piano.glow(null);
+  P=null; clearTimeout(hint); piano.glow(null); hush();
   $("#stage").innerHTML=`<h2 id="hello">Tonight's programme. Choose your piece!</h2><div id="programme">${PIECES.map((p,i)=>{const open=i<unlocked;return `<button class="piece" data-i="${i}" ${open?"":"disabled"}><em aria-hidden="true">${open?p.icon:"🔒"}</em><span class="big">${p.title}</span><small>${open?p.by:"Finish "+PIECES[i-1].title+" to open"}</small></button>`}).join("")}</div>`;
 }
 $("#stage").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b)return;
   if(b.dataset.i!=null)start(+b.dataset.i); else if(b.id==="again")start(PIECES.indexOf(P)); else if(b.id==="next")start(PIECES.indexOf(P)+1); else if(b.id==="prog")programme()});
 function start(i){
-  PIANO.unlock(); P=PIECES[i]; idx=0; first=0; missed=false; finished=false;
+  PIANO.unlock(); hush(); P=PIECES[i]; idx=0; first=0; missed=false; finished=false;
   notes=[]; P.lines.forEach((line,l)=>line.forEach((bar,b)=>bar.forEach(n=>notes.push({...n,line:l,bar:b}))));
-  $("#stage").innerHTML=`<div id="music"></div><div id="status"><span id="mascot"></span><span id="say" aria-live="polite"></span><span id="audience" aria-label="Your audience"></span></div>`;
+  $("#stage").innerHTML=`<div id="music"></div><div id="status"><span id="mascot"></span><span id="say" aria-live="polite"></span><span id="guests"></span></div>`;
   $("#mascot").innerHTML=MASCOTS.melody({pose:"wave",mouth:0});
   $("#say").textContent=`${P.title}. ${mode==="glow"?"Play the glowing key.":"Read the note and find its key."}`;
   paint();
@@ -144,12 +172,27 @@ function paint(){
   clearTimeout(hint);
   if(mode==="glow")piano.glow(notes[idx].m); else {piano.glow(null); hint=setTimeout(()=>{piano.glow(notes[idx].m); missed=true},6000)}
 }
-/* Accuracy, kindly: every note found first time brings a guest into the audience. A wrong key takes nothing away. */
-const GUESTS=["🐦","🐻","🐰","🦉","🦊","🐸","🐱","🐭"];
+/* Accuracy, kindly: notes found first time fill the seats. A wrong key takes nothing away. */
+const GUESTS=["🐻","🐰","🦉","🦊","🐸","🐱","🐭","🐼","🐨","🐯","🐵","🐶","🐷","🦁"], PER_ROW=14;
+$("#house").innerHTML=["back","front"].map(r=>`<div class="row-seats ${r}">${Array.from({length:PER_ROW},()=>'<span class="seat"><b></b></span>').join("")}</div>`).join("");
+const ROWS=[...document.querySelectorAll(".row-seats")].map(r=>[...r.children]);
+/* front row first, from the middle outwards, then the back row */
+const middleOut=Array.from({length:PER_ROW},(_,i)=>i).sort((a,b)=>Math.abs(a-(PER_ROW-1)/2)-Math.abs(b-(PER_ROW-1)/2));
+const SEATS=[...middleOut.map(i=>ROWS[1][i]),...middleOut.map(i=>ROWS[0][i])];
+SEATS.forEach((s,i)=>s.firstChild.textContent=GUESTS[(i*5+(i<PER_ROW?0:3))%GUESTS.length]);
+/* on a short screen only the front row shows, so fill that one */
+const seatsShown=()=>SEATS.filter(s=>s.offsetParent);
+function seat(share){
+  const shown=seatsShown(), n=Math.round(share*shown.length);
+  SEATS.forEach(s=>s.classList.remove("full")); shown.slice(0,n).forEach(s=>s.classList.add("full"));
+  $("#house").setAttribute("aria-label",n?`Your audience: ${n} guests`:"Your audience: empty seats");
+  if($("#guests"))$("#guests").textContent=n?`${n} in the audience`:"";
+}
+function hush(){$("#house").classList.remove("clap"); $("#roses").innerHTML=""; seat(0)}
 function heard(m){
   if(!P||finished)return;
   if(m!==notes[idx].m){missed=true; const want=notes[idx].m; if($("#say"))$("#say").textContent=m<want?"Nearly! Try a higher key, this way →":"Nearly! ← Try a lower key."; return}
-  if(!missed){first++; const g=document.createElement("span"); g.textContent=GUESTS[first%GUESTS.length]; $("#audience").appendChild(g)}
+  if(!missed){first++; seat(first/notes.length)}
   missed=false; idx++;
   if(idx>=notes.length)return finish();
   if(notes[idx].line!==notes[idx-1].line)$("#say").textContent="Lovely! On to the next line.";
@@ -164,13 +207,16 @@ function finish(){
     <p>You played all ${notes.length} notes of ${P.title}. <br><b>${first}</b> of them on your very first try${roses<3?". Play it again to win more roses!":"!"}</p>
     ${fresh?`<p>🔓 You have opened <b>${PIECES[i+1].title}</b>.</p>`:""}
     <div class="row"><button class="btn" id="again">Play it again</button>${i+1<PIECES.length?`<button class="btn main" id="next">${PIECES[i+1].title} →</button>`:""}<button class="btn" id="prog">Programme</button></div></div>`;
+  $("#house").classList.add("clap"); PIANO.applause(1+roses);
+  $("#roses").innerHTML=Array.from({length:roses*5},(_,k)=>`<span style="left:${8+(k*83/(roses*5))}%;animation-delay:${(k*7%10)/10}s">🌹</span>`).join("");
   [60,64,67,72].forEach((m,k)=>setTimeout(()=>PIANO.play(m,1.6),500+k*140));
 }
 const press=(id,on)=>$(id).setAttribute("aria-pressed",on);
 function setMode(m){mode=m; press("#m-glow",m==="glow"); press("#m-read",m==="read"); paint()}
 $("#m-glow").onclick=()=>setMode("glow"); $("#m-read").onclick=()=>setMode("read");
-$("#m-view").onclick=()=>{cards=!cards; press("#m-view",cards); paint()};
-$("#m-names").onclick=()=>{const off=$("#piano").classList.toggle("nonames"); press("#m-names",!off)};
+function setView(c){cards=c; press("#v-stave",!c); press("#m-view",c); paint()}
+$("#v-stave").onclick=()=>setView(false); $("#m-view").onclick=()=>setView(true);
+$("#m-names").onclick=()=>{const off=$("#piano").classList.toggle("nonames"); $("#m-names").setAttribute("aria-checked",!off)};
 $("#back").onclick=programme;
 document.addEventListener("pointerdown",()=>PIANO.unlock(),{once:true});
 programme();

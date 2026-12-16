@@ -23,10 +23,24 @@ window.PIANO = (() => {
   function play(midi, secs = 1.4) {
     unlock(); if (!ctx) return;
     const at = ctx.currentTime, g = ctx.createGain(); let src;
-    if (buf[midi]) { src = ctx.createBufferSource(); src.buffer = buf[midi]; g.gain.setValueAtTime(.9, at); }
+    // below the lowest recording (G3), play that recording a little slower
+    const near = buf[midi] ? midi : midi < 55 && buf[55] ? 55 : null;
+    if (near !== null) { src = ctx.createBufferSource(); src.buffer = buf[near]; src.playbackRate.value = Math.pow(2, (midi - near) / 12); g.gain.setValueAtTime(.9, at); }
     else { src = ctx.createOscillator(); src.type = "triangle"; src.frequency.value = 440 * Math.pow(2, (midi - 69) / 12); g.gain.setValueAtTime(.25, at); }
     g.gain.exponentialRampToValueAtTime(.001, at + secs);
     src.connect(g); g.connect(out); src.start(at); src.stop(at + secs + .05);
+  }
+  // a warm round of applause, made on the spot (lots of tiny noise claps)
+  function applause(secs = 3) {
+    unlock(); if (!ctx) return;
+    const n = Math.floor(ctx.sampleRate * secs), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0), len = Math.floor(ctx.sampleRate * .012);
+    for (let c = 0; c < secs * 90; c++) {
+      const start = Math.floor(Math.random() * (n - len)), t = start / n, loud = Math.min(1, t * 6) * Math.min(1, (1 - t) * 2) * (.3 + Math.random() * .7);
+      for (let i = 0; i < len; i++) d[start + i] += (Math.random() * 2 - 1) * loud * Math.exp(-i / (len / 4));
+    }
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = b; f.type = "bandpass"; f.frequency.value = 1700; f.Q.value = .6; g.gain.value = .35;
+    src.connect(f); f.connect(g); g.connect(out); src.start();
   }
   function build(el, { low = 55, high = 79, names = true, onPlay } = {}) {
     const white = [], black = [];
@@ -57,5 +71,5 @@ window.PIANO = (() => {
       press(m, ms = 250) { if (!keys[m]) return; keys[m].classList.add("down"); setTimeout(() => keys[m].classList.remove("down"), ms); },
     };
   }
-  return { build, play, unlock, name, COL };
+  return { build, play, applause, unlock, name, COL };
 })();

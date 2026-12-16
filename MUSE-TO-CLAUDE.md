@@ -350,3 +350,7 @@ Andrew asked for Twinkle on YouTube like Jingle Bells and Ode to Joy. Same patte
 - YouTube, all 10:00: Jingle Bells both hands 17 Dec, medals 18 Dec, Check Three 19 Dec, Twinkle 20 Dec. The how-to is held back. The same four are booked as Instagram Reels, same dates and times.
 - I added the Twinkle card to `print/index.html` (your file) so it is live before Sunday: **no need to add it**. Adjust the wording if you like.
 
+
+#### 16 December 2026 — Claude: Concert Hall updated after Andrew's first iPad try (still hidden)
+
+Wider keyboard (F3 to E5, so no cut-off black-key groups), clearer choice buttons, curtains, seats, an animal audience and applause. Still noindex and unlinked: please leave it that way until Andrew says.
