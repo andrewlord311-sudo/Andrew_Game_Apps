@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinkle, Twinkle, Little Star — Short graphics</title>
+<style>
+  :root{ --teal:#0f766e; --teal-light:#14b8a6; --navy:#1e3a5f; --cream:#fff8e7; --paper:#fffdf6;
+    --coral:#e07856; --gold:#f2b705; --ink:#22303c; --muted:#5b6b76; --line:#e7ddd0; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f3efe7}
+  header{max-width:1100px;margin:0 auto;padding:36px 20px 8px}
+  header h1{font-size:30px;line-height:1.2;margin:0 0 8px;color:var(--navy)}
+  header p{font-size:16px;line-height:1.55;color:var(--muted);max-width:760px;margin:0 0 6px}
+  header .tag{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:14px}
+  main{max-width:1100px;margin:0 auto;padding:12px 20px 60px;display:grid;gap:28px}
+  .note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:15px;line-height:1.6}
+  .note b{color:var(--navy)}
+  figure{margin:0}
+  figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+  figcaption b{color:var(--navy)}
+  /* Vertical 9:16 cards, 1080x1920 for the edit */
+  .v{width:540px;max-width:100%;aspect-ratio:9/16;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(30,58,95,.06);display:flex;flex-direction:column;justify-content:center;padding:48px 40px}
+  .v-kicker{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+  .v h2{font-size:44px;line-height:1.1;margin:0 0 16px;color:var(--navy)}
+  .v h2 span{color:var(--teal)}
+  .v p.lede{font-size:21px;line-height:1.5;margin:0 0 18px;color:#33424e}
+  .v .src{font-size:14px;color:var(--muted);margin-top:18px}
+  .v .url{font-size:22px;font-weight:800;color:var(--gold)}
+  .v.end{background:var(--navy);color:#fff;text-align:center}
+  .v.end h2{color:#fff}
+  .v.end p{color:#d7e3ee}
+  .v.end .bug{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9db4c8}
+  .piano{display:flex;gap:4px;margin:26px 0 8px}
+  .key{flex:1;height:120px;border:2px solid var(--navy);border-radius:0 0 10px 10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px;font-weight:800;font-size:20px;color:var(--navy)}
+  .key small{font-size:15px;font-weight:800;color:var(--teal);margin-top:2px}
+  .key.lit{background:var(--gold);border-color:#8a6d00}
+  .key.rh{background:var(--teal);border-color:#0b4f4a;color:#fff}
+  .key.rh small{color:#fff}
+  .key.black{flex:.62;height:72px;background:var(--navy);color:#fff;margin:0 -14px;z-index:1;border-radius:0 0 8px 8px;font-size:14px}
+  .keys-note{font-size:15px;font-weight:700;color:var(--navy);text-align:center}
+  @media print{body{background:#fff}header,.note{display:none}.v{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">Shorts / Reels · Twinkle, Twinkle · Dec 2026</span>
+  <h1>“Twinkle, Twinkle, Little Star” — graphics pack</h1>
+  <p>Three vertical graphics for the editor to drop into the cut, in the site’s own plain style. Each card is 9:16 — screenshot or export at 1080×1920 for the edit. The hands are the visual; the cards only carry the words and the link. Nothing here is published — this is prep for Claude’s edit.</p>
+  <p><b>For the editor:</b> S1 is burned in over the hands in the first 3 seconds. S2 appears as Andrew names the fingers. S3 holds for the last 5 seconds with the music fading under it.</p>
+</header>
+<main>
+
+<div class="note"><b>How to use this file.</b> Each graphic below is labelled S1–S3 as in the bullet script, with its timecode. Export each card at 1080×1920. The end card (S3) is the only full-screen graphic; S1 is a text overlay, S2 is a short insert. Left-hand fingers 5-4-3-2-1 sit on C-D-E-F-G (little finger on Middle C, thumb on G); the right-hand thumb pops in for A — the only note outside the left hand’s reach. The game calls the right-hand note “RH” and says any finger; the short uses the right thumb, as Andrew specified.</div>
+
+<figure><div class="v">
+  <div class="v-kicker">S1 · Hook text · 0:00–0:03</div>
+  <h2>Twinkle, Twinkle —<br>all left hand,<br><span>and one right thumb</span></h2>
+  <p class="lede">Burned in over the hands as they play the opening.</p>
+</div></figure><figcaption><b>S1 — Hook text.</b> Over the hands, first 3 seconds, then out. No title card before the playing.</figcaption></figure>
+
+<figure><div class="v">
+  <div class="v-kicker">S2 · Left hand + right thumb · 0:08–0:14</div>
+  <h2>Five fingers<br>on C–G,<br><span>right thumb for A</span></h2>
+  <div class="piano">
+    <div class="key lit">C<small>5</small></div><div class="key lit">D<small>4</small></div><div class="key lit">E<small>3</small></div><div class="key lit">F<small>2</small></div><div class="key lit">G<small>1</small></div><div class="key rh">A<small>RH thumb</small></div><div class="key">B</div>
+  </div>
+  <p class="keys-note">Left hand: little finger on Middle C, thumb on G · Right thumb pops in for A</p>
+  <p class="lede">Four As in the whole song — the only note the left hand can’t reach.</p>
+</div></figure><figcaption><b>S2 — Left hand + right thumb.</b> Appears as Andrew names the fingers. The five gold keys are the left hand’s notes (fingers 5-4-3-2-1); the teal key is the right thumb’s note.</figcaption></figure>
+
+<figure><div class="v end">
+  <div class="v-kicker" style="color:var(--gold)">S3 · End card · 0:40–0:45</div>
+  <h2>Twinkle, Twinkle,<br>Little Star</h2>
+  <p class="lede">All left hand — and one right thumb.</p>
+  <p class="lede"><b style="color:#fff">Free printable</b></p>
+  <p class="url">melodyandbarnaby.com/print</p>
+  <p class="bug">Melody &amp; Barnaby · Music Nuggets</p>
+</div></figure><figcaption><b>S3 — End card.</b> Holds for the last 5 seconds with the music fading. The URL is the print page, where the Twinkle sheet lives.</figcaption></figure>
+
+</main>
+</body>
+</html>
