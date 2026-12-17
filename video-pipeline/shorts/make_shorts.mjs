@@ -26,7 +26,7 @@ const html = `<!doctype html><meta charset=utf-8><style>
 #foot .b{margin-top:22px;font-size:40px;opacity:.85}
 </style><div id=hook></div><div id=cap><span></span></div><div id=foot><div class=a id=ftxt>Full lesson + free game ▶</div><div class=b>🎵 Melody &amp; Barnaby's Music Nuggets</div></div>`;
 
-const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+const b = await chromium.launch({ channel: 'chrome' }); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 await p.setContent(html); await p.evaluate(() => document.fonts.ready);
 const bgf = here + 'out/_bg.png';
 await p.evaluate(() => { document.body.style.background = 'radial-gradient(ellipse at 50% 38%, #fff3c4 0%, #d9eef7 55%, #bfe3f5 100%)'; });

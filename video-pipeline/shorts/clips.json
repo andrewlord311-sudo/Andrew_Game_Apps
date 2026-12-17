@@ -522,5 +522,68 @@
   "start": 151.5,
   "end": 169.2,
   "hook": "Can you play the<br><b>quick notes?</b>"
+ },
+ {
+  "id": "short46_melody_shapes",
+  "src": "video-pipeline/v2/out/video21/video21_v2.mp4",
+  "srt": "channel/captions/video21.en-GB.srt",
+  "start": 24.87,
+  "end": 53.29,
+  "hook": "Does your tune go<br><b>up, down</b> or stay?",
+  "footer": "Follow: a new Nugget every Wed & Sat ▶"
+ },
+ {
+  "id": "short47_curly_clef",
+  "src": "video-pipeline/v2/out/video22/video22_v2.mp4",
+  "srt": "channel/captions/video22.en-GB.srt",
+  "start": 23.41,
+  "end": 45.96,
+  "hook": "The <b>curly clef</b><br>hides a secret",
+  "footer": "Follow: a new Nugget every Wed & Sat ▶"
+ },
+ {
+  "id": "short48_mr_shh",
+  "src": "video-pipeline/v2/out/video23/video23_v2.mp4",
+  "srt": "channel/captions/video23.en-GB.srt",
+  "start": 40.78,
+  "end": 63.78,
+  "hook": "Meet <b>Mr Shh</b>,<br>the sleepy rest",
+  "footer": "Follow: a new Nugget every Wed & Sat ▶"
+ },
+ {
+  "id": "short49_eight_cs",
+  "src": "video-pipeline/v2/out/video24/video24_v2.mp4",
+  "srt": "channel/captions/video24.en-GB.srt",
+  "start": 71.16,
+  "end": 87.51,
+  "hook": "How many <b>Cs</b><br>on a piano?",
+  "footer": "Follow: a new Nugget every Wed & Sat ▶"
+ },
+ {
+  "id": "short50_second_third",
+  "src": "video-pipeline/v2/out/video25/video25_v2.mp4",
+  "srt": "channel/captions/video25.en-GB.srt",
+  "start": 43.84,
+  "end": 65.17,
+  "hook": "Can you <b>jump</b><br>over a note?",
+  "footer": "Follow: a new Nugget every Wed & Sat ▶"
+ },
+ {
+  "id": "short51_waltz",
+  "src": "video-pipeline/v2/out/video26/video26_v2.mp4",
+  "srt": "channel/captions/video26.en-GB.srt",
+  "start": 46.0,
+  "end": 70.02,
+  "hook": "What makes a<br><b>waltz</b> a waltz?",
+  "footer": "Follow: a new Nugget every Wed & Sat ▶"
+ },
+ {
+  "id": "short52_scale_pattern",
+  "src": "video-pipeline/v2/out/video27/video27_v2.mp4",
+  "srt": "channel/captions/video27.en-GB.srt",
+  "start": 50.7,
+  "end": 66.05,
+  "hook": "The secret pattern<br>of the <b>major scale</b>",
+  "footer": "Follow: a new Nugget every Wed & Sat ▶"
  }
 ]
