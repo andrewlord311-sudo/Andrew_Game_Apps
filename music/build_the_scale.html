@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Build the Scale | Free music game for kids | Melody &amp; Barnaby</title>
-    <meta name="description" content="A free music game for children: build the major scale one step at a time, with tones and semitones, starting on C, G, D or F.">
+    <meta name="description" content="A free music game for children: build the major scale one step at a time, with tones and semitones, starting on C, F and G.">
     <link rel="canonical" href="https://melodyandbarnaby.com/music/build_the_scale.html">
     <meta property="og:title" content="Build the Scale | Free music game for kids | Melody &amp; Barnaby">
-    <meta property="og:description" content="A free music game for children: build the major scale one step at a time, with tones and semitones, starting on C, G, D or F.">
+    <meta property="og:description" content="A free music game for children: build the major scale one step at a time, with tones and semitones, starting on C, F and G.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://melodyandbarnaby.com/music/build_the_scale.html">
     <meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
@@ -58,7 +58,7 @@
         <div class="grid grid-cols-3 gap-2 bg-rose-50 p-2 rounded-2xl mb-2 border border-rose-100">
             <button id="btn-stage-1" onclick="setStage(1)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🪜 Stage 1: Climb C</button>
             <button id="btn-stage-2" onclick="setStage(2)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🔎 Stage 2: Tone or semitone?</button>
-            <button id="btn-stage-3" onclick="setStage(3)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🎹 Stage 3: Any note</button>
+            <button id="btn-stage-3" onclick="setStage(3)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🎹 Stage 3: F and G scales</button>
         </div>
 
         <div class="flex items-center gap-3 bg-rose-50 p-2 rounded-2xl border border-rose-100 mb-2">
@@ -118,7 +118,7 @@
         const dialogs = {
             1: "Climb the C major ladder! Tap the next note up. Each step is a tone (T) or a semitone (S): see the pattern fill in at the top.",
             2: "Look at the two purple keys. Is there a black key between them? Then it is a tone. If not, it is a semitone.",
-            3: "A scale can start on any note! Use the pattern: a tone skips one key, a semitone is the very next key. Black keys will join in."
+            3: "A scale can start on any note. Try F and G! Use the pattern: a tone skips one key, a semitone is the very next key. Black keys will join in."
         };
 
         // ---- audio ----------------------------------------------------------------------------------------------
@@ -161,13 +161,15 @@
         function draw(lit, names, outline, stripCols, cur, pale) {
             const c = ctx; c.clearRect(0, 0, 360, 200);
             // the pattern strip: seven circles, T for a tone, S for a semitone
+            // each circle sits exactly between the two keys of its step, with a bracket joining them, so the T or S is read straight off the keyboard
             for (let i = 0; i < 7; i++) {
-                const x = 50 + i * 43.3, v = stripCols[i], semi = PAT[i] === 1;
-                c.beginPath(); c.arc(x, 24, 15, 0, 7);
-                if (v) { c.fillStyle = v === 'S' ? ORG : PUR; c.fill(); c.fillStyle = '#fff'; c.font = '19px "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(v, x, 25); }
+                const xa = kx(sc.keys[i]), xb = kx(sc.keys[i + 1]), x = (xa + xb) / 2, v = stripCols[i], semi = PAT[i] === 1;
+                c.strokeStyle = '#cbd5e1'; c.lineWidth = 2; c.beginPath(); c.moveTo(xa, KT - 3); c.lineTo(xa, KT - 9); c.lineTo(xb, KT - 9); c.lineTo(xb, KT - 3); c.stroke();
+                c.beginPath(); c.arc(x, 25, 9.5, 0, 7);
+                if (v) { c.fillStyle = v === 'S' ? ORG : PUR; c.fill(); c.fillStyle = '#fff'; c.font = '13px "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(v, x, 26); }
                 else { c.fillStyle = '#f1f5f9'; c.fill(); c.strokeStyle = i === cur ? '#f59e0b' : '#cbd5e1'; c.lineWidth = i === cur ? 4 : 2; c.stroke();
-                    if (pale) { c.fillStyle = '#94a3b8'; c.font = '17px "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(semi ? 'S' : 'T', x, 25); }
-                    else if (i === cur) { c.fillStyle = '#f59e0b'; c.font = '20px "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', x, 25); } }
+                    if (pale) { c.fillStyle = '#94a3b8'; c.font = '12px "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(semi ? 'S' : 'T', x, 26); }
+                    else if (i === cur) { c.fillStyle = '#f59e0b'; c.font = '15px "Fredoka One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', x, 26); } }
             }
             WI.forEach((k, i) => { const col = lit[k];
                 c.fillStyle = col ? mix(col, 0.45) : '#f8fafc'; c.strokeStyle = col || '#94a3b8'; c.lineWidth = col ? 4 : 2;
@@ -239,7 +241,7 @@
         // ---- stage 3: build a major scale from any note using the pattern ----------------------------------------------
         let lastKey = '';
         function newBuild() {
-            controlLock = false; let key; do { key = pick(['C', 'G', 'D', 'F']); } while (key === lastKey); lastKey = key;
+            controlLock = false; let key; do { key = pick(['G', 'F']); } while (key === lastKey); lastKey = key;
             sc = makeScale(key); step = 1; strip = [null, null, null, null, null, null, null]; say('');
             drawBuild(); playKey(sc.keys[0]);
         }

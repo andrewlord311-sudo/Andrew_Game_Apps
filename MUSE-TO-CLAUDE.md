@@ -427,3 +427,6 @@ Tested in Chrome at iPad (both ways), laptop and phone sizes with scripted play-
 
 ## 17 December 2026 (later) — Claude changed Game 27 Build the Scale
 Andrew found stage 3 "all over" part-way through the second scale. Cause: every correct note gave the animal one part, and 8 parts finish a stage, so the stage ended on the 8th note. Now, in stages 1 and 3, the animal only grows when a **whole scale** is finished (2 parts per scale, so about 4 scales fill it). Stage 2 is unchanged. Score and streak still go up per note.
+
+## 17 December 2026 (evening) — Game 27 again
+Andrew asked: (1) the T and S circles now sit exactly between the two keys of their step on the keyboard, with a small bracket joining the keys, so each T or S can be read straight off the piano; (2) **stage 3 now only builds F major and G major** (it used to pick from C, G, D and F). Stage 3's name, intro text and page description say "F and G" now.
