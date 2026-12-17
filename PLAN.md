@@ -48,7 +48,7 @@
 | Fri 8 Jan | **Grown-ups video 1** | 🤖 / 🧑 | Depends on A2. If it is the 16 Dec take, Claude edits it (section by section, Andrew comments). If not, Andrew records by Mon 4 Jan from Muse's bullet script and graphics (already approved) | ❓ |
 | Sat 9 Jan | **Nugget 25: Jumping Over Notes** (08:00) | 🤖 | Check its game How Far Apart? | ✅ |
 | Sat 9 Jan (proposed) | Short: Concert Hall promo (with subscribe call to action) | 🎼 / 🤖 | Muse scripts; Claude makes | ⏳ |
-| Wed 13 Jan (proposed) | **Nugget 28** | 🤖 | Topic from curriculum map (Andrew OKs); script, voice, build, game | ⏳ |
+| Wed 13 Jan (proposed) | **Nugget 28: Time signatures, the code numbers** (refresh 4/4 and 3/4; bottom 4 = crotchets; allude to 2 = minim, 8 = quaver) | 🤖 | Andrew set the topic 17 Dec. Outline in the vault (*Nugget 28 - time signatures (outline)*) waits for two small answers; then Claude scripts, voices, builds, game "Decode the time signature" | ⏳ |
 | Fri 15 Jan | **Grown-ups video 2** | 🎼 / 🧑 / 🤖 | Muse: bullet script and graphics. Andrew: records. Claude: edits. Lineup needs A1 | ⏳ |
 | Sat 16 Jan | **Nugget 26: Dance to the Waltz Beat** (08:00) | 🤖 | Check its game Fill the Waltz Bar | ✅ |
 | Sat 16 Jan (proposed) | **Blue Danube** printable, a slow waltz (ties to Nugget 26) | 🎼 / 🤖 | Muse: an easy-pace arrangement. Claude: PDF | ⏳ |
