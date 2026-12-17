@@ -206,7 +206,7 @@
                         s += `<circle cx="${cx}" cy="${cy}" r="9" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>`;
                     } else {
                         const pop = (opts.pop && opts.pop.bar === bi && opts.pop.item === ii) ? ' note-pop' : '';
-                        const fill = it.d === 2 ? '#ffffff' : col;
+                        const fill = it.d === 2 ? 'none' : col;   // a minim is hollow: the stave line must show through the head, never a white fill
                         s += `<g class="${pop}"><ellipse cx="${cx}" cy="${cy}" rx="8" ry="6" transform="rotate(-18 ${cx} ${cy})" fill="${fill}" stroke="${col}" stroke-width="2.4"/>` +
                              `<line x1="${cx - 7.4}" x2="${cx - 7.4}" y1="${cy + 1}" y2="${cy + 34}" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/></g>`;
                         if (it.d === 2) s += `<line x1="${cx + 11}" x2="${bx(pos + 1) + 3}" y1="${cy}" y2="${cy}" stroke="${col}" stroke-width="2.4" stroke-dasharray="2 4" stroke-linecap="round"/>`;
