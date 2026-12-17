@@ -2,7 +2,7 @@
 
 **Read this first. Every session, Andrew, Claude and Muse start here.** One job per line, with whose move it is, what is needed, and the planned launch date. Whoever finishes or changes a job updates its line (and the "Last updated" date) in the same batch as the work.
 
-**Last updated: Thu 17 Dec 2026 (Claude).** Master copy lives in the repo (`PLAN.md`) so Muse can edit it. Andrew reads the copy in his vault note *Channel and site plan*, which Claude refreshes from here.
+**Last updated: Thu 17 Dec 2026 (Claude), after Andrew's answers A1 to A7.** Master copy lives in the repo (`PLAN.md`) so Muse can edit it. Andrew reads the copy in his vault note *Channel and site plan*, which Claude refreshes from here.
 
 **Whose move:** 🧑 Andrew · 🤖 Claude (videos, Shorts, paired games, PDFs, uploads) · 🎼 Muse (website, printables, scripts and graphics prep, research).
 **Status:** ✅ done or scheduled · 🔨 in progress · ⏳ not started · ❓ needs Andrew's decision. **(proposed)** means the date is our suggestion, not agreed.
@@ -11,13 +11,13 @@
 
 | # | Decision or job | Why it matters |
 |---|---|---|
-| A1 | ❓ **OK the January plan:** Epiphany as a Short plus a printable (Nugget 24 already owns Wed 6 Jan); grown-ups videos 1 and 2 firm, 3 and 4 "if they land"; Concert Hall goes live touch-only on 1 Jan | Unlocks every January row below |
-| A2 | ❓ **Is your 16 Dec 14-minute recording grown-ups video 1** (the "For parents 1" cut), or is video 1 still to be recorded from Muse's bullet script? | Decides whether 8 Jan is edit-only or needs a recording by about Mon 4 Jan |
-| A3 | ❓ **Hand over to Muse:** building the printable sheets, drafting Short scripts and graphics, and the keyboard-review research. Say yes or no to each | Frees Claude for videos |
+| A1 | ✅ **17 Dec: Andrew agreed.** Epiphany = Short plus printable, Muse does We Three Kings with Andrew's fingering (see MUSE-TO-CLAUDE.md). Other points as written:  Epiphany as a Short plus a printable (Nugget 24 already owns Wed 6 Jan); grown-ups videos 1 and 2 firm, 3 and 4 "if they land"; Concert Hall goes live touch-only on 1 Jan | Unlocks every January row below |
+| A2 | ✅ **17 Dec: yes, the 16 Dec recording is grown-ups video 1.** The Nuggets session is editing it. Andrew's method: record the whole talk in one go, then Claude chops it up (so later videos do not follow Muse's bullet script exactly)  | Decides whether 8 Jan is edit-only or needs a recording by about Mon 4 Jan |
+| A3 | ✅ **17 Dec: yes to all three.** **Hand over to Muse:** building the printable sheets, drafting Short scripts and graphics, and the keyboard-review research. Say yes or no to each | Frees Claude for videos |
 | A4 | 🧑 Check the **geographic split in YouTube Studio** and tell us the top countries | Decides the 2027 festival mix and US wording |
 | A5 | 🧑 **Play game 21 (Draw the Tune)** and games 22 to 27 (landmark G, sound or shh, climb the ladder, how far apart, fill the waltz bar, build the scale) | Each needs your OK before its video goes public. **17 Dec: all passed.** You played games 21 to 27 and approved each after the changes you asked for (game 23 on the strength of your "no need to check again"). Each video can now go public when its date comes |
-| A6 | 🧑 Switch the **Instagram bio link** back to the games after Christmas | Phone app only; the website can't do it |
-| A7 | ❓ Decide **Wednesday Nuggets for 13 and 20 Jan**: none are scheduled; fill them, or stay Saturday-only during the January test | Affects Nugget 28 onward |
+| A6 | ⏳ **17 Dec: bring back after Christmas.** 🧑 Switch the **Instagram bio link** back to the games after Christmas | Phone app only; the website can't do it |
+| A7 | ❓ **Wednesday Nuggets 13 and 20 Jan: now scheduled as proposed (Nuggets 28 and 29).** Andrew said all Nuggets should just be in the schedule. The catch: only Nuggets 1 to 27 exist, so 28 onward each need a topic, script, voice, build and game (about a week each). Claude picks topics from the curriculum map; Andrew OKs the list | Affects Nugget 28 onward |
 
 ## The plan, in date order
 
@@ -48,17 +48,17 @@
 | Fri 8 Jan | **Grown-ups video 1** | 🤖 / 🧑 | Depends on A2. If it is the 16 Dec take, Claude edits it (section by section, Andrew comments). If not, Andrew records by Mon 4 Jan from Muse's bullet script and graphics (already approved) | ❓ |
 | Sat 9 Jan | **Nugget 25: Jumping Over Notes** (08:00) | 🤖 | Check its game How Far Apart? | ✅ |
 | Sat 9 Jan (proposed) | Short: Concert Hall promo (with subscribe call to action) | 🎼 / 🤖 | Muse scripts; Claude makes | ⏳ |
-| Wed 13 Jan | Open Wednesday slot (see A7) | 🧑 | Decide | ❓ |
+| Wed 13 Jan (proposed) | **Nugget 28** | 🤖 | Topic from curriculum map (Andrew OKs); script, voice, build, game | ⏳ |
 | Fri 15 Jan | **Grown-ups video 2** | 🎼 / 🧑 / 🤖 | Muse: bullet script and graphics. Andrew: records. Claude: edits. Lineup needs A1 | ⏳ |
 | Sat 16 Jan | **Nugget 26: Dance to the Waltz Beat** (08:00) | 🤖 | Check its game Fill the Waltz Bar | ✅ |
 | Sat 16 Jan (proposed) | **Blue Danube** printable, a slow waltz (ties to Nugget 26) | 🎼 / 🤖 | Muse: an easy-pace arrangement. Claude: PDF | ⏳ |
 | Sun 17 Jan (proposed) | Concert Hall listening mode (microphone) prototype | 🤖 | Build and test on a real iPad. Needs a privacy line on the privacy page (Muse). Release only when reliable | ⏳ |
-| Wed 20 Jan | Open Wednesday slot (see A7) | 🧑 | Decide | ❓ |
+| Wed 20 Jan (proposed) | **Nugget 29** | 🤖 | As above | ⏳ |
 | Fri 22 Jan | **Grown-ups video 3** (if videos 1 and 2 land) | 🎼 / 🧑 / 🤖 | Same pattern as video 2 | ⏳ |
 | Sat 23 Jan | **Nugget 27: Build the Scale** (08:00) | 🤖 | Andrew plays game 27 first (A5) | ✅ |
-| Wed 27 Jan (proposed) | **Nugget 28** | 🤖 | Choose the topic from the curriculum map; script, voice, build, game | ⏳ |
+| Wed 27 Jan (proposed) | **Nugget 30** | 🤖 | Choose the topic from the curriculum map; script, voice, build, game | ⏳ |
 | Fri 29 Jan | **Grown-ups video 4** (if they land) | 🎼 / 🧑 / 🤖 | Same pattern | ⏳ |
-| Sat 30 Jan (proposed) | Nugget 29 | 🤖 | As above | ⏳ |
+| Sat 30 Jan (proposed) | Nugget 31 | 🤖 | As above | ⏳ |
 | Sun 31 Jan | **Check One by the end of January:** the January programme ends with it | 🎼 / 🤖 | Muse promotes it on the pages. Claude confirms Check One still matches the current Nuggets | ⏳ |
 | January, twice a week | January programme pages: something to play, something to listen to, a composer of the week (Mozart, Beethoven, Bach, Stravinsky) | 🎼 | Pages and printables only, no extra videos | ⏳ |
 | Fri 5 Feb (proposed) | **Keyboard review video:** "Your first keyboard, without wasting money" | 🎼 / 🧑 / 🤖 | Muse: research global prices (Yamaha PSR, Casio CT-S, Alesis/RockJam). Andrew: records. Claude: edits. Do last | ⏳ |

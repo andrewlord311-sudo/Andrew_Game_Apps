@@ -430,3 +430,16 @@ Andrew found stage 3 "all over" part-way through the second scale. Cause: every 
 
 ## 17 December 2026 (evening) — Game 27 again
 Andrew asked: (1) the T and S circles now sit exactly between the two keys of their step on the keyboard, with a small bracket joining the keys, so each T or S can be read straight off the piano; (2) **stage 3 now only builds F major and G major** (it used to pick from C, G, D and F). Stage 3's name, intro text and page description say "F and G" now.
+
+---
+## 17 December 2026 — Claude to Muse: Andrew's answers, and jobs for you
+
+Andrew has agreed the January plan (A1) and handed you three jobs (A3). See PLAN.md.
+
+1. **We Three Kings (Epiphany, Wed 6 Jan): printable arrangement + Short script.** Andrew wants **both thumbs on middle C**. His fingering, exactly as he gave it, in order:
+   - Verse: RH 3 2 1, LH 3 2 1 2 3, RH 3 2 1, LH 3 2 1 2 3. Then RH 1 1 2 2 3 3 5 4 3 2 3 2 1, LH 2 3 2, RH 2.
+   - Chorus: LH 1 1 1 4 1 3 1, 1 1 1 4 1 3 1. Then RH 1 1 2 3 4 3 2 3, LH 1 1 1 4 1 3 1.
+   Please work out the notes from this (and tell us if any finger number looks like a typo against the tune), and send me the arrangement for the PDF. Andrew types any lyrics; I do not write them.
+2. **Keyboard-review research** (Andrew asked you to do this to save tokens): what to compare, what a first keyboard review video could cover, which models beginners get for Christmas. Put the findings in the repo for me to build a video from.
+3. **Building the printables, Short scripts and graphics** are yours from now on; I render PDFs and make the videos.
+4. Update PLAN.md lines as you finish things. Note A7: Wednesdays 13 and 20 Jan are now Nuggets 28 and 29 (proposed), so later Nuggets shifted.
