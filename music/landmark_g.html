@@ -116,7 +116,7 @@
         let currentStage = 1, score = 0, streak = 0, lives = 3;
         let hintsEnabled = false, controlLock = false, roundTimer = null;
         let round = null;              // the current question
-        let lastKey = null;
+        let lastKey = null, s1n = 0;
 
         // ---- notes -----------------------------------------------------
         // dia = diatonic step number (C4 = 28). Treble stave bottom line is E4, bass stave top line is A3.
@@ -136,6 +136,7 @@
         const yBass = id => B_TOP + (dia('A3') - dia(id)) * STEP;
 
         function line(x1, y, x2, w = 2.5, col = '#334155') { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); }
+        function vline(x, y1, y2, w = 2.5, col = '#334155') { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke(); }
         function drawNote(x, y, col, stemUp) {
             ctx.save(); ctx.translate(x, y); ctx.rotate(-0.25); ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, 11, 7.5, 0, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
             ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.5; ctx.beginPath();
@@ -146,7 +147,7 @@
         function drawStaff(note) {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             for (let i = 0; i < 5; i++) { line(SX, T_TOP + i * GAP, SX + SW); line(SX, B_TOP + i * GAP, SX + SW); }
-            line(SX, T_TOP, SX, B_BOT, 2.5); line(SX + SW, T_TOP, SX + SW, T_BOT, 2.5); line(SX + SW, B_TOP, SX + SW, B_BOT, 2.5);
+            vline(SX, T_TOP, B_BOT, 2.5); vline(SX + SW, T_TOP, T_BOT, 2.5); vline(SX + SW, B_TOP, B_BOT, 2.5);
             ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.fillStyle = '#1e293b';
             ctx.font = `${GAP * 4}px "Noto Music", serif`;
             ctx.fillText('\u{1D11E}', SX + 8, T_TOP + 4 * GAP);
@@ -165,6 +166,13 @@
             }
         }
 
+        // a row of treble notes (stage 1 "find the G"); the one in `lit` is coloured
+        function drawRow(notes, lit, col) {
+            notes.forEach(n => {
+                const y = yTreble(n.id);
+                drawNote(n.x, y, lit === n.id ? col : '#2563eb', y > T_TOP + 2 * GAP);
+            });
+        }
         // ---- the keyboard (C3 to C5: two Gs) --
         const KEYS = [];
         for (let oct = 3; oct <= 4; oct++) WHITES.forEach(n => KEYS.push(n + oct));
@@ -214,11 +222,9 @@
         // Stage 1: the note is written on the stave, tap Middle C on the keys.
         // Stage 2: a note on the stave, is it Middle C? (yes/no)
         // Stage 3: a key is lit on the keyboard, is it Middle C? (yes/no)
-        const MIDDLE_ROUNDS = [{ id: 'G4', clef: 'T' }, { id: 'G3', clef: 'B' }];
-        const OTHER_ROUNDS = [
-            { id: 'F4', clef: 'T' }, { id: 'A4', clef: 'T' }, { id: 'E4', clef: 'T' }, { id: 'B3', clef: 'B' },
-            { id: 'A3', clef: 'B' }, { id: 'F3', clef: 'B' }, { id: 'B4', clef: 'T' }, { id: 'D4', clef: 'T' }
-        ];
+        const MIDDLE_ROUNDS = [{ id: 'G4', clef: 'T' }];   // the G the treble clef curls round (the bass stave is not taught in this game)
+        const OTHER_ROUNDS = ['F4', 'A4', 'E4', 'B4', 'D4', 'C5', 'D5', 'E5', 'F5'].map(id => ({ id, clef: 'T' }));
+        const FIND_POOL = ['D4', 'E4', 'F4', 'A4', 'B4', 'C5', 'D5', 'E5'];   // stage 1 "find the G": notes with no ledger lines
         const OTHER_KEYS = ['F3', 'A3', 'E4', 'A4', 'F4', 'B3', 'D4', 'C4'];
         const G_KEYS = ['G3', 'G4'];
         const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -246,7 +252,7 @@
         function setStage(n) {
             currentStage = n;
             for (let i = 1; i <= 3; i++) $(`btn-stage-${i}`).className = 'py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200 ' + (i === n ? 'bg-teal-400 text-white border-b-2 border-teal-600 shadow' : 'bg-slate-100 text-slate-600 hover:bg-slate-200');
-            kindBag = []; lastKinds = []; bagOther = []; bagMiddle = [];
+            kindBag = []; lastKinds = []; bagOther = []; bagMiddle = []; s1n = 0;
             resetStats(); newRound();
         }
 
@@ -265,9 +271,21 @@
             const btns = $('answer-buttons'); btns.innerHTML = '';
             const fb = $('feedback'); fb.className = 'text-center text-base font-bold min-h-[24px] text-slate-700 mb-2'; fb.innerHTML = '&nbsp;';
             if (currentStage === 1) {
-                drawStaff(null); renderPiano(null, null);
-                $('question-text').innerText = 'Tap the line the clef curls round!';
-                $('mascot-dialog').innerText = 'Look at the treble clef. Its curl goes round one line. Tap that line!';
+                // a mix: the first question teaches the curl, then "find the G among other notes" (which is what stage 2 asks), then the curl again
+                s1n++; const kind = (s1n % 3 === 1) ? 'line' : 'find';
+                if (kind === 'line') {
+                    round = { id: 'G4', clef: 'T', kind };
+                    drawStaff(null); renderPiano(null, null);
+                    $('question-text').innerText = 'Tap the line the clef curls round!';
+                    $('mascot-dialog').innerText = s1n === 1 ? 'Look at the treble clef. Its curl goes round one line. Tap that line!' : 'Which line does the clef curl round? Tap it!';
+                } else {
+                    const others = shuffle(FIND_POOL).slice(0, 2 + (s1n % 2)), ids = shuffle(['G4'].concat(others));
+                    const xs = ids.length === 3 ? [100, 160, 220] : [92, 140, 188, 236];
+                    round = { id: 'G4', clef: 'T', kind, notes: ids.map((id, i) => ({ id, x: xs[i] })) };
+                    drawStaff(null); drawRow(round.notes); renderPiano(null, null);
+                    $('question-text').innerText = 'Which note is G? Tap it!';
+                    $('mascot-dialog').innerText = 'G sits on the line the clef curls round. Which of these notes is on that line?';
+                }
             } else {
                 if (currentStage === 2) { drawStaff(r); renderPiano(null, null); $('question-text').innerText = 'Is this note G?'; $('mascot-dialog').innerText = 'Look at the note. Is it G?'; }
                 else { drawStaff(null); renderPiano(r.id, null); $('question-text').innerText = 'Is this key G?'; $('mascot-dialog').innerText = 'Look at the lit key. Is it G?'; }
@@ -282,7 +300,14 @@
         // Stage 1: tap one of the five lines of the treble stave. The clef curls round line 2 (the G line).
         canvas.addEventListener('pointerdown', ev => {
             if (controlLock || currentStage !== 1) return;
-            const rc = canvas.getBoundingClientRect(), y = (ev.clientY - rc.top) * canvas.height / rc.height;
+            const rc = canvas.getBoundingClientRect(), y = (ev.clientY - rc.top) * canvas.height / rc.height, px = (ev.clientX - rc.left) * canvas.width / rc.width;
+            if (round.kind === 'find') {
+                let hit = null, bd = 1e9; round.notes.forEach(n => { const d = Math.hypot(n.x - px, yTreble(n.id) - y); if (d < bd) { bd = d; hit = n; } });
+                if (!hit || bd > 26) return;
+                if (isG(hit.id)) { drawStaff(null); drawRow(round.notes, hit.id, '#16a34a'); playTone(freqOf('G4'), 'triangle', 0.6); right('Yes! That note sits on the line the clef curls round: G!'); }
+                else { drawStaff(null); drawRow(round.notes, hit.id, '#f87171'); setTimeout(() => { if (!controlLock) { drawStaff(null); drawRow(round.notes); } }, 500); wrong(`That is ${nameOf(hit.id)}. Find the note on the line the clef curls round.`); }
+                return;
+            }
             let best = 0, bd = 1e9; for (let i = 0; i < 5; i++) { const d = Math.abs(y - (T_BOT - i * GAP)); if (d < bd) { bd = d; best = i; } }
             if (bd > GAP * 0.75) return;
             const ly = T_BOT - best * GAP;

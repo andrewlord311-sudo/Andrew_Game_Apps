@@ -115,7 +115,7 @@
         let currentStage = 1, score = 0, streak = 0, lives = 3;
         let hintsEnabled = false, controlLock = false, roundTimer = null;
         let round = null;              // the current question
-        let lastKey = null;
+        let lastKey = null, lastStep = -1;
         let playing = false, playTimers = [];
 
         // ---- the one-bar stave ------------------------------------------
@@ -124,9 +124,14 @@
         const SLOT_X = [128, 174, 220, 266], ONE_X = 190, BAR_END = 296, BEAT_SEC = 0.66;
 
         function line(x1, y, x2, w = 2.5, col = '#334155') { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); }
-        function drawNoteSym(x, col) {
-            ctx.save(); ctx.translate(x, MID); ctx.rotate(-0.25); ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, 11, 7.5, 0, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
-            ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x - 10, MID); ctx.lineTo(x - 10, MID + 40); ctx.stroke();
+        function vline(x, y1, y2, w = 2.5, col = '#334155') { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke(); }
+        // step 0 = the bottom line (E), 4 = the middle line (B), 8 = the top line (F), 9 = the space above it (G)
+        function drawNoteSym(x, col, step = 4) {
+            const y = BOT - step * GAP / 2, down = step >= 4;
+            ctx.save(); ctx.translate(x, y); ctx.rotate(-0.25); ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, 11, 7.5, 0, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.5; ctx.beginPath();
+            if (down) { ctx.moveTo(x - 10, y); ctx.lineTo(x - 10, y + 40); } else { ctx.moveTo(x + 10, y); ctx.lineTo(x + 10, y - 40); }
+            ctx.stroke();
         }
         function drawRestSym(x, col) {
             ctx.fillStyle = col; ctx.font = `${GAP * 4}px "Noto Music", serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
@@ -139,7 +144,8 @@
             if (opts.hi != null && opts.hi >= 0) { ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.roundRect(xs[opts.hi] - 22, TOP - 26, 44, BOT - TOP + 76, 10); ctx.fill(); }
             const x0 = 18, x1 = opts.single ? 316 : BAR_END;
             for (let i = 0; i < 5; i++) line(x0, TOP + i * GAP, x1);
-            line(x0, TOP, x0, BOT); line(x1, TOP, x1, BOT, opts.single ? 2.5 : 4);
+            vline(x0, TOP, BOT, 2.5);
+            if (opts.single) vline(x1, TOP, BOT, 2.5); else { vline(x1 - 8, TOP, BOT, 2.5); vline(x1, TOP, BOT, 6); }   // a final bar line: thin, then thick
             ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.fillStyle = '#1e293b';
             if (!opts.single) {
                 ctx.font = `${GAP * 4}px "Noto Music", serif`; ctx.fillText('\u{1D11E}', x0 + 6, BOT);
@@ -148,7 +154,7 @@
             }
             syms.forEach((s, i) => {
                 const x = xs[i]; const lit = opts.hi === i;
-                if (s === 'N') drawNoteSym(x, lit ? '#0d9488' : '#2563eb'); else drawRestSym(x, lit ? '#be185d' : '#7c3aed');
+                if (s === 'N') drawNoteSym(x, lit ? '#0d9488' : '#2563eb', opts.steps ? opts.steps[i] : 4); else drawRestSym(x, lit ? '#be185d' : '#7c3aed');
                 if (opts.numbers) { ctx.fillStyle = lit ? '#b45309' : '#475569'; ctx.font = 'bold 22px Fredoka One, Quicksand, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), x, BOT + 46); }
                 if (hintsEnabled) {
                     ctx.textAlign = 'center'; ctx.font = 'bold 14px Quicksand, sans-serif';
@@ -228,8 +234,10 @@
             const fb = $('feedback'); fb.className = 'text-center text-base font-bold min-h-[24px] text-slate-700 mb-2'; fb.innerHTML = '&nbsp;';
             if (currentStage === 1) {
                 const isRest = nextKind();
-                round = { syms: [isRest ? 'R' : 'N'], isRest };
-                lastKey = null; drawBar(round.syms, { single: true });
+                let st; do { st = Math.floor(Math.random() * 10); } while (st === lastStep);   // any line or space, never the same twice running
+                lastStep = st;
+                round = { syms: [isRest ? 'R' : 'N'], isRest, steps: [st] };
+                lastKey = null; drawBar(round.syms, { single: true, steps: round.steps });
                 $('question-text').innerText = 'Is it a Sound or a Shh?';
                 $('mascot-dialog').innerText = 'A note makes a sound. A rest is a Shh. Which one is this?';
                 mkBtn('🔊 Sound', BLUE, 'w-28 text-xl', () => answerSound(false));
@@ -335,7 +343,7 @@
         function resetGame() { score = 0; $('score').innerText = score; setStage(1); }
         function toggleHints() {
             hintsEnabled = !hintsEnabled; $('hint-btn-text').innerText = hintsEnabled ? 'Turn Hints Off' : 'Turn Hints On';
-            if (round && !playing) drawBar(round.syms, currentStage === 1 ? { single: true } : currentStage === 2 ? { numbers: true } : {});
+            if (round && !playing) drawBar(round.syms, currentStage === 1 ? { single: true, steps: round.steps } : currentStage === 2 ? { numbers: true } : {});
         }
 
         const VIDEO_URL = '';

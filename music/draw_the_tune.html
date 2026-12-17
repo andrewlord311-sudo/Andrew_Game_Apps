@@ -36,7 +36,7 @@
         .coach { display: flex; align-items: center; gap: .75rem; background: #f0fdfa; padding: .5rem; border-radius: 1rem; border: 1px solid #ccfbf1; margin-bottom: .5rem; }
         .coach p { margin: 0; background: #fff; border: 1px solid #ccfbf1; padding: .5rem; border-radius: .75rem; color: #334155; font-weight: 700; font-size: .9rem; line-height: 1.25; width: 100%; }
         #stage-wrap { position: relative; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 1rem; margin-bottom: .5rem; }
-        #stave { width: 100%; height: auto; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+        #stave { width: min(100%, calc(42vh * 360 / 322)); height: auto; display: block; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; }
         #confetti-holder { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 1rem; }
         #question-text { text-align: center; font-size: 1.1rem; font-weight: 900; color: #1e293b; margin-bottom: .25rem; }
         #feedback { text-align: center; font-weight: 700; min-height: 24px; color: #334155; margin-bottom: .5rem; }
@@ -55,6 +55,19 @@
         #overlay h3 { font-family: 'Fredoka One', cursive; font-size: 1.9rem; color: #0d9488; margin: .4rem 0; }
         #overlay p { color: #475569; font-weight: 700; margin: 0 0 1rem; }
         #overlay-btn { background: #facc15; color: #1e293b; font-weight: 900; padding: .7rem 2rem; border-radius: 999px; border: 0; border-bottom: 4px solid #ca8a04; font-size: 1.1rem; cursor: pointer; }
+        @media (max-height: 900px) {
+            body { padding-top: .25rem; padding-bottom: .25rem; }
+            #game-card { padding: .6rem .8rem; }
+            .kids-title { font-size: 1.35rem !important; margin-bottom: .1rem !important; }
+            #game-card > p { display: none; }
+            .chips { margin-bottom: .3rem; } .chip { padding: .15rem .6rem; font-size: .78rem; }
+            .stages { padding: .3rem; margin-bottom: .3rem; } .stages button { padding: .3rem .2rem; }
+            .coach { padding: .3rem; margin-bottom: .3rem; gap: .5rem; } .coach p { padding: .3rem .5rem; font-size: .82rem; }
+            #mascot-avatar { display: none; }
+            #stage-wrap { margin-bottom: .25rem; }
+            #question-text { font-size: 1rem; margin-bottom: 0; } #feedback { min-height: 20px; margin-bottom: .25rem; font-size: .9rem; }
+            .row { margin-bottom: .25rem; } .shape-btn { padding: .35rem .2rem; } .shape-btn .ar { font-size: 1.15rem; } .act { padding: .4rem .9rem; }
+        }
         .foot { display: flex; justify-content: space-between; font-size: .75rem; }
         .foot button { background: #ede9fe; color: #6d28d9; border: 0; border-bottom: 2px solid #c4b5fd; font-weight: 700; padding: .5rem 1rem; border-radius: .75rem; cursor: pointer; }
         .foot button.r { background: #ffe4e6; color: #be123c; border-bottom-color: #fda4af; }
@@ -306,16 +319,31 @@
             area.addEventListener('pointerup', end); area.addEventListener('pointercancel', end);
         }
         function clearDrawing() { if (lock) return; gDraw.innerHTML = ''; round.strokes = []; const c = $('chk'); if (c) c.disabled = true; feed(''); if (!$('drawhint')) mk('text', { x: 180, y: 96, 'text-anchor': 'middle', 'font-size': 18, fill: '#94a3b8', 'font-weight': 700, id: 'drawhint', 'pointer-events': 'none' }, gHit).textContent = '✏️ draw the shape here'; }
+        // Stage 2 judges the DRAWING only by what a child can see: does it go up, down, stay level, or go up and down?
+        // It reads the line left to right, ignores wobbles and small hand shakes, and does not care how neat it is.
+        function judge2(all) {
+            const pt = all.slice().sort((a, b) => a[0] - b[0]);                   // left to right, whichever way it was drawn
+            const raw = pt.map(p => -p[1]);                                        // heights: bigger = higher up the screen
+            const y = raw.map((_, i) => { const a = raw.slice(Math.max(0, i - 4), i + 5); return a.reduce((s, v) => s + v, 0) / a.length; });
+            const third = Math.max(1, Math.floor(y.length / 3)), avg = a => a.reduce((s, v) => s + v, 0) / a.length;
+            const net = avg(y.slice(-third)) - avg(y.slice(0, third));             // right end minus left end
+            const span = Math.max(...y) - Math.min(...y);
+            let turns = 0, dir = 0, ref = y[0];                                    // direction changes of at least a step and a bit
+            for (const v of y) { if (dir >= 0 && v < ref - 16) { if (dir === 1) turns++; dir = -1; ref = v; } else if (dir <= 0 && v > ref + 16) { if (dir === -1) turns++; dir = 1; ref = v; } else if ((dir === 1 && v > ref) || (dir === -1 && v < ref) || dir === 0) { ref = dir === 0 ? ref : v; } }
+            if (span < 26) return { got: 'same', net, turns, span };
+            if (turns >= 1 && Math.abs(net) < span * 0.6) return { got: 'wavy', net, turns, span };   // went up and back down (or the reverse)
+            return { got: net > 0 ? 'up' : 'down', net, turns, span };
+        }
         function check2() {
             if (lock || !round.strokes.length) return;
-            const all = round.strokes.flat(); let xs = all.map(p => p[0]), w = Math.max(...xs) - Math.min(...xs);
+            const all = round.strokes.flat(), xs = all.map(p => p[0]), w = Math.max(...xs) - Math.min(...xs);
             if (all.length < 6 || w < 90) { feed('Draw a longer line, from the left to the right. ✏️', '#be123c'); return; }
-            // five buckets along the line (in the order it was drawn); heights go up the screen
-            const h = []; for (let b = 0; b < 5; b++) { const a = all.slice(Math.floor(b * all.length / 5), Math.max(Math.floor(b * all.length / 5) + 1, Math.floor((b + 1) * all.length / 5))); h.push(-a.reduce((s, p) => s + p[1], 0) / a.length); }
-            const got = classify(h, 14);
+            const r = judge2(all); let got = r.got;
+            const wantUpDown = round.shape === 'up' || round.shape === 'down';
+            if (wantUpDown && Math.abs(r.net) >= 24) got = r.net > 0 ? 'up' : 'down';   // a wobbly line that still ends higher or lower is fine
             if (got === round.shape) { lock = true; good($('chk'), `Yes! You drew a ${SHAPES[got].label} shape. ${SHAPES[got].arrow}`);
                 shapeLine(round.tune, SHAPES[round.shape].color, 99, gSky); gNotes.innerHTML = ''; round.tune.forEach((d, i) => head(xOf(i, round.tune.length), d, SHAPES[round.shape].color)); setTimeout(next, 2400); }
-            else { bad(); feed(got ? `That is a ${SHAPES[got].label} shape. Listen again! 👂` : 'Hmm, that shape is a bit mixed up. Listen again! 👂', '#be123c'); say('Listen to the notes. Do they go up, down, stay level, or wiggle?'); clearDrawing(); playTune(false); }
+            else { bad(); clearDrawing(); feed(`That is a ${SHAPES[got].label} shape. Listen again! 👂`, '#be123c'); say('Listen to the notes. Do they go up, down, stay level, or wiggle?'); playTune(false); }
         }
 
         // ---------- stage 3: make it ----------

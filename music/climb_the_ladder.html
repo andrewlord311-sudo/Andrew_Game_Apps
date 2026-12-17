@@ -136,6 +136,7 @@
         const yBass = id => B_TOP + (dia('A3') - dia(id)) * STEP;
 
         function line(x1, y, x2, w = 2.5, col = '#334155') { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); }
+        function vline(x, y1, y2, w = 2.5, col = '#334155') { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke(); }
         function drawNote(x, y, col, stemUp) {
             ctx.save(); ctx.translate(x, y); ctx.rotate(-0.25); ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, 11, 7.5, 0, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
             ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.5; ctx.beginPath();
@@ -146,7 +147,7 @@
         function drawStaff(note) {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             for (let i = 0; i < 5; i++) { line(SX, T_TOP + i * GAP, SX + SW); line(SX, B_TOP + i * GAP, SX + SW); }
-            line(SX, T_TOP, SX, B_BOT, 2.5); line(SX + SW, T_TOP, SX + SW, T_BOT, 2.5); line(SX + SW, B_TOP, SX + SW, B_BOT, 2.5);
+            vline(SX, T_TOP, B_BOT, 2.5); vline(SX + SW, T_TOP, T_BOT, 2.5); vline(SX + SW, B_TOP, B_BOT, 2.5);
             ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.fillStyle = '#1e293b';
             ctx.font = `${GAP * 4}px "Noto Music", serif`;
             ctx.fillText('\u{1D11E}', SX + 8, T_TOP + 4 * GAP);
@@ -216,22 +217,23 @@
 
         // ---- the questions ---------------------------------------------
         // Stage 1: tap every C on the keyboard (the keyboard changes each round).
-        // Stage 2: a note on the stave: is it C? (yes/no). The Cs run from C2 (two extra lines under the bass stave) to C6 (two above the treble).
+        // Stage 2: a note on the stave: is it C? (yes/no). Only the three Cs the children have met: Middle C and the C either side.
+        // Every keyboard shown keeps the pair of black keys after each C in view (C always has D and E to its right), so there is always a landmark.
         // Stage 3: a keyboard from some note to some note: how many Cs can you see?
-        const C_ROUNDS = [{ id: 'C4', clef: 'T' }, { id: 'C5', clef: 'T' }, { id: 'C3', clef: 'B' }, { id: 'C6', clef: 'T' }, { id: 'C2', clef: 'B' }];
+        const C_ROUNDS = [{ id: 'C4', clef: 'T' }, { id: 'C5', clef: 'T' }, { id: 'C3', clef: 'B' }];
         const OTHER_ROUNDS = [
-            { id: 'B4', clef: 'T' }, { id: 'D5', clef: 'T' }, { id: 'D4', clef: 'T' }, { id: 'E4', clef: 'T' }, { id: 'A5', clef: 'T' },
-            { id: 'G4', clef: 'T' }, { id: 'D3', clef: 'B' }, { id: 'B2', clef: 'B' }, { id: 'E3', clef: 'B' }, { id: 'F2', clef: 'B' }
+            { id: 'B4', clef: 'T' }, { id: 'D5', clef: 'T' }, { id: 'D4', clef: 'T' }, { id: 'E4', clef: 'T' }, { id: 'G4', clef: 'T' },
+            { id: 'F4', clef: 'T' }, { id: 'A4', clef: 'T' }, { id: 'E5', clef: 'T' },
+            { id: 'D3', clef: 'B' }, { id: 'B2', clef: 'B' }, { id: 'E3', clef: 'B' }, { id: 'F3', clef: 'B' }, { id: 'A3', clef: 'B' }
         ];
         const C_WHERE = {
             C4: 'Middle C sits on its own little line between the two staves.',
             C5: 'On the treble stave it is the third space up.',
-            C3: 'On the bass stave it is the second space up.',
-            C6: 'It sits on two little extra lines above the treble stave.',
-            C2: 'It sits on two little extra lines below the bass stave.'
+            C3: 'On the bass stave it is the second space up.'
         };
-        const RANGES_TAP = [['C3', 'C5'], ['D3', 'D5'], ['E3', 'E5'], ['A3', 'C5'], ['C4', 'C5'], ['F3', 'B4'], ['C3', 'B4'], ['G3', 'E5']];
-        const RANGES_COUNT = [['C3', 'C4'], ['C3', 'C5'], ['D3', 'B4'], ['E3', 'G5'], ['A2', 'E5'], ['C2', 'B4'], ['C2', 'C5'], ['G2', 'D5'], ['D2', 'B4'], ['F3', 'A4']];
+        // keyboards: every C shown has D and E after it, so its pair of black keys is always in view; only C3, C4 and C5 appear
+        const RANGES_TAP = [['F3', 'E4'], ['A3', 'F4'], ['C3', 'E4'], ['D3', 'E5'], ['C3', 'E5'], ['C4', 'E5'], ['G3', 'G5'], ['B3', 'F5'], ['E3', 'F4'], ['A2', 'E4']];
+        const RANGES_COUNT = [['F3', 'E4'], ['C3', 'E4'], ['A3', 'F4'], ['C3', 'E5'], ['D3', 'E5'], ['E3', 'G5'], ['C4', 'E5'], ['A2', 'E4'], ['G3', 'F5'], ['B3', 'E5']];
         const shuffle = arr => { const x = arr.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
         // Yes/No stage: a shuffled bag so every 8 rounds hold exactly 4 Cs and 4 other notes, never more than 2 of a kind in a row,
         // and the notes cycle through every different note before any repeats.
@@ -284,7 +286,7 @@
                 round = { keys, answer: keys.filter(isC).length };
                 drawStaff(null); view = { keys, tap: false }; renderPiano();
                 $('question-text').innerText = 'How many Cs can you see?'; $('mascot-dialog').innerText = 'Look for the white key just left of each pair of black keys. How many Cs?';
-                [1, 2, 3, 4].forEach(n => {
+                [1, 2, 3].forEach(n => {
                     const b = document.createElement('button'); b.innerText = n;
                     b.className = 'bg-gradient-to-b from-teal-400 to-teal-500 border-teal-700 text-white font-black text-2xl w-16 h-14 rounded-2xl border-b-4 active:translate-y-0.5 active:border-b-2 transition-all shadow-md';
                     b.onclick = () => answerCount(n); btns.appendChild(b);

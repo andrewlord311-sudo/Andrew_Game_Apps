@@ -38,7 +38,7 @@
     st.id = "layout-lanes";
     st.textContent = `
       /* tablets and small laptops: keep a bottom lane clear for the animal and the stars */
-      @media (max-width: 1100px) and (min-width: 701px) { body { padding-bottom: calc(clamp(96px, 20vw, 240px) + 40px) !important; } }
+      @media (max-width: 999px) and (min-width: 701px) { body { padding-bottom: calc(clamp(96px, 20vw, 240px) + 40px) !important; } }
       /* laptops: a lane down the right edge holds the animal with the stars just above it, so a wide game card
          (e.g. Alphabet Elevator's side-by-side layout) never slides underneath either of them */
       @media (min-width: 1101px) and (max-width: 1700px) {

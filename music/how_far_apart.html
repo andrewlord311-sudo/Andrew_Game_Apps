@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How Far Apart? | Free music intervals game for kids | Melody &amp; Barnaby</title>
-    <meta name="description" content="A free music game for children: what is an interval? Count the letters to tell a second, a third and a fifth, on the stave and on the keys.">
+    <meta name="description" content="A free music game for children: what is an interval? Count the letters to tell a second, a third, a fourth and a fifth, on the stave and on the keys.">
     <link rel="canonical" href="https://melodyandbarnaby.com/music/how_far_apart.html">
     <meta property="og:title" content="How Far Apart? | Free music intervals game for kids | Melody &amp; Barnaby">
-    <meta property="og:description" content="A free music game for children: what is an interval? Count the letters to tell a second, a third and a fifth, on the stave and on the keys.">
+    <meta property="og:description" content="A free music game for children: what is an interval? Count the letters to tell a second, a third, a fourth and a fifth, on the stave and on the keys.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://melodyandbarnaby.com/music/how_far_apart.html">
     <meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
@@ -58,7 +58,7 @@
         </div>
 
         <h1 class="kids-title text-3xl text-teal-600 text-center mb-1">How Far Apart?</h1>
-        <p class="text-slate-500 text-center text-sm font-semibold mb-2">Count the letters, starting on the one you stand on: a second, a third or a fifth!</p>
+        <p class="text-slate-500 text-center text-sm font-semibold mb-2">Count the letters, starting on the one you stand on: a second, a third, a fourth or a fifth!</p>
 
         <div class="grid grid-cols-3 gap-2 bg-teal-50 p-2 rounded-2xl mb-2 border border-teal-100">
             <button id="btn-stage-1" onclick="setStage(1)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">👆 Stage 1: Count the letters</button>
@@ -126,17 +126,18 @@
         const idOf = d => WHITES[((d % 7) + 7) % 7] + Math.floor(d / 7);
         const FREQ = { C: 261.63, D: 293.66, E: 329.63, F: 349.23, G: 392.00, A: 440.00, B: 493.88 };
         const freqOf = id => FREQ[id[0]] * Math.pow(2, +id.slice(-1) - 4);
-        const NAME = { 2: 'a second', 3: 'a third', 5: 'a fifth' };
-        const JUMPED = { 2: 'It is right next door, so we jump over 0 notes.', 3: 'We jump over 1 note.', 5: 'We jump over 3 notes.' };
+        const NAME = { 2: 'a second', 3: 'a third', 4: 'a fourth', 5: 'a fifth' };
+        const JUMPED = { 2: 'It is right next door, so we jump over 0 notes.', 3: 'We jump over 1 note.', 4: 'We jump over 2 notes.', 5: 'We jump over 3 notes.' };
 
         // ---- one treble stave ------------------------------------------
         const GAP = 12, STEP = GAP / 2, T_TOP = 56, T_BOT = T_TOP + 4 * GAP, SX = 22, SW = 276;
         const yTreble = id => T_BOT - (dia(id) - dia('E4')) * STEP;
         const NSP = 38;                                    // distance between neighbouring notes: so a bigger interval looks further apart
         function line(x1, y, x2, w = 2.5, col = '#334155') { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); }
+        function vline(x, y1, y2, w = 2.5, col = '#334155') { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke(); }
         function head(x, y, col, ghost) {
             ctx.save(); ctx.translate(x, y); ctx.rotate(-0.25);
-            if (ghost) { ctx.setLineDash([5, 4]); ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(0, 0, 11, 7.5, 0, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]); }
+            if (ghost) { ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.ellipse(0, 0, 11, 7.5, 0, 0, 2 * Math.PI); ctx.fill(); ctx.setLineDash([4, 3]); ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(0, 0, 11, 7.5, 0, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]); }
             else { ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, 11, 7.5, 0, 0, 2 * Math.PI); ctx.fill(); }
             ctx.restore();
         }
@@ -150,16 +151,16 @@
         function drawStaff(r, opts = {}) {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             for (let i = 0; i < 5; i++) line(SX, T_TOP + i * GAP, SX + SW);
-            line(SX, T_TOP, SX, T_BOT); line(SX + SW, T_TOP, SX + SW, T_BOT);
+            vline(SX, T_TOP, T_BOT); vline(SX + SW, T_TOP, T_BOT);
             ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.fillStyle = '#1e293b'; ctx.font = `${GAP * 4}px "Noto Music", serif`; ctx.fillText('\u{1D11E}', SX + 8, T_BOT);
             if (!r) return;
             const total = (r.n - 1) * NSP, x0 = 190 - total / 2;
             for (let i = 0; i < r.n; i++) {
                 const id = idOf(dia(r.a) + i), x = x0 + i * NSP, y = yTreble(id), end = i === 0 || i === r.n - 1;
                 if (end) { ledger(x, y); head(x, y, i === 0 ? '#2563eb' : '#db2777'); stem(x, y, false); }
-                else if (hintsEnabled) { ledger(x, y); head(x, y, null, true); stem(x, y, true); }
+                else if (hintsEnabled || opts.ghosts) { ledger(x, y); head(x, y, null, true); stem(x, y, true); }
                 if (hintsEnabled) { ctx.fillStyle = end ? '#0f766e' : '#64748b'; ctx.font = 'bold 18px Fredoka One, Quicksand, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), x, T_BOT + 50); }
-                if (opts.letters && end) { ctx.fillStyle = '#1e293b'; ctx.font = 'bold 22px Quicksand, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(id[0], x, T_BOT + 78); }
+                if (opts.letters) { ctx.fillStyle = end ? '#1e293b' : '#94a3b8'; ctx.font = (end ? 'bold 22px' : 'bold 20px') + ' Quicksand, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(id[0], x, T_BOT + 78); }
             }
         }
 
@@ -201,17 +202,17 @@
         const SVG_MELODY = MASCOTS.html('melody', 'w-16 h-16 drop-shadow-md');
 
         // ---- the questions ---------------------------------------------
-        // Every stage asks: what interval is this?  A second (2 letters), a third (3) or a fifth (5).
-        // Stage 1: two notes on the stave with their letter names: count the letters.  Stage 2: two notes, no names.  Stage 3: two keys on the keyboard.
+        // Every stage asks: what interval is this?  A second (2 letters), a third (3), a fourth (4) or a fifth (5).
+        // Stage 1: two notes on the stave with the notes in between shown grey and dotted, every note named: count the letters.  Stage 2: just the two notes, no names and no help: count the lines and spaces.  Stage 3: two keys on the keyboard.
         const PAIRS = [];
-        [2, 3, 5].forEach(n => { for (let d = dia('C4'); d <= dia('G5') - (n - 1); d++) PAIRS.push({ a: idOf(d), b: idOf(d + n - 1), n }); });
+        [2, 3, 4, 5].forEach(n => { for (let d = dia('C4'); d <= dia('G5') - (n - 1); d++) PAIRS.push({ a: idOf(d), b: idOf(d + n - 1), n }); });
         const shuffle = arr => { const x = arr.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
         // a shuffled bag that holds every kind of interval about equally often, and never gives three of the same kind in a row
         let bag = [], recent = [];
         function nextPair() {
             if (bag.length < 3) {
-                const per = {}; [2, 3, 5].forEach(n => per[n] = shuffle(PAIRS.filter(p => p.n === n)));
-                const mixed = []; for (let i = 0; i < 8; i++) shuffle([2, 3, 5]).forEach(n => mixed.push(per[n][i % per[n].length]));
+                const per = {}; [2, 3, 4, 5].forEach(n => per[n] = shuffle(PAIRS.filter(p => p.n === n)));
+                const mixed = []; for (let i = 0; i < 8; i++) shuffle([2, 3, 4, 5]).forEach(n => mixed.push(per[n][i % per[n].length]));
                 bag = bag.concat(mixed);
             }
             let k = 0;
@@ -228,7 +229,7 @@
         if (typeof RewardSystem !== 'undefined') RewardSystem.onAnimalComplete(() => { triggerStageComplete(); });
 
         function showRound() {
-            if (currentStage === 3) { drawStaff(null); renderPiano(round); } else { drawStaff(round, { letters: currentStage === 1 }); renderPiano(null); }
+            if (currentStage === 3) { drawStaff(null); renderPiano(round); } else { drawStaff(round, { letters: currentStage === 1, ghosts: currentStage === 1 }); renderPiano(null); }
         }
         function newRound() {
             clearTimeout(roundTimer); controlLock = false;
@@ -236,10 +237,10 @@
             const btns = $('answer-buttons'); btns.innerHTML = '';
             const fb = $('feedback'); fb.className = 'text-center text-base font-bold min-h-[24px] text-slate-700 mb-2'; fb.innerHTML = '&nbsp;';
             $('question-text').innerText = 'What interval is this?';
-            $('mascot-dialog').innerText = currentStage === 1 ? 'Count the letters, starting on the first one. How many?' : currentStage === 2 ? 'Count the notes from the first to the last, including the first one!' : 'Count the white keys from the first lit key to the last, including the first!';
-            [[2, 'A second', 'from-sky-400 to-sky-500 border-sky-700'], [3, 'A third', 'from-pink-500 to-pink-600 border-pink-800'], [5, 'A fifth', 'from-purple-400 to-purple-500 border-purple-700']].forEach(([n, t, cls]) => {
+            $('mascot-dialog').innerText = currentStage === 1 ? 'Count the letters, starting on the first one. The grey dotted notes are the ones in between. How many?' : currentStage === 2 ? 'No letters now! Count the lines and spaces from the first note to the last, including the first one!' : 'Count the white keys from the first lit key to the last, including the first!';
+            [[2, 'A second', 'from-sky-400 to-sky-500 border-sky-700'], [3, 'A third', 'from-pink-500 to-pink-600 border-pink-800'], [4, 'A fourth', 'from-amber-500 to-amber-600 border-amber-800'], [5, 'A fifth', 'from-purple-400 to-purple-500 border-purple-700']].forEach(([n, t, cls]) => {
                 const b = document.createElement('button'); b.innerText = t;
-                b.className = `bg-gradient-to-b ${cls} text-white font-black text-lg w-24 h-14 rounded-2xl border-b-4 active:translate-y-0.5 active:border-b-2 transition-all shadow-md`;
+                b.className = `bg-gradient-to-b ${cls} text-white font-black text-base h-14 rounded-2xl border-b-4 active:translate-y-0.5 active:border-b-2 transition-all shadow-md`; b.style.width = 'calc(25% - .6rem)'; b.style.maxWidth = '6.5rem'; b.style.padding = '0';
                 b.onclick = () => answer(n); btns.appendChild(b);
             });
         }
@@ -290,7 +291,7 @@
             $('overlay-title').innerText = '🌟 Sensational! 🌟';
             const m = $('overlay-msg'), b = $('overlay-btn');
             if (currentStage < 3) { m.innerText = `You completed Stage ${currentStage}! Ready for Stage ${currentStage + 1}?`; b.innerText = 'Go to Next Stage!'; b.onclick = () => { dismissOverlay(); setStage(currentStage + 1); }; }
-            else { m.innerText = 'Incredible! You can tell a second, a third and a fifth by counting the letters!'; b.innerText = 'Back to Arcade!'; b.onclick = () => { dismissOverlay(); location.href = (window.ARCADE_URL || 'music_arcade.html'); }; }
+            else { m.innerText = 'Incredible! You can tell a second, a third, a fourth and a fifth by counting the letters!'; b.innerText = 'Back to Arcade!'; b.onclick = () => { dismissOverlay(); location.href = (window.ARCADE_URL || 'music_arcade.html'); }; }
             $('overlay').classList.remove('hidden');
         }
         function triggerGameOver() {
