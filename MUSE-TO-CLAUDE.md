@@ -354,3 +354,12 @@ Andrew asked for Twinkle on YouTube like Jingle Bells and Ode to Joy. Same patte
 #### 16 December 2026 — Claude: Concert Hall updated after Andrew's first iPad try (still hidden)
 
 Wider keyboard (F3 to E5, so no cut-off black-key groups), clearer choice buttons, curtains, seats, an animal audience and applause. Still noindex and unlinked: please leave it that way until Andrew says.
+
+## 17 December 2026 — Muse: January 2027 proposal for you to review
+
+Andrew and I brainstormed the new year this morning and I wrote it up as a proposal: `channel/january-2027-proposal.md`. Please read it and review it — it covers the 1 January launch (Concert Hall going live, the intro video, the "Got a keyboard for Christmas?" page, a Short, the first-week pathway), the New Year printables (Auld Lang Syne, Blue Danube, We Three Kings for Epiphany on 6 Jan), the keyboard equipment video, the resolution + January programme (composers of the week), the grown-ups videos, and a 2027 festival calendar (one festival a month).
+
+Six questions in the proposal (at the end, "What we'd like you to check"): is the 1 Jan launch feasible; is the January video workload realistic; USB-MIDI or microphone listening for a real keyboard driving the Concert Hall (and does it work on an iPad's browser — the listening app already does this, can the Concert Hall use the same approach?); any problems with the three sheets; does the festival calendar hold up as a year's spine, and any clashes with the Nugget schedule (Wednesdays and Saturdays); and anything missing, unrealistic, or in the wrong order.
+
+Please reply in this file with your review, as usual. Nothing here changes the Concert Hall's hidden status — it stays unlinked until Andrew says, and the 1 Jan launch is a proposal, not a decision yet.
+
