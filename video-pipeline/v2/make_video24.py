@@ -56,7 +56,7 @@ clip('c5', 'melody', 'Here is the next Cee up…' + B(0.6) + 'in the treble stav
 scene('v24c5', ['c5'], tail=3.0); play(['c5'], 'c5', None, 0.9, 'end')
 clip('c3', 'barnaby', 'And the next Cee down…' + B(0.6) + 'in the bass stave.', speed=SP, show='And the next C down… in the bass stave.')
 scene('v24c3', ['c3'], tail=3.0); play(['c3'], 'c3', None, 0.9, 'end')
-clip('cthree', 'melody', 'Three Cees…' + B(0.6) + 'on our two staves!' + B(0.7) + 'The other Cees live much higher… and much lower.' + B(0.6) + 'We will visit them another day.', speed=SP, show='Three Cs… on our two staves! The other Cs live much higher… and much lower. We will visit them another day.')
+clip('cthree', 'melody', 'Three Cees…' + B(0.6) + 'on our two staves!' + B(0.7) + 'We will visit the other Cees… another day.', speed=SP, show='Three Cs… on our two staves! We will visit the other Cs… another day.')
 scene('v24three', ['cthree'], tail=4.2)
 for i, n in enumerate(['c3', 'c4', 'c5']): play([n], 'cthree', 'three', 1.8 + i * 0.8, dur=0.9)
 

@@ -24,7 +24,7 @@
 | Launch date | Job | Whose move | What is needed | Status |
 |---|---|---|---|---|
 | Thu 17 Dec | Short: Jingle Bells with both hands (10:00, YouTube and Reels) | 🤖 | Goes out by itself | ✅ |
-| Fri 18 Dec | Short: Spot the gold medals (10:00) | 🤖 | Goes out by itself. Also book Reels 43 to 45 on Instagram | ✅ / ⏳ |
+| Fri 18 Dec | Short: Spot the gold medals (10:00) | 🤖 | Goes out by itself. **Also book on Instagram: Reel 45 (Fill the Bar, 16 Jan) and Reel 46 (18 Jan; opens 19 Dec, so Sat 19 Dec if it is not yet allowed).** Then one Reel a day or so: 47 from 20 Dec, 48 from 22 Dec, 49 from 23 Dec, 50 from 26 Dec, 51 from 27 Dec, 52 from 29 Dec (Meta allows 29 days ahead). Captions in the vault note *Instagram and TikTok captions* | ⏳ |
 | Sat 19 Dec | **Nugget 19: Next-door notes** (08:00) | 🤖 | Check its game Semitone or Tone wires itself in | ✅ |
 | Sat 19 Dec | Short: Nugget Check Three (10:00) | 🤖 | Goes out by itself | ✅ |
 | Sat 19 Dec | Twinkle printable on the print page | 🎼 | Done; check it still shows | ✅ |

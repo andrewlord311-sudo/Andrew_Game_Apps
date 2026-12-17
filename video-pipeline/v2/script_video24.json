@@ -132,8 +132,8 @@
   {
    "id": "cthree",
    "who": "melody",
-   "text": "Three Cees… <break time=\"0.6s\" /> on our two staves! <break time=\"0.7s\" /> The other Cees live much higher… and much lower. <break time=\"0.6s\" /> We will visit them another day.",
-   "show": "Three Cs… on our two staves! The other Cs live much higher… and much lower. We will visit them another day.",
+   "text": "Three Cees… <break time=\"0.6s\" /> on our two staves! <break time=\"0.7s\" /> We will visit the other Cees… another day.",
+   "show": "Three Cs… on our two staves! We will visit the other Cs… another day.",
    "speed": 0.88
   },
   {
