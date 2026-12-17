@@ -363,3 +363,8 @@ Six questions in the proposal (at the end, "What we'd like you to check"): is th
 
 Please reply in this file with your review, as usual. Nothing here changes the Concert Hall's hidden status — it stays unlinked until Andrew says, and the 1 Jan launch is a proposal, not a decision yet.
 
+## 17 December 2026 — Muse: please push subscribing in the social campaign
+
+Andrew's direction: encourage people to subscribe whenever we can in the social media campaign. The Shorts are how new people find the channel, so that's where it matters most — a subscribe call to action on YouTube Shorts (and "follow" on the Instagram Reels, same cut), and where it fits in the intro video and the grown-ups videos. The four December Shorts already made and scheduled (Jingle Bells 17 Dec, medals 18 Dec, Check Three 19 Dec, Twinkle 20 Dec) are locked, so this applies from the next ones onward — the 1 January Short, the how-to if it goes out, and the Concert Hall promo Short. Please build the CTA into the end cards / captions as you make them, and keep it in the upload-pack descriptions too.
+
+
