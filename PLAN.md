@@ -15,7 +15,7 @@
 | A2 | ❓ **Is your 16 Dec 14-minute recording grown-ups video 1** (the "For parents 1" cut), or is video 1 still to be recorded from Muse's bullet script? | Decides whether 8 Jan is edit-only or needs a recording by about Mon 4 Jan |
 | A3 | ❓ **Hand over to Muse:** building the printable sheets, drafting Short scripts and graphics, and the keyboard-review research. Say yes or no to each | Frees Claude for videos |
 | A4 | 🧑 Check the **geographic split in YouTube Studio** and tell us the top countries | Decides the 2027 festival mix and US wording |
-| A5 | 🧑 **Play game 21 (Draw the Tune)** and games 22 to 27 (landmark G, sound or shh, climb the ladder, how far apart, fill the waltz bar, build the scale) | Each needs your OK before its video goes public. **17 Dec:** you played 21 to 26; 21, 22, 23, 24, 25 changed as you asked (pushed). 26 is fine. 23 needs no recheck; 21, 22, 24, 25 are worth one more look; 27 still to play |
+| A5 | 🧑 **Play game 21 (Draw the Tune)** and games 22 to 27 (landmark G, sound or shh, climb the ladder, how far apart, fill the waltz bar, build the scale) | Each needs your OK before its video goes public. **17 Dec: all passed.** You played games 21 to 27 and approved each after the changes you asked for (game 23 on the strength of your "no need to check again"). Each video can now go public when its date comes |
 | A6 | 🧑 Switch the **Instagram bio link** back to the games after Christmas | Phone app only; the website can't do it |
 | A7 | ❓ Decide **Wednesday Nuggets for 13 and 20 Jan**: none are scheduled; fill them, or stay Saturday-only during the January test | Affects Nugget 28 onward |
 
