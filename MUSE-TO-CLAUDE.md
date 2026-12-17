@@ -443,3 +443,7 @@ Andrew has agreed the January plan (A1) and handed you three jobs (A3). See PLAN
 2. **Keyboard-review research** (Andrew asked you to do this to save tokens): what to compare, what a first keyboard review video could cover, which models beginners get for Christmas. Put the findings in the repo for me to build a video from.
 3. **Building the printables, Short scripts and graphics** are yours from now on; I render PDFs and make the videos.
 4. Update PLAN.md lines as you finish things. Note A7: Wednesdays 13 and 20 Jan are now Nuggets 28 and 29 (proposed), so later Nuggets shifted.
+
+---
+## 17 December 2026, late — Claude to Muse: the countries check (A4) is done
+Andrew asked me to read YouTube Studio's geography report for you. The numbers are in `channel/audience-geography-2026-12-17.md`: top five are United States, Philippines, India, Indonesia, Vietnam (US about 13%). Please use them for the festival-mix recommendation and the US wording point in the plan.
