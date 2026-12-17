@@ -57,9 +57,9 @@
 | Fri 22 Jan | **Grown-ups video 3** (if videos 1 and 2 land) | 🎼 / 🧑 / 🤖 | Same pattern as video 2 | ⏳ |
 | Mon 18 to Thu 28 Jan | **Shorts and Reels 46 to 52** (one clip from each of Nuggets 21 to 27; 17:00 on Mon 18, Tue 19, Thu 21, Fri 22, Mon 25, Tue 26, Thu 28 Jan) | 🤖 | **Andrew approved 17 Dec. All seven scheduled on YouTube.** Instagram Reels to book as Meta's 29-day limit allows: 46 from 19 Dec, then one a day or so to 52 from 29 Dec; Reel 45 (16 Jan) from 18 Dec. Captions are in the vault note *Instagram and TikTok captions* | ⏳ |
 | Sat 23 Jan | **Nugget 27: Build the Scale** (08:00) | 🤖 | Andrew plays game 27 first (A5) | ✅ |
-| Wed 27 Jan (proposed) | **Nugget 30** | 🤖 | Choose the topic from the curriculum map; script, voice, build, game | ⏳ |
+| Wed 27 Jan (proposed) | **Nugget 30: Ledger lines, the last Nugget of Season 1** (seasons are 30 Nuggets long; Andrew, 17 Dec) | 🤖 | Topic from the curriculum map; script, voice, build, game. Worth marking the end of the season | ⏳ |
 | Fri 29 Jan | **Grown-ups video 4** (if they land) | 🎼 / 🧑 / 🤖 | Same pattern | ⏳ |
-| Sat 30 Jan (proposed) | Nugget 31 | 🤖 | As above | ⏳ |
+| Sat 30 Jan (proposed) | **Nugget 31: Playing the C major scale, opens Season 2** | 🤖 | As above | ⏳ |
 | Sun 31 Jan | **Check One by the end of January:** the January programme ends with it | 🎼 / 🤖 | Muse promotes it on the pages. Claude confirms Check One still matches the current Nuggets | ⏳ |
 | January, twice a week | January programme pages: something to play, something to listen to, a composer of the week (Mozart, Beethoven, Bach, Stravinsky) | 🎼 | Pages and printables only, no extra videos | ⏳ |
 | Fri 5 Feb (proposed) | **Keyboard review video:** "Your first keyboard, without wasting money" | 🎼 / 🧑 / 🤖 | Muse: research global prices (Yamaha PSR, Casio CT-S, Alesis/RockJam). Andrew: records. Claude: edits. Do last | ⏳ |

@@ -1,0 +1,439 @@
+{
+ "title": "The Major Scale",
+ "titleAt": "scale",
+ "nugget": 27,
+ "game": "Build the Scale",
+ "gameFile": "build_the_scale.html",
+ "todayLead": "Today we are going to learn about",
+ "beats": [],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "a1": 4.2,
+  "a2": 4.2,
+  "a3": 4.8,
+  "qwell": 1.2
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today <break time=\"0.3s\" /> we are going to learn about… <break time=\"0.4s\" /> the major scale!",
+   "show": "Today we are going to learn about… the major scale!",
+   "speed": 0.88
+  },
+  {
+   "id": "rem27",
+   "who": "melody",
+   "text": "Remember? <break time=\"0.4s\" /> A tone is two semitones.",
+   "show": "Remember? A tone is two semitones.",
+   "speed": 0.88
+  },
+  {
+   "id": "lad1",
+   "who": "barnaby",
+   "text": "A scale is a ladder of notes.",
+   "show": "A scale is a ladder of notes.",
+   "speed": 0.88
+  },
+  {
+   "id": "lad2",
+   "who": "melody",
+   "text": "Start on C… <break time=\"0.4s\" /> and climb up eight white keys.",
+   "show": "Start on C… and climb up eight white keys.",
+   "speed": 0.88
+  },
+  {
+   "id": "gap2",
+   "who": "barnaby",
+   "text": "Between most notes… <break time=\"0.4s\" /> there is a tone.",
+   "show": "Between most notes… there is a tone.",
+   "speed": 0.88
+  },
+  {
+   "id": "gap3",
+   "who": "melody",
+   "text": "But from E to F… <break time=\"0.4s\" /> and from B to C… <break time=\"0.4s\" /> there is only a semitone.",
+   "show": "But from E to F… and from B to C… there is only a semitone.",
+   "speed": 0.88
+  },
+  {
+   "id": "rec",
+   "who": "barnaby",
+   "text": "The major scale pattern is… <break time=\"0.5s\" /> tone, tone, semitone, tone, tone, tone, semitone.",
+   "show": "The major scale pattern is… tone, tone, semitone, tone, tone, tone, semitone.",
+   "speed": 0.88
+  },
+  {
+   "id": "play27",
+   "who": "melody",
+   "text": "Now listen to the C major scale!",
+   "show": "Now listen to the C major scale!",
+   "speed": 0.88
+  },
+  {
+   "id": "start1",
+   "who": "barnaby",
+   "text": "A scale does not have to start on C.",
+   "show": "A scale does not have to start on C.",
+   "speed": 0.88
+  },
+  {
+   "id": "start2",
+   "who": "melody",
+   "text": "Start on D… <break time=\"0.4s\" /> use the same pattern… <break time=\"0.4s\" /> and some black keys join in!",
+   "show": "Start on D… use the same pattern… and some black keys join in!",
+   "speed": 0.88
+  },
+  {
+   "id": "yourturn27",
+   "who": "melody",
+   "text": "Your turn! <break time=\"0.4s\" /> Listen and look.",
+   "show": "Your turn! Listen and look.",
+   "src": "../video12/yourturn12"
+  },
+  {
+   "id": "q1ask",
+   "who": "melody",
+   "text": "Semitone… <break time=\"0.4s\" /> or tone?",
+   "show": "Semitone… or tone?",
+   "src": "../video19/q1ask"
+  },
+  {
+   "id": "a1",
+   "who": "barnaby",
+   "text": "A tone.",
+   "src": "../video19/a1"
+  },
+  {
+   "id": "q2ask",
+   "who": "melody",
+   "text": "Semitone… or tone?",
+   "show": "Semitone… or tone?",
+   "src": "../video19/q1ask"
+  },
+  {
+   "id": "a2",
+   "who": "barnaby",
+   "text": "A semitone.",
+   "src": "../video19/a2"
+  },
+  {
+   "id": "q3ask",
+   "who": "melody",
+   "text": "How many notes are in the scale?",
+   "show": "How many notes are in the scale?",
+   "speed": 0.88
+  },
+  {
+   "id": "a3",
+   "who": "barnaby",
+   "text": "Eight!",
+   "speed": 0.85,
+   "prev": "How many notes are in the scale?"
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "game27",
+   "who": "barnaby",
+   "text": "Play Build the Scale <break time=\"0.3s\" /> and climb the ladder!",
+   "show": "Play Build the Scale and climb the ladder!",
+   "speed": 0.88
+  },
+  {
+   "id": "sub27",
+   "who": "melody",
+   "text": "Grown-ups, <break time=\"0.4s\" /> subscribe so you never miss a Nugget. <break time=\"0.5s\" /> New ones every Wednesday and Saturday.",
+   "show": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "v27rem",
+   "clips": [
+    "rem27"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.0
+  },
+  {
+   "id": "v27ladder",
+   "clips": [
+    "lad1",
+    "lad2"
+   ],
+   "lead": 0.5,
+   "gap": 0.5,
+   "tail": 6.8
+  },
+  {
+   "id": "v27gaps",
+   "clips": [
+    "gap2",
+    "gap3"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 4.0
+  },
+  {
+   "id": "v27recipe",
+   "clips": [
+    "rec"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.5
+  },
+  {
+   "id": "v27play",
+   "clips": [
+    "play27"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 6.6
+  },
+  {
+   "id": "v27start",
+   "clips": [
+    "start1",
+    "start2"
+   ],
+   "lead": 0.5,
+   "gap": 0.5,
+   "tail": 7.4
+  },
+  {
+   "id": "v27q1",
+   "clips": [
+    "yourturn27",
+    "q1ask",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 2.6
+  },
+  {
+   "id": "v27q2",
+   "clips": [
+    "q2ask",
+    "a2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "v27q3",
+   "clips": [
+    "q3ask",
+    "a3",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.4
+  },
+  {
+   "id": "outro27",
+   "clips": [
+    "game1",
+    "game27"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.6
+  },
+  {
+   "id": "outro27b",
+   "clips": [
+    "sub27",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "cs4",
+    "d4"
+   ],
+   "step": 0.6,
+   "clip": "rem27",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 1.2,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "d4",
+    "e4",
+    "f4",
+    "g4",
+    "a4",
+    "b4",
+    "c5"
+   ],
+   "step": 0.6,
+   "clip": "lad2",
+   "off": 0.6,
+   "vol": 0.45,
+   "dur": 1.2,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "d4",
+    "e4",
+    "f4",
+    "g4",
+    "a4",
+    "b4",
+    "c5"
+   ],
+   "step": 0.62,
+   "clip": "play27",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 1.2,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d3",
+    "e3",
+    "fs3",
+    "g3",
+    "a3",
+    "b3",
+    "cs4",
+    "d4"
+   ],
+   "step": 0.62,
+   "clip": "start2",
+   "off": 0.6,
+   "vol": 0.45,
+   "dur": 1.2,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4",
+    "ds4",
+    "e4"
+   ],
+   "step": 0.55,
+   "clip": "q1ask",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.2,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4",
+    "f4"
+   ],
+   "step": 0.6,
+   "clip": "q2ask",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.2,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "d4",
+    "e4",
+    "f4",
+    "g4",
+    "a4",
+    "b4",
+    "c5"
+   ],
+   "step": 0.5,
+   "clip": "q3ask",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.2,
+   "from": "end"
+  },
+  {
+   "kind": "tick",
+   "clip": "a1",
+   "off": -0.2
+  },
+  {
+   "kind": "pop",
+   "clip": "a2",
+   "off": -0.2
+  },
+  {
+   "kind": "tick",
+   "clip": "a3",
+   "off": -0.2
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell",
+   "off": -0.1
+  }
+ ]
+}
