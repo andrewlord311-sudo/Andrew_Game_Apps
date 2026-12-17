@@ -33,7 +33,7 @@
 | Thu 24 Dec | End of the 12 Days of Christmas Shorts | 🤖 | Goes out by itself | ✅ |
 | Sat 26 Dec | **Nugget 21: Melody shapes** (08:00) | 🤖 / 🧑 | Andrew plays its game, Draw the Tune (A5) | ✅ |
 | Sat 26 Dec | Christmas tidy-up (hide or retire Christmas pages) | 🎼 / 🤖 | Muse: pages and sitemap. Claude: Reels and descriptions. Andrew: Instagram link (A6) | ⏳ |
-| Thu 17 Dec to Fri 1 Jan | **Shorts and Reels 27 to 35** (17:00 each: 17, 18, 21, 22, 24, 28, 29, 31 Dec, 1 Jan) | 🧑 then 🤖 | **All nine are made but NOT scheduled.** Andrew watches them (Nuggets dashboard, "made, needs your watch"), then Claude schedules each on YouTube and Instagram. Correction 17 Dec: I wrongly marked these as going out by themselves. The queue runs out after Sat 16 Jan (only game demos 43 to 45 are scheduled). Clip 27 is due today | ❓ |
+| Mon 28 Dec to Wed 6 Jan | Shorts 27 to 35 (17:00; not Sat 2 Jan, which is the game-demo Short) | 🤖 | **On YouTube: all scheduled since 6 Dec; Andrew approved all nine again 17 Dec.** Instagram Reels 27 to 32 booked; **Reels 33 to 35 (4 to 6 Jan) still to book**; game-demo Reels 43 to 45 book from 18 Dec. (The 17 Dec Telegram alert was reading a stale table; fixed. The real gap: nothing is queued after Sat 16 Jan.) | ⏳ |
 | Wed 30 Dec | **Nugget 22: The Curly Clef Secret** (15:00) | 🤖 | Check its game Landmark G wires itself in | ✅ |
 | Wed 30 Dec | "Got a keyboard for Christmas?" page | 🎼 | Build it; first song, on-screen piano, grown-ups videos, in one place | ⏳ |
 | Thu 31 Dec | First-week pathway page (Middle C on day one, Twinkle by day three) | 🎼 | Build it and link from the keyboard page | ⏳ |
