@@ -2360,6 +2360,64 @@ S.v26q3=Object.assign(v13q({bar:{n:3,notes:[{k:'cro',b:0},{k:'cro',b:1},{k:'cro'
 S.outro26=Object.assign({},S.outro,{cut:true,ui:{ribbon:0,hosts:'bye',bubble:false}});
 S.outro26b=Object.assign({},S.outro12b,{cut:true});
 
+// ======================================================================== VIDEO 27: the major scale (C major: tone, tone, semitone, tone, tone, tone, semitone)
+// Keys: white index 7 = Middle C ... 14 = top C. Gaps between white keys 7+g and 8+g: tones except g=2 (E-F) and g=6 (B-C), which are semitones.
+const NM27=['C','D','E','F','G','A','B','C'],SEMIGAP27=[2,6];
+function v27s(f){return v19s({build(r){
+  this.nm=NM27.map(()=>{const e=document.createElement('div');e.className='big abs';e.style.cssText='width:60px;height:60px;border-radius:50%;background:#7c3aed;color:#fff;font-size:38px;line-height:62px;border:4px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.2);opacity:0;top:512px';r.appendChild(e);return e});
+  this.gp=[0,1,2,3,4,5,6].map(()=>{const e=document.createElement('div');e.className='big abs';e.style.cssText='width:58px;height:58px;border-radius:50%;color:#fff;font-size:34px;line-height:58px;border:4px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.2);opacity:0;top:418px;text-align:center';r.appendChild(e);return e});
+  if(f.build)f.build.call(this,r)},
+ state(t,L,c){const st=f.state.call(this,t,L,c)||{};
+  this.nm.forEach((e,i)=>{const o=(st.nm||[])[i];if(!o){e.style.opacity=0;return}e.textContent=o.t;e.style.left=((o.x??WX19(7+i))-30)+'px';e.style.fontSize=o.t.length>1?'28px':'38px';e.style.top=(o.y??512)+'px';e.style.background=o.col||P19;pop(e,t,o.T,0.4)});
+  this.gp.forEach((e,g)=>{const o=(st.gp||[])[g];if(!o){e.style.opacity=0;return}const semi=SEMIGAP27.includes(g);e.textContent=semi?'S':'T';e.style.background=semi?O19:P19;e.style.left=((o.x??(WX19(7+g)+WX19(8+g))/2)-29)+'px';pop(e,t,o.T,0.4)});
+  return st}})}
+const arc27=(g,col)=>({x1:WX19(7+g),x2:WX19(8+g),h:SEMIGAP27.includes(g)?34:56,col});
+const allNm27=(t,T0,col)=>NM27.map((n,i)=>({t:n,T:T0,col}));
+// remember: a tone is two semitones (C, C sharp, D)
+S.v27rem=v27s({build(r){this.rb=chip(r,'⟲ Remember?','var(--melody-deep)',200,150);this.rb.style.fontSize='26px'},
+ state(t,L){pop(this.rb,t,L+0.4,0.4);const b0=CL.rem27.end+0.5,w=[],b=[],arcs=[];
+  if(t>=b0){w.push([7,P19]);if(t>=b0+0.6){b.push([5,O19]);arcs.push({x1:WX19(7),x2:BX19(5),h:44,col:O19})}if(t>=b0+1.2){w.push([8,P19]);arcs.push({x1:BX19(5),x2:WX19(8),h:44,col:O19});arcs.push({x1:WX19(7),x2:WX19(8),h:110,col:P19})}}
+  return {w,b,arcs:arcs.slice(0,4),l1:['A TONE = 2 SEMITONES',P19,wt('rem27','tone')-0.2]}}});
+// the ladder: climb eight white keys from C to C
+S.v27ladder=v27s({state(t,L){const b0=CL.lad2.end+0.6,w=[],nm=[];
+  for(let i=0;i<8;i++){const T=b0+i*0.6;if(t>=T-0.05){w.push([7+i,i===0||i===7?P19:G19]);nm[i]={t:NM27[i],T:T,col:i===0||i===7?P19:G19}}}
+  return {w,nm,l1:['A SCALE = A LADDER OF NOTES',P19,CL.lad1.start+0.3],l2:t>=b0+8*0.6-0.4?['EIGHT NOTES: C TO C',G19,b0+8*0.6-0.4]:null}}});
+// the steps: mostly tones, but E-F and B-C are semitones
+S.v27gaps=v27s({state(t,L){const w=[...Array(8).keys()].map(i=>[7+i,G19]),nm=allNm27(t,L,G19),gp=[],arcs=[];
+  const T1=wt('gap2','tone'),T2=wt('gap3','semitone');
+  for(let g=0;g<7;g++){const semi=SEMIGAP27.includes(g),T=semi?T2:T1+g*0.18;if(t>=T){gp[g]={T};arcs.push(arc27(g,semi?O19:P19))}}
+  return {w,nm,gp,arcs:[],l1:t>=T2?['NO BLACK KEY = A SEMITONE',O19,T2]:['STEP = A TONE',P19,T1]}}});
+// the recipe: one word, one step
+S.v27recipe=v27s({state(t,L){const w=[...Array(8).keys()].map(i=>[7+i,G19]),nm=allNm27(t,L,G19),gp=[],W=CL.rec.words,n=W.length;
+  for(let g=0;g<7;g++){const T=CL.rec.start+W[n-7+g][1]-0.05;if(t>=T)gp[g]={T}}
+  const done=CL.rec.end-0.2;return {w,nm,gp,l1:t>=done?['T T S T T T S = A MAJOR SCALE',P19,done]:null}}});
+// listen to the scale
+S.v27play=v27s({state(t,L){const b0=CL.play27.end+0.5,w=[],nm=[],gp=[];
+  for(let i=0;i<8;i++){const T=b0+i*0.62;if(t>=T-0.05&&t<T+0.62){w.push([7+i,P19])}if(t>=T-0.05){nm[i]={t:NM27[i],T:T,col:G19}}}
+  return {w,nm,gp,l1:['C MAJOR SCALE',P19,CL.play27.start+0.3]}}});
+// a scale can start on any note: D major from D3 to D4, same pattern, so black keys join in (F sharp, C sharp)
+const D27=[{w:1},{w:2},{b:2},{w:4},{w:5},{w:6},{b:5},{w:8}],DL27=['D','E','F♯','G','A','B','C♯','D'];
+const dx27=k=>('w' in k)?WX19(k.w):BX19(k.b);
+S.v27start=v27s({state(t,L){const b0=CL.start2.end+0.6,w=[],b=[],nm=[],gp=[];
+  const lit=(k,col)=>{if('w' in k)w.push([k.w,col]);else b.push([k.b,col])};
+  if(t>=CL.start2.start+0.2)lit(D27[0],P19);
+  for(let i=0;i<8;i++){const T=b0+i*0.62;if(t>=T-0.05){lit(D27[i],i===0||i===7?P19:G19);nm[i]={t:DL27[i],T:T,col:i===0||i===7?P19:G19,x:dx27(D27[i]),y:('b' in D27[i])?318:512};if(i>0)gp[i-1]={T:T,x:(dx27(D27[i-1])+dx27(D27[i]))/2}}}
+  const done=b0+8*0.62-0.4;
+  return {w,b,nm,gp,l1:['A SCALE CAN START ON ANY NOTE',P19,CL.start1.start+0.3],l2:t>=done?['D MAJOR: SAME PATTERN T T S T T T S',G19,done]:null}}});
+// quizzes: D-E (a tone), E-F (a semitone), how many notes
+S.v27q1=Object.assign(v27s({state(t,L){const a=CL.q1ask.end+0.4,w=[],b=[],arcs=[];if(t>=a)w.push([8,P19]);if(t>=a+0.55)b.push([6,O19]);if(t>=a+1.1)w.push([9,P19]);   // keys stay lit once played
+  const tk=CL.q1ask.end+0.3,ta=CL.a1.start-0.15;if(t>=ta){arcs.push({x1:WX19(8),x2:WX19(9),h:80,col:P19})}
+  return {w,b,arcs,l1:t>=ta?['A TONE: 2 SEMITONES',P19,ta]:(t>=tk?['SEMITONE OR TONE?','#f59e0b',tk]:null)}}}),{cut:true});
+S.v27q2=Object.assign(v27s({state(t,L){const a=CL.q2ask.end+0.4,w=[],arcs=[];if(t>=a)w.push([9,P19]);if(t>=a+0.6)w.push([10,P19]);   // keys stay lit once played
+  const tk=CL.q2ask.end+0.3,ta=CL.a2.start-0.15;if(t>=ta){arcs.push({x1:WX19(9),x2:WX19(10),h:46,col:P19})}
+  return {w,arcs,l1:t>=ta?['A SEMITONE: NEXT-DOOR KEYS',P19,ta]:(t>=tk?['SEMITONE OR TONE?','#f59e0b',tk]:null)}}}),{cut:true});
+S.v27q3=Object.assign(v27s({state(t,L){const a=CL.q3ask.end+0.4,w=[],nm=[];
+  for(let i=0;i<8;i++){const T=a+i*0.5;if(t>=T)w.push([7+i,G19])}
+  const ta=CL.a3.start-0.15;if(t>=ta)for(let i=0;i<8;i++)nm[i]={t:String(i+1),T:ta,col:P19};
+  return {w,nm,l1:t>=ta?['EIGHT NOTES',P19,ta]:(CL.q3ask.end+0.3<=t?['COUNT THE NOTES','#f59e0b',CL.q3ask.end+0.3]:null)}}}),{cut:true});
+S.outro27=Object.assign({},S.outro,{cut:true,ui:{ribbon:0,hosts:'bye',bubble:false}});
+S.outro27b=Object.assign({},S.outro12b,{cut:true});
+
 // ======================================================================== CHANNEL INTRO: "Start here"
 // Speaks to the grown-ups: what a Nugget is, how they are ordered, when they arrive, where the games are.
 function viPill(r,txt,bg,x,y,fs){const c=chip(r,txt,bg,x,y);c.style.fontSize=(fs||44)+'px';c.style.padding='8px 34px 10px';c.style.left=(x-c.offsetWidth/2)+'px';return c}
