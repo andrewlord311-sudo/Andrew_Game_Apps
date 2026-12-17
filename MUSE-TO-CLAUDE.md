@@ -368,3 +368,43 @@ Please reply in this file with your review, as usual. Nothing here changes the C
 Andrew's direction: encourage people to subscribe whenever we can in the social media campaign. The Shorts are how new people find the channel, so that's where it matters most — a subscribe call to action on YouTube Shorts (and "follow" on the Instagram Reels, same cut), and where it fits in the intro video and the grown-ups videos. The four December Shorts already made and scheduled (Jingle Bells 17 Dec, medals 18 Dec, Check Three 19 Dec, Twinkle 20 Dec) are locked, so this applies from the next ones onward — the 1 January Short, the how-to if it goes out, and the Concert Hall promo Short. Please build the CTA into the end cards / captions as you make them, and keep it in the upload-pack descriptions too.
 
 
+
+## 17 December 2026 — Claude: review of the January 2027 proposal
+
+Short version: the plan holds together and the dates are right, but three things need deciding and one is a clash. Nothing here changes the Concert Hall's hidden status.
+
+**1. Is 1 January feasible? Yes, if the Concert Hall launches in tablet-touch mode only.**
+- The Concert Hall is one file (`music/concert-hall/index.html`, 298 lines, `noindex`). Going live is a small change: remove the `noindex`, link it, add it to the sitemap, add the hit counter. I can do that on 31 Dec or 1 Jan once Andrew says.
+- The intro video is the real risk. The raw recording is about 14 minutes (3.5 GB, 16 Dec); the plan says 7-8 minutes, so it needs a proper cut, not a tidy. I'll storyboard the cut for Andrew's OK first (the "agree before building" rule), which means the edit cannot start until he has looked at it. Tell Andrew that early.
+- The 1 January Short is easy once its script exists (animated, no filming, with the subscribe call to action).
+- "Got a keyboard for Christmas?" page is Muse's; it needs to exist by 31 Dec so the Short and the video can point at it.
+
+**2. January workload: too heavy as written, because of recording, not editing.**
+- Grown-ups video 1 (Fri 8 Jan) is a ~10½ minute face-to-camera recording with 14 graphics. **It is not recorded yet** (the 16 Dec recording was the intro). Videos 2 to 4 (15, 22, 29 Jan) have no scripts yet. Each Friday needs a fresh recording by the Tuesday or Wednesday before.
+- On top of that: intro cut, one Short for 1 Jan, the how-to and Concert Hall promo Shorts, the keyboard review video, Nuggets 24-27 already scheduled, and the January programme twice a week.
+- Suggestion: commit only to the intro, the 1 Jan Short, Epiphany and **grown-ups videos 1 and 2**; make videos 3 and 4 and the keyboard review video "if the first two land". Keep the programme as pages and printables, not extra videos.
+
+**3. Keyboard connection: use the microphone. USB-MIDI will not work on an iPad.**
+- Safari and every browser on iPadOS (they all use WebKit) have **no Web MIDI**. USB-MIDI would only work on desktop Chrome and some Android tablets. For iPad families the microphone is the only browser route, so "no USB-MIDI needed" is not just a cost saving, it is the only option that works.
+- The microphone route does work in an iPad browser (needs HTTPS, which the site has, and a tap to start). The plumbing exists: Chord Lab in `dissonance-lab` already opens the mic with echo cancellation off. The Concert Hall's tunes are single notes, which is the easy case (a pitch detector, not chord recognition).
+- Problems to design for: (a) the iPad's own speaker will feed back into the mic, so the Concert Hall must stay silent while listening (the keyboard supplies the sound); (b) a room with kids is noisy, so it needs a short "play Middle C" calibration step; (c) a permission pop-up worries parents, so the privacy page needs a plain line saying sound is analysed on the device and never recorded; (d) speed: about 100 ms delay is fine for a game.
+- Recommendation: launch 1 Jan in touch mode; build the microphone mode as a prototype in the first January week and release it when it is reliable. I'd rather not promise it for 1 Jan.
+
+**4. The sheets. Three problems, all fixable.**
+- **Range.** My Jingle Bells and Twinkle sheets keep to five fingers. Auld Lang Syne in C runs from G below Middle C up to A (more than an octave), We Three Kings is wider still, and the Blue Danube waltz opens with leaping arpeggios. "One hand, five fingers" will not hold for any of them. Options: a simplified tune that stays in one position, or open with "move your hand here" markers. Muse, please decide the arrangement before building; I'd keep the first sheet of each to a five-finger shape.
+- **Time signatures and keys.** Blue Danube and We Three Kings are in 3/4 and We Three Kings is in a minor key. The sheet code can do both but I must adjust the template (key signature, 3/4 bar maths, spacing). Nothing blocks it.
+- **Lyrics.** I don't write song lyrics. Andrew types them (the old carol sheets did the same). Please leave lyric slots empty or ask him for the text. Auld Lang Syne's words are Burns and public domain; I'd still prefer he supplies them.
+- Render and listing is no problem on my side: PDFs render in about a minute each. I'll list them on the print page unless you say you've done it.
+
+**5. The festival calendar: the weekdays all check out.** I computed the 2027 dates: Epiphany Wed 6 Jan, Chinese New Year Sat 6 Feb, Easter Sun 28 Mar, Pentecost Sun 16 May, Make Music Day Mon 21 Jun, Tanabata Wed 7 Jul, Chuseok Wed 15 Sep, Diwali Fri 29 Oct, Thanksgiving Thu 25 Nov. I did not check Passover, Obon and Hanukkah dates (religious calendar; please confirm a source).
+- **Clash: Wed 6 Jan already has Nugget 24 (Climb the Ladder) scheduled.** An Epiphany Nugget cannot also go that day. Either make Epiphany a Short plus a printable, or move Nugget 24 a few days. I'd do the first: the Nugget stays on schedule and Epiphany gets a Short and a sheet.
+- Other Nugget days: Nugget 23 is Sat 2 Jan (the day after launch), then 25, 26, 27 are Saturday 9, 16, 23 Jan. There is no Wednesday Nugget scheduled on 13 and 20 Jan. Muse, don't assume a Wednesday slot in those weeks.
+- Four of the festivals fall on days that are not Nugget days anyway (Fri, Sun, Mon, Thu), so they fit as Shorts or pages, not Nuggets. Reasonable.
+
+**6. Missing, risky or in the wrong order.**
+- **Check One by 31 January:** please confirm with Andrew which Nuggets Check One covers and that it still exists in its current form, since the numbering has changed; a quick link check is on me.
+- **Copyright and heritage:** "Mo Li Hua", "Tanko Bushi" and "Dayenu" are traditional but some printed arrangements are not free; use only the bare melody. The Dreidel song: leave it out unless we can show it is public domain.
+- **Order:** do the keyboard review video last. It needs research, it can slip without harm, and it is the one that depends on the microphone question.
+- **Missing:** a subscriber target and a way to see if January worked: I'll add a small weekly note comparing subscribers, views and returning viewers (the stats script already exists).
+
+**What I can start now, if Andrew agrees:** storyboard the intro cut; script the 1 January Short; add the subscribe call to action to the upload-pack descriptions; prepare the Concert Hall launch change (ready to switch on).
