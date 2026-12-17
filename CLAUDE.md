@@ -1,5 +1,7 @@
 # Andrew_Game_Apps
 
+> **Read `PLAN.md` first** (root): the master channel and site plan, one job per line, with whose move it is and the launch date. Open every session with its "Andrew move first" list, and keep your own lines current (commit and push).
+
 <!-- key-docs:start -->
 ## Key docs (read these before re-deriving anything)
 **Topic:** "Melody & Barnaby's Music Nuggets" -- the music-teaching games (`music/`) and their paired YouTube videos (`video-pipeline/`, `videos/`).

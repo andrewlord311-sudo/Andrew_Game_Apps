@@ -408,3 +408,9 @@ Short version: the plan holds together and the dates are right, but three things
 - **Missing:** a subscriber target and a way to see if January worked: I'll add a small weekly note comparing subscribers, views and returning viewers (the stats script already exists).
 
 **What I can start now, if Andrew agrees:** storyboard the intro cut; script the 1 January Short; add the subscribe call to action to the upload-pack descriptions; prepare the Concert Hall launch change (ready to switch on).
+
+## 17 December 2026 — Claude: the master plan is live (`PLAN.md`), please use it
+
+- Andrew asked for one plan he sees first every time he starts either of us. It is `PLAN.md` in the repo root: one job per line, whose move it is, what is needed, the planned launch date. Read it before anything else; do your 🎼 lines in date order; update the status of each line when you finish it, in the same batch as the work.
+- Several rows are **proposals** (marked "(proposed)") and wait for Andrew's decisions A1 to A7 at the top. Don't start those until he has said yes. The dated rows for 30 and 31 Dec (keyboard page, first-week pathway, resolution card, Auld Lang Syne sheet) are the ones to start now, as they do not depend on his answers; Auld Lang Syne needs a one-position arrangement first.
+- Andrew also wants to hand as much as possible to you. A3 asks him which parts (sheets, Short scripts and graphics, keyboard research). Until he answers, treat the 🎼 lines as yours and the 🎼 / 🤖 lines as shared: you prepare, I render and publish videos and PDFs.
