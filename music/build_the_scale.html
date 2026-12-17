@@ -184,9 +184,12 @@
         const say = (t, cls = 'text-slate-700') => { const f = $('feedback'); f.className = 'text-center text-base font-bold min-h-[24px] mb-2 ' + cls; f.innerText = t; };
         const dlg = t => { $('mascot-dialog').innerText = t; };
 
+        // Stages 1 and 3: the animal grows when a whole scale is finished (2 parts per scale, so 4 scales fill it), never half way up a scale.
+        // Stage 2 (one answer at a time) still gives one part per answer.
+        function scaleReward() { RewardSystem.correct(); RewardSystem.correct(); }
         function scoreUp() {
             score += 10; streak++; $('score').innerText = score; $('streak').innerText = streak;
-            Tracking.logAnswer({ correct: true, stage: currentStage }); RewardSystem.correct(); triggerConfetti();
+            Tracking.logAnswer({ correct: true, stage: currentStage }); if (currentStage === 2) RewardSystem.correct(); triggerConfetti();
         }
         function missed(msg) {
             say(msg, 'text-rose-500'); playFailBuzz(); Tracking.logAnswer({ correct: false, stage: currentStage });
@@ -263,7 +266,7 @@
                 if (step >= 8) {
                     controlLock = true; say('⭐ C major! Tone, tone, semitone, tone, tone, tone, semitone! ⭐', 'text-green-600');
                     dlg('That is the C major scale: all the white keys from C to C. The semitones are E to F and B to C.');
-                    setTimeout(() => playScale(sc.keys), 400); setTimeout(newClimb, 4800);
+                    setTimeout(() => playScale(sc.keys), 400); setTimeout(() => { scaleReward(); newClimb(); }, 4800);
                 }
             } else missed(`Not that one. The next note after ${sc.names[step - 1]} is ${sc.names[step]}, the next white key.`);
         }
@@ -272,7 +275,7 @@
             if (k === want) {
                 strip[step - 1] = PAT[step - 1] === 1 ? 'S' : 'T'; step++; drawBuild(); scoreUp();
                 say(`${sc.names[step - 1]}!`, 'text-green-600');
-                if (step >= 8) { controlLock = true; say(`⭐ ${sc.names[0]} major! The same pattern, different notes! ⭐`, 'text-green-600'); dlg(`${sc.names[0]} major: ${sc.names.join(' ')}. The pattern T T S T T T S made it a major scale!`); setTimeout(() => playScale(sc.keys), 400); setTimeout(newBuild, 5200); }
+                if (step >= 8) { controlLock = true; say(`⭐ ${sc.names[0]} major! The same pattern, different notes! ⭐`, 'text-green-600'); dlg(`${sc.names[0]} major: ${sc.names.join(' ')}. The pattern T T S T T T S made it a major scale!`); setTimeout(() => playScale(sc.keys), 400); setTimeout(() => { scaleReward(); newBuild(); }, 5200); }
             } else {
                 const d = k - sc.keys[step - 1], need = PAT[step - 1];
                 missed(d === need ? '' : need === 2 ? 'A tone skips one key: it is two semitones up.' : 'A semitone is the very next key, black or white.');

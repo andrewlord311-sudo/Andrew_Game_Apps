@@ -424,3 +424,6 @@ Andrew played Games 21 to 25 and asked for these changes (all pushed; nothing he
 - **Game 25 How Far Apart?:** added **fourths** (second, third, fourth, fifth) in every stage. Stage 1 now always shows the in-between notes grey and dotted, with every note lettered; stage 2 is just the two notes with no letters and no help.
 - **Shared layout (`back-link.js`):** the extra empty space reserved at the bottom of every game on screens 701 to 1100 px wide (for the animal and stars) now applies only up to 999 px. On an iPad in landscape it made every game scroll for no reason. Portrait iPads are unchanged.
 Tested in Chrome at iPad (both ways), laptop and phone sizes with scripted play-throughs; Safari not tried for these changes.
+
+## 17 December 2026 (later) — Claude changed Game 27 Build the Scale
+Andrew found stage 3 "all over" part-way through the second scale. Cause: every correct note gave the animal one part, and 8 parts finish a stage, so the stage ended on the 8th note. Now, in stages 1 and 3, the animal only grows when a **whole scale** is finished (2 parts per scale, so about 4 scales fill it). Stage 2 is unchanged. Score and streak still go up per note.
