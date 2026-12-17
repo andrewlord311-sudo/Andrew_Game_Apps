@@ -55,7 +55,7 @@
 | Sun 17 Jan (proposed) | Concert Hall listening mode (microphone) prototype | 🤖 | Build and test on a real iPad. Needs a privacy line on the privacy page (Muse). Release only when reliable | ⏳ |
 | Wed 20 Jan (proposed) | **Nugget 29** | 🤖 | As above | ⏳ |
 | Fri 22 Jan | **Grown-ups video 3** (if videos 1 and 2 land) | 🎼 / 🧑 / 🤖 | Same pattern as video 2 | ⏳ |
-| Mon 18 to Thu 28 Jan (proposed) | **Shorts and Reels 46 to 52** (one clip from each of Nuggets 21 to 27; 17:00 on Mon 18, Tue 19, Thu 21, Fri 22, Mon 25, Tue 26, Thu 28 Jan) | 🧑 then 🤖 | **Made 17 Dec** (in the Shorts-for-review folder). Andrew watches; then Claude schedules on YouTube and Instagram (Instagram up to 29 days ahead). Fills the gap after Sat 16 Jan | ❓ |
+| Mon 18 to Thu 28 Jan | **Shorts and Reels 46 to 52** (one clip from each of Nuggets 21 to 27; 17:00 on Mon 18, Tue 19, Thu 21, Fri 22, Mon 25, Tue 26, Thu 28 Jan) | 🤖 | **Andrew approved 17 Dec. All seven scheduled on YouTube.** Instagram Reels to book as Meta's 29-day limit allows: 46 from 19 Dec, then one a day or so to 52 from 29 Dec; Reel 45 (16 Jan) from 18 Dec. Captions are in the vault note *Instagram and TikTok captions* | ⏳ |
 | Sat 23 Jan | **Nugget 27: Build the Scale** (08:00) | 🤖 | Andrew plays game 27 first (A5) | ✅ |
 | Wed 27 Jan (proposed) | **Nugget 30** | 🤖 | Choose the topic from the curriculum map; script, voice, build, game | ⏳ |
 | Fri 29 Jan | **Grown-ups video 4** (if they land) | 🎼 / 🧑 / 🤖 | Same pattern | ⏳ |

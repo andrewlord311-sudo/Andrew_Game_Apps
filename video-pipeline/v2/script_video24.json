@@ -130,17 +130,10 @@
    "speed": 0.88
   },
   {
-   "id": "outer",
+   "id": "cthree",
    "who": "melody",
-   "text": "Two more Cees… <break time=\"0.5s\" /> one very high… <break time=\"0.6s\" /> one very low. <break time=\"0.7s\" /> They sit on little extra lines.",
-   "show": "Two more Cs… one very high… one very low. They sit on little extra lines.",
-   "speed": 0.88
-  },
-  {
-   "id": "five",
-   "who": "barnaby",
-   "text": "Five of the eight Cees… <break time=\"0.6s\" /> fit on our two staves!",
-   "show": "Five of the eight Cs… fit on our two staves!",
+   "text": "Three Cees… <break time=\"0.6s\" /> on our two staves! <break time=\"0.7s\" /> The other Cees live much higher… and much lower. <break time=\"0.6s\" /> We will visit them another day.",
+   "show": "Three Cs… on our two staves! The other Cs live much higher… and much lower. We will visit them another day.",
    "speed": 0.88
   },
   {
@@ -327,18 +320,9 @@
    "tail": 3.0
   },
   {
-   "id": "v24outer",
+   "id": "v24three",
    "clips": [
-    "outer"
-   ],
-   "lead": 0.5,
-   "gap": 0.0,
-   "tail": 3.0
-  },
-  {
-   "id": "v24five",
-   "clips": [
-    "five"
+    "cthree"
    ],
    "lead": 0.5,
    "gap": 0.0,
@@ -667,53 +651,14 @@
   {
    "kind": "run",
    "notes": [
-    "c6"
-   ],
-   "step": 0.0,
-   "clip": "outer",
-   "off": 0.5,
-   "vol": 0.45,
-   "dur": 1.4,
-   "word": "high",
-   "nth": 0
-  },
-  {
-   "kind": "run",
-   "notes": [
-    "c2"
-   ],
-   "step": 0.0,
-   "clip": "outer",
-   "off": 0.5,
-   "vol": 0.45,
-   "dur": 1.4,
-   "word": "low",
-   "nth": 0
-  },
-  {
-   "kind": "run",
-   "notes": [
-    "c2"
-   ],
-   "step": 0.0,
-   "clip": "five",
-   "off": 1.8,
-   "vol": 0.45,
-   "dur": 0.9,
-   "word": "five",
-   "nth": 0
-  },
-  {
-   "kind": "run",
-   "notes": [
     "c3"
    ],
    "step": 0.0,
-   "clip": "five",
-   "off": 2.6,
+   "clip": "cthree",
+   "off": 1.8,
    "vol": 0.45,
    "dur": 0.9,
-   "word": "five",
+   "word": "three",
    "nth": 0
   },
   {
@@ -722,11 +667,11 @@
     "c4"
    ],
    "step": 0.0,
-   "clip": "five",
-   "off": 3.4000000000000004,
+   "clip": "cthree",
+   "off": 2.6,
    "vol": 0.45,
    "dur": 0.9,
-   "word": "five",
+   "word": "three",
    "nth": 0
   },
   {
@@ -735,24 +680,11 @@
     "c5"
    ],
    "step": 0.0,
-   "clip": "five",
-   "off": 4.2,
+   "clip": "cthree",
+   "off": 3.4000000000000004,
    "vol": 0.45,
    "dur": 0.9,
-   "word": "five",
-   "nth": 0
-  },
-  {
-   "kind": "run",
-   "notes": [
-    "c6"
-   ],
-   "step": 0.0,
-   "clip": "five",
-   "off": 5.0,
-   "vol": 0.45,
-   "dur": 0.9,
-   "word": "five",
+   "word": "three",
    "nth": 0
   },
   {

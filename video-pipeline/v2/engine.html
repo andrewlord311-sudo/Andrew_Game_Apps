@@ -2126,8 +2126,8 @@ S.outro23=Object.assign({},S.outro,{cut:true,ui:{ribbon:0,hosts:'bye',bubble:fal
 S.outro23b=Object.assign({},S.outro12b,{cut:true});
 
 // ======================================================================== VIDEO 24: climb the piano's secret ladder (the Cs)
-// 8 Cs on a piano (C1..C8); five of them fit on the grand staff: C2 (bass, below), C3, C4 = Middle C, C5, C6 (treble, above).
-const C24=['#dc2626','#ea580c','#16a34a','#2563eb','#7c3aed'],C8=['#7f1d1d','#dc2626','#ea580c','#16a34a','#0d9488','#2563eb','#7c3aed','#be185d'],SP24=2.6,LAD24='#b45309',LADL24='#92400e';
+// 8 Cs on a piano (C1..C8); three of them are used on the grand staff for now: C3 (bass, below), C4 = Middle C, C5 (treble, above). The very high and low Cs on ledger lines come in a later Nugget (Andrew, 17 Dec 2026).
+const C24=['#ea580c','#16a34a','#2563eb'],C8=['#7f1d1d','#dc2626','#ea580c','#16a34a','#0d9488','#2563eb','#7c3aed','#be185d'],SP24=2.6,LAD24='#b45309',LADL24='#92400e';
 // a mascot that stands on and hops between points. pts[i] = [x, feet y]; arr[i] = arrival time (null = not yet); start = [x,y] where he waits (null = hidden until first hop)
 function climber24(r,who,w){const e=document.createElement('div');e.className='abs';e.style.cssText=`width:${w}px;opacity:0;z-index:8;transform-origin:50% 100%`;r.appendChild(e);return {e,who,w}}
 function climbDraw(C,t,pts,arr,start,hopT,hh){hopT=hopT||0.55;hh=hh||46;const ent=[];arr.forEach((T,i)=>{if(T!=null)ent.push([T,i])});ent.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
@@ -2138,8 +2138,8 @@ function climbDraw(C,t,pts,arr,start,hopT,hh){hopT=hopT||0.55;hh=hh||46;const en
 function place(C,x,y,pose,sq){setHost(C.e,C.who,pose,0,0);C.e.style.left=(x-C.w/2)+'px';C.e.style.top=(y-C.w*1.23)+'px';C.e.style.transform=`scale(${1+sq*0.06},${1-sq*0.09})`}
 function g24build(r){
   const mk=(clef,notes,cy)=>{const st=makeStave(r,{clef,notes,scale:SP24,w:380,h:230,cx:640,cy});const sv=st.box.querySelector('svg');if(sv)sv.style.overflow='visible';return st};
-  this.tr=mk('treble',['c/4','c/5','c/6'],262);this.bs=mk('bass',['c/3','c/2'],262+6*this.tr.sp);
-  this.N=[this.bs.heads[1],this.bs.heads[0],this.tr.heads[0],this.tr.heads[1],this.tr.heads[2]];this.NS=[this.bs,this.bs,this.tr,this.tr,this.tr];
+  this.tr=mk('treble',['c/4','c/5'],262);this.bs=mk('bass',['c/3'],262+6*this.tr.sp);
+  this.N=[this.bs.heads[0],this.tr.heads[0],this.tr.heads[1]];this.NS=[this.bs,this.tr,this.tr];
   const k=this.tr.sp/10,x0=this.tr.x0+this.tr.sp*8,dx=this.tr.sp*5.4;
   this.N.forEach((h,i)=>{const x=x0+i*dx;h.sn.style.translate=((x-h.x)/k)+'px 0';h.x=x;h.sn.style.transformBox='fill-box';h.sn.style.transformOrigin='50% 50%'});
   this.bz=document.createElementNS(SVGNS,'svg');this.bz.setAttribute('width','1280');this.bz.setAttribute('height','720');this.bz.style.cssText='position:absolute;left:0;top:0;pointer-events:none;overflow:visible';r.appendChild(this.bz);
@@ -2165,7 +2165,7 @@ function g24draw(self,t,L,o){const ap=o.apart??0,st=(a,b)=>{a.box.style.opacity=
   if(bq>0){const x=self.tr.x0-22,mx=x-26,m=(yt+yb)/2;self.brace.setAttribute('d',`M${x},${yt} C${mx},${yt+30} ${x},${m-60} ${mx},${m} C${x},${m+60} ${mx},${yb-30} ${x},${yb}`);self.bar.setAttribute('y1',yt);self.bar.setAttribute('y2',yb)}
   const ys=self.N.map((h,i)=>h.y+(self.NS[i]===self.tr?-dy:dy));
   self.ladG.style.opacity=String(o.lad??0);self.rg.forEach((rg,i)=>{rg.setAttribute('y1',ys[i]);rg.setAttribute('y2',ys[i]);const T=o.show&&o.show[i];rg.style.stroke=T!=null&&t>=T?C24[i]:'#d6b48c'});
-  if(o.lad){const pts=ys.map(y=>[(self.lx[0]+self.lx[1])/2,y-5]);climbDraw(self.cb,t,pts,o.climb?o.show:[null,null,null,null,null],null);if(!o.climb)self.cb.e.style.opacity='0'}else self.cb.e.style.opacity='0';
+  if(o.lad){const pts=ys.map(y=>[(self.lx[0]+self.lx[1])/2,y-5]);climbDraw(self.cb,t,pts,o.climb?o.show:[null,null,null],null);if(!o.climb)self.cb.e.style.opacity='0'}else self.cb.e.style.opacity='0';
   self.N.forEach((h,i)=>{const T=o.show&&o.show[i],q=prog(t,T==null?1e9:T,0.4),off=ys[i]-h.y;
     h.sn.style.opacity=String(clamp(q*2.5)*(o.nOp??1));h.sn.style.transform=`translateY(${(1-easeBack(q))*-30}px)`;
     const nb=self.nb[i],tb=o.nb&&o.nb[i],qb=prog(t,tb==null?1e9:tb,0.4);nb.style.opacity=String(clamp(qb*2));nb.style.scale=String(lerp(0.5,1,easeBack(qb)));nb.style.left=(h.x+30)+'px';nb.style.top=(h.y+off-62)+'px';
@@ -2229,14 +2229,13 @@ S.v24q3=piano24({state(t,L,c){const ta=CL.a3.start-0.1,T=t>=ta?H24(ta+0.2).map(x
 // ---- the grand staff: one ladder (rails on the right, a rung level with each C); Barn climbs it
 S.v24two=g24sc({state(t,L,c){const tt=wt('two','treble')-0.1,tb=wt('two','bass')-0.15;return {apart:1,tr:1,bs:1,c1:t>=tb?['BASS STAVE = LOW','#7c3aed',tb]:['TREBLE STAVE = HIGH','#2563eb',tt]}}});
 S.v24join=g24sc({state(t,L,c){const tj=wt('join','together')-0.1,ap=1-easeOut(prog(t,tj,1.2)),tb=tj+1.6;return {apart:ap,brace:prog(t,tb,0.6),lad:prog(t,tb+1.0,0.6),c1:t>=tb?['ONE LONG LADDER','#16a34a',tb]:null}}});
-S.v24meet=Object.assign(g24sc({state(t,L,c){const tm=wt('meet','middle')-0.1;return {brace:1,lad:1,climb:true,show:[null,null,tm+0.5,null,null],mid:prog(t,tm,0.4),hl:[0,0,t>=tm+0.5?1:0,0,0],nb:[null,null,tm+0.9],nOp:1,c1:['THEY MEET AT MIDDLE C','#16a34a',tm]}}}),{hideHost:'barnaby'});
-S.v24c5=Object.assign(g24sc({state(t,L,c){const tn=wt('c5','next')+0.3;return {brace:1,lad:1,climb:true,show:[null,null,-9,tn+0.5,null],hl:[0,0,0,t>=tn+0.5?1:0,0],nb:[null,null,-9,tn+0.9],c1:['THE NEXT C UP','#2563eb',tn]}}}),{hideHost:'barnaby'});
-S.v24c3=Object.assign(g24sc({state(t,L,c){const tn=wt('c3','down')+0.3;return {brace:1,lad:1,climb:true,show:[null,tn+0.5,-9,-9,null],hl:[0,t>=tn+0.5?1:0,0,0,0],nb:[null,tn+0.9,-9,-9],c1:['THE NEXT C DOWN','#ea580c',tn]}}}),{hideHost:'barnaby'});
-S.v24outer=Object.assign(g24sc({state(t,L,c){const th=wt('outer','high')+0.2,tl=wt('outer','low')+0.2,te=wt('outer','little')-0.1;return {brace:1,lad:1,climb:true,show:[tl+0.4,-9,-9,-9,th+0.4],hl:[t>=tl+0.4&&t<te?1:0,0,0,0,t>=th+0.4&&t<tl?1:0],nb:[tl+0.8,-9,-9,-9,th+0.8],c1:t>=te?['LITTLE EXTRA LINES','#475569',te]:['TWO MORE CS','#7c3aed',th]}}}),{hideHost:'barnaby'});
-S.v24five=Object.assign(g24sc({state(t,L,c){const t0=wt('five','five')+0.2,T=[0,1,2,3,4].map(i=>t0+1.6+i*0.8);return {brace:1,lad:1,climb:true,show:T,nb:T,nbTxt:['1','2','3','4','5'],hl:T.map((x,i)=>t>=x&&t<x+0.7?1:0),c1:['FIVE OF THE EIGHT CS','#0d9488',t0],c2:t>=T[4]+0.6?['ON OUR TWO STAVES','#475569',T[4]+0.6]:null}}}),{hideHost:'barnaby'});
-const q24=(ask,ans,f)=>g24sc({state(t,L,c){const tk=CL[ask].end+0.3,ta=wt(ans,ans==='a3'?'five':'at')-0.15,o=f(t,L,c,tk,ta,CL[ans].start);o.q=CL[ask].start+0.4;o.qEnd=ta;o.brace=1;o.show=o.show||[-9,-9,-9,-9,-9];return o}});
-S.v24q1=q24('q1ask','a1',(t,L,c,tk,ta)=>({mid:1,hl:[0,0,t>=ta?1:0,0,0],show:[null,null,-9,null,null],nb:[null,null,t>=ta?ta:null],nOp:1,...(t>=ta?{c1:['MIDDLE C','#16a34a',ta]}:{})}));
-S.v24q2=q24('q2ask','a2',(t,L,c,tk,ta)=>({show:[null,null,null,-9,null],nOp:1,hl:[0,0,0,t>=tk-1.5?1:0,0],c1:t>=ta?['THE C ABOVE MIDDLE C','#2563eb',ta]:null,nb:[null,null,-9,null,null],nbTxt:['C','C','C','C','C']}));
+S.v24meet=Object.assign(g24sc({state(t,L,c){const tm=wt('meet','middle')-0.1;return {brace:1,lad:1,climb:true,show:[null,tm+0.5,null],mid:prog(t,tm,0.4),hl:[0,t>=tm+0.5?1:0,0],nb:[null,tm+0.9],nOp:1,c1:['THEY MEET AT MIDDLE C','#16a34a',tm]}}}),{hideHost:'barnaby'});
+S.v24c5=Object.assign(g24sc({state(t,L,c){const tn=wt('c5','next')+0.3;return {brace:1,lad:1,climb:true,show:[null,-9,tn+0.5],hl:[0,0,t>=tn+0.5?1:0],nb:[null,-9,tn+0.9],c1:['THE NEXT C UP','#2563eb',tn]}}}),{hideHost:'barnaby'});
+S.v24c3=Object.assign(g24sc({state(t,L,c){const tn=wt('c3','down')+0.3;return {brace:1,lad:1,climb:true,show:[tn+0.5,-9,-9],hl:[t>=tn+0.5?1:0,0,0],nb:[tn+0.9,-9,-9],c1:['THE NEXT C DOWN','#ea580c',tn]}}}),{hideHost:'barnaby'});
+S.v24three=Object.assign(g24sc({state(t,L,c){const t0=wt('cthree','three')+0.2,T=[0,1,2].map(i=>t0+1.6+i*0.8);return {brace:1,lad:1,climb:true,show:T,nb:T,nbTxt:['1','2','3'],hl:T.map((x,i)=>t>=x&&t<x+0.7?1:0),c1:['THREE CS','#0d9488',t0],c2:t>=T[2]+0.6?['ON OUR TWO STAVES','#475569',T[2]+0.6]:null}}}),{hideHost:'barnaby'});
+const q24=(ask,ans,f)=>g24sc({state(t,L,c){const tk=CL[ask].end+0.3,ta=wt(ans,'at')-0.15,o=f(t,L,c,tk,ta,CL[ans].start);o.q=CL[ask].start+0.4;o.qEnd=ta;o.brace=1;o.show=o.show||[-9,-9,-9];return o}});
+S.v24q1=q24('q1ask','a1',(t,L,c,tk,ta)=>({mid:1,hl:[0,t>=ta?1:0,0],show:[null,-9,null],nb:[null,t>=ta?ta:null],nOp:1,...(t>=ta?{c1:['MIDDLE C','#16a34a',ta]}:{})}));
+S.v24q2=q24('q2ask','a2',(t,L,c,tk,ta)=>({show:[null,null,-9],nOp:1,hl:[0,0,t>=tk-1.5?1:0],c1:t>=ta?['THE C ABOVE MIDDLE C','#2563eb',ta]:null,nb:[null,-9,null],nbTxt:['C','C','C']}));
 S.outro24=Object.assign({},S.outro,{cut:true,ui:{ribbon:0,hosts:'bye',bubble:false}});
 S.outro24b=Object.assign({},S.outro12b,{cut:true});
 

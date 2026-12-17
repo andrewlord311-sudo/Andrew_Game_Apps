@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write script_video24.json: video 24, "The five Cs" (grand staff: treble + bass are one ladder, five Cs).
+"""Write script_video24.json: video 24, "The three Cs" (grand staff: treble + bass are one ladder, three Cs: C3, Middle C, C5; the ledger-line Cs come later).
 Script note: vault, Music teaching/Videos and channel/Video scripts/Videos 21 to 25 scripts.md (drafts 11 Dec 2026).
    python3 make_video24.py && ~/Projects/finances/.venv/bin/python3 build_timeline.py video24 --dry && python3 pacing_check.py video24
 """
@@ -45,7 +45,7 @@ clip('eight', 'barnaby', 'Eight Cees!' + B(0.8) + 'That is the piano\'s secret l
 scene('v24count', ['count', 'eight'], g=6.6, tail=3.8)
 for k, n in enumerate(['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']): play([n], 'count', None, 0.7 + k * 0.7, 'end', dur=0.9)
 
-# 3. the grand staff: five of the eight fit
+# 3. the grand staff: three of the eight Cs (C3, Middle C, C5)
 clip('two', 'barnaby', 'On paper we use two staves.' + B(0.7) + 'The treble stave is for high notes…' + B(0.6) + 'the bass stave is for low notes.', speed=SP, show='On paper we use two staves. The treble stave is for high notes… the bass stave is for low notes.')
 scene('v24two', ['two'], tail=3.0)
 clip('join', 'melody', 'Put them together…' + B(0.6) + 'and they make one long ladder.', speed=SP, show='Put them together… and they make one long ladder.')
@@ -56,11 +56,9 @@ clip('c5', 'melody', 'Here is the next Cee up…' + B(0.6) + 'in the treble stav
 scene('v24c5', ['c5'], tail=3.0); play(['c5'], 'c5', None, 0.9, 'end')
 clip('c3', 'barnaby', 'And the next Cee down…' + B(0.6) + 'in the bass stave.', speed=SP, show='And the next C down… in the bass stave.')
 scene('v24c3', ['c3'], tail=3.0); play(['c3'], 'c3', None, 0.9, 'end')
-clip('outer', 'melody', 'Two more Cees…' + B(0.5) + 'one very high…' + B(0.6) + 'one very low.' + B(0.7) + 'They sit on little extra lines.', speed=SP, show='Two more Cs… one very high… one very low. They sit on little extra lines.')
-scene('v24outer', ['outer'], tail=3.0); play(['c6'], 'outer', 'high', 0.5); play(['c2'], 'outer', 'low', 0.5)
-clip('five', 'barnaby', 'Five of the eight Cees…' + B(0.6) + 'fit on our two staves!', speed=SP, show='Five of the eight Cs… fit on our two staves!')
-scene('v24five', ['five'], tail=4.2)
-for i, n in enumerate(['c2', 'c3', 'c4', 'c5', 'c6']): play([n], 'five', 'five', 1.8 + i * 0.8, dur=0.9)
+clip('cthree', 'melody', 'Three Cees…' + B(0.6) + 'on our two staves!' + B(0.7) + 'The other Cees live much higher… and much lower.' + B(0.6) + 'We will visit them another day.', speed=SP, show='Three Cs… on our two staves! The other Cs live much higher… and much lower. We will visit them another day.')
+scene('v24three', ['cthree'], tail=4.2)
+for i, n in enumerate(['c3', 'c4', 'c5']): play([n], 'cthree', 'three', 1.8 + i * 0.8, dur=0.9)
 
 clip('yourturn24', 'barnaby', 'Your turn!' + B(0.4) + 'Look and listen.', '../video14/yourturn14', show='Your turn! Look and listen.')
 clip('q1ask', 'melody', 'Where do the two staves meet?', speed=SP)

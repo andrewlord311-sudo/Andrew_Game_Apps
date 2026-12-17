@@ -8,7 +8,7 @@ const dir = new URL('.', import.meta.url).pathname;
 const tl = JSON.parse(fs.readFileSync(`${dir}out/${name}/timeline.json`));
 const FPS = tl.fps, t0 = range[0] || 0, t1 = range[1] || tl.duration;
 const out = `${dir}out/${name}/${name}_v2${range[0] !== undefined && range.length === 2 && !isNaN(range[0]) ? '_part' : ''}.mp4`;
-const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+const b = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' })); const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
 await p.goto(`http://localhost:8767/video-pipeline/v2/engine.html?v=${name}`); await p.waitForFunction('window.READY===true');
 const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
   '-ss', String(t0), '-t', String(t1 - t0), '-i', `${dir}out/${name}/mix.wav`, '-af', 'loudnorm=I=-16.5:TP=-1.5:LRA=11,pan=stereo|c0=c0|c1=c0,aresample=44100',
