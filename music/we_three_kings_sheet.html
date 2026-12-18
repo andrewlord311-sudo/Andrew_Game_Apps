@@ -113,7 +113,7 @@
   <div class="look">
     <div><b>Spot the twins</b>Bars <i>1</i> and <i>5</i> are exactly the same. Can you find them?</div>
     <div><b>The longest note</b>Which notes last for <i>three</i> whole beats? Hold each one while you count 1, 2, 3.</div>
-    <div><b>Two hands, one tune</b>Black numbers are the right hand, blue numbers are the left. Both thumbs sit on Middle C!</div>
+    <div><b>Two hands, one tune</b>The top line is for your right hand, the bottom line for your left. Both thumbs sit on Middle C!</div>
   </div>
   <footer>
     <div class="hand">
@@ -123,7 +123,7 @@
     </div>
     <div class="friends">
       <div class="pals" id="pals"></div>
-      <div class="bubble">Play it with me!<small>Black numbers are the right hand, blue numbers are the left hand. Follow the star — and sway like a camel!</small></div>
+      <div class="bubble">Play it with me!<small>Top line: right hand, black numbers. Bottom line: left hand, blue numbers. Follow the star — and sway like a camel!</small></div>
     </div>
   </footer>
   <div class="brand"><span>Melody &amp; Barnaby's Music Nuggets · melodyandbarnaby.com</span><span>Hopkins, 1857 · public domain · this arrangement © Andrew Lord 2027</span></div>
@@ -189,12 +189,10 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   await document.fonts.load("600 17px Quicksand"); await document.fonts.ready;
   const { Renderer, Stave, StaveNote, Voice, Formatter, Dot, Barline } = VF;
 
-  // Single treble stave (the whole tune sits between low G and the G above
-  // Middle C), 32 bars in 3/4, 8 systems of 4. The systems are kept tight
-  // (SYSH 110) so the music plus the three boxes below it still clear the
-  // footer; the lyric line is blank (Andrew types the words), so the
-  // bottom of each system is just the stave.
-  const SYSH = 110, W = 1040, H = 910, S = H / (46 + SYSH * 8 + 6);
+  // Grand staff (Andrew, 18 Dec): right hand on the treble stave, left hand on
+  // the bass stave. 32 bars in 3/4, 4 systems of 8 (verse on the first two,
+  // chorus on the last two). A hand that is not playing has rests.
+  const SYSH = 222, W = 1040, H = 910, S = H / (30 + SYSH * 4);
   const host = document.getElementById("music");
   const r = new Renderer(host, Renderer.Backends.SVG); r.resize(W, H);
   const ctx = r.getContext(); ctx.scale(S, S);
@@ -243,66 +241,90 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   const meas = document.createElement("canvas").getContext("2d"); meas.font = "600 17px Quicksand";
   const wid = n => meas.measureText(n[2] || "").width;
   const need = (n, nx) => Math.max(29 * space(n[1]), (wid(n) + (nx ? wid(nx) : wid(n))) / 2 + (n[4] ? 20 : 12));
-  const SYS = [0, 1, 2, 3, 4, 5, 6, 7].map(i => ({ y: 46 + i * SYSH, from: i * 4 }));
+  const SYS = [0, 1, 2, 3].map(i => ({ y: 30 + i * SYSH, from: i * 8 }));
   const svg = host.querySelector("svg");
   const overlay = [];                                   // text we add after drawing, in drawing units
+  const { StaveConnector } = VF;
 
   SYS.forEach((sys, si) => {
-    const head = si === 0 ? 62 : 34;                    // room for clef (+ time signature)
-    const wts = [0, 1, 2, 3].map(b => BARS[sys.from + b].reduce((a, n, i, all) => a + need(n, all[i + 1]), 0) + 34);
-    const tot = wts.reduce((a, c) => a + c, 0);
+    const head = si === 0 ? 56 : 32;                    // room for clefs (+ time signature)
+    const bw = (R - L - head) / 8;
     let x = L;
-    for (let b = 0; b < 4; b++) {
-      const w = (R - L - head) * wts[b] / tot + (b === 0 ? head : 0);
-      const st = new Stave(x, sys.y, w);
-      if (b === 0) { st.addClef("treble"); if (si === 0) st.addTimeSignature("3/4"); }
-      if (si === SYS.length - 1 && b === 3) st.setEndBarType(Barline.type.END);
-      st.setContext(ctx);
-      st.draw();
-      const spec = BARS[sys.from + b];
-      const notes = spec.map(([k, d]) => {
-        const n = new StaveNote({ keys: [k], duration: d, autoStem: true });
-        if (d.endsWith("d")) Dot.buildAndAttach([n], { all: true });
-        return n;
-      });
-      const voice = new Voice({ numBeats: 3, beatValue: 4 }).addTickables(notes);
-      new Formatter().joinVoices([voice]).format([voice], w - (st.getNoteStartX() - x) - 16);
-      // place each note ourselves (VexFlow's formatter crowds the start of the bar)
-      const pad = 10, avail = w - (st.getNoteStartX() - x) - Math.max(pad, wid(spec[0]) / 2 - 2) - 14 - wid(spec[spec.length - 1]) / 4;
-      const sum = spec.reduce((a, n, i) => a + need(n, spec[i + 1]), 0);
-      let off = Math.max(pad, wid(spec[0]) / 2 - 2);
-      notes.forEach((n, i) => { n.getTickContext().setX(off); off += avail * need(spec[i], spec[i + 1]) / sum; });
-      voice.draw(ctx, st);
-      const top = st.getYForLine(0), bottom = st.getYForLine(4);
-      notes.forEach((n, i) => {
-        const [, , syl, fing, hy] = spec[i];
-        const cx = (n.getNoteHeadBeginX() + n.getNoteHeadEndX()) / 2;
-        overlay.push(["lyric", cx, bottom + 32, syl, "middle", n, hy]);
-        if (fing) {
-          const isLH = fing[0] === "L";
-          overlay.push([isLH ? "finger low" : "finger", cx, top - 10, isLH ? fing.slice(1) : fing, "middle"]);
-        }
-      });
-      if (si === 0 && b === 0) {
-        overlay.push(["tempo", st.getX(), top - 40, "Swaying gently", "start"]);
-        const n0 = notes[0]; overlay.push(["ital", n0.getNoteHeadBeginX() - 44, bottom + 46, "mf", "start"]);
+    for (let b = 0; b < 8; b++) {
+      const w = bw + (b === 0 ? head : 0);
+      const top_ = new Stave(x, sys.y, w), low = new Stave(x, sys.y + 92, w);
+      if (b === 0) {
+        top_.addClef("treble"); low.addClef("bass");
+        if (si === 0) { top_.addTimeSignature("3/4"); low.addTimeSignature("3/4"); }
+        const nsx = Math.max(top_.getNoteStartX(), low.getNoteStartX());
+        top_.setNoteStartX(nsx); low.setNoteStartX(nsx);
       }
-      if (si === 0 && b === 3) overlay.push(["tempo hand", st.getX() + st.getWidth(), top - 40, "Both thumbs on Middle C", "end"]);
-      if (si > 0 && b === 0) overlay.push(["barno", st.getX() + 4, top - 20, String(sys.from + 1), "start"]);
+      const last = si === SYS.length - 1 && b === 7;
+      if (last) { top_.setEndBarType(Barline.type.END); low.setEndBarType(Barline.type.END); }
+      top_.setContext(ctx).draw(); low.setContext(ctx).draw();
+      if (b === 0) {
+        new StaveConnector(top_, low).setType("brace").setContext(ctx).draw();
+        new StaveConnector(top_, low).setType("singleLeft").setContext(ctx).draw();
+      }
+      new StaveConnector(top_, low).setType(last ? "boldDoubleRight" : "singleRight").setContext(ctx).draw();
+
+      const spec = BARS[sys.from + b];
+      const isLH = n => (n[3] || "").startsWith("L");
+      const hands = [false, true].map(left => {
+        const clef = left ? "bass" : "treble", restKey = left ? "d/3" : "b/4";
+        if (spec.every(n => isLH(n) !== left)) {          // silent all bar: one centred bar rest
+          const rest = new StaveNote({ clef, keys: [restKey], duration: "wr", alignCenter: true });
+          return { whole: true, notes: [rest] };
+        }
+        const notes = [];
+        spec.forEach(n => {
+          const [k, d] = n;
+          if (isLH(n) === left) {
+            const note = new StaveNote({ clef, keys: [k], duration: d, autoStem: true });
+            if (d.endsWith("d")) Dot.buildAndAttach([note], { all: true });
+            note.spec = n; notes.push(note);
+          } else {                                        // the other hand is playing: crotchet rests
+            for (let i = 0; i < BEATS[d]; i++) notes.push(new StaveNote({ clef, keys: [restKey], duration: "qr" }));
+          }
+        });
+        return { whole: false, notes };
+      });
+      const voices = hands.map(h => new Voice({ numBeats: 3, beatValue: 4 }).setMode(Voice.Mode.SOFT).addTickables(h.notes));
+      const avail = w - (top_.getNoteStartX() - x);
+      voices.forEach(v => new Formatter().joinVoices([v]));
+      new Formatter().format(voices, avail - 16);
+      // place each beat ourselves, so the two hands line up and bars are even
+      hands.forEach(h => {
+        if (h.whole) return;
+        let beat = 0;
+        h.notes.forEach(n => {
+          n.getTickContext().setX(10 + beat * (avail - 14) / 3);
+          beat += BEATS[n.getDuration() + (n.getModifiersByType("Dot").length ? "d" : "")];
+        });
+      });
+      voices[0].draw(ctx, top_); voices[1].draw(ctx, low);
+      const rhTop = top_.getYForLine(0), lhBottom = low.getYForLine(4);
+      hands.forEach((h, left) => h.notes.forEach(n => {
+        if (!n.spec) return;
+        const fing = n.spec[3], cx = (n.getNoteHeadBeginX() + n.getNoteHeadEndX()) / 2;
+        overlay.push([left ? "finger low" : "finger", cx, left ? lhBottom + 26 : rhTop - 9, left ? fing.slice(1) : fing, "middle"]);
+      }));
+      if (si === 0 && b === 0) {
+        overlay.push(["tempo", top_.getX(), rhTop - 26, "Swaying gently", "start"]);
+        overlay.push(["ital", top_.getNoteStartX() + 4, top_.getYForLine(4) + 30, "mf", "start"]);
+      }
+      if (si === 0 && b === 7) overlay.push(["tempo hand", top_.getX() + top_.getWidth(), rhTop - 26, "Both thumbs on Middle C", "end"]);
+      if (si > 0 && b === 0) overlay.push(["barno", top_.getX() + 4, top_.getYForLine(0) - 14, String(sys.from + 1), "start"]);
       x += w;
     }
   });
 
-  // lyrics (blank here — Andrew types them), with spaced hyphens between syllables of one word
   const g = el(svg, "g");
-  const lyr = overlay.filter(o => o[0] === "lyric");
   overlay.forEach(o => {
     const [cls, x, y, t, anchor] = o;
     if (cls === "barno") { el(g, "rect", { x: x - 6, y: y - 10, width: 13, height: 13, fill: "none", stroke: "#1d1a17", "stroke-width": .8 }); el(g, "text", { class: cls, x: x + .5, y: y, "text-anchor": "middle" }, t); return; }
     el(g, "text", { class: cls, x, y, "text-anchor": anchor }, t);
   });
-  const wd = t => meas.measureText(t).width;
-  lyr.forEach((o, i) => { const nx = lyr[i + 1]; if (o[6] && nx) el(g, "text", { class: "lyric", x: ((o[1] + wd(o[3]) / 2) + (nx[1] - wd(nx[3]) / 2)) / 2, y: o[2], "text-anchor": "middle" }, "-"); });
   document.body.dataset.ready = "1";
 })().catch(e => { document.body.dataset.ready = "error: " + e; console.error(e); });
 </script>
