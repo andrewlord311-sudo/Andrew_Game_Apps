@@ -128,3 +128,5 @@ Three graphics, all vertical 1080×1920, in the site's own style (teal #0f766e, 
 - Don't claim a child is playing — the piano in this short is the site's own animated piano, not a performance. The short advertises the pathway; the playing is a demonstration of the first steps.
 - Everything is free — say "free, no sign-up", never "buy" or "download for £".
 - UK spelling with US terms alongside (e.g. "favourite" in descriptions is fine; "note values" are crotchets in the UK, quarter notes in the US — this short names no note values, so nothing to translate).
+
+**Andrew checked (18 Dec):** text only, no voiceover; cut to about 25 seconds, not 45. Claude records and edits it.
