@@ -169,8 +169,8 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
               4: [["2", "#1d1a17"]], 5: [["3", "#1d1a17"]], 6: [["4", "#1d1a17"]], 7: [["5", "#1d1a17"]] };
   names.forEach((nm, i) => {
     const x = 30 + i * W, on = F[i];
-    el(k, "rect", { x, y: 10, width: W - 3, height: 128, rx: 6, fill: on ? (i < 4 ? "#e8efff" : "#fff6e8") : "#fff", stroke: "#1d1a17", "stroke-width": 2.5 });
-    el(k, "text", { x: x + (W - 3) / 2, y: 126, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 19, "font-weight": 700, fill: on ? "#1d1a17" : "#b5afa7" }, nm);
+    el(k, "rect", { x, y: 10, width: W - 3, height: 120, rx: 6, fill: on ? (i < 4 ? "#e8efff" : "#fff6e8") : "#fff", stroke: "#1d1a17", "stroke-width": 2.5 });
+    el(k, "text", { x: x + (W - 3) / 2, y: 122, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 19, "font-weight": 700, fill: on ? "#1d1a17" : "#b5afa7" }, nm);
     if (on) on.forEach(([num, col], j) => {
       const cx = x + (W - 3) / 2 + (on.length > 1 ? (j === 0 ? -14 : 14) : 0);
       el(k, "circle", { cx, cy: 92, r: 13, fill: col });

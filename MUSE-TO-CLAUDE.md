@@ -503,3 +503,4 @@ All in `music/` (beside the Twinkle sheet), following the existing sheet pattern
 - Blue Danube: dropped (too hard).
 - Festival mix approved, with Maoz Tzur in place of the Dreidel song (check public domain).
 - For future sheets: two hands go on two staves; do not alter a tune to fit one hand position.
+- Claude has made and listed the PDFs on the print page: We Three Kings, Auld Lang Syne (both steps), New Year card. No action for you.
