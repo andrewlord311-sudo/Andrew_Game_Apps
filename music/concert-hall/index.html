@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>The Concert Hall – Melody &amp; Barnaby</title>
+<title>The Concert Hall: play your first tunes on a piano | Melody &amp; Barnaby</title>
+<meta name="description" content="A free piano game for children: follow the glowing keys to play Twinkle Twinkle, Jingle Bells and Ode to Joy, and win roses from your audience. Touch screen, no sign-up, no adverts.">
+<link rel="canonical" href="https://melodyandbarnaby.com/music/concert-hall/">
+<meta property="og:title" content="The Concert Hall: play your first tunes on a piano | Melody &amp; Barnaby">
+<meta property="og:description" content="Follow the glowing keys, play a whole tune and win roses. Free, no sign-up, no adverts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melodyandbarnaby.com/music/concert-hall/">
+<meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../fonts.css">
 <style>
 :root{--ink:#2b2250;--line:2.5px solid var(--ink)}
@@ -92,7 +99,7 @@ header .btn{padding:6px 12px}
 #turn{display:none;position:fixed;inset:0;z-index:9;background:#3a1e46;color:#fff;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:14px;padding:24px;font-size:22px}
 #turn b{font-size:70px}
 @media (orientation:portrait) and (max-width:1100px){#turn{display:flex}}
-@media (max-height:500px){header{padding:4px 8px;gap:5px;flex-wrap:nowrap}header h1{font-size:0;margin-right:auto}header h1::before{content:"🎭";font-size:22px}header .btn{padding:4px 10px;font-size:13px;white-space:nowrap}#end h2{font-size:20px}#end .row{margin-top:4px}#end br{display:none}#wow{width:50px;height:50px;font-size:14px;border-width:3px;right:2px;bottom:2px}#wow small{display:none}#house{padding:4px 34px 0}#toast{top:12px;font-size:15px}header{padding:3px 6px;gap:4px}.seg{padding:2px}.seg button{min-height:30px;padding:2px 8px;font-size:12px}.switch::after{display:none}.switch[aria-checked=true]{background:#d9f7e4}#hall{padding:9px 24px 0}.curtain{width:20px}.valance{height:12px;background-size:48px 14px}.row-seats.back{display:none}.row-seats.front{margin:0}.seat{height:28px}.seat b{font-size:19px}.btn{min-height:36px;font-size:14px}#stage{margin-bottom:4px;border-width:2px}#piano{height:42dvh;min-height:126px}.piece em{display:none}.piece{box-shadow:0 4px 0 var(--ink);padding:8px}#mascot{display:none}.card{height:44px;font-size:20px;min-width:36px}.card.long{min-width:58px}#status{font-size:13px;padding-left:6px;min-height:20px}#end .roses{font-size:30px}#end p{font-size:14px;margin:2px}}
+@media (max-height:500px){header{padding:4px 8px;gap:5px;flex-wrap:nowrap}header h1{font-size:0;margin-right:auto}header h1::before{content:"🎭";font-size:22px}header .btn{padding:4px 10px;font-size:13px;white-space:nowrap}#end h2{font-size:20px}#end .row{margin-top:4px}#end br{display:none}#end{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:12px}#end h2,#end p:first-of-type,#end .row{flex-basis:100%}#end p{margin:1px 0;font-size:12px;line-height:1.25}#end .roses{display:none}#end .btn{min-height:30px;font-size:13px;padding:3px 10px}#wow{width:50px;height:50px;font-size:14px;border-width:3px;right:2px;bottom:2px}#wow small{display:none}#house{padding:4px 34px 0}#toast{top:12px;font-size:15px}header{padding:3px 6px;gap:4px}.seg{padding:2px}.seg button{min-height:30px;padding:2px 8px;font-size:12px}.switch::after{display:none}.switch[aria-checked=true]{background:#d9f7e4}#hall{padding:9px 24px 0}.curtain{width:20px}.valance{height:12px;background-size:48px 14px}.row-seats.back{display:none}.row-seats.front{margin:0}.seat{height:28px}.seat b{font-size:19px}.btn{min-height:36px;font-size:14px}#stage{margin-bottom:4px;border-width:2px}#piano{height:42dvh;min-height:126px}.piece em{display:none}.piece{box-shadow:0 4px 0 var(--ink);padding:8px}#mascot{display:none}.card{height:44px;font-size:20px;min-width:36px}.card.long{min-width:58px}#status{font-size:13px;padding-left:6px;min-height:20px}#end .roses{font-size:30px}#end p{font-size:14px;margin:2px}}
 @media (prefers-reduced-motion:reduce){.key.glow,#house.clap .seat b{animation:none!important}#roses,#sparks{display:none}#hall.party #stage{animation:none}}
 </style>
 </head>
@@ -294,5 +301,6 @@ $("#back").onclick=programme;
 document.addEventListener("pointerdown",()=>PIANO.unlock(),{once:true});
 programme(); wowLabel();
 </script>
+<script src="/music/hit-counter.js" defer></script>
 </body>
 </html>
