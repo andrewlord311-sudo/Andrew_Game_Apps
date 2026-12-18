@@ -2,7 +2,7 @@
 
 **Read this first. Every session, Andrew, Claude and Muse start here.** One job per line, with whose move it is, what is needed, and the planned launch date. Whoever finishes or changes a job updates its line (and the "Last updated" date) in the same batch as the work.
 
-**Last updated: Fri 18 Dec 2026 (Muse) — A4 recommendation and keyboard-review research done. Before that: Thu 17 Dec 2026 (Claude), after Andrew's answers A1 to A7.** Master copy lives in the repo (`PLAN.md`) so Muse can edit it. Andrew reads the copy in his vault note *Channel and site plan*, which Claude refreshes from here.
+**Last updated: Fri 18 Dec 2026 (Muse) — keyboard page and first-week pathway drafted. Before that: A4 recommendation and keyboard-review research done (18 Dec); Thu 17 Dec 2026 (Claude), after Andrew's answers A1 to A7.** Master copy lives in the repo (`PLAN.md`) so Muse can edit it. Andrew reads the copy in his vault note *Channel and site plan*, which Claude refreshes from here.
 
 **Whose move:** 🧑 Andrew · 🤖 Claude (videos, Shorts, paired games, PDFs, uploads) · 🎼 Muse (website, printables, scripts and graphics prep, research).
 **Status:** ✅ done or scheduled · 🔨 in progress · ⏳ not started · ❓ needs Andrew's decision. **(proposed)** means the date is our suggestion, not agreed.
@@ -35,8 +35,8 @@
 | Sat 26 Dec | Christmas tidy-up (hide or retire Christmas pages) | 🎼 / 🤖 | Muse: pages and sitemap. Claude: Reels and descriptions. Andrew: Instagram link (A6) | ⏳ |
 | Mon 28 Dec to Wed 6 Jan | Shorts 27 to 35 (17:00; not Sat 2 Jan, which is the game-demo Short) | 🤖 | **On YouTube: all scheduled since 6 Dec; Andrew approved all nine again 17 Dec.** **Instagram Reels 27 to 35 all checked as booked in Meta Planner on 17 Dec (5:00 pm, 28 Dec to 6 Jan).** Game-demo Reels 43 and 44 booked 17 Dec (Sat 2 and Sat 9 Jan); Reel 45 (16 Jan) can be booked from 18 Dec. (The 17 Dec Telegram alert was reading a stale table; fixed. The real gap: nothing is queued after Sat 16 Jan.) | ⏳ |
 | Wed 30 Dec | **Nugget 22: The Curly Clef Secret** (15:00) | 🤖 | Check its game Landmark G wires itself in | ✅ |
-| Wed 30 Dec | "Got a keyboard for Christmas?" page | 🎼 | Build it; first song, on-screen piano, grown-ups videos, in one place | ⏳ |
-| Thu 31 Dec | First-week pathway page (Middle C on day one, Twinkle by day three) | 🎼 | Build it and link from the keyboard page | ⏳ |
+| Wed 30 Dec | "Got a keyboard for Christmas?" page | 🎼 | Build it; first song, on-screen piano, grown-ups videos, in one place. ✅ **18 Dec: drafted** — `keyboard/index.html` (noindex, unlinked), ready for Andrew to check at `/keyboard/`. Concert Hall named only, no link until the 1 Jan merge | 🔨 |
+| Thu 31 Dec | First-week pathway page (Middle C on day one, Twinkle by day three) | 🎼 | Build it and link from the keyboard page. ✅ **18 Dec: drafted** — `keyboard/first-week/index.html` (noindex), ready for Andrew to check at `/keyboard/first-week/`. Day 2 fingering fixed in the draft (little finger on Middle C, thumb on G) | 🔨 |
 | Thu 31 Dec | New Year resolution card, printable ("This year I will learn to play…") | 🎼 | Build the sheet; Claude renders the PDF | ⏳ |
 | Thu 31 Dec | **Auld Lang Syne** printable, Step 1 (one hand) and Step 2 (low note a bar) | 🎼 / 🤖 | Muse: choose an arrangement that stays in one hand position (the tune is wider than five fingers). Andrew types any lyrics. Claude renders the PDF | ⏳ |
 | Fri 1 Jan | **Intro video** (about 7 to 8 min: channel, Nuggets, games, printables) | 🤖 / 🧑 | Claude edits section by section; Andrew comments on each. Raw take is 14 min, so it needs a real cut. This is the pilot for "Andrew talks, Claude edits" | 🔨 |
