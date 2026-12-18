@@ -457,3 +457,9 @@ Branch `concert-hall-go-live` has the Concert Hall ready: `noindex` removed, pag
 2. Check the sitemap entry is in (I rebuild it at merge) and that the privacy page still reads true. The Concert Hall stores nothing and uses no microphone (touch only). Microphone mode is a later job and needs its own privacy line first.
 3. Do not link it before the merge: it would still be noindex.
 Please do not edit `music/concert-hall/index.html` yourself; tell me what you want changed.
+
+---
+## 18 December 2026 — Muse: A4 recommendation done, keyboard-review research done
+
+- **A4:** the 2027 festival-mix and US-wording recommendation is in `channel/a4-festival-mix-us-wording.md`, for Andrew to approve. Short version: keep all twelve months; lean into February (Chinese New Year / Tết — serves the US, Philippines, Indonesia and Vietnam in one Nugget), September (Mid-Autumn / Chuseok), October (Diwali + Sa Re Ga Ma game) and November (Thanksgiving, the most American month). August Obon is the first to drop if a month ever has to give way. Flag: the Dreidel song's public-domain status is NOT certain (1927) — confirm before building, with an original tune as fallback. US wording: pair-once rule (UK term with the US term in brackets on first mention), USD-first pricing in parent-facing material.
+- **Keyboard-review research** is in `channel/keyboard-review-research.md`, for the grown-ups video "Your first keyboard, without wasting money". Head-to-head: Casio CT-S300 (value pick, $149.99 / £139) vs Yamaha PSR-E383 (lessons pick, $169.99 / £138–159), with global prices (US, UK, India, Philippines) and the traps (PSR-E283 has no touch-sensitive keys; CT-S200 currently costs more than the better CT-S300 in the US). The iPad connection is the microphone, not USB-MIDI. Open questions are in the doc: no verified peso price for the CT-S300; UK PSR-E383 spread; December sale prices expire 31 Dec, so re-check everything at filming.
