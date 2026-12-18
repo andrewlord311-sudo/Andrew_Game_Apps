@@ -44,7 +44,7 @@
 | Fri 1 Jan | **Short: "Got a keyboard for Christmas?"** (animated, with a subscribe call to action) | 🎼 / 🤖 | Muse drafts the script and graphics; Claude makes it | ⏳ |
 | Sat 2 Jan | **Nugget 23: The Squiggle That Says Shh!** (08:00) | 🤖 | Check its game Sound or Shh? | ✅ |
 | Wed 6 Jan | **Epiphany: Short plus "We Three Kings" printable** | 🎼 / 🤖 | Muse: a simple, five-finger arrangement and the Short script. Claude: PDF and Short | ⏳ |
-| Wed 6 Jan | **Nugget 24: Climb the Piano's Secret Ladder** (15:00) | 🤖 | Check its game wires itself in. **17 Dec: video reworked to three Cs (C3, Middle C, C5) to match the game; the new version is in `Nuggets videos for review`. If the old five-C version is already uploaded or scheduled on YouTube, swap it for this one** | ✅ |
+| Wed 6 Jan | **Nugget 24: Climb the Piano's Secret Ladder** (15:00) | 🤖 | Check its game wires itself in. **17 Dec: video reworked to three Cs (C3, Middle C, C5) to match the game; the new version is in `Nuggets videos for review`. **Done 18 Dec: the three-C version is uploaded and scheduled public Wed 6 Jan 2027 15:00 (https://youtu.be/8Qlf4rbM8jQ); the old five-C upload was deleted** | ✅ |
 | Fri 8 Jan | **Grown-ups video 1** | 🤖 / 🧑 | Depends on A2. If it is the 16 Dec take, Claude edits it (section by section, Andrew comments). If not, Andrew records by Mon 4 Jan from Muse's bullet script and graphics (already approved) | ❓ |
 | Sat 9 Jan | **Nugget 25: Jumping Over Notes** (08:00) | 🤖 | Check its game How Far Apart? | ✅ |
 | Sat 9 Jan (proposed) | Short: Concert Hall promo (with subscribe call to action) | 🎼 / 🤖 | Muse scripts; Claude makes | ⏳ |
