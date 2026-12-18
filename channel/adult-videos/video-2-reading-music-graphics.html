@@ -55,12 +55,11 @@
   .endcard p{color:#d7e3ee}
   .endcard .url{font-size:20px;font-weight:800;color:var(--gold)}
   .bug{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-  /* Stave diagram */
+  /* Stave diagram: drawn by VexFlow, so the clef is always the right size for the lines */
   .stave{position:relative;margin:26px 0 10px;padding:10px 0}
-  .stave .line{height:3px;background:var(--navy);margin:14px 0;border-radius:2px}
-  .stave .line.gline{background:var(--gold);height:5px}
-  .stave .clef{position:absolute;left:18px;top:-38px;font-size:120px;line-height:1;color:var(--navy);font-family:"Segoe UI Symbol","Noto Music",serif}
-  .stave .glabel{position:absolute;right:0;top:52%;transform:translateY(-50%);font-weight:800;font-size:17px;color:#8a6d00;background:var(--cream);border:2px solid var(--gold);border-radius:999px;padding:4px 12px}
+  .stave .vfclef{max-width:620px}
+  .vfclef svg{width:100%;height:auto;display:block}
+  .stave .glabel{position:absolute;right:0;top:61%;transform:translateY(-50%);font-weight:800;font-size:17px;color:#8a6d00;background:var(--cream);border:2px solid var(--gold);border-radius:999px;padding:4px 12px}
   .stave .high{position:absolute;right:0;top:-14px;font-weight:800;font-size:15px;color:var(--teal)}
   /* Lines and spaces */
   .ls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
@@ -76,7 +75,7 @@
   .value small{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-top:2px}
   .tune{font-size:34px;font-weight:900;letter-spacing:.14em;color:var(--navy);text-align:center;margin:20px 0 6px}
   .tune small{display:block;font-size:18px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:8px}
-  @media(max-width:640px){.g-inner{padding:28px 22px}.g h2{font-size:28px}.cards,.steps,.ls,.values{grid-template-columns:1fr;flex-direction:column}.arrow{transform:rotate(90deg)}.stave .clef{font-size:84px;top:-22px}}
+  @media(max-width:640px){.g-inner{padding:28px 22px}.g h2{font-size:28px}.cards,.steps,.ls,.values{grid-template-columns:1fr;flex-direction:column}.arrow{transform:rotate(90deg)}}
   @media print{body{background:#fff}header,.note{display:none}.g{break-inside:avoid;box-shadow:none}}
 </style>
 </head>
@@ -101,17 +100,10 @@
 <figure><div class="g"><div class="g-inner">
   <div class="g-kicker">G2 · The stave · 0:45–2:30</div>
   <h2>Five lines, four spaces — <span>and one curl</span></h2>
-  <div class="stave">
-    <span class="high">Higher up = higher note ↑</span>
-    <div class="line"></div><div class="line"></div><div class="line"></div>
-    <div class="line gline"></div>
-    <div class="line"></div>
-    <span class="clef">𝄞</span>
-    <span class="glabel">← the G line</span>
-  </div>
+  <div class="stave"><span class="high">Higher up = higher note ↑</span><div class="vfclef" data-gline="1" data-w="240"></div><span class="glabel">← the G line</span></div>
   <p class="lede">The treble clef is also called the G clef — it curls around the second line up, the G line. Everything else is counted from it.</p>
   <p class="src">The stave is called the staff in American books — same thing. Nugget 22, “The Curly Clef Secret”, is the child’s version of the same curl.</p>
-</div></div><figcaption><b>G2 — The stave.</b> Appears on the “five lines” line; the gold line is the G line, second from the bottom. The clef character (𝄞) needs a music font — if it does not render, use the site’s clef art instead.</figcaption></figure>
+</div></div><figcaption><b>G2 — The stave.</b> Appears on the “five lines” line; the gold line is the G line, second from the bottom. The clef is drawn with the site’s music engine, so it sits correctly on the lines.</figcaption></figure>
 
 <figure><div class="g"><div class="g-inner">
   <div class="g-kicker">G3 · Lines and spaces · 2:30–4:15</div>
@@ -165,10 +157,10 @@
   <div class="g-kicker">G7 · Your child is learning this too · 9:30–10:20</div>
   <h2>The same two ideas — <span>child version, grown-up version</span></h2>
   <div class="cards">
-    <div class="card"><div class="big">𝄞</div><p><b>Nugget 22 — “The Curly Clef Secret”</b><br>Your child already knows the curl. This video is the grown-up version of it.</p></div>
+    <div class="card"><div class="vfclef" data-w="90" data-scale="1" style="max-width:110px;margin:0 auto"></div><p><b>Nugget 22 — “The Curly Clef Secret”</b><br>Your child already knows the curl. This video is the grown-up version of it.</p></div>
     <div class="card"><div class="big">4/4</div><p><b>Nugget 28 — “Time signatures”</b><br>Wed 13 Jan, two days before this video. Four crotchet beats in a bar — the same 4/4 you just learned.</p></div>
   </div>
-</div></div><figcaption><b>G7 — Your child is learning this too.</b> Appears before the chart in the challenge section — the tie-in, not a new lesson. If the clef glyph does not render, use the site’s clef art.</figcaption></figure>
+</div></div><figcaption><b>G7 — Your child is learning this too.</b> Appears before the chart in the challenge section — the tie-in, not a new lesson. </figcaption></figure>
 
 <figure><div class="g"><div class="g-inner">
   <div class="g-kicker">G8 · Week-2 chart — printable · 9:30–10:20</div>
@@ -213,5 +205,25 @@
 <div class="note"><b>Do-not-quote (for the editor and the description too):</b> no “music raises IQ” / Mozart-effect benefit claims; no “73% of adult beginners quit”; no “sit in and your child won’t quit”; no invented first-year dropout rate; no claim co-learning is proven (it’s Andrew’s approach); no claim taster lessons reduce dropout; no “65%/47% parents remind/help” figures; no claim that learning to read music makes a child better at school. No new research claims in this video at all — the only evidence lines are callbacks to video 1’s checked sources. Full citations and caveats: <i>video-1-evidence-and-treatment.md</i>. Bullet script and edit plan: <i>video-2-reading-music-bullet-script.md</i>. The video 2 topic and the video 3 topic are both proposals until Andrew approves them.</div>
 
 </main>
+<script src="../../video-pipeline/vendor/vexflow.js"></script>
+<script>
+(async () => {
+  const VF = VexFlow;
+  await VF.loadFonts("Bravura"); VF.setFonts("Bravura");
+  document.querySelectorAll(".vfclef").forEach(host => {
+    const w = +host.dataset.w, h = 120;
+    const r = new VF.Renderer(host, VF.Renderer.Backends.SVG); r.resize(w, h);
+    const ctx = r.getContext(), st = new VF.Stave(2, 0, w - 4);
+    st.addClef("treble"); st.setContext(ctx).draw();
+    const svg = host.querySelector("svg");
+    if (host.dataset.gline) {
+      const l = document.createElementNS("http://www.w3.org/2000/svg", "rect"), y = st.getYForLine(3);
+      [["x", 2], ["y", y - 1], ["width", w - 4], ["height", 2], ["fill", "#f2b705"]].forEach(([k, v]) => l.setAttribute(k, v));
+      l.setAttribute("opacity", ".75"); svg.appendChild(l);
+    }
+    svg.setAttribute("viewBox", `0 10 ${w} 105`); svg.removeAttribute("width"); svg.removeAttribute("height"); svg.style.width = "100%"; svg.style.height = "auto";
+  });
+})();
+</script>
 </body>
 </html>
