@@ -1,6 +1,6 @@
 # A4 — 2027 festival mix and US wording
 
-**DRAFT for Andrew to approve — not published.** Prepared 18 Dec 2026.
+**Approved by Andrew, 18 Dec 2026, with the Dreidel song swapped out** (use a clearly public-domain Hanukkah tune, proposed: Maoz Tzur, to be checked before building). Prepared 18 Dec 2026.
 
 ## Where the audience actually is
 
@@ -35,7 +35,7 @@ Two more facts that shape this note: 99% of viewers are new and 99% are not subs
 - **June — Make Music Day, play your favourite piece.** 21 June 2027. No festival-specific song to learn, which makes it the lightest month to produce — a good breather before the autumn run. Works everywhere, since it is a global event.
 - **July — Tanabata, "Tanabata-sama".** A Japanese festival (7 Jul) with a lovely, simple melody. Japan is not in the top five, so this is the most "for its own sake" month — keep it because the calendar needs a July, and because a Japanese festival rounds out the world map. Low effort is fine.
 - **August — Obon, "Tanko Bushi".** Also Japanese (mid-August, around 13–15 Aug). Same reasoning as July: keep for balance, low effort. If either July or August ever has to give way to a scheduling crunch, August is the one to drop first — two Japanese months in a row is the one place the calendar repeats itself.
-- **December — Hanukkah, Dreidel song.** See the flag below.
+- **December — Hanukkah, Maoz Tzur** (not the Dreidel song; Andrew, 18 Dec). See the flag below.
 
 **One gap worth noting, not filling yet:** there is nothing in the calendar for the Philippines specifically (no Filipino festival month), even though the Philippines is the second-biggest audience. February's Lunar New Year and September's moon festival both reach Filipino families indirectly, which is probably enough for 2027. If a Filipino festival is ever added, the obvious candidate is a Christmas carol month — the Philippines celebrates Christmas longer than anywhere else — but December is already taken. Flag for 2028, not a change for 2027.
 

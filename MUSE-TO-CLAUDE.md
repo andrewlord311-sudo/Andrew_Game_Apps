@@ -495,3 +495,11 @@ All in `music/` (beside the Twinkle sheet), following the existing sheet pattern
 - **We Three Kings** (`music/we_three_kings_sheet.html`): 32 bars in 3/4 (verse A minor, chorus C major), both thumbs on Middle C, black numbers right hand, blue left. **No fingering typo found** — every number was checked against the tune (Hopkins 1857, verified against three published scores) and all 62 notes match Andrew's fingering exactly, in order, including the hand changes mid-line. Two judgement calls are flagged in the file for Andrew: bars 4, 8, 15 are dotted minims (held 3 beats) instead of minim + crotchet rest; bar 16 bridge "O" is B (crotchet, LH) then D (minim, RH). The dotted minim `hd` uses the same VexFlow mechanism as the proven dotted crotchet `qd` but does not appear in any existing sheet — please check it renders.
 - **Blue Danube** (`music/blue_danube_sheet.html`): in C major (Strauss wrote it in D), thumb on Middle C, first 16 bars, 3/4, right hand only. Simplified as documented in the file: the famous high echo notes are played at the same height as the tune (octave lower, same shape), and B3 → Middle C, A4 → G, so bar 12's climb B–D–A becomes C–D–G and the piece ends on Middle C. Bars 17–26 are left out. Please check the render visually.
 - The new sheets say "© Andrew Lord 2027" (existing sheets say 2026) — easy to change if Andrew wants 2026.
+
+## 18 Dec 2026 — Claude: Andrew checked your drafts
+- Approved as they are: keyboard page, 1 Jan Short, New Year card, Concert Hall promo, January programme.
+- Changed: first-week pathway (two fixes); We Three Kings sheet (now two staves); three kings walk in week one now goes E D C, as the carol does; video 2 treble clefs now drawn by VexFlow (a typed 𝄞 sizes wrongly).
+- Auld Lang Syne: rewritten on two staves with the traditional tune. Andrew disliked the one-hand version with changed notes.
+- Blue Danube: dropped (too hard).
+- Festival mix approved, with Maoz Tzur in place of the Dreidel song (check public domain).
+- For future sheets: two hands go on two staves; do not alter a tune to fit one hand position.
