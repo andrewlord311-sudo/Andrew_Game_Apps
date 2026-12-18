@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video 2 graphics — Reading Music from Scratch: The Grown-Up Version</title>
+<style>
+  :root{ --teal:#0f766e; --teal-light:#14b8a6; --navy:#1e3a5f; --cream:#fff8e7; --paper:#fffdf6;
+    --coral:#e07856; --gold:#f2b705; --ink:#22303c; --muted:#5b6b76; --line:#e7ddd0; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f3efe7}
+  header{max-width:1100px;margin:0 auto;padding:36px 20px 8px}
+  header h1{font-size:30px;line-height:1.2;margin:0 0 8px;color:var(--navy)}
+  header p{font-size:16px;line-height:1.55;color:var(--muted);max-width:760px;margin:0 0 6px}
+  header .tag{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:14px}
+  main{max-width:1100px;margin:0 auto;padding:12px 20px 60px;display:grid;gap:28px}
+  .note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:15px;line-height:1.6}
+  .note b{color:var(--navy)}
+  figure{margin:0}
+  figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+  figcaption b{color:var(--navy)}
+  .g{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(30,58,95,.06)}
+  .g-inner{padding:44px 48px;min-height:340px;display:flex;flex-direction:column;justify-content:center}
+  .g-kicker{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+  .g h2{font-size:40px;line-height:1.12;margin:0 0 14px;color:var(--navy)}
+  .g h2 span{color:var(--teal)}
+  .g p.lede{font-size:20px;line-height:1.5;margin:0 0 18px;color:#33424e}
+  .g .src{font-size:14px;color:var(--muted);margin-top:18px}
+  .bar{height:54px;border-radius:12px;overflow:hidden;display:flex;margin:22px 0 10px;border:1px solid var(--line)}
+  .bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px}
+  .bar-labels{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:var(--navy)}
+  .check{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+  .check li{display:flex;gap:12px;align-items:flex-start;font-size:19px;line-height:1.45}
+  .check li b.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card .big{font-size:44px;font-weight:900;color:var(--navy);line-height:1}
+  .card .big small{font-size:20px}
+  .card p{font-size:16px;line-height:1.5;margin:10px 0 0}
+  .steps{display:flex;gap:14px;margin-top:20px;align-items:stretch}
+  .step{flex:1;background:#fff;border:2px solid var(--teal);border-radius:14px;padding:18px;text-align:center}
+  .step .n{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+  .step p{font-size:18px;font-weight:800;color:var(--navy);margin:8px 0 0;line-height:1.35}
+  .arrow{align-self:center;font-size:26px;color:var(--teal);font-weight:900}
+  .piano{display:flex;gap:4px;margin:22px 0 8px}
+  .key{flex:1;height:110px;border:2px solid var(--navy);border-radius:0 0 10px 10px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-weight:800;font-size:20px;color:var(--navy)}
+  .key.lit{background:var(--gold);border-color:#8a6d00}
+  .key.black{flex:.62;height:66px;background:var(--navy);color:#fff;margin:0 -14px;z-index:1;border-radius:0 0 8px 8px;font-size:14px}
+  .chart{border:2px dashed var(--teal);border-radius:14px;padding:20px;background:#fff}
+  .chart table{width:100%;border-collapse:collapse;font-size:17px}
+  .chart th,.chart td{border-bottom:1px solid var(--line);padding:12px 8px;text-align:left}
+  .chart td.box{width:44px;text-align:center;font-size:22px}
+  .endcard{background:var(--navy);color:#fff;text-align:center}
+  .endcard h2{color:#fff}
+  .endcard p{color:#d7e3ee}
+  .endcard .url{font-size:20px;font-weight:800;color:var(--gold)}
+  .bug{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  /* Stave diagram */
+  .stave{position:relative;margin:26px 0 10px;padding:10px 0}
+  .stave .line{height:3px;background:var(--navy);margin:14px 0;border-radius:2px}
+  .stave .line.gline{background:var(--gold);height:5px}
+  .stave .clef{position:absolute;left:18px;top:-38px;font-size:120px;line-height:1;color:var(--navy);font-family:"Segoe UI Symbol","Noto Music",serif}
+  .stave .glabel{position:absolute;right:0;top:52%;transform:translateY(-50%);font-weight:800;font-size:17px;color:#8a6d00;background:var(--cream);border:2px solid var(--gold);border-radius:999px;padding:4px 12px}
+  .stave .high{position:absolute;right:0;top:-14px;font-weight:800;font-size:15px;color:var(--teal)}
+  /* Lines and spaces */
+  .ls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  .ls .card h3{margin:0 0 8px;font-size:20px;color:var(--navy)}
+  .ls .letters{font-size:30px;font-weight:900;letter-spacing:.18em;color:var(--navy)}
+  .ls .letters span{color:var(--teal)}
+  /* Note values */
+  .values{display:flex;gap:14px;margin-top:20px;align-items:stretch}
+  .value{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .value .shape{font-size:52px;line-height:1;color:var(--navy)}
+  .value .beats{font-size:26px;font-weight:900;color:var(--teal);margin-top:8px}
+  .value p{font-size:16px;font-weight:800;color:var(--navy);margin:6px 0 0}
+  .value small{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-top:2px}
+  .tune{font-size:34px;font-weight:900;letter-spacing:.14em;color:var(--navy);text-align:center;margin:20px 0 6px}
+  .tune small{display:block;font-size:18px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:8px}
+  @media(max-width:640px){.g-inner{padding:28px 22px}.g h2{font-size:28px}.cards,.steps,.ls,.values{grid-template-columns:1fr;flex-direction:column}.arrow{transform:rotate(90deg)}.stave .clef{font-size:84px;top:-22px}}
+  @media print{body{background:#fff}header,.note{display:none}.g{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">For Grown-Ups · Video 2 · Fri 15 Jan 2027 · PROPOSAL — topic not yet agreed</span>
+  <h1>“Reading Music from Scratch — The Grown-Up Version” — graphics pack</h1>
+  <p>Eleven graphics for the editor to drop into the cut, in the site’s own plain style: cards, bars and diagrams, no mascots teaching anything. Every figure is standard music theory (the stave, the clef, note names and note values) — no new research claims in this video; the only evidence lines are callbacks to video 1’s checked sources. The week-2 chart (G8) is also the printable linked from the hub and the video description.</p>
+  <p><b>For the editor:</b> graphics-led sections cut back to Andrew’s face at least once per section. Face sections (hook, §4, §6, close) stay unadorned. The demo insert is the only piano in the video. <b>The topic itself is a proposal</b> — video 1’s end card already names it, but Andrew has not approved it; if he changes the topic, G1 and G9 change with it.</p>
+</header>
+<main>
+
+<div class="note"><b>How to use this file.</b> Each graphic below is labelled G1–G11 as in the bullet script, with its timecode. Screenshot or export each card at 1920×1080 for the edit; the week-2 chart (G8) prints cleanly on its own. UK terms with US names alongside throughout (stave / staff, crotchet / quarter note). Nothing here is published — this is prep for Claude’s edit.</div>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G1 · Title card · 0:00</div>
+  <h2>Reading Music from Scratch<br><span>The Grown-Up Version</span></h2>
+  <p class="lede">Five lines, four spaces, and a handful of names. By the end of this video you will have read your first tune — and played it.</p>
+  <p class="bug">For Grown-Ups · Melody &amp; Barnaby</p>
+</div></div><figcaption><b>G1 — Title card.</b> Under the opening line, then fade. Small Melody &amp; Barnaby bug only.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G2 · The stave · 0:45–2:30</div>
+  <h2>Five lines, four spaces — <span>and one curl</span></h2>
+  <div class="stave">
+    <span class="high">Higher up = higher note ↑</span>
+    <div class="line"></div><div class="line"></div><div class="line"></div>
+    <div class="line gline"></div>
+    <div class="line"></div>
+    <span class="clef">𝄞</span>
+    <span class="glabel">← the G line</span>
+  </div>
+  <p class="lede">The treble clef is also called the G clef — it curls around the second line up, the G line. Everything else is counted from it.</p>
+  <p class="src">The stave is called the staff in American books — same thing. Nugget 22, “The Curly Clef Secret”, is the child’s version of the same curl.</p>
+</div></div><figcaption><b>G2 — The stave.</b> Appears on the “five lines” line; the gold line is the G line, second from the bottom. The clef character (𝄞) needs a music font — if it does not render, use the site’s clef art instead.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G3 · Lines and spaces · 2:30–4:15</div>
+  <h2>Nine names — <span>five lines, four spaces</span></h2>
+  <div class="ls">
+    <div class="card"><h3>The lines, bottom to top</h3>
+      <div class="letters">E G B D F</div>
+      <p><b>UK:</b> “Every Good Boy Deserves Favour”<br><b>US:</b> “Every Good Boy Does Fine”<br>Same letters, same notes — pick the sentence you will remember.</p>
+    </div>
+    <div class="card"><h3>The spaces, bottom to top</h3>
+      <div class="letters"><span>F A C E</span></div>
+      <p>They spell <b>FACE</b>. That is the free one — no mnemonic needed.</p>
+    </div>
+  </div>
+  <p class="lede" style="margin-top:18px">You already know three of them: Middle C sits just below the stave on its own little line, and E and G open Jingle Bells and Twinkle.</p>
+</div></div><figcaption><b>G3 — Lines and spaces.</b> Builds line by line as Andrew names them — lines first, then spaces. Both mnemonics are on the card because the audience is on both sides of the Atlantic.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G4 · Note values · 4:15–5:45</div>
+  <h2>How long, not how high</h2>
+  <div class="values">
+    <div class="value"><div class="shape">𝅝</div><div class="beats">4 beats</div><p>Semibreve</p><small>whole note (US)</small></div>
+    <div class="value"><div class="shape">𝅗𝅥</div><div class="beats">2 beats</div><p>Minim</p><small>half note (US)</small></div>
+    <div class="value"><div class="shape">𝅘𝅥</div><div class="beats">1 beat</div><p>Crotchet</p><small>quarter note (US)</small></div>
+    <div class="value"><div class="shape">𝅘𝅥𝅮</div><div class="beats">½ beat</div><p>Quaver</p><small>eighth note (US)</small></div>
+  </div>
+  <p class="lede" style="margin-top:18px">In 4/4 time — four crotchet beats in a bar. Clap it: a semibreve is one clap held for four beats; four crotchets are four claps.</p>
+  <p class="src">Note shapes need a music font — if 𝅝 𝅗𝅥 𝅘𝅥 𝅘𝅥𝅮 do not render, draw the four shapes as simple ovals with stems instead.</p>
+</div></div><figcaption><b>G4 — Note values.</b> Holds through §3. UK names first, US names alongside — the audience is global. If the note glyphs do not render, redraw them; do not leave blank boxes.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G5 · First tune · 5:45–7:00</div>
+  <h2>Your first tune — <span>read it, then play it</span></h2>
+  <div class="tune">C&nbsp;&nbsp;C&nbsp;&nbsp;G&nbsp;&nbsp;G&nbsp;&nbsp;A&nbsp;&nbsp;A&nbsp;&nbsp;G<small>Twinkle, twinkle, little star</small></div>
+  <p class="lede">Seven notes, and you already know every one of them. Read them out loud — then play them. That is reading music.</p>
+</div></div><figcaption><b>G5 — First tune.</b> Appears only at the end of §4, after Andrew has read the notes out loud — the card is the takeaway, not the prompt.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G6 · Workflow diagram · 7:00–8:30</div>
+  <h2>Each week, one thing — <span>read it, play it, teach it</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">Step 1</div><p>Read<br>10 minutes</p></div><div class="arrow">→</div>
+    <div class="step"><div class="n">Step 2</div><p>Play<br>it</p></div><div class="arrow">→</div>
+    <div class="step"><div class="n">Step 3</div><p>Teach<br>it</p></div>
+  </div>
+  <p class="lede" style="margin-top:20px">Same workflow as video 1; new material. Structure the practice, let your child make choices — reading the notes for them is helping; reading them instead of them is doing it for them.</p>
+  <p class="src">McPherson 2009 (support, don’t control) — carried over from video 1. Holds as a small corner bug through the 90-second demo.</p>
+</div></div><figcaption><b>G6 — Workflow diagram.</b> The demo (C C G G A A G, the first line of Twinkle) is the workflow in miniature.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G7 · Your child is learning this too · 9:30–10:20</div>
+  <h2>The same two ideas — <span>child version, grown-up version</span></h2>
+  <div class="cards">
+    <div class="card"><div class="big">𝄞</div><p><b>Nugget 22 — “The Curly Clef Secret”</b><br>Your child already knows the curl. This video is the grown-up version of it.</p></div>
+    <div class="card"><div class="big">4/4</div><p><b>Nugget 28 — “Time signatures”</b><br>Wed 13 Jan, two days before this video. Four crotchet beats in a bar — the same 4/4 you just learned.</p></div>
+  </div>
+</div></div><figcaption><b>G7 — Your child is learning this too.</b> Appears before the chart in the challenge section — the tie-in, not a new lesson. If the clef glyph does not render, use the site’s clef art.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G8 · Week-2 chart — printable · 9:30–10:20</div>
+  <h2>One line a day — <span>10 minutes, 5 days</span></h2>
+  <div class="piano" aria-label="Twinkle first line, C C G G A A G">
+    <div class="key lit">C</div><div class="key black">C♯</div><div class="key">D</div><div class="key black">D♯</div><div class="key">E</div><div class="key">F</div><div class="key black">F♯</div><div class="key lit">G</div><div class="key lit">A</div>
+  </div>
+  <p class="lede">This week’s line: <b>C &nbsp;C &nbsp;G &nbsp;G &nbsp;A &nbsp;A &nbsp;G</b> — the first line of Twinkle. Read it, play it, teach it.</p>
+  <div class="chart"><table>
+    <tr><th>Day</th><th>What we read and played (10 min)</th><th>✓</th></tr>
+    <tr><td>Monday</td><td></td><td class="box">☐</td></tr>
+    <tr><td>Tuesday</td><td></td><td class="box">☐</td></tr>
+    <tr><td>Wednesday</td><td></td><td class="box">☐</td></tr>
+    <tr><td>Thursday</td><td></td><td class="box">☐</td></tr>
+    <tr><td>Friday</td><td></td><td class="box">☐</td></tr>
+  </table></div>
+  <p class="src">Spreading practice out beats cramming it into one session — Cepeda et al. 2006 (remembering words, mostly adults, not children at a piano). Ten minutes on most days already puts you ahead of the average — ABRSM Making Music 2025.</p>
+</div></div><figcaption><b>G8 — Week-2 chart.</b> Full-screen in the video; also the printable, rebadged for week 2 from the video 1 practice chart.</figcaption></figure>
+
+<figure><div class="g endcard"><div class="g-inner">
+  <div class="g-kicker" style="color:var(--gold)">G9 · End card · 10:20–10:30</div>
+  <h2>Next Friday: Playing Together — Your First Song, Side by Side</h2>
+  <p class="lede">melodyandbarnaby.com/grown-ups</p>
+  <p class="url">Subscribe — for grown-ups</p>
+  <p class="src" style="color:#9db4c8">Video 3’s topic is proposed, not agreed — if Andrew changes it, this card changes with it.</p>
+</div></div><figcaption><b>G9 — End card.</b> Melody and Barnaby appear here as the brand bug only. Do not cut the close until the video 3 topic is agreed.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G10 · Source lower-thirds · Throughout</div>
+  <h2>Sources, exactly as named on camera</h2>
+  <p class="lede">Sala &amp; Gobet 2020 · Macnamara et al. 2014 · Cepeda et al. 2006 · Simmons 2012 · ABRSM Making Music 2025 · McPherson 2009</p>
+  <p class="src">All callbacks to video 1’s checked sources — no new research in this video. Description sources line for the upload pack: “Evidence cited in this video: Sala &amp; Gobet 2020; Macnamara et al. 2014; Cepeda et al. 2006 — full list on the hub.”</p>
+</div></div><figcaption><b>G10 — Source lower-thirds.</b> Small caption each time a figure is quoted; the editor sets them.</figcaption></figure>
+
+<figure><div class="g"><div class="g-inner">
+  <div class="g-kicker">G11 · Brand bug · Throughout</div>
+  <h2>Melody &amp; Barnaby <span>· For Grown-Ups</span></h2>
+  <p class="lede">Small brand bug, bottom corner, throughout the video. Melody the teal songbird, Barnaby the bear — brand only, never teachers in this strand.</p>
+  <p class="src">Already exists as site art — no new illustration needed.</p>
+</div></div><figcaption><b>G11 — Brand bug.</b> Already exists; listed here so the set is complete (11 graphics).</figcaption></figure>
+
+<div class="note"><b>Do-not-quote (for the editor and the description too):</b> no “music raises IQ” / Mozart-effect benefit claims; no “73% of adult beginners quit”; no “sit in and your child won’t quit”; no invented first-year dropout rate; no claim co-learning is proven (it’s Andrew’s approach); no claim taster lessons reduce dropout; no “65%/47% parents remind/help” figures; no claim that learning to read music makes a child better at school. No new research claims in this video at all — the only evidence lines are callbacks to video 1’s checked sources. Full citations and caveats: <i>video-1-evidence-and-treatment.md</i>. Bullet script and edit plan: <i>video-2-reading-music-bullet-script.md</i>. The video 2 topic and the video 3 topic are both proposals until Andrew approves them.</div>
+
+</main>
+</body>
+</html>
