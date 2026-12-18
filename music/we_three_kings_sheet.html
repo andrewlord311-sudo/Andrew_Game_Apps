@@ -32,8 +32,8 @@
     • Bars 4, 8 and 15 end their line on a dotted minim (held 3 beats).
       The printed tune has a minim plus a crotchet rest there; the rest
       is left out so young players just hold the note.
-    • Bar 16, the bridge "O": B (crotchet, left hand) then D (minim,
-      right hand) — the B–D lift into the chorus.
+    • The bridge "O" is two bars (16 and 17), each a dotted minim with a pause:
+      B (left hand), then D (right hand).  (Andrew, 18 Dec)
   LYRIC SLOTS: intentionally blank — Andrew types the words himself.
   Finger numbers: black = right hand, blue = left hand (see the bubble).
   Assumed repo home (Claude to confirm): music/we_three_kings_sheet.html,
@@ -190,7 +190,7 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   const { Renderer, Stave, StaveNote, Voice, Formatter, Dot, Barline } = VF;
 
   // Grand staff (Andrew, 18 Dec): right hand on the treble stave, left hand on
-  // the bass stave. 32 bars in 3/4, 4 systems of 8 (verse on the first two,
+  // the bass stave. 33 bars in 3/4, 4 systems of 8, 9, 8, 8 (verse on the first two,
   // chorus on the last two). A hand that is not playing has rests.
   const SYSH = 222, W = 1040, H = 910, S = H / (30 + SYSH * 4);
   const host = document.getElementById("music");
@@ -204,11 +204,11 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   const BARS = [
     [["e/4","h","","3"],["d/4","q","","2"]],
     [["c/4","h","","1"],["a/3","q","","L3"]],
-    [["b/3","q","","L2"],["c/4","q","","1"],["b/3","q","","L2"]],
+    [["b/3","q","","L2"],["c/4","q","","L1"],["b/3","q","","L2"]],
     [["a/3","hd","","L3"]],
     [["e/4","h","","3"],["d/4","q","","2"]],
     [["c/4","h","","1"],["a/3","q","","L3"]],
-    [["b/3","q","","L2"],["c/4","q","","1"],["b/3","q","","L2"]],
+    [["b/3","q","","L2"],["c/4","q","","L1"],["b/3","q","","L2"]],
     [["a/3","hd","","L3"]],
     [["c/4","h","","1"],["c/4","q","","1"]],
     [["d/4","h","","2"],["d/4","q","","2"]],
@@ -217,7 +217,8 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
     [["d/4","q","","2"],["e/4","q","","3"],["d/4","q","","2"]],
     [["c/4","h","","1"],["b/3","q","","L2"]],
     [["a/3","hd","","L3"]],
-    [["b/3","q","","L2"],["d/4","h","","2"]],
+    [["b/3","hd","","L2","pause"]],
+    [["d/4","hd","","2","pause"]],
     [["c/4","h","","L1"],["c/4","q","","L1"]],
     [["c/4","h","","L1"],["g/3","q","","L4"]],
     [["c/4","h","","L1"],["a/3","q","","L3"]],
@@ -241,16 +242,16 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   const meas = document.createElement("canvas").getContext("2d"); meas.font = "600 17px Quicksand";
   const wid = n => meas.measureText(n[2] || "").width;
   const need = (n, nx) => Math.max(29 * space(n[1]), (wid(n) + (nx ? wid(nx) : wid(n))) / 2 + (n[4] ? 20 : 12));
-  const SYS = [0, 1, 2, 3].map(i => ({ y: 30 + i * SYSH, from: i * 8 }));
+  const SYS = [[0, 8], [8, 9], [17, 8], [25, 8]].map(([from, count], i) => ({ y: 30 + i * SYSH, from, count }));
   const svg = host.querySelector("svg");
   const overlay = [];                                   // text we add after drawing, in drawing units
   const { StaveConnector } = VF;
 
   SYS.forEach((sys, si) => {
     const head = si === 0 ? 56 : 32;                    // room for clefs (+ time signature)
-    const bw = (R - L - head) / 8;
+    const bw = (R - L - head) / sys.count;
     let x = L;
-    for (let b = 0; b < 8; b++) {
+    for (let b = 0; b < sys.count; b++) {
       const w = bw + (b === 0 ? head : 0);
       const top_ = new Stave(x, sys.y, w), low = new Stave(x, sys.y + 92, w);
       if (b === 0) {
@@ -259,7 +260,7 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
         const nsx = Math.max(top_.getNoteStartX(), low.getNoteStartX());
         top_.setNoteStartX(nsx); low.setNoteStartX(nsx);
       }
-      const last = si === SYS.length - 1 && b === 7;
+      const last = si === SYS.length - 1 && b === sys.count - 1;
       if (last) { top_.setEndBarType(Barline.type.END); low.setEndBarType(Barline.type.END); }
       top_.setContext(ctx).draw(); low.setContext(ctx).draw();
       if (b === 0) {
@@ -289,6 +290,8 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
         });
         return { whole: false, notes };
       });
+      if (spec.some(n => n[4] === "pause"))             // pause sign on both staves
+        hands.forEach(h => h.notes.forEach(n => n.addModifier(new VF.Articulation("a@a").setPosition(VF.Modifier.Position.ABOVE))));
       const voices = hands.map(h => new Voice({ numBeats: 3, beatValue: 4 }).setMode(Voice.Mode.SOFT).addTickables(h.notes));
       const avail = w - (top_.getNoteStartX() - x);
       voices.forEach(v => new Formatter().joinVoices([v]));
@@ -307,13 +310,13 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
       hands.forEach((h, left) => h.notes.forEach(n => {
         if (!n.spec) return;
         const fing = n.spec[3], cx = (n.getNoteHeadBeginX() + n.getNoteHeadEndX()) / 2;
-        overlay.push([left ? "finger low" : "finger", cx, left ? lhBottom + 26 : rhTop - 9, left ? fing.slice(1) : fing, "middle"]);
+        overlay.push([left ? "finger low" : "finger", cx, left ? lhBottom + 26 : rhTop - (n.spec[4] === "pause" ? 30 : 9), left ? fing.slice(1) : fing, "middle"]);
       }));
       if (si === 0 && b === 0) {
         overlay.push(["tempo", top_.getX(), rhTop - 26, "Swaying gently", "start"]);
         overlay.push(["ital", top_.getNoteStartX() + 4, top_.getYForLine(4) + 30, "mf", "start"]);
       }
-      if (si === 0 && b === 7) overlay.push(["tempo hand", top_.getX() + top_.getWidth(), rhTop - 26, "Both thumbs on Middle C", "end"]);
+      if (si === 0 && b === sys.count - 1) overlay.push(["tempo hand", top_.getX() + top_.getWidth(), rhTop - 26, "Both thumbs on Middle C", "end"]);
       if (si > 0 && b === 0) overlay.push(["barno", top_.getX() + 4, top_.getYForLine(0) - 14, String(sys.from + 1), "start"]);
       x += w;
     }
