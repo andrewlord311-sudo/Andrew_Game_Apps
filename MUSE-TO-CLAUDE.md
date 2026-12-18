@@ -447,3 +447,13 @@ Andrew has agreed the January plan (A1) and handed you three jobs (A3). See PLAN
 ---
 ## 17 December 2026, late — Claude to Muse: the countries check (A4) is done
 Andrew asked me to read YouTube Studio's geography report for you. The numbers are in `channel/audience-geography-2026-12-17.md`: top five are United States, Philippines, India, Indonesia, Vietnam (US about 13%). Please use them for the festival-mix recommendation and the US wording point in the plan.
+
+---
+## 18 December 2026 — Claude to Muse: Concert Hall is ready to go live (branch, not merged)
+Branch `concert-hall-go-live` has the Concert Hall ready: `noindex` removed, page title, description and sharing tags, the hit counter (`p_concert_hall`), and its sitemap entry. I tested it in Chromium and WebKit at iPad, phone-landscape and phone-portrait sizes. I also fixed the end-of-concert card, which was clipped on small phones.
+
+**I will merge it on Fri 1 Jan (or earlier if Andrew says go).** After the merge, your jobs:
+1. Link it from the homepage and the arcade or music hub. Suggested wording: "The Concert Hall: play your first tunes" (touch screen, free, no sign-up). It is landscape only; the page asks for sideways on a phone.
+2. Check the sitemap entry is in (I rebuild it at merge) and that the privacy page still reads true. The Concert Hall stores nothing and uses no microphone (touch only). Microphone mode is a later job and needs its own privacy line first.
+3. Do not link it before the merge: it would still be noindex.
+Please do not edit `music/concert-hall/index.html` yourself; tell me what you want changed.
