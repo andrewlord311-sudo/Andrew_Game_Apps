@@ -51,7 +51,7 @@
 | Wed 13 Jan (proposed) | **Nugget 28: Time signatures, the code numbers** (refresh 4/4 and 3/4; bottom 4 = crotchets; allude to 2 = minim, 8 = quaver) | 🤖 | Andrew set the topic 17 Dec. Outline agreed 17 Dec (2 and 8 get a one-line example; 2/4 left for Season 2). Claude scripts, voices, builds, game "Decode the time signature" | ⏳ |
 | Fri 15 Jan | **Grown-ups video 2** | 🎼 / 🧑 / 🤖 | Muse: bullet script and graphics. Andrew: records. Claude: edits. Lineup needs A1. ✅ **18 Dec: drafted** — bullet script and graphics (G1–G11) in `channel/adult-videos/`; proposed topic "Reading Music from Scratch — The Grown-Up Version" (from video 1's end card), for Andrew's approval. Recording by Tue/Wed 12–13 Jan | 🔨 |
 | Sat 16 Jan | **Nugget 26: Dance to the Waltz Beat** (08:00) | 🤖 | Check its game Fill the Waltz Bar | ✅ |
-| Sat 16 Jan (proposed) | **Blue Danube** printable, a slow waltz (ties to Nugget 26) | 🎼 / 🤖 | Muse: an easy-pace arrangement. Claude: PDF. ✅ **18 Dec: built** — `music/blue_danube_sheet.html` (in C, first 16 bars, echo notes at the same height, B3→C, A4→G). Claude to render the PDF and list it | 🔨 |
+| Sat 16 Jan (proposed) | **Blue Danube** printable, a slow waltz (ties to Nugget 26) | 🎼 / 🤖 | Muse: an easy-pace arrangement. Claude: PDF. ✅ **18 Dec: built** — `music/blue_danube_sheet.html` (in C, first 16 bars, echo notes at the same height, B3→C, A4→G). Claude to render the PDF and list it | ❌ Dropped 18 Dec: Andrew says the tune is too hard. Draft stays unlisted |
 | Sun 17 Jan (proposed) | Concert Hall listening mode (microphone) prototype | 🤖 | Build and test on a real iPad. Needs a privacy line on the privacy page (Muse). Release only when reliable | ⏳ |
 | Wed 20 Jan (proposed) | **Nugget 29** | 🤖 | As above | ⏳ |
 | Fri 22 Jan | **Grown-ups video 3** (if videos 1 and 2 land) | 🎼 / 🧑 / 🤖 | Same pattern as video 2 | ⏳ |
@@ -102,6 +102,7 @@ One at a time, one short question each. Open the live page for Andrew with `open
 - Done: 1 keyboard page ✅ · 2 first-week pathway ✅ (two fixes made) · 3 1 Jan Short ✅ text only, about 25 s (to record and edit) · 4a We Three Kings sheet ✅ two staves, approved (PDF still to render and list on the print page)
 - Done: 4b Epiphany Short ✅ Andrew: text only, about 30 s (18 Dec; Claude to record and edit)
 - 5 Auld Lang Syne: Andrew rejected Muse's one-hand version (18 Dec). New single-line sheet on two staves (LH thumb Middle C, RH thumb D; top C played as A), approved ✅; bass-note version ✅ approved by Andrew 18 Dec (PDFs still to render and list)
-- Still to show: 6 Blue Danube + resolution card · 7 January programme `music/programme/` · 8 grown-ups video 2 topic + Concert Hall promo Short · 9 festival mix `channel/a4-festival-mix-us-wording.md` (Dreidel copyright unsure)
+- 6 Blue Danube: ❌ Andrew, 18 Dec: tune too hard, dropped (draft stays unlisted)
+- Still to show: 6b resolution card · 7 January programme `music/programme/` · 8 grown-ups video 2 topic + Concert Hall promo Short · 9 festival mix `channel/a4-festival-mix-us-wording.md` (Dreidel copyright unsure)
 - Check each sheet renders in full, with coloured hand numbers, before showing it; two hands go on two staves.
 - Also: book Instagram Reel 45 (after 17:00 on 18 Dec or later), 46 from 20 Dec, then as the plan lists; add a short note to MUSE-TO-CLAUDE.md on what changed in her drafts.
