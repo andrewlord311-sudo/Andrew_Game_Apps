@@ -77,6 +77,8 @@
   #music svg text.hand { fill: var(--green); }
   #music svg text.low { fill: #1d4ed8; }
   #music svg text.finger { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 16px; fill: var(--ink); }
+  #music svg text { stroke: none; }
+  #music svg text.finger.low { fill: #1d4ed8; }
   #music svg text.barno { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 11px; fill: var(--ink); }
   #music svg text.dyn { font-family: Bravura; font-size: 30px; fill: var(--ink); }
   .look { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 12px; }
@@ -161,10 +163,10 @@ const el = (parent, tag, attrs = {}, text) => { const e = document.createElement
 document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).replace("<svg ", '<svg viewBox="0 -40 100 163" ').replace(/viewBox="0 -9 100 123" /, "");
 (function keys() {
   const k = document.getElementById("keys"), W = 52, names = ["G","A","B","C","D","E","F","G"];
-  // [finger, colour] per key; Middle C carries both thumbs (blue left, red right)
+  // [finger, colour] per key; Middle C carries both thumbs (blue left, black right)
   const F = { 0: [["4", "#1d4ed8"]], 1: [["3", "#1d4ed8"]], 2: [["2", "#1d4ed8"]],
-              3: [["1", "#1d4ed8"], ["1", "#c8102e"]],
-              4: [["2", "#1f7a4d"]], 5: [["3", "#1f7a4d"]], 6: [["4", "#1f7a4d"]], 7: [["5", "#1f7a4d"]] };
+              3: [["1", "#1d4ed8"], ["1", "#1d1a17"]],
+              4: [["2", "#1d1a17"]], 5: [["3", "#1d1a17"]], 6: [["4", "#1d1a17"]], 7: [["5", "#1d1a17"]] };
   names.forEach((nm, i) => {
     const x = 30 + i * W, on = F[i];
     el(k, "rect", { x, y: 10, width: W - 3, height: 128, rx: 6, fill: on ? (i < 4 ? "#e8efff" : "#fff6e8") : "#fff", stroke: "#1d1a17", "stroke-width": 2.5 });
@@ -192,7 +194,7 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   // (SYSH 110) so the music plus the three boxes below it still clear the
   // footer; the lyric line is blank (Andrew types the words), so the
   // bottom of each system is just the stave.
-  const SYSH = 110, S = 940 / (46 + SYSH * 8 - 40), W = 1040, H = 940;
+  const SYSH = 110, W = 1040, H = 910, S = H / (46 + SYSH * 8 + 6);
   const host = document.getElementById("music");
   const r = new Renderer(host, Renderer.Backends.SVG); r.resize(W, H);
   const ctx = r.getContext(); ctx.scale(S, S);
