@@ -18,6 +18,7 @@
 | A5 | 🧑 **Play game 21 (Draw the Tune)** and games 22 to 27 (landmark G, sound or shh, climb the ladder, how far apart, fill the waltz bar, build the scale) | Each needs your OK before its video goes public. **17 Dec: all passed.** You played games 21 to 27 and approved each after the changes you asked for (game 23 on the strength of your "no need to check again"). Each video can now go public when its date comes |
 | A6 | ⏳ **17 Dec: bring back after Christmas.** 🧑 Switch the **Instagram bio link** back to the games after Christmas | Phone app only; the website can't do it |
 | A7 | ❓ **Wednesday Nuggets 13 and 20 Jan: now scheduled as proposed (Nuggets 28 and 29).** Andrew said all Nuggets should just be in the schedule. The catch: only Nuggets 1 to 27 exist, so 28 onward each need a topic, script, voice, build and game (about a week each). Claude picks topics from the curriculum map; Andrew OKs the list | Affects Nugget 28 onward |
+| A8 | 🧑 **By Sat 26 Dec: confirm the Namecheap contact email for melodyandbarnaby.com** (click the link in Namecheap's verification message, or resend it from the Namecheap account) | The domain can be suspended, taking the site and game links offline |
 
 ## The plan, in date order
 
