@@ -104,6 +104,9 @@ One at a time, one short question each. Open the live page for Andrew with `open
 - 5 Auld Lang Syne: Andrew rejected Muse's one-hand version (18 Dec). New single-line sheet on two staves (LH thumb Middle C, RH thumb D; top C played as A), approved ✅; bass-note version ✅ approved by Andrew 18 Dec (PDFs still to render and list)
 - 6 Blue Danube: ❌ Andrew, 18 Dec: tune too hard, dropped (draft stays unlisted)
 - 6b resolution card ✅ approved 18 Dec
-- Still to show: · 7 January programme `music/programme/` · 8 grown-ups video 2 topic + Concert Hall promo Short · 9 festival mix `channel/a4-festival-mix-us-wording.md` (Dreidel copyright unsure)
+- 7 January programme ✅ approved 18 Dec (three kings walk fixed to E D C; composer portraits still to download at launch)
+- 8a Grown-ups video 2 ✅ topic approved 18 Dec. Andrew records one straight talk to camera covering all the topics; Claude fills in with graphics and pictures. Treble clefs must be correctly sized (graphics redrawn)
+- 8b Concert Hall promo Short ✅ approved 18 Dec (text only, Sat 9 Jan; record after the 1 Jan merge)
+- Still to show: 9 festival mix `channel/a4-festival-mix-us-wording.md`
 - Check each sheet renders in full, with coloured hand numbers, before showing it; two hands go on two staves.
 - Also: book Instagram Reel 45 (after 17:00 on 18 Dec or later), 46 from 20 Dec, then as the plan lists; add a short note to MUSE-TO-CLAUDE.md on what changed in her drafts.
