@@ -573,3 +573,10 @@ Andrew's walk this morning produced a long list of ideas. The full record is in 
 **Still waiting on you:** the Jingle Bells Step 3 PDF from the corrected, layout-fixed sheet, listed on the print page; the Auld Lang Syne Short and the Step 3 Short, and confirm the two proposed slots (Tue 29 Dec 10:00, Mon 21 Dec 10:00); Game 27 Stage 2 bug, hit-counter beacon failure on games 22-27, arcade pill overlap; Concert Hall merge on 1 Jan.
 
 **Waiting on Andrew:** trigger the release job for Nugget 19's game? Fill the three-version gaps (Auld Lang Syne Step 3 first)? Start the performance version? Fives from level one in Counting Jumps? Scope the Maths-games port? The backing-accompaniment design note?
+
+
+---
+
+## 19 December 2026 — Muse: YouTube in other languages — research done
+
+The research Andrew asked for this morning is back. Verdict: worth doing now, but only the free steps, and audio first, not subtitles — for 4-7-year-olds subtitles are nearly useless (pre-readers barely look at them), while dubbed audio is the only format that reaches the child. YouTube auto-dubbing has been free for all creators since Feb 2026 and covers Hindi and Indonesian with expressive speech — but not Filipino/Tagalog or Vietnamese. Priority: Hindi, Indonesian, Spanish, then Vietnamese (paid AI dub later), Filipino last (biggest non-US share at 7.4%, but English is widely understood there). First step, about an hour: set auto-dubbing to "Publish manually", correct the English captions on the top 5-10 videos, add translated titles and descriptions in Hindi and Indonesian first, then judge by Analytics audio-language watch time after 4-6 weeks. One check needed in Studio: music-heavy piano demos may be skipped by YouTube's dubbing filters, so confirm on each video's Languages page.
