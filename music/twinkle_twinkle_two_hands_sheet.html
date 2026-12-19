@@ -9,16 +9,24 @@
   19 Dec: left hand little finger on Middle C, thumb on G (fingers 5, 4,
   3, 2, 1 on C, D, E, F, G), right thumb on A. The tune stays in the left
   hand — it does NOT move to the right hand. The right hand adds one note
-  a bar with its other fingers, below the thumb: finger 2 on G, finger 3
-  on F, finger 5 on C (reaching down one note from D). The right hand
-  never moves its position; the thumb stays on A throughout.
+  a bar, and it is ALWAYS the thumb that plays it: the thumb is the
+  lowest finger of the right hand, so it is the only finger that can
+  reach down below the A. Every low note is finger 1 — C, F and G alike.
+  The hand never moves its position; the thumb just reaches down for the
+  low note, and in bars 2 and 10 it plays the A instead (so there is no
+  low note in those bars). CORRECTION 19 Dec (evening): an earlier
+  version fingered the low notes 2 on G, 3 on F, 5 on C — as if the
+  little finger were the lowest finger of the right hand. That is wrong:
+  the lowest note is the thumb, finger 1.
 
   THE BASS NOTE: one note a bar in the right hand (C, F or G), in the SAME
   octave as the tune — the right hand is up at the A, so the bass note is
   the chord note just below the thumb, not a low note. It is a crotchet on
   the first beat of the bar, then released, so it never holds a key down
-  while the left hand repeats the same note. The chords are the standard
-  three (C, F, G7):
+  while the left hand repeats the same note. In bars 1, 3, 5, 7, 9 and 11
+  the low note is the SAME key the left hand is already playing on beat 1
+  — the child just plays it once, it counts for both hands. The chords are
+  the standard three (C, F, G7):
     Bars 1, 6, 8, 9 = C; bars 2, 3, 10, 11 = F; bars 4, 5, 7, 12 = G.
   No bass note in bars 2 and 10 (the right thumb is busy with the A) and
   none in bars 4 and 12 (the chord note, G, would sit above the tune
@@ -32,8 +40,9 @@
   three) — there is only one per bar, and the finger number in blue below
   the bottom staff is right there. (Step 1 prints the words; Step 2
   follows the current rule, like the other Step 2 sheets.) Finger numbers:
-  above the top staff = left hand, below the bottom staff = right hand
-  (blue); pink RH = the right thumb on A.
+  above the top staff = left hand (5..1, exactly as Step 1), below the
+  bottom staff = right hand (blue) — every one is 1, the right thumb;
+  pink RH = the right thumb on A.
 -->
 <html lang="en">
 <head>
@@ -102,12 +111,12 @@
   <footer>
     <div class="hand">
       <h2>Ready, steady…</h2>
-      <svg id="keys" viewBox="0 0 470 150" width="470" height="150" aria-label="Left hand fingers 5 to 1 on C to G, right thumb on A; right-hand bass fingers 2 on G, 3 on F, 5 on C"></svg>
-      <p>Little finger on C. Thumb on G. Right thumb on A — its other fingers add one note a bar.</p>
+      <svg id="keys" viewBox="0 0 470 150" width="470" height="150" aria-label="Left hand fingers 5 to 1 on C to G, right thumb on A; the right thumb reaches down to play the low note"></svg>
+      <p>Little finger on C. Thumb on G. Right thumb on A — it reaches down to play the low note.</p>
     </div>
     <div class="friends">
       <div class="pals" id="pals"></div>
-      <div class="bubble">Play it with me!<small>Top line is the left hand, bottom line is the right hand (blue numbers). The right hand adds one note on the first beat, except in bars 2, 4, 10 and 12.</small></div>
+      <div class="bubble">Play it with me!<small>Top line is the left hand, bottom line is the right hand (blue numbers). Your right thumb plays the low note on the first beat, except in bars 2, 4, 10 and 12 — and if it is the same note your left hand is playing, just play it once.</small></div>
     </div>
   </footer>
   <div class="brand"><span>Melody &amp; Barnaby's Music Nuggets · melodyandbarnaby.com</span><span>Traditional nursery rhyme · this arrangement © Andrew Lord 2026</span></div>
@@ -181,7 +190,7 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
     [["a/4","q","","RH"],["a/4","q","",null],["g/4","h","","1"]],
     [["f/4","q","","2"],["f/4","q","",null],["e/4","q","","3"],["e/4","q","",null]],
     [["d/4","q","","4"],["d/4","q","",null],["c/4","h","","5"]],
-    [["g/4","q","","1"],["g/4","q","",null],["f/4","q","","2"],["f/4","q","",null]],
+    [["g/4","q","","1"],["g/4","q","","1"],["f/4","q","","2"],["f/4","q","",null]],
     [["e/4","q","","3"],["e/4","q","",null],["d/4","h","","4"]],
     [["g/4","q","","1"],["g/4","q","",null],["f/4","q","","2"],["f/4","q","",null]],
     [["e/4","q","","3"],["e/4","q","",null],["d/4","h","","4"]],
@@ -190,7 +199,7 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
     [["f/4","q","","2"],["f/4","q","",null],["e/4","q","","3"],["e/4","q","",null]],
     [["d/4","q","","4"],["d/4","q","",null],["c/4","h","","5"]],
   ];
-  const BASS = [ ["c/4","5"], null, ["f/4","3"], null, ["g/4","2"], ["c/4","5"], ["g/4","2"], ["c/4","5"], ["c/4","5"], null, ["f/4","3"], null ];
+  const BASS = [ ["c/4","1"], null, ["f/4","1"], null, ["g/4","1"], ["c/4","1"], ["g/4","1"], ["c/4","1"], ["c/4","1"], null, ["f/4","1"], null ];  // every low note is the right thumb, finger 1
   const BEATS = { "8": .5, q: 1, qd: 1.5, h: 2, hd: 3, w: 4 };
   const SYS = [[0, 4], [4, 4], [8, 4]].map(([from, count], i) => ({ y: 30 + i * SYSH, from, count }));
   const svg = host.querySelector("svg");
