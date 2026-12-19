@@ -12,11 +12,13 @@
   on-screen piano, using the site's recorded piano samples
   (/music/christmas/piano/*.mp3). The low C has no sample of its own, so it
   plays the Middle C sample at half speed (one octave down).
-  The right hand plays the tune AND a harmony note on beats 1 and 3 — the
-  chord note a third away (G takes the fifth below, D). The left hand plays
-  one low note a bar, C or G, exactly as in Step 2. Note-for-note from the
-  Step 3 sheet (music/christmas/jingle_bells_harmony_sheet.html): 29 harmony
-  notes in all, every one a note of its bar's chord (C major, or G7).
+  The right hand plays the tune AND a harmony note on beats 1 and 3 of most
+  bars — the chord note a third below. Bars 6–8 are melody only, and bar 3
+  beat 3 has no harmony note (the top E masked the melody). The left hand
+  plays one low note a bar, C or G, exactly as in Step 2. Note-for-note from
+  the Step 3 sheet (music/christmas/jingle_bells_harmony_sheet.html): 16
+  harmony notes in all, 8 of them in bars 1–8, every one a note of its bar's
+  chord (C major, or G7).
   No lyrics anywhere — the screen shows note names and fingering only.
   Tap "Play" — the first tap unlocks the audio. Slow = 70 bpm (about 27
   seconds for bars 1–8), Full speed = 100 bpm. The buttons above Play pick
@@ -68,7 +70,7 @@
   <p class="lyric" id="lyric">E and C together<small>Right hand · fingers 3 and 1 · Bar 1</small></p>
   <div class="piano" id="piano"></div>
   <div class="hands">
-    <div class="rh"><b>Right hand · gold</b>Thumb on Middle C. On beats 1 and 3, two notes together — the tune note and its harmony friend.</div>
+    <div class="rh"><b>Right hand · gold</b>Thumb on Middle C. On beats 1 and 3 of most bars, two notes together — the tune note and its harmony friend. Bars 6–8 are melody only.</div>
     <div class="lh"><b>Left hand · teal</b>One low note a bar — C or G.</div>
   </div>
   <div class="modes">
@@ -91,19 +93,20 @@
   "use strict";
   /* Bars 1–8, from music/christmas/jingle_bells_harmony_sheet.html (Step 3).
      Right hand: [midi, beats, harmony midi or null, fingers] — the harmony
-     note sounds with the tune note on beats 1 and 3. Fingers "3+1" means two
-     fingers at once. Left hand: one whole note a bar (low C 48 or G 55). */
+     note sounds with the tune note on beats 1 and 3 of most bars. Bars 6–8
+     are melody only; bar 3 beat 3 has no harmony note. Fingers "3+1" means
+     two fingers at once. Left hand: one whole note a bar (low C 48 or G 55). */
   var bpm = 70, BEAT = 60 / 70; // seconds per crotchet (Slow); Full speed = 100 bpm
   var mode = "both"; // "right", "left" or "both" — for the how-to follow-up
   var RIGHT = [
     [[64,1,60,"3+1"],[64,1,null,null],[64,2,60,"3+1"]],
     [[64,1,60,"3+1"],[64,1,null,null],[64,2,60,"3+1"]],
-    [[64,1,60,"3+1"],[67,1,null,"5"],[60,1,64,"1+3"],[62,1,null,"2"]],
+    [[64,1,60,"3+1"],[67,1,null,"5"],[60,1,null,"1"],[62,1,null,"2"]],
     [[64,4,60,"3+1"]],
     [[65,1,62,"4+2"],[65,1,null,null],[65,1,62,"4+2"],[65,1,null,null]],
-    [[65,1,62,"4+2"],[64,1,null,"3"],[64,1,67,"3+5"],[64,0.5,null,null],[64,0.5,null,null]],
-    [[64,1,67,"3+5"],[62,1,null,"2"],[62,1,65,"2+4"],[64,1,null,"3"]],
-    [[62,2,65,"2+4"],[67,2,62,"5+2"]]
+    [[65,1,null,"4"],[64,1,null,"3"],[64,1,null,"3"],[64,0.5,null,null],[64,0.5,null,null]],
+    [[64,1,null,"3"],[62,1,null,"2"],[62,1,null,"2"],[64,1,null,"3"]],
+    [[62,2,null,"2"],[67,2,null,"5"]]
   ];
   var LEFT = [48,48,48,48,55,48,55,55]; // low C (finger 5) or G (finger 1)
   var RH = "Right hand: ", LH = "Left hand: low ";
