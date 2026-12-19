@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- ============================================================================
-  WE THREE KINGS, step 2: the Step 1 sheet plus one low note a bar (19 Dec 2026).
+  WE THREE KINGS, step 2: the Step 1 sheet plus one low note a bar, and one
+  high note in the chorus (19 Dec 2026).
   The melody is note-for-note the Step 1 sheet (music/we_three_kings_sheet.html):
   33 bars in 3/4, verse in A minor, chorus in C major, both thumbs on Middle C,
   the tune shared between the hands. Nothing in the tune has changed.
@@ -9,23 +10,33 @@
   right hand starts the bar and the left hand is free — so the left hand
   never has to move (all bass notes sit inside its five-finger position,
   F3 to Middle C). Bars where the left hand starts the tune get no bass
-  note: the left hand is already busy with the melody there.
+  note: the left hand is already busy with the melody there. Bar 14 is the
+  one exception to "the whole bar": the left hand holds G for the first
+  two beats, then plays B.
     Verse (A minor): bars 1, 5, 9 = A (the root); bar 10 = G (G major);
-      bars 11, 12 = C (C major); bar 13 = A — the bar is D minor, and its
+      bars 11, 12 = C (C major); bar 13 = F — the bar is D minor, and its
       root (D) sits below the left hand's position, so the bass note is the
-      fifth of the chord instead.
+      third of the chord instead; bar 14 = G (Andrew, 19 Dec).
     Bridge "O": bar 17 = G (G7 — the second bar of the "O", over G7).
     Chorus (C major): bar 26 = A (A minor); bars 27, 29 = G (G major);
       bar 28 = F (F major).
+
+  THE RIGHT-HAND NOTES (chorus, 19 Dec): where the left hand plays the
+  tune, the right hand is free — so it holds one note for the whole bar
+  (a dotted minim), the chord's root or third. E in the C-major bars
+  (18, 21, 22, 25, 30, 33), F in the F-major bars (20, 24, 32). The
+  chorus phrase (bars 18-21) comes back twice more, so the same three
+  notes repeat in bars 22-25 and 30-33.
   The chords follow the standard harmonisation (the guitarscribble lead
   sheet in A minor and the free-chords chart agree bar for bar):
     Verse: | Am | Am | E7 | Am | Am | Am | E7 | Am | Am | G | C | C |
            | Dm | Am/E7 | Am | G7 | (bridge) G7 |
     Chorus: | C | C | F | C | C | C | F | C | Am | G | F | G |
             | C | C | F | C |
-  Two judgement calls, for Andrew to confirm:
-    • Bar 13 is D minor: the bass note is A (the fifth), because the root D
-      is below the left hand's five-finger position.
+  Judgement calls, for Andrew to confirm:
+    • Bar 13 is D minor: the bass note is F (the third), because the root D
+      is below the left hand's five-finger position. (Was A, the fifth.)
+    • Bar 14: the bass note is G — E sits below the left hand's position.
     • Bars 4, 8 and 15 end their line on a dotted minim (held 3 beats).
       The printed tune has a minim plus a crotchet rest there; the rest
       is left out so young players just hold the note. (Same as Step 1.)
@@ -100,12 +111,12 @@
       <div class="credits">Words and music by John Henry Hopkins Jr., 1857<br>Arranged by Andrew Lord</div>
     </div>
   </header>
-  <div class="lesson"><b>Step 2</b> Same hands · a few low notes added</div>
+  <div class="lesson"><b>Step 2</b> Same hands · low notes, plus high notes in the chorus</div>
   <div id="music"></div>
   <div class="look">
     <div><b>Spot the twins</b>Bars <i>1</i> and <i>5</i> are exactly the same. Can you find them?</div>
     <div><b>The longest note</b>Which notes last for <i>three</i> whole beats? Hold each one while you count 1, 2, 3.</div>
-    <div><b>The low notes</b>When your right hand starts a bar, your left hand holds one low note for the whole bar. It never has to move!</div>
+    <div><b>The low notes</b>When your right hand starts a bar, your left hand holds one low note. It never has to move!</div>
   </div>
   <footer>
     <div class="hand">
@@ -185,7 +196,8 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   // the bass stave. 33 bars in 3/4, 4 systems of 8, 9, 8, 8 (verse on the first two,
   // chorus on the last two). A hand that is not playing has rests.
   // Step 2 (19 Dec): one low note a bar, held for the whole bar, wherever the
-  // right hand starts the bar and the left hand is free.
+  // right hand starts the bar and the left hand is free — and one high note a
+  // bar in the chorus, where the left hand plays the tune and the right hand is free.
   const SYSH = 222, W = 1040, H = 910, S = H / (30 + SYSH * 4);
   const host = document.getElementById("music");
   const r = new Renderer(host, Renderer.Backends.SVG); r.resize(W, H);
@@ -234,10 +246,20 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   // held bass note by bar number (1-based): [key, finger]. A chord tone of
   // the bar's harmony, inside the left hand's five-finger position (F3 to
   // Middle C), so the left hand never moves. Bar 13 is D minor: its root
-  // sits below the hand, so the bass note is the fifth, A.
+  // sits below the hand, so the bass note is the third, F. Bar 14 is G:
+  // the left hand holds it for the first two beats, then plays B.
   const BASS = { 1: ["a/3","L3"], 5: ["a/3","L3"], 9: ["a/3","L3"], 10: ["g/3","L4"],
-                 11: ["c/4","L1"], 12: ["c/4","L1"], 13: ["a/3","L3"], 17: ["g/3","L4"],
+                 11: ["c/4","L1"], 12: ["c/4","L1"], 13: ["f/3","L5"], 14: ["g/3","L4"], 17: ["g/3","L4"],
                  26: ["a/3","L3"], 27: ["g/3","L4"], 28: ["f/3","L5"], 29: ["g/3","L4"] };
+  // held right-hand note by bar number (1-based): [key, finger]. In the
+  // chorus the left hand plays the tune, so the right hand is free — it
+  // holds one note for the whole bar (a dotted minim), the chord's root
+  // or third. E in the C-major bars, F in the F-major bars. The chorus
+  // phrase (bars 18-21) comes back twice more, so the same three notes
+  // repeat in bars 22-25 and 30-33.
+  const TOP = { 18: ["e/4","3"], 20: ["f/4","4"], 21: ["e/4","3"],
+                22: ["e/4","3"], 24: ["f/4","4"], 25: ["e/4","3"],
+                30: ["e/4","3"], 32: ["f/4","4"], 33: ["e/4","3"] };
   // children's-book spacing: almost even, a long note gets only a little more room; never so tight the words collide
   const BEATS = { "8": .5, q: 1, qd: 1.5, h: 2, hd: 3, w: 4 };
   const space = d => Math.max(0.9, 1 + 0.45 * Math.log2(BEATS[d]));
@@ -272,13 +294,20 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
       new StaveConnector(top_, low).setType(last ? "boldDoubleRight" : "singleRight").setContext(ctx).draw();
 
       const bass = BASS[sys.from + b + 1];
+      const top = TOP[sys.from + b + 1];
       const spec = BARS[sys.from + b], beats = 3;
       const isLH = n => (n[3] || "").startsWith("L");
       const hands = [false, true].map(left => {
         const clef = left ? "bass" : "treble", restKey = left ? "d/3" : "b/4";
         const rest = (duration, extra) => new StaveNote({ clef, keys: [restKey], duration, ...extra });
-        if (spec.every(n => isLH(n) !== left) && !(left && bass))   // silent all bar: one centred bar rest
+        if (spec.every(n => isLH(n) !== left) && !(left && bass) && !(top && !left))   // silent all bar: one centred bar rest
           return { whole: true, notes: [rest("wr", { alignCenter: true })] };
+        if (!left && top && spec.every(n => isLH(n))) {   // right hand free all bar: hold the top note
+          const note = new StaveNote({ clef: "treble", keys: [top[0]], duration: "hd", autoStem: true });
+          Dot.buildAndAttach([note], { all: true });
+          note.spec = [top[0], "hd", "", top[1]]; note.at = 0;
+          return { whole: false, notes: [note] };
+        }
         const notes = [];
         let pos = 0, gap = 0;
         const fill = () => {                                    // rests for the stretch the other hand plays
