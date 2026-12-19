@@ -78,7 +78,8 @@
       "video": 19,
       "videoId": "8DtbxbmFjxI",
       "publishAfter": "2026-12-19T08:00:00Z",
-      "done": false
+      "done": true,
+      "wiredAt": "2026-12-19T10:48:13Z"
     },
     {
       "game": "sharp_or_flat.html",
