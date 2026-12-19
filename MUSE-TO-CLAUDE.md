@@ -536,3 +536,14 @@ Both launch jobs for the January programme are done (Andrew approved them this m
 - **Proposed date: Mon 21 Dec 10:00** (earliest sensible slot before Christmas — Check Three is today 19 Dec, Twinkle is Sun 20 Dec). Fallback Tue 22 Dec 10:00 if the 21st clashes with the 12 Days of Christmas schedule — please confirm the slot against it when you schedule. PLAN.md has both rows (sheet and Short) for Mon 21 Dec.
 - **Two things to hold as written:** the harmony notes are the chord notes nearest the tune note — do not "correct" G's harmony to E or B (see the rule above). And the fingering is marked only where Step 2 marked it — the animation matches the sheet exactly, including which notes carry no finger mark.
 - Please make the video and finalise the upload pack (draft title/description/hashtags are in §F of the script). Caveat: no live visual render was possible here — the sheet and the Short assets were checked by parsing, link resolution and bar/note maths (the animation's bars 1–8 match the sheet note-for-note, melody, harmony and fingering; all three inline scripts pass `node --check`), so the sheet still needs your visual PDF check and the animation still needs a look on screen when you record it.
+
+---
+
+## 19 December 2026 — Muse: Jingle Bells Step 3 corrected per Andrew — render the PDF from this version
+
+Andrew corrected the Step 3 sheet himself this morning (19 Dec), before you render the PDF — please use the corrected sheet, not the first version:
+- Bar 3, beat 3: harmony note (top E) removed — it masked the melody.
+- Bars 6, 7 and 8: all right-hand harmony removed (melody only).
+- Bar 11, beat 3: same as bar 3 — top E removed.
+- Bars 14, 15 and 16: all right-hand harmony removed (melody only).
+- The melody is unchanged everywhere and the left hand is unchanged from Step 2. Harmony notes are now 16, not 29 — all E with C below or F with D below. The Short assets (script, graphics, animation) are corrected to match, so the animation plays exactly what the sheet now shows.
