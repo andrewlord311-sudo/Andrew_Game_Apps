@@ -11,12 +11,7 @@
   hand — it does NOT move to the right hand. The right hand adds one note
   a bar with its other fingers, below the thumb: finger 2 on G, finger 3
   on F, finger 5 on C (reaching down one note from D). The right hand
-  never moves its position; the thumb stays on A throughout. (Two earlier
-  versions got this wrong — one moved the tune to the right hand in C
-  position, so the little finger had to jump from G to A; the next kept
-  the tune in the left hand but put the bass in the right hand in the low
-  octave, which put the right hand below the left hand. This version is
-  the one Andrew asked for.)
+  never moves its position; the thumb stays on A throughout.
 
   THE BASS NOTE: one note a bar in the right hand (C, F or G), in the SAME
   octave as the tune — the right hand is up at the A, so the bass note is
@@ -27,12 +22,18 @@
     Bars 1, 6, 8, 9 = C; bars 2, 3, 10, 11 = F; bars 4, 5, 7, 12 = G.
   No bass note in bars 2 and 10 (the right thumb is busy with the A) and
   none in bars 4 and 12 (the chord note, G, would sit above the tune
-  there). The bass note is written as a second voice on the same staff,
-  stems down, with its finger number in blue below the words.
-  (Step 1 prints the words; Step 2 follows the current rule, like the
-  other Step 2 sheets.) Finger numbers: above the line = left hand
-  (melody), below the line = right hand (bass, blue); pink RH = the right
-  thumb on A.
+  there).
+
+  TWO STAVES — the tune is on the top staff and the bass note is on the
+  bottom staff, because one staff with two voices was too confusing.
+  The top staff is the LEFT hand (the tune, plus the right thumb on A);
+  the bottom staff is the RIGHT hand (the bass note). The bass notes sit
+  on ledger lines above the bottom staff (C on one line, F on two, G on
+  three) — there is only one per bar, and the finger number in blue below
+  the bottom staff is right there. (Step 1 prints the words; Step 2
+  follows the current rule, like the other Step 2 sheets.) Finger numbers:
+  above the top staff = left hand, below the bottom staff = right hand
+  (blue); pink RH = the right thumb on A.
 -->
 <html lang="en">
 <head>
@@ -69,7 +70,7 @@
   #music svg text.tempo { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 16px; fill: var(--ink); }
   #music svg text.finger { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 16px; fill: var(--ink); }
   #music svg text.finger.rh { fill: var(--pink); }
-  #music svg text.finger.bass { fill: #1d4ed8; }
+  #music svg text.finger.low { fill: #1d4ed8; }
   #music svg text.barno { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 11px; fill: var(--ink); }
   #music svg text.dyn { font-family: Bravura; font-size: 30px; fill: var(--ink); }
   footer { position: absolute; left: 100px; right: 100px; bottom: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
@@ -106,7 +107,7 @@
     </div>
     <div class="friends">
       <div class="pals" id="pals"></div>
-      <div class="bubble">Play it with me!<small>Same hands as Step 1 — left hand plays the tune, right thumb pops in for A. New: the right hand adds one note on the first beat (blue numbers), except in bars 2, 4, 10 and 12.</small></div>
+      <div class="bubble">Play it with me!<small>Top line is the left hand, bottom line is the right hand (blue numbers). The right hand adds one note on the first beat, except in bars 2, 4, 10 and 12.</small></div>
     </div>
   </footer>
   <div class="brand"><span>Melody &amp; Barnaby's Music Nuggets · melodyandbarnaby.com</span><span>Traditional nursery rhyme · this arrangement © Andrew Lord 2026</span></div>
@@ -166,14 +167,15 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   await document.fonts.load("600 17px Quicksand"); await document.fonts.ready;
   const { Renderer, Stave, StaveNote, Voice, Formatter, Dot, Barline } = VF;
 
-  // Single treble stave (the whole tune sits between Middle C and A above it), 12 bars, 3 systems of 4.
-  const SYSH = 270, S = 990 / 830, W = 1040, H = 850;
+  // Grand staff: the tune on the treble stave (left hand), one bass note a bar
+  // on the bass stave (right hand). 12 bars in 4/4, 3 systems of 4.
+  const SYSH = 270, W = 1040, H = 840, S = H / (30 + SYSH * 3);
   const host = document.getElementById("music");
   const r = new Renderer(host, Renderer.Backends.SVG); r.resize(W, H);
   const ctx = r.getContext(); ctx.scale(S, S);
   const UW = W / S, L = 16, R = UW - 4;
 
-  // [key, duration, syllable, finger] — lyric slots are "" on purpose: Andrew types the words himself. Finger 5..1 = left hand, "RH" = right thumb on A. The bass (BASS below) is a second voice on the same staff, stems down.
+  // [key, duration, syllable, finger] — lyric slots are "" on purpose: Andrew types the words himself. Finger 5..1 = left hand, "RH" = right thumb on A.
   const BARS = [
     [["c/4","q","","5"],["c/4","q","",null],["g/4","q","","1"],["g/4","q","",null]],
     [["a/4","q","","RH"],["a/4","q","",null],["g/4","h","","1"]],
@@ -188,106 +190,97 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
     [["f/4","q","","2"],["f/4","q","",null],["e/4","q","","3"],["e/4","q","",null]],
     [["d/4","q","","4"],["d/4","q","",null],["c/4","h","","5"]],
   ];
-  // the right hand adds one note a bar (C, F or G, same octave as the tune),
-  // a crotchet on the first beat — [key, finger] or null (no bass note).
-  // No bass in bars 2 and 10 (the right thumb is busy with the A) and none
-  // in bars 4 and 12 (the chord note, G, would sit above the tune there).
   const BASS = [ ["c/4","5"], null, ["f/4","3"], null, ["g/4","2"], ["c/4","5"], ["g/4","2"], ["c/4","5"], ["c/4","5"], null, ["f/4","3"], null ];
-  // children's-book spacing: almost even, a long note gets only a little more room; never so tight the words collide
-  const BEATS = { "8": .5, q: 1, qd: 1.5, h: 2, w: 4 };
-  const space = d => Math.max(0.9, 1 + 0.45 * Math.log2(BEATS[d]));
-  const meas = document.createElement("canvas").getContext("2d"); meas.font = "600 17px Quicksand";
-  // the room each note needs: its rhythm share, but never less than its word (plus a hyphen gap)
-  const wid = n => meas.measureText(n[2] || "").width;
-  // centre to centre, a note needs half its own word plus half the next word plus a gap (more if a hyphen sits between)
-  const need = (n, nx) => Math.max(29 * space(n[1]), (wid(n) + (nx ? wid(nx) : wid(n))) / 2 + (n[4] ? 20 : 12));
-  const SYS = [0, 1, 2].map(i => ({ y: 30 + i * SYSH, from: i * 4 }));
+  const BEATS = { "8": .5, q: 1, qd: 1.5, h: 2, hd: 3, w: 4 };
+  const SYS = [[0, 4], [4, 4], [8, 4]].map(([from, count], i) => ({ y: 30 + i * SYSH, from, count }));
   const svg = host.querySelector("svg");
   const overlay = [];                                   // text we add after drawing, in drawing units
+  const { StaveConnector } = VF;
 
   SYS.forEach((sys, si) => {
-    const head = si === 0 ? 62 : 34;                    // room for clef (+ time signature)
-    // bar widths follow the number of notes, so the words never collide
-    const wts = [0, 1, 2, 3].map(b => BARS[sys.from + b].reduce((a, n, i, all) => a + need(n, all[i + 1]), 0) + 34);
-    const tot = wts.reduce((a, c) => a + c, 0);
+    const head = si === 0 ? 56 : 32;                    // room for clefs (+ time signature)
     let x = L;
-    for (let b = 0; b < 4; b++) {
-      const w = (R - L - head) * wts[b] / tot + (b === 0 ? head : 0);
-      const st = new Stave(x, sys.y, w);
-      if (b === 0) { st.addClef("treble"); if (si === 0) st.addTimeSignature("4/4"); }
-      if (si === SYS.length - 1 && b === 3) st.setEndBarType(Barline.type.END);
-      st.setContext(ctx);
-      st.draw();
+    for (let b = 0; b < sys.count; b++) {
+      const w = (R - L - head) / sys.count + (b === 0 ? head : 0);
+      const top_ = new Stave(x, sys.y, w), low = new Stave(x, sys.y + 92, w);
+      if (b === 0) {
+        top_.addClef("treble"); low.addClef("bass");
+        if (si === 0) { top_.addTimeSignature("4/4"); low.addTimeSignature("4/4"); }
+        const nsx = Math.max(top_.getNoteStartX(), low.getNoteStartX());
+        top_.setNoteStartX(nsx); low.setNoteStartX(nsx);
+      }
+      const last = si === SYS.length - 1 && b === sys.count - 1;
+      if (last) { top_.setEndBarType(Barline.type.END); low.setEndBarType(Barline.type.END); }
+      top_.setContext(ctx).draw(); low.setContext(ctx).draw();
+      if (b === 0) {
+        new StaveConnector(top_, low).setType("brace").setContext(ctx).draw();
+        new StaveConnector(top_, low).setType("singleLeft").setContext(ctx).draw();
+      }
+      new StaveConnector(top_, low).setType(last ? "boldDoubleRight" : "singleRight").setContext(ctx).draw();
+
       const spec = BARS[sys.from + b];
       const bass = BASS[sys.from + b];
-      const notes = spec.map(([k, d]) => {
+      // melody notes (treble stave), with beat positions
+      const notes = [];
+      let pos = 0;
+      spec.forEach(([k, d, syl, fing]) => {
         const n = new StaveNote({ keys: [k], duration: d, autoStem: true });
         if (d.endsWith("d")) Dot.buildAndAttach([n], { all: true });
-        return n;
+        n.spec = [k, d, syl, fing]; n.at = pos; notes.push(n);
+        pos += BEATS[d];
       });
-      // bass voice (stems down): one crotchet note on beat 1, then rests;
+      // bass notes (bass stave): one crotchet on beat 1, then rests;
       // a whole-bar rest where there is no bass note
       const bnotes = [];
+      let whole = false;
       if (bass) {
-        const bn = new StaveNote({ keys: [bass[0]], duration: "q", clef: "treble", autoStem: true });
-        bn.setStemDirection(-1);   // down-stem (Stem.DOWN)
-        bnotes.push(bn);
-        bnotes.push(new StaveNote({ keys: ["b/4"], duration: "qr", clef: "treble" }));
-        bnotes.push(new StaveNote({ keys: ["b/4"], duration: "hr", clef: "treble" }));
+        const bn = new StaveNote({ keys: [bass[0]], duration: "q", clef: "bass", autoStem: true });
+        bn.spec = [bass[0], "q", "", bass[1]]; bn.at = 0; bnotes.push(bn);
+        const r1 = new StaveNote({ keys: ["d/3"], duration: "qr", clef: "bass" }); r1.at = 1; bnotes.push(r1);
+        const r2 = new StaveNote({ keys: ["d/3"], duration: "hr", clef: "bass" }); r2.at = 2; bnotes.push(r2);
       } else {
-        bnotes.push(new StaveNote({ keys: ["b/4"], duration: "wr", clef: "treble" }));
+        whole = true;
+        bnotes.push(new StaveNote({ keys: ["d/3"], duration: "wr", clef: "bass", alignCenter: true }));
       }
-      const voice = new Voice({ numBeats: 4, beatValue: 4 }).addTickables(notes);
-      const bvoice = new Voice({ numBeats: 4, beatValue: 4 }).addTickables(bnotes);
-      new Formatter().joinVoices([voice, bvoice]).format([voice, bvoice], w - (st.getNoteStartX() - x) - 16);
-      // place each melody note ourselves (VexFlow's formatter crowds the start of the bar)
-      const pad = 10, avail = w - (st.getNoteStartX() - x) - Math.max(pad, wid(spec[0]) / 2 - 2) - 14 - wid(spec[spec.length - 1]) / 4;
-      const sum = spec.reduce((a, n, i) => a + need(n, spec[i + 1]), 0);
-      let off = Math.max(pad, wid(spec[0]) / 2 - 2);
-      const xs = [];
-      notes.forEach((n, i) => { n.getTickContext().setX(off); xs.push(off); off += avail * need(spec[i], spec[i + 1]) / sum; });
-      // the bass sits on the same beats as the melody
-      if (bass) {
-        bnotes[0].getTickContext().setX(xs[0]);
-        bnotes[1].getTickContext().setX(xs[1]);
-        bnotes[2].getTickContext().setX(xs[2]);
-      } else {
-        bnotes[0].getTickContext().setX(Math.max(pad, wid(spec[0]) / 2 - 2) + avail / 2);
-      }
-      voice.draw(ctx, st);
-      bvoice.draw(ctx, st);
-      const top = st.getYForLine(0), bottom = st.getYForLine(4);
-      notes.forEach((n, i) => {
-        const [, , syl, fing] = spec[i];
+      const voice = new Voice({ numBeats: 4, beatValue: 4 }).setMode(Voice.Mode.SOFT).addTickables(notes);
+      const bvoice = new Voice({ numBeats: 4, beatValue: 4 }).setMode(Voice.Mode.SOFT).addTickables(bnotes);
+      const avail = w - (top_.getNoteStartX() - x);
+      new Formatter().joinVoices([voice]); new Formatter().joinVoices([bvoice]);
+      new Formatter().format([voice, bvoice], avail - 16);
+      // place each beat ourselves, so the two staves line up and bars are even
+      notes.forEach(n => n.getTickContext().setX(10 + n.at * (avail - 14) / 4));
+      if (!whole) bnotes.forEach(n => n.getTickContext().setX(10 + n.at * (avail - 14) / 4));
+      voice.draw(ctx, top_); bvoice.draw(ctx, low);
+      const rhTop = top_.getYForLine(0), lhBottom = low.getYForLine(4);
+      notes.forEach(n => {
+        const fing = n.spec[3];
         const cx = (n.getNoteHeadBeginX() + n.getNoteHeadEndX()) / 2;
-        overlay.push(["lyric", cx, bottom + 32, syl, "middle", n, null]);
-        if (fing) overlay.push([fing === "RH" ? "finger rh" : "finger", cx, top - 10, fing, "middle"]);
+        if (fing) overlay.push([fing === "RH" ? "finger rh" : "finger", cx, rhTop - 9, fing, "middle"]);
       });
       if (bass) {
         const bn = bnotes[0];
         const cx = (bn.getNoteHeadBeginX() + bn.getNoteHeadEndX()) / 2;
-        overlay.push(["finger bass", cx, bottom + 52, bass[1], "middle"]);
+        overlay.push(["finger low", cx, lhBottom + 26, bass[1], "middle"]);
       }
       if (si === 0 && b === 0) {
-        overlay.push(["tempo", st.getX(), top - 40, "Gently", "start"]);
-        const n0 = notes[0]; overlay.push(["ital", n0.getNoteHeadBeginX() - 44, bottom + 46, "mf", "start"]);   // mf, below the words
+        overlay.push(["tempo", top_.getX(), rhTop - 26, "Gently", "start"]);
+        overlay.push(["ital", top_.getNoteStartX() + 4, top_.getYForLine(4) + 30, "mf", "start"]);
       }
-      if (si > 0 && b === 0) overlay.push(["barno", st.getX() + 4, top - 20, String(sys.from + 1), "start"]);
+      if (si === 0 && b === sys.count - 1) {
+        overlay.push(["tempo hand", top_.getX() + top_.getWidth(), rhTop - 26, "Left hand", "end"]);
+        overlay.push(["tempo hand", top_.getX() + top_.getWidth(), lhBottom + 26, "Right hand", "end"]);
+      }
+      if (si > 0 && b === 0) overlay.push(["barno", top_.getX() + 4, top_.getYForLine(0) - 14, String(sys.from + 1), "start"]);
       x += w;
     }
   });
 
-  // lyrics, with spaced hyphens between syllables of one word
   const g = el(svg, "g");
-  const lyr = overlay.filter(o => o[0] === "lyric");
   overlay.forEach(o => {
     const [cls, x, y, t, anchor] = o;
     if (cls === "barno") { el(g, "rect", { x: x - 6, y: y - 10, width: 13, height: 13, fill: "none", stroke: "#1d1a17", "stroke-width": .8 }); el(g, "text", { class: cls, x: x + .5, y: y, "text-anchor": "middle" }, t); return; }
     el(g, "text", { class: cls, x, y, "text-anchor": anchor }, t);
   });
-  // the hyphen sits in the middle of the gap between the two syllables, not between their centres
-  const wd = t => meas.measureText(t).width;
-  lyr.forEach((o, i) => { const nx = lyr[i + 1]; if (o[6] && nx) el(g, "text", { class: "lyric", x: ((o[1] + wd(o[3]) / 2) + (nx[1] - wd(nx[3]) / 2)) / 2, y: o[2], "text-anchor": "middle" }, "-"); });
   document.body.dataset.ready = "1";
 })().catch(e => { document.body.dataset.ready = "error: " + e; console.error(e); });
 </script>
