@@ -66,13 +66,13 @@
       <div class="credits">Words and music by James Lord Pierpont<br>Arranged by Andrew Lord</div>
     </div>
   </header>
-  <div class="lesson"><b>Step 3 · fuller right hand</b> Same tune, same left hand. New: a harmony note with the right hand on beats 1 and 3 — for players who finished Step 2</div>
+  <div class="lesson"><b>Step 3 · fuller right hand</b> Same tune, same left hand. New: a harmony note with the right hand on beats 1 and 3 of most bars — for players who finished Step 2</div>
   <div id="music"></div>
   <footer>
     <div class="hand">
       <h2>Ready, steady…</h2>
       <svg id="keys" viewBox="0 0 470 150" width="470" height="150" aria-label="Left hand fingers 5 and 1 on low C and G, right hand fingers 1 to 5 on C to G"></svg>
-      <p>Right thumb on Middle C. Left little finger on the C below, left thumb on G. On beats 1 and 3, play two right-hand notes together — the tune note and its harmony friend, the chord note next to it.</p>
+      <p>Right thumb on Middle C. Left little finger on the C below, left thumb on G. On beats 1 and 3 of most bars, play two right-hand notes together — the tune note and its harmony friend, the chord note a third below it. Bars 6–8 and 14–16 are melody only, and in bars 3 and 11 the third beat is melody only too.</p>
     </div>
     <div class="friends">
       <div class="pals" id="pals"></div>
@@ -159,22 +159,19 @@ document.getElementById("pals").innerHTML = withHat(MASCOTS.barnaby({ pose: "poi
 //   * The tune is UNCHANGED from Steps 1 and 2 (16 bars, C major, 4/4).
 //   * The left hand is UNCHANGED from Step 2: one whole note a bar, C or G
 //     (LEFT = "CCCCGCGGCCCCGCGC" below).
-//   * NEW: on beats 1 and 3 of every bar the right hand plays TWO notes
+//   * NEW: on beats 1 and 3 of most bars the right hand plays TWO notes
 //     together — the tune note and its harmony friend. The harmony note is
-//     the chord note nearest the tune note that sits inside the five-finger
+//     the chord note a third below the tune note, inside the five-finger
 //     position (thumb 1 on Middle C, fingers 1-5 on C-D-E-F-G):
-//       tune E -> C below (C major) or G above (over G7, bars 6-7: G is the root)
+//       tune E -> C below (C major)
 //       tune F -> D below (G7: D is the 5th)
-//       tune G -> D below (G7: D is the 5th; a fourth, not a third — the third
-//                  below, E, is not a note of G7, and the third above, B, is
-//                  out of the hand position)
-//       tune C -> E above (C major: E is the 3rd)
-//       tune D -> F above (G7: F is the 7th)
 //     Chords: bars 1-4, 9-12 and 16 are C major; bars 5, 6, 7, 8, 13, 14
-//     and 15 are G7 (bar 7 sits on the dominant — the left hand's G tells
-//     you so; the E there with G above is a G6 colour, the D with F above
-//     is the 5th and 7th of G7).
-//     Every harmony note was checked against its bar's chord (29 in all).
+//     and 15 are G7. Every harmony note was checked against its bar's
+//     chord (16 in all).
+//   * Andrew's corrections, 19 Dec 2026: bar 3 and bar 11, beat 3 has NO
+//     harmony note — the top E there masked the melody. Bars 6, 7 and 8
+//     and bars 14, 15 and 16 are melody only in the right hand, so the
+//     tune sings on its own through the middle and at the end.
 //   * Finger numbers: a pair like "3+1" means two fingers at once.
 //   * Lyric slots are "" on purpose: Andrew types the words himself.
 //   * Two staves (treble + bass), VexFlow-drawn clefs, never a typed clef.
@@ -184,20 +181,20 @@ document.getElementById("pals").innerHTML = withHat(MASCOTS.barnaby({ pose: "poi
   const BARS = [
     [["e/4","q","","3+1",null,"c/4","1"],["e/4","q","",null,null,null,null],["e/4","h","","3+1",null,"c/4","1"]],
     [["e/4","q","","3+1",null,"c/4","1"],["e/4","q","",null,null,null,null],["e/4","h","","3+1",null,"c/4","1"]],
-    [["e/4","q","","3+1",null,"c/4","1"],["g/4","q","","5",null,null,null],["c/4","q","","1+3",null,"e/4","3"],["d/4","q","","2",null,null,null]],
+    [["e/4","q","","3+1",null,"c/4","1"],["g/4","q","","5",null,null,null],["c/4","q","","1",null,null,null],["d/4","q","","2",null,null,null]],
     [["e/4","w","","3+1",null,"c/4","1"]],
     [["f/4","q","","4+2",null,"d/4","2"],["f/4","q","",null,null,null,null],["f/4","q","","4+2",null,"d/4","2"],["f/4","q","",null,null,null,null]],
-    [["f/4","q","","4+2",null,"d/4","2"],["e/4","q","","3",null,null,null],["e/4","q","","3+5",null,"g/4","5"],["e/4","8","",null,null,null,null],["e/4","8","",null,null,null,null]],
-    [["e/4","q","","3+5",null,"g/4","5"],["d/4","q","","2",null,null,null],["d/4","q","","2+4",null,"f/4","4"],["e/4","q","","3",null,null,null]],
-    [["d/4","h","","2+4",null,"f/4","4"],["g/4","h","","5+2",null,"d/4","2"]],
+    [["f/4","q","","4",null,null,null],["e/4","q","","3",null,null,null],["e/4","q","","3",null,null,null],["e/4","8","",null,null,null,null],["e/4","8","",null,null,null,null]],
+    [["e/4","q","","3",null,null,null],["d/4","q","","2",null,null,null],["d/4","q","","2",null,null,null],["e/4","q","","3",null,null,null]],
+    [["d/4","h","","2",null,null,null],["g/4","h","","5",null,null,null]],
     [["e/4","q","","3+1",null,"c/4","1"],["e/4","q","",null,null,null,null],["e/4","h","","3+1",null,"c/4","1"]],
     [["e/4","q","","3+1",null,"c/4","1"],["e/4","q","",null,null,null,null],["e/4","h","","3+1",null,"c/4","1"]],
-    [["e/4","q","","3+1",null,"c/4","1"],["g/4","q","","5",null,null,null],["c/4","q","","1+3",null,"e/4","3"],["d/4","q","","2",null,null,null]],
+    [["e/4","q","","3+1",null,"c/4","1"],["g/4","q","","5",null,null,null],["c/4","q","","1",null,null,null],["d/4","q","","2",null,null,null]],
     [["e/4","w","","3+1",null,"c/4","1"]],
     [["f/4","q","","4+2",null,"d/4","2"],["f/4","q","",null,null,null,null],["f/4","q","","4+2",null,"d/4","2"],["f/4","q","",null,null,null,null]],
-    [["f/4","q","","4+2",null,"d/4","2"],["e/4","q","","3",null,null,null],["e/4","q","","3+5",null,"g/4","5"],["e/4","8","",null,null,null,null],["e/4","8","",null,null,null,null]],
-    [["g/4","q","","5+2",null,"d/4","2"],["g/4","q","",null,null,null,null],["f/4","q","","4+2",null,"d/4","2"],["d/4","q","","2",null,null,null]],
-    [["c/4","w","","1+3",null,"e/4","3"]],
+    [["f/4","q","","4",null,null,null],["e/4","q","","3",null,null,null],["e/4","q","","3",null,null,null],["e/4","8","",null,null,null,null],["e/4","8","",null,null,null,null]],
+    [["g/4","q","","5",null,null,null],["g/4","q","",null,null,null,null],["f/4","q","","4",null,null,null],["d/4","q","","2",null,null,null]],
+    [["c/4","w","","1",null,null,null]],
   ];
   // children's-book spacing: almost even, a long note gets only a little more room; never so tight the words collide
   const BEATS = { "8": .5, q: 1, qd: 1.5, h: 2, w: 4 };
