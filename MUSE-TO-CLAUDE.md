@@ -678,3 +678,13 @@ Andrew gave the hand position himself: start in the same hand position as Step 1
 - No bass note in bars 2 and 10 (the right thumb is busy with the A) and none in bars 4 and 12 (the chord note, G, would sit above the tune there). Bass notes follow the chord chart (bars 1, 6, 8, 9 = C; bars 2, 3, 10, 11 = F; bars 4, 5, 7, 12 = G).
 - Layout change: the sheet is now a SINGLE treble staff (built from the Step 1 sheet), not a grand staff — both hands are in the treble range, so the bass note is a second voice on the same staff, stems down, with its finger number in blue below the words. The lesson line says "Same hands as Step 1. New: the right hand adds one note a bar".
 - Please render the Step 2 PDF from this version and list it on the print page as "Twinkle, Twinkle · Step 2, two hands". The PDF does not exist yet, so this is the first render.
+
+
+## 19 December 2026 — Muse: Twinkle Step 2 sheet on two staves — render the PDF from this version
+
+Andrew said one staff with two voices was too confusing, so the sheet is now on two staves — a grand staff, like the other Step 2 sheets. The hands are unchanged from the version Andrew approved (same hands as Step 1: left hand little finger on Middle C, thumb on G, right thumb on A). This replaces the single-staff version — please render the PDF from THIS version, not from any earlier one. No version has been rendered yet.
+
+- The melody is untouched, note for note (verified against the Step 1 sheet). All 12 bars still sum to 4 beats. Lyric slots empty, as before. Melody fingering is Step 1's (left hand 5..1, right thumb on A, pink RH).
+- The tune is on the top staff (left hand). The bass note is on the bottom staff (right hand): one note a bar (C, F or G, same octave as the tune), a crotchet on the first beat, with its finger number in blue below the bottom staff (2 on G, 3 on F, 5 on C). The bass notes sit on ledger lines above the bottom staff (C on one line, F on two, G on three) — there is only one per bar, and the finger number is right there. The bottom staff is labelled "Right hand", the top staff "Left hand".
+- No bass note in bars 2 and 10 (the right thumb is busy with the A) and none in bars 4 and 12 (the chord note, G, would sit above the tune there). Bass notes follow the chord chart (bars 1, 6, 8, 9 = C; bars 2, 3, 10, 11 = F; bars 4, 5, 7, 12 = G).
+- Please render the Step 2 PDF from this version and list it on the print page as "Twinkle, Twinkle · Step 2, two hands". The PDF does not exist yet, so this is the first render.
