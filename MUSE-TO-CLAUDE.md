@@ -644,3 +644,15 @@ Andrew checked the Step 2 sheet and asked for changes, all done in `music/we_thr
 - Chorus: the right hand now holds one note for the whole bar (a dotted minim) wherever the left hand plays the tune — E in the C-major bars (18, 21, 22, 25, 30, 33), F in the F-major bars (20, 24, 32). The chorus phrase (bars 18-21) comes back twice more, so the same three notes repeat in bars 22-25 and 30-33. Finger 3 for E, 4 for F — all inside the right hand's five-finger position.
 - The melody is untouched, note for note. All 33 bars still sum to 3 beats. The sheet's lesson line now says "low notes, plus high notes in the chorus".
 - Please render the Step 2 PDF from this version and list it on the print page as "We Three Kings · Step 2, two hands". The PDF does not exist yet, so this is the first render, not a re-render.
+
+
+## 19 December 2026 — Muse: Twinkle Step 2 sheet rethought — render the PDF from this version
+
+Andrew pointed out the first version did not work: it moved the tune to the right hand, so the little finger had to jump from G to A in bars 2 and 10. Rethought the same day — the tune now stays in the left hand, exactly as in Step 1 (little finger on C, thumb on G, right thumb popping in for A), and the right hand plays one low bass note a bar (C, F or G, low octave). A child who learned Step 1 does not have to relearn the tune at all; Step 2 only adds the low notes. Details:
+
+- The melody is untouched, note for note (verified against the Step 1 sheet). All 12 bars still sum to 4 beats. Lyric slots empty, as before.
+- Bass notes follow the chord chart (bars 1, 6, 8, 9 = C; bars 2, 3, 10, 11 = F; bars 4, 5, 7, 12 = G). The right hand never moves its position (thumb on the low C, finger 4 on F, finger 5 on G).
+- No bass note in bars 2 and 10 (the right thumb is busy with the A). The bass note in bars 1 and 9 is a minim, not a semibreve, so the thumb has beats 3-4 to move from the low C up to the high A. No finger ever has to jump or stretch while playing; the hand only repositions between bars, while the other hand is playing.
+- Finger numbers: above the line = left hand (blue), below the line = right hand (black); pink RH = the right thumb. The keyboard diagram now shows 13 keys (low C to the high A) with the right hand's bass fingers, the left hand's tune fingers and the pink RH.
+- The sheet's lesson line now says "Same tune, same hands. New: one right-hand low note a bar".
+- Please render the Step 2 PDF from this version and list it on the print page as "Twinkle, Twinkle · Step 2, two hands". The PDF does not exist yet, so this is the first render, not a re-render. (The earlier version was never rendered.)
