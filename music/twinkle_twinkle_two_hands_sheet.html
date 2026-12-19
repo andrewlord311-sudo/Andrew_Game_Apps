@@ -5,32 +5,39 @@
   (music/twinkle_twinkle_sheet.html): 12 bars in 4/4, C major, white keys
   only, Middle C to A. Nothing in the tune has changed.
 
-  THE HANDS — the one big judgement call, for Andrew to confirm:
-  In Step 1 the tune sits in the LEFT hand (little finger on C, thumb on
-  G), with the right thumb popping in for A. There is no hand free for a
-  bass note there, so in Step 2 the tune moves to the RIGHT hand (thumb on
-  Middle C, fingers 1 to 5 on C to G), and the left hand plays one bass
-  note a bar. A child who learned Step 1 will need to relearn the tune
-  with the other hand — but the notes and the rhythm are already known,
-  and the right hand is where tunes normally live.
-  The A (bars 2 and 10) is the only note outside the five-finger position:
-  the little finger stretches up from G to A, then relaxes back. It is
-  fingered 5, and the sheet says so plainly.
+  THE HANDS — rethought 19 Dec, after Andrew pointed out the first version
+  did not work: the first version moved the tune to the RIGHT hand, and the
+  A (bars 2 and 10) fell outside the right hand's five-finger position, so
+  the little finger had to jump from G to A. That does not work for a young
+  child. So the tune stays in the LEFT hand, exactly as in Step 1 (little
+  finger on C, thumb on G), with the right thumb popping in for A — and the
+  RIGHT hand plays one low bass note a bar. A child who learned Step 1 does
+  not have to relearn the tune at all; Step 2 only adds the low notes.
+  The right hand never moves its position (thumb on the low C, finger 4 on
+  F, finger 5 on G). The one thing to watch: between bars 1 and 2, and
+  bars 9 and 10, the right thumb moves from the low C up to the high A —
+  so the bass note in bars 1 and 9 is a minim (2 beats), giving the thumb
+  beats 3-4 to make the move, and there is no bass note in bars 2 and 10
+  (the right thumb is busy with the A). No finger ever has to jump or
+  stretch while playing; the hand only repositions between bars, while
+  the other hand is playing.
 
-  THE BASS NOTES: one low note a bar, held for the whole bar (a semibreve),
-  a chord tone of the bar's harmony. The chords are the standard three
-  (C, F, G7 — the tonalics, wolfi and tudiencau charts all agree):
+  THE BASS NOTES: one low note a bar in the right hand (C, F or G, in the
+  low octave), a chord tone of the bar's harmony. The chords are the
+  standard three (C, F, G7 — the tonalics, wolfi and tudiencau charts all
+  agree):
     Bars 1, 6, 8, 9 = C; bars 2, 3, 10, 11 = F; bars 4, 5, 7, 12 = G.
   Bars 2, 3, 4, 6, 8, 10, 11 and 12 have two chords in the full
   harmonisation (the chord changes halfway through the bar); Step 2 takes
   one bass note per bar, so it takes the chord the bar opens on — F for
   bars 2, 3, 10 and 11, G for bars 4 and 12, C for bars 6 and 8.
-  The left hand never moves: little finger on the C below Middle C,
-  thumb on G, fingers 5, 2 and 1 for C, F and G.
+  Bars 2 and 10 have no bass note (the right thumb is busy with the A);
+  bars 1 and 9 have a minim, not a semibreve, so the thumb has time to
+  reach the A.
   LYRIC SLOTS: intentionally blank — Andrew types the words himself.
   (Step 1 prints the words; Step 2 follows the current rule, like the
-  other Step 2 sheets.) Finger numbers: above the line = right hand,
-  below the line = left hand (see the bubble).
+  other Step 2 sheets.) Finger numbers: above the line = left hand (blue),
+  below the line = right hand (black); pink RH = the right thumb.
   ============================================================================ -->
 <html lang="en">
 <head>
@@ -70,6 +77,8 @@
   #music svg text.finger { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 16px; fill: var(--ink); }
   #music svg text { stroke: none; }
   #music svg text.finger.low { fill: #1d4ed8; }
+  #music svg text.finger.left { fill: #1d4ed8; }
+  #music svg text.finger.rh { fill: #ec4899; }
   #music svg text.barno { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 11px; fill: var(--ink); }
   footer { position: absolute; left: 100px; right: 100px; bottom: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
   .hand { border-top: 3px solid var(--ink); padding-top: 18px; }
@@ -94,17 +103,17 @@
       <div class="credits">Traditional nursery rhyme<br>Arranged by Andrew Lord</div>
     </div>
   </header>
-  <div class="lesson"><b>Step 2 · both hands</b> The tune moves to the right hand. New: one left-hand note a bar</div>
+  <div class="lesson"><b>Step 2 · both hands</b> Same tune, same hands. New: one right-hand low note a bar</div>
   <div id="music"></div>
   <footer>
     <div class="hand">
       <h2>Ready, steady…</h2>
-      <svg id="keys" viewBox="0 0 470 150" width="470" height="150" aria-label="Left hand fingers 5 and 1 on low C and G, right hand fingers 1 to 5 on Middle C to G"></svg>
-      <p>Right thumb on Middle C. Left little finger on the C below, left thumb on G. The little finger stretches up to A.</p>
+      <svg id="keys" viewBox="0 0 470 150" width="470" height="150" aria-label="Right hand fingers 1, 4 and 5 on low C, F and G; left hand fingers 5 to 1 on Middle C to G, right thumb on A"></svg>
+      <p>Left little finger on Middle C, thumb on G. Right thumb pops in for A; right hand holds one low note a bar.</p>
     </div>
     <div class="friends">
       <div class="pals" id="pals"></div>
-      <div class="bubble">Play it with me!<small>Learn each hand on its own, then put them together slowly. Numbers above are the right hand, numbers below are the left. The little finger stretches up to A in bars 2 and 10.</small></div>
+      <div class="bubble">Play it with me!<small>Top line is Step 1 — left hand, right thumb popping in for A. Bottom line is your right hand holding one low note.</small></div>
     </div>
   </footer>
   <div class="brand"><span>Melody &amp; Barnaby's Music Nuggets · melodyandbarnaby.com</span><span>Traditional nursery rhyme · this arrangement © Andrew Lord 2026</span></div>
@@ -142,19 +151,19 @@ const el = (parent, tag, attrs = {}, text) => { const e = document.createElement
 // ---------- footer friends and the hand-position keyboard ----------
 document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).replace("<svg ", '<svg viewBox="0 -40 100 163" ').replace(/viewBox="0 -9 100 123" /, "");
 (function keys() {
-  const k = document.getElementById("keys"), W = 39, names = ["C","D","E","F","G","A","B","C","D","E","F","G"];
-  // left hand (blue) on the low C to G, right hand (red thumb on Middle C, green) on C to G above it
-  const F = { 0: ["5", "#1d4ed8"], 4: ["1", "#1d4ed8"], 7: ["1", "#c8102e"], 11: ["5", "#1f7a4d"] };
+  const k = document.getElementById("keys"), W = 36, names = ["C","D","E","F","G","A","B","C","D","E","F","G","A"];
+  // right hand (green) on the low C to G, left hand (blue) on Middle C to G, right thumb (pink) on A
+  const F = { 0: ["1", "#1f7a4d"], 3: ["4", "#1f7a4d"], 4: ["5", "#1f7a4d"], 7: ["5", "#1d4ed8"], 11: ["1", "#1d4ed8"], 12: ["RH", "#ec4899"] };
   names.forEach((nm, i) => {
     const x = 1 + i * W, on = F[i];
     el(k, "rect", { x, y: 10, width: W - 3, height: 118, rx: 5, fill: on ? (i < 7 ? "#e8efff" : "#fff6e8") : "#fff", stroke: "#1d1a17", "stroke-width": 2.5 });
     el(k, "text", { x: x + (W - 3) / 2, y: 119, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 16, "font-weight": 700, fill: on ? "#1d1a17" : "#b5afa7" }, nm);
-    if (on) { el(k, "circle", { cx: x + (W - 3) / 2, cy: 87, r: 13, fill: on[1] }); el(k, "text", { x: x + (W - 3) / 2, y: 93, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 17, "font-weight": 700, fill: "#fff" }, on[0]); }
+    if (on) { el(k, "circle", { cx: x + (W - 3) / 2, cy: 87, r: 13, fill: on[1] }); el(k, "text", { x: x + (W - 3) / 2, y: 93, "text-anchor": "middle", "font-family": "Quicksand", "font-size": on[0] === "RH" ? 13 : 17, "font-weight": 700, fill: "#fff" }, on[0]); }
   });
-  [0, 1, 3, 4, 5, 7, 8, 10].forEach(i => el(k, "rect", { x: 1 + i * W + W - 12, y: 10, width: 20, height: 68, rx: 3, fill: "#1d1a17" }));
-  el(k, "text", { x: 1 + 2 * W + 18, y: 145, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 15, "font-weight": 700, fill: "#1d4ed8" }, "Left hand");
+  [0, 1, 3, 4, 5, 7, 8, 10, 11].forEach(i => el(k, "rect", { x: 1 + i * W + W - 12, y: 10, width: 20, height: 68, rx: 3, fill: "#1d1a17" }));
+  el(k, "text", { x: 1 + 2 * W + 18, y: 145, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 15, "font-weight": 700, fill: "#1f7a4d" }, "Right hand");
   el(k, "text", { x: 1 + 7 * W + 18, y: 145, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 15, "font-weight": 700, fill: "#c8102e" }, "Middle C");
-  el(k, "text", { x: 1 + 9 * W + 18, y: 145, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 15, "font-weight": 700, fill: "#1f7a4d" }, "Right hand");
+  el(k, "text", { x: 1 + 9 * W + 18, y: 145, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 15, "font-weight": 700, fill: "#1d4ed8" }, "Left hand");
 })();
 
 // ---------- the music ----------
@@ -165,10 +174,10 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   await document.fonts.load("600 17px Quicksand"); await document.fonts.ready;
   const { Renderer, Stave, StaveNote, Voice, Formatter, Dot, Barline } = VF;
 
-  // Grand staff: the tune in the right hand on the treble stave, one bass
-  // note a bar in the left hand on the bass stave. 12 bars in 4/4,
-  // 3 systems of 4. The melody below is identical, note for note, to the
-  // Step 1 sheet — only the hands have changed.
+  // Grand staff: the tune in the left hand on the treble stave (exactly as
+  // in Step 1), one bass note a bar in the right hand on the bass stave.
+  // 12 bars in 4/4, 3 systems of 4. The melody below is identical, note
+  // for note, to the Step 1 sheet — the hands have not changed at all.
   const SYSH = 210, LOW = 88, S = 990 / 830, W = 1040, H = 830;
   const host = document.getElementById("music");
   const r = new Renderer(host, Renderer.Backends.SVG); r.resize(W, H);
@@ -176,21 +185,22 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   const UW = W / S, L = 16, R = UW - 4;
 
   // [key, duration, syllable, finger] — lyric slots are "" on purpose:
-  // Andrew types the words himself. The A is finger 5: the little finger
-  // stretches up from G. "h" = minim (2 beats).
+  // Andrew types the words himself. Finger 5..1 = left hand, "RH" = the
+  // right thumb popping in for A (bars 2 and 10), as in Step 1.
+  // "h" = minim (2 beats), "w" = semibreve (4 beats).
   const BARS = [
-    [["c/4","q","","1"],["c/4","q","",null],["g/4","q","","5"],["g/4","q","",null]],
-    [["a/4","q","","5"],["a/4","q","",null],["g/4","h","",null]],
-    [["f/4","q","","4"],["f/4","q","",null],["e/4","q","","3"],["e/4","q","",null]],
-    [["d/4","q","","2"],["d/4","q","",null],["c/4","h","","1"]],
-    [["g/4","q","","5"],["g/4","q","",null],["f/4","q","","4"],["f/4","q","",null]],
-    [["e/4","q","","3"],["e/4","q","",null],["d/4","h","","2"]],
-    [["g/4","q","","5"],["g/4","q","",null],["f/4","q","","4"],["f/4","q","",null]],
-    [["e/4","q","","3"],["e/4","q","",null],["d/4","h","","2"]],
-    [["c/4","q","","1"],["c/4","q","",null],["g/4","q","","5"],["g/4","q","",null]],
-    [["a/4","q","","5"],["a/4","q","",null],["g/4","h","",null]],
-    [["f/4","q","","4"],["f/4","q","",null],["e/4","q","","3"],["e/4","q","",null]],
-    [["d/4","q","","2"],["d/4","q","",null],["c/4","h","","1"]],
+    [["c/4","q","","5"],["c/4","q","",null],["g/4","q","","1"],["g/4","q","",null]],
+    [["a/4","q","","RH"],["a/4","q","",null],["g/4","h","","1"]],
+    [["f/4","q","","2"],["f/4","q","",null],["e/4","q","","3"],["e/4","q","",null]],
+    [["d/4","q","","4"],["d/4","q","",null],["c/4","h","","5"]],
+    [["g/4","q","","1"],["g/4","q","",null],["f/4","q","","2"],["f/4","q","",null]],
+    [["e/4","q","","3"],["e/4","q","",null],["d/4","h","","4"]],
+    [["g/4","q","","1"],["g/4","q","",null],["f/4","q","","2"],["f/4","q","",null]],
+    [["e/4","q","","3"],["e/4","q","",null],["d/4","h","","4"]],
+    [["c/4","q","","5"],["c/4","q","",null],["g/4","q","","1"],["g/4","q","",null]],
+    [["a/4","q","","RH"],["a/4","q","",null],["g/4","h","","1"]],
+    [["f/4","q","","2"],["f/4","q","",null],["e/4","q","","3"],["e/4","q","",null]],
+    [["d/4","q","","4"],["d/4","q","",null],["c/4","h","","5"]],
   ];
   // children's-book spacing: almost even, a long note gets only a little more room
   const BEATS = { "8": .5, q: 1, qd: 1.5, h: 2, w: 4 };
@@ -198,9 +208,12 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   const meas = document.createElement("canvas").getContext("2d"); meas.font = "600 17px Quicksand";
   const wid = n => meas.measureText(n[2] || "").width;
   const need = (n, nx) => Math.max(29 * space(n[1]), (wid(n) + (nx ? wid(nx) : wid(n))) / 2 + (n[4] ? 20 : 12));
-  // left hand: one whole note a bar (C, F or G), finger 5 on C, 2 on F, 1 on G
-  const LEFT = "CFFGGCGCCFFG";
-  const LF = { C: "5", F: "2", G: "1" };
+  // right hand: one low note a bar (C, F or G), thumb on C, finger 4 on F,
+  // finger 5 on G. A semibreve, except bars 1 and 9 (a minim, so the thumb
+  // has beats 3-4 to reach the high A) and bars 2 and 10 (no bass note —
+  // the right thumb is busy with the A).
+  const RIGHT = [ ["C","h"], null, ["F","w"], ["G","w"], ["G","w"], ["C","w"], ["G","w"], ["C","w"], ["C","h"], null, ["F","w"], ["G","w"] ];
+  const RF = { C: "1", F: "4", G: "5" };
   const SYS = [0, 1, 2].map(i => ({ y: 30 + i * SYSH, from: i * 4 }));
   const svg = host.querySelector("svg");
   const overlay = [];                                   // text we add after drawing, in drawing units
@@ -239,25 +252,35 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
       let off = Math.max(pad, wid(spec[0]) / 2 - 2);
       notes.forEach((n, i) => { n.getTickContext().setX(off); off += avail * need(spec[i], spec[i + 1]) / sum; });
       voice.draw(ctx, st);
-      const low = LEFT[sys.from + b];
-      const ln = new StaveNote({ clef: "bass", keys: [low === "C" ? "c/3" : low === "F" ? "f/3" : "g/3"], duration: "w" });
-      const lv = new Voice({ numBeats: 4, beatValue: 4 }).addTickables([ln]);
+      const low = RIGHT[sys.from + b];   // [note, duration] or null (no bass note)
+      const lnotes = [];
+      if (low) {
+        const ln = new StaveNote({ clef: "bass", keys: [low[0] === "C" ? "c/3" : low[0] === "F" ? "f/3" : "g/3"], duration: low[1] });
+        lnotes.push(ln);
+        if (low[1] === "h") lnotes.push(new StaveNote({ clef: "bass", keys: ["d/3"], duration: "hr" }));
+      } else {
+        lnotes.push(new StaveNote({ clef: "bass", keys: ["d/3"], duration: "wr", alignCenter: true }));
+      }
+      const lv = new Voice({ numBeats: 4, beatValue: 4 }).addTickables(lnotes);
       new Formatter().joinVoices([lv]).format([lv], w - (startX - x) - 16);
-      ln.getTickContext().setX(Math.max(pad, wid(spec[0]) / 2 - 2));
+      const firstX = Math.max(pad, wid(spec[0]) / 2 - 2);
+      if (low) lnotes[0].getTickContext().setX(firstX);
+      if (lnotes.length > 1) lnotes[1].getTickContext().setX(notes[2].getTickContext().getX());
       lv.draw(ctx, st2);
-      if (sys.from + b === 0 || LEFT[sys.from + b - 1] !== low)
-        overlay.push(["finger low", (ln.getNoteHeadBeginX() + ln.getNoteHeadEndX()) / 2, st2.getYForLine(4) + 22, LF[low], "middle"]);
+      const prev = sys.from + b === 0 ? null : RIGHT[sys.from + b - 1];
+      if (low && (!prev || prev[0] !== low[0]))
+        overlay.push(["finger", (lnotes[0].getNoteHeadBeginX() + lnotes[0].getNoteHeadEndX()) / 2, st2.getYForLine(4) + 22, RF[low[0]], "middle"]);
       const top = st.getYForLine(0), bottom = st.getYForLine(4);
       notes.forEach((n, i) => {
         const [, , , fing] = spec[i];
         const cx = (n.getNoteHeadBeginX() + n.getNoteHeadEndX()) / 2;
-        if (fing) overlay.push(["finger", cx, top - 10, fing, "middle"]);
+        if (fing) overlay.push([fing === "RH" ? "finger rh" : "finger left", cx, top - 10, fing, "middle"]);
       });
       if (si === 0 && b === 0) {
         overlay.push(["tempo", st.getX(), top - 40, "Gently", "start"]);
         overlay.push(["ital", st.getNoteStartX() + 4, bottom + 30, "mf", "start"]);
       }
-      if (si === 0 && b === 3) overlay.push(["tempo hand", st.getX() + st.getWidth(), top - 40, "Right hand", "end"]);
+      if (si === 0 && b === 3) overlay.push(["tempo hand", st.getX() + st.getWidth(), top - 40, "Left hand", "end"]);
       if (si > 0 && b === 0) overlay.push(["barno", st.getX() + 4, top - 20, String(sys.from + 1), "start"]);
       x += w;
     }
