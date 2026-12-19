@@ -98,6 +98,21 @@
 | Promotion plan: Shorts first, then Instagram and Facebook, then TikTok | 🧑 | Decide |
 | Moeran programme; composing more of your own music | 🧑 | Your own projects |
 
+## Ideas from the Saturday walk (19 Dec): proposed order
+
+Andrew talked these through with Muse. Dates are proposals by Claude until Andrew agrees. Muse's fuller list is not in the repo yet.
+
+| When (proposed) | Idea | Whose move | First step | Needs from Andrew |
+|---|---|---|---|---|
+| By 29 Dec | **Fill the three-version printable gaps**, Auld Lang Syne Step 3 first (then We Three Kings, Ode to Joy, Twinkle) | 🎼 / 🤖 | Muse builds the sheet; Claude renders the PDF | OK the order |
+| Before the 1 Jan merge | **Concert Hall: cheering and whistling** at the finale | 🤖 | Add to the `concert-hall-go-live` branch | Listen once |
+| Mid Jan | **Concert Hall easy / medium / hard** for each tune | 🤖 | Easy is today's Hall; medium and hard use the Step 2 and Step 3 sheet notes. Twinkle first | OK the levels after playing Twinkle |
+| Mid Jan (about an hour) | **YouTube in other languages**, free steps only: auto-dubbing on "publish manually", fix English captions on the top videos, Hindi and Indonesian titles and descriptions | 🤖 / 🧑 | Claude prepares captions and translations; check in Studio that music videos are not skipped | OK the Studio setting change |
+| Late Jan | **Concert Hall backing accompaniment** that follows the child (Muse's design note, 19 Dec) | 🤖 / 🧑 | Twinkle only, one soft pad chord per bar; Claude drafts the chords | Approve or change the chords and the sound |
+| Feb | **Book 1 as a PDF**, later a paperback | 🎼 / 🧑 | Muse puts the research in the repo; agree contents | Go or no go |
+| Feb | **Felix's number games** on the site, as a younger Maths strand | 🎼 / 🤖 | Scope the port | Which of the two Felix copies is the source |
+| Christmas 2027 unless Andrew wants it sooner | **Jingle Bells performance version**, a showpiece thank-you | 🧑 | Andrew composes; format decided later | Say when to start |
+
 ## Where the detail lives
 - Videos and games, finished and scheduled: vault *Nuggets dashboard*; schedule file `channel/release-schedule.json`.
 - The January proposal in full: `channel/january-2027-proposal.md`; Claude's review is in `MUSE-TO-CLAUDE.md` (17 Dec).

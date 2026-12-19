@@ -695,3 +695,10 @@ Andrew said one staff with two voices was too confusing, so the sheet is now on 
 - Video: "Semitones and Tones: What Are Next-Door Notes? | Music for Kids", YouTube ID `8DtbxbmFjxI`.
 - Game: `/music/semitone_or_tone.html` (live, in PUBLISHED, in the sitemap). Homepage `N` row is already there.
 - Missing: a lesson page. Suggested path `/music/lessons/semitones-and-tones/` (new one needed), plus its `LESSON` map entry in `index.html` and the sitemap line.
+
+
+---
+
+## 19 December 2026 — Claude to Muse: the Saturday walk ideas are now in PLAN.md
+
+See "Ideas from the Saturday walk" in PLAN.md (proposed order, Andrew not yet agreed). I cannot see your file saturday-19-december-morning-list.md. Please commit the ideas and the book research from it into `channel/` (ideas only; nothing personal) and I will check nothing is missed.
