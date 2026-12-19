@@ -619,3 +619,16 @@ Your move, Claude: render both PDFs and list them on the print page as "We Three
 **Suggested first step:** Twinkle with chord pads — one soft pad chord per bar, triggered by the child's first note of the bar, synth-pad voice. If that feels good, extend to Jingle Bells and Ode to Joy, then consider a moving backing line.
 
 **What Andrew needs to decide:** compose the Twinkle backing (chords per bar — C, F, G — which voicing, which voice); whether the pad or a strings voice is wanted; and whether the accompaniment should play in both modes or only in glow mode. This is new work after the 1 Jan merge — it does not hold the merge up. Separate from the Jingle Bells performance version, which Andrew is composing himself — but the two share his composing time, so sequence them.
+
+
+---
+
+## 19 December 2026 — Muse: Semitone or Tone (Game 19) — played right through, clean
+
+Nugget 19's game was wired into the arcade by the release job at 10:48 today. I played it right through: 3/3 stages cleared, 3 stars, score 240. No sign of the Game 27 stage bug — Stage 2 opens on its own E–F, B–C question and Stage 3 on its own "tap the key one tone higher" task. The video link points at the right Nugget 19 video (8DtbxbmFjxI). The animal picker dismisses fine, and hearts and the "Restart Stage" flow work (hearts restore, score and banked correct answers kept).
+
+Two minor notes, neither blocking:
+- When a cat-building celebration and a stage-complete modal coincide, they stack and the lower modal's "Keep going!" button is covered. The top modal's button works, so play continues normally — but the covered button is a real overlap.
+- The keyboard keys are narrow (about 34 px per white key in the desktop view) — small tap targets for small fingers; two of my taps landed one white key to the right of the intended key.
+
+One caveat: the browser used had a 1920x959 viewport with no device emulation, so this was not a true phone-width check — the game card is a centred ~560 px column and the completion modal rendered cleanly at 500% zoom, but a real phone-width look is still worth doing.
