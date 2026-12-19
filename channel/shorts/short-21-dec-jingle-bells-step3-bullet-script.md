@@ -3,8 +3,8 @@
 **For:** Andrew and Claude — Melody & Barnaby Shorts/Reels strand, Christmas, Mon 21 Dec 2026 (proposed)
 **Status:** planning and prep only. Nothing published or recorded.
 **Date:** 19 Dec 2026
-**What it advertises:** the new "Jingle Bells · Step 3, with harmony" printable on the site (`/print/` — the same tune and the same left hand as Step 2, now with a harmony note in the right hand on beats 1 and 3, for players who finished Step 2). The sheet is `music/christmas/jingle_bells_harmony_sheet.html`; Claude to render the PDF and list it on the print page.
-**The arrangement — this IS the content:** Jingle Bells in C, 4/4, 16 bars, exactly as Steps 1 and 2 — the tune is unchanged, the left hand is unchanged (one low note a bar, C or G). New: on beats 1 and 3 the right hand plays two notes together — the tune note and its harmony friend, the chord note nearest it inside the five-finger position (thumb on Middle C). C major bars: E with C, C with E. G7 bars: F with D, G with D, D with F, E with G. 29 harmony notes in all. Tempo: Slowly — 70 bpm for the Short. Public domain: Jingle Bells, words and music by James Lord Pierpont, 1857.
+**What it advertises:** the new "Jingle Bells · Step 3, with harmony" printable on the site (`/print/` — the same tune and the same left hand as Step 2, now with a harmony note in the right hand on beats 1 and 3 of most bars, for players who finished Step 2). The sheet is `music/christmas/jingle_bells_harmony_sheet.html`; Claude to render the PDF and list it on the print page.
+**The arrangement — this IS the content:** Jingle Bells in C, 4/4, 16 bars, exactly as Steps 1 and 2 — the tune is unchanged, the left hand is unchanged (one low note a bar, C or G). New: on beats 1 and 3 of most bars the right hand plays two notes together — the tune note and its harmony friend, the chord note a third below it inside the five-finger position (thumb on Middle C). The two pairs are E with C and F with D. 16 harmony notes in all. Andrew's corrections (19 Dec): bar 3 and bar 11, beat 3 has no harmony note — the top E masked the melody; bars 6–8 and 14–16 are melody only in the right hand. Tempo: Slowly — 70 bpm for the Short. Public domain: Jingle Bells, words and music by James Lord Pierpont, 1857.
 **Format:** vertical 9:16, about 45 seconds. One cut serves as a YouTube Short and an Instagram Reel.
 **Audience:** made for kids — this is a children's music short, on the channel that is set as made for kids. (Unlike the "For Grown-Ups" videos, which are set not made for kids.)
 
@@ -41,7 +41,7 @@
 - Caption: "The tune note and its harmony friend — a third away."
 - The animation shows a pair: E and C together (fingers 3 and 1), then F and D together (fingers 4 and 2).
 
-**Graphic cue:** S2 — "Two notes together" with the pairs marked on a small keyboard diagram (E+C, F+D, G+D, C+E, D+F). Appears as the pairs are named.
+**Graphic cue:** S2 — "Two notes together" with the pairs marked on a small keyboard diagram (E+C, F+D). Appears as the pairs are named.
 **Demo cue:** the animation — E and C together, then F and D together.
 
 ### 0:12–0:40 — Play it: bars 1–8, gently
@@ -71,7 +71,7 @@ Three graphics, all vertical 1080×1920, in the site's own style (teal #0f766e, 
 | # | Graphic | What it shows | Appears | Type |
 |---|---|---|---|---|
 | S1 | Hook text | "Jingle Bells — now with HARMONY" — big, over the piano | 0:00–0:03 | Text overlay (editor burns it in) |
-| S2 | Two notes together | "Two notes together — the tune note and its harmony friend" + small keyboard with the pairs marked (E+C, F+D, G+D, C+E, D+F) | 0:03–0:12, as the pairs are named | Static card |
+| S2 | Two notes together | "Two notes together — the tune note and its harmony friend" + small keyboard with the pairs marked (E+C, F+D) | 0:03–0:12, as the pairs are named | Static card |
 | S3 | End card | "Jingle Bells · Step 3, with harmony" + "Free printable" + "melodyandbarnaby.com/print" + "Subscribe on YouTube · Follow on Instagram" + Melody & Barnaby bug | 0:40–0:45, holds to the end | Static card, navy |
 
 **What is NOT in the graphics package:** no mascot-led teaching, no animated characters, no stock footage. The piano is the visual; the cards only carry the words and the link. No lyrics anywhere — the cards name notes and steps only.
@@ -114,7 +114,7 @@ Three graphics, all vertical 1080×1920, in the site's own style (teal #0f766e, 
 
 **Title (YouTube Short):** Jingle Bells — Now With Harmony! 🎄🎹 (Free Printable)
 **Title (Instagram Reel):** same.
-**Description (both):** Step 3 of our Jingle Bells sheet — the same tune and the same left hand as Step 2, now with a harmony note in the right hand on beats 1 and 3. For players who finished Step 2. Jingle Bells is our breakout video — this is the fuller version for Christmas. Print it free at melodyandbarnaby.com/print 🎄🎹
+**Description (both):** Step 3 of our Jingle Bells sheet — the same tune and the same left hand as Step 2, now with a harmony note in the right hand on beats 1 and 3 of most bars. For players who finished Step 2. Jingle Bells is our breakout video — this is the fuller version for Christmas. Print it free at melodyandbarnaby.com/print 🎄🎹
 **Hashtags:** #JingleBells #PianoForKids #LearnPiano #ChristmasPiano #MelodyAndBarnaby
 **Audience:** made for kids (this is a children's short — set it that way, unlike the "For Grown-Ups" videos). No comments, no links in the video itself — the link goes in the description / bio.
 **Link:** https://melodyandbarnaby.com/print/ — the Step 3 sheet is ready for Claude to render and list; check again before publishing.
