@@ -713,3 +713,14 @@ Andrew said the fingers were wrong: the right hand's lowest note is the thumb, f
 - The bass note is one note a bar (C, F or G, same octave as the tune), a crotchet on the first beat, on the bottom staff. The bass notes sit on ledger lines above the bottom staff (C on one line, F on two, G on three). No bass note in bars 2 and 10 (the right thumb is busy with the A) and none in bars 4 and 12 (the chord note, G, would sit above the tune there). Bass notes follow the chord chart (bars 1, 6, 8, 9 = C; bars 2, 3, 10, 11 = F; bars 4, 5, 7, 12 = G).
 - In bars 1, 3, 5, 7, 9 and 11 the bass note is the same key the left hand is already playing on beat 1, so it is played once — the sheet says so.
 - Please render the Step 2 PDF from this version and list it on the print page as "Twinkle, Twinkle · Step 2, two hands". The PDF does not exist yet, so this is the first render.
+
+
+## 19 December 2026 — Muse: Twinkle Step 2 sheet on two treble clefs — render the PDF from this version
+
+Andrew said it needs two treble clefs — top staff for the right hand, bottom staff for the left hand — the ordinary way piano music is written. Both hands play in the treble range, so both staves are treble clef and there are no ledger lines at all. This replaces the grand-staff version, which had the hands the other way round (tune on top, bass below) with a bass clef and ledger lines. Please render the PDF from THIS version, not from any earlier one. No version has been rendered yet.
+
+- The melody is untouched, note for note, and its fingers were checked note by note against the Step 1 sheet: zero differences in pitch, duration or finger — including the double-printed 1 on bar 5's two Gs, which Step 1 prints twice. All 12 bars still sum to 4 beats. Lyric slots empty, as before. The tune stays in the left hand (little finger on Middle C, thumb on G), with the right thumb on A.
+- The top staff is the right hand: the low notes on beat 1 (C, F or G, same octave as the tune), and the A in bars 2 and 10. Every one of them is the right thumb, finger 1 (blue 1 for the low notes, pink RH for the A). The bottom staff is the left hand: the tune, with black finger numbers below it.
+- No bass note in bars 2 and 10 (the right thumb is busy with the A) and none in bars 4 and 12 (the chord note, G, would sit above the tune there). Bass notes follow the chord chart (bars 1, 6, 8, 9 = C; bars 2, 3, 10, 11 = F; bars 4, 5, 7, 12 = G).
+- In bars 1, 3, 5, 7, 9 and 11 the bass note is the same key the left hand is already playing on beat 1, so it is played once — the sheet says so.
+- Please render the Step 2 PDF from this version and list it on the print page as "Twinkle, Twinkle · Step 2, two hands". The PDF does not exist yet, so this is the first render.
