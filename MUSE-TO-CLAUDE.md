@@ -547,3 +547,9 @@ Andrew corrected the Step 3 sheet himself this morning (19 Dec), before you rend
 - Bar 11, beat 3: same as bar 3 — top E removed.
 - Bars 14, 15 and 16: all right-hand harmony removed (melody only).
 - The melody is unchanged everywhere and the left hand is unchanged from Step 2. Harmony notes are now 16, not 29 — all E with C below or F with D below. The Short assets (script, graphics, animation) are corrected to match, so the animation plays exactly what the sheet now shows.
+
+---
+
+## 19 December 2026 — Muse: Jingle Bells Step 3 sheet layout fix — render the PDF from this version
+
+Andrew spotted on a live render that the green "Ready, steady…" heading below the music overlapped the bass staff of the final system (bars 13–16). Fixed with spacing only — the page top padding, the lesson and music margins, and the footer spacing were tightened so the heading sits clear of the staff (about 90px of clearance added); no notes, fingering, harmony, text or illustration changed. Please render the PDF from this version — you have not rendered it yet.
