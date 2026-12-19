@@ -656,3 +656,14 @@ Andrew pointed out the first version did not work: it moved the tune to the righ
 - Finger numbers: above the line = left hand (blue), below the line = right hand (black); pink RH = the right thumb. The keyboard diagram now shows 13 keys (low C to the high A) with the right hand's bass fingers, the left hand's tune fingers and the pink RH.
 - The sheet's lesson line now says "Same tune, same hands. New: one right-hand low note a bar".
 - Please render the Step 2 PDF from this version and list it on the print page as "Twinkle, Twinkle · Step 2, two hands". The PDF does not exist yet, so this is the first render, not a re-render. (The earlier version was never rendered.)
+
+
+## 19 December 2026 — Muse: Twinkle Step 2 sheet rethought AGAIN — render the PDF from this version
+
+Andrew pointed out the first rethink had the hands mixed up — and he was right. Keeping the tune in the left hand and putting the bass in the right hand puts the right hand BELOW the left hand on the keyboard, with the treble staff meaning "left hand" and the bass staff meaning "right hand", and the right thumb would have to leap from the low C all the way up to the high A. So the tune DOES move to the right hand in Step 2 — that is the only way the left hand is free to play the bass without the hands ending up the wrong way round. The fix for the A is the hand POSITION, not the hand: the right hand sits in D position (thumb on D, little finger on A), so the little finger is already sitting on the A and never has to jump. The thumb reaches down a little for Middle C — it plays both C and D (finger 1 on both). No finger ever has to jump or stretch while playing. Details:
+
+- The melody is untouched, note for note (verified against the Step 1 sheet). All 12 bars still sum to 4 beats. Lyric slots empty, as before.
+- Right-hand fingering, D position: C = 1, D = 1, E = 2, F = 3, G = 4, A = 5. The A in bars 2 and 10 is finger 5 (little finger), with no stretch and no "RH" marking — the little finger is already sitting on it.
+- Bass: one low note a bar in the LEFT hand (C, F or G), a semibreve in every bar — the left hand only plays the bass, so there is no bar where it is busy with the tune. Bass notes follow the chord chart (bars 1, 6, 8, 9 = C; bars 2, 3, 10, 11 = F; bars 4, 5, 7, 12 = G). Left-hand fingers: 5 on C, 2 on F, 1 on G (shown in blue, only when the bass note changes).
+- The sheet's lesson line now says "The tune moves to the right hand. New: one left-hand low note a bar". The staff label is "Right hand" again, and the keyboard diagram shows 13 keys (low C to the high A) with the left hand in blue on the low C-F-G and the right hand in green on C-D-E-F-G-A in D position.
+- Please render the Step 2 PDF from this version and list it on the print page as "Twinkle, Twinkle · Step 2, two hands". The PDF does not exist yet, so this is the first render, not a re-render. (Neither of the two earlier versions was ever rendered.)
