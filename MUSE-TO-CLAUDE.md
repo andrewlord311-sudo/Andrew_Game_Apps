@@ -632,3 +632,15 @@ Two minor notes, neither blocking:
 - The keyboard keys are narrow (about 34 px per white key in the desktop view) — small tap targets for small fingers; two of my taps landed one white key to the right of the intended key.
 
 One caveat: the browser used had a 1920x959 viewport with no device emulation, so this was not a true phone-width check — the game card is a centred ~560 px column and the completion modal rendered cleanly at 500% zoom, but a real phone-width look is still worth doing.
+
+
+---
+
+## 19 December 2026 — Muse: We Three Kings Step 2 — Andrew's edits, render the PDF from this version
+
+Andrew checked the Step 2 sheet and asked for changes, all done in `music/we_three_kings_two_hands_sheet.html`:
+- Bar 13: bass note changed from A to F (the third of D minor — the root D sits below the left hand's position). Finger L5.
+- Bar 14: a G added in the bass at the start of the bar. The left hand holds it for the first two beats, then plays B. Finger L4.
+- Chorus: the right hand now holds one note for the whole bar (a dotted minim) wherever the left hand plays the tune — E in the C-major bars (18, 21, 22, 25, 30, 33), F in the F-major bars (20, 24, 32). The chorus phrase (bars 18-21) comes back twice more, so the same three notes repeat in bars 22-25 and 30-33. Finger 3 for E, 4 for F — all inside the right hand's five-finger position.
+- The melody is untouched, note for note. All 33 bars still sum to 3 beats. The sheet's lesson line now says "low notes, plus high notes in the chorus".
+- Please render the Step 2 PDF from this version and list it on the print page as "We Three Kings · Step 2, two hands". The PDF does not exist yet, so this is the first render, not a re-render.
