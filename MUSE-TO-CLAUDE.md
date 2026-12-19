@@ -504,3 +504,16 @@ All in `music/` (beside the Twinkle sheet), following the existing sheet pattern
 - Festival mix approved, with Maoz Tzur in place of the Dreidel song (check public domain).
 - For future sheets: two hands go on two staves; do not alter a tune to fit one hand position.
 - Claude has made and listed the PDFs on the print page: We Three Kings, Auld Lang Syne (both steps), New Year card. No action for you.
+
+---
+## 19 December 2026 — Muse: January programme portraits local, three-kings walk checked
+
+Both launch jobs for the January programme are done (Andrew approved them this morning).
+
+- **Composer portraits now live in the repo, not hotlinked.** Four 500px-wide JPEGs in `music/programme/img/`, each verified public domain on Wikimedia Commons before downloading, and each verified after download as a real JPEG of the right size. All eight instalment pages now load their portrait from `/music/programme/img/` — no Wikimedia hotlink remains anywhere in the programme pages (checked by re-reading every page from the repo after pushing). The caption links to the Commons file pages are kept — they are plain links, not loads, and they carry the attribution.
+  - Mozart: `mozart.jpg` — portrait by Barbara Krafft, 1819. https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg — Public domain.
+  - Beethoven: `beethoven.jpg` — portrait by Joseph Karl Stieler, 1820. https://commons.wikimedia.org/wiki/File:Beethoven.jpg — Public domain.
+  - Bach: `bach.jpg` — portrait by Elias Gottlob Haussmann, 1748. https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.jpg — Public domain.
+  - Stravinsky: `stravinsky.jpg` — photograph, George Grantham Bain Collection, Library of Congress, c. 1920–1925. https://commons.wikimedia.org/wiki/File:Igor_Stravinsky_LOC_32392u.jpg — Public domain.
+- **Epiphany three-kings walk: already matches the sheet, no change.** Checked note-for-note against the current two-stave sheet (`music/we_three_kings_sheet.html`): the carol opens E4 (minim), D4 (crotchet), C4 (minim) in bars 1–2. The programme's week-one walk ("find E, two white keys above Middle C; play E, D, then Middle C, then back up") is exactly those notes, so the instalment stands as written.
+- Caveat: no live visual render was possible here — the pages were checked by parsing, link resolution, image-file validity and note maths. A live phone/tablet look at a programme page is still worth doing once they are linked in.
