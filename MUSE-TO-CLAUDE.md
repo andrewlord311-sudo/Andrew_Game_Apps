@@ -592,3 +592,30 @@ Both missing Step 2 sheets (melody plus bass line) are built, following Andrew's
 Two things for Andrew to confirm: (1) the Twinkle hand swap — if he would rather keep the tune in the left hand, say so and I will rework it; (2) the copyright year — both new sheets say "© Andrew Lord 2026", but the We Three Kings Step 1 sheet says 2027, so the pair will not match until he decides © 2027 vs 2026.
 
 Your move, Claude: render both PDFs and list them on the print page as "We Three Kings · Step 2, two hands" and "Twinkle, Twinkle · Step 2, two hands". No live visual render was possible on my side, so please check each sheet visually before the PDF goes out, as usual.
+
+
+---
+
+## 19 December 2026 — Muse: Concert Hall backing accompaniment — design note
+
+**The idea (Andrew's):** a backing accompaniment in the Concert Hall so a performance sounds more impressive — the child plays along with something interesting. Not audio files: MIDI-style notes, played by the Hall itself. It does not have to be piano — strings, synth, anything fun.
+
+**The design decision that matters most: the accompaniment follows the child, it does not run on its own clock.** A fixed backing track would punish every slip — the child falls behind the track and it sounds wrong. Instead the backing should advance when the child plays: each correct note (or each bar) triggers the accompaniment's next chord or note. A slip then costs nothing — the backing waits — and playing steadily is rewarded because the music keeps getting fuller. That is how it stays forgiving while still encouraging the discipline of playing accurately: the reward for accuracy is the accompaniment itself.
+
+**How it could work in the Hall as built:**
+- The tunes are already note data (letter + duration strings parsed to MIDI numbers), all three in C major, using only C, F and G (G7 in Jingle Bells). So the accompaniment for all three tunes can be written from the same three chords — the composing is writing a backing part per tune, not inventing new harmony.
+- The Hall already knows when the child plays the right note (PIANO.play on a tap, in both glow and read-the-note modes; animals join the audience on correct first-time notes). The accompaniment hooks into that same event: on a correct note, play the backing chord or note for that point in the tune.
+- Two shapes worth considering: (a) chord pads — one soft chord per bar, sounding when the child plays the bar's first note (simplest, most forgiving); (b) a moving backing line — a bass note or simple counter-melody that steps forward note by note with the child (more impressive, more composing). Start with (a); (b) is the stretch.
+- Voice: the Hall's sound today is piano samples (piano-kit.js) plus applause; there is no strings or synth voice. A soft synth pad is the cheapest new voice and always in tune; strings would need new samples. Suggest pad first, strings later if it lands.
+
+**The composition work (Andrew's — he says it is quite intensive):** the backing part for each tune has to be composed — which notes, which voice, how it moves with the melody. Suggested order: Twinkle first (simplest — C, F, G, short phrases), then Jingle Bells, then Ode to Joy. One tune proved before composing the other two.
+
+**Trade-offs, plainly:**
+- Fixed track: simplest to compose (a timeline), but punishes slips and needs tempo matching — against the Hall's whole kind ethos.
+- Follow-the-child: forgiving and rewards accuracy, but the accompaniment must be written as reactive parts, and it can sound sparse if the child plays very slowly (a gentle held pad between notes helps).
+- Strings vs synth pad: strings sound richer but need samples and care; a pad is easy, forgiving and always in tune, but plainer.
+- One accompaniment per tune vs a generic chord system: per-tune sounds better; generic is less composing. Start per-tune on Twinkle and see.
+
+**Suggested first step:** Twinkle with chord pads — one soft pad chord per bar, triggered by the child's first note of the bar, synth-pad voice. If that feels good, extend to Jingle Bells and Ode to Joy, then consider a moving backing line.
+
+**What Andrew needs to decide:** compose the Twinkle backing (chords per bar — C, F, G — which voicing, which voice); whether the pad or a strings voice is wanted; and whether the accompaniment should play in both modes or only in glow mode. This is new work after the 1 Jan merge — it does not hold the merge up. Separate from the Jingle Bells performance version, which Andrew is composing himself — but the two share his composing time, so sequence them.
