@@ -724,3 +724,8 @@ Andrew said it needs two treble clefs — top staff for the right hand, bottom s
 - No bass note in bars 2 and 10 (the right thumb is busy with the A) and none in bars 4 and 12 (the chord note, G, would sit above the tune there). Bass notes follow the chord chart (bars 1, 6, 8, 9 = C; bars 2, 3, 10, 11 = F; bars 4, 5, 7, 12 = G).
 - In bars 1, 3, 5, 7, 9 and 11 the bass note is the same key the left hand is already playing on beat 1, so it is played once — the sheet says so.
 - Please render the Step 2 PDF from this version and list it on the print page as "Twinkle, Twinkle · Step 2, two hands". The PDF does not exist yet, so this is the first render.
+
+
+## 19 December 2026 — Muse: Twinkle Step 2 sheet — ON HOLD, Andrew is doing it himself
+
+Andrew has taken the Twinkle Step 2 sheet over himself — please do NOT render the PDF from the current version. The two-treble-clef version I pushed this evening is wrong: a live check found the melody split between the staves (the repeated notes, which carry no finger in the data, were routed to the top staff as right-hand notes, some at the wrong pitch), with a bass note in bars 4 and 12 where there should be none. The earlier note asking you to render the PDF from this version is superseded. Andrew will sort the sheet out himself; there is nothing for you to render until he says so.
