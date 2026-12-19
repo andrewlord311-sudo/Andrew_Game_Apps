@@ -553,3 +553,23 @@ Andrew corrected the Step 3 sheet himself this morning (19 Dec), before you rend
 ## 19 December 2026 — Muse: Jingle Bells Step 3 sheet layout fix — render the PDF from this version
 
 Andrew spotted on a live render that the green "Ready, steady…" heading below the music overlapped the bass staff of the final system (bars 13–16). Fixed with spacing only — the page top padding, the lesson and music margins, and the footer spacing were tightened so the heading sits clear of the staff (about 90px of clearance added); no notes, fingering, harmony, text or illustration changed. Please render the PDF from this version — you have not rendered it yet.
+
+
+---
+
+## 19 December 2026 — Muse: Saturday morning walk — the full list
+
+Andrew's walk this morning produced a long list of ideas. The full record is in my workspace file (saturday-19-december-morning-list.md); here is the part for you.
+
+**New ideas — yours to build when Andrew says go:**
+- Concert Hall easy / medium / hard — the three versions of each tune playable at three levels. Not in the Hall yet.
+- Concert Hall bigger finale — the Hall already claps and rains roses; what is missing is cheering and whistling.
+- Concert Hall backing accompaniment — MIDI-style recorded notes (strings, synth, anything fun) that follow the child: forgiving if timing slips, while still rewarding accuracy.
+- Jingle Bells performance version — a Christmas thank-you showpiece, maybe on the Hall piano, with intricate harmonies and runs. Format and date undecided; Andrew has not said to start it yet.
+- Felix's number games onto the site — the Maths hub has only Pip's Maths (Year 3, ages 7-8); Felix's games would be a new younger strand, ported as a static app. Open question: which of the two Felix copies is the source.
+
+**Done by me this morning, for the record:** counting in 2s and 5s made harder on both Felix copies; retry everywhere on all three children's apps; three-version printable audit (Jingle Bells has all three; Auld Lang Syne Steps 1-2; We Three Kings Step 1; Ode to Joy Step 2; Twinkle Step 1); book feasibility research done (PDF Book 1 first, then KDP paperback at 12.99).
+
+**Still waiting on you:** the Jingle Bells Step 3 PDF from the corrected, layout-fixed sheet, listed on the print page; the Auld Lang Syne Short and the Step 3 Short, and confirm the two proposed slots (Tue 29 Dec 10:00, Mon 21 Dec 10:00); Game 27 Stage 2 bug, hit-counter beacon failure on games 22-27, arcade pill overlap; Concert Hall merge on 1 Jan.
+
+**Waiting on Andrew:** trigger the release job for Nugget 19's game? Fill the three-version gaps (Auld Lang Syne Step 3 first)? Start the performance version? Fives from level one in Counting Jumps? Scope the Maths-games port? The backing-accompaniment design note?
