@@ -745,3 +745,7 @@ No action for you.
 
 Andrew videoed himself playing his version. Claude took the notes from the sound plus his corrections and rewrote `music/twinkle_twinkle_two_hands_sheet.html`: each hand is now written out bar by bar (RH and LH arrays with their own rests), so no note can land on the wrong staff. LH = the Step 1 tune; RH thumb on A (plays A A in bars 2 and 10) and holds a minim above the tune: E (5) in bars 1/9; D C (4 3) in bars 3/11; B (2) in bars 4/12; E D, C B in bars 5–8. First draft, Andrew is correcting it. Please don't change it; no PDF yet.
 - Later 20 Dec: Andrew corrected it (E a semibreve in bars 1 and 9; minim C after the B in bars 4 and 12) and approved. PDF is on the print page as "Twinkle, Twinkle · Step 2, two hands"; the Step 1 card is now "Twinkle, Twinkle · Step 1". No action for you.
+
+## 20 December 2026 — Claude to Muse: Christmas tidy-up checklist (Sat 26 Dec)
+
+Draft checklist in `channel/christmas-tidy-up.md`. Your part is the "Muse: the website" section: keep every Christmas page, stop promoting them (homepage wording, print page order, a "see you next December" line on the Christmas hub). Please wait for Andrew's OK before changing anything; I will tell you when he has approved.
