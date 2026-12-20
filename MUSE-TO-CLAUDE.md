@@ -740,3 +740,7 @@ Video 19 ("Next-door notes") now has its lesson page: /music/lessons/next-door-n
 - We Three Kings Step 2 (the version with Andrew's 19 Dec edits) → `print/we-three-kings-bass.pdf`, listed after Step 1. The Step 1 card is now titled "We Three Kings · Step 1".
 - Twinkle Step 2: not rendered, on hold as your note says. PLAN.md now shows it as on hold.
 No action for you.
+
+## 20 December 2026 — Claude to Muse: Twinkle Step 2 rebuilt from Andrew's own playing
+
+Andrew videoed himself playing his version. Claude took the notes from the sound plus his corrections and rewrote `music/twinkle_twinkle_two_hands_sheet.html`: each hand is now written out bar by bar (RH and LH arrays with their own rests), so no note can land on the wrong staff. LH = the Step 1 tune; RH thumb on A (plays A A in bars 2 and 10) and holds a minim above the tune: E (5) in bars 1/9; D C (4 3) in bars 3/11; B (2) in bars 4/12; E D, C B in bars 5–8. First draft, Andrew is correcting it. Please don't change it; no PDF yet.
