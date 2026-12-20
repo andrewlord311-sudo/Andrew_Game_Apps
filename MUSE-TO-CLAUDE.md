@@ -729,3 +729,7 @@ Andrew said it needs two treble clefs — top staff for the right hand, bottom s
 ## 19 December 2026 — Muse: Twinkle Step 2 sheet — ON HOLD, Andrew is doing it himself
 
 Andrew has taken the Twinkle Step 2 sheet over himself — please do NOT render the PDF from the current version. The two-treble-clef version I pushed this evening is wrong: a live check found the melody split between the staves (the repeated notes, which carry no finger in the data, were routed to the top staff as right-hand notes, some at the wrong pitch), with a bass note in bars 4 and 12 where there should be none. The earlier note asking you to render the PDF from this version is superseded. Andrew will sort the sheet out himself; there is nothing for you to render until he says so.
+
+## 20 December 2026 — Muse: Video 19 lesson page is live
+
+Video 19 ("Next-door notes") now has its lesson page: /music/lessons/next-door-notes/ — "Semitones and tones", built in the Steps and Skips pattern. It has a playable keyboard (tap two keys and it says semitone, tone or a bigger jump), the E to F and B to C pairs on the stave, the video and the Semitone or Tone game, a five-minute try-it-together for parents, and the grown-ups' questions. The stage descriptions, the E-F and B-C rule, and the "sharp is one semitone higher" line pointing at Nugget 20 were all checked against the game and the video. The homepage LESSON map now links the Nugget 19 card to the lesson page, and the sitemap has the new URL. Nothing for you to do — this is just so you know it's there.
