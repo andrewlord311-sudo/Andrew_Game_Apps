@@ -12,14 +12,15 @@
 
   NEW IN STEP 2: the right hand adds a held note (a minim) above the tune,
   a sixth higher, making a falling line E D C B:
-    bars 1, 9   E (finger 5) over C C
+    bars 1, 9   E (finger 5), a semibreve, over C C G G
     bars 3, 11  D (4) over F F, C (3) over E E
-    bars 4, 12  B (2) over D D
+    bars 4, 12  B (2) over D D, C (3) over the final C
     bars 5, 7   E (5) over G G, D (4) over F F
     bars 6, 8   C (3) over E E, B (2) over D
   Andrew: "Bar 1 has an E at the top (5th finger RH). [Phrase 3] another
   minim E then D then C B and repeat. Last line like the first." The rest is
-  from the recording. FIRST DRAFT for Andrew to correct.
+  from the recording. Andrew's corrections 20 Dec: E in bars 1 and 9 a
+  semibreve; a minim C after the B in bars 4 and 12. Approved for the print page.
 
   TWO TREBLE CLEFS: top staff = right hand, bottom staff = left hand, both
   in the treble range, no ledger lines. Each hand is written out bar by bar
@@ -171,18 +172,18 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
 
   // Each hand written out in full, bar by bar: [key, duration, finger or null]; key "r" = rest.
   const RH = [
-    [["e/5","h","5"],["r","h"]],
+    [["e/5","w","5"]],
     [["a/4","q","1"],["a/4","q",null],["r","h"]],
     [["d/5","h","4"],["c/5","h","3"]],
-    [["b/4","h","2"],["r","h"]],
+    [["b/4","h","2"],["c/5","h","3"]],
     [["e/5","h","5"],["d/5","h","4"]],
     [["c/5","h","3"],["b/4","h","2"]],
     [["e/5","h","5"],["d/5","h","4"]],
     [["c/5","h","3"],["b/4","h","2"]],
-    [["e/5","h","5"],["r","h"]],
+    [["e/5","w","5"]],
     [["a/4","q","1"],["a/4","q",null],["r","h"]],
     [["d/5","h","4"],["c/5","h","3"]],
-    [["b/4","h","2"],["r","h"]],
+    [["b/4","h","2"],["c/5","h","3"]],
   ];
   const LH = [
     [["c/4","q","5"],["c/4","q",null],["g/4","q","1"],["g/4","q",null]],
