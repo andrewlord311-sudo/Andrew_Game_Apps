@@ -1,6 +1,6 @@
 {
- "title": "The Secret Code Numbers",
- "titleAt": "code",
+ "title": "Time Signatures",
+ "titleAt": "time",
  "nugget": 28,
  "game": "Decode the Time Signature",
  "gameFile": "decode_the_time_signature.html",
@@ -36,8 +36,8 @@
   {
    "id": "today",
    "who": "barnaby",
-   "text": "Today <break time=\"0.3s\" /> we are going to learn about… <break time=\"0.4s\" /> the secret code numbers!",
-   "show": "Today we are going to learn about… the secret code numbers!",
+   "text": "Today <break time=\"0.3s\" /> we are going to learn about… <break time=\"0.4s\" /> time signatures!",
+   "show": "Today we are going to learn about… time signatures!",
    "speed": 0.88
   },
   {
@@ -89,42 +89,49 @@
   {
    "id": "code2",
    "who": "melody",
-   "text": "They are a secret code!",
+   "text": "Together, <break time=\"0.4s\" /> they are called the time signature.",
+   "show": "Together, they are called the time signature.",
+   "speed": 0.88
+  },
+  {
+   "id": "code3",
+   "who": "barnaby",
+   "text": "It is like a secret code!",
    "speed": 0.88
   },
   {
    "id": "top4",
    "who": "melody",
-   "text": "The top number says… <break time=\"0.4s\" /> how many beats are in each bar. <break time=\"0.6s\" /> Here, four.",
-   "show": "The top number says… how many beats are in each bar. Here, four.",
+   "text": "The top number of the time signature says… <break time=\"0.4s\" /> how many beats are in each bar. <break time=\"0.6s\" /> Here, four.",
+   "show": "The top number of the time signature says… how many beats are in each bar. Here, four.",
    "speed": 0.88
   },
   {
    "id": "bot4",
    "who": "barnaby",
-   "text": "The bottom number says… <break time=\"0.4s\" /> what kind of beat. <break time=\"0.6s\" /> A four means… <break time=\"0.5s\" /> crotchets.",
-   "show": "The bottom number says… what kind of beat. A four means… crotchets.",
+   "text": "The bottom number of the time signature says… <break time=\"0.4s\" /> what kind of beat. <break time=\"0.6s\" /> A four means… <break time=\"0.5s\" /> crotchets.",
+   "show": "The bottom number of the time signature says… what kind of beat. A four means… crotchets.",
    "speed": 0.88
   },
   {
    "id": "name44",
    "who": "melody",
-   "text": "Four crotchet beats in every bar… <break time=\"0.5s\" /> we call it four-four time. <break time=\"0.5s\" /> Like a march!",
-   "show": "Four crotchet beats in every bar… we call it four-four time. Like a march!",
+   "text": "Four crotchet beats in every bar… <break time=\"0.5s\" /> this time signature is called four-four time. <break time=\"0.5s\" /> Like a march!",
+   "show": "Four crotchet beats in every bar… this time signature is called four-four time. Like a march!",
    "speed": 0.88
   },
   {
    "id": "sig3",
    "who": "barnaby",
-   "text": "Change the top number to three… <break time=\"0.5s\" /> and there are three beats. <break time=\"0.6s\" /> We call it three-four time.",
-   "show": "Change the top number to three… and there are three beats. We call it three-four time.",
+   "text": "Change the top number to three… <break time=\"0.5s\" /> and there are three beats. <break time=\"0.6s\" /> This time signature is called three-four time.",
+   "show": "Change the top number to three… and there are three beats. This time signature is called three-four time.",
    "speed": 0.88
   },
   {
    "id": "later",
    "who": "melody",
-   "text": "Later, we will meet other bottom numbers. <break time=\"0.6s\" /> A two means minim beats. <break time=\"0.5s\" /> An eight means quaver beats.",
-   "show": "Later, we will meet other bottom numbers. A two means minim beats. An eight means quaver beats.",
+   "text": "Later, we will meet other time signatures. <break time=\"0.6s\" /> A bottom two means minim beats. <break time=\"0.5s\" /> A bottom eight means quaver beats.",
+   "show": "Later, we will meet other time signatures. A bottom two means minim beats. A bottom eight means quaver beats.",
    "speed": 0.88
   },
   {
@@ -137,7 +144,7 @@
   {
    "id": "q1ask",
    "who": "melody",
-   "text": "The top number is four. How many beats are in each bar?",
+   "text": "The time signature has a top four. How many beats are in each bar?",
    "speed": 0.88
   },
   {
@@ -145,12 +152,12 @@
    "who": "barnaby",
    "text": "Four!",
    "speed": 0.85,
-   "prev": "The top number is four. How many beats are in each bar?"
+   "prev": "The time signature has a top four. How many beats are in each bar?"
   },
   {
    "id": "q2ask",
    "who": "barnaby",
-   "text": "The bottom number is four. What kind of beat is it?",
+   "text": "The time signature has a bottom four. What kind of beat is it?",
    "speed": 0.88
   },
   {
@@ -158,12 +165,12 @@
    "who": "melody",
    "text": "Crotchets!",
    "speed": 0.85,
-   "prev": "The bottom number is four. What kind of beat is it?"
+   "prev": "The time signature has a bottom four. What kind of beat is it?"
   },
   {
    "id": "q3ask",
    "who": "melody",
-   "text": "Three crotchet beats in a bar. What is the code?",
+   "text": "Three crotchet beats in a bar. What is the time signature?",
    "speed": 0.88
   },
   {
@@ -171,7 +178,7 @@
    "who": "barnaby",
    "text": "Three-four!",
    "speed": 0.85,
-   "prev": "Three crotchet beats in a bar. What is the code?"
+   "prev": "Three crotchet beats in a bar. What is the time signature?"
   },
   {
    "id": "qwell",
@@ -239,7 +246,8 @@
    "id": "v28code",
    "clips": [
     "code1",
-    "code2"
+    "code2",
+    "code3"
    ],
    "lead": 0.5,
    "gap": 0.8,

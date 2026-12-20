@@ -2368,38 +2368,38 @@ const four28=n=>Array.from({length:n},(_,b)=>({k:'cro',b}));
 const still28=(B,n)=>{for(let i=0;i<n;i++){note13(B,i,1);hold13(B,i,1);num13(B,i,0,-9)}};
 // two little numbers at the start: a secret code
 S.v28code=v16s({bar:{n:4,notes:four28(4)},y1:512,y2:578,
- state(t,L,c,B){still28(B,4);const t1=wt('code1','two')-0.1,t2=wt('code2','secret')-0.1;sig28(B,t,t1,t1+0.6);
-  if(t>=t1)showChip13(this.c1,'TWO LITTLE NUMBERS',CODE28,t,t1);if(t>=t2)showChip13(this.c2,'A SECRET CODE','#5b21b6',t,t2)}});
+ state(t,L,c,B){still28(B,4);const t1=wt('code1','two')-0.1,t2=wt('code2','time')-0.1,t3=wt('code3','secret')-0.1;sig28(B,t,t1,t1+0.6);
+  if(t>=t2)showChip13(this.c1,'THE TIME SIGNATURE',CODE28,t,t2);else if(t>=t1)showChip13(this.c1,'TWO LITTLE NUMBERS','#6d28d9',t,t1);if(t>=t3)showChip13(this.c2,'LIKE A SECRET CODE','#5b21b6',t,t3)}});
 // top number: how many beats in a bar (4)
 S.v28top=v16s({bar:{n:4,notes:four28(4)},y1:512,y2:578,
  state(t,L,c,B){still28(B,4);const T=wt('top4','top')-0.1,T2=wt('top4','four');sig28(B,t,T,null);[0,1,2,3].forEach(i=>num13(B,i,t,T2+0.3+i*0.5));
-  if(t>=T)showChip13(this.c1,'TOP NUMBER = HOW MANY BEATS',TOP28,t,T);if(t>=T2)showChip13(this.c2,'4 = FOUR BEATS IN A BAR',TOP28,t,T2+0.2)}});
+  if(t>=T)showChip13(this.c1,'TIME SIGNATURE: TOP = HOW MANY BEATS',TOP28,t,T);if(t>=T2)showChip13(this.c2,'4 = FOUR BEATS IN A BAR',TOP28,t,T2+0.2)}});
 // bottom number: what kind of beat (4 = crotchet)
 S.v28bot=v16s({bar:{n:4,notes:four28(4)},y1:512,y2:578,
  state(t,L,c,B){still28(B,4);const T=wt('bot4','bottom')-0.1,T2=wt('bot4','four'),T3=wt('bot4','crotchets');sig28(B,t,0,T);
   [0,1,2,3].forEach(i=>{const a=t-(T3+i*0.4);note13(B,i,1,a>=0&&a<0.35?1.3:1)});
-  if(t>=T)showChip13(this.c1,'BOTTOM NUMBER = KIND OF BEAT',BOT28,t,T);if(t>=T2)showChip13(this.c2,'4 = CROTCHET BEATS','#0f766e',t,T2+0.2)}});
+  if(t>=T)showChip13(this.c1,'TIME SIGNATURE: BOTTOM = KIND OF BEAT',BOT28,t,T);if(t>=T2)showChip13(this.c2,'4 = CROTCHET BEATS','#0f766e',t,T2+0.2)}});
 // four-four time
 S.v28n44=v16s({bar:{n:4,notes:four28(4)},y1:512,y2:578,
  state(t,L,c,B){still28(B,4);sig28(B,t,0,0);const T=wt('name44','four')-0.1;
-  if(t>=T)showChip13(this.c1,'4/4 = FOUR-FOUR TIME',CODE28,t,T);if(t>=wt('name44','march'))showChip13(this.c2,'ONE-two-three-four',TOP28,t,wt('name44','march'))}});
+  if(t>=T)showChip13(this.c1,'TIME SIGNATURE 4/4: FOUR-FOUR',CODE28,t,T);if(t>=wt('name44','march'))showChip13(this.c2,'ONE-two-three-four',TOP28,t,wt('name44','march'))}});
 // three-four time
 S.v28n34=v16s({bar:{n:3,notes:four28(3)},y1:512,y2:578,
  state(t,L,c,B){still28(B,3);const T=wt('sig3','three')-0.1,T2=wt('sig3','three',1);sig28(B,t,T,T+0.01);[0,1,2].forEach(i=>num13(B,i,t,T+0.3+i*0.5));
-  if(t>=T)showChip13(this.c1,'TOP 3 = THREE BEATS',TOP28,t,T);if(t>=wt('sig3','name')-0.1)showChip13(this.c2,'3/4 = THREE-FOUR TIME',CODE28,t,wt('sig3','name')-0.1)}});
+  if(t>=T)showChip13(this.c1,'TOP 3 = THREE BEATS',TOP28,t,T);if(t>=wt('sig3','call')-0.1)showChip13(this.c2,'TIME SIGNATURE 3/4: THREE-FOUR',CODE28,t,wt('sig3','call')-0.1)}});
 // a hint of other bottom numbers: 2 = minim beats, 8 = quaver beats (for later)
 S.v28later=v16s({bar:{n:4,notes:four28(4)},y1:512,y2:578,
  state(t,L,c,B){still28(B,4);const T2=wt('later','two')-0.05,T8=wt('later','eight')-0.05;
   B.digs[1].textContent=t>=T8?'8':t>=T2?'2':'4';sig28(B,t,0,t>=T8?T8:T2);
   if(t>=T2&&t<T8)showChip13(this.c1,'BOTTOM 2 = MINIM BEATS',MINC,t,T2);if(t>=T8)showChip13(this.c1,'BOTTOM 8 = QUAVER BEATS','#0369a1',t,T8);
-  if(t>=wt('later','later')-0.1)showChip13(this.c2,'MORE ABOUT THESE LATER','#475569',t,wt('later','later')-0.1)}});
+  if(t>=wt('later','later')-0.1)showChip13(this.c2,'MORE TIME SIGNATURES LATER','#475569',t,wt('later','later')-0.1)}});
 // quizzes: decode the code
 S.v28q1=Object.assign(v13q({bar:{n:4,notes:four28(4),slots:false},ask:'q1ask',ans:'a1',
   state(t,L,c,B,ta){still28(B,4);sig28(B,t,CL.q1ask.start,null);if(t>=ta){[0,1,2,3].forEach(i=>num13(B,i,t,ta+i*0.3));showChip13(this.c1,'4 BEATS',TOP28,t,ta)}}}),{cut:true});
 S.v28q2=Object.assign(v13q({bar:{n:4,notes:four28(4),slots:false},ask:'q2ask',ans:'a2',
   state(t,L,c,B,ta){still28(B,4);sig28(B,t,null,CL.q2ask.start);if(t>=ta){[0,1,2,3].forEach(i=>{const a=t-(ta+i*0.35);note13(B,i,1,a>=0&&a<0.35?1.3:1)});showChip13(this.c1,'CROTCHET BEATS',BOT28,t,ta)}}}),{cut:true});
 S.v28q3=Object.assign(v13q({bar:{n:3,notes:four28(3),slots:false},conf:true,ask:'q3ask',ans:'a3',
-  state(t,L,c,B,ta){still28(B,3);const rev=t>=ta;B.digs[0].textContent=rev?'3':'?';B.digs[1].textContent=rev?'4':'?';sig28(B,t,rev?ta:null,rev?ta:null);if(rev)showChip13(this.c1,'3/4: THREE-FOUR TIME',CODE28,t,ta)}}),{cut:true});
+  state(t,L,c,B,ta){still28(B,3);const rev=t>=ta;B.digs[0].textContent=rev?'3':'?';B.digs[1].textContent=rev?'4':'?';sig28(B,t,rev?ta:null,rev?ta:null);if(rev)showChip13(this.c1,'TIME SIGNATURE 3/4',CODE28,t,ta)}}),{cut:true});
 S.outro28=Object.assign({},S.outro,{cut:true,ui:{ribbon:0,hosts:'bye',bubble:false}});
 S.outro28b=Object.assign({},S.outro12b,{cut:true});
 
