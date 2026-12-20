@@ -25,8 +25,9 @@ scene('v28three', ['three'], tail=4.0)
 
 clip('code1', 'barnaby', 'At the very start of the music…' + B(0.5) + 'there are two little numbers.', speed=SP, show='At the very start of the music… there are two little numbers.')
 clip('code2', 'melody', 'Together,' + B(0.4) + 'they are called the time signature.', speed=SP, show='Together, they are called the time signature.')
-clip('code3', 'barnaby', 'It is like a secret code!', speed=SP)
-scene('v28code', ['code1', 'code2', 'code3'], g=0.8, tail=3.5)
+clip('code3', 'barnaby', 'It is like a secret code!', speed=0.8)
+scene('v28code', ['code1'], tail=3.0)
+scene('v28code2', ['code2', 'code3'], g=0.8, tail=3.5)
 
 clip('top4', 'melody', 'The top number of the time signature says…' + B(0.4) + 'how many beats are in each bar.' + B(0.6) + 'Here, four.', speed=SP, show='The top number of the time signature says… how many beats are in each bar. Here, four.')
 scene('v28top', ['top4'], tail=4.0)
@@ -44,9 +45,10 @@ clip('later', 'melody', 'Later, we will meet other time signatures.' + B(0.6) + 
 scene('v28later', ['later'], tail=4.0)
 
 clip('yourturn28', 'barnaby', 'Your turn!' + B(0.4) + 'Can you crack the code?', speed=SP, show='Your turn! Can you crack the code?')
-clip('q1ask', 'melody', 'The time signature has a top four. How many beats are in each bar?', speed=SP)
+clip('q1ask', 'melody', 'The time signature has a top four. How many beats are in each bar?', speed=0.8)
 clip('a1', 'barnaby', 'Four!', speed=0.85, prev='The time signature has a top four. How many beats are in each bar?')
-scene('v28q1', ['yourturn28', 'q1ask', 'a1'], g=0.7, tail=1.8); gap['q1ask'] = 0.8; gap['a1'] = 4.8
+scene('v28turn', ['yourturn28'], tail=1.5)
+scene('v28q1', ['q1ask', 'a1'], g=0.7, tail=1.8); gap['a1'] = 4.8
 clip('q2ask', 'barnaby', 'The time signature has a bottom four. What kind of beat is it?', speed=SP)
 clip('a2', 'melody', 'Crotchets!', speed=0.85, prev='The time signature has a bottom four. What kind of beat is it?')
 scene('v28q2', ['q2ask', 'a2'], tail=1.8); gap['a2'] = 4.8

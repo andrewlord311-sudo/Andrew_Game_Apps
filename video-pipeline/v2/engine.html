@@ -2394,6 +2394,8 @@ S.v28later=v16s({bar:{n:4,notes:four28(4)},y1:512,y2:578,
   if(t>=T2&&t<T8)showChip13(this.c1,'BOTTOM 2 = MINIM BEATS',MINC,t,T2);if(t>=T8)showChip13(this.c1,'BOTTOM 8 = QUAVER BEATS','#0369a1',t,T8);
   if(t>=wt('later','later')-0.1)showChip13(this.c2,'MORE TIME SIGNATURES LATER','#475569',t,wt('later','later')-0.1)}});
 // quizzes: decode the code
+S.v28code2=v16clone(S.v28code);
+S.v28turn=v16s({bar:{n:4,notes:four28(4)},y1:512,y2:578,state(t,L,c,B){still28(B,4);sig28(B,t,null,null);showChip13(this.c1,'CRACK THE CODE!',CODE28,t,CL.yourturn28.start+0.4)}});
 S.v28q1=Object.assign(v13q({bar:{n:4,notes:four28(4),slots:false},ask:'q1ask',ans:'a1',
   state(t,L,c,B,ta){still28(B,4);sig28(B,t,CL.q1ask.start,null);if(t>=ta){[0,1,2,3].forEach(i=>num13(B,i,t,ta+i*0.3));showChip13(this.c1,'4 BEATS',TOP28,t,ta)}}}),{cut:true});
 S.v28q2=Object.assign(v13q({bar:{n:4,notes:four28(4),slots:false},ask:'q2ask',ans:'a2',

@@ -25,7 +25,6 @@
  ],
  "gapOverride": {
   "rc1": 0.5,
-  "q1ask": 0.8,
   "a1": 4.8,
   "a2": 4.8,
   "q3ask": 0.2,
@@ -97,7 +96,7 @@
    "id": "code3",
    "who": "barnaby",
    "text": "It is like a secret code!",
-   "speed": 0.88
+   "speed": 0.8
   },
   {
    "id": "top4",
@@ -145,7 +144,7 @@
    "id": "q1ask",
    "who": "melody",
    "text": "The time signature has a top four. How many beats are in each bar?",
-   "speed": 0.88
+   "speed": 0.8
   },
   {
    "id": "a1",
@@ -245,7 +244,15 @@
   {
    "id": "v28code",
    "clips": [
-    "code1",
+    "code1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v28code2",
+   "clips": [
     "code2",
     "code3"
    ],
@@ -299,9 +306,17 @@
    "tail": 4.0
   },
   {
+   "id": "v28turn",
+   "clips": [
+    "yourturn28"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.5
+  },
+  {
    "id": "v28q1",
    "clips": [
-    "yourturn28",
     "q1ask",
     "a1"
    ],
