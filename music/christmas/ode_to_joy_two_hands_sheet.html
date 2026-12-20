@@ -3,7 +3,7 @@
   ODE TO JOY, step 2 (20 Dec 2026): the Step 1 sheet (music/christmas/ode_to_joy_sheet.html)
   plus one left-hand note a bar, in the Jingle Bells Step 2 pattern. Same right hand as Step 1
   (thumb on Middle C). Left hand: little finger on the C below Middle C (5), thumb on G (1).
-  Low notes: bars 1-7 C,G,C,G,C,G,C; bar 8 G+C; bars 9, 10 G+C (minims); bar 11 E, F (crotchets) then G (minim); bar 12 C+G; bars 13-16 as 1-4 with G+C at 16. Andrew's corrections 20 Dec.
+  Low notes: bars 1-7 C,G,C,G,C,G,C; bar 8 G+C; bars 9, 10 G+C (minims); bar 11 G; bar 12 E, F (crotchets) then G (minim, the tune's low G on "way"); bars 13-16 as 1-4 with G+C at 16. Andrew's corrections 20 Dec.
   Where the tune cadences (bars 8 and 16) the left hand changes half way through the bar;
   in bar 12 the left thumb still plays the tune's low G on "way", exactly as in Step 1.
   Melody and words note-for-note as Step 1. First draft, for Andrew to correct.
@@ -78,8 +78,8 @@
   <div class="lesson"><b>Step 2 · both hands</b> Same right hand as Step 1. New: one left-hand note a bar</div>
   <div id="music"></div>
   <div class="look">
-    <div><b>Low notes</b>Your left hand plays <i>C</i> and <i>G</i>, and in bar <i>11</i> it walks up: <i>E</i>, <i>F</i>, <i>G</i>.</div>
-    <div><b>Two to a bar</b>In bars <i>8</i>, <i>9</i>, <i>10</i>, <i>12</i> and <i>16</i> the left hand plays two long notes, two beats each.</div>
+    <div><b>Low notes</b>Your left hand plays <i>C</i> and <i>G</i>, and in bar <i>12</i> it walks up: <i>E</i>, <i>F</i>, <i>G</i>.</div>
+    <div><b>Two to a bar</b>In bars <i>8</i>, <i>9</i>, <i>10</i> and <i>16</i> the left hand plays two long notes, two beats each.</div>
     <div><b>Spot the pattern</b>Bars <i>9</i> and <i>10</i> are the same: G, then C. Can you find them?</div>
   </div>
   <footer>
@@ -195,7 +195,7 @@ document.getElementById("pals").innerHTML = withHat(MASCOTS.barnaby({ pose: "poi
   // centre to centre, a note needs half its own word plus half the next word plus a gap (more if a hyphen sits between)
   const need = (n, nx) => Math.max(29 * space(n[1]), (wid(n) + (nx ? wid(nx) : wid(n))) / 2 + (n[4] ? 20 : 12));
   // left hand, bar by bar: "note:duration" tokens. Fingers: C 5, D 4, E 3, F 2, G 1 (little finger on the C below Middle C).
-  const LEFT = ["C:w","G:w","C:w","G:w", "C:w","G:w","C:w","G:h C:h", "G:h C:h","G:h C:h","E:q F:q G:h","C:h G:h", "C:w","G:w","C:w","G:h C:h"];
+  const LEFT = ["C:w","G:w","C:w","G:w", "C:w","G:w","C:w","G:h C:h", "G:h C:h","G:h C:h","G:w","E:q F:q G:h", "C:w","G:w","C:w","G:h C:h"];
   const LFING = { C: "5", D: "4", E: "3", F: "2", G: "1" };
   const SYS = [0, 1, 2, 3].map(i => ({ y: 30 + i * SYSH, from: i * 4 }));
   const svg = host.querySelector("svg");
