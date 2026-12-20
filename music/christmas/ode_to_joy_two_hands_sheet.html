@@ -3,7 +3,7 @@
   ODE TO JOY, step 2 (20 Dec 2026): the Step 1 sheet (music/christmas/ode_to_joy_sheet.html)
   plus one left-hand note a bar, in the Jingle Bells Step 2 pattern. Same right hand as Step 1
   (thumb on Middle C). Left hand: little finger on the C below Middle C (5), thumb on G (1).
-  Low notes follow the chords: C, G, C, G | C, G, C, G then C | G, G, G, C then G | C, G, C, G then C.
+  Low notes: bars 1-7 C,G,C,G,C,G,C; bar 8 G+C; bars 9, 10 G+C (minims); bar 11 E, F (crotchets) then G (minim); bar 12 C+G; bars 13-16 as 1-4 with G+C at 16. Andrew's corrections 20 Dec.
   Where the tune cadences (bars 8 and 16) the left hand changes half way through the bar;
   in bar 12 the left thumb still plays the tune's low G on "way", exactly as in Step 1.
   Melody and words note-for-note as Step 1. First draft, for Andrew to correct.
@@ -78,9 +78,9 @@
   <div class="lesson"><b>Step 2 · both hands</b> Same right hand as Step 1. New: one left-hand note a bar</div>
   <div id="music"></div>
   <div class="look">
-    <div><b>Only two notes</b>Your left hand only ever plays <i>C</i> or <i>G</i>. Little finger on C, thumb on G.</div>
-    <div><b>Change half way</b>In bars <i>8</i>, <i>12</i> and <i>16</i> the left hand plays two notes, two beats each.</div>
-    <div><b>Spot the pattern</b>Most lines go C, G, C, G. Which line is nearly all G?</div>
+    <div><b>Low notes</b>Your left hand plays <i>C</i> and <i>G</i>, and in bar <i>11</i> it walks up: <i>E</i>, <i>F</i>, <i>G</i>.</div>
+    <div><b>Two to a bar</b>In bars <i>8</i>, <i>9</i>, <i>10</i>, <i>12</i> and <i>16</i> the left hand plays two long notes, two beats each.</div>
+    <div><b>Spot the pattern</b>Bars <i>9</i> and <i>10</i> are the same: G, then C. Can you find them?</div>
   </div>
   <footer>
     <div class="hand">
@@ -194,8 +194,9 @@ document.getElementById("pals").innerHTML = withHat(MASCOTS.barnaby({ pose: "poi
   const wid = n => meas.measureText(n[2] || "").width;
   // centre to centre, a note needs half its own word plus half the next word plus a gap (more if a hyphen sits between)
   const need = (n, nx) => Math.max(29 * space(n[1]), (wid(n) + (nx ? wid(nx) : wid(n))) / 2 + (n[4] ? 20 : 12));
-  // left hand, bar by bar: "C" or "G" = a whole note; "GC" / "CG" = two minims. Finger 5 on C, 1 on G.
-  const LEFT = ["C","G","C","G", "C","G","C","GC", "G","G","G","CG", "C","G","C","GC"];
+  // left hand, bar by bar: "note:duration" tokens. Fingers: C 5, D 4, E 3, F 2, G 1 (little finger on the C below Middle C).
+  const LEFT = ["C:w","G:w","C:w","G:w", "C:w","G:w","C:w","G:h C:h", "G:h C:h","G:h C:h","E:q F:q G:h","C:h G:h", "C:w","G:w","C:w","G:h C:h"];
+  const LFING = { C: "5", D: "4", E: "3", F: "2", G: "1" };
   const SYS = [0, 1, 2, 3].map(i => ({ y: 30 + i * SYSH, from: i * 4 }));
   const svg = host.querySelector("svg");
   const overlay = [];                                   // text we add after drawing, in drawing units
@@ -237,19 +238,22 @@ document.getElementById("pals").innerHTML = withHat(MASCOTS.barnaby({ pose: "poi
       let off = Math.max(pad, wid(spec[0]) / 2 - 2);
       notes.forEach((n, i) => { n.getTickContext().setX(off); off += avail * need(spec[i], spec[i + 1]) / sum; });
       voice.draw(ctx, st);
-      const bi = sys.from + b, lows = LEFT[bi].split("");
-      const lns = lows.map(l => new StaveNote({ clef: "bass", keys: [l === "C" ? "c/3" : "g/3"], duration: lows.length === 1 ? "w" : "h" }));
+      const bi = sys.from + b, lows = LEFT[bi].split(" ").map(t => t.split(":"));
+      const lns = lows.map(([l, d]) => new StaveNote({ clef: "bass", keys: [l.toLowerCase() + "/3"], duration: d }));
       const lv = new Voice({ numBeats: 4, beatValue: 4 }).addTickables(lns);
       new Formatter().joinVoices([lv]).format([lv], w - (startX - x) - 16);
-      // line each low note up with the right-hand note on the same beat
+      // line each low note up with the right-hand note that starts on the same beat
+      const bt = { w: 4, h: 2, q: 1 };
       let beat = 0; const at = [];
       spec.forEach((n, i) => { at.push([beat, notes[i]]); beat += BEATS[n[1]]; });
-      lns.forEach((ln, j) => { const hit = at.find(([bt]) => bt === j * 2); ln.getTickContext().setX(hit ? hit[1].getTickContext().getX() : Math.max(pad, wid(spec[0]) / 2 - 2)); });
+      let lb = 0;
+      lns.forEach((ln, j) => { const hit = at.find(([t]) => t === lb); ln.getTickContext().setX(hit ? hit[1].getTickContext().getX() : Math.max(pad, wid(spec[0]) / 2 - 2)); lb += bt[lows[j][1]]; });
       lv.draw(ctx, st2);
-      const prevLow = bi === 0 ? null : LEFT[bi - 1].slice(-1);
+      let prev = bi === 0 ? null : LEFT[bi - 1].split(" ").pop().split(":")[0];
       lns.forEach((ln, j) => {
-        if (j === 0 ? prevLow === lows[0] : lows[0] === lows[1]) return;
-        overlay.push(["finger low", (ln.getNoteHeadBeginX() + ln.getNoteHeadEndX()) / 2, st2.getYForLine(4) + 22, lows[j] === "C" ? "5" : "1", "middle"]);
+        const l = lows[j][0];
+        if (l !== prev) overlay.push(["finger low", (ln.getNoteHeadBeginX() + ln.getNoteHeadEndX()) / 2, st2.getYForLine(4) + 22, LFING[l], "middle"]);
+        prev = l;
       });
       beams.forEach(bm => bm.setContext(ctx).draw());
       slurs.forEach(sl => { try { sl.setContext(ctx).draw(); } catch (e) { console.warn(e); } });
