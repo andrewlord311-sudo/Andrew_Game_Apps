@@ -132,6 +132,7 @@
         let score = 0, streak = 0, lives = 3;
         let hintsEnabled = false, locked = false;
         let round = null, timers = [];
+        let audioReady = false;   // browsers keep sound off until the first tap; the first phrase waits for it
         const $ = id => document.getElementById(id);
         const HOMEC = '#16a34a', AWAYC = '#f97316';
         const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -281,7 +282,8 @@
         }
         function newRound() {
             locked = false; say(''); clearTimers();
-            round = makeRound(); renderRound(); later(playRound, 500);
+            round = makeRound(); renderRound();
+            if (audioReady) later(playRound, 500); else say('👆 Tap anywhere, then listen to the phrase!', 'text-violet-600');
         }
         function renderRound() {
             $('beat-dots').innerHTML = '';
@@ -383,6 +385,12 @@
             renderRound();
             if (!hintsEnabled) $('mascot-dialog').innerText = DIALOG[currentStage];
         }
+        // the first tap anywhere switches the sound on and plays the waiting phrase
+        document.addEventListener('pointerdown', () => {
+            if (audioReady) return;
+            audioReady = true; ac();
+            if (round && !locked) { say(''); later(playRound, 450); }
+        }, true);
         document.addEventListener('DOMContentLoaded', () => {
             if (VIDEO_URL) { const a = document.createElement('a'); a.href = VIDEO_URL; a.target = '_blank'; a.rel = 'noopener'; a.className = 'block text-center text-xs font-bold text-orange-600 underline mt-2'; a.innerText = '▶ Watch the video: Home and Away'; $('game-card').appendChild(a); }
             setStage(1);
