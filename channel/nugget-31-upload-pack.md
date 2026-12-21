@@ -1,6 +1,6 @@
 # Nugget 31: Playing the C major scale (opens Season 2) — upload pack, draft 21 Dec 2026
 
-Video: `video-pipeline/v2/out/video31/video31_v2.mp4` (2 min 48 s; v2 21 Dec night: Ivory speaks with the Bella voice, Season 2 welcome at the start, thumb goes under, notes evenly spaced). Sat 30 Jan 2027, 08:00. Made for Kids, Music Nuggets playlist.
+Video: `video-pipeline/v2/out/video31/video31_v2.mp4` (2 min 56 s; v2 21 Dec night: Ivory speaks with the Bella voice, Season 2 welcome at the start, thumb goes under, notes evenly spaced; v3: Ivory on screen at the end, a Like reminder before Subscribe). Sat 30 Jan 2027, 08:00. Made for Kids, Music Nuggets playlist.
 Thumbnail: `channel/thumbnails/thumbnail_video31.jpg`. Captions: `channel/captions/video31.en-GB.srt`. Game: `music/play_the_scale.html`.
 New character: **Ivory the piano panda** (speaks, premade Bella voice; from the band, chosen 3 Dec). Introduced in this Nugget.
 
@@ -32,6 +32,7 @@ Chapters
 1:43 The whole scale
 1:56 Your turn: which finger?
 2:26 Play the game
+2:34 Please like the video
 
 New Nuggets every Wednesday and Saturday. Subscribe so you don't miss one!
 

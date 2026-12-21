@@ -66,6 +66,8 @@ events += [{'kind': 'tick', 'clip': 'a1', 'off': -0.2}, {'kind': 'pop', 'clip': 
 
 clip('game31', 'ivory', 'Next time, we come back down!' + B(0.4) + 'Now come and play the scale with me!', speed=SP, show='Next time, we come back down! Now come and play the scale with me!')
 scene('outro31', ['game1', 'game31'], lead=0.6, g=0.5, tail=1.6)
+clip('like31', 'barnaby', 'And if you liked this Nugget,' + B(0.3) + 'please give it a like!' + B(0.4) + 'It helps the channel grow.', speed=SP, show='And if you liked this Nugget, please give it a like! It helps the channel grow.')
+scene('outro31like', ['like31'], lead=0.4, tail=1.6)
 clip('sub31', 'melody', 'Grown-ups,' + B(0.4) + 'subscribe so you never miss a Nugget.' + B(0.5) + 'New ones every Wednesday and Saturday.', '../video12/sub12',
      show='Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.')
 scene('outro31b', ['sub31', 'bye'], lead=0.5, g=0.6, tail=3.4)
