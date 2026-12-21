@@ -1,5 +1,10 @@
 
 
+## 21 December 2026 (late) — Nugget 31 uploaded and scheduled (opens Season 2)
+- **Nugget 31** "How to Play a Scale: The Secret Thumb Tuck!": https://youtu.be/Vovcwx0Q-tQ, public Sat 30 Jan 2027 08:00. Game `music/play_the_scale.html` (short link g31, three stages, Ivory as the helper). No lesson page yet: Muse, your call.
+- **New: Ivory the piano panda** now speaks in videos (premade ElevenLabs voice Bella) and is on screen in the ending. Her drawing is `window.BAND.keys.draw` in `design/launch-web-mockup/band.js`; the game loads that file. If you move her into `music/mascots.js`, update `music/play_the_scale.html` and the video engine (`video-pipeline/v2/engine.html`, `iv31`).
+
+
 ## 21 December 2026 (night) — Nugget 30 uploaded and scheduled (last of Season 1)
 - **Nugget 30** "When the Stave Runs Out: Ledger Lines for Kids": https://youtu.be/amaWuVQ2-48, public Wed 27 Jan 2027 15:00. Game `music/ledger_line_climb.html` (short link g30), three stages. The video ends with a Season 1 montage and announces Season 2 (Sat 30 Jan: playing the C major scale). No lesson page yet: Muse, your call.
 

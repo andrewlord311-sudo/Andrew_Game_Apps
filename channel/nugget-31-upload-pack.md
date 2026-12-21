@@ -4,7 +4,7 @@ Video: `video-pipeline/v2/out/video31/video31_v2.mp4` (2 min 56 s; v2 21 Dec nig
 Thumbnail: `channel/thumbnails/thumbnail_video31.jpg`. Captions: `channel/captions/video31.en-GB.srt`. Game: `music/play_the_scale.html`.
 New character: **Ivory the piano panda** (speaks, premade Bella voice; from the band, chosen 3 Dec). Introduced in this Nugget.
 
-**Title: Andrew to choose** (catchy hook, as usual)
+**Title: option 2, chosen by Andrew 21 Dec: How to Play a Scale: The Secret Thumb Tuck!** (options were:)
 1. The Thumb Trick Every Piano Player Needs (C Major Scale for Kids)
 2. How to Play a Scale: The Secret Thumb Tuck!
 3. Meet Ivory the Panda: Play Your First Scale (Season 2!)
