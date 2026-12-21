@@ -8,8 +8,8 @@ for l in open(HERE.parent.parent / '.env'):
     if '=' in l and not l.startswith('#'):
         k, v = l.strip().split('=', 1); env[k] = v
 KEY = env['ELEVENLABS_API_KEY']
-VOICE = {'melody': env['ELEVENLABS_MELODY_VOICE_ID'], 'barnaby': env['ELEVENLABS_BARNABY_VOICE_ID']}
-SPEED = {'melody': 0.95, 'barnaby': 0.9}    # Andrew liked Daniel being slower; kids' audience
+VOICE = {'melody': env['ELEVENLABS_MELODY_VOICE_ID'], 'barnaby': env['ELEVENLABS_BARNABY_VOICE_ID'], 'ivory': env.get('ELEVENLABS_IVORY_VOICE_ID', 'EXAVITQu4vr4xnSDxMaL')}   # ivory = premade Bella (female, Nugget 31)
+SPEED = {'melody': 0.95, 'barnaby': 0.9, 'ivory': 0.95}    # Andrew liked Daniel being slower; kids' audience
 def gen(who, text, out, prev=None, speed=None):
     meta = out.with_suffix('.json'); sp = speed or SPEED[who]; h = hashlib.sha1(f"{who}|{text}|{sp}|{prev}".encode()).hexdigest()
     if out.exists() and meta.exists() and json.load(open(meta)).get('hash') == h: return 0

@@ -2365,7 +2365,7 @@ const FNAME31=['THUMB','INDEX','MIDDLE','RING','LITTLE'];
 function bad31(r,n,x,y,sz=56){const d=document.createElement('div');d.className='abs';d.style.cssText=`left:${x-sz/2}px;top:${y-sz/2}px;width:${sz}px;height:${sz}px;border-radius:50%;background:${F31[n-1]};color:#fff;font-family:'Fredoka One';font-size:${Math.round(sz*0.6)}px;line-height:${sz}px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.2);opacity:0;pointer-events:none`;d.textContent=n;r.appendChild(d);return d}
 // keyboard scene with finger badges above chosen keys. f.badges: [[finger, key]], f.state(t,L,c) -> {show:[times], keys:[[key,from,to]], chip:[text,colour,t0]}
 function iv31(r,x,y,w){const e=document.createElement('div');e.className='abs';e.style.cssText=`left:${x-w/2}px;top:${y}px;width:${w}px;opacity:0;pointer-events:none`;r.appendChild(e);e._up=-1;return e}
-function iv31show(e,t,t0,up){const q=prog(t,t0,0.5);if(e._up!==!!up){e._up=!!up;e.innerHTML=window.BAND.keys.draw({up:!!up})}e.style.opacity=String(clamp(q*2));e.style.scale=String(lerp(0.5,1,easeBack(q)));e.style.translate=`0 ${q>=1?-Math.abs(Math.sin(t*2.2))*6:0}px`}
+function iv31show(e,t,t0,up){const q=prog(t,t0,0.5);if(e._up!==!!up){e._up=!!up;e.innerHTML=window.BAND.keys.draw({up:!!up})}e.style.opacity=String(clamp(q*2));e.style.scale=String(lerp(0.5,1,easeBack(q)));const sp=speakerAt(t),ta=sp&&sp.who==='ivory'?1:0;e.style.translate=`0 ${q>=1?-Math.abs(Math.sin(t*(2.2+ta*3)))*(6+ta*8):0}px`}
 function sc31(f){return v15s({build(r){this.bd=(f.badges||[]).map(([n,k])=>bad31(r,n,KX15(k),440));if(f.build)f.build.call(this,r);if(!f.noIv)this.iv=iv31(r,f.ivX||1075,f.ivY||488,118)},
   keys(t,L,c){const o=f.state?f.state.call(this,t,L,c):{};return k15keys((o.keys||[]).map(([k,a,b])=>[k,a,b,F31[(o.fingerOf?o.fingerOf(k):0)]||'#f59e0b']),t)},
   update(t,L,c){const o=f.state?f.state.call(this,t,L,c):{};(o.show||[]).forEach((at,i)=>{if(this.bd[i])pop(this.bd[i],t,at==null?1e9:at,0.4)});if(o.chip)showChip13(this.c1,o.chip[0],o.chip[1],t,o.chip[2]);if(this.iv)iv31show(this.iv,t,L+0.4,o.ivUp);if(f.after)f.after.call(this,t,L,c,o)}})}
@@ -2384,16 +2384,16 @@ S.v31hand=v15s({kb:false,build(r){
  update(t,L,c){const w=['one','two','three','four','five'];w.forEach((wd,i)=>{const t0=wt('hand31',wd)-0.1;pop(this.fb[i],t,t0,0.45);if(i===0||i===4)pop(this.fl[i],t,t0+0.15,0.4)});pop(this.hl,t,CL.hand31.start+0.6,0.4)}});
 S.v31ivory=v15s({kb:false,build(r){this.iv=iv31(r,640,190,330);this.nm=chip(r,'IVORY','#0f172a',640,548,'c');this.nm.style.fontSize='54px';this.nm.style.left=(640-this.nm.offsetWidth/2)+'px';this.nm.style.opacity=0;
   this.sb=chip(r,'THE PIANO PANDA','#0d9488',640,625,'c');this.sb.style.left=(640-this.sb.offsetWidth/2)+'px';this.sb.style.opacity=0},
- update(t,L,c){iv31show(this.iv,t,L+0.3,t>=wt('ivory31','Ivory')+0.6);pop(this.nm,t,wt('ivory31','Ivory')-0.1,0.45);pop(this.sb,t,wt('ivory31','panda')-0.1,0.45)}});
+ update(t,L,c){iv31show(this.iv,t,L+0.3,t>=CL.ivory31b.start);pop(this.nm,t,wt('ivory31','ivory')-0.1,0.45);pop(this.sb,t,wt('ivory31','piano')-0.1,0.45)}});
 S.v31a=sc31({badges:[[1,7],[2,8],[3,9]],state(t,L,c){const w=[0,1,2].map(i=>wt('f123','finger',i)+0.5),n=['c','d','e'].map(x=>wt('f123',x)+0.05);return {show:w,keys:[7,8,9].map((k,i)=>[k,n[i],n[i]+1.0]),fingerOf:fo31,chip:['FINGERS 1 · 2 · 3','#7c3aed',wt('f123','finger')-0.1]}}});
 S.v31tuck1=sc31({badges:[[1,7],[2,8],[3,9]],state(t,L,c){return {show:[0,0,0].map(()=>L+0.2),keys:[],chip:['5 FINGERS, 8 NOTES','#dc2626',wt('tuck1','five')-0.1]}}});
 S.v31tuck2=sc31({badges:[[1,7],[2,8],[3,9]],build(r){this.th=bad31(r,1,KX15(7),440);this.ar=document.createElement('div');this.ar.className='abs';this.ar.style.cssText='left:0;top:0;width:1280px;height:720px;pointer-events:none'},
  state(t,L,c){const tk=wt('tuck2','tucks')-0.1,tf=wt('tuck2','f')-0.05;
   return {show:[L+0.2,L+0.2,L+0.2],keys:[[9,L,tk+1.5],[10,tf,tf+3.0]],ivUp:t>=tf,fingerOf:k=>k===10?0:2,chip:[t>=tf?'F = FINGER 1':'THE THUMB TUCKS UNDER',t>=tf?F31[0]:'#ea580c',t>=tf?tf:tk]}},
- after(t,L,c,o){const tk=wt('tuck2','tucks')-0.1,p0=prog(t,tk,1.5),q=p0*p0*(3-2*p0);const x=lerp(KX15(7),KX15(10),q),y=440-140*Math.sin(Math.PI*q);
-  this.th.style.opacity=String(clamp(prog(t,L+0.2,0.4)*2.2));this.th.style.left=(x-28)+'px';this.th.style.top=(y-28)+'px';this.th.style.zIndex=q>0&&q<1?5:1}});
+ after(t,L,c,o){const tk=wt('tuck2','tucks')-0.1,p0=prog(t,tk,1.5),q=p0*p0*(3-2*p0);const x=lerp(KX15(7),KX15(10),q),y=440+78*Math.sin(Math.PI*q);
+  this.th.style.opacity=String(clamp(prog(t,L+0.2,0.4)*2.2));this.th.style.left=(x-28)+'px';this.th.style.top=(y-28)+'px';this.th.style.zIndex=1}});
 S.v31b=sc31({badges:[[1,7],[2,8],[3,9],[1,10],[2,11],[3,12],[4,13],[5,14]],state(t,L,c){const w=['one','two','three','four','five'].map(x=>wt('f12345',x)+0.3);
-  return {show:[L-1,L-1,L-1,L-1,w[1],w[2],w[3],w[4]],keys:[10,11,12,13,14].map((k,i)=>{const n=['f','g','a','b','c'].map((x,j)=>wt('f12345',x,j?0:2)+0.05)[i];return [k,n,n+1.0]}),fingerOf:fo31,chip:['1 · 2 · 3 · 4 · 5','#2563eb',wt('f12345','one')-0.1]}}});
+  return {show:[L-1,L-1,L-1,L-1,w[1],w[2],w[3],w[4]],keys:[10,11,12,13,14].map((k,i)=>{const n=wt('f12345','play')+1.15+i*0.6;return [k,n,n+0.55]}),fingerOf:fo31,chip:['1 · 2 · 3 · 4 · 5','#2563eb',wt('f12345','one')-0.1]}}});
 S.v31whole=sc31({badges:[[1,7],[2,8],[3,9],[1,10],[2,11],[3,12],[4,13],[5,14]],state(t,L,c){const a=T15('whole31',0.5);
   return {show:[0,1,2,3,4,5,6,7].map(()=>L+0.2),keys:[7,8,9,10,11,12,13,14].map((k,i)=>[k,a+i*0.65,a+i*0.65+0.6]),fingerOf:fo31,chip:['1 2 3 · 1 2 3 4 5','#7c3aed',L+0.4]}}});
 S.v31turn=sc31({state(t,L,c){return {show:[],keys:[],chip:['YOUR TURN!','#0d9488',L+0.2]}}});
@@ -2889,7 +2889,7 @@ function renderAt(t){
   // speaker, bubble, hosts
   const sp=speakerAt(t);
   const bub=$('#bubble');
-  if(sc.def.ui.bubble&&sp&&!/^n\d$/.test(sp.id)&&!sp.quiet){const key=sp.id;if(bub.dataset.k!==key){bub.dataset.k=key;bub.className=sp.who==='melody'?'m':'b';bub.innerHTML=`<span class="who" style="background:${sp.who==='melody'?'#0d9488':'#6366f1'}">${sp.who==='melody'?'Melody':'Barnaby'}</span>${sp.text}`;
+  if(sc.def.ui.bubble&&sp&&!/^n\d$/.test(sp.id)&&!sp.quiet){const key=sp.id;if(bub.dataset.k!==key){bub.dataset.k=key;bub.className=sp.who==='barnaby'?'b':'m';bub.innerHTML=`<span class="who" style="background:${sp.who==='melody'?'#0d9488':sp.who==='ivory'?'#0f172a':'#6366f1'}">${sp.who==='melody'?'Melody':sp.who==='ivory'?'Ivory':'Barnaby'}</span>${sp.text}`;
       const w=bub.offsetWidth;bub.style.marginLeft=(-w/2)+'px'}
     const q=prog(t,sp.start-0.05,0.3);bub.style.opacity=String(Math.min(q*2,1)*(sc.def.ui.bubble?1:0));bub.style.scale=String(lerp(0.85,1,easeBack(q)))}
   else{bub.style.opacity=String(Math.max(0,parseFloat(bub.style.opacity||0)*0))}

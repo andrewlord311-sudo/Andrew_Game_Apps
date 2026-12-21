@@ -1,8 +1,8 @@
 # Nugget 31: Playing the C major scale (opens Season 2) — upload pack, draft 21 Dec 2026
 
-Video: `video-pipeline/v2/out/video31/video31_v2.mp4` (2 min 48 s). Sat 30 Jan 2027, 08:00. Made for Kids, Music Nuggets playlist.
+Video: `video-pipeline/v2/out/video31/video31_v2.mp4` (2 min 48 s; v2 21 Dec night: Ivory speaks with the Bella voice, Season 2 welcome at the start, thumb goes under, notes evenly spaced). Sat 30 Jan 2027, 08:00. Made for Kids, Music Nuggets playlist.
 Thumbnail: `channel/thumbnails/thumbnail_video31.jpg`. Captions: `channel/captions/video31.en-GB.srt`. Game: `music/play_the_scale.html`.
-New character: **Ivory the piano panda** (silent, from the band, chosen 3 Dec). Introduced in this Nugget.
+New character: **Ivory the piano panda** (speaks, premade Bella voice; from the band, chosen 3 Dec). Introduced in this Nugget.
 
 **Title: Andrew to choose** (catchy hook, as usual)
 1. The Thumb Trick Every Piano Player Needs (C Major Scale for Kids)
@@ -16,21 +16,21 @@ Time to play! In this Nugget, Melody and Barnaby show how to play the C major sc
 
 Then it's your turn. Play the free game, Play the Scale: https://melodyandbarnaby.com/music/play_the_scale.html
 
-This is the start of Season 2, where we learn to play. Next time: coming back down the scale.
+Welcome to Season 2, where we learn to play! Next time: coming back down the scale.
 
 Chapters
 0:00 Hello from Melody and Barnaby
-0:05 Today: playing the scale
-0:12 Remember the C major scale?
-0:24 Your right hand: finger numbers
-0:41 Meet Ivory the piano panda
-0:49 Fingers 1, 2, 3
-1:00 Five fingers, eight notes
-1:08 The thumb tucks under
-1:17 Fingers 1 to 5
-1:32 The whole scale
-1:44 Your turn: which finger?
-2:15 Season 2 starts now
+0:05 Welcome to Season 2
+0:13 Today: playing the scale
+0:20 Remember the C major scale?
+0:32 Your right hand: finger numbers
+0:48 Meet Ivory the piano panda
+1:00 Fingers 1, 2, 3
+1:10 Five fingers, eight notes
+1:18 The thumb tucks under
+1:29 Fingers 1 to 5
+1:43 The whole scale
+1:56 Your turn: which finger?
 2:26 Play the game
 
 New Nuggets every Wednesday and Saturday. Subscribe so you don't miss one!

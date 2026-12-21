@@ -28,7 +28,17 @@
   "a2": 4.8,
   "qwell": 1.2
  },
+ "voices": {
+  "ivory": "EXAVITQu4vr4xnSDxMaL"
+ },
  "clips": [
+  {
+   "id": "welcome31",
+   "who": "melody",
+   "text": "And welcome to Season Two! <break time=\"0.5s\" /> From now on, we learn to play!",
+   "show": "And welcome to Season Two! From now on, we learn to play!",
+   "speed": 0.88
+  },
   {
    "id": "today",
    "who": "barnaby",
@@ -53,8 +63,15 @@
   {
    "id": "ivory31",
    "who": "melody",
-   "text": "This is Ivory, the piano panda! <break time=\"0.5s\" /> She is here to help our fingers.",
-   "show": "This is Ivory, the piano panda! She is here to help our fingers.",
+   "text": "And please say hello to Ivory, the piano panda!",
+   "show": "And please say hello to Ivory, the piano panda!",
+   "speed": 0.88
+  },
+  {
+   "id": "ivory31b",
+   "who": "ivory",
+   "text": "Hello, everyone! I'm Ivory. <break time=\"0.4s\" /> I'm here to help your fingers!",
+   "show": "Hello, everyone! I'm Ivory. I'm here to help your fingers!",
    "speed": 0.88
   },
   {
@@ -76,6 +93,13 @@
    "who": "melody",
    "text": "So after E, <break time=\"0.4s\" /> the thumb tucks under… <break time=\"0.6s\" /> to play F.",
    "show": "So after E, the thumb tucks under… to play F.",
+   "speed": 0.88
+  },
+  {
+   "id": "ivtuck",
+   "who": "ivory",
+   "text": "Watch my thumb go under!",
+   "show": "Watch my thumb go under!",
    "speed": 0.88
   },
   {
@@ -132,17 +156,10 @@
    "src": "../video2/qwell"
   },
   {
-   "id": "s2",
-   "who": "melody",
-   "text": "This is Season Two! <break time=\"0.4s\" /> Now we start to play. <break time=\"0.6s\" /> Next time, <break time=\"0.3s\" /> we come back down!",
-   "show": "This is Season Two! Now we start to play. Next time, we come back down!",
-   "speed": 0.88
-  },
-  {
    "id": "game31",
-   "who": "barnaby",
-   "text": "Play the Scale <break time=\"0.3s\" /> and tap the keys with the right fingers!",
-   "show": "Play the Scale and tap the keys with the right fingers!",
+   "who": "ivory",
+   "text": "Next time, we come back down! <break time=\"0.4s\" /> Now come and play the scale with me!",
+   "show": "Next time, we come back down! Now come and play the scale with me!",
    "speed": 0.88
   },
   {
@@ -162,6 +179,15 @@
    "lead": 0.8,
    "gap": 0.0,
    "tail": 0.8
+  },
+  {
+   "id": "v31s2",
+   "clips": [
+    "welcome31"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
   },
   {
    "id": "today31",
@@ -193,11 +219,12 @@
   {
    "id": "v31ivory",
    "clips": [
-    "ivory31"
+    "ivory31",
+    "ivory31b"
    ],
    "lead": 0.5,
-   "gap": 0.0,
-   "tail": 2.5
+   "gap": 0.5,
+   "tail": 2.0
   },
   {
    "id": "v31a",
@@ -220,11 +247,12 @@
   {
    "id": "v31tuck2",
    "clips": [
-    "tuck2"
+    "tuck2",
+    "ivtuck"
    ],
    "lead": 0.5,
-   "gap": 0.0,
-   "tail": 4.0
+   "gap": 0.5,
+   "tail": 3.0
   },
   {
    "id": "v31b",
@@ -273,15 +301,6 @@
    "lead": 0.5,
    "gap": 0.7,
    "tail": 1.4
-  },
-  {
-   "id": "v31s2",
-   "clips": [
-    "s2"
-   ],
-   "lead": 0.5,
-   "gap": 0.0,
-   "tail": 3.5
   },
   {
    "id": "outro31",
@@ -379,11 +398,10 @@
    ],
    "step": 1,
    "clip": "f12345",
-   "word": "f",
-   "nth": 2,
-   "off": 0.05,
+   "word": "play",
+   "off": 1.15,
    "vol": 0.45,
-   "dur": 1.1
+   "dur": 0.9
   },
   {
    "kind": "run",
@@ -392,11 +410,10 @@
    ],
    "step": 1,
    "clip": "f12345",
-   "word": "g",
-   "nth": 0,
-   "off": 0.05,
+   "word": "play",
+   "off": 1.75,
    "vol": 0.45,
-   "dur": 1.1
+   "dur": 0.9
   },
   {
    "kind": "run",
@@ -405,11 +422,10 @@
    ],
    "step": 1,
    "clip": "f12345",
-   "word": "a",
-   "nth": 0,
-   "off": 0.05,
+   "word": "play",
+   "off": 2.3499999999999996,
    "vol": 0.45,
-   "dur": 1.1
+   "dur": 0.9
   },
   {
    "kind": "run",
@@ -418,11 +434,10 @@
    ],
    "step": 1,
    "clip": "f12345",
-   "word": "b",
-   "nth": 0,
-   "off": 0.05,
+   "word": "play",
+   "off": 2.9499999999999997,
    "vol": 0.45,
-   "dur": 1.1
+   "dur": 0.9
   },
   {
    "kind": "run",
@@ -431,11 +446,10 @@
    ],
    "step": 1,
    "clip": "f12345",
-   "word": "c",
-   "nth": 0,
-   "off": 0.05,
+   "word": "play",
+   "off": 3.55,
    "vol": 0.45,
-   "dur": 1.1
+   "dur": 0.9
   },
   {
    "kind": "run",
