@@ -1,0 +1,61 @@
+{
+ "title": "Thank-you Short, 31 Dec 2026",
+ "shared": [],
+ "clips": [
+  {
+   "id": "guess",
+   "who": "melody",
+   "text": "Guess what happened… <break time=\"0.4s\" /> in just one week!",
+   "speed": 0.9,
+   "show": "Guess what happened in just one week"
+  },
+  {
+   "id": "watched",
+   "who": "barnaby",
+   "text": "You watched us… <break time=\"0.4s\" /> nearly nineteen thousand times!",
+   "speed": 0.9,
+   "show": "You watched us nearly nineteen thousand times"
+  },
+  {
+   "id": "lot",
+   "who": "melody",
+   "text": "That's a LOT of Jingle Bells!",
+   "speed": 0.9
+  },
+  {
+   "id": "thankm",
+   "who": "melody",
+   "text": "Thank you!",
+   "speed": 0.9,
+   "prev": "That's a lot of Jingle Bells!"
+  },
+  {
+   "id": "thankb",
+   "who": "barnaby",
+   "text": "Thank you!",
+   "speed": 0.9,
+   "prev": "You watched us nearly nineteen thousand times!"
+  },
+  {
+   "id": "ode",
+   "who": "melody",
+   "text": "Can you play… <break time=\"0.35s\" /> Ode to Joy… yet?",
+   "speed": 0.82,
+   "show": "Can you play Ode to Joy yet"
+  },
+  {
+   "id": "two",
+   "who": "barnaby",
+   "text": "Now try it… <break time=\"0.35s\" /> with two hands!",
+   "speed": 0.82,
+   "show": "Now try it with two hands"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you… <break time=\"0.3s\" /> in the New Year!",
+   "speed": 0.82,
+   "show": "See you in the New Year"
+  }
+ ]
+}
