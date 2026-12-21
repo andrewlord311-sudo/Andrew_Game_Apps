@@ -1,0 +1,475 @@
+{
+ "title": "Playing the Scale",
+ "titleAt": "scale",
+ "nugget": 31,
+ "game": "Play the Scale",
+ "gameFile": "play_the_scale.html",
+ "todayLead": "Today we are going to learn about",
+ "beats": [],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "a1": 4.8,
+  "a2": 4.8,
+  "qwell": 1.2
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today <break time=\"0.3s\" /> we are going to learn about… <break time=\"0.4s\" /> playing the scale!",
+   "show": "Today we are going to learn about… playing the scale!",
+   "speed": 0.88
+  },
+  {
+   "id": "rem31",
+   "who": "melody",
+   "text": "Remember the C major scale? <break time=\"0.5s\" /> Eight notes, from C up to the next C.",
+   "show": "Remember the C major scale? Eight notes, from C up to the next C.",
+   "speed": 0.88
+  },
+  {
+   "id": "hand31",
+   "who": "barnaby",
+   "text": "Today we play it with our right hand. <break time=\"0.5s\" /> The thumb is finger one… <break time=\"0.4s\" /> then two… <break time=\"0.4s\" /> three… <break time=\"0.4s\" /> four… <break time=\"0.4s\" /> and the little finger is five.",
+   "show": "Today we play it with our right hand. The thumb is finger one… then two… three… four… and the little finger is five.",
+   "speed": 0.88
+  },
+  {
+   "id": "ivory31",
+   "who": "melody",
+   "text": "This is Ivory, the piano panda! <break time=\"0.5s\" /> She is here to help our fingers.",
+   "show": "This is Ivory, the piano panda! She is here to help our fingers.",
+   "speed": 0.88
+  },
+  {
+   "id": "f123",
+   "who": "melody",
+   "text": "Finger one plays C… <break time=\"0.5s\" /> finger two plays D… <break time=\"0.5s\" /> finger three plays E.",
+   "show": "Finger one plays C… finger two plays D… finger three plays E.",
+   "speed": 0.88
+  },
+  {
+   "id": "tuck1",
+   "who": "barnaby",
+   "text": "But we have only five fingers… <break time=\"0.5s\" /> and eight notes!",
+   "show": "But we have only five fingers… and eight notes!",
+   "speed": 0.88
+  },
+  {
+   "id": "tuck2",
+   "who": "melody",
+   "text": "So after E, <break time=\"0.4s\" /> the thumb tucks under… <break time=\"0.6s\" /> to play F.",
+   "show": "So after E, the thumb tucks under… to play F.",
+   "speed": 0.88
+  },
+  {
+   "id": "f12345",
+   "who": "barnaby",
+   "text": "Now fingers one… <break time=\"0.3s\" /> two… <break time=\"0.3s\" /> three… <break time=\"0.3s\" /> four… <break time=\"0.3s\" /> five… <break time=\"0.4s\" /> play F, G, A, B, C.",
+   "show": "Now fingers one… two… three… four… five… play F, G, A, B, C.",
+   "speed": 0.88
+  },
+  {
+   "id": "whole31",
+   "who": "melody",
+   "text": "Here is the whole scale, slowly… <break time=\"0.5s\" /> and it finishes on C… <break time=\"0.4s\" /> home!",
+   "show": "Here is the whole scale, slowly… and it finishes on C… home!",
+   "speed": 0.88
+  },
+  {
+   "id": "yourturn31",
+   "who": "barnaby",
+   "text": "Your turn! <break time=\"0.4s\" /> Can you name the fingers?",
+   "show": "Your turn! Can you name the fingers?",
+   "speed": 0.88
+  },
+  {
+   "id": "q1ask",
+   "who": "melody",
+   "text": "Which finger plays F?",
+   "speed": 0.85
+  },
+  {
+   "id": "a1",
+   "who": "barnaby",
+   "text": "The thumb! Finger one!",
+   "speed": 0.85,
+   "prev": "Which finger plays F?"
+  },
+  {
+   "id": "q2ask",
+   "who": "barnaby",
+   "text": "Which finger plays the top C?",
+   "speed": 0.85
+  },
+  {
+   "id": "a2",
+   "who": "melody",
+   "text": "Finger five! The little finger!",
+   "speed": 0.85,
+   "prev": "Which finger plays the top C?"
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "s2",
+   "who": "melody",
+   "text": "This is Season Two! <break time=\"0.4s\" /> Now we start to play. <break time=\"0.6s\" /> Next time, <break time=\"0.3s\" /> we come back down!",
+   "show": "This is Season Two! Now we start to play. Next time, we come back down!",
+   "speed": 0.88
+  },
+  {
+   "id": "game31",
+   "who": "barnaby",
+   "text": "Play the Scale <break time=\"0.3s\" /> and tap the keys with the right fingers!",
+   "show": "Play the Scale and tap the keys with the right fingers!",
+   "speed": 0.88
+  },
+  {
+   "id": "sub31",
+   "who": "melody",
+   "text": "Grown-ups, <break time=\"0.4s\" /> subscribe so you never miss a Nugget. <break time=\"0.5s\" /> New ones every Wednesday and Saturday.",
+   "show": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today31",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "v31rem",
+   "clips": [
+    "rem31"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 5.2
+  },
+  {
+   "id": "v31hand",
+   "clips": [
+    "hand31"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v31ivory",
+   "clips": [
+    "ivory31"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.5
+  },
+  {
+   "id": "v31a",
+   "clips": [
+    "f123"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v31tuck1",
+   "clips": [
+    "tuck1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v31tuck2",
+   "clips": [
+    "tuck2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.0
+  },
+  {
+   "id": "v31b",
+   "clips": [
+    "f12345"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.5
+  },
+  {
+   "id": "v31whole",
+   "clips": [
+    "whole31"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 6.0
+  },
+  {
+   "id": "v31turn",
+   "clips": [
+    "yourturn31"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.5
+  },
+  {
+   "id": "v31q1",
+   "clips": [
+    "q1ask",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.8
+  },
+  {
+   "id": "v31q2",
+   "clips": [
+    "q2ask",
+    "a2",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.4
+  },
+  {
+   "id": "v31s2",
+   "clips": [
+    "s2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.5
+  },
+  {
+   "id": "outro31",
+   "clips": [
+    "game1",
+    "game31"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.6
+  },
+  {
+   "id": "outro31b",
+   "clips": [
+    "sub31",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "d4",
+    "e4",
+    "f4",
+    "g4",
+    "a4",
+    "b4",
+    "c5"
+   ],
+   "step": 0.55,
+   "clip": "rem31",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "f123",
+   "word": "c",
+   "off": 0.05,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "f123",
+   "word": "d",
+   "off": 0.05,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "f123",
+   "word": "e",
+   "off": 0.05,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "tuck2",
+   "word": "f",
+   "off": 0.05,
+   "vol": 0.45,
+   "dur": 1.4
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "f4"
+   ],
+   "step": 1,
+   "clip": "f12345",
+   "word": "f",
+   "nth": 2,
+   "off": 0.05,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g4"
+   ],
+   "step": 1,
+   "clip": "f12345",
+   "word": "g",
+   "nth": 0,
+   "off": 0.05,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "a4"
+   ],
+   "step": 1,
+   "clip": "f12345",
+   "word": "a",
+   "nth": 0,
+   "off": 0.05,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "b4"
+   ],
+   "step": 1,
+   "clip": "f12345",
+   "word": "b",
+   "nth": 0,
+   "off": 0.05,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c5"
+   ],
+   "step": 1,
+   "clip": "f12345",
+   "word": "c",
+   "nth": 0,
+   "off": 0.05,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "d4",
+    "e4",
+    "f4",
+    "g4",
+    "a4",
+    "b4",
+    "c5"
+   ],
+   "step": 0.65,
+   "clip": "whole31",
+   "from": "end",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 1.2
+  },
+  {
+   "kind": "tick",
+   "clip": "a1",
+   "off": -0.2
+  },
+  {
+   "kind": "pop",
+   "clip": "a2",
+   "off": -0.2
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell",
+   "off": -0.1
+  }
+ ]
+}

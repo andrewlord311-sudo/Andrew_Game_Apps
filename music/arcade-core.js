@@ -219,6 +219,14 @@
                 comingSoon: false
             },
             {
+                title: "Play the Scale",
+                description: "Play the C major scale with the right fingers! Thumb is 1, and after E the thumb tucks under to play F. Ivory the panda helps.",
+                emoji: "🎹",
+                color: "#0d9488", // Teal
+                file: "play_the_scale.html",
+                comingSoon: false
+            },
+            {
                 title: "Beat Tapper",
                 description: "Feel the beat! Tap along with the drum, keep the beat going when it stops, and decide: steady or wobbly?",
                 emoji: "🥁",
