@@ -24,10 +24,12 @@
   }
  ],
  "gapOverride": {
-  "a1": 4.6,
-  "a2": 4.6,
+  "fin29": 3.9,
+  "stop2": 3.3,
+  "a1": 5.6,
+  "a2": 5.6,
   "q3ask": 0.2,
-  "a3": 5.4,
+  "a3": 5.2,
   "qwell": 1.2
  },
  "clips": [
@@ -41,123 +43,150 @@
   {
    "id": "rem29",
    "who": "melody",
-   "text": "Remember? <break time=\"0.5s\" /> Notes played together <break time=\"0.3s\" /> make a chord.",
-   "show": "Remember? Notes played together make a chord.",
+   "text": "Remember the C major scale?",
+   "speed": 0.78
+  },
+  {
+   "id": "fin29",
+   "who": "barnaby",
+   "text": "Ahh… <break time=\"0.4s\" /> it sounds finished. <break time=\"0.4s\" /> We are home.",
+   "show": "Ahh… it sounds finished. We are home.",
+   "speed": 0.88
+  },
+  {
+   "id": "stop1",
+   "who": "melody",
+   "text": "Listen again… <break time=\"0.4s\" /> but stop one note early.",
+   "show": "Listen again… but stop one note early.",
+   "speed": 0.88
+  },
+  {
+   "id": "stop2",
+   "who": "barnaby",
+   "text": "Oh! <break time=\"0.3s\" /> It sounds unfinished. <break time=\"0.5s\" /> Your ears want to go home!",
+   "show": "Oh! It sounds unfinished. Your ears want to go home!",
    "speed": 0.88
   },
   {
    "id": "home1",
-   "who": "barnaby",
-   "text": "Here is a chord. It is called C. <break time=\"0.5s\" /> It sounds like… <break time=\"0.6s\" /> home.",
-   "show": "Here is a chord. It is called C. It sounds like… home.",
-   "speed": 0.88
-  },
-  {
-   "id": "home2",
    "who": "melody",
-   "text": "Home sounds calm and settled. <break time=\"0.5s\" /> Like walking in through your own front door.",
-   "show": "Home sounds calm and settled. Like walking in through your own front door.",
+   "text": "Home is the note… <break time=\"0.4s\" /> that the music settles on.",
+   "show": "Home is the note… that the music settles on.",
    "speed": 0.88
   },
   {
-   "id": "away1",
+   "id": "key1",
    "who": "barnaby",
-   "text": "Here is another chord. It is called G. <break time=\"0.5s\" /> It sounds like… <break time=\"0.6s\" /> away.",
-   "show": "Here is another chord. It is called G. It sounds like… away.",
-   "speed": 0.88
-  },
-  {
-   "id": "away2",
-   "who": "melody",
-   "text": "Away sounds like going somewhere. <break time=\"0.5s\" /> It wants to keep moving!",
-   "show": "Away sounds like going somewhere. It wants to keep moving!",
-   "speed": 0.88
-  },
-  {
-   "id": "walk",
-   "who": "barnaby",
-   "text": "A tune is like a walk. <break time=\"0.6s\" /> It starts at home… <break time=\"0.5s\" /> goes away… <break time=\"0.5s\" /> and comes back home.",
-   "show": "A tune is like a walk. It starts at home… goes away… and comes back home.",
-   "speed": 0.88
-  },
-  {
-   "id": "feel1",
-   "who": "melody",
-   "text": "Listen to the away chord.",
-   "speed": 0.8
-  },
-  {
-   "id": "feel2",
-   "who": "barnaby",
-   "text": "Can you feel it? <break time=\"0.5s\" /> It wants to go home!",
-   "show": "Can you feel it? It wants to go home!",
-   "speed": 0.88
-  },
-  {
-   "id": "end1",
-   "who": "melody",
-   "text": "When a tune comes home… <break time=\"0.5s\" /> it feels finished.",
-   "show": "When a tune comes home… it feels finished.",
+   "text": "A home note, and the notes that belong with it… <break time=\"0.5s\" /> make a key. <break time=\"0.5s\" /> This one is the key of C.",
+   "show": "A home note, and the notes that belong with it… make a key. This one is the key of C.",
    "speed": 0.88
   },
   {
    "id": "fam1",
    "who": "melody",
-   "text": "C and G are part of a family of chords.",
+   "text": "The key of C has a family of chords.",
    "speed": 0.72
   },
   {
    "id": "fam2",
    "who": "barnaby",
-   "text": "Later… <break time=\"0.5s\" /> we will meet the rest of the family!",
-   "show": "Later… we will meet the rest of the family!",
+   "text": "C is home. <break time=\"0.4s\" /> Then F… <break time=\"0.4s\" /> G… <break time=\"0.4s\" /> and A minor.",
+   "show": "C is home. Then F… G… and A minor.",
+   "speed": 0.88
+  },
+  {
+   "id": "fam3",
+   "who": "melody",
+   "text": "Other keys have other families, <break time=\"0.4s\" /> with other homes. <break time=\"0.5s\" /> We will visit them later!",
+   "show": "Other keys have other families, with other homes. We will visit them later!",
+   "speed": 0.88
+  },
+  {
+   "id": "cad1",
+   "who": "barnaby",
+   "text": "Music has sentences too. <break time=\"0.5s\" /> A cadence is how a musical sentence ends.",
+   "show": "Music has sentences too. A cadence is how a musical sentence ends.",
+   "speed": 0.88
+  },
+  {
+   "id": "perfA",
+   "who": "melody",
+   "text": "This is a perfect cadence. <break time=\"0.5s\" /> It comes home… <break time=\"0.4s\" /> like a full stop.",
+   "show": "This is a perfect cadence. It comes home… like a full stop.",
+   "speed": 0.88
+  },
+  {
+   "id": "plagA",
+   "who": "barnaby",
+   "text": "This is a plagal cadence. <break time=\"0.5s\" /> It comes home too… <break time=\"0.4s\" /> but softly. <break time=\"0.5s\" /> Like saying… Amen.",
+   "show": "This is a plagal cadence. It comes home too… but softly. Like saying… Amen.",
+   "speed": 0.88
+  },
+  {
+   "id": "impA",
+   "who": "melody",
+   "text": "This is an imperfect cadence. <break time=\"0.5s\" /> It stays away… <break time=\"0.4s\" /> like a comma. <break time=\"0.5s\" /> There is more to say.",
+   "show": "This is an imperfect cadence. It stays away… like a comma. There is more to say.",
+   "speed": 0.88
+  },
+  {
+   "id": "intrA",
+   "who": "barnaby",
+   "text": "This is an interrupted cadence.",
+   "speed": 0.88
+  },
+  {
+   "id": "intrB",
+   "who": "melody",
+   "text": "A surprise! <break time=\"0.5s\" /> We expected home… <break time=\"0.4s\" /> but the music went somewhere else.",
+   "show": "A surprise! We expected home… but the music went somewhere else.",
    "speed": 0.88
   },
   {
    "id": "yourturn29",
    "who": "barnaby",
-   "text": "Your turn! <break time=\"0.4s\" /> Is it home… <break time=\"0.4s\" /> or away?",
-   "show": "Your turn! Is it home… or away?",
+   "text": "Your turn! <break time=\"0.4s\" /> Did the music come home… <break time=\"0.4s\" /> or stay away?",
+   "show": "Your turn! Did the music come home… or stay away?",
    "speed": 0.88
   },
   {
    "id": "q1ask",
    "who": "melody",
-   "text": "Listen. Is this chord home… <break time=\"0.4s\" /> or away?",
-   "speed": 0.8
+   "text": "Listen. Did it come home… <break time=\"0.4s\" /> or stay away?",
+   "speed": 0.72
   },
   {
    "id": "a1",
    "who": "barnaby",
    "text": "Home!",
    "speed": 0.85,
-   "prev": "Listen. Is this chord home… or away?"
+   "prev": "Listen. Did it come home… or stay away?"
   },
   {
    "id": "q2ask",
    "who": "barnaby",
-   "text": "Listen. Is this chord home… <break time=\"0.4s\" /> or away?",
-   "speed": 0.8
+   "text": "Listen. Did it come home… <break time=\"0.4s\" /> or stay away?",
+   "speed": 0.72
   },
   {
    "id": "a2",
    "who": "melody",
    "text": "Away!",
    "speed": 0.85,
-   "prev": "Listen. Is this chord home… or away?"
+   "prev": "Listen. Did it come home… or stay away?"
   },
   {
    "id": "q3ask",
    "who": "melody",
-   "text": "Listen to the tune. Does it end at home… <break time=\"0.4s\" /> or away?",
-   "speed": 0.78
+   "text": "Listen. Did it come home… <break time=\"0.4s\" /> or stay away?",
+   "speed": 0.72
   },
   {
    "id": "a3",
    "who": "barnaby",
    "text": "Home!",
    "speed": 0.85,
-   "prev": "Listen to the tune. Does it end at home… or away?"
+   "prev": "Listen. Did it come home… or stay away?"
   },
   {
    "id": "qwell",
@@ -200,13 +229,24 @@
    "tail": 2.0
   },
   {
-   "id": "v29rem",
+   "id": "v29scale",
    "clips": [
-    "rem29"
+    "rem29",
+    "fin29"
    ],
    "lead": 0.5,
    "gap": 0.0,
-   "tail": 3.2
+   "tail": 3.4
+  },
+  {
+   "id": "v29stop",
+   "clips": [
+    "stop1",
+    "stop2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.6
   },
   {
    "id": "v29home",
@@ -215,62 +255,16 @@
    ],
    "lead": 0.5,
    "gap": 0.0,
-   "tail": 2.6
+   "tail": 3.0
   },
   {
-   "id": "v29home2",
+   "id": "v29key",
    "clips": [
-    "home2"
+    "key1"
    ],
    "lead": 0.5,
    "gap": 0.0,
-   "tail": 3.2
-  },
-  {
-   "id": "v29away",
-   "clips": [
-    "away1"
-   ],
-   "lead": 0.5,
-   "gap": 0.0,
-   "tail": 2.6
-  },
-  {
-   "id": "v29away2",
-   "clips": [
-    "away2"
-   ],
-   "lead": 0.5,
-   "gap": 0.0,
-   "tail": 3.2
-  },
-  {
-   "id": "v29walk",
-   "clips": [
-    "walk"
-   ],
-   "lead": 0.5,
-   "gap": 0.0,
-   "tail": 4.6
-  },
-  {
-   "id": "v29feel",
-   "clips": [
-    "feel1",
-    "feel2"
-   ],
-   "lead": 0.5,
-   "gap": 2.6,
-   "tail": 3.4
-  },
-  {
-   "id": "v29end",
-   "clips": [
-    "end1"
-   ],
-   "lead": 0.5,
-   "gap": 0.0,
-   "tail": 3.8
+   "tail": 4.2
   },
   {
    "id": "v29fam",
@@ -279,8 +273,71 @@
     "fam2"
    ],
    "lead": 0.5,
-   "gap": 0.8,
+   "gap": 0.7,
+   "tail": 5.2
+  },
+  {
+   "id": "v29fam2",
+   "clips": [
+    "fam3"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.0
+  },
+  {
+   "id": "v29cad",
+   "clips": [
+    "cad1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
    "tail": 3.6
+  },
+  {
+   "id": "v29perf",
+   "clips": [
+    "perfA"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 6.8
+  },
+  {
+   "id": "v29plag",
+   "clips": [
+    "plagA"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 6.0
+  },
+  {
+   "id": "v29imp",
+   "clips": [
+    "impA"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 6.0
+  },
+  {
+   "id": "v29intr",
+   "clips": [
+    "intrA"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 6.4
+  },
+  {
+   "id": "v29intr2",
+   "clips": [
+    "intrB"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.4
   },
   {
    "id": "v29turn",
@@ -348,42 +405,37 @@
    "kind": "run",
    "notes": [
     "c4",
+    "d4",
     "e4",
-    "g4"
+    "f4",
+    "g4",
+    "a4",
+    "b4",
+    "c5"
    ],
-   "step": 0,
+   "step": 0.35,
    "clip": "rem29",
-   "off": 0.4,
+   "off": 0.3,
    "vol": 0.45,
-   "dur": 1.8,
+   "dur": 0.9,
    "from": "end"
   },
   {
    "kind": "run",
    "notes": [
     "c4",
-    "e4",
-    "g4"
-   ],
-   "step": 0,
-   "clip": "home1",
-   "off": 0.3,
-   "vol": 0.45,
-   "dur": 2.4,
-   "from": "end"
-  },
-  {
-   "kind": "run",
-   "notes": [
-    "b3",
     "d4",
-    "g4"
+    "e4",
+    "f4",
+    "g4",
+    "a4",
+    "b4"
    ],
-   "step": 0,
-   "clip": "away1",
+   "step": 0.35,
+   "clip": "stop1",
    "off": 0.3,
    "vol": 0.45,
-   "dur": 2.4,
+   "dur": 0.9,
    "from": "end"
   },
   {
@@ -391,12 +443,28 @@
    "notes": [
     "c4",
     "e4",
-    "g4"
+    "g4",
+    "c3"
    ],
    "step": 0,
-   "clip": "walk",
-   "off": 0.5,
-   "vol": 0.45,
+   "clip": "fam2",
+   "off": 0.4,
+   "vol": 0.36,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "f4",
+    "a4",
+    "f3"
+   ],
+   "step": 0,
+   "clip": "fam2",
+   "off": 1.4,
+   "vol": 0.36,
    "dur": 1.0,
    "from": "end"
   },
@@ -405,12 +473,13 @@
    "notes": [
     "b3",
     "d4",
-    "g4"
+    "g4",
+    "g3"
    ],
    "step": 0,
-   "clip": "walk",
-   "off": 1.7,
-   "vol": 0.45,
+   "clip": "fam2",
+   "off": 2.4,
+   "vol": 0.36,
    "dur": 1.0,
    "from": "end"
   },
@@ -419,13 +488,44 @@
    "notes": [
     "c4",
     "e4",
-    "g4"
+    "a4",
+    "a3"
    ],
    "step": 0,
-   "clip": "walk",
-   "off": 2.9,
-   "vol": 0.45,
-   "dur": 1.8,
+   "clip": "fam2",
+   "off": 3.4,
+   "vol": 0.36,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4",
+    "c3"
+   ],
+   "step": 0,
+   "clip": "perfA",
+   "off": 0.4,
+   "vol": 0.36,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "f4",
+    "a4",
+    "f3"
+   ],
+   "step": 0,
+   "clip": "perfA",
+   "off": 1.4,
+   "vol": 0.36,
+   "dur": 1.0,
    "from": "end"
   },
   {
@@ -433,13 +533,14 @@
    "notes": [
     "b3",
     "d4",
-    "g4"
+    "g4",
+    "g3"
    ],
    "step": 0,
-   "clip": "feel1",
-   "off": 0.3,
-   "vol": 0.45,
-   "dur": 2.2,
+   "clip": "perfA",
+   "off": 2.4,
+   "vol": 0.36,
+   "dur": 1.0,
    "from": "end"
   },
   {
@@ -447,13 +548,15 @@
    "notes": [
     "c4",
     "e4",
-    "g4"
+    "g4",
+    "c5",
+    "c3"
    ],
    "step": 0,
-   "clip": "feel2",
-   "off": 0.5,
-   "vol": 0.45,
-   "dur": 2.6,
+   "clip": "perfA",
+   "off": 3.4,
+   "vol": 0.36,
+   "dur": 2.4,
    "from": "end"
   },
   {
@@ -461,13 +564,29 @@
    "notes": [
     "c4",
     "e4",
-    "g4"
+    "g4",
+    "c3"
    ],
    "step": 0,
-   "clip": "end1",
+   "clip": "plagA",
    "off": 0.4,
-   "vol": 0.45,
-   "dur": 2.6,
+   "vol": 0.36,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "f4",
+    "a4",
+    "f3"
+   ],
+   "step": 0,
+   "clip": "plagA",
+   "off": 1.4,
+   "vol": 0.36,
+   "dur": 1.0,
    "from": "end"
   },
   {
@@ -475,13 +594,150 @@
    "notes": [
     "c4",
     "e4",
-    "g4"
+    "g4",
+    "c5",
+    "c3"
+   ],
+   "step": 0,
+   "clip": "plagA",
+   "off": 2.4,
+   "vol": 0.36,
+   "dur": 2.4,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4",
+    "c3"
+   ],
+   "step": 0,
+   "clip": "impA",
+   "off": 0.4,
+   "vol": 0.36,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "f4",
+    "a4",
+    "f3"
+   ],
+   "step": 0,
+   "clip": "impA",
+   "off": 1.4,
+   "vol": 0.36,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "b3",
+    "d4",
+    "g4",
+    "g3"
+   ],
+   "step": 0,
+   "clip": "impA",
+   "off": 2.4,
+   "vol": 0.36,
+   "dur": 2.4,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4",
+    "c3"
+   ],
+   "step": 0,
+   "clip": "intrA",
+   "off": 0.4,
+   "vol": 0.36,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "f4",
+    "a4",
+    "f3"
+   ],
+   "step": 0,
+   "clip": "intrA",
+   "off": 1.4,
+   "vol": 0.36,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "b3",
+    "d4",
+    "g4",
+    "g3"
+   ],
+   "step": 0,
+   "clip": "intrA",
+   "off": 2.4,
+   "vol": 0.36,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "a4",
+    "a3"
+   ],
+   "step": 0,
+   "clip": "intrA",
+   "off": 3.4,
+   "vol": 0.36,
+   "dur": 2.4,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4",
+    "c3"
    ],
    "step": 0,
    "clip": "q1ask",
-   "off": 0.3,
-   "vol": 0.45,
-   "dur": 2.0,
+   "off": 0.4,
+   "vol": 0.36,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "f4",
+    "a4",
+    "f3"
+   ],
+   "step": 0,
+   "clip": "q1ask",
+   "off": 1.4,
+   "vol": 0.36,
+   "dur": 1.0,
    "from": "end"
   },
   {
@@ -489,13 +745,14 @@
    "notes": [
     "b3",
     "d4",
-    "g4"
+    "g4",
+    "g3"
    ],
    "step": 0,
-   "clip": "q2ask",
-   "off": 0.3,
-   "vol": 0.45,
-   "dur": 2.0,
+   "clip": "q1ask",
+   "off": 2.4,
+   "vol": 0.36,
+   "dur": 1.0,
    "from": "end"
   },
   {
@@ -503,26 +760,104 @@
    "notes": [
     "c4",
     "e4",
-    "g4"
+    "g4",
+    "c5",
+    "c3"
+   ],
+   "step": 0,
+   "clip": "q1ask",
+   "off": 3.4,
+   "vol": 0.36,
+   "dur": 2.4,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4",
+    "c3"
+   ],
+   "step": 0,
+   "clip": "q2ask",
+   "off": 0.4,
+   "vol": 0.36,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "f4",
+    "a4",
+    "f3"
+   ],
+   "step": 0,
+   "clip": "q2ask",
+   "off": 1.4,
+   "vol": 0.36,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "b3",
+    "d4",
+    "g4",
+    "g3"
+   ],
+   "step": 0,
+   "clip": "q2ask",
+   "off": 2.4,
+   "vol": 0.36,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "a4",
+    "a3"
+   ],
+   "step": 0,
+   "clip": "q2ask",
+   "off": 3.4,
+   "vol": 0.36,
+   "dur": 2.4,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4",
+    "c3"
    ],
    "step": 0,
    "clip": "q3ask",
    "off": 0.4,
-   "vol": 0.45,
+   "vol": 0.36,
    "dur": 1.0,
    "from": "end"
   },
   {
    "kind": "run",
    "notes": [
-    "b3",
-    "d4",
-    "g4"
+    "c4",
+    "f4",
+    "a4",
+    "f3"
    ],
    "step": 0,
    "clip": "q3ask",
-   "off": 1.6,
-   "vol": 0.45,
+   "off": 1.4,
+   "vol": 0.36,
    "dur": 1.0,
    "from": "end"
   },
@@ -531,13 +866,15 @@
    "notes": [
     "c4",
     "e4",
-    "g4"
+    "g4",
+    "c5",
+    "c3"
    ],
    "step": 0,
    "clip": "q3ask",
-   "off": 2.8,
-   "vol": 0.45,
-   "dur": 1.8,
+   "off": 2.4,
+   "vol": 0.36,
+   "dur": 2.4,
    "from": "end"
   },
   {
@@ -546,12 +883,12 @@
    "off": -0.2
   },
   {
-   "kind": "tick",
+   "kind": "pop",
    "clip": "a2",
    "off": -0.2
   },
   {
-   "kind": "pop",
+   "kind": "tick",
    "clip": "a3",
    "off": -0.2
   },

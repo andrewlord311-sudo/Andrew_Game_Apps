@@ -2359,43 +2359,51 @@ S.v26q3=Object.assign(v13q({bar:{n:3,notes:[{k:'cro',b:0},{k:'cro',b:1},{k:'cro'
 S.outro26=Object.assign({},S.outro,{cut:true,ui:{ribbon:0,hosts:'bye',bubble:false}});
 S.outro26b=Object.assign({},S.outro12b,{cut:true});
 
-// ======================================================================== VIDEO 29: home and away (C chord = home, G chord = away; a family of chords)
-const H29='#16a34a',A29='#f97316',CK29=[7,9,11],GK29=[6,8,11];   // G chord shown as B D G, in the same hand position as C
-function k29(seq,t){const k={};seq.forEach(([id,off,ks,dur,col])=>{const a=T15(id,off);if(t>=a&&t<a+dur)ks.forEach(i=>{k[i]=[col,1]})});return k}
+// ======================================================================== VIDEO 29: home and away, the key of C through four cadences (perfect, plagal, imperfect, interrupted)
+const H29='#16a34a',A29='#f97316';
+const CD29={C:{k:[7,9,11],col:H29},F:{k:[7,10,12],col:'#0ea5e9'},G:{k:[6,8,11],col:A29},Am:{k:[7,9,12],col:'#a855f7'},CE:{k:[7,9,11,14],col:H29}};   // white-key indices on the keyboard (7 = middle C)
+const PH29={perf:[['C',0,1.0],['F',1.0,1.0],['G',2.0,1.0],['CE',3.0,2.4]],plag:[['C',0,1.0],['F',1.0,1.0],['CE',2.0,2.4]],imp:[['C',0,1.0],['F',1.0,1.0],['G',2.0,2.4]],intr:[['C',0,1.0],['F',1.0,1.0],['G',2.0,1.0],['Am',3.0,2.4]]};   // mirrors make_video29.py
+function ph29(id,off,kind,t){const a=T15(id,off),arr=PH29[kind];let cur=null;arr.forEach(([nm,at,hold])=>{if(t>=a+at&&t<a+at+hold)cur=nm});
+  return {cur,started:arr.filter(([nm,at])=>t>=a+at).map(([nm])=>nm==='CE'?'C':nm),n:arr.length,fin:a+arr[arr.length-1][1]}}
+function kph29(id,off,kind,t){const p=ph29(id,off,kind,t),k={};if(p.cur)CD29[p.cur].k.forEach(i=>{k[i]=[CD29[p.cur].col,1]});return k}
 function badge29(self,r){const e=document.createElement('div');e.className='abs';e.style.cssText='left:490px;top:615px;width:300px;text-align:center;font-size:74px;line-height:80px;opacity:0;pointer-events:none';r.appendChild(e);self.bd=e}
 function bshow29(self,t,t0,ico){self.bd.textContent=ico;const q=prog(t,t0,0.4);self.bd.style.opacity=String(clamp(q*2));self.bd.style.scale=String(lerp(0.6,1,easeBack(q)))}
+function bhide29(self){self.c1.style.opacity='0';self.bd.style.opacity='0'}
 function v29s(f){return v15s(Object.assign({},f,{build(r){badge29(this,r);if(f.build)f.build.call(this,r)}}))}
-S.v29rem=v29s({build(r){this.rb=chip(r,'⟲ Remember?','var(--melody-deep)',200,150);this.rb.style.fontSize='26px'},
-  keys(t){return k29([['rem29',0.4,CK29,1.8,'#7c3aed']],t)},
-  update(t,L){pop(this.rb,t,L+0.4,0.4);const ta=wt('rem29','together')-0.1;if(t>=ta)showChip13(this.c1,'NOTES TOGETHER = A CHORD','#7c3aed',t,ta);else this.c1.style.opacity='0'}});
-const homeF29={update(t,L){const ta=wt('home1','home')-0.1;if(t>=ta){showChip13(this.c1,'THE C CHORD = HOME',H29,t,ta);bshow29(this,t,ta,'🏠')}else{this.c1.style.opacity='0';this.bd.style.opacity='0'}}};
-S.v29home=v29s(Object.assign({keys(t){return k29([['home1',0.3,CK29,2.4,H29]],t)}},homeF29));S.v29home2=v29s(homeF29);
-const awayF29={update(t,L){const ta=wt('away1','away')-0.1;if(t>=ta){showChip13(this.c1,'THE G CHORD = AWAY',A29,t,ta);bshow29(this,t,ta,'🧭')}else{this.c1.style.opacity='0';this.bd.style.opacity='0'}}};
-S.v29away=v29s(Object.assign({keys(t){return k29([['away1',0.3,GK29,2.4,A29]],t)}},awayF29));S.v29away2=v29s(awayF29);
-S.v29walk=v29s({keys(t){return k29([['walk',0.5,CK29,1.0,H29],['walk',1.7,GK29,1.0,A29],['walk',2.9,CK29,1.8,H29]],t)},
-  update(t,L){const e=CL.walk.end;let txt='A TUNE IS LIKE A WALK',col='#7c3aed',ico='🚶';
-    if(t>=e+0.5){txt='START AT HOME';col=H29;ico='🏠'}if(t>=e+1.7){txt='GO AWAY';col=A29;ico='🧭'}if(t>=e+2.9){txt='COME BACK HOME';col=H29;ico='🏠'}
-    showChip13(this.c1,txt,col,t,L+0.4);bshow29(this,t,L+0.4,ico)}});
-S.v29feel=v29s({keys(t){return k29([['feel1',0.3,GK29,2.2,A29],['feel2',0.5,CK29,2.6,H29]],t)},
-  update(t,L){const ta=CL.feel1.end+0.3;if(t<ta){showChip13(this.c1,'LISTEN TO AWAY','#f97316',t,L+0.4);bshow29(this,t,L+0.4,'🧭')}
-    else if(t<CL.feel2.end+0.5){showChip13(this.c1,'AWAY WANTS TO GO HOME',A29,t,ta);bshow29(this,t,ta,'🧭')}
-    else{showChip13(this.c1,'HOME: PHEW!',H29,t,CL.feel2.end+0.5);bshow29(this,t,CL.feel2.end+0.5,'🏠')}}});
-S.v29end=v29s({keys(t){return k29([['end1',0.4,CK29,2.6,H29]],t)},
-  update(t,L){const ta=wt('end1','home')-0.1;showChip13(this.c1,'COMING HOME = FINISHED',H29,t,ta);bshow29(this,t,ta,'🏠')}});
-S.v29fam={ui:V6UI,cut:true,build(r){
-  this.cards=[['C','🏠',H29,'HOME'],['G','🧭',A29,'AWAY'],['?','❓','#7c3aed',''],['?','❓','#db2777','']].map(([nm,ico,col,lab],i)=>{
-    const d=document.createElement('div');d.className='abs';d.style.cssText=`left:${190+i*230}px;top:300px;width:200px;height:230px;border-radius:30px;background:#fff;border:8px solid ${col};box-shadow:0 8px 0 rgba(0,0,0,.18);text-align:center;opacity:0;${i>1?'border-style:dashed;':''}`;
-    d.innerHTML=`<div style="font-size:70px;line-height:100px;margin-top:14px">${ico}</div><div style="font-family:'Fredoka One',Fredoka,sans-serif;font-size:62px;line-height:64px;color:${col}">${nm}</div><div style="font-size:24px;font-weight:800;color:${col}">${lab}</div>`;r.appendChild(d);return d});
-  this.c1=chip13(r,200,40)},
- update(t,L){this.cards.forEach((d,i)=>{const t0=i<2?L+0.5+i*0.5:CL.fam2.start+0.4+(i-2)*0.5;const q=prog(t,t0,0.45);d.style.opacity=String(clamp(q*2));d.style.scale=String(lerp(0.6,1,easeBack(q)))});
-  const ta=wt('fam1','family')-0.1;showChip13(this.c1,t<CL.fam2.start?'A FAMILY OF CHORDS':'MORE OF THE FAMILY LATER','#7c3aed',t,t<CL.fam2.start?ta:CL.fam2.start+0.2)}};
+function scl29(id,off,n,t,homeLast){const k={},a=T15(id,off);for(let i=0;i<n;i++){if(t>=a+i*0.35&&t<a+i*0.35+0.5)k[7+i]=[(i===n-1&&homeLast)||i===0?H29:'#f59e0b',1]}return k}
+S.v29scale=v29s({keys(t){const k=scl29('rem29',0.3,8,t,true);if(t>=CL.fin29.start){k[7]=[H29,1];k[14]=[H29,1]}return k},
+  update(t,L){if(t<CL.fin29.start)showChip13(this.c1,'THE C MAJOR SCALE','#7c3aed',t,L+0.4);else{showChip13(this.c1,'FINISHED = HOME',H29,t,CL.fin29.start+0.2);bshow29(this,t,CL.fin29.start+0.2,'🏠')}}});
+S.v29stop=v29s({keys(t){const k=scl29('stop1',0.3,7,t,false);if(t>=T15('stop1',0.3)+7*0.35)k[13]=['#f59e0b',1];if(t>=CL.stop2.start)k[13]=['#f59e0b',1];return k},
+  update(t,L){if(t<CL.stop2.start)showChip13(this.c1,'STOP ONE NOTE EARLY','#f97316',t,L+0.4);else{showChip13(this.c1,'UNFINISHED: GO HOME!',A29,t,CL.stop2.start+0.2);bshow29(this,t,CL.stop2.start+0.2,'🤔')}}});
+S.v29home=v29s({keys(t){const k={};if(t>=CL.home1.start+1.2){k[7]=[H29,1];k[14]=[H29,1]}return k},
+  update(t,L){const ta=CL.home1.start+1.2;if(t>=ta){showChip13(this.c1,'THE HOME NOTE: C',H29,t,ta);bshow29(this,t,ta,'🏠')}else bhide29(this)}});
+S.v29key=v29s({keys(t){const k={};if(t>=CL.key1.start+0.5)for(let i=7;i<=14;i++)k[i]=[i===7||i===14?H29:'#86efac',1];return k},
+  update(t,L){const t1=CL.key1.start+0.6,t2=CL.key1.end-1.4;if(t>=t2){showChip13(this.c1,'THE KEY OF C',H29,t,t2);bshow29(this,t,t2,'🏠')}else if(t>=t1)showChip13(this.c1,'HOME + ITS NOTES = A KEY','#7c3aed',t,t1);else bhide29(this)}});
+function cards29(self,r){self.cards=[['C',H29,'HOME'],['F','#0ea5e9',''],['G',A29,''],['Am','#a855f7','']].map(([nm,col,lab],i)=>{
+    const d=document.createElement('div');d.className='abs';d.style.cssText=`left:${160+i*250}px;top:300px;width:215px;height:200px;border-radius:30px;background:#fff;border:8px solid ${col};box-shadow:0 8px 0 rgba(0,0,0,.18);text-align:center;opacity:0`;
+    d.innerHTML=`<div style="font-family:'Fredoka One',Fredoka,sans-serif;font-size:84px;line-height:130px;color:${col}">${nm}</div><div style="font-size:26px;font-weight:800;color:${col}">${lab||'&nbsp;'}</div>`;r.appendChild(d);return d});self.c1=chip13(r,200,40)}
+S.v29fam={ui:V6UI,cut:true,build(r){cards29(this,r)},
+  update(t,L){this.cards.forEach((d,i)=>{const t0=T15('fam2',0.4+i*1.0)-0.05;const q=prog(t,t0,0.45),pl=t>=t0&&t<t0+1.0;d.style.opacity=String(clamp(q*2));d.style.scale=String(pl?1.1:lerp(0.6,1,easeBack(q)))});
+    showChip13(this.c1,'THE KEY OF C: A FAMILY OF CHORDS','#7c3aed',t,L+0.5)}};
+S.v29fam2={ui:V6UI,cut:true,build(r){cards29(this,r)},
+  update(t,L){this.cards.forEach(d=>{d.style.opacity='1';d.style.scale='1'});showChip13(this.c1,'OTHER KEYS, OTHER HOMES','#db2777',t,wt('fam3','other')-0.1)}};
+S.v29cad=v29s({update(t,L){const ta=wt('cad1','cadence')-0.1;if(t>=ta){showChip13(this.c1,'CADENCE = HOW A PHRASE ENDS','#7c3aed',t,ta);bshow29(this,t,ta,'📝')}else bhide29(this)}});
+function mk29(id,off,kind,label,verdict,vcol,ico){return v29s({keys(t){return kph29(id,off,kind,t)},
+  update(t,L){const p=ph29(id,off,kind,t);
+    if(t>=p.fin){showChip13(this.c1,verdict,vcol,t,p.fin);bshow29(this,t,p.fin,ico)}
+    else if(p.started.length>0)showChip13(this.c1,p.started.join(' → '),'#475569',t,T15(id,off));
+    else showChip13(this.c1,label,'#7c3aed',t,wt(id,'cadence')-0.1)}})}
+S.v29perf=mk29('perfA',0.4,'perf','PERFECT CADENCE','FULL STOP: CAME HOME',H29,'🏠');
+S.v29plag=mk29('plagA',0.4,'plag','PLAGAL CADENCE','AMEN: HOME, SOFTLY',H29,'🙏');
+S.v29imp=mk29('impA',0.4,'imp','IMPERFECT CADENCE','COMMA: STAYED AWAY',A29,'🧭');
+S.v29intr=mk29('intrA',0.4,'intr','INTERRUPTED CADENCE','SURPRISE! NOT HOME','#a855f7','😲');
+S.v29intr2=v29s({keys(t){return {}},update(t,L){showChip13(this.c1,'SURPRISE! NOT HOME','#a855f7',t,L+0.2);bshow29(this,t,L+0.2,'😲')}});
 S.v29turn=v29s({update(t,L){showChip13(this.c1,'HOME OR AWAY?','#7c3aed',t,L+0.5);bshow29(this,t,L+0.5,'🏠🧭')}});
-S.v29q1=v29s({keys(t){return k29([['q1ask',0.3,CK29,2.0,H29]],t)},
-  update(t,L){const ta=wt('a1','home')-0.15;if(t>=ta){showChip13(this.c1,'HOME',H29,t,ta);bshow29(this,t,ta,'🏠')}else{this.c1.style.opacity='0';this.bd.style.opacity='0'}}});
-S.v29q2=v29s({keys(t){return k29([['q2ask',0.3,GK29,2.0,A29]],t)},
-  update(t,L){const ta=wt('a2','away')-0.15;if(t>=ta){showChip13(this.c1,'AWAY',A29,t,ta);bshow29(this,t,ta,'🧭')}else{this.c1.style.opacity='0';this.bd.style.opacity='0'}}});
-S.v29q3=v29s({keys(t){return k29([['q3ask',0.4,CK29,1.0,H29],['q3ask',1.6,GK29,1.0,A29],['q3ask',2.8,CK29,1.8,H29]],t)},
-  update(t,L){const ta=wt('a3','home')-0.15;if(t>=ta){showChip13(this.c1,'THE TUNE ENDS AT HOME',H29,t,ta);bshow29(this,t,ta,'🏠')}else{this.c1.style.opacity='0';this.bd.style.opacity='0'}}});
+function mq29(id,off,kind,aid,word,txt,col,ico){return v29s({keys(t){return kph29(id,off,kind,t)},
+  update(t,L){const ta=wt(aid,word)-0.15;if(t>=ta){showChip13(this.c1,txt,col,t,ta);bshow29(this,t,ta,ico)}else bhide29(this)}})}
+S.v29q1=mq29('q1ask',0.4,'perf','a1','home','CAME HOME',H29,'🏠');
+S.v29q2=mq29('q2ask',0.4,'intr','a2','away','STAYED AWAY',A29,'🧭');
+S.v29q3=mq29('q3ask',0.4,'plag','a3','home','CAME HOME',H29,'🏠');
 S.outro29=Object.assign({},S.outro,{cut:true,ui:{ribbon:0,hosts:'bye',bubble:false}});
 S.outro29b=Object.assign({},S.outro12b,{cut:true});
 
