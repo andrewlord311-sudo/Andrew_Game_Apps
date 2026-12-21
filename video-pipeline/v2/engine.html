@@ -2359,6 +2359,58 @@ S.v26q3=Object.assign(v13q({bar:{n:3,notes:[{k:'cro',b:0},{k:'cro',b:1},{k:'cro'
 S.outro26=Object.assign({},S.outro,{cut:true,ui:{ribbon:0,hosts:'bye',bubble:false}});
 S.outro26b=Object.assign({},S.outro12b,{cut:true});
 
+// ======================================================================== VIDEO 30: ledger lines (treble clef), and the end of Season 1
+const LC30='#ea580c';
+// one stave; each note's head/stem and each note's ledger line(s) are shown separately, so a ledger line can grow before its note arrives
+function stv30(self,r,notes,o={}){
+  self.st=makeStave(r,{clef:'treble',notes,scale:o.scale||3.0,w:o.w||400,h:170,cx:640,cy:o.cy||330});
+  self.st.barlines.forEach(b=>b.style.opacity=1);
+  self.parts=self.st.heads.map(h=>{const hd=[...h.sn.querySelectorAll('.vf-notehead,.vf-stem')];h.ledger.forEach(l=>{l.style.strokeWidth='3.6'});h.sn.style.opacity=1;
+    if(h.ledger.length){h.color(LC30)}return hd});
+  self.nm=notes.map((n,i)=>{const h=self.st.heads[i];const c=chip(r,(o.names&&o.names[i])||n[0].toUpperCase(),h.ledger.length?LC30:'#475569',h.x,o.ny||525);c.style.opacity=0;c.style.fontSize='40px';c.style.padding='6px 24px';c.style.left=(h.x-c.offsetWidth/2)+'px';return c});
+  self.c1=chip13(r,600,38)}
+// state(t,L,c) -> {at:[reveal time per note, or null], stat:[indexes shown from the start], led:[ledger time per note (default = at)], nm:[name time per note], cap:[text,colour,t0]}
+function sc30(notes,f={}){return {ui:V6UI,cut:true,build(r){stv30(this,r,notes,f);if(f.build)f.build.call(this,r)},
+ update(t,L,c){const o=f.state?f.state.call(this,t,L,c):{at:[]};const stat=o.stat||[];
+  this.st.heads.forEach((h,i)=>{const at=stat.includes(i)?-1:(o.at[i]==null?1e9:o.at[i]);const q=prog(t,at,0.4);
+   this.parts[i].forEach(e=>{e.style.opacity=String(clamp(q*2.5));e.style.transformBox='fill-box';e.style.transformOrigin='50% 50%';e.style.transform=`translateY(${(1-easeBack(q))*-40}px)`});
+   const tl=stat.includes(i)&&!(o.led&&o.led[i]!=null)?-9:(o.led&&o.led[i]!=null?o.led[i]:at);const g=easeOut(prog(t,tl,0.4));
+   h.ledger.forEach(l=>{l.style.transformBox='fill-box';l.style.transformOrigin='50% 50%';l.style.transform=`scaleX(${g})`;l.style.opacity=g>0?1:0;l.style.strokeWidth=String(3.6+(t>=tl&&t<tl+2.4?1.6*Math.abs(Math.sin((t-tl)*5)):0))});
+   const tn=stat.includes(i)&&!(o.nm&&o.nm[i]!=null)?-9:(o.nm&&o.nm[i]!=null?o.nm[i]:at+0.1);pop(this.nm[i],t,tn,0.4)});
+  if(o.cap)c.caption(o.cap[0],o.cap[1],o.cap[2]);if(f.after)f.after.call(this,t,L,c,o)}}}
+const E30=(id,o=-0.5)=>CL[id].end+o;
+S.v30rem=sc30([],{build(r){const s=this.st;this.sp=[0,1,2,3].map(i=>band(r,s.x0+150,s.x1-20,s.lineY[i]+3,s.lineY[i+1]-3,'rgba(236,72,153,.28)'))},
+ state(t,L,c){const a=wt('rem30','five')-0.1,b=wt('rem30','four')-0.1;
+  this.st.lines.forEach((l,i)=>{const on=t>=a&&t<b&&t>=a+i*0.35;lineWidth(l,on?2.8+0.8*Math.sin((t-a-i*0.35)*6):(t>=b?1:1))});
+  this.sp.forEach((d,i)=>{d.style.opacity=String(t>=b?clamp((t-b-i*0.3)*3)*(0.6+0.3*Math.sin((t-b)*5)):0)});
+  return {at:[],cap:t>=b?['4 SPACES','var(--pink)',b]:(t>=a?['5 LINES','var(--melody-deep)',a]:null)}}});
+S.v30top=sc30(['f/5','g/5'],{state(t,L,c){const F=E30('topF'),G=E30('topG');return {at:[F,G],cap:t>=G?['SPACE ABOVE = G','var(--pink)',G]:(t>=F?['TOP LINE = F','var(--melody-deep)',F]:null)}}});
+S.v30high=sc30(['f/5','g/5','a/5'],{state(t,L,c){const a=E30('high30',-0.2);return {at:[],stat:[0,1],led:[null,null,1e9],nm:[null,null,1e9],at:[null,null,a],cap:t>=a?['TOO HIGH!','#dc2626',a]:null}}});
+S.v30led=sc30(['f/5','g/5','a/5'],{state(t,L,c){const tl=wt('led2','tiny')-0.1,tc=wt('led3','ledger')-0.3,A=E30('ledA');return {stat:[0,1,2],led:[null,null,tl],nm:[null,null,A],at:[],cap:t>=tc?['LEDGER LINE',LC30,tc]:(t>=tl?['A TINY EXTRA LINE',LC30,tl]:null)}}});
+S.v30low=sc30(['e/4','d/4','c/4'],{state(t,L,c){const E=E30('lowE'),D=E30('lowD'),C=E30('lowC'),tl=wt('lowC','ledger')-0.1;return {at:[E,D,C],led:[null,null,tl],cap:t>=C?['MIDDLE C',LC30,C]:(t>=D?['SPACE BELOW = D','var(--pink)',D]:(t>=E?['BOTTOM LINE = E','var(--melody-deep)',E]:null))}}});
+S.v30low2=sc30(['e/4','d/4','c/4'],{state(t,L,c){const C=E30('lowC'),tl=wt('lowC','ledger')-0.1;return {stat:[0,1],at:[null,null,C],led:[null,null,tl],cap:t>=C?['MIDDLE C',LC30,C]:null}}});
+S.v30mid=sc30(['e/4','d/4','c/4'],{build(r){this.hl=halo(r,this.st.heads[2].x,this.st.heads[2].y,70,'rgba(234,88,12,.55)');this.pk=labelChip(r,'🎹 THE MIDDLE OF THE PIANO','#475569',640,95,40);this.pk.style.opacity=0},
+ state(t,L,c){const p=wt('midC','piano')-0.5;this.hl.style.opacity=String(0.55+0.35*Math.sin(t*6));pop(this.pk,t,p,0.4);return {stat:[0,1,2],at:[],cap:['MIDDLE C',LC30,L]}}});
+S.v30up=sc30(['a/5','b/5','c/6'],{state(t,L,c){const B=E30('upB'),C=E30('upC'),tl=wt('upC','second')-0.1;return {stat:[0],at:[null,B,C],led:[null,null,tl],cap:t>=C?['2ND LEDGER LINE: C',LC30,C]:(t>=B?['ABOVE A = B','var(--pink)',B]:null)}}});
+S.v30dn=sc30(['c/4','b/3','a/3'],{state(t,L,c){const B=E30('dnB'),A=E30('dnA'),tl=wt('dnA','second')-0.1;return {stat:[0],at:[null,B,A],led:[null,null,tl],cap:t>=A?['2ND LEDGER LINE: A',LC30,A]:(t>=B?['BELOW MIDDLE C = B','var(--pink)',B]:null)}}});
+S.v30short=sc30(['a/3','c/4','a/5','c/6'],{state(t,L,c){const t0=CL.short30.start+0.3,tp=wt('short30','just')-0.1;return {stat:[0,1,2,3],led:[t0,t0,t0,t0],nm:[1e9,1e9,1e9,1e9],at:[],cap:t>=tp?['SHORT LINE, ONE NOTE',LC30,tp]:['A SHORT LINE',LC30,t0]}}});
+S.v30turn=sc30(['c/4','a/5','c/6','a/3'],{state(t,L,c){return {stat:[0,1,2,3],led:[-9,-9,-9,-9],nm:[1e9,1e9,1e9,1e9],at:[],cap:['YOUR TURN!','var(--melody-deep)',L+0.2]}}});
+function q30(note,ask,ans,txt){return sc30([note],{names:[txt],w:230,scale:3.6,state(t,L,c){const a=CL[ask].start-0.1,tn=E30(ans,-0.2);return {at:[a],nm:[tn],cap:t>=tn?[txt==='C'&&note==='c/4'?'MIDDLE C':'NOTE '+txt,LC30,tn]:null}}})}
+S.v30q1=q30('c/4','q1ask','a1','C');S.v30q2=q30('a/5','q2ask','a2','A');S.v30q3=q30('c/6','q3ask','a3','C');
+const SEASON30=[['🥁','BEAT','beat'],['🎵','NOTES','notes'],['🎼','THE STAVE','stave'],['🎹','THE KEYS','keys'],['⏱️','TIME SIGNATURES','time'],['🏠','THE HOME NOTE','home']];
+S.v30fin={ui:V6UI,cut:true,build(r){
+  this.ttl=chip(r,'⭐ SEASON 1 COMPLETE ⭐','var(--orange)',640,150,'c');this.ttl.style.fontSize='48px';this.ttl.style.left=(640-this.ttl.offsetWidth/2)+'px';this.ttl.style.opacity=0;
+  this.cards=SEASON30.map(([ic,lab],i)=>{const d=document.createElement('div');d.className='abs';const cx=[290,640,990][i%3],cy=[360,570][Math.floor(i/3)];
+   d.style.cssText=`left:${cx-150}px;top:${cy-90}px;width:300px;height:180px;border-radius:28px;background:#fff;box-shadow:0 10px 0 rgba(0,0,0,.16);text-align:center;opacity:0`;
+   d.innerHTML=`<div style="font-size:72px;line-height:98px">${ic}</div><div style="font-family:'Fredoka One';font-size:32px;color:#241f3d">${lab}</div>`;r.appendChild(d);return d})},
+ update(t,L,c){pop(this.ttl,t,CL.fin1.start+0.3,0.5);if(t>=CL.fin2.start-0.3)this.ttl.style.opacity=String(Math.max(0,1-(t-CL.fin2.start+0.3)*4));
+  this.cards.forEach((d,i)=>{const t0=wt('fin2',SEASON30[i][2])-0.15;pop(d,t,t0,0.45,0.5);d.style.translate=`0 ${t>=t0&&t<t0+0.9?-10:0}px`})}};
+S.v30next={ui:V6UI,cut:true,build(r){const d=document.createElement('div');d.className='abs';d.style.cssText='left:240px;top:150px;width:800px;height:380px;border-radius:40px;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 14px 0 rgba(0,0,0,.2);text-align:center;color:#fff;opacity:0';
+  d.innerHTML=`<div style="font-family:'Fredoka One';font-size:78px;margin-top:34px">SEASON 2</div><div style="font-size:90px;line-height:110px">🎹</div><div style="font-family:'Fredoka One';font-size:46px">Saturday 30 January</div><div style="font-family:'Fredoka One';font-size:42px;margin-top:6px">Playing the C major scale</div>`;r.appendChild(d);this.d=d},
+ update(t,L,c){pop(this.d,t,L+0.3,0.6,0.6)}};
+S.outro30=Object.assign({},S.outro,{cut:true,ui:{ribbon:0,hosts:'bye',bubble:false}});
+S.outro30b=Object.assign({},S.outro12b,{cut:true});
+
 // ======================================================================== VIDEO 29: home and away, the key of C through four cadences (perfect, plagal, imperfect, interrupted)
 const H29='#16a34a',A29='#f97316';
 const CD29={C:{k:[7,9,11],col:H29},F:{k:[7,10,12],col:'#0ea5e9'},G:{k:[6,8,11],col:A29},Am:{k:[7,9,12],col:'#a855f7'},CE:{k:[7,9,11,14],col:H29}};   // white-key indices on the keyboard (7 = middle C)

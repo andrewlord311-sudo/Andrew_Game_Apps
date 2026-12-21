@@ -211,6 +211,14 @@
                 comingSoon: false
             },
             {
+                title: "Ledger Line Climb",
+                description: "Notes too high or too low for the stave borrow a tiny extra line. Name the notes on ledger lines, from Middle C up to C and down to A.",
+                emoji: "🧗",
+                color: "#ea580c", // Orange
+                file: "ledger_line_climb.html",
+                comingSoon: false
+            },
+            {
                 title: "Beat Tapper",
                 description: "Feel the beat! Tap along with the drum, keep the beat going when it stops, and decide: steady or wobbly?",
                 emoji: "🥁",
