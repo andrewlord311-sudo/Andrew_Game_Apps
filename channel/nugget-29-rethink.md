@@ -1,31 +1,35 @@
-# Nugget 29 rethink: home depends on the tune (21 Dec 2026)
+# Nugget 29 rethink 2: key, taught through cadences (Andrew's idea, 21 Dec 2026)
 
-**Andrew's point:** "home or away" only means something once the listener already has a home in their head. C and G both sound good, and either can be home in the right context. The first version (C = home, G = away, in a game with no context) taught the opposite: that a chord is home or away by itself. It is not. It is wrong as music, and the game could not be played fairly.
+**Why:** home only means something once the ear has a home. A cadence (the way a phrase ends) gives that: the phrase starts on home, travels, and the ending either comes home or stays away. The point of the Nugget is the idea of **KEY**: a home note, and a family of chords that belong with it. This also replaces the "C = home, G = away" idea, which was wrong on its own.
 
-**The established idea:** teachers call it the *resting tone* (Gordon) or "do is home" (Kodály). The tune tells your ear where home is; the first note of the scale is where it wants to settle. Chords follow: the chord built on home is the home chord, and the chord built on the fifth note (G in the key of C) pulls back to it.
+All chords are white keys in the key of C: **C** (home), **F**, **G**, **Am**. Every phrase starts on C, so the home is always set before the ending is asked.
 
-## The new Nugget: "Where is home?" (working title, still Home and Away)
+| Ending | Chords | Says | Feels |
+|---|---|---|---|
+| Perfect cadence | C F G C | a full stop | came home |
+| Plagal cadence ("Amen") | C F C | a soft full stop | came home, gently |
+| Imperfect cadence | C F G (stops) | a comma: more to say | stayed away |
+| Interrupted cadence | C F G Am | a surprise: home was expected, we went somewhere else | stayed away |
 
-Builds straight on Nugget 27 (the major scale).
+Voicings are smooth (common notes held), with a bass note, so they sound like real endings. Piano samples as in the other Nuggets.
 
-1. **Remember the scale.** Play C D E F G A B C. Ahh, finished. Home is the note you settle on.
-2. **Stop one short.** Play the scale again, but stop on B. "Oh! Your ears want to go home." (The unfinished feeling is the lesson.)
-3. **The tune tells you.** Home is where the tune wants to end. Not a certain note or chord. Play two short tunes and let the ear find it.
-4. **Home chord and away chord, in this tune.** In the key of C, the chord on home (C) feels settled. The chord on the fifth note (G) feels away: it wants to come back. Show C E G and G B D with house and compass pictures.
-5. **The twist: home can move.** Play the same scale pattern starting on G (needs one black key, F sharp; Nugget 20 introduced sharps). Now G is home. "Same chord G… in one tune it is away, in another it is home. The tune decides."
-6. **Family hint (Andrew's idea, kept):** C and G are two of a family of chords that live together in a key. Later we meet the others.
-7. **Your turn:** three questions, each starts with a tune that sets home, then a mystery ending: Is it home or away?
+## The Nugget (about 3 min), working title "Home and Away" (key of C)
+1. **Today:** we learn about home and away.
+2. **Home note:** play the C scale (Nugget 27). Ahh, finished. Play it again and stop on B: the ear itches. Home is the note the music settles on.
+3. **A key:** that home note and the notes that belong with it make a key. This one is the key of C.
+4. **A family of chords:** C (home), F, G and Am live in the key of C. The hint Andrew wanted: there are other families (other keys) with other homes. We visit them later. (G major with F sharp is kept for that Nugget.)
+5. **A cadence** is how a musical phrase ends, like punctuation in a sentence.
+6. **Four endings,** each with a picture and its sound: full stop (perfect), soft full stop "Amen" (plagal), comma (imperfect), surprise (interrupted). The four names are said once each; the main sort is "came home" or "stayed away".
+7. **Your turn:** three phrases. Did it come home or stay away?
 8. Game, subscribe, goodbye (shared clips).
 
-## The new game: "Where Is Home?" (replaces Home or Away?)
-
-Every round first **sets home**: the keyboard shows a house on the home note and a short scale plays in that key. Then the mystery ending plays. Nothing is ever asked without context.
-
-1. **Finished or unfinished?** A short tune in C stops on the home note, or one note short (B or D). Tap Finished or Unfinished. No chords yet.
-2. **Home chord or away chord?** Home is shown (C, with the scale played). Then a chord: C (home) or G (away). The house marks the home key.
-3. **Same chord, different home.** Context first (a C scale, or a G scale with F sharp), then the G chord: home or away? The answer flips with the context. This is Andrew's point turned into the game.
+## The game: "Home or Away?" (rebuilt)
+Each round: a house sits on the home chord (the key of C), the phrase plays, the ending is asked. Context is always there.
+1. **Came home or stayed away?** Perfect and imperfect only.
+2. **All four endings** (add plagal and interrupted): came home or stayed away?
+3. **Name the ending:** full stop, soft full stop (Amen), comma, surprise.
 
 ## Decisions for Andrew
-- OK to re-voice? The opener, "Today we are learning about home and away" and the end lines can stay; the middle changes. About 1,300 more characters of voice.
-- OK to use G major with F sharp for the twist? I think it is the proof that home moves, and it fits after Nuggets 20 and 27. The alternative is to leave the twist for a later Nugget and stay in C.
-- Title: keep "Home and Away", or "Where Is Home?".
+- All four endings in the video, or only perfect and imperfect, with plagal and interrupted in a second Nugget? Four fits "idea of key", but it is a lot for one video. My suggestion: all four, but the video only sorts them into home or away and says the names once; the game does the naming.
+- Title: "Home and Away" or "What Is a Key?". The catchy-title options come after you OK the script.
+- The old voiced version and the C/G game are replaced; about 1,500 new characters of voice.
