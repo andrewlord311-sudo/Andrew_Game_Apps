@@ -92,10 +92,10 @@ One well-known tune a week from `channel/public-domain-tunes-top-100.md`, simple
 
 | Date | Tune | Whose move | Status |
 |---|---|---|---|
-| Mon 4 Jan | Happy Birthday (both hands share the tune) | 🧑 check the sheet | 🔨 |
-| Mon 11 Jan | Mary Had a Little Lamb (right hand) | 🧑 check the sheet | 🔨 |
-| Mon 18 Jan | Old MacDonald (both hands share the tune) | 🧑 check the sheet | 🔨 |
-| Mon 25 Jan | Row, Row, Row Your Boat (both hands share the tune, 6/8) | 🧑 check the sheet | 🔨 |
+| Mon 4 Jan | Happy Birthday (both thumbs on Middle C, fewest hand changes) | 🧑 check the redo (21 Dec) | 🔨 |
+| Mon 11 Jan | Mary Had a Little Lamb (right hand) | ✅ Andrew: good (21 Dec) | ✅ |
+| Mon 18 Jan | Old MacDonald (both thumbs on Middle C, with the moo verse, 16 bars) | 🧑 check the redo (21 Dec) | 🔨 |
+| Mon 25 Jan | Row, Row, Row Your Boat (both hands share the tune, 6/8) | ✅ Andrew: passes (21 Dec) | ✅ |
 
 ## Big project: the tutor book (Andrew, 21 Dec)
 

@@ -68,13 +68,13 @@
       <div class="credits">Traditional<br>Arranged by Andrew Lord</div>
     </div>
   </header>
-  <div class="lesson"><b>Both hands</b> Left thumb on Middle C · right thumb on D</div>
+  <div class="lesson"><b>Both hands</b> Both thumbs on Middle C</div>
   <div id="music"></div>
   <footer>
     <div class="hand">
       <h2>Ready, steady…</h2>
       <svg id="keys" viewBox="0 0 470 150" width="470" height="150" aria-label="Left hand fingers 5 to 1 on F to Middle C, right hand fingers 1 to 5 on D to A"></svg>
-      <p>Left thumb on Middle C. Right thumb next door, on D.</p>
+      <p>Both thumbs sit on Middle C. The left hand plays the low notes, the right hand the high ones.</p>
     </div>
     <div class="friends">
       <div class="pals" id="pals"></div>
@@ -116,15 +116,21 @@ const el = (parent, tag, attrs = {}, text) => { const e = document.createElement
 // ---------- footer friends and the hand-position keyboard ----------
 document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).replace("<svg ", '<svg viewBox="0 -40 100 163" ').replace(/viewBox="0 -9 100 123" /, "");
 (function keys() {
-  const k = document.getElementById("keys"), W = 46, names = ["F","G","A","B","C","D","E","F","G","A"];
+  const k = document.getElementById("keys"), W = 46, names = ["F","G","A","B","C","D","E","F","G"];
+  // both thumbs share Middle C: left hand fingers 5 4 3 2 1 on F G A B C (blue), right hand 1 2 3 4 5 on C D E F G (black)
+  const F = { 0: [["5", "#1d4ed8"]], 1: [["4", "#1d4ed8"]], 2: [["3", "#1d4ed8"]], 3: [["2", "#1d4ed8"]],
+              4: [["1", "#1d4ed8"], ["1", "#1d1a17"]], 5: [["2", "#1d1a17"]], 6: [["3", "#1d1a17"]], 7: [["4", "#1d1a17"]], 8: [["5", "#1d1a17"]] };
   names.forEach((nm, i) => {
-    const x = 5 + i * W, left = i < 5, col = left ? "#1d4ed8" : "#1d1a17";
-    el(k, "rect", { x, y: 10, width: W - 3, height: 120, rx: 6, fill: left ? "#e8efff" : "#fff6e8", stroke: "#1d1a17", "stroke-width": 2.5 });
+    const x = 5 + i * W, on = F[i];
+    el(k, "rect", { x, y: 10, width: W - 3, height: 120, rx: 6, fill: i < 4 ? "#e8efff" : i === 4 ? "#f3f0ff" : "#fff6e8", stroke: "#1d1a17", "stroke-width": 2.5 });
     el(k, "text", { x: x + (W - 3) / 2, y: 122, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 18, "font-weight": 700, fill: "#1d1a17" }, nm);
-    el(k, "circle", { cx: x + (W - 3) / 2, cy: 90, r: 13, fill: col });
-    el(k, "text", { x: x + (W - 3) / 2, y: 96, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 17, "font-weight": 700, fill: "#fff" }, left ? 5 - i : i - 4);
+    on.forEach(([num, col], j) => {
+      const cx = x + (W - 3) / 2 + (on.length > 1 ? (j === 0 ? -9 : 9) : 0), r = on.length > 1 ? 9.5 : 13;
+      el(k, "circle", { cx, cy: 90, r, fill: col });
+      el(k, "text", { x: cx, y: 90 + (on.length > 1 ? 5 : 6), "text-anchor": "middle", "font-family": "Quicksand", "font-size": on.length > 1 ? 13 : 17, "font-weight": 700, fill: "#fff" }, num);
+    });
   });
-  [0, 1, 2, 4, 5, 7, 8].forEach(i => el(k, "rect", { x: 5 + i * W + W - 14, y: 10, width: 24, height: 58, rx: 4, fill: "#1d1a17" }));
+  [0, 1, 2, 4, 5, 7].forEach(i => el(k, "rect", { x: 5 + i * W + W - 14, y: 10, width: 24, height: 58, rx: 4, fill: "#1d1a17" }));
   el(k, "text", { x: 5 + 4 * W + (W - 3) / 2, y: 147, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 15, "font-weight": 700, fill: "#c8102e" }, "Middle C");
 })();
 
@@ -137,7 +143,7 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   const { Renderer, Stave, StaveNote, Voice, Formatter, Dot, Barline } = VF;
 
   // Grand staff: right hand treble, left hand bass. Pickup + 16 bars in 4/4, four bars a line.
-  const SYSH = 250, W = 1040, H = 592, S = H / (30 + SYSH * 2);
+  const SYSH = 222, W = 1040, H = 910, S = H / (30 + SYSH * 4);
   const host = document.getElementById("music");
   const r = new Renderer(host, Renderer.Backends.SVG); r.resize(W, H);
   const ctx = r.getContext(); ctx.scale(S, S);
@@ -146,14 +152,14 @@ document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).r
   // [key, duration, syllable, finger, hyphen-after] — finger "3" = right
   // hand, "L3" = left hand. Lyric slots are "" on purpose: Andrew types
   // the words himself. "h" = minim (2 beats), "hd" = dotted minim (3).
-  const BARS = [[["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"], ["g/3", "q", "", "L4"]], [["a/3", "q", "", "L3"], ["a/3", "q", "", "L3"], ["g/3", "h", "", "L4"]], [["e/4", "q", "", "2"], ["e/4", "q", "", "2"], ["d/4", "q", "", "1"], ["d/4", "q", "", "1"]], [["c/4", "hd", "", "L1"], ["g/3", "q", "", "L4"]], [["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"], ["g/3", "q", "", "L4"]], [["a/3", "q", "", "L3"], ["a/3", "q", "", "L3"], ["g/3", "h", "", "L4"]], [["e/4", "q", "", "2"], ["e/4", "q", "", "2"], ["d/4", "q", "", "1"], ["d/4", "q", "", "1"]], [["c/4", "w", "", "L1"]]];
+  const BARS = [[["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"], ["g/3", "q", "", "L4"]], [["a/3", "q", "", "L3"], ["a/3", "q", "", "L3"], ["g/3", "h", "", "L4"]], [["e/4", "q", "", "3"], ["e/4", "q", "", "3"], ["d/4", "q", "", "2"], ["d/4", "q", "", "2"]], [["c/4", "hd", "", "1"], ["g/3", "q", "", "L4"]], [["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"], ["g/3", "q", "", "L4"]], [["a/3", "q", "", "L3"], ["a/3", "q", "", "L3"], ["g/3", "h", "", "L4"]], [["e/4", "q", "", "3"], ["e/4", "q", "", "3"], ["d/4", "q", "", "2"], ["d/4", "q", "", "2"]], [["c/4", "w", "", "1"]], [["g/3", "8", "", "L4"], ["g/3", "8", "", "L4"], ["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"]], [["g/3", "8", "", "L4"], ["g/3", "8", "", "L4"], ["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"]], [["c/4", "8", "", "L1"], ["c/4", "8", "", "L1"], ["c/4", "q", "", "L1"], ["c/4", "8", "", "1"], ["c/4", "8", "", "1"], ["c/4", "q", "", "1"]], [["c/4", "8", "", "L1"], ["c/4", "8", "", "L1"], ["c/4", "8", "", "L1"], ["c/4", "8", "", "L1"], ["c/4", "q", "", "1"], ["c/4", "q", "", "1"]], [["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"], ["c/4", "q", "", "L1"], ["g/3", "q", "", "L4"]], [["a/3", "q", "", "L3"], ["a/3", "q", "", "L3"], ["g/3", "h", "", "L4"]], [["e/4", "q", "", "3"], ["e/4", "q", "", "3"], ["d/4", "q", "", "2"], ["d/4", "q", "", "2"]], [["c/4", "w", "", "1"]]];
   // children's-book spacing: almost even, a long note gets only a little more room; never so tight the words collide
   const BEATS = { "8": .5, q: 1, qd: 1.5, h: 2, hd: 3, w: 4 };
   const space = d => Math.max(0.9, 1 + 0.45 * Math.log2(BEATS[d]));
   const meas = document.createElement("canvas").getContext("2d"); meas.font = "600 17px Quicksand";
   const wid = n => meas.measureText(n[2] || "").width;
   const need = (n, nx) => Math.max(29 * space(n[1]), (wid(n) + (nx ? wid(nx) : wid(n))) / 2 + (n[4] ? 20 : 12));
-  const SYS = [[0, 4], [4, 4]].map(([from, count], i) => ({ y: 30 + i * SYSH, from, count }));
+  const SYS = [[0, 4], [4, 4], [8, 4], [12, 4]].map(([from, count], i) => ({ y: 30 + i * SYSH, from, count }));
   const svg = host.querySelector("svg");
   const overlay = [];                                   // text we add after drawing, in drawing units
   const { StaveConnector } = VF;
