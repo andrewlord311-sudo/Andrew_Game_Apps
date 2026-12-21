@@ -99,7 +99,7 @@ One well-known tune a week from `channel/public-domain-tunes-top-100.md`, simple
 
 ## Big project: the tutor book (Andrew, 21 Dec)
 
-Piano pieces for each Nugget, left and right hands equally, plus our solos, building into a tutor book from scratch. The plan is in the vault note *Tutor book - plan* (Music teaching). ❓ Andrew: react to the plan and its four questions; then the pilot is Nugget 12. Muse's February "Book 1 as a PDF" idea should join up with this rather than run separately.
+Piano pieces for each Nugget, left and right hands equally, plus our solos, building into a tutor book from scratch. The plan is in the vault note *Tutor book - plan* (Music teaching). 🔨 **21 Dec: Nugget 12 trial spread made** (one left-hand piece, one right-hand piece, with recordings; vault note *Nugget 12 - Step or skip*). ❓ Andrew: play both and comment; the plan's four questions are still open. Muse's February "Book 1 as a PDF" idea should join up with this rather than run separately.
 
 ## Ideas not yet dated (need Andrew to start them)
 
