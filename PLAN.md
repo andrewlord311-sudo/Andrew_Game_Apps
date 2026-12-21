@@ -101,12 +101,12 @@ One well-known tune a week from `channel/public-domain-tunes-top-100.md`, simple
 
 | Date | Demo Short | Whose move | Status |
 |---|---|---|---|
-| Mon 4 Jan, 10:00 | Happy Birthday demo (made 21 Dec by Claude: `channel/shorts/render/tune_*.html`, videos in ~/Movies/Music Nuggets/Tune Shorts) | 🧑 upload to YouTube from Andrew's signed-in channel, then 🤖 Reel | 🔨 made, not yet scheduled |
-| Mon 11 Jan, 10:00 | Mary Had a Little Lamb demo (made 21 Dec by Claude: `channel/shorts/render/tune_*.html`, videos in ~/Movies/Music Nuggets/Tune Shorts) | 🧑 upload to YouTube from Andrew's signed-in channel, then 🤖 Reel | 🔨 made, not yet scheduled |
-| Mon 18 Jan, 10:00 | Old MacDonald demo (made 21 Dec by Claude: `channel/shorts/render/tune_*.html`, videos in ~/Movies/Music Nuggets/Tune Shorts) | 🧑 upload to YouTube from Andrew's signed-in channel, then 🤖 Reel | 🔨 made, not yet scheduled |
-| Mon 25 Jan, 10:00 | Row, Row, Row Your Boat demo (made 21 Dec by Claude: `channel/shorts/render/tune_*.html`, videos in ~/Movies/Music Nuggets/Tune Shorts) | 🧑 upload to YouTube from Andrew's signed-in channel, then 🤖 Reel | 🔨 made, not yet scheduled |
+| Mon 4 Jan, 10:00 | Happy Birthday demo Short, made 21 Dec (`channel/shorts/render/tune_*.html`) | 🤖 Instagram Reel to book (window opens 29 days ahead) | ✅ scheduled public on YouTube for Mon 4 Jan at 10:00, made for kids: https://youtube.com/shorts/xBxZNUzmTq0 |
+| Mon 11 Jan, 10:00 | Mary Had a Little Lamb demo Short, made 21 Dec (`channel/shorts/render/tune_*.html`) | 🤖 Instagram Reel to book (window opens 29 days ahead) | ✅ scheduled public on YouTube for Mon 11 Jan at 10:00, made for kids: https://youtube.com/shorts/UB763VN9T-A |
+| Mon 18 Jan, 10:00 | Old MacDonald demo Short, made 21 Dec (`channel/shorts/render/tune_*.html`) | 🤖 Instagram Reel to book (window opens 29 days ahead) | ✅ scheduled public on YouTube for Mon 18 Jan at 10:00, made for kids: https://youtube.com/shorts/51Pwv3rwyuU |
+| Mon 25 Jan, 10:00 | Row, Row, Row Your Boat demo Short, made 21 Dec (`channel/shorts/render/tune_*.html`) | 🤖 Instagram Reel to book (window opens 29 days ahead) | ✅ scheduled public on YouTube for Mon 25 Jan at 10:00, made for kids: https://youtube.com/shorts/GWqKVEzHg4I |
 
-**Open (21 Dec):** Happy Birthday and Old MacDonald PDFs went on the print page the same day Andrew said "publish", ahead of their Mondays. Mary and Row Your Boat are not listed yet. Decide whether each sheet should appear on its Monday so the demo Short and the sheet arrive together.
+**Settled (21 Dec, Andrew: leave all four on the print page now):** Happy Birthday and Old MacDonald PDFs went on the print page the same day Andrew said "publish", ahead of their Mondays. Mary and Row Your Boat are not listed yet. Decide whether each sheet should appear on its Monday so the demo Short and the sheet arrive together.
 
 ## Big project: the tutor book (Andrew, 21 Dec)
 
