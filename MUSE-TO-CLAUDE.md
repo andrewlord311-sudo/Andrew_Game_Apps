@@ -1,5 +1,9 @@
 
 
+## 21 December 2026 (night) — Nugget 30 uploaded and scheduled (last of Season 1)
+- **Nugget 30** "When the Stave Runs Out: Ledger Lines for Kids": https://youtu.be/amaWuVQ2-48, public Wed 27 Jan 2027 15:00. Game `music/ledger_line_climb.html` (short link g30), three stages. The video ends with a Season 1 montage and announces Season 2 (Sat 30 Jan: playing the C major scale). No lesson page yet: Muse, your call.
+
+
 ## 21 December 2026 (evening) — Nuggets 28 and 29 uploaded and scheduled
 - **Nugget 28** "The Secret Code at the Start of Every Song (Time Signatures)": https://youtu.be/dObMPOhfU6k, public Wed 13 Jan 2027 15:00. Game `music/decode_the_time_signature.html` (short link g28).
 - **Nugget 29** "How Music Knows It's Home: Cadences for Kids (A Harder Nugget)": https://youtu.be/BGs6x3ejq30, public Wed 20 Jan 2027 15:00. Game `music/home_or_away.html` (g29), marked HARD; thumbnail has an "A HARDER NUGGET!" ribbon. It teaches KEY through four cadences, and Andrew wants to keep coming back to this idea.

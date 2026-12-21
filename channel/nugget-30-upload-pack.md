@@ -3,7 +3,9 @@
 Video: `video-pipeline/v2/out/video30/video30_v2.mp4` (3 min 26 s). Wed 27 Jan 2027, 15:00. Made for Kids, Music Nuggets playlist.
 Thumbnail: `channel/thumbnails/thumbnail_video30.jpg`. Captions: `channel/captions/video30.en-GB.srt`. Game: `music/ledger_line_climb.html`.
 
-**Title: waiting for Andrew to choose** (options in chat)
+**Title:** When the Stave Runs Out: Ledger Lines for Kids
+
+Andrew chose this title and approved the video unchanged, 21 Dec.
 
 **Description**
 What do you do when a note is too high or too low for the five lines of the stave? The music borrows a tiny extra line: a ledger line! In this Nugget, Melody and Barnaby climb above and below the treble stave, meet Middle C hanging from its ledger line, and keep counting the letters: A, B, C above, and B, A below.
