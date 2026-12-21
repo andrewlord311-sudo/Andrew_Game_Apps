@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Home or Away? | Free music game for kids | Melody &amp; Barnaby</title>
+    <meta name="description" content="A free music game for children: listen to the C chord and the G chord. Does it sound like home or away? Learn why a tune wants to come home.">
+    <link rel="canonical" href="https://melodyandbarnaby.com/music/home_or_away.html">
+    <meta property="og:title" content="Home or Away? | Free music game for kids | Melody &amp; Barnaby">
+    <meta property="og:description" content="A free music game for children: listen to the C chord and the G chord. Does it sound like home or away? Learn why a tune wants to come home.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://melodyandbarnaby.com/music/home_or_away.html">
+    <meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="tailwind.css">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle, #fef3c7 0%, #bae6fd 100%);
+            min-height: 100vh;
+        }
+        .kids-title { font-family: 'Fredoka One', cursive; }
+
+        .mascot-bounce { animation: idle-bounce 2s ease-in-out infinite alternate; }
+        @keyframes idle-bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+        .mascot-spin { animation: happy-spin 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1; }
+        @keyframes happy-spin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.3); } 100% { transform: rotate(360deg) scale(1); } }
+        .mascot-sad { animation: sad-shake 0.5s ease-in-out 1; }
+        @keyframes sad-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-10px) rotate(-5deg); } 40%, 80% { transform: translateX(10px) rotate(5deg); } }
+
+        .confetti { position: absolute; pointer-events: none; width: 12px; height: 12px; border-radius: 50%; animation: blow-up 1s ease-out forwards; }
+        @keyframes blow-up { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+
+        button { touch-action: manipulation; }
+
+        /* the beat circles, like the video: 1 2 3 4 (blue for the first bar, orange for the next) */
+        .beat-dot { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #94a3b8; display: flex; align-items: center; justify-content: center;
+            font-family: 'Fredoka One', cursive; font-size: 24px; box-shadow: 0 4px 0 rgba(0,0,0,.14); transition: transform .12s, background .12s, color .12s; }
+        .beat-dot.lit { color: #fff; transform: scale(1.15); }
+        .note-pop { animation: pop .25s ease-out 1; transform-box: fill-box; transform-origin: center; }
+        @keyframes pop { 0% { transform: scale(.2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .big-btn { font-family: 'Fredoka One', cursive; }
+    </style>
+</head>
+<body class="py-2 px-4 flex items-center justify-center">
+
+    <div id="game-card" class="max-w-xl w-full bg-white rounded-3xl shadow-2xl border-4 border-amber-400 p-3 relative overflow-hidden">
+
+        <!-- Scoreboard Header -->
+        <div class="flex justify-between items-center mb-2">
+            <div class="flex gap-2">
+                <span class="bg-yellow-100 text-yellow-800 px-3 py-1.5 rounded-full font-bold text-sm shadow-sm flex items-center gap-1">
+                    ⭐ Score: <span id="score">0</span>
+                </span>
+                <span class="bg-orange-100 text-orange-800 px-3 py-1.5 rounded-full font-bold text-sm shadow-sm flex items-center gap-1">
+                    🔥 Streak: <span id="streak">0</span>
+                </span>
+            </div>
+            <div class="flex items-center gap-1 text-2xl" id="hearts-container">❤️❤️❤️</div>
+        </div>
+
+        <h1 class="kids-title text-2xl text-amber-600 text-center mb-1">Home or Away?</h1>
+
+        <!-- Difficulty Stages -->
+        <div class="grid grid-cols-3 gap-2 bg-amber-50 p-2 rounded-2xl mb-2 border border-amber-100">
+            <button id="btn-stage-1" onclick="setStage(1)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">☀️ 1: One chord</button>
+            <button id="btn-stage-2" onclick="setStage(2)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🌴 2: Which is home?</button>
+            <button id="btn-stage-3" onclick="setStage(3)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🚀 3: Tunes</button>
+        </div>
+
+        <!-- Mascot Dialog -->
+        <div class="flex items-center gap-3 bg-sky-50 p-2 rounded-2xl border border-sky-100 mb-2">
+            <div id="mascot-avatar" class="mascot-bounce shrink-0 transition-transform"></div>
+            <div class="relative bg-white border border-sky-100 p-2 rounded-xl shadow-sm w-full">
+                <div class="absolute top-1/2 -left-2 w-4 h-4 -translate-y-1/2 rotate-45 bg-white border-l border-b border-sky-50"></div>
+                <p id="mascot-dialog" class="text-slate-700 font-bold text-sm leading-snug"></p>
+            </div>
+        </div>
+
+        <!-- Play area -->
+        <div class="relative bg-slate-50 rounded-2xl p-2 border-2 border-slate-200 mb-2 flex flex-col items-center">
+            <div id="prompt" class="kids-title text-xl text-amber-600 min-h-[28px] text-center">&nbsp;</div>
+            <div id="stave-holder" class="w-full"></div>
+            <div id="beat-dots" class="flex gap-3 my-1 min-h-[42px]"></div>
+            <div id="confetti-holder" class="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"></div>
+
+            <div id="overlay" class="absolute inset-0 bg-white/95 backdrop-blur-sm rounded-2xl flex flex-col justify-center items-center p-6 text-center hidden transition-opacity">
+                <div id="overlay-mascot" class="mb-3 mascot-bounce"></div>
+                <h3 id="overlay-title" class="kids-title text-3xl text-amber-600 mb-2">Stage Passed!</h3>
+                <p id="overlay-msg" class="text-slate-600 font-bold mb-4">Incredible job!</p>
+                <button id="overlay-btn" onclick="dismissOverlay()" class="bg-yellow-400 text-slate-800 font-extrabold px-8 py-3 rounded-full border-b-4 border-yellow-600 shadow-lg">Continue</button>
+            </div>
+        </div>
+
+        <div id="feedback" class="text-center text-base font-bold min-h-[24px] text-slate-700 mb-1">&nbsp;</div>
+
+        <!-- Stages 1 and 2: tap the beat numbers -->
+        <div id="num-area" class="grid grid-cols-3 gap-2 mb-1"></div>
+
+        <!-- Stage 1 (after the count-in rounds): build the bar with a crotchet or a minim -->
+        <div id="note-area" class="grid grid-cols-2 gap-3 mb-1 hidden"></div>
+
+        <!-- Stage 3 answers -->
+        <div id="answers" class="grid gap-3 mb-1 hidden"></div>
+
+        <div class="flex justify-between items-center text-xs">
+            <button onclick="toggleHints()" class="bg-purple-100 text-purple-700 border-b-2 border-purple-300 font-bold px-4 py-2 rounded-xl hover:bg-purple-200">
+                💡 <span id="hint-btn-text">Turn Hints On</span>
+            </button>
+            <button onclick="resetGame()" class="bg-rose-100 text-rose-700 border-b-2 border-rose-300 font-bold px-4 py-2 rounded-xl hover:bg-rose-200">🔄 Reset Score</button>
+        </div>
+    </div>
+
+    <script src="mascots.js"></script>
+    <script src="auth.js"></script>
+    <script src="back-link.js"></script>
+    <script src="reward-system.js"></script>
+    <script>window.GP_TOTAL_STAGES = 3;</script>
+    <script src="hit-counter.js"></script>
+    <script src="game-progress.js"></script>
+    <script>
+        // ======================================================================== state
+        // Same idea as video 29: the C chord sounds like HOME (settled), the G chord sounds like AWAY (it wants to keep moving).
+        // Chords are shown on a little keyboard. G is played as B D G so it sits in the same hand position as C (C E G).
+        let currentStage = 1;
+        let score = 0, streak = 0, lives = 3;
+        let hintsEnabled = false, locked = false;
+        let round = null, timers = [];
+        const $ = id => document.getElementById(id);
+        const HOMEC = '#16a34a', AWAYC = '#f97316';
+        const pick = a => a[Math.floor(Math.random() * a.length)];
+        const SVG_MELODY = MASCOTS.html('melody', 'w-16 h-16 drop-shadow-md');
+        const AV_MELODY = MASCOTS.html('melody', 'w-12 h-12 drop-shadow-md');
+        const SVG_BARNABY = MASCOTS.html('barnaby', 'w-16 h-16 drop-shadow-md');
+        const AV_BARNABY = MASCOTS.html('barnaby', 'w-12 h-12 drop-shadow-md');
+        const DIALOG = {
+            1: "Listen to the chord. Does it sound like home, calm and settled, or away, wanting to keep moving? Tap the 🔊 button to hear it again.",
+            2: "Two chords, one after the other. Which one sounds like home: the first or the second?",
+            3: "A little tune of chords. A tune that comes home feels finished. Does this one end at home or away?"
+        };
+        const CHORDS = {
+            C: { name: 'C', keys: [1, 3, 5], freqs: [261.63, 329.63, 392.00], col: HOMEC },   // keys are positions on the keyboard drawing (see KEYS)
+            G: { name: 'G', keys: [0, 2, 5], freqs: [246.94, 293.66, 392.00], col: AWAYC }
+        };
+        // keyboard drawing: white keys B3 C4 D4 E4 F4 G4 (positions 0..5)
+        const KEYS = ['B', 'C', 'D', 'E', 'F', 'G'];
+
+        // ======================================================================== sound
+        let audioCtx = null;
+        function ac() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+        function playTone(freq, type = 'triangle', duration = 0.5) {
+            try {
+                const c = ac(), osc = c.createOscillator(), gain = c.createGain();
+                osc.type = type; osc.frequency.setValueAtTime(freq, c.currentTime);
+                gain.gain.setValueAtTime(0, c.currentTime);
+                gain.gain.linearRampToValueAtTime(0.3, c.currentTime + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.01, c.currentTime + duration);
+                osc.connect(gain); gain.connect(c.destination); osc.start(); osc.stop(c.currentTime + duration);
+            } catch (e) {}
+        }
+        function playChord(name, dur = 1.4) {
+            try {
+                const c = ac(), now = c.currentTime;
+                CHORDS[name].freqs.forEach(f => {
+                    const osc = c.createOscillator(), gain = c.createGain();
+                    osc.type = 'triangle'; osc.frequency.setValueAtTime(f, now);
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.18, now + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + dur);
+                    osc.connect(gain); gain.connect(c.destination); osc.start(now); osc.stop(now + dur);
+                });
+            } catch (e) {}
+        }
+        function playSuccessArpeggio() {
+            try {
+                const c = ac(), now = c.currentTime;
+                [261.63, 329.63, 392.00, 523.25].forEach((freq, i) => {
+                    const osc = c.createOscillator(), gain = c.createGain();
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                    gain.gain.setValueAtTime(0.15, now + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.08 + 0.25);
+                    osc.connect(gain); gain.connect(c.destination); osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.25);
+                });
+            } catch (e) {}
+        }
+        function playFailBuzz() { playTone(110, 'sawtooth', 0.35); }
+        function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+        function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+        // ======================================================================== drawing: a small keyboard with chord keys lit
+        // lit: array of {name} chords to light (one chord, or none); label under the keys
+        function keyboardSvg(litName, opts = {}) {
+            const W = 360, H = 130, kw = 52, x0 = (W - kw * 6) / 2, top = 10, kh = 100;
+            const lit = litName ? CHORDS[litName] : null;
+            let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:150px" xmlns="http://www.w3.org/2000/svg">`;
+            KEYS.forEach((k, i) => {
+                const on = lit && lit.keys.includes(i), x = x0 + i * kw;
+                s += `<rect x="${x}" y="${top}" width="${kw - 3}" height="${kh}" rx="6" fill="${on ? lit.col : '#fff'}" stroke="#334155" stroke-width="2"/>`;
+                if (opts.names) s += `<text x="${x + (kw - 3) / 2}" y="${top + kh - 10}" text-anchor="middle" font-family="Fredoka One, sans-serif" font-size="18" fill="${on ? '#fff' : '#94a3b8'}">${k}</text>`;
+            });
+            // black keys between C-D, D-E, F-G (positions 1-2, 2-3, 4-5)
+            [[1, 2], [2, 3], [4, 5]].forEach(([a, b]) => {
+                const x = x0 + b * kw - 3 - 9; s += `<rect x="${x}" y="${top}" width="22" height="60" rx="4" fill="#1f2937"/>`;
+            });
+            return s + '</svg>';
+        }
+        function houseOrCompass(name) { return name === 'C' ? '🏠' : '🧭'; }
+        function say(t, cls = 'text-slate-700') { const f = $('feedback'); f.className = 'text-center text-base font-bold min-h-[24px] mb-1 ' + cls; f.innerText = t; }
+        function avatarReact(cls) { const a = $('mascot-avatar'); a.className = cls + ' shrink-0'; setTimeout(() => a.className = 'mascot-bounce shrink-0', 600); }
+        function scoreUp() {
+            score += 10; streak++; $('score').innerText = score; $('streak').innerText = streak;
+            Tracking.logAnswer({ correct: true, stage: currentStage });
+            triggerConfetti(); playTone(660, 'triangle', 0.2);
+            avatarReact('mascot-spin'); RewardSystem.correct();
+        }
+        function missed() {
+            streak = 0; lives--; $('streak').innerText = streak; updateHearts();
+            Tracking.logAnswer({ correct: false, stage: currentStage });
+            playFailBuzz(); avatarReact('mascot-sad');
+            if (lives <= 0) setTimeout(triggerGameOver, 1400);
+        }
+        function setAnswers(list) {
+            const box = $('answers'); box.innerHTML = ''; box.className = `grid gap-3 mb-1 grid-cols-${list.length}`;
+            const cols = { home: ['#22c55e', '#16a34a'], away: ['#fb923c', '#ea580c'], first: ['#38bdf8', '#0ea5e9'], second: ['#f472b6', '#ec4899'] };
+            list.forEach(([key, label]) => {
+                const b = document.createElement('button');
+                b.className = 'big-btn text-white text-xl py-3 rounded-2xl border-b-4 border-black/30 shadow-lg active:brightness-90'; b.style.background = `linear-gradient(${cols[key][0]}, ${cols[key][1]})`;
+                b.innerText = label; b.onclick = () => answer(key); box.appendChild(b);
+            });
+        }
+        function buildReplay() {
+            const box = $('num-area'); box.className = 'mb-2'; box.innerHTML = '';
+            const b = document.createElement('button');
+            b.className = 'big-btn w-full bg-gradient-to-b from-violet-400 to-violet-500 text-white text-lg py-2 rounded-2xl border-b-4 border-black/30 shadow-lg active:brightness-90';
+            b.innerText = '🔊 Hear it again'; b.onclick = () => playRound(); box.appendChild(b);
+        }
+
+        // ======================================================================== rounds
+        // Stage 1: one chord (C or G): home or away?  Stage 2: two chords (C and G in either order): which is home?
+        // Stage 3: a tune of three chords: does it end at home (on C) or away (on G)?
+        const TUNES = [['C', 'G', 'C'], ['C', 'C', 'G'], ['G', 'C', 'G'], ['C', 'G', 'G'], ['G', 'G', 'C'], ['C', 'G', 'C', 'G'], ['C', 'C', 'G', 'C']];
+        function sameKey(a, b) { return a && b && a.key === b.key; }
+        function newRound() {
+            locked = false; say(''); clearTimers(); let r, tries = 0;
+            do { r = makeRound(); tries++; } while (sameKey(r, round) && tries < 8);
+            round = r; renderRound(); later(playRound, 500);
+        }
+        function makeRound() {
+            if (currentStage === 1) { const c = pick(['C', 'G']); return { kind: 'one', seq: [c], answer: c === 'C' ? 'home' : 'away', key: 'one' + c }; }
+            if (currentStage === 2) { const a = pick(['C', 'G']), seq = a === 'C' ? ['C', 'G'] : ['G', 'C']; return { kind: 'two', seq, answer: seq[0] === 'C' ? 'first' : 'second', key: 'two' + a }; }
+            const seq = pick(TUNES); return { kind: 'tune', seq, answer: seq[seq.length - 1] === 'C' ? 'home' : 'away', key: 'tune' + seq.join('') };
+        }
+        function renderRound() {
+            const r = round; $('beat-dots').innerHTML = '';
+            if (r.kind === 'one') {
+                $('prompt').innerHTML = 'Does this chord sound like home or away?';
+                $('stave-holder').innerHTML = keyboardSvg(r.seq[0], { names: hintsEnabled });
+                setAnswers([['home', '🏠 Home'], ['away', '🧭 Away']]);
+                if (hintsEnabled) $('mascot-dialog').innerText = 'Home is calm and settled. Away wants to keep moving. Listen again!';
+            } else if (r.kind === 'two') {
+                $('prompt').innerHTML = 'Which chord is home?';
+                $('stave-holder').innerHTML = keyboardSvg(null);
+                setAnswers([['first', '1st chord'], ['second', '2nd chord']]);
+                if (hintsEnabled) $('mascot-dialog').innerText = 'Home is the calm, settled one. The other one wants to move on.';
+            } else {
+                $('prompt').innerHTML = 'Does the tune end at home or away?';
+                $('stave-holder').innerHTML = keyboardSvg(null);
+                setAnswers([['home', '🏠 Home'], ['away', '🧭 Away']]);
+                if (hintsEnabled) $('mascot-dialog').innerText = 'Listen to the last chord. Does it feel finished (home) or still moving (away)?';
+            }
+        }
+        // plays the round's chords one after another, lighting the keys as they sound
+        function playRound() {
+            const r = round; if (!r) return; clearTimers();
+            const step = r.kind === 'one' ? 0 : 1300;
+            r.seq.forEach((c, i) => later(() => {
+                playChord(c, 1.2);
+                $('stave-holder').innerHTML = keyboardSvg(c, { names: hintsEnabled });
+                if (i === r.seq.length - 1) later(() => { if (!locked || r.kind === 'one') $('stave-holder').innerHTML = keyboardSvg(r.kind === 'one' ? c : null, { names: hintsEnabled }); }, 1100);
+            }, i * step));
+        }
+        function answer(key) {
+            if (locked) return; locked = true; clearTimers();
+            const r = round, last = r.seq[r.seq.length - 1];
+            if (key === r.answer) {
+                if (r.kind === 'one') say(r.answer === 'home' ? '⭐ Yes! The C chord is home! 🏠 ⭐' : '⭐ Yes! The G chord is away! 🧭 ⭐', 'text-green-600');
+                else if (r.kind === 'two') say('⭐ Yes! The C chord is home! 🏠 ⭐', 'text-green-600');
+                else say(last === 'C' ? '⭐ Yes! The tune ends on C: home! 🏠 ⭐' : '⭐ Yes! The tune ends on G: away! 🧭 ⭐', 'text-green-600');
+                $('mascot-dialog').innerText = r.answer === 'home' || r.kind === 'two' ? 'Coming home feels finished.' : 'Away wants to go on, back to home!';
+                if (r.kind === 'tune') { $('stave-holder').innerHTML = keyboardSvg(last, { names: true }); }
+                scoreUp(); later(newRound, 2600);
+            } else {
+                if (r.kind === 'tune') say(`The last chord is ${last}: that is ${last === 'C' ? 'home' : 'away'}.`, 'text-rose-500');
+                else if (r.kind === 'two') say('C is the home chord. Listen for the calm, settled one.', 'text-rose-500');
+                else say(`That is the ${r.seq[0]} chord: ${r.seq[0] === 'C' ? 'home' : 'away'}.`, 'text-rose-500');
+                $('stave-holder').innerHTML = keyboardSvg(last, { names: true });
+                $('mascot-dialog').innerText = 'C is home. G is away. Listen carefully, then try the next one!';
+                missed(); if (lives > 0) later(newRound, 3600);
+            }
+        }
+
+        // ======================================================================== stages
+        function setStage(n) {
+            currentStage = n; locked = false; round = null; clearTimers();
+            for (let i = 1; i <= 3; i++) {
+                $('btn-stage-' + i).className = 'py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200 ' +
+                    (i === n ? 'bg-amber-400 text-white border-b-2 border-amber-600 shadow' : 'bg-slate-100 text-slate-600 hover:bg-slate-200');
+            }
+            $('mascot-avatar').innerHTML = n >= 2 ? AV_BARNABY : AV_MELODY;
+            $('mascot-dialog').innerText = DIALOG[n];
+            $('note-area').classList.add('hidden'); $('answers').classList.remove('hidden');
+            buildReplay(); $('num-area').classList.remove('hidden');
+            resetStats();
+            $('hearts-container').style.visibility = n >= 2 ? 'visible' : 'hidden';
+            $('beat-dots').innerHTML = '';
+            newRound();
+        }
+
+        // ======================================================================== common game furniture (same as the other nuggets)
+        if (typeof RewardSystem !== 'undefined') RewardSystem.onAnimalComplete(() => { triggerStageComplete(); });
+        function triggerConfetti() {
+            const holder = $('confetti-holder'), colors = ['#f43f5e', '#3b82f6', '#10b981', '#eab308', '#a855f7', '#ff7849'];
+            for (let i = 0; i < 40; i++) {
+                const p = document.createElement('div'); p.className = 'confetti';
+                const a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 120;
+                p.style.setProperty('--dx', `${Math.cos(a) * d}px`); p.style.setProperty('--dy', `${Math.sin(a) * d}px`);
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)]; p.style.left = '50%'; p.style.top = '50%';
+                holder.appendChild(p); setTimeout(() => p.remove(), 1000);
+            }
+        }
+        function updateHearts() {
+            const c = $('hearts-container'); c.innerHTML = '';
+            for (let i = 0; i < 3; i++) c.innerHTML += i < lives ? '❤️' : '🖤';
+        }
+        function triggerStageComplete() {
+            locked = true; clearTimers();
+            GameProgress.stageCleared(currentStage, 3);
+            playSuccessArpeggio();
+            $('overlay-mascot').innerHTML = SVG_MELODY;
+            $('overlay-title').innerText = '🌟 Sensational! 🌟';
+            const oMsg = $('overlay-msg'), oBtn = $('overlay-btn');
+            if (currentStage < 3) {
+                oMsg.innerText = `You completed Stage ${currentStage}! Ready for Stage ${currentStage + 1}?`;
+                oBtn.innerText = 'Go to Next Stage!';
+                oBtn.onclick = () => { dismissOverlay(); setStage(currentStage + 1); };
+            } else {
+                oMsg.innerText = 'Outstanding! The C chord is home, the G chord is away, and a tune that comes home feels finished!';
+                oBtn.innerText = 'Back to Arcade!';
+                oBtn.onclick = () => { dismissOverlay(); location.href = (window.ARCADE_URL || 'music_arcade.html'); };
+            }
+            $('overlay').classList.remove('hidden');
+        }
+        function triggerGameOver() {
+            locked = true; clearTimers();
+            $('overlay-mascot').innerHTML = SVG_BARNABY;
+            $('overlay-title').innerText = 'No More Hearts!';
+            $('overlay-msg').innerText = "Let's fill your hearts and try this stage again together!";
+            const oBtn = $('overlay-btn'); oBtn.innerText = 'Restart Stage';
+            oBtn.onclick = () => { dismissOverlay(); setStage(currentStage); };
+            $('overlay').classList.remove('hidden');
+        }
+        function dismissOverlay() { $('overlay').classList.add('hidden'); }
+        function resetStats() { streak = 0; lives = 3; $('streak').innerText = streak; updateHearts(); }
+        function resetGame() { score = 0; $('score').innerText = score; setStage(1); }
+        function toggleHints() {
+            hintsEnabled = !hintsEnabled;
+            $('hint-btn-text').innerText = hintsEnabled ? 'Turn Hints Off' : 'Turn Hints On';
+            renderRound();
+            if (!hintsEnabled) $('mascot-dialog').innerText = DIALOG[currentStage];
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            if (VIDEO_URL) { const a = document.createElement('a'); a.href = VIDEO_URL; a.target = '_blank'; a.rel = 'noopener'; a.className = 'block text-center text-xs font-bold text-orange-600 underline mt-2'; a.innerText = '▶ Watch the video: Home and Away'; $('game-card').appendChild(a); }
+            setStage(1);
+        });
+        // set to the video's address once it is published, and a "Watch the video" link appears
+        const VIDEO_URL = '';
+    </script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+{
+ "title": "Home and Away",
+ "titleAt": "home",
+ "nugget": 29,
+ "game": "Home or Away",
+ "gameFile": "home_or_away.html",
+ "todayLead": "Today we are going to learn about",
+ "beats": [],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "a1": 4.6,
+  "a2": 4.6,
+  "q3ask": 0.2,
+  "a3": 5.4,
+  "qwell": 1.2
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today <break time=\"0.3s\" /> we are going to learn about… <break time=\"0.4s\" /> home and away!",
+   "show": "Today we are going to learn about… home and away!",
+   "speed": 0.88
+  },
+  {
+   "id": "rem29",
+   "who": "melody",
+   "text": "Remember? <break time=\"0.5s\" /> Notes played together <break time=\"0.3s\" /> make a chord.",
+   "show": "Remember? Notes played together make a chord.",
+   "speed": 0.88
+  },
+  {
+   "id": "home1",
+   "who": "barnaby",
+   "text": "Here is a chord. It is called C. <break time=\"0.5s\" /> It sounds like… <break time=\"0.6s\" /> home.",
+   "show": "Here is a chord. It is called C. It sounds like… home.",
+   "speed": 0.88
+  },
+  {
+   "id": "home2",
+   "who": "melody",
+   "text": "Home sounds calm and settled. <break time=\"0.5s\" /> Like walking in through your own front door.",
+   "show": "Home sounds calm and settled. Like walking in through your own front door.",
+   "speed": 0.88
+  },
+  {
+   "id": "away1",
+   "who": "barnaby",
+   "text": "Here is another chord. It is called G. <break time=\"0.5s\" /> It sounds like… <break time=\"0.6s\" /> away.",
+   "show": "Here is another chord. It is called G. It sounds like… away.",
+   "speed": 0.88
+  },
+  {
+   "id": "away2",
+   "who": "melody",
+   "text": "Away sounds like going somewhere. <break time=\"0.5s\" /> It wants to keep moving!",
+   "show": "Away sounds like going somewhere. It wants to keep moving!",
+   "speed": 0.88
+  },
+  {
+   "id": "walk",
+   "who": "barnaby",
+   "text": "A tune is like a walk. <break time=\"0.6s\" /> It starts at home… <break time=\"0.5s\" /> goes away… <break time=\"0.5s\" /> and comes back home.",
+   "show": "A tune is like a walk. It starts at home… goes away… and comes back home.",
+   "speed": 0.88
+  },
+  {
+   "id": "feel1",
+   "who": "melody",
+   "text": "Listen to the away chord.",
+   "speed": 0.8
+  },
+  {
+   "id": "feel2",
+   "who": "barnaby",
+   "text": "Can you feel it? <break time=\"0.5s\" /> It wants to go home!",
+   "show": "Can you feel it? It wants to go home!",
+   "speed": 0.88
+  },
+  {
+   "id": "end1",
+   "who": "melody",
+   "text": "When a tune comes home… <break time=\"0.5s\" /> it feels finished.",
+   "show": "When a tune comes home… it feels finished.",
+   "speed": 0.88
+  },
+  {
+   "id": "fam1",
+   "who": "melody",
+   "text": "C and G are part of a family of chords.",
+   "speed": 0.72
+  },
+  {
+   "id": "fam2",
+   "who": "barnaby",
+   "text": "Later… <break time=\"0.5s\" /> we will meet the rest of the family!",
+   "show": "Later… we will meet the rest of the family!",
+   "speed": 0.88
+  },
+  {
+   "id": "yourturn29",
+   "who": "barnaby",
+   "text": "Your turn! <break time=\"0.4s\" /> Is it home… <break time=\"0.4s\" /> or away?",
+   "show": "Your turn! Is it home… or away?",
+   "speed": 0.88
+  },
+  {
+   "id": "q1ask",
+   "who": "melody",
+   "text": "Listen. Is this chord home… <break time=\"0.4s\" /> or away?",
+   "speed": 0.8
+  },
+  {
+   "id": "a1",
+   "who": "barnaby",
+   "text": "Home!",
+   "speed": 0.85,
+   "prev": "Listen. Is this chord home… or away?"
+  },
+  {
+   "id": "q2ask",
+   "who": "barnaby",
+   "text": "Listen. Is this chord home… <break time=\"0.4s\" /> or away?",
+   "speed": 0.8
+  },
+  {
+   "id": "a2",
+   "who": "melody",
+   "text": "Away!",
+   "speed": 0.85,
+   "prev": "Listen. Is this chord home… or away?"
+  },
+  {
+   "id": "q3ask",
+   "who": "melody",
+   "text": "Listen to the tune. Does it end at home… <break time=\"0.4s\" /> or away?",
+   "speed": 0.78
+  },
+  {
+   "id": "a3",
+   "who": "barnaby",
+   "text": "Home!",
+   "speed": 0.85,
+   "prev": "Listen to the tune. Does it end at home… or away?"
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "game29",
+   "who": "barnaby",
+   "text": "Play Home or Away <break time=\"0.3s\" /> and find the way home!",
+   "show": "Play Home or Away and find the way home!",
+   "speed": 0.88
+  },
+  {
+   "id": "sub29",
+   "who": "melody",
+   "text": "Grown-ups, <break time=\"0.4s\" /> subscribe so you never miss a Nugget. <break time=\"0.5s\" /> New ones every Wednesday and Saturday.",
+   "show": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "v29rem",
+   "clips": [
+    "rem29"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.2
+  },
+  {
+   "id": "v29home",
+   "clips": [
+    "home1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.6
+  },
+  {
+   "id": "v29home2",
+   "clips": [
+    "home2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.2
+  },
+  {
+   "id": "v29away",
+   "clips": [
+    "away1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.6
+  },
+  {
+   "id": "v29away2",
+   "clips": [
+    "away2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.2
+  },
+  {
+   "id": "v29walk",
+   "clips": [
+    "walk"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.6
+  },
+  {
+   "id": "v29feel",
+   "clips": [
+    "feel1",
+    "feel2"
+   ],
+   "lead": 0.5,
+   "gap": 2.6,
+   "tail": 3.4
+  },
+  {
+   "id": "v29end",
+   "clips": [
+    "end1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.8
+  },
+  {
+   "id": "v29fam",
+   "clips": [
+    "fam1",
+    "fam2"
+   ],
+   "lead": 0.5,
+   "gap": 0.8,
+   "tail": 3.6
+  },
+  {
+   "id": "v29turn",
+   "clips": [
+    "yourturn29"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.5
+  },
+  {
+   "id": "v29q1",
+   "clips": [
+    "q1ask",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.8
+  },
+  {
+   "id": "v29q2",
+   "clips": [
+    "q2ask",
+    "a2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.8
+  },
+  {
+   "id": "v29q3",
+   "clips": [
+    "q3ask",
+    "a3",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.4
+  },
+  {
+   "id": "outro29",
+   "clips": [
+    "game1",
+    "game29"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.6
+  },
+  {
+   "id": "outro29b",
+   "clips": [
+    "sub29",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "rem29",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.8,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "home1",
+   "off": 0.3,
+   "vol": 0.45,
+   "dur": 2.4,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "b3",
+    "d4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "away1",
+   "off": 0.3,
+   "vol": 0.45,
+   "dur": 2.4,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "walk",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "b3",
+    "d4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "walk",
+   "off": 1.7,
+   "vol": 0.45,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "walk",
+   "off": 2.9,
+   "vol": 0.45,
+   "dur": 1.8,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "b3",
+    "d4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "feel1",
+   "off": 0.3,
+   "vol": 0.45,
+   "dur": 2.2,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "feel2",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 2.6,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "end1",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 2.6,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "q1ask",
+   "off": 0.3,
+   "vol": 0.45,
+   "dur": 2.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "b3",
+    "d4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "q2ask",
+   "off": 0.3,
+   "vol": 0.45,
+   "dur": 2.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "q3ask",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "b3",
+    "d4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "q3ask",
+   "off": 1.6,
+   "vol": 0.45,
+   "dur": 1.0,
+   "from": "end"
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0,
+   "clip": "q3ask",
+   "off": 2.8,
+   "vol": 0.45,
+   "dur": 1.8,
+   "from": "end"
+  },
+  {
+   "kind": "tick",
+   "clip": "a1",
+   "off": -0.2
+  },
+  {
+   "kind": "tick",
+   "clip": "a2",
+   "off": -0.2
+  },
+  {
+   "kind": "pop",
+   "clip": "a3",
+   "off": -0.2
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell",
+   "off": -0.1
+  }
+ ]
+}
