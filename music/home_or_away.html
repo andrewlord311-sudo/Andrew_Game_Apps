@@ -63,12 +63,13 @@
         </div>
 
         <h1 class="kids-title text-2xl text-amber-600 text-center mb-1">Home or Away?</h1>
+            <p class="text-center text-xs font-bold text-rose-600 mb-1">🧗 A HARD game: keep coming back to it!</p>
 
         <!-- Difficulty Stages -->
         <div class="grid grid-cols-3 gap-2 bg-amber-50 p-2 rounded-2xl mb-2 border border-amber-100">
-            <button id="btn-stage-1" onclick="setStage(1)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">☀️ 1: Home or away?</button>
-            <button id="btn-stage-2" onclick="setStage(2)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🌴 2: Four endings</button>
-            <button id="btn-stage-3" onclick="setStage(3)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🚀 3: Name it</button>
+            <button id="btn-stage-1" onclick="setStage(1)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">☀️ 1: Two endings</button>
+            <button id="btn-stage-2" onclick="setStage(2)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🌴 2: More endings</button>
+            <button id="btn-stage-3" onclick="setStage(3)" class="py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200">🚀 3: With a tune</button>
         </div>
 
         <!-- Mascot Dialog -->
@@ -139,11 +140,10 @@
         const SVG_BARNABY = MASCOTS.html('barnaby', 'w-16 h-16 drop-shadow-md');
         const AV_BARNABY = MASCOTS.html('barnaby', 'w-12 h-12 drop-shadow-md');
         const DIALOG = {
-            1: "We are in the key of C, and the house marks home. Listen to how the phrase ends. Did it come home or stay away?",
-            2: "Four endings now! A phrase can end at home or away. Listen to the last chord and decide.",
-            3: "Name the ending! Full stop (perfect), Amen (plagal), comma (imperfect) or surprise (interrupted)."
-        };
-        // chord: keys on the drawing (B3 C4 D4 E4 F4 G4 A4 B4 C5 = positions 0..8), tones to sound, bass tone
+            1: "This is a HARD game, so take your time! We are in the key of C and the house marks home. Listen to the chords. Did the phrase come home or stay away?",
+            2: "Two more endings join in: the Amen and the surprise. Listen to the last chord. Did the phrase come home or stay away?",
+            3: "Now a tune dances over the chords, four notes for each chord. Listen to the chords underneath. Did the phrase come home or stay away?"
+        };        // chord: keys on the drawing (B3 C4 D4 E4 F4 G4 A4 B4 C5 = positions 0..8), tones to sound, bass tone
         const CHORDS = {
             C:  { keys: [1, 3, 5],    freqs: [261.63, 329.63, 392.00],         bass: 130.81, col: HOMEC },
             F:  { keys: [1, 4, 6],    freqs: [261.63, 349.23, 440.00],         bass: 174.61, col: '#0ea5e9' },
@@ -160,6 +160,11 @@
             intr: { name: 'Interrupted', pic: 'surprise', home: false, variants: [['C', 'F', 'G', 'Am'], ['C', 'G', 'Am']], say: 'An interrupted cadence: G then Am, a surprise! It stayed away.' }
         };
 
+        // stage 3: a melody of four notes for every chord (an octave up, so you can hear it over the chords)
+        const MELODY = {
+            C:  [261.63, 329.63, 392.00, 329.63], F: [440.00, 349.23, 261.63, 349.23], G: [246.94, 293.66, 392.00, 293.66],
+            Am: [440.00, 329.63, 261.63, 329.63], CE: [392.00, 329.63, 392.00, 523.25], GE: [246.94, 293.66, 392.00, 293.66], AmE: [440.00, 329.63, 261.63, 329.63]
+        };
         // ======================================================================== sound
         let audioCtx = null;
         function ac() {
@@ -189,6 +194,17 @@
                     osc.connect(gain); gain.connect(c.destination); osc.start(now); osc.stop(now + dur);
                 });
             } catch (e) {}
+        }
+        function playMelody(name) {
+            const notes = MELODY[name]; if (!notes) return;
+            notes.forEach((f, i) => setTimeout(() => {
+                try {
+                    const c = ac(), now = c.currentTime, osc = c.createOscillator(), gain = c.createGain();
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(f * 2, now);
+                    gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(0.22, now + 0.03); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    osc.connect(gain); gain.connect(c.destination); osc.start(now); osc.stop(now + 0.3);
+                } catch (e) {}
+            }, i * 250));
         }
         function playSuccessArpeggio() {
             try {
@@ -255,12 +271,13 @@
         // ======================================================================== rounds
         // Stage 1: perfect or imperfect: came home or stayed away?  Stage 2: all four endings: home or away?
         // Stage 3: all four endings: name the ending.
+        // Stage 1: perfect and imperfect only, block chords.  Stage 2: all four endings (the Amen and the surprise most often), block chords.
+        // Stage 3: all four endings with a melody of four notes for each chord. Every stage asks: came home or stayed away?
         function makeRound() {
-            const kinds = currentStage === 1 ? ['perf', 'imp'] : ['perf', 'plag', 'imp', 'intr'];
+            const kinds = currentStage === 1 ? ['perf', 'imp'] : ['perf', 'imp', 'plag', 'plag', 'intr', 'intr'];
             let kind, vi, tries = 0;
             do { kind = pick(kinds); vi = Math.floor(Math.random() * 2); tries++; } while (round && round.kind === kind && round.vi === vi && tries < 8);
-            const seq = ENDINGS[kind].variants[vi];
-            return { kind, vi, seq, answer: currentStage === 3 ? kind : (ENDINGS[kind].home ? 'home' : 'away') };
+            return { kind, vi, seq: ENDINGS[kind].variants[vi], answer: ENDINGS[kind].home ? 'home' : 'away' };
         }
         function newRound() {
             locked = false; say(''); clearTimers();
@@ -269,33 +286,29 @@
         function renderRound() {
             $('beat-dots').innerHTML = '';
             $('stave-holder').innerHTML = keyboardSvg(null, { names: hintsEnabled });
-            if (currentStage < 3) {
-                $('prompt').innerHTML = 'Did the phrase come home or stay away?';
-                setAnswers([['home', '🏠 Came home'], ['away', '🧭 Stayed away']]);
-                if (hintsEnabled) $('mascot-dialog').innerText = 'Home is the C chord. Did the last chord feel finished (home) or like there is more to say (away)?';
-            } else {
-                $('prompt').innerHTML = 'Which ending was it?';
-                setAnswers([['perf', 'Perfect (full stop)'], ['plag', 'Plagal (Amen)'], ['imp', 'Imperfect (comma)'], ['intr', 'Interrupted (surprise)']], 2);
-                if (hintsEnabled) $('mascot-dialog').innerText = 'Full stop and Amen come home. Comma and surprise stay away. A surprise goes to a new chord, not home.';
-            }
+            $('prompt').innerHTML = 'Did the phrase come home or stay away?';
+            setAnswers([['home', '🏠 Came home'], ['away', '🧭 Stayed away']]);
+            if (hintsEnabled) $('mascot-dialog').innerText = currentStage === 3
+                ? 'Ignore the tune and listen to the chords underneath. Did the last chord feel finished (home) or like there is more to say (away)?'
+                : 'Home is the C chord. Did the last chord feel finished (home) or like there is more to say (away)?';
         }
         // plays the phrase one chord at a time, lighting the keys as they sound; the last chord rings longer
         function playRound() {
             const r = round; if (!r) return; clearTimers();
             r.seq.forEach((c, i) => {
                 const last = i === r.seq.length - 1;
-                later(() => { playChord(c, last ? 2.2 : 0.95); $('stave-holder').innerHTML = keyboardSvg(c, { names: hintsEnabled }); }, i * 1000);
+                later(() => { playChord(c, last ? 2.2 : 0.95); if (currentStage === 3) playMelody(last && c === 'CE' ? 'CE' : c); $('stave-holder').innerHTML = keyboardSvg(c, { names: hintsEnabled }); }, i * 1000);
             });
         }
         function answer(key) {
             if (locked) return; locked = true; clearTimers();
             const r = round, e = ENDINGS[r.kind];
             if (key === r.answer) {
-                say('⭐ ' + (currentStage === 3 ? `Yes! ${e.name}: ${e.pic}!` : (e.home ? 'Yes! It came home!' : 'Yes! It stayed away!')) + ' ⭐', 'text-green-600');
+                say('⭐ ' + (e.home ? 'Yes! It came home!' : 'Yes! It stayed away!') + ' ⭐', 'text-green-600');
                 $('mascot-dialog').innerText = e.say;
                 scoreUp(); later(newRound, 3400);
             } else {
-                say(currentStage === 3 ? `That was a ${e.name.toLowerCase()} cadence (${e.pic}).` : (e.home ? 'That one came home: the last chord felt finished.' : 'That one stayed away: there was more to say.'), 'text-rose-500');
+                say(e.home ? 'That one came home: the last chord felt finished.' : 'That one stayed away: there was more to say.', 'text-rose-500');
                 $('mascot-dialog').innerText = e.say;
                 missed(); if (lives > 0) later(newRound, 4200);
             }
@@ -346,7 +359,7 @@
                 oBtn.innerText = 'Go to Next Stage!';
                 oBtn.onclick = () => { dismissOverlay(); setStage(currentStage + 1); };
             } else {
-                oMsg.innerText = 'Outstanding! You know when a phrase comes home or stays away, and you can name all four cadences!';
+                oMsg.innerText = 'Outstanding! You can hear when a phrase comes home or stays away, even with a tune on top. This is a hard game: come back to it often!';
                 oBtn.innerText = 'Back to Arcade!';
                 oBtn.onclick = () => { dismissOverlay(); location.href = (window.ARCADE_URL || 'music_arcade.html'); };
             }

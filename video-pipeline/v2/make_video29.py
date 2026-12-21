@@ -79,7 +79,7 @@ clip('qwell', 'barnaby', "You've got it!", '../video2/qwell')
 scene('v29q3', ['q3ask', 'a3', 'qwell'], tail=1.4); gap['q3ask'] = 0.2; gap['a3'] = 5.2; gap['qwell'] = 1.2; phrase('q3ask', 0.4, 'plag')
 events += [{'kind': 'tick', 'clip': 'a1', 'off': -0.2}, {'kind': 'pop', 'clip': 'a2', 'off': -0.2}, {'kind': 'tick', 'clip': 'a3', 'off': -0.2}, {'kind': 'sparkle', 'clip': 'qwell', 'off': -0.1}]
 
-clip('game29', 'barnaby', 'Play Home or Away' + B(0.3) + 'and find the way home!', speed=SP, show='Play Home or Away and find the way home!')
+clip('game29', 'barnaby', 'Play Home or Away…' + B(0.4) + 'it is a hard game,' + B(0.3) + 'so keep coming back to it!', speed=SP, show='Play Home or Away… it is a hard game, so keep coming back to it!')
 scene('outro29', ['game1', 'game29'], lead=0.6, g=0.5, tail=1.6)
 clip('sub29', 'melody', 'Grown-ups,' + B(0.4) + 'subscribe so you never miss a Nugget.' + B(0.5) + 'New ones every Wednesday and Saturday.', '../video12/sub12',
      show='Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.')

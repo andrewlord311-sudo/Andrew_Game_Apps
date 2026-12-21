@@ -197,8 +197,8 @@
   {
    "id": "game29",
    "who": "barnaby",
-   "text": "Play Home or Away <break time=\"0.3s\" /> and find the way home!",
-   "show": "Play Home or Away and find the way home!",
+   "text": "Play Home or Away… <break time=\"0.4s\" /> it is a hard game, <break time=\"0.3s\" /> so keep coming back to it!",
+   "show": "Play Home or Away… it is a hard game, so keep coming back to it!",
    "speed": 0.88
   },
   {
