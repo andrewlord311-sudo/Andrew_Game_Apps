@@ -2,7 +2,7 @@
 
 **Title:** The Secret Code at the Start of Every Song (Time Signatures)
 
-**Schedule:** Wed 13 Jan 2027, 15:00 (not uploaded yet; needs Andrew's go)
+**Schedule:** Wed 13 Jan 2027, 15:00 (Andrew approved the upload 21 Dec)
 
 **Description**
 What are the two little numbers at the start of the music? They are the time signature! In this Nugget, Melody and Barnaby crack the code: the top number says how many beats are in each bar, and the bottom number says what kind of beat (a 4 means crotchets, also called quarter notes). You will meet 4/4 (four-four time, like a march) and 3/4 (three-four time).

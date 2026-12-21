@@ -1,10 +1,12 @@
 # Nugget 29 upload pack (title chosen by Andrew, 21 Dec 2026)
 
-**Title:** How Music Knows It's Home: Cadences for Kids
+**Title:** How Music Knows It's Home: Cadences for Kids (A Harder Nugget)
 
-**Schedule:** Wed 20 Jan 2027, 15:00 (not uploaded yet; needs Andrew's go). Made for Kids, Music Nuggets playlist, thumbnail and captions as for the other Nuggets.
+**Schedule:** Wed 20 Jan 2027, 15:00 (Andrew approved the upload 21 Dec). Made for Kids, Music Nuggets playlist, thumbnail and captions as for the other Nuggets.
 
 **Description**
+🧗 A harder Nugget than usual! Take your time, and watch it more than once.
+
 How does music know when it has come home? In this Nugget, Melody and Barnaby explore the idea of a key: a home note, and a family of chords that belong with it. We use the key of C, with the chords C (home), F, G and A minor.
 
 Then we listen to how a musical sentence ends. That is called a cadence, and there are four to meet:

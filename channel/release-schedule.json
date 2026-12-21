@@ -136,6 +136,20 @@
       "videoId": "1svN-byJXhU",
       "publishAfter": "2027-01-23T08:00:00Z",
       "done": false
+    },
+    {
+      "game": "decode_the_time_signature.html",
+      "video": 28,
+      "videoId": "dObMPOhfU6k",
+      "publishAfter": "2027-01-13T15:00:00Z",
+      "done": false
+    },
+    {
+      "game": "home_or_away.html",
+      "video": 29,
+      "videoId": "BGs6x3ejq30",
+      "publishAfter": "2027-01-20T15:00:00Z",
+      "done": false
     }
   ]
 }

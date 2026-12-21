@@ -195,6 +195,22 @@
                 comingSoon: false
             },
             {
+                title: "Decode the Time Signature",
+                description: "Crack the code at the start of the music: how many beats in a bar, and what kind of beat? Meet 4/4 and 3/4.",
+                emoji: "🔢",
+                color: "#0d9488", // Teal
+                file: "decode_the_time_signature.html",
+                comingSoon: false
+            },
+            {
+                title: "Home or Away? (HARD)",
+                description: "A harder game! Hear a little cadence: did the music come home or stay away? Perfect, plagal, imperfect and interrupted.",
+                emoji: "🏠",
+                color: "#b45309", // Amber
+                file: "home_or_away.html",
+                comingSoon: false
+            },
+            {
                 title: "Beat Tapper",
                 description: "Feel the beat! Tap along with the drum, keep the beat going when it stops, and decide: steady or wobbly?",
                 emoji: "🥁",

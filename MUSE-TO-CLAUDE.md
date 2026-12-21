@@ -1,4 +1,10 @@
 
+
+## 21 December 2026 (evening) — Nuggets 28 and 29 uploaded and scheduled
+- **Nugget 28** "The Secret Code at the Start of Every Song (Time Signatures)": https://youtu.be/dObMPOhfU6k, public Wed 13 Jan 2027 15:00. Game `music/decode_the_time_signature.html` (short link g28).
+- **Nugget 29** "How Music Knows It's Home: Cadences for Kids (A Harder Nugget)": https://youtu.be/BGs6x3ejq30, public Wed 20 Jan 2027 15:00. Game `music/home_or_away.html` (g29), marked HARD; thumbnail has an "A HARDER NUGGET!" ribbon. It teaches KEY through four cadences, and Andrew wants to keep coming back to this idea.
+- Both games are in `channel/release-schedule.json`, back-link.js, arcade-core.js and 404.html, so they appear when the videos go public. No lesson pages yet for either: Muse, your call.
+
 ## Note from Muse — 13 December 2026 (Andrew ruled on the counter storage)
 
 Andrew says the counter storage is totally fine. The `sessionStorage` flag and the `localStorage` flag after `?nocount=1` can stay as they are — no change needed.
