@@ -2378,7 +2378,7 @@ S.v28top=v16s({bar:{n:4,notes:four28(4)},y1:512,y2:578,
 S.v28bot=v16s({bar:{n:4,notes:four28(4)},y1:512,y2:578,
  state(t,L,c,B){still28(B,4);const T=wt('bot4','bottom')-0.1,T2=wt('bot4','four'),T3=wt('bot4','crotchets');sig28(B,t,0,T);
   [0,1,2,3].forEach(i=>{const a=t-(T3+i*0.4);note13(B,i,1,a>=0&&a<0.35?1.3:1)});
-  if(t>=T)showChip13(this.c1,'TIME SIGNATURE: BOTTOM = KIND OF BEAT',BOT28,t,T);if(t>=T2)showChip13(this.c2,'4 = CROTCHET BEATS','#0f766e',t,T2+0.2)}});
+  if(t>=T)showChip13(this.c1,'TIME SIGNATURE: BOTTOM = KIND OF BEAT',BOT28,t,T);if(t>=T2)showChip13(this.c2,'4 = CROTCHET (QUARTER NOTE) BEATS','#0f766e',t,T2+0.2)}});
 // four-four time
 S.v28n44=v16s({bar:{n:4,notes:four28(4)},y1:512,y2:578,
  state(t,L,c,B){still28(B,4);sig28(B,t,0,0);const T=wt('name44','four')-0.1;
@@ -2399,7 +2399,7 @@ S.v28turn=v16s({bar:{n:4,notes:four28(4)},y1:512,y2:578,state(t,L,c,B){still28(B
 S.v28q1=Object.assign(v13q({bar:{n:4,notes:four28(4),slots:false},ask:'q1ask',ans:'a1',
   state(t,L,c,B,ta){still28(B,4);sig28(B,t,CL.q1ask.start,null);if(t>=ta){[0,1,2,3].forEach(i=>num13(B,i,t,ta+i*0.3));showChip13(this.c1,'4 BEATS',TOP28,t,ta)}}}),{cut:true});
 S.v28q2=Object.assign(v13q({bar:{n:4,notes:four28(4),slots:false},ask:'q2ask',ans:'a2',
-  state(t,L,c,B,ta){still28(B,4);sig28(B,t,null,CL.q2ask.start);if(t>=ta){[0,1,2,3].forEach(i=>{const a=t-(ta+i*0.35);note13(B,i,1,a>=0&&a<0.35?1.3:1)});showChip13(this.c1,'CROTCHET BEATS',BOT28,t,ta)}}}),{cut:true});
+  state(t,L,c,B,ta){still28(B,4);sig28(B,t,null,CL.q2ask.start);if(t>=ta){[0,1,2,3].forEach(i=>{const a=t-(ta+i*0.35);note13(B,i,1,a>=0&&a<0.35?1.3:1)});showChip13(this.c1,'CROTCHET = QUARTER NOTE BEATS',BOT28,t,ta)}}}),{cut:true});
 S.v28q3=Object.assign(v13q({bar:{n:3,notes:four28(3),slots:false},conf:true,ask:'q3ask',ans:'a3',
   state(t,L,c,B,ta){still28(B,3);const rev=t>=ta;B.digs[0].textContent=rev?'3':'?';B.digs[1].textContent=rev?'4':'?';sig28(B,t,rev?ta:null,rev?ta:null);if(rev)showChip13(this.c1,'TIME SIGNATURE 3/4',CODE28,t,ta)}}),{cut:true});
 S.outro28=Object.assign({},S.outro,{cut:true,ui:{ribbon:0,hosts:'bye',bubble:false}});

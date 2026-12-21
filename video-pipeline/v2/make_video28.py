@@ -32,7 +32,7 @@ scene('v28code2', ['code2', 'code3'], g=0.8, tail=3.5)
 clip('top4', 'melody', 'The top number of the time signature says…' + B(0.4) + 'how many beats are in each bar.' + B(0.6) + 'Here, four.', speed=SP, show='The top number of the time signature says… how many beats are in each bar. Here, four.')
 scene('v28top', ['top4'], tail=4.0)
 
-clip('bot4', 'barnaby', 'The bottom number of the time signature says…' + B(0.4) + 'what kind of beat.' + B(0.6) + 'A four means…' + B(0.5) + 'crotchets.', speed=SP, show='The bottom number of the time signature says… what kind of beat. A four means… crotchets.')
+clip('bot4', 'barnaby', 'The bottom number of the time signature says…' + B(0.4) + 'what kind of beat.' + B(0.6) + 'A four means…' + B(0.5) + 'crotchets,' + B(0.4) + 'or quarter notes.', speed=SP, show='The bottom number of the time signature says… what kind of beat. A four means… crotchets, or quarter notes.')
 scene('v28bot', ['bot4'], tail=4.0)
 
 clip('name44', 'melody', 'Four crotchet beats in every bar…' + B(0.5) + 'this time signature is called four-four time.' + B(0.5) + 'Like a march!', speed=SP, show='Four crotchet beats in every bar… this time signature is called four-four time. Like a march!')
@@ -50,7 +50,7 @@ clip('a1', 'barnaby', 'Four!', speed=0.85, prev='The time signature has a top fo
 scene('v28turn', ['yourturn28'], tail=1.5)
 scene('v28q1', ['q1ask', 'a1'], g=0.7, tail=1.8); gap['a1'] = 4.8
 clip('q2ask', 'barnaby', 'The time signature has a bottom four. What kind of beat is it?', speed=SP)
-clip('a2', 'melody', 'Crotchets!', speed=0.85, prev='The time signature has a bottom four. What kind of beat is it?')
+clip('a2', 'melody', 'Crotchets! Also called quarter notes!', speed=0.85, prev='The time signature has a bottom four. What kind of beat is it?')
 scene('v28q2', ['q2ask', 'a2'], tail=1.8); gap['a2'] = 4.8
 clip('q3ask', 'melody', 'Three crotchet beats in a bar. What is the time signature?', speed=SP)
 clip('a3', 'barnaby', 'Three-four!', speed=0.85, prev='Three crotchet beats in a bar. What is the time signature?')

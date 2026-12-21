@@ -264,12 +264,12 @@
                 $('prompt').innerHTML = 'The bottom number is 4. What kind of beat?';
                 $('stave-holder').innerHTML = staveSvg([], [r.top, 4], { litBot: true });
                 setAnswers([['minim', 'Minim'], ['crotchet', 'Crotchet'], ['semibreve', 'Semibreve']]);
-                if (hintsEnabled) $('mascot-dialog').innerText = 'A bottom 4 means each beat is a crotchet: one tick of the beat.';
+                if (hintsEnabled) $('mascot-dialog').innerText = 'A bottom 4 means each beat is a crotchet (a quarter note): one tick of the beat.';
             } else if (r.kind === 'decode') {
                 $('prompt').innerHTML = 'What is the time signature?';
                 $('stave-holder').innerHTML = staveSvg(r.items, null, { nums: hintsEnabled || currentStage === 2 });
                 setAnswers([['3/4', '3/4'], ['4/4', '4/4']]);
-                if (hintsEnabled) $('mascot-dialog').innerText = `Add up the beats: a crotchet is 1, a minim is 2. The total goes on top. The bottom is 4 for crotchet beats.`;
+                if (hintsEnabled) $('mascot-dialog').innerText = `Add up the beats: a crotchet is 1, a minim is 2. The total goes on top. The bottom is 4 for crotchet (quarter note) beats.`;
             } else {
                 $('prompt').innerHTML = `Which bar fits ${r.top}/4?`;
                 $('stave-holder').innerHTML = `<div class="grid grid-cols-1 gap-1">` + r.opts.map(o => staveSvg(o, [r.top, 4], { nums: hintsEnabled, litTop: true, maxh: 105 })).join('') + `</div>`;
@@ -286,9 +286,9 @@
                     $('stave-holder').innerHTML = staveSvg(Array(r.top).fill(1), [r.top, 4], { litTop: true, nums: true }); playBar(Array(r.top).fill(1));
                     $('mascot-dialog').innerText = `${r.top}/4 is ${word(r.top)}-four time.`;
                 } else if (r.kind === 'bottom') {
-                    say('⭐ Yes! A bottom 4 means crotchet beats! ⭐', 'text-green-600');
+                    say('⭐ Yes! A bottom 4 means crotchet beats, also called quarter notes! ⭐', 'text-green-600');
                     $('stave-holder').innerHTML = staveSvg(Array(r.top).fill(1), [r.top, 4], { litBot: true, nums: true }); playBar(Array(r.top).fill(1));
-                    $('mascot-dialog').innerText = 'Each beat is a crotchet. Later we will meet bottom 2 and 8!';
+                    $('mascot-dialog').innerText = 'Each beat is a crotchet, or quarter note. Later we will meet bottom 2 and 8!';
                 } else if (r.kind === 'decode') {
                     say(`⭐ Yes! ${word(r.top)} beats, so ${r.top}/4: ${word(r.top)}-four time! ⭐`, 'text-green-600');
                     $('stave-holder').innerHTML = staveSvg(r.items, [r.top, 4], { litTop: true, litBot: true, nums: true }); playBar(r.items);
@@ -300,7 +300,7 @@
                 scoreUp(); setTimeout(newRound, 2600);
             } else {
                 if (r.kind === 'top') say(`Look at the top number: it is ${r.top}. ${r.top}/4 has ${word(r.top)} beats in a bar.`, 'text-rose-500');
-                else if (r.kind === 'bottom') say('A bottom 4 means each beat is a crotchet.', 'text-rose-500');
+                else if (r.kind === 'bottom') say('A bottom 4 means each beat is a crotchet (a quarter note).', 'text-rose-500');
                 else if (r.kind === 'decode') {
                     say(`Add up the beats: that is ${sum(r.items)}. So the time signature is ${r.top}/4.`, 'text-rose-500');
                     $('stave-holder').innerHTML = staveSvg(r.items, null, { nums: true });
@@ -354,7 +354,7 @@
                 oBtn.innerText = 'Go to Next Stage!';
                 oBtn.onclick = () => { dismissOverlay(); setStage(currentStage + 1); };
             } else {
-                oMsg.innerText = 'Outstanding! You can read a time signature: the top number is the beats in a bar, and the bottom 4 means crotchets!';
+                oMsg.innerText = 'Outstanding! You can read a time signature: the top number is the beats in a bar, and the bottom 4 means crotchets, or quarter notes!';
                 oBtn.innerText = 'Back to Arcade!';
                 oBtn.onclick = () => { dismissOverlay(); location.href = (window.ARCADE_URL || 'music_arcade.html'); };
             }

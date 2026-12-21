@@ -108,8 +108,8 @@
   {
    "id": "bot4",
    "who": "barnaby",
-   "text": "The bottom number of the time signature says… <break time=\"0.4s\" /> what kind of beat. <break time=\"0.6s\" /> A four means… <break time=\"0.5s\" /> crotchets.",
-   "show": "The bottom number of the time signature says… what kind of beat. A four means… crotchets.",
+   "text": "The bottom number of the time signature says… <break time=\"0.4s\" /> what kind of beat. <break time=\"0.6s\" /> A four means… <break time=\"0.5s\" /> crotchets, <break time=\"0.4s\" /> or quarter notes.",
+   "show": "The bottom number of the time signature says… what kind of beat. A four means… crotchets, or quarter notes.",
    "speed": 0.88
   },
   {
@@ -162,7 +162,7 @@
   {
    "id": "a2",
    "who": "melody",
-   "text": "Crotchets!",
+   "text": "Crotchets! Also called quarter notes!",
    "speed": 0.85,
    "prev": "The time signature has a bottom four. What kind of beat is it?"
   },
