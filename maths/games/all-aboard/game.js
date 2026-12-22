@@ -23,7 +23,9 @@
     if (H.scene) H.scene(stage);
     return;
   }
-  if (!asked) history.replaceState(null, '', '?stop=1');
+  if (!asked) { var params = new URLSearchParams(location.search); params.set('stop', '1'); history.replaceState(null, '', '?' + params); }
+
+  var HULLS = ['#e8503f', '#2f9e8f', '#8a63d2'];   // a new boat for each stage
 
   var DICE = { 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[24, 24], [50, 50], [76, 76]],
     4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[24, 24], [76, 24], [50, 50], [24, 76], [76, 76]] };
@@ -44,8 +46,8 @@
   }
 
   // A boat with Bobs in it, for the pictures (story, first and last screens).
-  function picture(aboard, glow) {
-    var art = H.boat({ glow: glow || [] });
+  function picture(aboard, glow, colour) {
+    var art = H.boat({ glow: glow || [], colour: colour });
     var box = make('div', 'aa-boat', art.svg);
     for (var i = 0; i < 10; i++) {
       var s = art.seat(i), b = make('span', 'aa-sit', i < aboard ? H.bob() : '');
@@ -56,61 +58,72 @@
   }
   function who(pose, cls) { return make('div', cls, H.who.dollop({ pose: pose })); }
   function flag(inner, cls) { return make('div', 'aa-flag ' + (cls || ''), '<i></i><div class="aa-cloth">' + inner + '</div>'); }
-  function tableau(el) { var t = make('div', 'aa-tale', '<div class="aa-water"></div>'); el.append(t); return t; }
+  function tableau(el) { var t = make('div', 'aa-tale'); el.append(t); return t; }
 
-  // Three wordless beats. The page as drawn is how each beat ends, so it still reads with motion off.
+  // Where something on the quay is, as a shift from where it ends up.
+  function fromQuay(el, t, x) {
+    var r = el.getBoundingClientRect(), box = t.getBoundingClientRect();
+    return { x: box.left + box.width * x - r.left - r.width / 2, y: box.bottom - box.height * .06 - r.bottom, up: box.height * .2 };
+  }
+  function jump(el, t, x, opt) {
+    var d = fromQuay(el, t, x);
+    move(el, [{ transform: 'translate(' + d.x + 'px,' + d.y + 'px)' }, { transform: 'translate(' + d.x / 2 + 'px,' + (d.y / 2 - d.up) + 'px)' }, { transform: 'none' }], opt);
+  }
+
+  // Wordless beats. The page as drawn is how each beat ends, so it still reads with motion off.
   var story = [
-    { noise: 'dollop', draw: function (el) {
+    { noise: 'dollop', ms: 4000, draw: function (el) {
       var t = tableau(el), ship = make('div', 'aa-ship');
       ship.append(picture(9), who('happy', 'aa-captain'));
       t.append(ship);
-      move(ship, [{ transform: 'none' }, { transform: 'translateX(-3%)', offset: .15 }, { transform: 'translateX(0)', offset: .45 }, { transform: 'translateX(105%)' }],
-        { duration: 5000, fill: 'forwards', easing: 'ease-in' });
+      move(ship, [{ transform: 'none' }, { transform: 'translateX(-3%)', offset: .15 }, { transform: 'translateX(0)', offset: .45 }, { transform: 'translateX(130%)' }],
+        { duration: 4000, fill: 'forwards', easing: 'ease-in' });
     } },
-    { noise: 'bob', draw: function (el) {
+    { noise: 'bob', ms: 4000, draw: function (el) {
       var t = tableau(el), far = make('div', 'aa-ship aa-far'), left = make('div', 'aa-left', H.bob({ look: 'worried', suitcase: true }));
       far.append(picture(9, [9]));
-      t.append(far, make('div', 'aa-quay'), left);
+      t.append(far, left);
       move(far, [{ transform: 'translateX(-12%) scale(.92)' }, { transform: 'none' }], { duration: 2500, easing: 'ease-out' });
-      move(left, [{ transform: 'translateY(0)' }, { transform: 'translateY(-18%)' }, { transform: 'translateY(0)' }], { duration: 600, delay: 1400, iterations: 3 });
+      move(left, [{ transform: 'translateY(0)' }, { transform: 'translateY(-18%)' }, { transform: 'translateY(0)' }], { duration: 600, delay: 1200, iterations: 3 });
     } },
-    { draw: function (el) {
-      var t = tableau(el), ship = make('div', 'aa-ship'), boat = picture(10), captain = who('idle', 'aa-captain');
+    { ms: 4200, draw: function (el) {
+      var t = tableau(el), ship = make('div', 'aa-ship'), boat = picture(10), captain = who('happy', 'aa-captain');
+      ship.append(boat, captain); t.append(ship);
+      move(ship, [{ transform: 'translateX(130%)' }, { transform: 'none' }], { duration: 1300, easing: 'ease-out', fill: 'backwards' });
+      // The last Bob hops into the empty seat; then Dollop hops into the empty space by the funnel.
+      jump(boat.querySelectorAll('.aa-sit')[9], t, .2, { duration: 800, delay: 1400, fill: 'backwards' });
+      jump(captain, t, .82, { duration: 900, delay: 2400, fill: 'backwards' });
+      setTimeout(function () { if (t.isConnected) H.noise('dollop'); }, 3200);
+    } },
+    { ms: 5500, draw: function (el) {
+      var t = tableau(el), ship = make('div', 'aa-ship'), boat = picture(5);
       var up = flag(dots(5, 'dice'), 'aa-rise');
-      ship.append(boat, captain); t.append(ship, make('div', 'aa-quay'), up);
-      var last = boat.querySelectorAll('.aa-sit')[9];
-      move(ship, [{ transform: 'translateX(105%)' }, { transform: 'none' }], { duration: 1300, easing: 'ease-out', fill: 'backwards' });
-      // The last Bob hops from the quay into the empty seat.
-      var r = last.getBoundingClientRect(), box = t.getBoundingClientRect();
-      var dx = box.left + box.width * .2 - r.left, dy = box.top + box.height * .8 - r.top;
-      move(last, [{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'translate(' + dx / 2 + 'px,' + (dy / 2 - box.height * .2) + 'px)' }, { transform: 'none' }],
-        { duration: 800, delay: 1400, fill: 'backwards' });
-      // Dollop sits on him, then shuffles off. End place is his own, at the back of the boat.
-      var d = captain.getBoundingClientRect(), sx = r.left + r.width / 2 - d.left - d.width / 2, sy = r.bottom - d.bottom + d.height * .1;
-      move(captain, [
-        { transform: 'none' }, { transform: 'translate(' + sx + 'px,' + (sy - box.height * .25) + 'px)', offset: .15 },
-        { transform: 'translate(' + sx + 'px,' + sy + 'px) scale(1.06,.9)', offset: .3 },
-        { transform: 'translate(' + sx + 'px,' + sy + 'px)', offset: .55 },
-        { transform: 'translate(' + (sx - 24) + 'px,' + sy + 'px) rotate(-7deg)', offset: .65 },
-        { transform: 'translate(' + (sx - 48) + 'px,' + sy + 'px) rotate(7deg)', offset: .75 },
-        { transform: 'none' }], { duration: 2200, delay: 2000 });
-      move(up, [{ transform: 'translateY(70%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 700, delay: 4000, fill: 'backwards' });
-      setTimeout(function () { if (t.isConnected) H.noise('dollop'); }, 2300);
+      ship.append(boat); t.append(ship, up, who('point', 'aa-ashore'));
+      move(up, [{ transform: 'translateY(70%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, fill: 'backwards' });
+      [].slice.call(boat.querySelectorAll('.aa-sit'), 0, 5).forEach(function (seat, i) {
+        jump(seat, t, .14 + i * .09, { duration: 500, delay: 600 + i * 550, fill: 'backwards' });
+        setTimeout(function () { if (t.isConnected) { H.noise('bob'); H.sayNumber(i + 1); } }, 1100 + i * 550);
+      });
     } }
   ];
 
   var saidTry = '', turn = 0;
 
+  var EYES = '<svg viewBox="0 0 100 100" aria-hidden="true"><g class="aa-eyes"><ellipse cx="34" cy="46" rx="13" ry="16" fill="#fff" stroke="#2b2250" stroke-width="4"/><ellipse cx="66" cy="46" rx="13" ry="16" fill="#fff" stroke="#2b2250" stroke-width="4"/><circle cx="36" cy="49" r="6" fill="#2b2250"/><circle cx="64" cy="49" r="6" fill="#2b2250"/></g><path d="M38 72q12 10 24 0" fill="none" stroke="#2b2250" stroke-width="5" stroke-linecap="round"/></svg>';
+
   function show(el, q, ctx) {
     var root = make('div', 'aa'), sign = make('div', 'aa-sign'), sea = make('div', 'aa-sea'), quay = make('div', 'aa-load');
-    var captain = who('idle', 'aa-dollop'), card, shutting, nudge, wasFull = false, serial = ++turn;
+    var captain = who('idle', 'aa-dollop'), card, shutting, nudge, mended = null, serial = ++turn;
     var keepOpen = false;
     if (ctx.scene) ctx.scene.still(true);
 
     if (q.kind === 'porthole') {
-      card = make('button', 'aa-port', '<span class="aa-glass">' + bobsAt(q.n, q.layout) + '</span><span class="aa-lid"><b></b></span>');
+      card = make('button', 'aa-port', '<span class="aa-glass">' + bobsAt(q.n, q.layout) + '</span><span class="aa-lid">' + EYES + '</span>');
       card.type = 'button'; card.setAttribute('aria-label', 'Porthole: look again');
       card.addEventListener('click', function () { H.tick(); look(1800); ctx.changed(); });
+      // Shut, it blinks: "tap me".
+      var eyes = card.querySelector('.aa-eyes');
+      move(eyes, [{ transform: 'none', offset: 0 }, { transform: 'none', offset: .88 }, { transform: 'scaleY(.08)', offset: .93 }, { transform: 'none', offset: 1 }], { duration: 2400, iterations: Infinity });
     } else {
       card = make('button', 'aa-flagbtn');
       card.type = 'button'; card.setAttribute('aria-label', 'The flag: hear what to do');
@@ -122,56 +135,65 @@
       if (!keepOpen) shutting = setTimeout(function () { card.classList.remove('is-open'); }, ms);
     }
 
-    sign.append(captain, card);
-    root.append(sign, sea, quay);
+    sign.append(card);
+    root.append(sign, sea, quay, captain);
     el.append(root);
     H.still(root, true);
 
-    var f = H.frame(sea, quay, { boats: [10], onChange: function (n) {
+    var f = H.frame(sea, quay, { boats: [10], colour: HULLS[(ctx.stage - 1) % HULLS.length], onChange: function (n) {
       ctx.changed();
       clearTimeout(nudge);
-      if (n === 10 && !wasFull) { f.wave(); H.say('full-boat'); }
-      wasFull = n === 10;
+      if (mended && n === q.n) { var done = mended; mended = null; f.lock(true); pose('happy'); done(); return; }
       // The very first boat: say what comes next once the child has stopped loading.
-      if (q.kind === 'dots' && ctx.stage === 1 && n && n < 10) nudge = setTimeout(function () { if (serial === turn && window.HARBOUR_TEST.ready()) H.say('ring-the-bell'); }, 4500);
+      if (q.kind === 'dots' && ctx.stage === 1 && n && !mended) nudge = setTimeout(function () { if (serial === turn && window.HARBOUR_TEST.ready()) H.say('ring-the-bell'); }, 4500);
     } });
     if (q.kind === 'porthole') look(2200);
 
-    function pose(p) { captain.innerHTML = H.who.dollop({ pose: p }); H.still(captain, false); }
+    function pose(p) { captain.innerHTML = H.who.dollop({ pose: p }); H.still(captain, p === 'point' || p === 'idle'); }
 
     return {
       answer: function () { return f.count() || null; },
       right: function () {
-        clearTimeout(nudge);
+        clearTimeout(nudge); f.lock(true);
         keepOpen = true; if (q.kind === 'porthole') look();
         H.still(root, false); if (ctx.scene) ctx.scene.still(false);
         pose('happy'); f.ghosts(0);
-        H.say([turn % 2 ? 'yes' : 'brilliant'].concat(H.numberIds(q.n)));
-        return new Promise(function (ok) { setTimeout(function () { f.sail().then(ok); }, 900); });
+        // Ten, and right: the whole boat does a wave.
+        var full = q.n === 10;
+        if (full) f.wave();
+        H.say(full ? ['full-boat'] : [turn % 2 ? 'yes' : 'brilliant'].concat(H.numberIds(q.n)));
+        return new Promise(function (ok) { setTimeout(function () { f.sail().then(ok); }, full ? 1900 : 900); });
       },
       slip: function () {
-        clearTimeout(nudge);
+        clearTimeout(nudge); f.lock(true);
         pose('oops');
         if (q.kind === 'porthole') { keepOpen = true; look(); }
         return new Promise(function (ok) { setTimeout(ok, 900); }).then(function () {
           if (serial !== turn) return;
           H.say('count-with-me');
           return new Promise(function (ok) { setTimeout(ok, 1300); }).then(function () { return f.why(q.n, H.sayNumber); });
-        }).then(function () {
-          captain.innerHTML = H.who.dollop({ pose: 'point' }); H.still(captain, true);
-          // The porthole closes again once there has been time to compare.
-          if (q.kind === 'porthole') { keepOpen = false; look(2500); }
         });
       },
-      // After two slips, the earlier picture comes back.
+      // The child puts the load right; then the runner gives the same flag with an empty boat.
+      mend: function () {
+        pose('point');
+        return new Promise(function (ok) { mended = ok; });
+      },
+      // After two slips, or on a second go, the earlier picture comes back.
       help: function () {
         if (q.kind === 'dots') f.ghosts(q.n);
-        else if (q.kind === 'numeral') { card.querySelector('.aa-cloth').innerHTML = '<span class="aa-numeral">' + q.n + '</span>' + dots(q.n, 'row'); card.querySelector('.aa-cloth').classList.add('aa-both'); }
+        else if (q.kind === 'numeral') { var c = card.querySelector('.aa-cloth'); c.innerHTML = '<span class="aa-numeral">' + q.n + '</span>' + dots(q.n, 'row'); c.classList.add('aa-both'); }
         else { keepOpen = true; look(); }
       },
       ghost: function () {
-        if (f.count()) return [document.querySelector('.hb-bell')];
-        return q.kind === 'porthole' ? [card, f.queue] : [f.queue, document.querySelector('.hb-bell')];
+        var bell = document.querySelector('.hb-bell');
+        if (mended) {
+          var spare = sea.querySelectorAll('.is-spare');
+          return [spare.length ? spare[spare.length - 1] : f.queue];
+        }
+        if (f.count()) return [bell];
+        if (q.kind === 'porthole') return card.classList.contains('is-open') ? [f.queue, bell] : [card];
+        return [f.queue, bell];
       },
       key: function (e) {
         if (e.key === '+' || e.key === '=') f.add();
@@ -183,7 +205,8 @@
       test: {
         right: function () { load(q.n); },
         // Too many first; the next wrong answer is too few (or, for a flag of one, more still).
-        wrong: function () { load(f.count() > q.n ? (q.n > 1 ? q.n - 1 : q.n + 2) : q.n + 1); }
+        wrong: function () { load(wrongs++ % 2 && q.n > 1 ? q.n - 1 : q.n + 1); },
+        mend: function () { load(q.n); }
       }
     };
     function load(n) {
@@ -191,6 +214,7 @@
       while (f.count() < n) f.queue.click();
     }
   }
+  var wrongs = 0;
 
   document.addEventListener('harbour:surprise', function () { H.noise('splash'); });
 
@@ -208,13 +232,22 @@
       show: show,
       cover: function (el) {
         var t = tableau(el), ship = make('div', 'aa-ship');
-        ship.append(picture(9, [9]), who('happy', 'aa-captain')); t.append(ship);
+        ship.append(picture(9, [9])); t.append(ship, who('happy', 'aa-ashore'));
+      },
+      // The full boat sails off and the next one comes in.
+      between: function (el, stop, next) {
+        var t = tableau(el), old = make('div', 'aa-ship aa-gone'), fresh = make('div', 'aa-ship');
+        old.append(picture(10, [], HULLS[(next - 2) % HULLS.length]));
+        fresh.append(picture(0, [], HULLS[(next - 1) % HULLS.length]));
+        t.append(old, fresh, who('happy', 'aa-ashore'));
+        move(old, [{ transform: 'none', opacity: 1 }, { transform: 'translateX(130%)', opacity: 1 }], { duration: 1500, delay: 300, easing: 'ease-in', fill: 'both' });
+        move(fresh, [{ transform: 'translateX(-130%)' }, { transform: 'none' }], { duration: 1400, delay: 1500, easing: 'ease-out', fill: 'backwards' });
+        return 3300;
       },
       finish: function (el) {
-        el.hidden = false;
         var t = tableau(el), ship = make('div', 'aa-ship');
-        ship.append(picture(10), who('happy', 'aa-captain')); t.append(ship);
-        move(ship, [{ transform: 'translateX(-70%)' }, { transform: 'none' }], { duration: 1600, easing: 'ease-out' });
+        ship.append(picture(10)); t.append(ship, who('happy', 'aa-ashore'));
+        move(ship, [{ transform: 'translateX(-130%)' }, { transform: 'none' }], { duration: 1600, easing: 'ease-out' });
       }
     }
   });

@@ -8,51 +8,53 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../kit/harbour.css">
 <style>
-  /* Play: the flag and Dollop, the boat, the queue. Side by side when the screen is wide. */
-  .aa { width: 100%; height: 100%; display: grid; grid-template: "sign" auto "sea" minmax(0, 1fr) "load" auto / minmax(0, 1fr); gap: 6px; padding: 0 4px; box-sizing: border-box; }
-  .aa-sign { grid-area: sign; display: flex; justify-content: center; align-items: flex-end; gap: 14px; }
+  /* Play: the flag, the boat, the queue; Dollop stands on the quay. Side by side when the screen is wide. */
+  .aa { width: 100%; height: 100%; display: grid; grid-template: "sign" auto "sea" minmax(0, 1fr) "load" auto / minmax(0, 1fr); gap: 4px; padding: 0 4px; box-sizing: border-box; }
+  .aa-sign { grid-area: sign; display: flex; justify-content: center; align-items: center; min-height: 0; }
   .aa-sea { grid-area: sea; position: relative; min-height: 0; }
   .aa-load { grid-area: load; display: flex; justify-content: center; }
   .hb-area > .aa, .aa > * { pointer-events: none; }
   .aa button, .hf-boat { pointer-events: auto; }
-  .aa-dollop { width: clamp(96px, 20vmin, 220px); height: clamp(96px, 20vmin, 220px); }
+  .aa-dollop { position: fixed; left: 4px; bottom: 4px; width: clamp(64px, min(26vw, 13vh), 170px); height: clamp(64px, min(26vw, 13vh), 170px); }
   .aa-flagbtn, .aa-port { border: 0; padding: 0; margin: 0; background: none; cursor: pointer; }
   .aa-flag { position: relative; display: flex; align-items: flex-start; }
   .aa-flag > i { width: 10px; align-self: stretch; margin-right: -4px; border-radius: 6px; background: #d9a25a; border: 3px solid #2b2250; }
-  .aa-cloth { width: clamp(180px, 30vmin, 300px); height: clamp(136px, 22vmin, 220px); margin: 6px 0 18px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px;
+  .aa-cloth { width: clamp(180px, 30vmin, 300px); height: clamp(100px, 17vh, 220px); margin: 4px 0 12px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px;
     background: #fffdf7; border: 5px solid #2b2250; border-radius: 4px 26px 26px 4px; }
   .aa-cloth svg { width: 100%; height: 100%; min-height: 0; }
-  .aa-numeral { font: 400 clamp(92px, 16vmin, 170px)/1 "Fredoka One", sans-serif; color: #2b2250; }
-  .aa-both .aa-numeral { font-size: clamp(70px, 11vmin, 120px); }
+  .aa-numeral { font: 400 clamp(72px, 13vh, 170px)/1 "Fredoka One", sans-serif; color: #2b2250; }
+  .aa-both .aa-numeral { font-size: clamp(52px, 9vh, 120px); }
   .aa-both svg { flex: 1; }
-  .aa-port { position: relative; width: clamp(190px, 38vmin, 340px); max-width: 100%; aspect-ratio: 1; flex: none; border-radius: 50%; overflow: hidden; border: 10px solid #ffc737; outline: 5px solid #2b2250; background: #cdeefa; margin: 6px; }
+  .aa-port { position: relative; width: min(62vw, 26vh, 380px); height: min(62vw, 26vh, 380px); flex: none; box-sizing: border-box; border-radius: 50%; overflow: hidden; border: 8px solid #ffc737; outline: 5px solid #2b2250; background: #cdeefa; margin: 6px; }
   .aa-glass, .aa-lid { position: absolute; inset: 0; }
   .aa-glass { visibility: hidden; }
   .aa-glass span { position: absolute; }
   .aa-port.is-open .aa-glass { visibility: visible; }
   .aa-lid { background: radial-gradient(circle, #b98a55 58%, #9c6f42); transition: transform .28s ease-in; }
-  .aa-lid b { position: absolute; left: 50%; top: 50%; width: 34%; height: 34%; margin: -17% 0 0 -17%; border-radius: 50%; border: 8px solid #2b2250; box-sizing: border-box; background: #ffc737; }
+  .aa-lid svg { width: 100%; height: 100%; }
+  .aa-eyes { transform-origin: 50px 46px; }
   .aa-port.is-open .aa-lid { transform: translateY(-101%); }
   @media (min-aspect-ratio: 1/1) {
-    .aa { grid-template: "sign sea" minmax(0, 1fr) "sign load" auto / minmax(200px, 30%) minmax(0, 1fr); padding: 0 16px; }
-    .aa-sign { flex-direction: column-reverse; justify-content: center; align-items: center; }
+    .aa { grid-template: "sign sea" minmax(0, 1fr) "sign load" auto / minmax(180px, 30%) minmax(0, 1fr); padding: 0 16px; }
+    .aa-sign { padding-bottom: clamp(70px, 14vh, 150px); }
+    .aa-port { width: min(27vw, 46vh, 380px); height: min(27vw, 46vh, 380px); }
+    .aa-cloth { width: clamp(150px, 24vw, 300px); height: clamp(110px, 24vh, 220px); }
   }
 
-  /* Pictures: story, first and last screens. */
-  .hb-frame { width: min(94vw, 62vh); height: auto; aspect-ratio: 1; border-radius: 30px; }
-  .hb-story .hb-frame { width: min(94vw, 80vh); }
-  .aa-tale { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 30px; container-type: size; background: linear-gradient(#9edcf4, #d9f3fb 52%, #3fa9cc 52%, #1f7fae); }
-  .aa-water { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: rgba(15, 95, 140, .5); }
-  .aa-ship { position: absolute; left: 3cqw; width: 94cqw; bottom: 16cqh; }
+  /* Pictures (cover, story, between stages, finish): boats on the real sea, people on the real quay. */
+  .aa-tale { position: absolute; inset: 0; container-type: size; }
+  .aa-ship { position: absolute; --w: min(92cqw, 68cqh, 760px); width: var(--w); left: calc(50cqw - var(--w) / 2); bottom: 21cqh; }
   .aa-boat { position: relative; width: 100%; aspect-ratio: 680 / 440; }
   .aa-boat > .hb-boat { position: absolute; inset: 0; }
   .aa-sit { position: absolute; }
-  .aa-captain { position: absolute; left: -3cqw; bottom: 68%; width: 27cqw; height: 27cqw; }
-  .aa-far { bottom: 34cqh; left: 14cqw; width: 80cqw; }
-  .aa-quay { position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: repeating-linear-gradient(90deg, #dca05c 0 9%, #c4874a 9% 9.6%); border-top: 4px solid #2b2250; }
-  .aa-left { position: absolute; left: 12cqw; bottom: 12cqh; width: 24cqw; height: 25cqw; }
-  .aa-rise { position: absolute; right: 4cqw; top: 3cqh; }
-  .aa-rise .aa-cloth { width: 28cqw; height: 24cqw; }
+  .aa-captain { position: absolute; left: -4%; bottom: 72%; width: 28%; aspect-ratio: 1; }
+  .aa-ashore { position: absolute; right: 3cqw; bottom: 9cqh; width: min(28cqw, 19cqh, 220px); height: min(28cqw, 19cqh, 220px); }
+  .hb-cover .aa-ashore, .hb-finish .aa-ashore { right: auto; left: 2cqw; bottom: 14cqh; }
+  .hb-story .aa-ashore { right: auto; left: 2cqw; }
+  .aa-far { --w: min(72cqw, 54cqh, 600px); bottom: 36cqh; }
+  .aa-left { position: absolute; left: 8cqw; bottom: 5cqh; width: min(24cqw, 16cqh); height: min(25cqw, 17cqh); }
+  .aa-rise { position: absolute; right: 4cqw; bottom: calc(22cqh + min(92cqw, 68cqh, 760px) * .65); }
+  .aa-rise .aa-cloth { width: min(30cqw, 30cqh, 280px); height: min(24cqw, 22cqh, 220px); }
 
   .aa-shut { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(90vw, 440px); text-align: center; }
   .aa-shut-pic { width: 180px; height: 180px; margin: 0 auto; }

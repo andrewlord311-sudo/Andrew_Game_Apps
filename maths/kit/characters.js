@@ -131,7 +131,7 @@
     const tailTip = pose === "idle" || pose === "joke" ? "" : `<path d="M31,97 C28,112 14,124 6,140 Q18,141 25,136 Q30,142 38,135 Q46,139 52,131 C60,122 58,104 48,98 Q38,92 31,97 Z" fill="${mid}" ${o}/><path d="M36,106 Q32,120 24,129 M46,110 Q43,121 37,129" fill="none" stroke="${dark}" stroke-width="2" stroke-linecap="round"/>`;
     const body = `<path d="M50,80 C68,76 88,90 87,110 C86,128 70,137 52,135 C34,135 18,138 6,140 C12,126 22,116 28,102 C32,90 40,82 50,80 Z" fill="${pale}" ${o}/>
       <path d="M72,88 C84,96 87,118 70,130 C80,116 78,100 66,90 Z" fill="${white}"/><path d="M70,102 q4,3 7,0 M68,111 q4,3 8,0 M64,120 q4,3 8,0" fill="none" stroke="${mid}" stroke-width="1.8" stroke-linecap="round"/>`;
-    return svg("twill", "Twill the heron", 126, 200, pose, `${legs}<g class="hb-breathe">${pose === "happy" ? wing(38, 96, -52, -1) : ""}
+    return svg("twill", "Twill the heron", 126, 200, pose, `${pose === "happy" ? "" : legs}<g class="hb-breathe">${pose === "happy" ? legs + wing(38, 96, -52, -1) : ""}
       ${limb("M57,48 C62,62 46,68 50,92", 12.6, white)}${body}${tailTip}<path d="M44,86 h12" stroke="${pale}" stroke-width="6"/>${scarf}${head}
       ${pose === "happy" ? wing(76, 96, 52) : pose === "point" ? wing(70, 98, 84) : pose === "oops" ? wing(74, 98, 14) : folded}</g>${pose === "oops" ? drop(33, 40) : ""}${pose === "happy" ? stars([[14, 58, 1.2], [112, 20, 1.5], [104, 128, 1]]) : ""}`, p.flip);
   }
@@ -160,7 +160,7 @@
       : mood === "oops" ? `<path d="M${bx - 11},90 q3.7,-6 7.4,0 t7.4,0 t7.4,0" fill="none" ${line(2.4)}/>`
       : joke ? `<ellipse cx="${bx}" cy="79" rx="5" ry="5.6" fill="#6e1f3a" ${line(2)}/><path d="M${bx + 3},84 q4,7 .5,10 q-4,-2 -.5,-10" fill="#a9e4ff" ${line(1.4)}/>` : `<path d="M${bx - 10},85 Q${bx},95 ${bx + 10},85" fill="none" ${line(2.4)}/>`;
     const biscuit = joke ? `<g><ellipse cx="156" cy="113" rx="24" ry="7" fill="#eaf4ff" ${o}/><ellipse cx="156" cy="111" rx="15" ry="3.6" fill="#b8d2ee"/><path d="M142,103 q0,-5 4,-6 q2,-5 8,-4 q5,-3 8,1 q6,0 7,5 q3,4 0,7 q-3,5 -13,5 q-13,0 -14,-8 Z" fill="#e9ab59" ${o}/><g fill="#6b3a21"><circle cx="150" cy="101" r="1.9"/><circle cx="157" cy="98" r="1.9"/><circle cx="163" cy="103" r="1.9"/><circle cx="155" cy="106" r="1.7"/></g></g>` : "";
-    return svg("snick", "Snick the crab", 180, 128, pose, `${legs}${biscuit}<g class="hb-breathe">${joke ? "" : arm(C[0], -1) + arm(C[1], 1)}<g ${joke ? 'class="hb-stretch"' : ""}>${stalks}${EY.map(ball).join("")}</g>
+    return svg("snick", "Snick the crab", 180, 128, pose, `${pose === "happy" ? "" : legs}${biscuit}<g class="hb-breathe">${pose === "happy" ? legs : ""}${joke ? "" : arm(C[0], -1) + arm(C[1], 1)}<g ${joke ? 'class="hb-stretch"' : ""}>${stalks}${EY.map(ball).join("")}</g>
       <path d="M${bx - 54},84 C${bx - 54},62 ${bx - 28},54 ${bx},54 C${bx + 28},54 ${bx + 54},62 ${bx + 54},84 C${bx + 54},104 ${bx + 30},113 ${bx},113 C${bx - 30},113 ${bx - 54},104 ${bx - 54},84 Z" fill="${coral}" ${o}/>
       <path d="M${bx + 8},111 C${bx + 40},110 ${bx + 54},98 ${bx + 51},80 C${bx + 46},96 ${bx + 30},104 ${bx},104 C${bx - 16},104 ${bx - 34},100 ${bx - 44},94 C${bx - 34},107 ${bx - 14},112 ${bx + 8},111 Z" fill="${dark}" opacity=".5"/>
       <ellipse cx="${bx - 27}" cy="66" rx="12" ry="4.4" fill="#fff" opacity=".4" transform="rotate(-20 ${bx - 27} 66)"/><g fill="${light}"><circle cx="${bx + 24}" cy="64" r="3"/><circle cx="${bx + 33}" cy="69" r="2.1"/><circle cx="${bx + 14}" cy="61" r="1.8"/></g>
@@ -245,5 +245,5 @@
     if (on) [el, ...el.querySelectorAll(".hb-scene")].forEach(s => s.classList.remove("is-cloud", "is-lighthouse", "is-whale", "is-barrel"));   // put any surprise away at once
   };
   HARBOUR.who = { dollop, twill, snick, fettle };
-  HARBOUR.INK = INK;
+  HARBOUR.INK = INK; HARBOUR.hats = HATS;
 })();

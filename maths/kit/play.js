@@ -13,15 +13,18 @@
      answer()  -> current answer, or null if not ready yet
      right()   -> celebrate; may return a promise
      slip(a)   -> show why it is not so; may return a promise
-     mend()    -> promise, resolves when the child has put it right (then same question again)
+     mend()    -> promise, resolves when the child has put it right (then same question, from new)
      help()    -> bring back the earlier picture (after two slips)
      ghost()   -> [elements] the ghost hand touches for the first move
      key(e)    -> extra keys (Tab, arrows, Enter and Space already work)
      test: { right(), wrong(), mend() }  press the real controls
-   game.cover(el), game.finish(el, stop): optional pictures for the first and last screens.
-   HARBOUR.makeRound(questions, stop, stage, stages, seed, earlier) -> 6 questions (pure).
+   game.cover(el), game.finish(el, stop): full-screen pictures for the first and last screens.
+   game.between(el, stop, nextStage) -> ms: the short celebration before a new stage.
+   HARBOUR.makeRound(questions, stop, stage, stages, seed, earlier, last) -> 6 questions (pure).
    window.HARBOUR_TEST: start() skip() ready() state() question() answerRight() answerWrong() mend()
-   ?stop=N picks the stop. Saves to localStorage harbour.v1: {done:{stop:[stages]}, seen, mute}. */
+   ?stop=N&stage=M picks both. A stage is done with 4 unaided in the last 5; else the round repeats with
+   the earlier picture (twice), then moves on as tried. A mended question is shown again from new.
+   Saves to localStorage harbour.v1: {done:{stop:[stages]}, tried, seen, mute}. */
 (function (root) {
   var H = root.HARBOUR = root.HARBOUR || {};
 
@@ -35,7 +38,7 @@
   }
 
   // Four new and two from an earlier stage, no repeats. earlier = [stop, stage] or null.
-  H.makeRound = function (Q, stop, stage, stages, seed, earlier) {
+  H.makeRound = function (Q, stop, stage, stages, seed, earlier, last) {
     if (earlier === undefined) earlier = stage > 1 ? [stop, stage - 1] : null;
     var seen = {}, round = [];
     function take(st, sg, n, s) {
@@ -48,8 +51,23 @@
     }
     if (earlier) take(earlier[0], earlier[1], 2, seed + 500009);
     take(stop, stage, 6 - round.length, seed);
-    return shuffle(round, seed + 3);
+    return apart(shuffle(round, seed + 3), last);
   };
+  function key(q) { return q && q.n !== undefined ? q.n : JSON.stringify(q); }
+  // Reorder so that no number comes twice running (nor straight after `last`).
+  function apart(pool, last) {
+    var out = [], before = last ? key(last) : null;
+    while (pool.length) {
+      var best = -1, most = 0;
+      pool.forEach(function (q, i) {
+        var k = key(q), n = pool.filter(function (o) { return key(o) === k; }).length;
+        if (k !== before && n > most) { most = n; best = i; }
+      });
+      var q = pool.splice(Math.max(0, best), 1)[0];
+      out.push(q); before = key(q);
+    }
+    return out;
+  }
   if (typeof module !== 'undefined' && module.exports) module.exports = { makeRound: H.makeRound };
   if (typeof document === 'undefined') return;
 
@@ -68,8 +86,13 @@
     ':where(.hb-stage button:focus-visible,.hb-stage a:focus-visible){outline:5px solid #e4572e;outline-offset:3px}' +
     ':where(.hb-bell){min-width:96px;min-height:96px;border:0;background:none;font-size:4rem;cursor:pointer}' +
     ':where(.hb-bell.is-wait){animation:hb-wig .5s ease 2}' +
-    ':where(.hb-over){position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fdf3dc;padding:16px;text-align:center}' +
-    ':where(.hb-frame){width:min(92vw,720px);height:min(62vh,480px);display:flex;align-items:center;justify-content:center;overflow:hidden}' +
+    ':where(.hb-over){position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fdf3dc;padding:12px;text-align:center}' +
+    '.hb-over>:not(.hb-scene){position:relative;z-index:1}.hb-over>.hb-frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}' +
+    '.hb-over.has-art{justify-content:space-between}.hb-over .hb-title{text-shadow:0 0 8px #fff,0 0 3px #fff}' +
+    '.hb-over.hb-story{justify-content:flex-end;align-items:flex-end}' +
+    '@media (max-width:360px){.hb-stage .hb-bar{gap:6px;padding:6px}.hb-stage .hb-dots{gap:4px}.hb-stage .hb-dot{width:9px;height:9px}}' +
+    '@media (max-height:600px),(max-width:360px){.hb-stage .hb-bar{padding:6px}.hb-stage .hb-bar .hb-btn{width:56px;height:56px;min-width:56px;min-height:56px;padding:0}.hb-stage .hb-foot{min-height:0}.hb-stage .hb-bell{width:76px;height:80px;min-width:76px;min-height:80px;padding:2px}}' +
+    '@media (max-height:500px) and (min-aspect-ratio:1/1){.hb-stage .hb-foot{position:absolute;right:8px;bottom:4px}}' +
     ':where(.hb-row){display:flex;gap:16px;flex-wrap:wrap;justify-content:center}' +
     ':where(.hb-hand){position:fixed;z-index:8;pointer-events:none;width:56px;height:64px;margin:-4px 0 0 -18px;transition:left .7s,top .7s,transform .15s}' +
     ':where(.hb-hand.tap){transform:scale(.82)}' +
@@ -110,7 +133,7 @@
       mine[0] || { stop: asked || 0, title: game.title };
     var stop = info.stop, stages = count(info);
 
-    var state = 'cover', stage, round, index, view = null, q = null, slips, unaided, again = 0;
+    var state = 'cover', stage, round, index, view = null, q = null, slips, unaided, repeats = 0;
     var idle = 0, hand = null, handRun = 0, serial = 0, storyEnd = null;
 
     document.documentElement.classList.add('hb-page');
@@ -147,10 +170,10 @@
     // Ghost hand
     function noHand() { handRun++; clearTimeout(idle); if (hand) hand.remove(); hand = null; }
     function ready() { bell.classList.toggle('is-ready', state === 'ask' && !!view && !!view.answer && view.answer() != null); }
-    function rest() { ready(); noHand(); if (state === 'ask') idle = setTimeout(ghost, 8000); }
+    function rest() { ready(); noHand(); if (state === 'ask' || state === 'mend') idle = setTimeout(ghost, 8000); }
     function ghost() {
       noHand();
-      if (state !== 'ask' || !view || !view.ghost) return;
+      if ((state !== 'ask' && state !== 'mend') || !view || !view.ghost) return;
       var targets = [].concat(view.ghost() || []).filter(Boolean), run = handRun;
       if (!targets.length) return;
       hand = el('div', 'hb-hand', HAND); hand.setAttribute('aria-hidden', 'true');
@@ -186,7 +209,11 @@
       else if (view.key && (state === 'ask' || state === 'mend')) view.key(e);
     });
 
-    function overlay(cls) { var o = el('div', 'hb-over ' + cls); wrap.append(o); return o; }
+    function overlay(cls) {
+      var o = el('div', 'hb-over ' + cls); wrap.append(o);
+      if (H.scene) try { H.scene(o, { time: game.time || 'day', weather: game.weather || 'clear' }); } catch (e) { console.error(e); }
+      return o;
+    }
     function focusIn(b) { b.focus({ preventScroll: true }); }
 
     // Story: three scenes over the top of everything, skippable.
@@ -213,17 +240,19 @@
     }
     // After a replay: carry on where we were.
     function resume() {
-      if (state === 'ask') { speak(); rest(); }
+      if (state === 'ask' || state === 'mend') { speak(); rest(); }
       replay.blur();
     }
 
     function cover() {
-      var o = overlay('hb-cover'), h = el('h1', 'hb-title');
+      var o = overlay('hb-cover' + (game.cover ? ' has-art' : '')), h = el('h1', 'hb-title');
       h.textContent = game.title || info.title || '';
       var go = button('hb-btn--go hb-go', 'Play', 'Play &#9654;', function () {
         if (state !== 'cover') return;
         o.remove(); state = 'starting';
         var first = 1; while (first <= stages && doneOf(stop).indexOf(first) >= 0) first++;
+        var chosen = +new URLSearchParams(location.search).get('stage');
+        if (chosen >= 1 && chosen <= stages && chosen === Math.floor(chosen)) first = chosen;
         var begin = function () { startStage(first > stages ? 1 : first); };
         if (H.store.get().seen[stop]) begin(); else story(begin);
       });
@@ -239,15 +268,15 @@
     }
     function startStage(sg) {
       stage = sg; index = 0; unaided = [];
-      round = H.makeRound(Q, stop, sg, stages, Math.floor(Math.random() * 1e9), earlierOf(sg));
+      round = H.makeRound(Q, stop, sg, stages, Math.floor(Math.random() * 1e9), earlierOf(sg), q);
       if (!round.length) return finish();
       ask();
     }
     function speak() { if (game.prompt && q != null) H.say(game.prompt(q)); }
     function clear() { if (view && view.destroy) view.destroy(); view = null; area.innerHTML = ''; }
 
-    function ask() {
-      clear(); slips = 0; q = round[index]; serial++; state = 'ask';
+    function ask(anew) {
+      clear(); if (!anew) slips = 0; q = round[index]; serial++; state = 'ask';
       dots.innerHTML = '';
       round.forEach(function (_, i) { dots.append(el('span', 'hb-dot dot' + (i < index ? ' on' : ''))); });
       var n = serial;
@@ -256,8 +285,9 @@
         changed: function () { if (n === serial) rest(); },
         answer: function (a) { if (n === serial && !hasBell) judge(a); }
       }) || {};
+      if ((repeats || slips >= 2) && view.help) view.help();
       speak(); rest();
-      if (stage === 1 && index === 0 && !again) idle = (clearTimeout(idle), setTimeout(ghost, 900));
+      if (stage === 1 && index === 0 && !repeats && !anew) idle = (clearTimeout(idle), setTimeout(ghost, 900));
     }
 
     function ring() {
@@ -280,45 +310,68 @@
       } else {
         state = 'slip'; slips++; H.say('lets-look');
         setTimeout(function () { if (game.who) H.noise(game.who); }, hasBell ? 250 : 0);
-        var v = view;
+        var v = view, mending = false;
         after(900, v.slip && v.slip(a)).then(function () {
+          if (n !== serial) return;
           if (slips >= 2 && v.help) v.help();
           if (!v.mend) return;
+          state = 'mend'; mending = true;
           var mended = v.mend();
-          state = 'mend';
+          rest(); idle = (clearTimeout(idle), setTimeout(ghost, 500));
           return mended;
-        }).then(function () { if (n !== serial) return; state = 'ask'; speak(); rest(); });
+        }).then(function () {
+          if (n !== serial) return;
+          if (!mending) { state = 'ask'; speak(); rest(); return; }
+          state = 'mended'; noHand(); H.tick();
+          setTimeout(function again() {
+            if (n !== serial) return;
+            if (state === 'story') return setTimeout(again, 500);
+            ask(true);
+          }, 1100);
+        });
       }
     }
 
     function next() {
       if (state === 'story') return setTimeout(next, 500);
       if (++index < round.length) return ask();
-      // Move on after four unaided in the last five; otherwise one more round, then on regardless.
-      var good = unaided.slice(-5).filter(Boolean).length >= Math.min(4, unaided.length - 1);
-      if (!good && !again) { again = 1; return startStage(stage); }
-      again = 0;
+      // Done means four unaided in the last five. Otherwise the round again, with help; after two, move on.
+      var good = unaided.slice(-5).filter(Boolean).length >= Math.min(4, unaided.length);
+      if (!good && repeats < 2) { repeats++; return startStage(stage); }
+      repeats = 0;
       var sg = stage;
       H.store.set(function (d) {
-        d.done[stop] = d.done[stop] || [];
-        if (d.done[stop].indexOf(sg) < 0) d.done[stop].push(sg);
+        var put = good ? d.done : d.tried;
+        put[stop] = put[stop] || [];
+        if (put[stop].indexOf(sg) < 0) put[stop].push(sg);
+        if (good && d.tried[stop]) d.tried[stop] = d.tried[stop].filter(function (x) { return x !== sg; });
       });
-      if (sg < stages) { H.cheer(); startStage(sg + 1); } else finish();
+      if (sg < stages) between(sg + 1); else finish();
+    }
+
+    function between(sg) {
+      clear(); noHand(); state = 'between'; serial++; H.cheer();
+      if (scene) scene.still(false);
+      var o = overlay('hb-between'), pic = el('div', 'hb-frame');
+      o.append(pic);
+      var ms = game.between ? game.between(pic, stop, sg) : 0;
+      if (!game.between) o.append(el('h1', 'hb-title', 'Well done!'));
+      setTimeout(function () { o.remove(); startStage(sg); }, ms || 1800);
     }
 
     function finish() {
       clear(); noHand(); if (scene) scene.still(false); q = null; state = 'finished'; serial++;
-      var o = overlay('hb-finish'), h = el('h1', 'hb-title', 'Well done!'), pic = el('div', 'hb-frame');
+      var o = overlay('hb-finish' + (game.finish ? ' has-art' : '')), h = el('h1', 'hb-title', 'Well done!'), pic = el('div', 'hb-frame');
       var row = el('div', 'hb-row');
-      if (game.finish) game.finish(pic, stop); else pic.hidden = true;
-      var after_ = stops.filter(function (s) { return s.stop === stop + 1; })[0];
+            var after_ = stops.filter(function (s) { return s.stop === stop + 1; })[0];
       var url = game.nextUrl || (after_ ? '/maths/games/' + after_.slug + '/?stop=' + after_.stop : '/maths/harbour/');
       var redo = button('hb-btn--sun hb-again', 'Play again', '&#8634; Again', function () {
         if (state !== 'finished') return;
         o.remove(); startStage(1);
       });
       var on = el('a', 'hb-btn hb-btn--go hb-next', 'Next &#9654;'); on.href = url;
-      row.append(redo, on); o.append(h, pic, row);
+      row.append(redo, on); o.append(h, row);
+      if (game.finish) { o.insertBefore(pic, row); game.finish(pic, stop); }
       H.cheer(); H.say('brilliant');
       setTimeout(function () { if (o.isConnected) focusIn(on); }, 600);
     }

@@ -148,6 +148,8 @@
 
   // ------------------------------------------------------------ the party: every filled boat sails past
   let sailing = 0;
+  // The flag counts the Bobs, so it always says 10. The stop number is the boat's name, on a lifebelt on the hull.
+  const belt = n => `<g stroke="#2b2250" stroke-width="4" stroke-linejoin="round"><circle cx="340" cy="367" r="42" fill="#fffdf2"/><path d="${[0, 90, 180, 270].map(a => { const p = (r, d) => { const t = (a + d) * Math.PI / 180; return `${(340 + r * Math.cos(t)).toFixed(1)},${(367 + r * Math.sin(t)).toFixed(1)}`; }; return `M${p(42, -20)} A42,42 0 0 1 ${p(42, 20)} L${p(29, 20)} A29,29 0 0 0 ${p(29, -20)} Z`; }).join(" ")}" fill="#ec4b42" stroke-width="3"/><circle cx="340" cy="367" r="29" fill="#fffdf2"/></g><text x="340" y="381" text-anchor="middle" font-family="'Fredoka One','Arial Rounded MT Bold',sans-serif" font-size="${n > 9 ? 37 : 42}" fill="#2b2250">${n}</text>`;
   function party(mine) {
     if (document.querySelector(".mp-party")) return;
     let list = stops.filter(isDone); if (!mine && list.length < stops.length) list = stops;      // the preview shows the whole fleet
@@ -160,9 +162,9 @@
     const fleet = el.querySelector(".mp-fleet"), bw = Math.min(VW * .62, VH * .5), still = quiet.matches; let i = 0;
     const run = ++sailing, launch = () => {
       if (run !== sailing) return;
-      const s = list[i % list.length], b = H.boat({ flag: s.stop, colour: A.HULL[s.slug] }), d = document.createElement("div"), lane = i % 2, bh = bw / b.ratio;
+      const s = list[i % list.length], b = H.boat({ flag: 10, colour: A.HULL[s.slug] }), d = document.createElement("div"), lane = i % 2, bh = bw / b.ratio;
       d.className = "mp-sail"; d.style.cssText = `top:${VH * (lane ? .8 : .7) - bh}px;width:${bw}px;height:${bh}px;z-index:${lane + 1};--far:${VW}px;animation-duration:${(9 * (VW + bw) / (VW + VH * .5)).toFixed(1)}s`;
-      d.innerHTML = `<div class="mp-helm" style="left:24%;top:-13%;width:30%;height:42%">${who[A.WHO[s.slug]]({ pose: "happy" })}</div>${b.svg}${b.seats.map(p => `<div class="mp-seat" style="left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%">${H.bob({ look: "happy" })}</div>`).join("")}`;
+      d.innerHTML = `<div class="mp-helm" style="left:24%;top:-13%;width:30%;height:42%">${who[A.WHO[s.slug]]({ pose: "happy" })}</div>${b.svg.replace(/<\/svg>$/, belt(s.stop) + "</svg>")}${b.seats.map(p => `<div class="mp-seat" style="left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%">${H.bob({ look: "happy" })}</div>`).join("")}`;
       if (still) fleet.innerHTML = ""; else d.addEventListener("animationend", e => { if (e.target === d) { d.remove(); } });
       fleet.appendChild(d); if (i % 5 === 0) H.cheer(); i++;
       if (i < list.length) setTimeout(launch, still ? 2600 : Math.max(2400, 9000 * bw * .62 / (VW + bw)));

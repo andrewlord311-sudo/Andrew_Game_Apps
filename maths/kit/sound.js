@@ -6,12 +6,18 @@
   var KEY = 'harbour.v1', memory = null, ac = null, out = null, noiseBuf = null;
 
   H.store = H.store || {
+    // Whatever is on the device, hand back a sound shape: a damaged save must never blank a game.
     get: function () {
       var d = memory;
       try { d = JSON.parse(localStorage.getItem(KEY)) || d; } catch (e) {}
-      d = d && typeof d === 'object' ? d : {};
-      d.done = d.done || {}; d.seen = d.seen || {};
-      return d;
+      function object(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+      function stages(v) {
+        var from = object(v), to = {};
+        Object.keys(from).forEach(function (k) { if (Array.isArray(from[k])) to[k] = from[k].filter(Number.isInteger); });
+        return to;
+      }
+      d = object(d);
+      return { done: stages(d.done), tried: stages(d.tried), seen: object(d.seen), mute: d.mute === true };
     },
     set: function (change) {
       var d = H.store.get(); change(d); memory = d;

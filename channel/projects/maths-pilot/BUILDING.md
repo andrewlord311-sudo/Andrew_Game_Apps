@@ -1,0 +1,21 @@
+# Building a harbour game: read this first
+
+Copy the shape of `maths/games/all-aboard/` (index.html, game.js). The questions are already written and tested in each game's `questions.js`: its top comment gives every stage's fields and answer form. Don't change them; report a problem instead.
+
+**Read, in this order:** the comments at the top of `maths/kit/play.js`, the engine you use (`frame.js` and so on), and `props.js`; then `all-aboard/game.js`; then your game in `DESIGN.md` section 4.
+
+**Learned from the first game**
+- Cover and story fill the screen with `HARBOUR.scene`. Every number in a picture must be true: a flag of 5 never flies over ten Bobs.
+- The thing to count is the biggest, clearest thing on screen, and stays still. Nothing covers a face or a number.
+- Characters stand on something solid. Nothing is cut off or overlapping.
+- After a mend, the same question returns empty, so copying the mend earns nothing.
+- A child must not be able to win by habit or by ringing at random.
+- Too many, too few and nearly right each look different. No red, crosses or sad noises.
+- A ghost hand shows the first move whenever the action changes, at each new stage too.
+- Each stage should look a little different from the last.
+- Never leave a promise that might not finish: the game would freeze.
+- Seats and pieces 44px or more on a phone, other buttons 64px. Check 1024x768, 768x1024, 390x844, 844x390, 320x568, 1440x900.
+- Words are few. Melody says prompts through `HARBOUR.say(id)`: clips are listed in `maths/kit/voice/`. Never invent a clip.
+
+**Before you report**
+Play every stage of every stop by script, right and wrong, in WebKit and Chrome. Run `check_page.mjs`. Look at small screenshots of the cover, story, one question per stage, a slip and the finish, on tablet and phone, and improve what looks weak. Use your own port and your own scratch folder. No git.

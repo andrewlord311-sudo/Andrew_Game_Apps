@@ -145,13 +145,76 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "All Aboard fix round 1",
-   "start": "2026-12-22T14:41:39"
+   "start": "2026-12-22T14:41:39",
+   "tokens": 66402,
+   "result": "ok",
+   "end": "2026-12-22T15:03:15"
   },
   {
    "agent": "maths-artist",
    "model": "Opus",
    "job": "Two fixes and props for eleven games",
-   "start": "2026-12-22T14:42:29"
+   "start": "2026-12-22T14:42:29",
+   "tokens": 162116,
+   "result": "ok",
+   "end": "2026-12-22T14:52:30"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Question makers for all games",
+   "start": "2026-12-22T14:42:34",
+   "tokens": 119657,
+   "result": "ok",
+   "end": "2026-12-22T14:52:47"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Every sum, independently",
+   "start": "2026-12-22T14:52:47",
+   "tokens": 146968,
+   "result": "ok",
+   "end": "2026-12-22T14:59:30"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fix 14 question faults",
+   "start": "2026-12-22T14:59:30",
+   "tokens": 46700,
+   "result": "ok",
+   "end": "2026-12-22T15:01:27"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Recheck the sums",
+   "start": "2026-12-22T15:01:27",
+   "tokens": 25911,
+   "result": "ok",
+   "end": "2026-12-22T15:03:45"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Recheck All Aboard",
+   "start": "2026-12-22T15:03:15"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Second look at All Aboard",
+   "start": "2026-12-22T15:03:16"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Last two question fixes",
+   "start": "2026-12-22T15:03:45",
+   "tokens": 10000,
+   "result": "ok",
+   "end": "2026-12-22T15:04:10"
   }
  ]
 }

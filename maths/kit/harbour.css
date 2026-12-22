@@ -130,6 +130,23 @@ html.hb-page, html.hb-page body { margin: 0; height: 100%; overflow: hidden; ove
   background: linear-gradient(to left, rgba(255, 244, 170, .85), rgba(255, 244, 170, 0) 92%); -webkit-clip-path: polygon(100% 47%, 100% 53%, 0 100%, 0 0); clip-path: polygon(100% 47%, 100% 53%, 0 100%, 0 0); animation: hb-beam 7s ease-in-out infinite alternate; }
 .hb-scene[data-time=dusk] .hb-beam { opacity: .45; } .hb-scene[data-time=night] .hb-beam, .hb-scene[data-weather=fog] .hb-beam { opacity: .55; }
 
+/* ---- props (props.js) ---- */
+.hb-prop { display: block; width: 100%; height: 100%; overflow: visible; }
+.hb-quilt-wriggle { transform-origin: 50% 100%; animation: hb-wriggle .5s ease-in-out 5 alternate; }
+.hb-quilt-giggle { transform-origin: 50% 100%; animation: hb-giggle .16s ease-in-out 8 alternate; }
+.hb-steam { animation: hb-steam 2.4s ease-in-out infinite alternate; }
+.hb-mist { animation: hb-steam 5s ease-in-out infinite alternate; }
+.hb-plank-afloat { transform-origin: 50% 100%; animation: hb-bobbing 2.6s ease-in-out infinite alternate; }
+.hb-jet { transform-origin: 50% 37%; animation: hb-jet .28s ease-in-out infinite alternate; }
+.hb-treasure { animation: hb-glint 1.2s ease-in-out infinite alternate; }
+.hb-turns { transition: transform .7s cubic-bezier(.4, 0, .3, 1); }                      /* rowboat: change the rotate() and it swings round */
+.is-hat-spinning .hb-rowhat { animation: hb-hatspin .8s linear 2; }
+@keyframes hb-wriggle { from { transform: skewX(-3deg) scale(1.01, .97); } to { transform: skewX(3deg) scale(.99, 1.04); } }
+@keyframes hb-giggle { from { transform: translateY(0) rotate(-.7deg); } to { transform: translateY(-3px) rotate(.7deg); } }
+@keyframes hb-steam { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+@keyframes hb-jet { from { transform: scale(1); } to { transform: scale(1.02, 1.035); } }
+@keyframes hb-hatspin { to { transform: rotate(360deg); } }
+
 /* tapping the scenery */
 .hb-tap { z-index: 2; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 24px; min-width: 64px; min-height: 64px; -webkit-tap-highlight-color: transparent; }
 .hb-tap-cloud { left: 21%; top: 2%; width: 34vmin; height: 17vmin; } .hb-tap-lighthouse { right: 2vmin; bottom: 52%; width: 24vmin; height: 46vmin; }
@@ -166,5 +183,5 @@ html.hb-page, html.hb-page body { margin: 0; height: 100%; overflow: hidden; ove
 @media (orientation: portrait) { .hb-whale { height: 11.5%; } .hb-tap-whale { top: 40%; height: 9%; } .hb-light, .hb-lamp { width: 38vmin; height: 60.8vmin; } .hb-tap-lighthouse { width: 32vmin; height: 56vmin; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .hb-stage *, .hb-scene, .hb-scene *, .hb-char *, .hb-bob, .hb-bob *, .hb-bell *, .hb-afloat { animation: none !important; transition-property: opacity !important; }
+  .hb-stage *, .hb-scene, .hb-scene *, .hb-prop *, .hb-char *, .hb-bob, .hb-bob *, .hb-bell *, .hb-afloat { animation: none !important; transition-property: opacity !important; }
 }
