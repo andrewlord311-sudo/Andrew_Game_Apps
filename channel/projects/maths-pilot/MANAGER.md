@@ -21,8 +21,8 @@
 | Fair Shares | All eight faults fixed, looks great | Recheck by a fresh checker, then child's-eye |
 | Two Ropes | Second pass in: bold and easy to count | Fresh checker with REVIEW-two-ropes.md, then child's-eye |
 | Fill and Sail | Second pass in: lovely in the bay. Seats 34px at 320x568 with over five boats, accepted | Fresh checker, then child's-eye |
-| Cut the Cake | `builder-cake` building | Look, then checker and child's-eye |
-| Catch of the Day | Not started (share.js, market) | |
+| Cut the Cake | Built, looks lovely; question mixes fixed | Fresh checker (phone and 568x320 sizes; compare pieces small), then child's-eye |
+| Catch of the Day | `builder-catch` building | Look, then checker and child's-eye |
 | Shell Shop | Not started (frame.js, place shop) | |
 | Lighthouse Clock | Not started (line.js curls, place lamproom) | |
 | Build a Boat, Turn and Go | Not started (new snap.js; places slipway, cove) | |

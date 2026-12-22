@@ -34,3 +34,4 @@ Add to the end; never rewrite.
 - **22 Dec 2026, 19:34** Waking three old builders after the pause re-read about 1 million tokens. New rule in SPEC.md: fresh agents with a short note after a pause or past about 120,000 tokens. The three running now finish their piece, then retire.
 - **22 Dec 2026, 19:48** Second passes in for Fair Shares, Two Ropes and Fill and Sail; all three look right. Old builders retired. Fresh ones on Cut the Cake and the rest of All Aboard; a fresh checker on Who's Hiding and Mend the Jetty.
 - **22 Dec 2026, 20:18** Checker failed Who's Hiding on one stage that copying could win, and Mend the Jetty on a last-digit habit and covered signs on small phones. Manager fixed all three, plus double taps; sums rechecked.
+- **22 Dec 2026, 20:23** Cut the Cake built. Always saying 'same' or always answering 2 used to pay in two stages: manager changed the mixes and both checks. Catch of the Day started.

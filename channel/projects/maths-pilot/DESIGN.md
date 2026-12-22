@@ -204,7 +204,7 @@ The DRAFT curriculum would move some topics between years. Stops live in one dat
 **Action** Stretch a string over a cake to cut equal parts. Later, take the parts asked for.
 **Ranges**
 - Stop 19: halves of circles, squares, rectangles; then quarters, cut in more than one way. Compare by area: a rectangle's diagonal quarters differ in shape but are equal, so snip and rearrange one to fit the other. Then half of even sets 2 to 20, a quarter of 4, 8, 12, 16, 20.
-- Stop 30: thirds, quarters, 2/4 and 3/4 of shapes and of ribbons 12 or 24 cm long. Sets: thirds of 3 to 30; quarters, then 2/4, 3/4 of sets, 4 to 40. Write 1/2 of 6 = 3. Lay 2/4 on 1/2.
+- Stop 30: thirds, quarters, 2/4 and 3/4 of shapes and of ribbons 12 or 24 cm long. Sets: thirds of 3 to 30; quarters, then 2/4, 3/4 of sets, 4 to 40. Write 1/2 of 6 = 3. Lay 2/4 on 1/2, then write 2/4 and 1/2 of sets.
 
 **Slip** "The bigger half": pieces lift and lie on top of each other; a rim sticks out. Thinking a quarter beats a third because 4 beats 3: laid together, the third shows round the edge.
 **Story** Snick cuts a sliver and a slab. / He offers Dollop the sliver. Dollop's hat droops. / Snick lays one on the other, clicks in shame, hands over the string.

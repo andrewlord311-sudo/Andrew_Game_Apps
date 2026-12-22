@@ -80,7 +80,7 @@ const RULES = {
     30: [q => [3, 4].includes(q.parts) && q.take < q.parts && (q.kind === 'shape' || [12, 24].includes(q.cm)),
       q => q.take === 1 && q.total % q.parts === 0 && (q.parts === 3 ? In(q.total, 3, 30) : q.parts === 4 && In(q.total, 4, 40)),
       q => [2, 3].includes(q.take) && q.parts === 4 && q.total % 4 === 0 && In(q.total, 4, 40),
-      q => q.total % q.parts === 0 && In(q.total, 2, 40), q => q.kind === 'cover']
+      q => q.total % q.parts === 0 && In(q.total, 2, 40), q => q.kind === 'cover' || (q.kind === 'write' && q.total % 4 === 0 && ((q.take === 2 && q.parts === 4 && q.total <= 40) || (q.take === 1 && q.parts === 2 && q.total <= 20)))]
   },
   'shell-shop': {
     17: [[1, 2, 5, 10], [20, 50], [100, 200, 500, 1000, 2000, 5000]].map(n => q => q.kind === 'match' ? n.includes(q.price) : q.coins.some(c => n.includes(c))),

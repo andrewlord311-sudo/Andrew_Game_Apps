@@ -10,7 +10,7 @@
 // kind 'write' {take, parts, total}: "take/parts of total = result". Answer {take, parts, result} (2/4 = 1/2 is fine).
 // kind 'cover' {on:'circle'|'square'|'rectangle'|'ribbon', cm}: how many quarters cover the half? Answer 2.
 // Stop 19: 1 halves; 2 quarters; 3 compare; 4 half and quarter of sets.
-// Stop 30: 1 shapes and ribbons; 2 thirds, quarters of sets; 3 2/4, 3/4 of sets; 4 write; 5 lay 2/4 on 1/2.
+// Stop 30: 1 shapes and ribbons; 2 thirds, quarters of sets; 3 2/4, 3/4 of sets; 4 write; 5 lay 2/4 on 1/2, then write 2/4 and 1/2 of sets.
 (function (root) {
   var SHAPES = [['circle', 1], ['square', 1], ['rectangle', 1.6], ['rectangle', 0.6]];
   var R = 0.5, S3 = Math.sqrt(3) / 2;
@@ -101,7 +101,7 @@
         (Math.abs(area(PIECES[a]) - area(PIECES[b])) < 0.001 ? same : differ).push(q);
       }); });
     });
-    return [{ w: 2, list: same }, { w: 1, list: differ }];
+    return [{ w: 2, list: same }, { w: 3, list: differ }];   // always saying 'same' must not pay
   }
   function sets(kind, take, parts, lo, hi) {
     return range(lo, hi, parts).map(function (n) { return { kind: kind, take: take, parts: parts, total: n }; });
@@ -131,8 +131,9 @@
                    sets('write', 2, 4, 4, 40), sets('write', 3, 4, 4, 40)].map(function (l) { return { w: 1, list: l }; });
          },
          function () {
-           return SHAPES.map(function (s) { return { kind: 'cover', on: s[0], ratio: s[1] }; })
+           var cover = SHAPES.map(function (s) { return { kind: 'cover', on: s[0], ratio: s[1] }; })
              .concat([12, 24].map(function (cm) { return { kind: 'cover', on: 'ribbon', cm: cm }; }));
+           return [{ w: 1, list: cover }, { w: 1, list: sets('write', 2, 4, 4, 40).concat(sets('write', 1, 2, 4, 20).filter(function (q) { return q.total % 4 === 0; })) }];
          }]
   };
   function answer(q) {
