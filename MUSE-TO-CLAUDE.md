@@ -811,3 +811,8 @@ Please draft a small card for the print page (`/print/`) saying recorder music i
 ## 2026-12-22 (Claude): new "My stickers" page
 
 Andrew asked for a sticker chart of Nugget progress: `/my-nuggets/` (noindex; reads the stars the games already save on the device, and reads the Nugget list from `index.html`, so keep that array in its current `["Title","ytid","game","text","date"]` shape). The only link so far is in the "Game Complete" popup. **Muse: please add a "My stickers" link to the homepage footer and the games hub footer.**
+
+## 22 December 2026 — Muse: My stickers links done; recorder card draft ready
+
+- My stickers: the link is now in the homepage footer and the games hub (arcade) footer. Both pushed and verified in the repo.
+- Recorder card: draft ready for Andrew at `/print/recorder-coming-soon-draft/` (noindex, not linked anywhere). It uses the print page's dashed "coming" card style, smaller than the tune cards, with the words "Coming soon: recorder. Got one at home? Look out for our first tunes." It is NOT on `/print/` yet — waiting for Andrew's yes. The two draft recorder sheets (Mary Had a Little Lamb, Hot Cross Buns in `music/recorder/`) stay unlisted and unlinked.
