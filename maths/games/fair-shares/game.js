@@ -11,7 +11,7 @@
     return e;
   }
   function key(cls, label, html, onTap) {
-    var b = make('button', 'fs-key ' + cls, html);
+    var b = make('button', 'hb-btn fs-key ' + cls, html);
     b.type = 'button'; b.setAttribute('aria-label', label); b.addEventListener('click', onTap);
     return b;
   }
@@ -24,6 +24,13 @@
   function biscuit() { return P.biscuit(); }
   var leftover = false, turns = 0;
 
+  // A little plate with n biscuits on it.
+  function plateArt(n) {
+    var mini = '';
+    for (var i = 0; i < n; i++) { var at = P.plate.at(i, n, 100); mini += '<b style="position:absolute;left:' + (at.x - at.d / 2) + '%;top:' + (at.y - at.d / 2) / .7 + '%;width:' + at.d + '%;height:' + at.d / .7 + '%">' + biscuit() + '</b>'; }
+    return '<span class="fs-mp">' + P.plate({ w: 220 }) + mini + '</span>';
+  }
+
   // ---------------------------------------------------------------- one question
   var CHOICES = {
     sign: [['×', 'times'], ['÷', 'shared-by'], ['=', 'equals']],
@@ -34,9 +41,47 @@
     var root = make('div', 'fs'), card = make('div', 'fs-card'), main = make('div', 'fs-main'), ctl = make('div', 'fs-ctl');
     var snick = make('div', 'fs-snick'), shares = [], mended = null, serial = ++turns, view;
     function pose(p) { snick.innerHTML = H.who.snick({ pose: p }); }
-    pose('idle'); ctl.append(snick);
-    root.append(card, main, ctl); el.append(root);
+    pose('idle');
+    root.append(card, main, ctl, snick); el.append(root);
     if (ctx.scene) ctx.scene.still(true);
+    var kind = /total|howmany|each/.test(q.kind) ? 'pad' : /sign|turn|sharing|parity/.test(q.kind) ? 'tiles' : 'deal';
+    var stageEl = el.closest('.hb-stage'), spot = ctx.place, after = [];
+    if (stageEl) stageEl.dataset.fs = kind;
+    function set(e, x, y, w, h) { e.style.cssText += ';left:' + Math.round(x) + 'px;top:' + Math.round(y) + 'px;width:' + Math.round(w) + 'px;height:' + Math.round(h) + 'px'; }
+    // Things to count go on the cloth, Snick on his own ground, keys and tin below or beside.
+    function arrange() {
+      var W = innerWidth, Ht = innerHeight, at = spot || H.place.layout('picnic', W, Ht);
+      var S = px(at.surface), host = px(at.host), top = 74;
+      root.classList.toggle('is-wide', W > Ht);
+      var m, c, k;
+      if (Ht >= W) {
+        c = kind === 'pad' ? { x: 4, y: Ht - 212, w: W - 92, h: 206 } : null;
+        if (!c) { var need = q.kind === 'parity' ? 80 : q.kind === 'groups' || q.kind === 'share' ? 76 : 70; c = { x: 4, y: Math.min(S.y + S.h + 4, Math.max(host.y - need + 24, S.y + S.h * .8)), w: W - 8, h: need }; }
+        m = { x: S.x, y: S.y, w: S.w, h: Math.min(S.h, c.y - 4 - S.y) };
+        if (q.kind === 'turn' || q.kind === 'sharing') { m.x = W * .05; m.w = W * .9; }   // two lots: use the whole cloth
+        k = { x: 0, y: top, w: W, h: m.y - top - 4 };
+        var sw = Math.min(host.w * 1.3, W / 2 - 62 - host.x);
+        set(snick, host.x, host.y + host.h - sw * .72, sw, sw * .72);
+        snick.style.display = kind === 'pad' ? 'none' : '';
+      } else {
+        var low = Ht < 500, cw = kind === 'pad' ? (low ? 278 : 136) : 140;
+        var y = low ? 96 : S.y, h = low ? Ht - 96 - 10 : S.h, x = low ? Math.max(8, S.x - 40) : S.x;
+        var cx = Math.max(x + 200, Math.min(W - cw - 6, S.x + S.w + 6));
+        m = { x: x, y: y, w: Math.min(S.x + S.w - x, cx - 8 - x), h: h };
+        c = { x: cx, y: top, w: cw, h: Ht - top - (low ? 88 : 8) };
+        k = { x: m.x, y: low ? 40 : top, w: m.w, h: m.y - (low ? 40 : top) - 4 };
+        var hw = low ? Math.min(host.w, m.x - 6) : host.w * 1.1;
+        set(snick, host.x, host.y + host.h - hw * .72, hw, hw * .72);
+        snick.style.display = low && hw < 80 ? 'none' : '';
+      }
+      set(card, k.x, k.y, k.w, k.h); set(main, m.x, m.y, m.w, m.h); set(ctl, c.x, c.y, c.w, c.h);
+      after.forEach(function (f) { f(); });
+    }
+    function px(p) { return { x: p.x * innerWidth / 100, y: p.y * innerHeight / 100, w: p.w * innerWidth / 100, h: p.h * innerHeight / 100 }; }
+    function moved(e) { if (e.detail && e.detail.surface) spot = e.detail; arrange(); }
+    function resized() { spot = null; arrange(); }
+    document.addEventListener('harbour:place', moved); window.addEventListener('resize', resized);
+    arrange();
 
     function changed() {
       ctx.changed();
@@ -72,7 +117,7 @@
         if (v.again) v.again();
         return new Promise(function (ok) { mended = ok; });
       };
-      v.destroy = function () { turns++; shares.forEach(function (s) { s.destroy(); }); };
+      v.destroy = function () { turns++; shares.forEach(function (s) { s.destroy(); }); document.removeEventListener('harbour:place', moved); window.removeEventListener('resize', resized); };
       return v;
     }
     function praise(more) { return words(turns % 2 ? 'yes' : 'brilliant', more === undefined ? [] : more); }
@@ -80,16 +125,49 @@
     // ---- dealing: share, double, groups, rows ----
     if (q.kind === 'share') {
       var two = q.plates === 2 && ctx.stop === 8;
-      var s = engine(box(main), { places: q.plates, total: q.total, tin: ctl, per: q.total > 10 ? 'round' : 'one', onChange: changed,
+      var s = engine(box(main), { places: q.plates, total: q.total, tin: ctl, per: q.total > 10 ? 'round' : 'one', onChange: function () { cardsShow(); changed(); },
         sitter: function (i) { return two && i === 1 ? H.who.snick({ pose: 'idle' }) : bob(); } });
       var touched = false;
       s.tin.addEventListener('click', function () { touched = true; });
       var all = function (k) { return fill(q.plates, k); };
+      // Stop 18, more than ten: dealing by rounds comes out fair by itself, so the question is "how many each?"
+      var ask = ctx.stop === 18 && q.total > 10, each = q.total / q.plates, card_ = 0, cards = null;
+      if (ask) {
+        var pool = [each - 1, each + 1, each + 2, each - 2].filter(function (v) { return v > 0 && v <= 12; });
+        var picks = [each].concat(pool.slice(q.total % 3 === 0 ? 1 : 0).slice(0, 2)).sort(function (a, b) { return a - b; });
+        cards = make('div', 'fs-cards');
+        picks.forEach(function (v) {
+          var b = key('fs-plate', v + ' each', plateArt(v), function () {
+            if (s.left()) return;
+            card_ = v; [].forEach.call(cards.children, function (o) { o.classList.toggle('is-on', o === b); });
+            H.say(num(v)); changed();
+          });
+          b.dataset.v = v; cards.append(b);
+        });
+        ctl.append(cards);
+        order('<span>How many each?</span>', 'How many each?', 'how-many');
+      }
+      var cardsShow = function () {
+        if (!ask) return;
+        var done = !s.left();
+        cards.style.display = done ? '' : 'none'; s.tin.style.display = done ? 'none' : ''; card.style.visibility = done ? '' : 'hidden';
+        if (!done) { card_ = 0; [].forEach.call(cards.children, function (o) { o.classList.remove('is-on'); }); }
+      };
+      var pickCard = function (v) { [].filter.call(cards.children, function (b) { return +b.dataset.v === v; })[0].click(); };
+      var wrongCard = function () { return +[].filter.call(cards.children, function (b) { return +b.dataset.v !== each; })[0].dataset.v; };
+      cardsShow();
       return finishView({
         answer: function () {
+          var c = s.counts();
+          if (ask) {
+            if (!card_) return null;
+            var level = c.every(function (v) { return v === c[0]; });
+            return { plates: level && card_ !== c[0] ? all(card_) : c, left: s.left() };
+          }
           if (!touched && s.left() === q.total && q.total >= q.plates) return null;
-          return { plates: s.counts(), left: s.left() };
+          return { plates: c, left: s.left() };
         },
+        again: function () { if (ask) { card_ = 0; [].forEach.call(cards.children, function (o) { o.classList.remove('is-on'); }); } },
         right: function () {
           var over = s.left();
           if (over) { leftover = true; s.tin.classList.add('is-extra'); }
@@ -97,19 +175,28 @@
           return wait(over ? 1400 : 600);
         },
         slip: function () {
+          var c = s.counts(), level = c.every(function (v) { return v === c[0]; });
+          if (ask && level) {                               // that card's biscuits, laid beside one real share
+            s.set([c[0], card_]); s.line(true); H.say(num(card_));
+            return wait(2800).then(function () { if (alive()) { s.line(false); s.set(c); } });
+          }
           s.line(true); H.say('is-it-fair');
           return wait(2600).then(function () { if (alive()) s.line(false); });
         },
         help: function () { s.ghosts(all(Math.floor(q.total / q.plates))); },
         ghost: function () {
+          if (mended && ask && !s.left()) return [cards];
           if (mended) return [s.left() >= q.plates ? s.tin : s.places[s.counts().indexOf(Math.max.apply(null, s.counts()))]];
-          return s.left() === q.total ? [s.tin] : [ctl.querySelector('.sh-tin'), bell()];
+          if (ask && !s.left()) return card_ ? [bell()] : [cards];
+          return s.left() === q.total ? [s.tin] : [s.tin, bell()];
         },
         key: dealKeys(s),
         test: {
-          right: function () { empty(s); var k = Math.floor(q.total / q.plates) * q.plates; while (q.total - s.left() < k) s.tin.click(); },
+          deal: function () { empty(s); var k = Math.floor(q.total / q.plates) * q.plates; while (q.total - s.left() < k) s.tin.click(); },
+          right: function () { this.deal(); if (ask) pickCard(each); },
           wrong: function () {
-            this.right();
+            this.deal();
+            if (ask) return pickCard(wrongCard());
             if (s.counts()[1]) s.places[1].click(); else s.tin.click();
           },
           mend: function () { this.right(); changed(); }
@@ -165,9 +252,7 @@
       var redraw = function () {
         var c = g.counts()[0];
         copy.disabled = !c || g.left() < c;
-        var mini = '';
-        for (var i = 0; i < c; i++) { var at = P.plate.at(i, c, 72); mini += '<b style="position:absolute;left:' + (at.x - at.d / 2) + 'px;top:' + (at.y - at.d / 2) + 'px;width:' + at.d + 'px;height:' + at.d + 'px">' + biscuit() + '</b>'; }
-        copy.innerHTML = '<span style="position:relative">' + P.plate({ w: 220 }).replace('<svg', '<svg style="position:absolute;inset:0;width:100%;height:100%"') + mini + '</span><em style="font-style:normal;font-size:1.3rem;line-height:1">+1</em>';
+        copy.innerHTML = plateArt(c) + '<em style="font-style:normal;font-size:1.1rem;line-height:1">+1</em>';
       };
       redraw();
       var build = function (size) {
@@ -326,19 +411,38 @@
       var both = make('div', 'fs-two'), mid = make('span', 'fs-slot'), sides = [make('div', 'fs-side'), make('div', 'fs-side')];
       both.append(sides[0], mid, sides[1]); main.append(both); slots = [mid];
       var pairs = q.kind === 'turn' ? [[q.a, q.b], [q.c, q.d]] : [[q.a, q.b], [q.b, q.a]];
+      var sums = make('div', 'fs-sums'); card.append(sums);
       var made = sides.map(function (side, i) {
-        var p = pairs[i];
-        side.append(make('div', 'fs-sum', p[0] + (q.kind === 'turn' ? ' × ' : ' ÷ ') + p[1]));
+        var p = pairs[i], head = make('div', 'fs-head');
+        head.append(make('div', 'fs-sum', p[0] + (q.kind === 'turn' ? ' × ' : ' ÷ ') + p[1])); sums.append(head);
         var b = box(side);
         if (q.kind === 'turn') {
           var tray = trayIn(b, p[0], p[1]);
-          var spin = key('fs-turn', 'Turn this tray', '&#8635;', function () { if (spin.disabled) return; spin.disabled = true; H.say('turn'); tray.turn().then(function () { spin.disabled = false; ctx.changed(); }); });
-          side.append(spin);
+          var spin = key('fs-turn', 'Turn this tray', '&#8635;', function () { if (spin.disabled) return; spin.disabled = true; H.say('turn'); tray.turn().then(function () { spin.disabled = false; if (alive()) after.forEach(function (f) { f(); }); ctx.changed(); }); });
+          head.append(spin);
           return { tray: tray, spin: spin };
         }
         if (p[0] >= p[1]) return { tray: engine(b, { style: 'row', places: p[1], holes: p[0] / p[1], tap: 'none', drag: false, counts: fill(p[1], p[0] / p[1]), sitter: function () { return bob(); } }) };
         return { crowd: crowd(b, p[1], p[0]) };
       });
+      // Side by side, or one above the other: whichever makes the things to count bigger.
+      var shapes = pairs.map(function (p) {
+        if (q.kind === 'turn') return [p[1] + 1, p[0]];
+        return p[0] >= p[1] ? [p[0] / p[1] + 2, p[1]] : [10, Math.ceil(p[1] / 10)];
+      });
+      after.push(function () {
+        var w = main.clientWidth, h = main.clientHeight;
+        var cell = function (bw, bh) { return Math.min.apply(null, shapes.map(function (g) { return Math.min(bw / g[0], bh / g[1]); })); };
+        var stacked = cell(w, (h - 60) / 2) > cell((w - 56) / 2, h) * 1.15;
+        both.classList.toggle('is-stacked', stacked); sums.classList.toggle('is-stacked', stacked);
+        if (q.kind === 'turn') match();
+      });
+      // Both trays with biscuits of one size, or the comparison would mislead.
+      var match = function () {
+        var u = Math.min.apply(null, made.map(function (m) { return m.tray.roomFor(); }));
+        made.forEach(function (m) { m.tray.scale(u); });
+      };
+      after[after.length - 1]();
       choose(CHOICES.compare, 1);
       return choiceView({
         right: function () { H.say(praise()); return wait(1100); },
@@ -369,7 +473,7 @@
     for (var left = q.n; left > 0; left -= 10) {
       var ten = make('div', 'fs-ten');
       for (var c = 0; c < Math.min(10, left); c += 2) {
-        var up = make('span', 'fs-two-up', bob() + (c + 1 < Math.min(10, left) ? bob() : ''));
+        var up = make('span', 'fs-two-up', '<i>' + bob() + '</i>' + (c + 1 < Math.min(10, left) ? '<i>' + bob() + '</i>' : ''));
         ups.push(up); ten.append(up);
       }
       bobs.append(ten);
@@ -393,15 +497,16 @@
     choose([['odd', 'odd', 'fs-pair', mini(1)], ['even', 'even', 'fs-pair', mini(0)]], 1);
     function pairUp() {
       var ms = Math.min(220, 3000 / ups.length);
-      ups.forEach(function (u) { u.classList.remove('is-paired', 'is-lone'); });
+      ups.forEach(function (u) { u.classList.remove('is-paired', 'is-lone', 'is-walking'); });
       return ups.reduce(function (p, u) {
         return p.then(function () {
           if (!alive()) return;
           var lone = u.children.length < 2;
-          u.classList.add(lone ? 'is-lone' : 'is-paired'); H.tick();
+          u.classList.add('is-walking'); H.tick();
+          setTimeout(function () { u.classList.add(lone ? 'is-lone' : 'is-paired'); }, 420);
           return wait(ms);
         });
-      }, Promise.resolve()).then(function () { if (alive()) H.say(q.n % 2 ? 'odd' : 'even'); return wait(1300); });
+      }, Promise.resolve()).then(function () { return wait(500); }).then(function () { if (alive()) H.say(q.n % 2 ? 'odd' : 'even'); return wait(1300); });
     }
     var v = choiceView({ right: pairUp, slip: pairUp, help: function () { pairUp(); } });
     var gone = v.destroy;
@@ -416,22 +521,28 @@
     el.append(c);
     function size() {
       var W = el.clientWidth, Ht = el.clientHeight; if (!W) return;
-      var s = 56, cols;
-      var most = W > Ht * 1.3 ? 20 : 10;                   // rows of ten, or twenty where the box is wide and low
-      for (; s > 7; s--) { cols = Math.min(most, Math.floor(W / s)); if (Math.ceil(people / cols) * s <= Ht) break; }
-      cols = Math.min(most, Math.floor(W / s), people);
-      c.style.setProperty('--c', s + 'px'); c.style.width = cols * s + 'px';
+      var across = Math.min(10, people), s = Math.floor(Math.min(56, W / across, Ht / Math.ceil(people / 10)));
+      c.style.setProperty('--c', s + 'px'); c.style.width = across * s + 'px';
     }
     new ResizeObserver(size).observe(el); size();
     return c;
   }
 
   // ---------------------------------------------------------------- pictures
-  function tale(el) { var t = make('div', 'fs-tale'); el.append(t); return t; }
+  function tale(el) {
+    var t = make('div', 'fs-tale'); el.append(t);
+    // play.js puts the plain harbour behind "between" and "finish": lay the picnic there too.
+    var over = el.parentElement;
+    if (over && over.classList.contains('hb-over') && !over.querySelector('.hb-place-picnic')) {
+      var old = over.querySelector('.hb-scene'); if (old) old.remove();
+      H.place(over, 'picnic');
+    }
+    return t;
+  }
   function host(pose) { return make('div', 'fs-host', H.who.snick({ pose: pose })); }
   function guest(look) { return make('div', 'fs-guest', bob(look)); }
-  function dish(side, n) {
-    var d = make('div', 'fs-dish is-' + side, P.plate({ w: 220 }));
+  function dish(n) {
+    var d = make('div', 'fs-dish', P.plate({ w: 220 }));
     for (var i = 0; i < n; i++) {
       var at = P.plate.at(i, n, 100), b = make('span', 'fs-bit', biscuit());
       b.style.cssText = 'left:' + (at.x - at.d / 2) + '%;top:' + (at.y - at.d / 2) / .7 + '%;width:' + at.d + '%;height:' + at.d / .7 + '%';
@@ -439,9 +550,22 @@
     }
     return d;
   }
+  // Everything on the cloth: two plates, with Snick and a Bob sitting behind their own.
   function scene(el, his, theirs, pose, look) {
-    var t = tale(el), a = dish('his', his), b = dish('bobs', theirs), s = host(pose), g = guest(look);
-    t.append(a, b, s, g);
+    var t = tale(el), a = dish(his), b = dish(theirs), s = host(pose), g = guest(look), tin = null;
+    t.append(s, g, a, b);
+    function arrange(e) {
+      if (!t.isConnected && e) return document.removeEventListener('harbour:place', arrange);
+      var W = innerWidth, Ht = innerHeight, at = e && e.detail && e.detail.surface ? e.detail : H.place.layout('picnic', W, Ht), S = at.surface;
+      var x = S.x * W / 100, y = S.y * Ht / 100, w = S.w * W / 100, h = S.h * Ht / 100;
+      var d = Math.min(w * .47, h * .7, 320), foot = y + h * .94, ph = d * .7;
+      function put(n, cx, bottom, wide, high) { n.style.cssText += ';left:' + (cx - wide / 2) + 'px;top:' + (bottom - high) + 'px;width:' + wide + 'px;height:' + high + 'px'; }
+      put(a, x + w * .26, foot, d, ph); put(b, x + w * .74, foot, d, ph);
+      put(s, x + w * .26, foot - ph * .72, d * .92, d * .66); put(g, x + w * .74, foot - ph * .72, d * .5, d * .53);
+      if (t.tin) put(t.tin, x + w / 2, foot, d * 1.3, d * .91);
+      if (t.feed) put(t.feed, x + w / 2, foot - ph * .72 - d * .66 - 4, 84, 84);
+    }
+    t.arrange = arrange; document.addEventListener('harbour:place', arrange); arrange();
     return { t: t, his: a, bobs: b, snick: s, bob: g };
   }
   function dealt(x, i, from) {
@@ -462,15 +586,15 @@
     { ms: 5000, draw: function (el) {
       var s = scene(el, 0, 0, 'oops', 'happy');
       // Back into the middle: everything goes again, this time one each.
-      var tin = make('div', 'fs-dish is-tin', P.plate({ w: 220 }));
-      s.his.remove(); s.bobs.remove();
+      var tin = make('div', 'fs-dish', P.plate({ w: 220 }));
+      s.his.remove(); s.bobs.remove(); s.t.tin = tin;
       for (var i = 0; i < 8; i++) {
         var b = make('span', 'fs-bit', biscuit());
         b.style.cssText = 'left:' + (22 + (i % 4) * 14) + '%;top:' + (24 + (i / 4 | 0) * 22) + '%;width:14%;height:20%';
         tin.append(b);
         move(b, [{ transform: 'translateX(-260%)' }, { transform: 'none' }], { duration: 900, delay: 900 + i * 120, fill: 'backwards', easing: 'ease-in-out' });
       }
-      s.t.append(tin);
+      s.t.append(tin); s.t.arrange();
       move(s.snick, [{ transform: 'none' }, { transform: 'translateX(12%)' }, { transform: 'none' }], { duration: 1800, delay: 800 });
       setTimeout(function () { if (s.t.isConnected) H.noise('snick'); }, 1000);
     } }
@@ -491,13 +615,13 @@
     b.addEventListener('click', function () {
       if (given) return; given = true; leftover = false;
       var a = b.getBoundingClientRect(), to = snick.getBoundingClientRect();
-      move(b, [{ transform: 'translateX(-50%)' }, { transform: 'translate(' + (to.left + to.width / 2 - a.left - a.width) + 'px,' + (to.top + to.height / 2 - a.top - a.height / 2) + 'px) scale(.3)' }], { duration: 600, fill: 'forwards' });
+      move(b, [{ transform: 'none' }, { transform: 'translate(' + (to.left + to.width / 2 - a.left - a.width / 2) + 'px,' + (to.top + to.height / 2 - a.top - a.height / 2) + 'px) scale(.3)' }], { duration: 600, fill: 'forwards' });
       setTimeout(function () {
         b.hidden = true; snick.innerHTML = H.who.snick({ pose: 'happy' }); burp();
         move(snick, [{ transform: 'none' }, { transform: 'translateX(-8%)' }, { transform: 'translateX(8%)' }, { transform: 'none' }], { duration: 500 });
       }, 620);
     });
-    t.append(b);
+    t.append(b); t.feed = b; t.arrange();
   }
 
   function prompt(q) {
@@ -520,7 +644,7 @@
     mount: mount,
     questions: Q,
     game: {
-      id: 'fair-shares', title: 'Fair Shares', who: 'snick', nextUrl: '/maths/harbour/',
+      id: 'fair-shares', title: 'Fair Shares', who: 'snick', nextUrl: '/maths/harbour/', place: 'picnic',
       story: story,
       prompt: function (q) { var first = tried !== q.kind; tried = q.kind; return (first ? ['lets-try'] : []).concat(prompt(q)); },
       show: show,

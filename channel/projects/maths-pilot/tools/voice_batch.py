@@ -6,7 +6,7 @@ Each group is one request, so the words keep an even tone. The whole take is kep
 so cutting again is free. Without --send it only counts characters. Never prints the key."""
 import base64, json, os, subprocess, sys, urllib.request
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[3]; HERE = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[4]; HERE = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'maths/kit/voice'; TAKES = Path.home() / 'Movies/Maths pilot/voice takes'
 batch = json.load(open(sys.argv[1])); send = '--send' in sys.argv
 text = [' '.join(w for _, w in g) for g in batch['groups']]

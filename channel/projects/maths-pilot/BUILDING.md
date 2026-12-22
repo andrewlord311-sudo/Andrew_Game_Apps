@@ -18,6 +18,8 @@ Copy the shape of `maths/games/all-aboard/` (index.html, game.js). The questions
 - Words are few. Melody says prompts through `HARBOUR.say(id)`: clips are listed in `maths/kit/voice/`. Never invent a clip.
 
 **Before you report**
-Play every stage of every stop by script, right and wrong, in WebKit and Chrome. Run `check_page.mjs`. Look at small screenshots of the cover, story, one question per stage, a slip and the finish, on tablet and phone, and improve what looks weak. Use your own port and your own scratch folder. No git.
+Play every stage of every stop by script, right and wrong, in WebKit and Chrome. Run `check_page.mjs`. Look at small screenshots of the cover, story, one question per stage, a slip and the finish, on tablet and phone, and improve what looks weak. Use your own port and your own scratch folder (make it with mktemp; the shared one gets overwritten). No git.
 
 **Places.** Set `place` on your game so it happens somewhere of its own: `picnic` Fair Shares, `bakery` Cut the Cake, `shop` Shell Shop, `slipway` Build a Boat, `cove` Turn and Go, `lamproom` Lighthouse Clock, `market` Catch of the Day, `deck` Two Ropes. All Aboard, Who's Hiding, Fill and Sail and Mend the Jetty stay in the harbour. `ctx.place.surface` and `.host` say where things and the host go. Nothing floats: use the artist's props, never plain boxes. The host is big enough for a child to see his face.
+
+**Showing the answer.** After four slips on one question play.js calls `reveal()` on your view if it has one: show the whole answer being done, slowly and kindly. Give every game one. `mend()` has no time limit; `right` and `help` must finish within 15 seconds and `slip` within 30.

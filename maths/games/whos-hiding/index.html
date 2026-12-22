@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Who's Hiding | Tenpenny Harbour</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../kit/harbour.css">
+<style>
+  /* Play: boats on the sea, the sign under them, the ghost Bobs waiting; Dollop on the quay. */
+  .wh { width: 100%; height: 100%; display: grid; grid-template: "sea" minmax(0, 1fr) "sign" auto "load" auto / minmax(0, 1fr); gap: 4px; box-sizing: border-box; padding: 0 4px max(0px, calc(var(--dollop) - 108px)); }
+  .hb-area > .wh, .wh > * { pointer-events: none; }
+  .wh button, .hf-boat { pointer-events: auto; }
+  .wh-sea { grid-area: sea; position: relative; min-height: 0; display: flex; flex-direction: column; }
+  .wh-strip { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+  .wh-strip > span { width: min(15vw, 12vh, 104px); }
+  .wh-water { flex: 1; position: relative; min-height: 0; }
+  /* The frame engine lays out and sails the boats; this game puts its own crew and ghosts in them. */
+  .wh .hf-seat { display: none; }
+  .wh-mini { position: relative; display: block; width: 100%; aspect-ratio: 680 / 440; }
+  .wh-mini > .hb-boat { position: absolute; inset: 0; }
+  .wh-mini > span { position: absolute; }
+  .wh-bob, .wh-ghost, .wh-num, .wh-arrow, .wh-glow { position: absolute; }
+  .wh-bob { pointer-events: none; z-index: 1; }
+  .wh-bob > svg, .wh-bob .wh-tusks { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wh-bob.is-under { visibility: hidden; }
+  .wh-blanket { position: absolute; z-index: 2; pointer-events: auto; cursor: pointer; }
+  .wh-ghost { z-index: 4; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .wh-ghost > span { position: absolute; left: 8%; top: 5%; width: 84%; height: 90%; pointer-events: none; }
+  .wh-ghost > span > svg { width: 100%; height: 100%; }
+  .wh-ghost.is-sunk { visibility: hidden; }
+  .wh-ten.wh-ghost > span { inset: 0; width: 100%; height: 100%; }
+  .wh-ten.wh-ghost .wh-mini { opacity: .72; filter: grayscale(1) brightness(1.35); }
+  .wh-ghost.wh-ten { border-radius: 16px; }
+  .wh-ghost.wh-ten::after { content: ""; position: absolute; inset: 4%; border: 3px dashed #2b2250; border-radius: 16px; }
+  .wh-glow { z-index: 0; border-radius: 50%; background: radial-gradient(closest-side, #fff27a 62%, rgba(255, 242, 122, 0)); pointer-events: none; }
+  .wh-num { z-index: 6; transform: translate(-50%, -50%); width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #2b2250; color: #fff; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font: 400 17px/1 "Fredoka One", sans-serif; pointer-events: none; }
+  .wh-ten-num { width: 40px; height: 40px; font-size: 19px; }
+  .wh-arrow { z-index: 5; pointer-events: none; }
+  .wh-arrow svg { width: 100%; height: 100%; display: block; }
+  .wh-tens { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; }
+  .wh-cell { position: relative; }
+  .wh-cell > .wh-bob, .wh-cell > .wh-ghost, .wh-cell > .wh-glow { inset: 0; }
+  .wh-sign { grid-area: sign; justify-self: center; display: flex; gap: 10px; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; background: none; color: #2b2250; cursor: pointer; }
+  .wh-board { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; justify-content: center; box-sizing: border-box; padding: 4px 18px; background: #fffdf7; border: 5px solid #2b2250; border-radius: 22px; font: 400 clamp(30px, min(9vw, 6.5vh), 66px)/1.15 "Fredoka One", sans-serif; white-space: nowrap; }
+  .wh-small { font-size: clamp(20px, min(5.5vw, 3.6vh), 36px); padding: 4px 10px; background: #e9f6ff; }
+  .wh-line { display: flex; align-items: center; gap: .24em; }
+  .wh-seen { background: #ffd02e; border-radius: .25em; padding: 0 .12em; }
+  .wh-hid { background: #e8568a; color: #fff; border-radius: .25em; min-width: 1.1em; text-align: center; padding: 0 .12em; }
+  .wh-dots { display: grid; grid-template-columns: repeat(5, clamp(9px, 1.6vh, 15px)); gap: 3px; margin-left: 8px; }
+  .wh-dots i { aspect-ratio: 1; border-radius: 50%; background: #2b2250; }
+  .wh-load { grid-area: load; display: flex; justify-content: center; }
+  .wh-queue { display: flex; align-items: center; justify-content: center; gap: 2px; min-width: 200px; min-height: 60px; margin: 0; padding: 3px 14px; border: 4px solid #2b2250; border-radius: 999px; background: rgba(255, 248, 234, .92); cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  .wh-queue > span { width: clamp(34px, min(9vw, 6vh), 56px); height: clamp(36px, min(9.6vw, 6.4vh), 60px); pointer-events: none; }
+  .wh-queue > span.wh-q10 { width: clamp(100px, 24vw, 130px); height: auto; }
+  .wh-q10 .wh-mini { opacity: .75; filter: grayscale(1) brightness(1.35); }
+  .wh-queue > span > svg { width: 100%; height: 100%; }
+  .wh-drag { position: fixed; z-index: 20; pointer-events: none; width: 64px; height: 68px; margin: -34px 0 0 -32px; }
+  /* Dollop has the left of the quay to himself (no barrel); the bell sits to the right. */
+  #game { --dollop: clamp(120px, min(50vw, 23vh), 300px); }
+  .hb-scene .hb-props-l { display: none; }
+  .wh-dollop { position: fixed; left: 2px; bottom: 2px; width: var(--dollop); height: var(--dollop); }
+  #game .hb-foot { justify-content: flex-end; padding-right: 14px; }
+  @media (min-aspect-ratio: 1/1) {
+    #game { --dollop: clamp(100px, min(20vw, 34vh), 260px); }
+    .wh { padding: 0 96px 4px var(--dollop); }
+  }
+  @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+    #game .hb-foot { padding-right: 0; }
+    .wh { grid-template: "sea sea" minmax(0, 1fr) "sign load" auto / minmax(0, 1fr) auto; }
+    .wh-board { font-size: clamp(24px, 8vh, 34px); }
+    .wh-twoline { flex-direction: row; gap: 16px; }
+    .wh-strip > span { width: min(8vw, 12vh); }
+  }
+  @media (max-height: 600px) and (max-aspect-ratio: 1/1) { .wh { padding-bottom: max(0px, calc(var(--dollop) - 82px)); } .wh-queue { min-height: 52px; } }
+
+  /* Pictures (cover, story, between stages, finish). */
+  .wh-tale { position: absolute; inset: 0; container-type: size; }
+  .wh-ship { position: absolute; --w: min(92cqw, 68cqh, 760px); width: var(--w); left: calc(50cqw - var(--w) / 2); bottom: 21cqh; }
+  .wh-ship .wh-blanket { pointer-events: none; }
+  .wh-captain { position: absolute; left: -4%; bottom: 72%; width: 28%; aspect-ratio: 1; }
+  .wh-ashore { position: absolute; left: 2cqw; bottom: 8cqh; width: min(28cqw, 19cqh, 220px); height: min(28cqw, 19cqh, 220px); }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<script src="../../kit/characters.js"></script>
+<script src="../../kit/scene.js"></script>
+<script src="../../kit/props.js"></script>
+<script src="../../kit/sound.js"></script>
+<script src="../../kit/voice.js"></script>
+<script src="../../kit/stops.js"></script>
+<script src="../../kit/frame.js"></script>
+<script src="../../kit/play.js"></script>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

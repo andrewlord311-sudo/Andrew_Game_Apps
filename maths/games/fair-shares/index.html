@@ -8,20 +8,18 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../kit/harbour.css">
 <style>
-  /* Play: the order (or the sum), the biscuits, then what the child presses. */
-  .fs { width: 100%; height: 100%; min-height: 0; box-sizing: border-box; padding: 0 6px; display: grid; gap: 6px;
-    grid-template: "card" auto "main" minmax(0, 1fr) "ctl" auto / minmax(0, 1fr); }
-  .hb-area > .fs, .fs > * { pointer-events: none; }
-  .fs button, .fs .fs-card { pointer-events: auto; }
-  .fs-card { grid-area: card; justify-self: center; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 0; }
-  .fs-card:empty { display: none; }
-  .fs-main { grid-area: main; position: relative; min-height: 0; }
-  .fs-ctl { grid-area: ctl; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; min-height: 0; margin-bottom: 10px; }
+  /* Play: game.js puts each part on the picnic: the order above the cloth, the biscuits on it, tin and keys below or beside. */
+  .fs, .fs > * { pointer-events: none; }
+  .fs button { pointer-events: auto; }
+  .fs-card, .fs-main, .fs-ctl, .fs-snick { position: fixed; box-sizing: border-box; min-height: 0; }
+  .fs-card { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+  .fs-ctl { display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 8px; }
   .fs-ctl .sh-tin { max-width: 100%; }
   /* Deal first, then say how many: the number keys come when the tin is empty. */
   .fs-ctl:has(.sh-tin i) .fs-pad, .fs-ctl:has(.fs-pad) .sh-tin:not(:has(i)) { display: none; }
-  .fs-snick { flex: none; width: clamp(56px, 17vw, 140px); height: clamp(40px, 12vw, 100px); }
   .fs-box { position: absolute; inset: 0; }
+  @media (orientation: portrait) { .hb-stage[data-fs=pad] .hb-foot { position: absolute; right: 2px; bottom: 4px; } }
+  .is-wide .fs-ctl { flex-direction: column; flex-wrap: nowrap; justify-content: center; }
 
   /* Snick only ever goes sideways. */
   .hb-snick.hb-is-happy .hb-breathe, .hb-snick.hb-is-oops .hb-breathe { animation: fs-side .5s ease-in-out 3; }
@@ -29,7 +27,7 @@
   @keyframes fs-side { 25% { transform: translateX(-7%); } 75% { transform: translateX(7%); } }
   @keyframes fs-scuttle { from { transform: translateX(-2%); } to { transform: translateX(2%); } }
 
-  .fs-order { background: #fffdf7; border: 4px solid #2b2250; border-radius: 20px; padding: 4px 16px; min-height: 58px; display: flex; align-items: center; gap: 12px; font: 400 2.2rem/1 "Fredoka One", sans-serif; color: #2b2250; }
+  .fs-order { background: #fffdf7; border: 4px solid #2b2250; border-radius: 20px; padding: 4px 16px; min-height: 58px; display: flex; align-items: center; gap: 12px; font: 400 2.2rem/1 "Fredoka One", sans-serif; color: #2b2250; white-space: nowrap; }
   button.fs-order { cursor: pointer; }
   .fs-order svg { display: block; }
   .fs-mini { display: flex; }
@@ -38,35 +36,45 @@
   .fs-slot { display: inline-flex; align-items: center; justify-content: center; min-width: 1.3em; height: 1.3em; padding: 0 .1em; border: 3px dashed #2b2250; border-radius: 12px; background: #fff3c4; }
   button.fs-slot { font: inherit; color: inherit; cursor: pointer; min-width: 52px; min-height: 52px; margin: 0; }
 
-  .fs-key { box-sizing: border-box; min-width: 52px; min-height: 52px; margin: 0; padding: 2px 8px; border: 4px solid #2b2250; border-radius: 16px; background: #fffdf7; color: #2b2250; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font: 400 1.7rem/1 "Fredoka One", sans-serif; touch-action: manipulation; }
-  .fs-key.is-on { background: #ffc737; box-shadow: 0 0 0 4px #fff; }
-  .fs-key:disabled { opacity: .45; }
-  .fs-pad { display: grid; grid-template-columns: repeat(4, clamp(56px, 15vw, 76px)); grid-auto-rows: clamp(52px, 8vh, 66px); gap: 6px; }
+  /* Keys: chunky painted wood, pressed like any harbour button. */
+  .hb-btn.fs-key { min-width: 64px; min-height: 64px; margin: 0; padding: 2px 6px; border: 4px solid #2b2250; border-radius: 20px; flex-direction: column; gap: 0;
+    background: linear-gradient(#ffe3ae, #f2bd6c); box-shadow: inset 0 3px 0 rgba(255,255,255,.65), inset 0 -4px 0 rgba(154,86,30,.35), 0 5px 0 #9c5f2b; color: #2b2250; font: 400 2rem/1 "Fredoka One", sans-serif; }
+  .hb-btn.fs-key:active { transform: translateY(4px); box-shadow: 0 1px 0 #9c5f2b; }
+  .hb-btn.fs-key.is-on { background: linear-gradient(#fff27a, #ffc737); outline: 5px solid #fff; }
+  .hb-btn.fs-key:disabled { opacity: .45; }
+  .fs-pad { display: grid; grid-template-columns: repeat(4, 64px); grid-auto-rows: 64px; gap: 6px; padding-bottom: 5px; }
   .fs-pad .fs-wide { grid-column: span 2; }
-  .fs-tiles { display: flex; gap: 10px; }
-  .fs-tiles .fs-key { width: clamp(64px, 18vw, 110px); height: clamp(64px, 11vh, 96px); font-size: 2.4rem; }
-  .fs-tiles .fs-pair { width: clamp(100px, 30vw, 160px); height: clamp(86px, 13vh, 120px); font-size: 1.3rem; gap: 4px; }
+  @media (orientation: landscape) and (min-height: 500px) { .fs-pad { grid-template-columns: repeat(2, 64px); } .fs-pad .fs-wide { grid-column: span 2; } }
+  .fs-tiles, .fs-cards { display: flex; gap: 8px; }
+  .is-wide .fs-tiles, .is-wide .fs-cards { flex-direction: column; }
+  .fs-tiles .fs-key { width: clamp(64px, 18vw, 100px); height: 64px; font-size: 2.4rem; }
+  .fs-tiles .fs-pair { width: clamp(100px, 28vw, 136px); height: 76px; font-size: 1.2rem; }
   .fs-pair span { display: flex; align-items: flex-end; }
-  .fs-pair span svg { width: 34px; height: 36px; }
-  .fs-pair span i { width: 14px; }
-  .fs-copy { width: clamp(90px, 24vw, 130px); height: 84px; }
-  .fs-copy > span { display: block; width: 72px; height: 50px; }
+  .fs-pair span svg { width: 30px; height: 32px; }
+  .fs-pair span i { width: 12px; }
+  .hb-btn.fs-copy { width: 108px; height: 72px; }
+  .hb-btn.fs-plate { width: 98px; height: 76px; }
+  .fs-mp { position: relative; display: block; width: 86px; height: 60px; flex: none; }
+  .fs-mp > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fs-mp > b svg { width: 100%; height: 100%; display: block; }
+  .fs-copy .fs-mp { width: 64px; height: 45px; }
 
   /* Two sides to compare. */
-  .fs-two { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; }
-  .fs-two > .fs-slot { align-self: center; font: 400 2.4rem "Fredoka One", sans-serif; min-width: 56px; min-height: 56px; }
-  .fs-side { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; min-width: 0; }
-  .fs-side > .fs-sum { font-size: clamp(1.4rem, 5vmin, 2.6rem); min-height: 44px; padding: 2px 10px; }
-  .fs-side > .fs-box { position: relative; flex: 1; width: 100%; min-height: 0; }
-  .fs-turn { min-height: 52px; min-width: 52px; }
-  @media (max-aspect-ratio: 1/1) {
-    .fs-two { grid-template: minmax(0, 1fr) auto minmax(0, 1fr) / minmax(0, 1fr); gap: 4px; }
-    .fs-two > .fs-slot { justify-self: center; }
-    .fs-side { display: grid; align-items: stretch; justify-items: center; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto auto minmax(0, 1fr); }
-    .fs-side > .fs-sum { grid-area: 1 / 2; }
-    .fs-side > .fs-turn { grid-area: 1 / 3; }
-    .fs-side > .fs-box { grid-area: 2 / 1 / 3 / -1; justify-self: stretch; }
+  .fs-sums { display: flex; justify-content: space-around; align-items: flex-end; width: 100%; max-width: 640px; }
+  .fs-head { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .fs-head > .fs-sum { font-size: clamp(1.4rem, 5vmin, 2.6rem); min-height: 44px; padding: 2px 10px; }
+  .fs-two { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; }
+  .fs-two > .fs-slot { align-self: center; font: 400 2rem "Fredoka One", sans-serif; min-width: 46px; min-height: 52px; }
+  .fs-side { position: relative; min-height: 0; min-width: 0; }
+  .hb-btn.fs-turn { min-height: 52px; min-width: 64px; }
+  .fs-two.is-stacked { grid-template: minmax(0, 1fr) auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .fs-two.is-stacked > .fs-slot { justify-self: center; min-height: 48px; }
+  .fs-sums.is-stacked { flex-direction: column; align-items: center; gap: 6px; }
+  .fs-sums.is-stacked .fs-head { flex-direction: row; }
+  @media (max-width: 360px) {
+    .fs-pad { grid-template-columns: repeat(4, 52px); grid-auto-rows: 52px; }
+    .hb-btn.fs-pad, .fs-pad .hb-btn.fs-key { min-width: 52px; min-height: 52px; }
+    .hb-finish .hb-row { flex-wrap: nowrap; gap: 8px; }
   }
   .fs-crowd { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: flex-start; margin: 0 auto; }
   .fs-crowd > span { position: relative; width: var(--c); height: var(--c); }
@@ -77,40 +85,29 @@
   .fs-bobs { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 8px; }
   .fs-ten { display: flex; background: rgba(255, 253, 247, .85); border: 3px solid #2b2250; border-radius: 14px; padding: 2px; }
   .fs-two-up { display: flex; flex-direction: column; justify-content: flex-start; width: var(--c); height: calc(var(--c) * 2.14); border: 3px solid transparent; box-sizing: content-box; border-radius: 999px; }
+  .fs-two-up i { display: block; transform: translate(34%, 12%); transition: transform .45s ease-in-out; }
+  .fs-two-up i + i { transform: translate(-30%, -4%); }
+  .fs-two-up:nth-child(even) i { transform: translate(22%, -2%); }
+  .fs-two-up:nth-child(even) i + i { transform: translate(-36%, 10%); }
+  .fs-two-up.is-walking i, .fs-two-up.is-lone i, .fs-two-up.is-paired i { transform: none !important; }
+  .fs-two-up.is-walking svg { animation: fs-step .22s ease-in-out 2 alternate; }
+  @keyframes fs-step { to { transform: rotate(9deg) translateY(-6%); } }
   .fs-two-up svg { width: var(--c); height: calc(var(--c) * 1.07); }
   .fs-two-up.is-paired { border-color: #2b2250; background: #fff27a; }
   .fs-two-up.is-lone { border-color: #e4572e; border-style: dashed; }
   .fs-two-up.is-lone svg { animation: fs-look 1.2s ease-in-out infinite; }
   @keyframes fs-look { 25% { transform: translateX(-12%) rotate(-10deg); } 75% { transform: translateX(12%) rotate(10deg); } }
 
-  @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
-    .fs { grid-template: "card card" auto "main ctl" minmax(0, 1fr) / minmax(0, 1fr) auto; padding-bottom: 4px; }
-    .fs-ctl { flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; padding-right: 4px; max-width: 250px; min-width: 130px; }
-    .fs-ctl:has(.fs-pad), .fs-ctl:has(.fs-tiles) { padding-right: 90px; max-width: 340px; }
-    .fs-ctl:has(.fs-pad) .fs-snick, .fs-ctl:has(.fs-tiles) .fs-snick { display: none; }
-    .fs-ctl:not(:has(.fs-pad)):not(:has(.fs-tiles)) { padding-bottom: 80px; }
-    .fs-pad { grid-template-columns: repeat(4, 54px); grid-auto-rows: 52px; }
-    .fs-tiles { flex-direction: column; gap: 6px; }
-    .fs-tiles .fs-key { height: 60px; }
-    .fs-tiles .fs-pair { height: 90px; }
-    .fs-sum, .fs-order { min-height: 46px; font-size: 1.6rem; }
-  }
-  @media (max-height: 640px) and (max-aspect-ratio: 1/1) {
-    .fs-ctl:has(.fs-pad) .fs-snick { display: none; }
-    .fs-pad { grid-auto-rows: 52px; gap: 4px; }
-    .fs { gap: 3px; }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .fs-sum, .fs-order { min-height: 40px; font-size: 1.5rem; }
+    .fs-head { flex-direction: row; }
   }
 
-  /* Pictures: cover, story, between stages, finish. People stand on the quay. */
-  .fs-tale { position: absolute; inset: 0; container-type: size; }
-  .fs-host { position: absolute; bottom: 13cqh; left: 1cqw; width: min(31cqw, 28cqh, 260px); height: min(22cqw, 20cqh, 185px); }
-  .fs-guest { position: absolute; bottom: 13cqh; right: 1cqw; width: min(15cqw, 15cqh, 130px); height: min(16cqw, 16cqh, 140px); }
-  .fs-dish { position: absolute; bottom: 13cqh; width: min(26cqw, 24cqh, 240px); height: min(18.2cqw, 16.8cqh, 168px); }
-  .fs-dish.is-his { right: calc(50cqw + .5cqw); } .fs-dish.is-bobs { left: calc(50cqw + 1.5cqw); }
-  .fs-dish.is-tin { left: calc(50cqw - min(20cqw, 18cqh, 140px)); width: min(40cqw, 36cqh, 280px); height: min(28cqw, 25cqh, 196px); }
+  /* Pictures: cover, story, between stages, finish. All on the cloth. */
+  .fs-tale { position: absolute; inset: 0; }
+  .fs-host, .fs-guest, .fs-dish, .fs-bit { position: absolute; }
   .fs-dish > svg, .fs-bit > svg, .fs-host > svg, .fs-guest > svg { width: 100%; height: 100%; overflow: visible; }
-  .fs-bit { position: absolute; }
-  .fs-feed { position: absolute; left: 50%; bottom: calc(14cqh + min(18.2cqw, 16.8cqh, 168px)); transform: translateX(-50%); z-index: 3; pointer-events: auto; width: 84px; height: 84px; border: 4px solid #2b2250; border-radius: 50%; background: #fff27a; padding: 8px; cursor: pointer; }
+  .fs-feed { position: absolute; z-index: 3; pointer-events: auto; border: 4px solid #2b2250; border-radius: 50%; background: #fff27a; padding: 8px; cursor: pointer; }
   .fs-feed svg { width: 100%; height: 100%; }
 </style>
 </head>
@@ -119,6 +116,7 @@
 <script src="../../kit/characters.js"></script>
 <script src="../../kit/props.js"></script>
 <script src="../../kit/scene.js"></script>
+<script src="../../kit/places.js"></script>
 <script src="../../kit/sound.js"></script>
 <script src="../../kit/voice.js"></script>
 <script src="../../kit/stops.js"></script>

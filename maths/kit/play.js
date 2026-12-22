@@ -1,5 +1,5 @@
 /* HARBOUR.play({ game, questions, mount }): runs one stop. Needs sound.js, voice.js, stops.js;
-   uses harbour.css, characters.js and scene.js when the page has them.
+   uses harbour.css, characters.js, scene.js and places.js when the page has them.
    questions (questions.js, also runs in Node):
      make(stop, stage, seed) -> one question | all(stop, stage) -> every question
      isRight(q, answer)      | stages(stop) -> how many stages (else stops.js, else game.stages)
@@ -8,7 +8,8 @@
      story: 3 x { draw(el, stop), noise, say, ms (5000) }   (or function(stop) returning them)
      prompt(q) -> voice id or [ids]
      show(el, q, ctx) -> view. Draw the question into el with real <button>s.
-   ctx: stop, stage, scene (scene.js handle or null), changed() (child did something), answer(a) (only when bell:false)
+     place: 'picnic' or (stop, stage) -> name: HARBOUR.place behind question, cover and story (else scene)
+   ctx: stop, stage, scene (handle or null), place (HARBOUR.place handle: surface, host in %; or null), changed() (child did something), answer(a) (only when bell:false)
    view (all optional except answer, when there is a bell, and test):
      answer()  -> current answer, or null if not ready yet
      right()   -> celebrate; may return a promise
@@ -16,7 +17,8 @@
      mend()    -> promise, resolves when the child has put it right (then same question, from new)
      help()    -> bring back the earlier picture (after two slips; first two of a repeat round)
      reveal()  -> after four slips: show the whole answer being done; then the next question
-     ghost()   -> [elements] the ghost hand touches for the first move
+     ghost()   -> [elements] the ghost hand touches for the first move (at once as each stage starts,
+                  and after 8 s of stillness)
      key(e)    -> extra keys (Tab, arrows, Enter and Space already work)
      test: { right(), wrong(), mend() }  press the real controls
    game.cover(el), game.finish(el, stop): full-screen pictures for the first and last screens.
@@ -119,8 +121,11 @@
   // A game's own code may throw, reject or never finish: play carries on regardless.
   function safe(what, work, ms) {
     return new Promise(function (ok) {
-      var late = setTimeout(function () { console.error('HARBOUR: ' + what + ' took too long; carrying on'); ok(); }, ms);
-      function done() { clearTimeout(late); ok(); }
+      // ms 0: it is the child's own turn, so no limit while they are busy. Only after two minutes without a touch or key.
+      var last = Date.now(), busy = function () { last = Date.now(); }, on = ms ? [] : ['pointerdown', 'pointermove', 'keydown'];
+      var late = setInterval(function () { if (Date.now() - last >= (ms || 120000)) { console.error('HARBOUR: ' + what + ' took too long; carrying on'); done(); } }, 250);
+      on.forEach(function (t) { window.addEventListener(t, busy, true); });
+      function done() { clearInterval(late); on.forEach(function (t) { window.removeEventListener(t, busy, true); }); ok(); }
       function fail(e) { console.error('HARBOUR: ' + what + ' failed; carrying on', e); done(); }
       try { Promise.resolve(work()).then(done, fail); } catch (e) { fail(e); }
     });
@@ -177,8 +182,30 @@
     layer.append(bar, area, foot);
     wrap.append(sea, layer);
     mount.append(wrap);
-    var scene = null;
-    if (H.scene) try { scene = H.scene(sea, { time: game.time || 'day', weather: game.weather || 'clear' }); } catch (e) { console.error(e); }
+    // The scenery behind: the game's own place if it has one, else the harbour.
+    function placeName(sg) { return (H.place && (typeof game.place === 'function' ? game.place(stop, sg) : game.place)) || null; }
+    function backdrop(into, name) {
+      var look = { time: game.time || 'day', weather: game.weather || 'clear' };
+      try {
+        if (name) return H.place(into, name, look);
+        if (H.scene) return H.scene(into, look);
+      } catch (e) { console.error(e); }
+      return null;
+    }
+    var scene = null, behind;   // behind: the place name now up, null for the harbour, undefined before any
+    function setting(sg) {
+      var name = placeName(sg);
+      if (name === behind) return;
+      if (scene && scene.remove) scene.remove();
+      behind = name; scene = backdrop(sea, name);
+    }
+    function startingStage() {
+      var first = 1; while (first <= stages && doneOf(stop).indexOf(first) >= 0) first++;
+      var chosen = +new URLSearchParams(location.search).get('stage');
+      if (chosen >= 1 && chosen <= stages && chosen === Math.floor(chosen)) first = chosen;
+      return first > stages ? 1 : first;
+    }
+    setting(startingStage());
 
     // Once an answer is in, the play area takes nothing more: a double tap counts once.
     ['pointerdown', 'pointerup', 'click', 'keydown'].forEach(function (t) {
@@ -230,9 +257,9 @@
       else if (view.key && (state === 'ask' || state === 'mend')) view.key(e);
     });
 
-    function overlay(cls) {
+    function overlay(cls, name) {
       var o = el('div', 'hb-over ' + cls); wrap.append(o);
-      if (H.scene) try { H.scene(o, { time: game.time || 'day', weather: game.weather || 'clear' }); } catch (e) { console.error(e); }
+      backdrop(o, name);
       return o;
     }
     function focusIn(b) { b.focus({ preventScroll: true }); }
@@ -241,7 +268,7 @@
     function story(then) {
       var scenes = (typeof game.story === 'function' ? game.story(stop) : game.story) || [];
       if (storyEnd || !scenes.length) { if (!storyEnd) then(); return; }
-      var was = state, o = overlay('hb-story'), box = el('div', 'hb-frame'), timer, i = 0;
+      var was = state, o = overlay('hb-story', placeName(stage || startingStage())), box = el('div', 'hb-frame'), timer, i = 0;
       state = 'story'; noHand(); H.hush();
       storyEnd = function () {
         clearTimeout(timer); o.remove(); storyEnd = null; state = was; H.hush();
@@ -266,15 +293,13 @@
     }
 
     function cover() {
-      var o = overlay('hb-cover' + (game.cover ? ' has-art' : '')), h = el('h1', 'hb-title');
+      var o = overlay('hb-cover' + (game.cover ? ' has-art' : ''), placeName(startingStage())), h = el('h1', 'hb-title');
       h.textContent = game.title || info.title || '';
       var go = button('hb-btn--go hb-go', 'Play', 'Play &#9654;', function () {
         if (state !== 'cover') return;
         o.remove(); state = 'starting';
-        var first = 1; while (first <= stages && doneOf(stop).indexOf(first) >= 0) first++;
-        var chosen = +new URLSearchParams(location.search).get('stage');
-        if (chosen >= 1 && chosen <= stages && chosen === Math.floor(chosen)) first = chosen;
-        var begin = function () { startStage(first > stages ? 1 : first); };
+        var first = startingStage();
+        var begin = function () { startStage(first); };
         if (H.store.get().seen[stop]) begin(); else story(begin);
       });
       var art = el('div', 'hb-frame');
@@ -289,6 +314,7 @@
     }
     function startStage(sg) {
       stage = sg; index = 0; unaided = [];
+      setting(sg);
       round = H.makeRound(Q, stop, sg, stages, Math.floor(Math.random() * 1e9), earlierOf(sg), q);
       if (!round.length) return finish();
       ask();
@@ -303,13 +329,13 @@
       round.forEach(function (_, i) { dots.append(el('span', 'hb-dot dot' + (i < index ? ' on' : ''))); });
       var n = serial;
       view = game.show(area, q, {
-        stop: stop, stage: stage, scene: scene,
+        stop: stop, stage: stage, scene: scene, place: behind ? scene : null,
         changed: function () { if (n === serial) rest(); },
         answer: function (a) { if (n === serial && !hasBell) judge(a); }
       }) || {};
       if ((repeats && index < 2) || slips >= 2) giveHelp(view);
       speak(); rest();
-      if (stage === 1 && index === 0 && !repeats && !anew) idle = (clearTimeout(idle), setTimeout(ghost, 900));
+      if (index === 0 && !anew) idle = (clearTimeout(idle), setTimeout(ghost, 900));
     }
 
     function ring() {
@@ -340,7 +366,7 @@
           if (slips >= 2) giveHelp(v);
           if (!v.mend) { state = 'ask'; speak(); rest(); return; }
           state = 'mend';
-          var mended = safe('mend', function () { return v.mend(); }, 15000);
+          var mended = safe('mend', function () { return v.mend(); }, 0);
           rest(); idle = (clearTimeout(idle), setTimeout(ghost, 500));
           mended.then(function () {
             if (n !== serial) return;
