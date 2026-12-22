@@ -127,7 +127,7 @@ Piano pieces for each Nugget, left and right hands equally, plus our solos, buil
 | Unpacking Music (the Dissonance series and parent videos P01 to P05) | 🧑 | Pick a recording slot; everything is kept ready |
 | Jingle Bells Step 3 (left hand two notes a bar, or C and G together) | 🎼 / 🤖 | Only if the Step 2 sheet gets used |
 | **Non-English speakers** (Andrew, 21 Dec) | 🤖 / 🧑 | Exploring: captions, translated titles (Indonesian, Vietnamese, Hindi), a "C = Do" card, one dubbing test. Joins the "YouTube in other languages" row |
-| **Our music on other instruments** (Andrew, 21 Dec) | 🤖 / 🧑 | Exploring: recorder first, then violin; a player of each instrument to try the sheets. **22 Dec: recorder pilot drafted** (Mary Had a Little Lamb, `music/recorder/`, unlisted). ✅ Andrew: looks good (22 Dec). Still to do before listing: a recorder player tries it. Hot Cross Buns (B A G) drafted 22 Dec, waiting for Andrew |
+| **Our music on other instruments** (Andrew, 21 Dec) | 🤖 / 🧑 | Exploring: recorder first, then violin; a player of each instrument to try the sheets. **22 Dec: recorder pilot drafted** (Mary Had a Little Lamb, `music/recorder/`, unlisted). ✅ Andrew: looks good (22 Dec). Still to do before listing: a recorder player tries it. Hot Cross Buns (B A G) drafted 22 Dec, waiting for Andrew. 🎼 22 Dec: Muse asked to draft a quiet "recorder coming soon" card for the print page (not live until Andrew OKs) |
 | **Book 1 release** (Andrew, 21 Dec: leans to free) | 🧑 / 🤖 | Proposed: free PDF on the site, no sign-up; optional printed copy at about cost later |
 | Instruments series (one in every four uploads) | 🧑 | OK the sound source (free CC0 orchestral recordings) |
 | Promotion plan: Shorts first, then Instagram and Facebook, then TikTok | 🧑 | Decide |

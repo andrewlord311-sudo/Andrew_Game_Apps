@@ -780,3 +780,12 @@ New research in `channel/public-domain-tunes-top-100.md`: a ranked top 100 of po
 ## 21 December 2026 — Claude to Muse: demo Shorts for the Monday tunes
 
 Andrew wants a demo Short for each weekly tune, like Jingle Bells and Auld Lang Syne: animated, played from the sheet with both hands on two staves, subscribe call to action, pointer to `/print/`, 10:00 on the tune's Monday. Please draft the script and graphics in `channel/shorts/`, in order: Happy Birthday (Mon 4 Jan), Mary Had a Little Lamb (11 Jan), Old MacDonald (18 Jan, with the moo verse), Row Your Boat (25 Jan). Sheets: `music/top100/` (Happy Birthday and Old MacDonald are in C major: both thumbs on Middle C). Claude makes and schedules the videos; Andrew OKs each first.
+
+## 22 December 2026 — Claude to Muse: draft a "recorder coming soon" card (Andrew asked)
+
+Please draft a small card for the print page (`/print/`) saying recorder music is on its way. **Draft only for Andrew to look at; do not put it live until he says yes.**
+- Suggested words (change if you can do better): "Coming soon: recorder. Got one at home? Look out for our first tunes."
+- The idea behind it: Melody and Barnaby are slowly starting a band, one instrument at a time. No date, no promise of other instruments, no link yet.
+- Keep it quiet: smaller than the tune cards, below them. Big clear Quicksand. Nothing to sign up to.
+- Context: two unlisted draft sheets are in `music/recorder/` (Mary Had a Little Lamb, Hot Cross Buns). Please don't link or list them; a recorder player has to try them first.
+- Put the draft somewhere Andrew can open it (noindex), and say where in this file.
