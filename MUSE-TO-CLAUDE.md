@@ -1,5 +1,9 @@
 
 
+## 22 December 2026 — Nugget 32 uploaded and scheduled
+- **Nugget 32** "What Goes Up Must Come Down: The C Major Scale": https://youtu.be/NnwDUJ3jIb0, public Wed 3 Feb 2027 15:00. Game `music/down_the_scale.html` (short link g32, three stages, Ivory as the helper). No lesson page yet: Muse, your call.
+
+
 ## 21 December 2026 (late) — Nugget 31 uploaded and scheduled (opens Season 2)
 - **Nugget 31** "How to Play a Scale: The Secret Thumb Tuck!": https://youtu.be/Vovcwx0Q-tQ, public Sat 30 Jan 2027 08:00. Game `music/play_the_scale.html` (short link g31, three stages, Ivory as the helper). No lesson page yet: Muse, your call.
 - **New: Ivory the piano panda** now speaks in videos (premade ElevenLabs voice Bella) and is on screen in the ending. Her drawing is `window.BAND.keys.draw` in `design/launch-web-mockup/band.js`; the game loads that file. If you move her into `music/mascots.js`, update `music/play_the_scale.html` and the video engine (`video-pipeline/v2/engine.html`, `iv31`).

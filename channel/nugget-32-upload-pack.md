@@ -4,7 +4,7 @@ Video: `video-pipeline/v2/out/video32/video32_v2.mp4` (2 min 25 s). Wed 3 Feb 20
 Thumbnail: `channel/thumbnails/thumbnail_video32.jpg`. Captions: `channel/captions/video32.en-GB.srt`. Game: `music/down_the_scale.html`.
 Ivory the piano panda returns and speaks (premade Bella voice). No new character.
 
-**Title: Andrew to choose**
+**Title: option 3, chosen by Andrew 22 Dec: What Goes Up Must Come Down: The C Major Scale** (options were:)
 1. How to Play a Scale Going Down: The Cross-Over Trick!
 2. Finger 3 Jumps Over the Thumb! (C Major Scale Coming Down)
 3. What Goes Up Must Come Down: The C Major Scale
