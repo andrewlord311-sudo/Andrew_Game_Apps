@@ -74,6 +74,13 @@
         set(snick, host.x, host.y + host.h - hw * .72, hw, hw * .72);
         snick.style.display = low && hw < 80 ? 'none' : '';
       }
+      var bellTop = bell() && bell().getBoundingClientRect().height ? bell().getBoundingClientRect().top : Ht - 96;
+      if (Ht >= W && kind !== 'pad' && c.y + c.h > bellTop - 2) { c.y = bellTop - 2 - c.h; m.h = Math.min(m.h, c.y - 4 - m.y); }
+      if (Ht < W && Ht < 500) {                    // short and wide: everything starts under the top bar
+        var bar = document.querySelector('.hb-bar'), under = (bar ? bar.getBoundingClientRect().bottom : 66) + 2;
+        k.y = under; k.h = q.kind === 'sign' ? 62 : 52; m.y = under + k.h + 4; m.h = Ht - m.y - 6;
+        c.y = under; c.h = bellTop - under - 2;
+      }
       set(card, k.x, k.y, k.w, k.h); set(main, m.x, m.y, m.w, m.h); set(ctl, c.x, c.y, c.w, c.h);
       after.forEach(function (f) { f(); });
     }
@@ -117,8 +124,21 @@
         if (v.again) v.again();
         return new Promise(function (ok) { mended = ok; });
       };
+      var show = v.reveal;
+      v.reveal = function () {
+        shares.forEach(function (s) { s.lock(true); s.line(false); s.ghosts(null); s.compare(null); s.number([]); });
+        pose('point');
+        return wait(600).then(function () { if (alive()) return show(); }).then(function () { if (alive()) { pose('happy'); return wait(900); } });
+      };
       v.destroy = function () { turns++; shares.forEach(function (s) { s.destroy(); }); document.removeEventListener('harbour:place', moved); window.removeEventListener('resize', resized); };
       return v;
+    }
+    // One step every so often; the whole lot takes at most 'within'.
+    function steps(k, within, each) {
+      var ms = Math.min(800, within / Math.max(1, k)), i = 0;
+      return new Promise(function (done) {
+        (function go() { if (!alive()) return; if (i >= k) return done(); each(i++); H.tick(); setTimeout(go, ms); })();
+      });
     }
     function praise(more) { return words(turns % 2 ? 'yes' : 'brilliant', more === undefined ? [] : more); }
 
@@ -133,8 +153,8 @@
       // Stop 18, more than ten: dealing by rounds comes out fair by itself, so the question is "how many each?"
       var ask = ctx.stop === 18 && q.total > 10, each = q.total / q.plates, card_ = 0, cards = null;
       if (ask) {
-        var pool = [each - 1, each + 1, each + 2, each - 2].filter(function (v) { return v > 0 && v <= 12; });
-        var picks = [each].concat(pool.slice(q.total % 3 === 0 ? 1 : 0).slice(0, 2)).sort(function (a, b) { return a - b; });
+        var rank = Math.floor(Math.random() * 3);             // smallest, middle or biggest, equally often
+        var picks = [0, 1, 2].map(function (i) { return each + i - rank; });
         cards = make('div', 'fs-cards');
         picks.forEach(function (v) {
           var b = key('fs-plate', v + ' each', plateArt(v), function () {
@@ -184,6 +204,17 @@
           return wait(2600).then(function () { if (alive()) s.line(false); });
         },
         help: function () { s.ghosts(all(Math.floor(q.total / q.plates))); },
+        reveal: function () {
+          var k = Math.floor(q.total / q.plates);
+          s.set(all(0)); cardsShow();
+          return steps(k, 8000, function (i) { s.set(all(i + 1)); H.noise('bob'); }).then(function () {
+            cardsShow();
+            if (ask) [].forEach.call(cards.children, function (o) { o.classList.toggle('is-on', +o.dataset.v === k); });
+            if (s.left()) s.tin.classList.add('is-extra');
+            H.say(s.left() === 1 ? 'one-left-over' : num(k));
+            return wait(1500);
+          });
+        },
         ghost: function () {
           if (mended && ask && !s.left()) return [cards];
           if (mended) return [s.left() >= q.plates ? s.tin : s.places[s.counts().indexOf(Math.max.apply(null, s.counts()))]];
@@ -225,6 +256,10 @@
         right: function () { H.say(words('double', q.n, 2 * q.n)); return wait(1600); },
         slip: function () { d.line(true); H.say('make-them-the-same'); return wait(2600).then(function () { if (alive()) d.line(false); }); },
         help: function () { d.ghosts([q.n, q.n]); },
+        reveal: function () {
+          d.set([q.n, 0]);
+          return steps(q.n, 6000, function (i) { d.set([q.n, i + 1]); H.noise('bob'); }).then(function () { H.say(words('double', q.n, 2 * q.n)); return wait(2000); });
+        },
         ghost: function () { return mended && d.counts()[1] > q.n ? [d.places[1]] : d.counts()[1] ? [d.tin, bell()] : [d.tin]; },
         key: dealKeys(d),
         test: {
@@ -264,7 +299,20 @@
       return finishView({
         answer: function () { var c = g.counts().filter(Boolean); return c.length ? (g.left() ? c.concat(0) : c) : null; },
         right: function () { H.say(praise(words('groups-of', q.size))); return wait(1200); },
-        slip: function () { g.line(true); H.say(words('groups-of', q.size)); return wait(2800).then(function () { if (alive()) g.line(false); }); },
+        slip: function () {
+          var c = g.counts(), odd = c.filter(function (v) { return v !== q.size; })[0];
+          H.say(words('groups-of', q.size));
+          if (odd === undefined) { g.line(true); return wait(2800).then(function () { if (alive()) g.line(false); }); }   // some still in the tin
+          g.set([odd, q.size]); g.line(true, ['', '<span class="fs-asked">' + q.size + '</span>']);
+          return wait(3600).then(function () { if (alive()) { g.line(false); g.set(c); } });
+        },
+        reveal: function () {
+          var k = q.total / q.size;
+          g.set([0]); redraw();
+          return steps(q.size, 4000, function (i) { g.set([i + 1]); H.noise('bob'); }).then(function () {
+            return steps(k - 1, 5000, function (i) { g.set(fill(i + 2, q.size)); H.noise('bob'); });
+          }).then(function () { redraw(); H.say(words('groups-of', q.size)); return wait(1500); });
+        },
         help: function () { g.ghosts(fill(12, q.size)); },
         ghost: function () {
           if (mended && g.counts()[0] !== q.size) return [g.counts()[0] > q.size ? g.places[0] : g.tin];
@@ -285,14 +333,27 @@
         q.rows + ' rows of ' + q.cols, words(q.rows, 'groups-of', q.cols));
       var t = engine(box(main), { style: 'row', places: 5, holes: 5, tap: 'fill', onChange: changed });
       var hole = function (r, c) { return t.places[r].querySelectorAll('.sh-hole')[c]; };
+      // Empty rows in between are closed up, so nothing empty is ever counted.
+      var close = function () { var c = t.counts().filter(Boolean); while (c.length < 5) c.push(0); t.set(c); };
       var lay = function (rows, cols) {
         for (var r = 0; r < 5; r++) if (t.counts()[r]) hole(r, 0).click();
         for (r = 0; r < rows; r++) hole(r, cols - 1).click();
       };
       return finishView({
         answer: function () { var c = t.counts().filter(Boolean); return c.length ? c : null; },
-        right: function () { return t.count('total', H.sayNumber).then(function () { return wait(500); }); },
-        slip: function () { H.say(words(q.rows, 'groups-of', q.cols)); return wait(1800).then(function () { if (alive()) return t.count('rows', H.sayNumber); }).then(function () { return wait(500); }); },
+        right: function () { close(); return t.count('total', H.sayNumber).then(function () { return wait(500); }); },
+        slip: function () {
+          close(); t.compare(fill(q.rows, q.cols)); H.say(words(q.rows, 'groups-of', q.cols));
+          return wait(1800).then(function () { if (alive()) return t.count('rows', H.sayNumber); }).then(function () { return wait(1500); })
+            .then(function () { if (alive()) t.compare(null); });
+        },
+        reveal: function () {
+          var want = fill(q.rows, q.cols);
+          var sofar = function (k) { return [0, 1, 2, 3, 4].map(function (i) { return i < k ? q.cols : 0; }); };
+          t.set(sofar(0));
+          return steps(q.rows, 4000, function (i) { t.set(sofar(i + 1)); H.noise('bob'); }).then(function () { H.say(words(want.length, 'groups-of', q.cols)); return wait(1800); })
+            .then(function () { if (alive()) return t.count('total', H.sayNumber, 4000); });
+        },
         help: function () { t.ghosts(fill(q.rows, q.cols)); },
         ghost: function () { return mended || t.counts()[0] ? [t.places[0], bell()] : [hole(0, 0)]; },
         key: function (e) { var r = +e.key - 1; if (r >= 0 && r < 5) { t.put(r, 1); e.preventDefault(); } else if (e.key === 'Backspace') { var c = t.counts(); for (var i = 4; i >= 0; i--) if (c[i]) { t.back(i, 1); break; } e.preventDefault(); } },
@@ -309,7 +370,7 @@
       var rows = q.kind === 'each' ? q.groups : want, cols = q.kind === 'each' ? want : q.size;
       if (q.kind === 'total') rows = q.groups;
       var tr = engine(box(main), q.kind === 'total' ? { style: 'row', places: rows, holes: cols, tap: 'none', drag: false, counts: fill(rows, cols) }
-        : q.kind === 'howmany' ? { style: 'row', places: rows, holes: cols, per: 'full', total: q.total, tin: ctl, onChange: changed }
+        : q.kind === 'howmany' ? { style: 'row', places: rows, holes: cols, grow: true, per: 'full', total: q.total, tin: ctl, onChange: changed }
         : { style: 'row', places: rows, holes: 12, per: 'round', total: q.total, tin: ctl, sitter: function () { return bob(); }, onChange: changed });
       if (q.kind === 'howmany') tr.tapPlace = function () { var i = tr.counts().filter(Boolean).length - 1; if (i >= 0) tr.back(i, q.size); };   // any row: the last one goes back
       if (q.kind === 'each') tr.tapPlace = function () { if (tr.counts()[0]) { tr.set(tr.counts().map(function (c) { return Math.max(0, c - 1); })); changed(); } };
@@ -333,6 +394,17 @@
           return tr.count(q.kind === 'total' ? 'total' : q.kind === 'howmany' ? 'rows' : 'along', H.sayNumber).then(function () { return wait(900); });
         },
         again: function () { typed = ''; slotEl.textContent = ''; },
+        reveal: function () {
+          typed = ''; slotEl.textContent = '';
+          var answered = function () { slotEl.textContent = want; H.say(num(want)); return wait(1500); };
+          if (q.kind === 'total') return tr.count('total', H.sayNumber, 8000).then(answered);
+          var none = fill(rows, 0);
+          tr.set(none);
+          var lay = q.kind === 'howmany'
+            ? steps(rows, 4500, function (i) { tr.set(none.map(function (_, r) { return r <= i ? cols : 0; })); H.noise('bob'); })
+            : steps(want, 4500, function (i) { tr.set(fill(rows, i + 1)); H.noise('bob'); });
+          return lay.then(function () { if (alive()) return tr.count(q.kind === 'howmany' ? 'rows' : 'along', H.sayNumber, 4500); }).then(answered);
+        },
         help: function () {
           if (q.kind !== 'total') return whole();
           var list = [], run = 0; for (var i = 0; i < rows - 1; i++) list.push(run += cols); tr.number(list);
@@ -403,7 +475,14 @@
       return choiceView({
         right: function () { H.say(praise()); return wait(1100); },
         slip: function () { return st.count('total', H.sayNumber).then(function () { return wait(700); }); },
-        help: function () { var list = [], run = 0; st.counts().forEach(function (c) { list.push(run += c); }); st.number(list); }
+        help: function () { var list = [], run = 0; st.counts().forEach(function (c) { list.push(run += c); }); st.number(list); },
+        reveal: function () {
+          var signs = Q.answer(q);
+          clearPicked();
+          return st.count('total', H.sayNumber, 8000).then(function () {
+            return steps(2, 1600, function (i) { picked[i] = signs[i]; paint(); });
+          }).then(function () { return wait(1500); });
+        }
       });
     }
 
@@ -418,7 +497,15 @@
         var b = box(side);
         if (q.kind === 'turn') {
           var tray = trayIn(b, p[0], p[1]);
-          var spin = key('fs-turn', 'Turn this tray', '&#8635;', function () { if (spin.disabled) return; spin.disabled = true; H.say('turn'); tray.turn().then(function () { spin.disabled = false; if (alive()) after.forEach(function (f) { f(); }); ctx.changed(); }); });
+          var spin = key('fs-turn', 'Turn this tray', '&#8635;', function () {
+            if (spin.disabled) return; spin.disabled = true; H.say('turn');
+            tray.turn().then(function () {
+              spin.disabled = false; if (!alive()) return;
+              pairs[i] = [tray.counts().length, tray.holes()]; shapes[i] = [pairs[i][1] + 1, pairs[i][0]];
+              head.querySelector('.fs-sum').textContent = pairs[i][0] + ' × ' + pairs[i][1];
+              after.forEach(function (f) { f(); }); ctx.changed();
+            });
+          });
           head.append(spin);
           return { tray: tray, spin: spin };
         }
@@ -444,7 +531,24 @@
       };
       after[after.length - 1]();
       choose(CHOICES.compare, 1);
+      var tell = function () {
+        var v = Q.answer(q);
+        picked = [v]; paint();
+        H.say(v === '<' ? 'less-than' : v === '>' ? 'greater-than' : 'equals');
+        return wait(1500);
+      };
+      // Count one side, then the other.
+      var countBoth = function (within) {
+        return made.reduce(function (before, m, i) {
+          return before.then(function () {
+            if (!alive()) return;
+            if (m.crowd) { H.say(words(pairs[i][0], 'shared-by', pairs[i][1])); return wait(2200); }
+            return m.tray.count(q.kind === 'turn' ? 'total' : 'along', H.sayNumber, within).then(function () { return wait(400); });
+          });
+        }, Promise.resolve());
+      };
       return choiceView({
+        reveal: function () { clearPicked(); return countBoth(4000).then(tell); },
         right: function () { H.say(praise()); return wait(1100); },
         slip: function () {
           H.say('count-them');
@@ -508,7 +612,10 @@
         });
       }, Promise.resolve()).then(function () { return wait(500); }).then(function () { if (alive()) H.say(q.n % 2 ? 'odd' : 'even'); return wait(1300); });
     }
-    var v = choiceView({ right: pairUp, slip: pairUp, help: function () { pairUp(); } });
+    var v = choiceView({ right: pairUp, slip: pairUp, help: function () { pairUp(); }, reveal: function () {
+      clearPicked();
+      return pairUp().then(function () { if (alive()) { picked = [Q.answer(q)]; paint(); return wait(1200); } });
+    } });
     var gone = v.destroy;
     v.destroy = function () { watch.disconnect(); gone(); };
     return v;

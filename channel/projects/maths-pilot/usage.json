@@ -355,7 +355,16 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Fair Shares, eight fixes",
-   "start": "2026-12-22T16:37:21"
+   "start": "2026-12-22T16:37:21",
+   "tokens": 67657,
+   "result": "ok",
+   "end": "2026-12-22T19:38:35"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Recheck Who's Hiding and Mend the Jetty",
+   "start": "2026-12-22T19:38:35"
   }
  ]
 }

@@ -18,6 +18,11 @@
   /* Deal first, then say how many: the number keys come when the tin is empty. */
   .fs-ctl:has(.sh-tin i) .fs-pad, .fs-ctl:has(.fs-pad) .sh-tin:not(:has(i)) { display: none; }
   .fs-box { position: absolute; inset: 0; }
+  /* The tin and the "+1" key stay on one line, clear of the bell. */
+  .fs-ctl:has(.fs-copy) { flex-wrap: nowrap; }
+  .fs-ctl:has(.fs-copy) .sh-tin { flex: 0 1 auto; }
+  @media (max-width: 420px) { .fs-ctl:has(.fs-copy) .sh-tin { padding: 3px 6px; min-width: 0; } .fs-ctl:has(.fs-copy) .sh-tin i { width: 12px !important; height: 12px !important; } }
+  .fs-asked { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #fffdf7; border: 2px solid #2b2250; border-radius: 50%; box-sizing: border-box; font: 400 1.1rem/1 "Fredoka One", sans-serif; color: #2b2250; }
   @media (orientation: portrait) { .hb-stage[data-fs=pad] .hb-foot { position: absolute; right: 2px; bottom: 4px; } }
   .is-wide .fs-ctl { flex-direction: column; flex-wrap: nowrap; justify-content: center; }
 
@@ -50,6 +55,13 @@
   .fs-tiles .fs-key { width: clamp(64px, 18vw, 100px); height: 64px; font-size: 2.4rem; }
   .fs-tiles .fs-pair { width: clamp(100px, 28vw, 136px); height: 76px; font-size: 1.2rem; }
   .fs-pair span { display: flex; align-items: flex-end; }
+  @media (max-height: 360px) and (orientation: landscape) {
+    .fs-pad { grid-template-columns: repeat(4, 52px); grid-auto-rows: 52px; gap: 4px; }
+    .fs-pad .hb-btn.fs-key { min-width: 52px; min-height: 52px; }
+    .fs-tiles { gap: 4px; }
+    .fs-tiles .fs-key { height: 52px; min-height: 52px; }
+    .fs-tiles .fs-pair { height: 70px; }
+  }
   .fs-pair span svg { width: 30px; height: 32px; }
   .fs-pair span i { width: 12px; }
   .hb-btn.fs-copy { width: 108px; height: 72px; }
@@ -100,6 +112,8 @@
 
   @media (max-height: 500px) and (orientation: landscape) {
     .fs-sum, .fs-order { min-height: 40px; font-size: 1.5rem; }
+    .hb-btn.fs-turn { min-height: 52px; }
+    .fs-card .fs-sum { padding-top: 0; padding-bottom: 0; }
     .fs-head { flex-direction: row; }
   }
 

@@ -5,7 +5,8 @@
      tap:'back' (tap a place: one goes back) | 'fill' (row/stack: tap a hole, filled up to there) | 'none'
      item(i) / sitter(i) -> svg or html. counts:[...] to start. drag:false. onChange().
    s.counts() s.left()   s.deal()  s.put(i,n) s.back(i,n)  s.set(counts)  s.add(n) / s.remove(i) a place
-   s.line(on)            lay the places side by side, so extra ones stick out (and glow)
+   s.line(on, labels)    lay the places side by side, so extra ones stick out (and glow)
+   s.compare(want)       mark rows against what was asked for. grow:true  rows appear as they fill
    s.count('total'|'rows'|'along', say) -> promise: 2,4,6.. down the rows, 1,2,3 rows, or along the first
    s.turn() -> promise   quarter turn of a row tray: rows become columns
    s.roomFor() s.scale(u) match the biscuit size of two trays
@@ -44,7 +45,8 @@
   H.share = function (el, opt) {
     if (!document.getElementById('sh-css')) { var st = make('style', '', CSS); st.id = 'sh-css'; document.head.append(st); }
     var style = opt.style || 'plate', tray = style !== 'plate', holes = opt.holes || 5, per = opt.per || 'one', tap = opt.tap || 'back';
-    var fixed = opt.fixed || [], n = [], total = opt.total, locked = false, dead = false, lined = false, ghost = null, numbers = [], drag = null, swallow = false, cap = 1;
+    var fixed = opt.fixed || [], n = [], total = opt.total, locked = false, dead = false, lined = false, ghost = null, numbers = [], drag = null, swallow = false, cap = 1, heads = null, asked = null;
+    var grow = !!opt.grow;                                 // rows appear as they fill
     var item = opt.item || function () { return H.props.biscuit(); };
     var root = make('div', 'sh'), board = null, art = null, shape = '', tin = null, places = [];
     el.append(root);
@@ -135,7 +137,7 @@
         } else {
           p = make(tap === 'back' && tray ? 'button' : 'div', 'sh-place sh-row');
           if (p.tagName === 'BUTTON') { p.type = 'button'; p.setAttribute('aria-label', 'Row ' + (i + 1)); p.addEventListener('click', function () { if (!swallow) api.tapPlace(i); }); }
-          if (opt.sitter) p.append(make('span', 'sh-head'));
+          if (opt.sitter || heads) p.append(make('span', 'sh-head'));
           p.append(make('span', 'sh-num'));
         }
         grab(p, i); places.push(p); (board || root).append(p);
@@ -148,8 +150,9 @@
       if (!W || !Ht || !k) return null;
       if (onTray()) {
         var stood = style === 'stack', cols = stood ? k : longest(), rows = stood ? holes : k;
-        var side = stood ? 0 : opt.sitter ? 92 : tap === 'fill' ? 12 : 60;            // the same each side, so the tray stays in the middle
-        var u = Math.min(W / (cols * 76 + 44 + side * 2), Ht / (rows * 76 + 44), cap);
+        var side = stood ? 0 : opt.sitter || heads ? 92 : tap === 'fill' ? 12 : 60;            // the same each side, so the tray stays in the middle
+        if (grow && !lined) rows = Math.max(1, n.reduce(function (m, c, i) { return c ? i + 1 : m; }, 0));   // only the rows that have filled
+        var u = Math.min(W / (cols * 76 + 44 + side * 2), Ht / ((grow && !lined ? Math.max(4, rows) : rows) * 76 + 44), cap);
         return { u: u, cols: cols, rows: rows, side: side };
       }
       var best = { w: 0 };
@@ -162,10 +165,12 @@
     function at(e, x, y, w, h) { e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.width = w + 'px'; e.style.height = h + 'px'; return e; }
     function thing(cls, css, k) { var s = make('span', 'sh-it' + (cls ? ' ' + cls : ''), item(k)); if (css) s.style.cssText = css; return s; }
     function drawTray(f, least) {
-      var u = f.u, T = H.props.tray, stood = style === 'stack', W = (f.cols * 76 + 44) * u, Ht = (f.rows * 76 + 44) * u;
+      var u = f.u, T = H.props.tray, stood = style === 'stack', growing = grow && !lined;
+      var W = (f.cols * 76 + 44) * u, Ht = (f.rows * 76 + 44) * u;
       board.style.width = W + 'px'; board.style.height = Ht + 'px';
       if (shape !== f.cols + 'x' + f.rows) { shape = f.cols + 'x' + f.rows; art.innerHTML = T({ rows: f.rows, cols: f.cols }); }
       places.forEach(function (p, i) {
+        p.style.display = growing && i >= f.rows ? 'none' : '';
         var a = stood ? T.at(0, i) : T.at(i, 0), z = stood ? T.at(f.rows - 1, i) : T.at(i, f.cols - 1), x0 = a.x - 38, y0 = a.y - 38;
         at(p, x0 * u, y0 * u, (z.x + 38 - x0) * u, (z.y + 38 - y0) * u);
         // hollows: made once for each shape, so keyboard focus stays put
@@ -178,11 +183,12 @@
         holeList.forEach(function (h, j) {
           var c = stood ? T.at(f.rows - 1 - j, i) : T.at(i, j);
           at(h, (c.x - 33 - x0) * u, (c.y - 33 - y0) * u, 66 * u, 66 * u);
-          var has = j < n[i] ? (lined && j >= least ? 'extra' : 'full') : ghost && j < (ghost[i] || 0) ? 'ghost' : '';
+          var over = lined ? j >= least : asked && j >= (asked[i] || 0), mark = asked || ghost;
+          var has = j < n[i] ? (over ? 'extra' : 'full') : mark && j < (mark[i] || 0) ? 'ghost' : '';
           if (h.dataset.has !== has) { h.dataset.has = has; h.innerHTML = ''; if (has) h.append(thing(has === 'full' ? '' : 'sh-' + has, '', j)); }
         });
         var head = p.querySelector('.sh-head');
-        if (head) { if (!head.firstChild) head.innerHTML = '<span class="sh-sit">' + opt.sitter(i) + '</span>'; at(head, -(f.side + 16) * u, 2 * u, 72 * u, 72 * u); }
+        if (head) { if (!head.firstChild) head.innerHTML = '<span class="sh-sit">' + (heads ? heads[i] || '' : opt.sitter(i)) + '</span>'; at(head, -(f.side + 16) * u, 2 * u, 72 * u, 72 * u); }
         var num = p.querySelector('.sh-num'), size = Math.max(11, Math.min(34, 46 * u));
         num.textContent = numbers[i] || '';
         num.style.fontSize = size + 'px'; num.style.padding = (size * .1) + 'px 3px';
@@ -237,15 +243,20 @@
       set: function (c) { n = c.slice(); numbers = []; draw(); },
       add: function (k) { if (locked) return; n.push(Math.min(k || 0, left(), room())); H.noise('bob'); changed(); },
       remove: function (i) { if (locked) return; n.splice(i, 1); var p = places.splice(i, 1)[0]; if (p) p.remove(); relabel(); H.tick(); changed(); },
-      line: function (on) {
+      line: function (on, labels) {
         lined = !!on; numbers = []; shape = '';
+        if (labels || heads) places.splice(0).forEach(function (p) { p.remove(); });
+        heads = on && labels || null;
         draw();
         if (tin) tin.classList.toggle('is-extra', lined && left() >= n.length - fixed.length);
       },
       ghosts: function (c) { ghost = c; draw(); },
+      // mark against what was asked for: missing ones as outlines, extra ones glowing
+      compare: function (want) { asked = want; draw(); },
       lock: function (on) { locked = !!on; },
-      count: function (how, say) {
-        var steps = how === 'along' ? n[0] : n.filter(Boolean).length, ms = Math.min(850, 6000 / Math.max(1, steps)), running = 0, i = 0;
+      count: function (how, say, within) {
+        var full = n.map(function (_, i) { return i; }).filter(function (i) { return n[i]; });
+        var steps = how === 'along' ? n[0] : full.length, ms = Math.min(850, (within || 6000) / Math.max(1, steps)), running = 0, i = 0;
         numbers = []; draw();
         return new Promise(function (done) {
           (function step() {
@@ -257,8 +268,9 @@
               var h = places[0].querySelectorAll('.sh-hole')[i]; if (h && h.firstChild) h.firstChild.classList.add('sh-extra');
               if (i === steps - 1) numbers[0] = value;
             } else {
-              running += n[i]; value = how === 'rows' ? i + 1 : running; numbers[i] = value;
-              places[i].classList.add('is-on');
+              var at = full[i];
+              running += n[at]; value = how === 'rows' ? i + 1 : running; numbers[at] = value;
+              places[at].classList.add('is-on');
             }
             draw(); H.tick(); if (say) say(value);
             i++; setTimeout(step, ms);
