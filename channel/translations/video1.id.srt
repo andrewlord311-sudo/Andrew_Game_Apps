@@ -1,0 +1,135 @@
+1
+00:00:00,800 --> 00:00:04,629
+Selamat datang di Music Nuggets bersama Melody dan Barnaby!
+
+2
+00:00:05,529 --> 00:00:09,939
+Pernahkah kamu melihat musik dan bertanya-tanya apa arti semua garis dan titik itu?
+
+3
+00:00:09,989 --> 00:00:11,820
+Ayo kita cari tahu!
+
+4
+00:00:12,420 --> 00:00:16,389
+Hari ini kita akan belajar beberapa istilah musik.
+
+5
+00:00:16,989 --> 00:00:19,982
+Musik ditulis di atas lima garis seperti ini.
+
+6
+00:00:20,082 --> 00:00:21,683
+Hitung bersamaku!
+
+7
+00:00:21,733 --> 00:00:22,633
+Satu.
+
+8
+00:00:22,683 --> 00:00:23,676
+Dua.
+
+9
+00:00:23,726 --> 00:00:24,812
+Tiga.
+
+10
+00:00:24,862 --> 00:00:25,808
+Empat.
+
+11
+00:00:25,858 --> 00:00:27,005
+Lima.
+
+12
+00:00:27,055 --> 00:00:30,002
+Lima garis bersama-sama disebut paranada (stave).
+
+13
+00:00:31,302 --> 00:00:34,752
+Simbol melingkar di sebelahku ini disebut kunci (clef).
+
+14
+00:00:34,802 --> 00:00:37,500
+Ia memberi tahu kita seberapa tinggi atau rendah nada yang dimainkan.
+
+15
+00:00:37,600 --> 00:00:42,405
+Yang ini disebut kunci G (treble clef), dipakai untuk suara tinggi!
+
+16
+00:00:43,005 --> 00:00:46,145
+Dan kunci yang ini bentuknya beda sekali.
+
+17
+00:00:46,195 --> 00:00:49,035
+Dua titik dan satu lengkungan.
+
+18
+00:00:49,085 --> 00:00:52,871
+Itu kunci F (bass clef), untuk suara rendah!
+
+19
+00:00:53,471 --> 00:00:56,091
+Bulatan kecil bertongkat ini disebut not.
+
+20
+00:00:56,141 --> 00:01:00,041
+Ia duduk di paranada untuk menunjukkan suara mana yang dimainkan.
+
+21
+00:01:00,741 --> 00:01:03,688
+Not bisa duduk di garis, seperti yang ini,
+
+22
+00:01:03,738 --> 00:01:07,381
+atau di celah antara dua garis, yang kita sebut spasi.
+
+23
+00:01:08,681 --> 00:01:14,136
+Kadang-kadang not terlalu tinggi atau terlalu rendah untuk muat di paranada.
+
+24
+00:01:14,336 --> 00:01:19,095
+Kita beri ia garis kecil tambahan untuk berpijak. Namanya garis bantu.
+
+25
+00:01:20,495 --> 00:01:22,556
+Ayo kita sebutkan sekali lagi:
+
+26
+00:01:22,606 --> 00:01:23,692
+Paranada.
+
+27
+00:01:23,742 --> 00:01:24,828
+Kunci.
+
+28
+00:01:24,878 --> 00:01:25,871
+Not.
+
+29
+00:01:25,921 --> 00:01:27,750
+Garis dan spasi.
+
+30
+00:01:27,800 --> 00:01:29,071
+Garis bantu.
+
+31
+00:01:29,121 --> 00:01:30,321
+Hebat!
+
+32
+00:01:31,304 --> 00:01:32,765
+Sekarang giliranmu!
+
+33
+00:01:32,865 --> 00:01:37,065
+Buka permainan Name That Part, dan tunjukkan apa yang sudah kamu pelajari!
+
+34
+00:01:37,165 --> 00:01:39,555
+Sampai jumpa di Nugget berikutnya!

@@ -1,0 +1,135 @@
+1
+00:00:00,800 --> 00:00:04,629
+Chào mừng các bạn đến với Music Nuggets cùng Melody và Barnaby!
+
+2
+00:00:05,529 --> 00:00:09,939
+Bạn đã bao giờ nhìn bản nhạc và thắc mắc những dòng kẻ và chấm tròn ấy nghĩa là gì chưa?
+
+3
+00:00:09,989 --> 00:00:11,820
+Cùng tìm hiểu nhé!
+
+4
+00:00:12,420 --> 00:00:16,389
+Hôm nay chúng ta sẽ học vài từ trong âm nhạc.
+
+5
+00:00:16,989 --> 00:00:19,982
+Nhạc được viết trên năm dòng kẻ như thế này.
+
+6
+00:00:20,082 --> 00:00:21,683
+Đếm cùng mình nào!
+
+7
+00:00:21,733 --> 00:00:22,633
+Một.
+
+8
+00:00:22,683 --> 00:00:23,676
+Hai.
+
+9
+00:00:23,726 --> 00:00:24,812
+Ba.
+
+10
+00:00:24,862 --> 00:00:25,808
+Bốn.
+
+11
+00:00:25,858 --> 00:00:27,005
+Năm.
+
+12
+00:00:27,055 --> 00:00:30,002
+Năm dòng kẻ hợp lại gọi là khuông nhạc (stave).
+
+13
+00:00:31,302 --> 00:00:34,752
+Ký hiệu uốn lượn bên cạnh mình gọi là khóa nhạc (clef).
+
+14
+00:00:34,802 --> 00:00:37,500
+Nó cho ta biết cần chơi nốt cao hay thấp.
+
+15
+00:00:37,600 --> 00:00:42,405
+Đây là khóa Sol (treble clef), dùng cho âm cao!
+
+16
+00:00:43,005 --> 00:00:46,145
+Còn khóa này trông khác hẳn.
+
+17
+00:00:46,195 --> 00:00:49,035
+Hai dấu chấm và một nét cong.
+
+18
+00:00:49,085 --> 00:00:52,871
+Đó là khóa Fa (bass clef), dùng cho âm thấp!
+
+19
+00:00:53,471 --> 00:00:56,091
+Chấm tròn nhỏ có cái que này gọi là nốt nhạc.
+
+20
+00:00:56,141 --> 00:01:00,041
+Nốt nằm trên khuông nhạc để cho ta biết cần chơi âm nào.
+
+21
+00:01:00,741 --> 00:01:03,688
+Nốt có thể nằm trên dòng kẻ, như nốt này,
+
+22
+00:01:03,738 --> 00:01:07,381
+hoặc nằm giữa hai dòng kẻ, gọi là khe.
+
+23
+00:01:08,681 --> 00:01:14,136
+Đôi khi nốt nhạc quá cao hoặc quá thấp, không nằm vừa trong khuông.
+
+24
+00:01:14,336 --> 00:01:19,095
+Ta vẽ thêm một vạch nhỏ cho nốt đứng lên. Đó là dòng kẻ phụ.
+
+25
+00:01:20,495 --> 00:01:22,556
+Cùng nhắc lại một lần nữa nhé:
+
+26
+00:01:22,606 --> 00:01:23,692
+Khuông nhạc.
+
+27
+00:01:23,742 --> 00:01:24,828
+Khóa nhạc.
+
+28
+00:01:24,878 --> 00:01:25,871
+Nốt nhạc.
+
+29
+00:01:25,921 --> 00:01:27,750
+Dòng kẻ và khe.
+
+30
+00:01:27,800 --> 00:01:29,071
+Dòng kẻ phụ.
+
+31
+00:01:29,121 --> 00:01:30,321
+Giỏi lắm!
+
+32
+00:01:31,304 --> 00:01:32,765
+Bây giờ đến lượt bạn!
+
+33
+00:01:32,865 --> 00:01:37,065
+Hãy mở trò chơi Name That Part và thể hiện những gì bạn đã học nhé!
+
+34
+00:01:37,165 --> 00:01:39,555
+Hẹn gặp lại ở Nugget tiếp theo!
