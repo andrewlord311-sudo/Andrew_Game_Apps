@@ -36,3 +36,4 @@ Add to the end; never rewrite.
 - **22 Dec 2026, 20:18** Checker failed Who's Hiding on one stage that copying could win, and Mend the Jetty on a last-digit habit and covered signs on small phones. Manager fixed all three, plus double taps; sums rechecked.
 - **22 Dec 2026, 20:23** Cut the Cake built. Always saying 'same' or always answering 2 used to pay in two stages: manager changed the mixes and both checks. Catch of the Day started.
 - **22 Dec 2026, 20:28** Who's Hiding and Mend the Jetty passed both reviewers (three games now). Manager also did the child's-eye suggestions. Stops 3, 4, 7, 9, 10, 12, 16, 23, 25 opened.
+- **22 Dec 2026, 20:32** All Aboard stops 5, 11 and 22 built. New clip 'Now another way!' (16 characters, 931 of 1,000 used). Shell Shop started.

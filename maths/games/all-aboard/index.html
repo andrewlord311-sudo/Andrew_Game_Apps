@@ -68,21 +68,93 @@
   .aa-rise { position: absolute; right: 4cqw; bottom: calc(22cqh + min(92cqw, 68cqh, 760px) * .65); }
   .aa-rise .aa-cloth { width: min(30cqw, 30cqh, 280px); height: min(24cqw, 22cqh, 220px); }
 
-  .aa-shut { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(90vw, 440px); text-align: center; }
-  .aa-shut-pic { width: 180px; height: 180px; margin: 0 auto; }
-  .aa-shut .hb-btn { text-decoration: none; }
+  /* Stops 5, 11 and 22. */
+  .aa-numeral.aa-three { font-size: clamp(56px, 10vh, 130px); }
+  .aa-cloth:has(.aa-word) { container-type: size; }
+  .aa-word { font: 400 min(21cqw, 40cqh)/1.05 "Fredoka One", sans-serif; color: #2b2250; text-align: center; }
+  .aa-word + .aa-under { font-size: min(30cqh, 20cqw); }
+  .aa-horn { position: relative; border: 5px solid #2b2250; border-radius: 26px; background: #fffdf7; padding: 6px 12px; margin: 4px; cursor: pointer; width: clamp(170px, 30vmin, 300px); height: clamp(110px, 19vh, 220px); display: flex; flex-direction: column; align-items: center; }
+  .aa-horn > svg { flex: 1; min-height: 0; width: 100%; }
+  .aa-blast { opacity: .15; }
+  .aa-horn.is-honking .aa-blast { animation: aa-blast .7s ease-out; }
+  @keyframes aa-blast { 0%, 60% { opacity: 1; } 100% { opacity: .15; } }
+  .aa-puffs { display: flex; justify-content: center; align-items: center; gap: 4px; height: 30px; flex: none; }
+  .aa-puff { width: 26px; height: 26px; border-radius: 50%; background: #2b2250; color: #fff; font: 400 17px/26px "Fredoka One", sans-serif; text-align: center; }
+  .aa-puff.aa-going { animation: aa-puff .7s ease-out forwards; }
+  @keyframes aa-puff { from { transform: scale(.3); } 40% { transform: scale(1.1); } to { opacity: 0; transform: translateY(-14px) scale(1.3); } }
+
+  /* The flag unrolled, and the two ways: little boats of ten over little dinghies. */
+  .aa-unroll, .aa-way { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-sizing: border-box; background: #fffdf7; border: 4px solid #2b2250; border-radius: 16px; padding: 4px 6px; }
+  .aa-tens, .aa-ones { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+  .aa-tens { max-width: calc(var(--ten) * 5 + 8px); }
+  .aa-ones { max-width: calc(var(--one) * 10 + 18px); }
+  .aa-ten { width: var(--ten); }
+  .aa-ten > svg { width: 100%; height: auto; display: block; }
+  .aa-dinghy { position: relative; display: block; width: var(--one); aspect-ratio: 200 / 250; }
+  .aa-dinghy > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .aa-dinghy > span { position: absolute; }
+  .aa-dinghy > span > svg { width: 100%; height: 100%; }
+  .aa-unroll { --ten: clamp(38px, 6.4vmin, 58px); --one: clamp(20px, 3.6vmin, 32px); transform-origin: top; }
+  .aa-sign { flex-direction: column; gap: 4px; }
+  .aa-ways { display: flex; gap: 8px; justify-content: center; }
+  .aa-way { --ten: clamp(24px, 4.6vmin, 40px); --one: clamp(14px, 2.6vmin, 22px); width: clamp(128px, 19vmin, 150px); min-height: 72px; margin: 0; color: #2b2250; font: 400 22px "Fredoka One", sans-serif; }
+  .aa-way b { font-weight: 400; }
+  .aa button.aa-keep { cursor: pointer; background: #ffc737; }
+  .aa button.aa-full:disabled { background: #fffdf7; color: inherit; opacity: 1; }
+  .aa-second { border-style: dashed; }
+  .aa-full { border-style: solid; }
+
+  /* Whole boats and dinghies in the bay. */
+  .aa .hf-sources { pointer-events: auto; }
+  .aa-tenart > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Dinghies as big as they will go: two rows of five side by side, never a thin strip of specks. */
+  .aa .hf-docks { height: auto !important; flex: 1 1 0; max-height: 290px; min-height: 0; }
+  .aa .hf-pens { height: auto !important; flex: 1 1 0; max-height: 230px; min-height: 0; grid-template-columns: repeat(2, 1fr) !important; column-gap: 8px; }
+  .aa .hf-one > .hf-art { height: 100%; }
+  /* Empty rows give their room away, so a few dinghies are big ones. */
+  .aa .hf-pens { grid-auto-rows: minmax(0, 104px); align-content: start; }
+  .aa .hf-row:disabled:not(:has(.hf-gap)) { display: none; }
+  .aa .hf-place > .hf-gap { inset: auto 4%; top: 8%; aspect-ratio: 1; max-height: 80%; margin: auto; }
+  .aa .hf-one:has(.hf-num, .hf-arrow) > .hf-art { height: 66%; }
+  /* Upright: one row of five the full width, four rows down, so each dinghy is as wide as a boat of ten. */
+  @media (max-aspect-ratio: 1/1) { .aa .hf-docks { flex: 2 1 0; max-height: 230px; } .aa .hf-pens { flex: 3 1 0; max-height: 420px; grid-template-columns: 1fr !important; } }
+  @media (min-aspect-ratio: 1/1) { .aa-bay .aa-sign { padding-bottom: calc(var(--dollop) * .6); } }
+  @media (max-aspect-ratio: 1/1) {
+    .aa-bay .aa-sign { flex-direction: row; flex-wrap: wrap; }
+    .aa-bay .aa-cloth { width: 130px; height: 96px; }
+    .aa-bay .aa-numeral { font-size: 68px; }
+    .aa-bay .aa-numeral.aa-three { font-size: 54px; }
+    .aa-bay .aa-ways { width: 100%; }
+  }
+  @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+    .aa-bay { grid-template: "sign sea" minmax(0, 1fr) "load sea" auto / minmax(170px, 30%) minmax(0, 1fr); }
+    .aa-bay .aa-sign { padding-bottom: 0; justify-content: flex-start; }
+    .aa-bay .aa-load { justify-content: flex-end; }
+    .aa-bay .hf-sources { gap: 8px; } .aa-bay .hf-source { width: 92px; height: 64px; } .aa-bay .hf-source[data-worth="1"] { width: 60px; }
+    .aa-bay .aa-cloth, .aa-bay .aa-horn { width: 140px; height: 84px; margin-bottom: 2px; }
+    .aa-bay .aa-numeral { font-size: 60px; }
+    .aa-bay .aa-unroll { --ten: 30px; --one: 15px; }
+    .aa-bay .aa-way { width: 92px; min-height: 58px; font-size: 17px; --ten: 22px; --one: 12px; }
+    .aa-bay > .aa-dollop { display: none; }
+    .aa-bay .aa-sea { margin-bottom: 40px; }
+    /* Up to ten dinghies: two rows the full width, so they stay big. */
+    .aa .hf-pens:not(:has(.hf-row:nth-child(3):not(:disabled), .hf-row:nth-child(3) .hf-gap)) { grid-template-columns: 1fr !important; }
+  }
 </style>
 </head>
 <body>
 <div id="game"></div>
 <script src="../../kit/characters.js"></script>
 <script src="../../kit/scene.js"></script>
+<script src="../../kit/places.js"></script>
+<script src="../../kit/props.js"></script>
 <script src="../../kit/sound.js"></script>
 <script src="../../kit/voice.js"></script>
 <script src="../../kit/stops.js"></script>
 <script src="../../kit/frame.js"></script>
 <script src="../../kit/play.js"></script>
 <script src="questions.js"></script>
+<script src="questions-more.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

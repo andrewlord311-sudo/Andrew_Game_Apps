@@ -16,7 +16,7 @@ Status: `todo` · `doing` · `checking` · `done` · `blocked` · `dropped`. Onl
 | 9 | 3 | Shared kit: look, sounds, stars, game frame | maths-artist, then maths-builder | Kit page passes the page check | done |
 | 10 | 3 | Voice the shared lines, within budget | Manager | Clips listened to by transcript, spend logged | done |
 | 11 | 3 | One perfect piece, start to finish | maths-builder | Gate 3 passed by both reviewers | done |
-| 12a | 4 | All Aboard: stops 5, 11, 22 | maths-builder | Sums script, page check, checker and child's-eye all pass | doing |
+| 12a | 4 | All Aboard: stops 5, 11, 22 | maths-builder | Sums script, page check, checker and child's-eye all pass | checking |
 | 12b | 4 | Who's Hiding: stops 4, 7, 12, 25 | maths-builder | Sums script, page check, checker and child's-eye all pass | done |
 | 12c | 4 | Mend the Jetty and the LINE engine: stops 3, 9, 10, 16, 23 | maths-builder | Sums script, page check, checker and child's-eye all pass | done |
 | 12d | 4 | Two Ropes: stops 6, 14, 24 | maths-builder | Sums script, page check, checker and child's-eye all pass | checking |
@@ -25,7 +25,7 @@ Status: `todo` · `doing` · `checking` · `done` · `blocked` · `dropped`. Onl
 | 12g | 4 | Cut the Cake: stops 19, 30 | maths-builder | Sums script, page check, checker and child's-eye all pass | checking |
 | 12h | 4 | Build a Boat and the SNAP engine: stops 2, 15, 32 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
 | 12i | 4 | Turn and Go: stops 20, 33 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
-| 12j | 4 | Shell Shop: stops 17, 28 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
+| 12j | 4 | Shell Shop: stops 17, 28 | maths-builder | Sums script, page check, checker and child's-eye all pass | doing |
 | 12k | 4 | Lighthouse Clock: stops 21, 31 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
 | 12l | 4 | Catch of the Day: stop 34 | maths-builder | Sums script, page check, checker and child's-eye all pass | doing |
 | 13 | 5 | Harbour map (artist); grown-ups page and printables (built) | maths-artist, maths-builder | Each passes the page check | doing |

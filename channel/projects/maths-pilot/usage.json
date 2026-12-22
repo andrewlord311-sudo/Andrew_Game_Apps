@@ -11,6 +11,11 @@
    "chars": 701,
    "what": "words",
    "at": "2026-12-22T14:19:40"
+  },
+  {
+   "chars": 16,
+   "what": "extra",
+   "at": "2026-12-22T20:31:29"
   }
  ],
  "agents": [
@@ -388,7 +393,10 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "All Aboard stops 5, 11, 22",
-   "start": "2026-12-22T19:48:32"
+   "start": "2026-12-22T19:48:32",
+   "tokens": 165680,
+   "result": "ok",
+   "end": "2026-12-22T20:30:32"
   },
   {
    "agent": "maths-child-eye",
@@ -410,6 +418,12 @@
    "model": "Opus",
    "job": "Check Two Ropes and Fair Shares",
    "start": "2026-12-22T20:28:59"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Shell Shop",
+   "start": "2026-12-22T20:30:32"
   }
  ]
 }
