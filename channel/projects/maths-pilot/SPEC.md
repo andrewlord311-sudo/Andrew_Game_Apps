@@ -17,8 +17,8 @@ Checkers report; they never fix. A builder never signs off its own work.
 ## Stages
 Each stage has a gate. The next stage doesn't start until the gate is passed.
 
-1. **Research.** `CURRICULUM.md`. *Gate: the checker follows the source links and finds nothing missing or misquoted.*
-2. **Shape.** `DESIGN.md`: Nuggets or something else, the path, the characters, the look, the list of games, the voice list with its character count. *Gate: every curriculum line has a home or a reason.*
+1. **Research.** `CURRICULUM.md`, then `PROGRESSION.md`. *Gate: the checker follows the source links and finds nothing missing or misquoted, and nothing in the wrong year.*
+2. **Shape.** `DESIGN.md`: Nuggets or something else, the path, the characters, the look, the list of games, the voice list with its character count. *Gate: every curriculum line has a home or a reason, and the path follows `PROGRESSION.md`.*
 3. **One perfect piece.** The characters, the shared kit and one complete idea, start to finish. *Gate: checker and child's-eye both pass it. Everything after copies this standard.*
 4. **Build in waves.** Two or three pieces at a time, each checked before the next wave.
 5. **Join up.** Maths home page, path, printables, grown-ups pages, stars.
@@ -27,6 +27,14 @@ Each stage has a gate. The next stage doesn't start until the gate is passed.
 
 ## The Nuggets question, to be settled in stage 2
 Music Nuggets are led by a weekly video, with a game to follow. Starting view, which the research may overturn: maths needs **more practice and less telling**, so lead with play. Each idea gets a short animated story inside the page, then games, and children come back to it later at a harder level. The designer compares at least three shapes, including plain Nuggets, and gives the reason for the winner.
+
+## Growing from Reception to Year 2
+`PROGRESSION.md` is the backbone: one row per strand, one column per year, for example how counting to 10 grows into tens and ones. Rules for using it:
+- The same idea comes back each year, bigger, with the same characters and pictures, so a child recognises it. Growing one game through the years beats three unrelated games.
+- Some strands start later, and Reception has no statutory list like KS1's. Leave a gap where the curriculum has one; don't invent content to fill it.
+- Year labels are for grown-ups. A child sees places on a journey, never "you are behind". Any child can start anywhere.
+- Say "usually taught in Year 1 in England (age 5 to 6)", so families abroad can follow by age.
+- Build on the curriculum in force now. If the 2026 draft moves something to another year, note it beside the row.
 
 ## Voice and video
 - About 1,000 characters is roughly 30 short lines, so the pictures have to do the explaining. Voice goes to the characters' hellos, cheers and the few instructions every game shares.

@@ -8,6 +8,7 @@ A maths section for melodyandbarnaby.com that takes a child from first counting 
 ## What Andrew asked for (22 Dec 2026)
 - A maths version of the music teaching on the website, which becomes the maths section.
 - Research the UK curriculum up to the end of KS1 first.
+- **Follow the way the curriculum grows from Reception, through Year 1, to Year 2.** The section is built on that progression, not just checked against it.
 - Decide whether Nuggets is the right shape, or something else.
 - Make full use of little games. Make it look incredible to a child.
 - A few new charismatic characters, as with Melody and Barnaby.
@@ -27,14 +28,15 @@ A maths section for melodyandbarnaby.com that takes a child from first counting 
 ## Definition of done
 Each line is checked against the real page, not a report.
 1. `CURRICULUM.md` lists every statutory KS1 maths statement and the Reception goals, each with its source link. Each one is either covered by a named activity or marked as left out, with the reason.
-2. Every strand of the KS1 programme of study has at least one game that a checker has played to the end.
-3. Every sum, answer and picture count has been tested by a script over the full range of questions, with no wrong ones.
-4. Every page passes `check_page.mjs` in Safari's engine and Chrome at tablet, phone and computer sizes: no errors, nothing off the side, no small buttons.
-5. The child's-eye reviewer can tell what to do on every screen without reading.
-6. A wrong answer always teaches, then lets the child try again. No lives, no timers, no "wrong".
-7. No real child's name, school, place or photo. Nothing about a child is typed in or sent anywhere.
-8. The pages are live at their permanent addresses but **unlinked and noindex**, with a tested one-step switch ready for Andrew to say yes to.
-9. `DONE.md` says what was built, how each part was checked, what is open and what it cost.
+2. `PROGRESSION.md` shows each strand growing year by year (Reception, Year 1, Year 2): what is new, what it builds on, and which activity teaches it. Every activity has a place on it, and none needs an idea the child hasn't met yet. On the site, a child moves along that path and a grown-up can see which year each activity belongs to and what comes before and after.
+3. Every strand of the KS1 programme of study has at least one game that a checker has played to the end.
+4. Every sum, answer and picture count has been tested by a script over the full range of questions, with no wrong ones.
+5. Every page passes `check_page.mjs` in Safari's engine and Chrome at tablet, phone and computer sizes: no errors, nothing off the side, no small buttons.
+6. The child's-eye reviewer can tell what to do on every screen without reading.
+7. A wrong answer always teaches, then lets the child try again. No lives, no timers, no "wrong".
+8. No real child's name, school, place or photo. Nothing about a child is typed in or sent anywhere.
+9. The pages are live at their permanent addresses but **unlinked and noindex**, with a tested one-step switch ready for Andrew to say yes to.
+10. `DONE.md` says what was built, how each part was checked, what is open and what it cost.
 
 ## Limits
 | Limit | Rule |
