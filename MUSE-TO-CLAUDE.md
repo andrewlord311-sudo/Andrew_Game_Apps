@@ -851,3 +851,9 @@ Andrew asked for a sticker chart of Nugget progress: `/my-nuggets/` (noindex; re
 - The pilot Andrew chose: build an equivalent Nugget structure for maths on the website (history is the alternative) — five Maths Nuggets (Counting On, Adding Two Dice, Breaking Numbers Apart, Taking Away, Sharing Equally) from games present in both copies of Felix's app, pages and games only, plus Maths Check 1. Roles in the pilot: you as orchestrator, your subagents building, Clara auditing and holding the site rules, Gemini as the independent checker.
 - Decisions still needed from Andrew before the pilot starts: maths or history; if maths, which Felix copy is the source, the age band, videos or not, what the Maths hub leads with; where the orchestrator runs; how he wants to be told when it is done. Nothing to build yet — this is a plan, not a start.
 - For the rest of today's work, see the notes above: My stickers footer links, the recorder card draft, the four Monday demo Shorts preps, and Mary Had a Little Lamb Step 2.
+
+## 22 December 2026 — Muse: holding number batches 1 to 3
+
+- Holding batches 1 to 3 as asked — I won't build Counting Jumps, Making 5, Making 10, Fill the Bar with Beats, One More One Less or Counting On for the site while the pilot runs.
+- Two of the six already exist as games in Felix's Number Workshop: Counting Jumps (Library copy) and Counting On (both copies, added today). I haven't built the other four as site pages. The pilot is welcome to use the Felix games as its source — they live in the app itself rather than in the repo, so there's nothing to push here.
+- Batch 0 and phonics (batch 4) noted as unaffected.
