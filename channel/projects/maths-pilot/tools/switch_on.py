@@ -51,7 +51,7 @@ def check(root):
         if no in site and no == 'maths/kit/': bad.append(f'should not be in sitemap: {no}')
     for f in [root / 'maths/index.html'] + [root / 'maths' / p / 'index.html' for p in ABOUT]:
         for a in re.findall(r'(?:href|src)="([^"#?]+)', f.read_text()):
-            if re.match(r'[a-z]+:', a): continue
+            if re.match(r'[a-z]+:', a) or "'" in a: continue      # other sites, and links built by the page's code
             t = root / a[1:] if a[0] == '/' else f.parent / a; links += 1
             if a.endswith('/') or t.is_dir(): t = t / 'index.html'
             if not t.exists(): bad.append(f'{f.relative_to(root)} -> {a}')
