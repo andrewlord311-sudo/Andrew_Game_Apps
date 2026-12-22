@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Lighthouse Clock | Tenpenny Harbour</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../kit/harbour.css">
+<style>
+  .lc { position: absolute; inset: 0; pointer-events: none !important; font-family: var(--head, Quicksand), Quicksand, sans-serif; color: #2b2250; }
+  .lc > * { position: absolute; box-sizing: border-box; margin: 0; }
+  .lc > button, .lc-clock, .lc-item { pointer-events: auto; }
+  .lc svg, .lc-tale svg { display: block; width: 100%; height: 100%; }
+  .lc-clock { border-radius: 50%; touch-action: none; cursor: grab; }
+  .lc-clock:focus-visible { outline: 6px solid #e4572e; outline-offset: 2px; }
+  .lc-clock .hb-hand-h, .lc-clock .hb-hand-m { transition: transform .25s ease-out; }
+  .lc-clock.is-drag .hb-hand-h, .lc-clock.is-drag .hb-hand-m { transition: none; }
+  .lc-clock > svg { position: absolute; inset: 0; }
+  .lc-card { background: #fff8ea; border: 4px solid #2b2250; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 6px; text-align: center; overflow: hidden; }
+  .lc-card .lc-art { flex: 1; min-height: 0; width: 100%; }
+  .lc-card b { display: block; font-weight: 700; line-height: 1.08; }
+  .lc-port { border-radius: 50%; border: 7px solid #ffc737; box-shadow: 0 0 0 3px #2b2250, inset 0 0 0 3px #2b2250; overflow: hidden; }
+  .lc > button.lc-btn { border: 4px solid #2b2250; border-radius: 18px; background: #fff; box-shadow: 0 5px 0 rgba(43,34,80,.25); padding: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #2b2250; font: 700 22px/1.05 Quicksand, sans-serif; touch-action: none; flex-direction: column; }
+  .lc > button.lc-btn.is-on { background: #ffe08a; box-shadow: 0 0 0 5px #e4572e; }
+  .lc > button.lc-btn.is-dim { opacity: .4; }
+  .lc-item { touch-action: none; transition: left .25s, top .25s; }
+  .lc > button.lc-item { padding: 0; border: 4px solid #2b2250; border-radius: 16px; background: #fff8ea; overflow: hidden; cursor: pointer; color: #2b2250; font: 700 20px/1 Quicksand, sans-serif; }
+  .lc > button.lc-item.is-drag { transition: none; z-index: 5; }
+  .lc-slot { border: 4px dashed #2b2250; border-radius: 16px; background: rgba(255,248,234,.75); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .lc-beam { pointer-events: none; z-index: 2; }
+  .lc-twill, .lc-ferry, .lc-snick { pointer-events: none; }
+  .lc-ferry { z-index: 4; }
+  .lc-wob { animation: lc-wob .5s ease 2; }
+  @keyframes lc-wob { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+  .lc-tale { position: absolute; inset: 0; container-type: size; }
+  .lc-stagebox { position: absolute; width: min(94cqw, 100cqh); height: min(70.5cqw, 75cqh); left: calc(50cqw - min(47cqw, 50cqh)); top: calc(52cqh - min(35.25cqw, 37.5cqh)); }
+  .lc-stagebox > * { position: absolute; }
+  @media (max-height: 500px) { .lc-stagebox { width: min(70cqw, 74cqh); height: min(52.5cqw, 55.5cqh); left: calc(50cqw - min(35cqw, 37cqh)); top: calc(48cqh - min(26cqw, 27.75cqh)); } }
+  @media (prefers-reduced-motion: reduce) { .lc * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<script src="../../../music/mascots.js"></script>
+<script src="../../kit/characters.js"></script>
+<script src="../../kit/props.js"></script>
+<script src="../../kit/scene.js"></script>
+<script src="../../kit/places.js"></script>
+<script src="../../kit/sound.js"></script>
+<script src="../../kit/voice.js"></script>
+<script src="../../kit/stops.js"></script>
+<script src="../../kit/play.js"></script>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

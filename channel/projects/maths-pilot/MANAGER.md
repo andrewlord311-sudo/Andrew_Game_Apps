@@ -8,7 +8,7 @@
 - Review: look at the sheet myself, then `maths-checker` and `maths-child-eye` (two games per agent). Fixes go back to the builder only if it has under about 120,000 tokens of history and was used in the last hour; otherwise retire it and brief a fresh one (files, fault list, `BUILDING.md`).
 - After a limit pause always start fresh agents. From about 90% used, have each builder write what is left in `REVIEW-<game>.md`.
 - All builders and reviewers from 22 Dec afternoon are past that size: retire each when its current piece ends.
-- Voice: 69 characters left, for retakes only. Takes are in `~/Movies/Maths pilot/voice takes`.
+- Voice: 6 characters left: no more voicing. Takes are in `~/Movies/Maths pilot/voice takes`.
 - Telegram about every hour, and at stage ends, pauses and the finish.
 - Still to do after the games: party check, whole-site check from a clean start, home-page switch script (door on `/maths/`, noindex off, sitemap) tested on a branch, `DONE.md`, the maths line in `PLAN.md`, the vault note.
 
@@ -24,8 +24,9 @@
 | Cut the Cake | Built, looks lovely; question mixes fixed | Fresh checker (phone and 568x320 sizes; compare pieces small), then child's-eye |
 | Catch of the Day | Built, clear charts | Fresh checker with REVIEW-catch-of-the-day.md, then child's-eye |
 | Shell Shop | `builder-shop` building | Look, then checker and child's-eye |
-| Lighthouse Clock | `builder-clock` building | Look, then checker and child's-eye |
-| Build a Boat, Turn and Go | Not started (new snap.js; places slipway, cove) | |
+| Lighthouse Clock | Built, superb; day names voiced and wired in | Fresh checker with REVIEW-lighthouse-clock.md, then child's-eye |
+| Build a Boat | `builder-boat` building, with snap.js | Look, then checker and child's-eye |
+| Turn and Go | Not started (place cove; may not need snap.js) | |
 | Grown-ups page, printables, map | Built; page check passes | Checker and child's-eye at stage 6; grown-ups page advice needs checking against the games |
 
 Never more than three agents at once: count the running ones before starting or resuming any.

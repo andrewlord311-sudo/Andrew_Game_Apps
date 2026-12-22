@@ -16,6 +16,11 @@
    "chars": 16,
    "what": "extra",
    "at": "2026-12-22T20:31:29"
+  },
+  {
+   "chars": 63,
+   "what": "days",
+   "at": "2026-12-22T21:19:10"
   }
  ],
  "agents": [
@@ -432,7 +437,16 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Lighthouse Clock",
-   "start": "2026-12-22T20:53:36"
+   "start": "2026-12-22T20:53:36",
+   "tokens": 160332,
+   "result": "ok",
+   "end": "2026-12-22T21:19:04"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Build a Boat and snap.js",
+   "start": "2026-12-22T21:19:07"
   }
  ]
 }
