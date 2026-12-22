@@ -1,18 +1,21 @@
-# Shell Shop (stops 17 and 28)
+# Shell Shop (stops 17 and 28): independent check, 22 Dec 2026
 
-Built: maths/games/shell-shop/ (index.html, game.js). questions.js unchanged.
-The child puts coins on the counter (tap or drag); piles show how many of each. The bell tips them into seats in tens.
-Live filling while choosing coins only in stop 28 stage 1, and after two slips.
+**FAIL.** Game: `maths/games/shell-shop/`. Line numbers move; search for the function named.
 
-Habit test (questions.js): "pick the bigger-looking money" on "which has more" wins 50% (17/1), 69% (17/2), 93% (17/3, notes are bigger than coins).
-This follows real money; changing it means changing the questions or drawing money not to scale.
+## Wrong now, worst first
+1. **50p, 10p and 2p tip out as a whole £1.** Stop 17 stage 3, "which has more", pence against £1. `unitOf` returns 100, so `group(50, 50, 0)` asks for half a seat and one £1 coin is drawn. After a slip both rows show one £1: the picture says 50p = £1. See it: 50p v £1, choose 50p, ring.
+2. **The ghost hand wins the question.** Stop 28: `ghost()` points at the smallest coin whenever the total is short, then stops when it is right. Tapping only where it points, then ringing, won £3, 10p change and "another way" in real play. It should show one first step, then only where to begin.
+3. **The hand never goes to the bell** when an answer is right (`ghost()` returns nothing when paying, and the sign when choosing).
+4. **320x568, stop 28 stages 3 and 4 in pounds:** the two-row purse squeezes the seats to under 5 px and they go behind the sign (17 px) and the coin piles. What was paid, or is missing, can't be seen.
+5. **Less money can look like more.** "Which has more" scales each side's seats separately (`drawTens` per coin), so £10's tray is drawn bigger than all of £50's. See £50 v £10 after ringing, any size.
+6. **Coin sizes untrue on the sign.** "Another way" draws the used coins with `fit`, so 50p, 20p, 5p and 2p are all one size; the same coins below are in true proportion. In the purse a £5 note is also narrower than a £2 coin.
+7. Small: when choosing, the hand taps the price sign, never a coin, even as the stage starts. Seats are 7 to 8 px on the smallest phones for big pence sums.
 
-For the kit / questions, not forked:
-- Q.answer for "another way" in pounds returns penny coins; the game works out its own pounds-only set for reveal and tests.
-- The kit hat is cropped in game.js (small inside its own box).
-- Clip `another-way` is now in maths/kit/voice/ and used.
+## Checked and fine
+- All 10 stages by real taps and drags: right, slip and mend, four slips and the reveal, next question. WebKit 1024x768, 390x844, 568x320; Chrome 768x1024. No freezes or errors.
+- Layout of 13 hard questions, asked and after a slip, at all five sizes in both browsers.
+- 15,000 rounds: every answer right, slips wrong, no repeats in a round. Best thoughtless habit 56% with two choices (stop 17 stage 2: "the bigger coin"; stage 3: "the smaller"), slightly over the 50% limit. Choosing the bigger number is the skill itself.
+- Change is correct. Coin shapes are true; sizes are too, except on the sign. Turning, double tap, story replay during a mend and sound off all work.
 
-Weak: notes are small in the purse on short landscape; 60p-99p makes many small seats on phones; story and cover need a person's eye.
-
-Tested: all 10 stages (right, slip and mend, four slips to reveal, rest of round) in WebKit and Chrome at 1024x768, 390x844, 568x320; drag and keyboard; check_page.mjs clean.
-Not tested: a real touch screen, sound by ear, 768x1024 / 844x390 / 320x568 play (check_page covers load only for some).
+## Not checked
+A real touch screen; sound by ear; the hand after two slips.

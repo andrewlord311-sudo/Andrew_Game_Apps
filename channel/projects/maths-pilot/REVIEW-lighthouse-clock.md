@@ -1,16 +1,20 @@
-# Lighthouse Clock: builder's notes
+# Lighthouse Clock (stops 21 and 31): independent check, 22 Dec 2026
 
-Built: `maths/games/lighthouse-clock/` (index.html, game.js). Stops 21 and 31. `questions.js` unchanged.
+**FAIL, on one fault (number 1); the rest are small.** Game: `maths/games/lighthouse-clock/`.
 
-**Kit gaps** (not forked)
-- No day pictures in props.js: the seven (wake to bed) are drawn in game.js.
-- No voice clips for day names, or for "hours".
-- places.js lamproom: the window is mostly hidden behind the clock, so the hour also shows in a small round porthole.
+## Wrong now, worst first
+1. **Slip note covers the clocks.** Stop 31 stage 4, "55 is less than 60": the note lies over the top of both clock pictures, hiding the 12 and the gap that makes 55 different from 60. Every size. See `why()`, kind `compare`.
+2. **568x320, stop 21 stage 2:** the bell covers 10 px of the fourth picture (`layoutOrder` leaves no room for the bell; `layoutChoices` does).
+3. **568x320, stop 31 stage 4:** "less than", "equals", "more than" are about 11 px high.
+4. Small: the day-name slip note covers the lower part of the three day boxes (`why()`, kind `day`).
 
-**Choices made**
-- Stages with "place both hands" move each hand on its own (that is what questions.js marks). Everywhere else the short hand is tied to the long one.
-- Stop 31's first round borrows from 21 stage 6, so it can start with a two-hands question.
-- Drag snaps to 5 minutes; step buttons move 15 (stop 21) or 5 (stop 31).
-- Yesterday/tomorrow: "always the day after" scores 50% (two real choices).
+## Checked and fine
+- All 11 stages by real taps and drags: right, slip and mend, four slips and the reveal, next question. WebKit 1024x768, 390x844, 320x568; Chrome 1024x768. No freezes or errors.
+- Hands exact at 150 five-minute steps, the hour hand moving between numbers; the ferry's small clock exact for all 144 times.
+- Layout of 11 hard questions, asked and after a slip, at all five sizes in both browsers.
+- 16,500 rounds: every answer right, slips wrong. Habits: day after or day before 50% (two real choices); always "more than" about 46 to 48% on comparing; all others under 45%.
+- The ghost hand follows the rule: one true step as ordering starts, then only where to begin. Copying it never won.
+- Turning, double tap, story replay during a mend and sound off all work.
 
-**Left to do**: try on a real iPad and phone by finger; check day-name reading with a child.
+## Not checked
+A real touch screen; sound by ear; children reading the day names.

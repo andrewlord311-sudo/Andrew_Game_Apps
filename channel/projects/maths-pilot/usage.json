@@ -485,7 +485,10 @@
    "agent": "maths-checker",
    "model": "Opus",
    "job": "Check Lighthouse Clock, Shell Shop",
-   "start": "2026-12-22T21:54:38"
+   "start": "2026-12-22T21:54:38",
+   "tokens": 137879,
+   "result": "ok",
+   "end": "2026-12-22T22:28:20"
   },
   {
    "agent": "maths-builder",
