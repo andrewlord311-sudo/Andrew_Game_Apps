@@ -85,7 +85,8 @@
   var said = '', turn = 0;
 
   function show(el, q, ctx) {
-    var root = make('div', 'mj'), serial = ++turn, mending = null, o = setUp(q), l;
+    var root = make('div', 'mj'), serial = ++turn, mending = null, o = setUp(q), l, showing = false;
+    var bell = document.querySelector('.hb-bell'), own = q.kind === 'pattern' && q.task === 'own';
     var isFog = q.kind === 'fog', single = q.kind === 'near' || isFog, answer = Q.answer(q);
     var holes = isFog ? [] : o.slots.map(function (s, i) { return s ? -1 : i; }).filter(function (i) { return i >= 0; });
     var rowValues = q.kind === 'pattern' ? q.planks : q.kind === 'turn' ? [0, 90, 180, 270] :
@@ -101,13 +102,31 @@
     o.onChange = function () {
       var v = current();
       if (mending) {
-        if (v !== null && Q.isRight(q, v)) { var done = mending; mending = null; l.lock(); done(); return; }
-        bounce();
+        // Make your own has many right rows, so the child rings to have it looked at.
+        if (own) { if (bell) bell.classList.toggle('is-ready', v !== null); }
+        else if (v !== null && Q.isRight(q, v)) return mended();
+        else bounce();
       }
       ctx.changed();
     };
     l = H.line(root, o);
 
+    function mended() { var done = mending; mending = null; l.lock(); if (done) done(); }
+    // The bell while mending a row of their own: right finishes; wrong shows why, and they try again.
+    function look() {
+      var v = current();
+      if (!own || !mending || showing || v === null) return;
+      if (bell) { bell.classList.remove('is-ready', 'is-ringing'); void bell.offsetWidth; bell.classList.add('is-ringing'); }
+      H.ding();
+      if (Q.isRight(q, v)) return mended();
+      showing = true; l.lock(); H.say('lets-look');
+      why(v).then(function () {
+        if (serial !== turn) return;
+        showing = false; l.stand(0); l.lock(false); ctx.changed();
+      });
+    }
+    function ringKey(e) { if (e.key === 'b' && !e.repeat) look(); }
+    if (own) { if (bell) bell.addEventListener('click', look); window.addEventListener('keydown', ringKey); }
     function current() {
       var v = l.values();
       if (v.some(function (x) { return x === null; })) return null;
@@ -116,7 +135,6 @@
     // While mending, a plank that does not belong bobs straight back.
     function bounce() {
       if (isFog) { if (l.values()[0] !== null) { l.lock(); setTimeout(function () { if (serial === turn) { l.cover(true); l.lock(false); } }, 900); } return; }
-      if (q.kind === 'pattern' && q.task === 'own') return;
       var want = [].concat(answer);
       l.values().forEach(function (v, h) {
         if (v === null || v === want[h]) return;
@@ -163,6 +181,24 @@
       return chain;
     }
 
+    // Walk to the plank that does not fit; it goes back to the sea and Twill's foot finds the gap.
+    function why(a) {
+      var h = wrongHole(a), i = holes[h], w = [].concat(a)[h];
+      rule();
+      return stroll(i, a).then(function () {
+        if (serial !== turn) return;
+        if (q.kind !== 'gap' && q.kind !== 'near') {
+          l.wobble(h);
+          return wait(800).then(function () { if (serial !== turn) return; l.empty(h); l.fall(h); H.splash(); return wait(1300); });
+        }
+        l.fall(h); H.splash();
+        // The wrong plank swims to its real home, next to the number one before it.
+        var down = q.step < 0, pair = w === 0 ? [0, 1] : down ? [w, w - 1] : [w - 1, w];
+        l.home(h, pair.map(number), pair.indexOf(w));
+        return wait(900).then(function () { if (serial === turn) H.say(H.numberIds(w)); return wait(1500); });
+      });
+    }
+
     return {
       answer: current,
       right: function () {
@@ -184,27 +220,13 @@
       slip: function (a) {
         l.lock();
         if (isFog) return l.lift(q.n, true).then(function () { return wait(2200); });
-        var h = wrongHole(a), i = holes[h], w = [].concat(a)[h];
-        rule();
-        return stroll(i, a).then(function () {
-          if (serial !== turn) return;
-          if (q.kind !== 'gap' && q.kind !== 'near') {
-            // The wrong plank wobbles, drops back to the sea, and his foot finds the hole.
-            l.wobble(h);
-            return wait(800).then(function () { if (serial !== turn) return; l.empty(h); l.fall(h); H.splash(); return wait(1300); });
-          }
-          l.fall(h); H.splash();
-            // The wrong plank swims to its real home, next to the number one before it.
-            var down = q.step < 0, pair = w === 0 ? [0, 1] : down ? [w, w - 1] : [w - 1, w];
-            l.home(h, pair.map(number), pair.indexOf(w));
-          return wait(900).then(function () { if (serial === turn) H.say(H.numberIds(w)); return wait(1500); });
-        });
+        return why(a);
       },
       mend: function () {
         if (isFog) l.cover(true);
         else {
           var want = [].concat(answer), keep = l.values(), bad = wrongHole(current() || keep);
-          if (q.kind === 'pattern' && q.task === 'own') l.empty(bad);
+          if (own) l.empty(bad);
           else keep.forEach(function (v, h) { if (v !== want[h]) l.empty(h); });
           if (keep[bad] === null) l.empty(bad);       // the one that swam away
           l.stand(0);
@@ -213,9 +235,32 @@
         return new Promise(function (ok) { mending = ok; });
       },
       help: rule,
+      // Four slips: the whole answer, one plank at a time, then Twill walks it.
+      reveal: function () {
+        var chain = wait(600);
+        l.lock();
+        if (isFog) {
+          l.cover();
+          return chain.then(function () { return wait(600); }).then(function () { if (serial === turn) return l.lift(q.n, false); })
+            .then(function () { if (serial === turn) { H.say(H.numberIds(q.n)); return l.walkFog(q.n, note); } })
+            .then(function () { return wait(1500); });
+        }
+        var want = [].concat(answer);
+        rule();
+        l.values().forEach(function (v, h) { if (v !== null) l.empty(h); });
+        l.stand(0);
+        want.forEach(function (v, h) {
+          chain = chain.then(function () {
+            if (serial !== turn) return;
+            l.stand(holes[h]); l.fill(h, v);
+            return wait(Math.min(1200, 6000 / want.length));
+          });
+        });
+        return chain.then(function () { if (serial === turn) return l.walk(function (i, spec) { sound(spec); }); })
+          .then(function () { return wait(1200); });
+      },
       ghost: function () {
-        var bell = document.querySelector('.hb-bell');
-        if (!mending && current() !== null) return [bell];
+        if ((!mending || own) && current() !== null) return [bell];
         var some = l.looseEls()[turn % o.loose.length];
         if (isFog) return [some, l.water];
         var at = l.values().indexOf(null);
@@ -228,18 +273,21 @@
         if (h >= 0) { l.empty(h); ctx.changed(); }
         e.preventDefault();
       },
-      destroy: function () { turn++; mending = null; l.destroy(); },
+      destroy: function () {
+        turn++; mending = null; l.destroy();
+        if (bell) bell.removeEventListener('click', look);
+        window.removeEventListener('keydown', ringKey);
+      },
       test: {
         right: function () { load(answer); },
         wrong: function () {
-          var a = Q.slip(q);
-          if (q.kind === 'gap' || q.kind === 'near') {      // a plank can only be in one place, and Q's before/after slip is not always afloat
-            var no = q.planks.filter(function (p) { return [].concat(answer).indexOf(p) < 0; })[0];
-            a = q.kind === 'near' ? no : answer.slice(0, -1).concat(no);
-          }
+          var a = Q.slip(q), no = q.kind === 'gap' || q.kind === 'near' ? q.planks.filter(function (p) { return [].concat(answer).indexOf(p) < 0; })[0] : null;
+          // A plank can only be in one place; and 0 and 30 have no other neighbour afloat.
+          if (q.kind === 'gap') a = answer.slice(0, -1).concat(no);
+          if (q.kind === 'near' && q.planks.indexOf(a) < 0) a = no;
           load(a);
         },
-        mend: function () { load(answer); }
+        mend: function () { load(answer); if (own) bell.click(); }
       }
     };
     // Press the real planks.

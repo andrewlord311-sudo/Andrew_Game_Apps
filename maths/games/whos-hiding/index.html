@@ -13,8 +13,11 @@
   .hb-area > .wh, .wh > * { pointer-events: none; }
   .wh button, .hf-boat { pointer-events: auto; }
   .wh-sea { grid-area: sea; position: relative; min-height: 0; display: flex; flex-direction: column; }
-  .wh-strip { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
-  .wh-strip > span { width: min(15vw, 12vh, 104px); }
+  /* 23 + ? = 30: the full boats and the last one are placed by game.js, so the full ones always sit on the water. */
+  .wh-strip { position: absolute; display: flex; flex-wrap: wrap; align-content: flex-end; justify-content: center; }
+  .wh-strip > span { box-sizing: border-box; padding: 0 2px; }
+  .wh-full .wh-water { position: absolute; }
+  .wh-full .hf-fleet { align-content: flex-end; }
   .wh-water { flex: 1; position: relative; min-height: 0; }
   /* The frame engine lays out and sails the boats; this game puts its own crew and ghosts in them. */
   .wh .hf-seat { display: none; }
@@ -29,6 +32,8 @@
   .wh-ghost { z-index: 4; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .wh-ghost > span { position: absolute; left: 8%; top: 5%; width: 84%; height: 90%; pointer-events: none; }
   .wh-ghost > span > svg { width: 100%; height: 100%; }
+  /* A finger-sized target on the smallest phones. Any ghost tapped takes the last one off, so overlapping is fine. */
+  .wh-ghost::before { content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)); }
   .wh-ghost.is-sunk { visibility: hidden; }
   .wh-ten.wh-ghost > span { inset: 0; width: 100%; height: 100%; }
   .wh-ten.wh-ghost .wh-mini { opacity: .72; filter: grayscale(1) brightness(1.35); }
@@ -70,10 +75,22 @@
     #game .hb-foot { padding-right: 0; }
     .wh { grid-template: "sea sea" minmax(0, 1fr) "sign load" auto / minmax(0, 1fr) auto; }
     .wh-board { font-size: clamp(24px, 8vh, 34px); }
-    .wh-twoline { flex-direction: row; gap: 16px; }
-    .wh-strip > span { width: min(8vw, 12vh); }
+    .wh-twoline { flex-direction: row; gap: 14px; }
+    .wh-twoline > .wh-line + .wh-line { border-left: 4px solid #2b2250; padding-left: 14px; }
+  }
+  /* Small and wide (568 x 320): the sum stacks up and the tray shows two ghosts, so nothing covers the sum. */
+  @media (max-height: 500px) and (max-width: 700px) and (min-aspect-ratio: 1/1) {
+    .wh-sign { flex-direction: column; gap: 2px; }
+    .wh-board { min-height: 0; padding: 1px 8px; border-width: 4px; font-size: 22px; }
+    .wh-small { font-size: 15px; }
+    .wh-twoline { flex-direction: column; gap: 0; }
+    .wh-twoline > .wh-line + .wh-line { border-left: 0; padding-left: 0; }
+    .wh-queue { min-width: 0; padding: 3px 12px; }
+    .wh-queue > span:nth-child(n+3) { display: none; }
   }
   @media (max-height: 600px) and (max-aspect-ratio: 1/1) { .wh { padding-bottom: max(0px, calc(var(--dollop) - 82px)); } .wh-queue { min-height: 52px; } }
+
+  @media (max-width: 480px) { .wh-sign { gap: 4px; } .wh-board { padding: 4px 8px; font-size: clamp(24px, min(7.6vw, 6.5vh), 40px); } .wh-small { font-size: clamp(16px, 4.6vw, 22px); padding: 4px 6px; } }
 
   /* Pictures (cover, story, between stages, finish). */
   .wh-tale { position: absolute; inset: 0; container-type: size; }

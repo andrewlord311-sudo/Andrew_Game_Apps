@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Fill and Sail | Tenpenny Harbour</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../kit/harbour.css">
+<style>
+  /* Play: full boats (tens) moored at the top, the filling boat, the sum, then pontoon or sign. */
+  #game { --dollop: clamp(84px, min(30vw, 15vh), 220px); --sw: clamp(246px, min(92vw, 44vh), 430px); --mw: clamp(56px, min(18.4vw, 9vh), 124px); }
+  .hb-scene .hb-props-l { display: none; }
+  .fs { width: 100%; height: 100%; display: grid; grid-template: "sea" minmax(0, 1fr) "sum" auto "slot" auto / minmax(0, 1fr); gap: 3px; box-sizing: border-box; padding: 0 4px max(0px, calc(var(--dollop) - 92px)); }
+  .hb-area > .fs, .fs > * { pointer-events: none; }
+  .fs button, .hf-boat { pointer-events: auto; }
+  .fs button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  .fs-sea { grid-area: sea; position: relative; min-height: 0; display: flex; flex-direction: column; }
+  .fs-dock { flex: none; display: grid; grid-template-columns: repeat(5, var(--mw)); grid-auto-rows: max(44px, calc(var(--mw) * .647)); justify-content: center; min-height: max(44px, calc(var(--mw) * .647)); }
+  .fs-water { flex: 1; position: relative; min-height: 0; }
+  .fs-water .hf-queue { display: none; }
+  .fs-hold { position: absolute; left: 50%; bottom: 0; width: 1px; height: 1px; visibility: hidden; }
+  .fs-hold .hf-queue { min-width: 0; min-height: 0; border: 0; padding: 0; }
+  .fs button.fs-boat { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; }
+  .fs-mini { position: relative; display: block; width: 100%; aspect-ratio: 680 / 440; pointer-events: none; }
+  .fs-mini > .hb-boat { position: absolute; inset: 0; }
+  .fs-mini > span { position: absolute; }
+  .fs-mini > span > svg { width: 100%; height: 100%; }
+  .fs-bag { position: absolute; right: 2%; bottom: 0; width: 34%; pointer-events: none; }
+  .fs-label { position: absolute; z-index: 5; left: 50%; top: 40%; transform: translate(-50%, -50%); min-width: 30px; padding: 1px 6px; border-radius: 999px; background: #2b2250; color: #fff; border: 2px solid #fff; font: 400 17px/1.3 "Fredoka One", sans-serif; text-align: center; pointer-events: none; }
+  .fs-water .fs-label { min-width: 0; width: 26px; height: 24px; padding: 0; font-size: 14px; line-height: 24px; }
+  .fs-water .hf-top .fs-label { top: auto; bottom: -12%; }
+
+  .fs-sum { grid-area: sum; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; box-sizing: border-box; max-width: 100%; padding: 2px 16px; background: #fffdf7; border: 4px solid #2b2250; border-radius: 20px; color: #2b2250; font: 400 clamp(24px, min(8vw, 4.6vh), 50px)/1.15 "Fredoka One", sans-serif; white-space: nowrap; }
+  .fs button.fs-sum { font: 400 clamp(24px, min(8vw, 4.6vh), 50px)/1.15 "Fredoka One", sans-serif; padding: 2px 16px; border: 4px solid #2b2250; background: #fffdf7; color: #2b2250; }
+  .fs-sum[hidden] { display: none; }
+  .fs-ruler { width: min(78vw, 360px); height: auto; aspect-ratio: 440 / 74; }
+  .fs-coins { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: .7em; }
+  .fs-purse { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 1px; width: min(32vw, 170px); }
+  .fs-purse svg { width: clamp(18px, 2.8vh, 28px); height: clamp(18px, 2.8vh, 28px); }
+  .fs-gone { opacity: .55; outline: 2px dashed #2b2250; border-radius: 12px; }
+
+  .fs-slot { grid-area: slot; justify-self: center; width: var(--sw); height: calc(var(--sw) * .627); position: relative; }
+  .fs-crew, .fs-wheels { position: absolute; inset: 0; }
+  .fs-crew[hidden], .fs-wheels[hidden] { display: none !important; }
+  .fs-crew { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; }
+  .fs-waiting { flex: none; display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; }
+  .fs-waiting > * { width: calc(var(--sw) / 5.1); height: max(44px, calc(var(--sw) / 7.9)); }
+  .fs button.fs-boat[disabled] { cursor: default; }
+  .fs-empty { box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+  .fs-empty::before { content: ""; width: 82%; height: 60%; border: 3px dashed #2b2250; border-radius: 8px 8px 22px 22px; background: rgba(255, 255, 255, .5); }
+  .fs-pontoons { flex: 1; min-height: 52px; width: 100%; display: flex; gap: 6px; }
+  .fs button.fs-pontoon { flex: 1; min-width: 0; position: relative; container-type: size; }
+  .fs-deck { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100cqw, 223cqh); aspect-ratio: 580 / 260; pointer-events: none; }
+  .fs-deck > .hb-prop { position: absolute; inset: 0; }
+  .fs-on { position: absolute; width: 14.5%; height: 34.5%; }
+  .fs-on > svg { width: 100%; height: 100%; }
+  .fs-wheels { container-type: size; }
+  .fs-wheels > .hb-prop { position: absolute; inset: 0; }
+  .fs button.fs-turn { position: absolute; width: 30.1%; height: 34.1%; display: flex; justify-content: center; }
+  .fs button.fs-turn::after { content: ""; position: absolute; left: 50%; width: 0; height: 0; transform: translateX(-50%); border: 7px solid transparent; }
+  .fs button.fs-up::after { top: -3px; border-bottom-color: #2b2250; }
+  .fs button.fs-down::after { bottom: -3px; border-top-color: #2b2250; }
+  .fs-drag { position: fixed; z-index: 20; pointer-events: none; width: 54px; height: 58px; margin: -29px 0 0 -27px; }
+  .fs-fly { position: fixed; z-index: 9; pointer-events: none; margin: 0; padding: 0; border: 0; background: none; display: block; }
+  .fs-link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+  .fs-dollop { position: fixed; left: 2px; bottom: 0; width: var(--dollop); height: var(--dollop); }
+  #game .hb-foot { justify-content: flex-end; padding-right: 10px; }
+  @media (max-height: 600px) { #game { --mw: 56px; } #game .hb-foot { min-height: 0; } }
+
+  @media (min-aspect-ratio: 1/1) {
+    #game { --dollop: clamp(92px, min(17vw, 28vh), 230px); --sw: clamp(246px, min(40vw, 56vh), 470px); --mw: clamp(56px, min(9vw, 12vh), 124px); }
+    #game .hb-foot { position: absolute; right: 8px; bottom: 6px; min-height: 0; padding: 0; }
+    .fs { grid-template: "sea sum" minmax(0, 1fr) "sea slot" auto "sea gap" 86px / minmax(0, 1fr) auto; column-gap: 12px; padding: 0 8px 4px var(--dollop); }
+    .fs-sum { align-self: end; }
+    .fs-sea { justify-content: center; }
+  }
+  @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+    #game { --sw: clamp(246px, 36vw, 330px); --mw: clamp(56px, 9vw, 80px); }
+    .fs { grid-template: "sea sum" minmax(0, 1fr) "sea slot" auto "sea gap" 68px / minmax(0, 1fr) auto; }
+    .fs-sum, .fs button.fs-sum { font-size: 24px; }
+    .fs-ruler { width: 280px; }
+    .fs-purse { width: 118px; }
+    .fs-purse svg { width: 19px; height: 19px; }
+  }
+
+  /* Pictures (cover, story, between stages, finish, surprise). */
+  .fs-tale { position: absolute; inset: 0; container-type: size; }
+  .fs-ship { position: absolute; --w: min(80cqw, 50cqh, 640px); width: var(--w); left: calc(50cqw - var(--w) / 2); bottom: 42cqh; }
+  .fs-jetty { position: absolute; --w: min(64cqw, 40cqh, 460px); width: var(--w); left: calc(50cqw - var(--w) / 2); bottom: 19cqh; aspect-ratio: 580 / 260; }
+  .fs-jetty > .hb-prop { position: absolute; inset: 0; }
+  .fs-captain { position: absolute; left: -6%; bottom: 74%; width: 30%; aspect-ratio: 1; }
+  .fs-ashore { position: absolute; left: 1cqw; bottom: 6cqh; width: min(30cqw, 20cqh, 220px); height: min(30cqw, 20cqh, 220px); }
+  .fs-convoy { position: fixed; z-index: 7; left: 0; top: 30%; display: flex; align-items: flex-end; pointer-events: none; will-change: transform; }
+  .fs-convoy .fs-mini { width: clamp(70px, 13vw, 150px); flex: none; }
+  .fs-skier { position: relative; width: clamp(100px, 17vw, 190px); height: clamp(100px, 17vw, 190px); flex: none; order: -1; margin-right: 24px; }
+  .fs-skier > svg.fs-skis { position: absolute; left: -10%; bottom: -6%; width: 170%; height: 36%; overflow: visible; }
+  .fs-skier > div { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<script src="../../kit/characters.js"></script>
+<script src="../../kit/scene.js"></script>
+<script src="../../kit/props.js"></script>
+<script src="../../kit/sound.js"></script>
+<script src="../../kit/voice.js"></script>
+<script src="../../kit/stops.js"></script>
+<script src="../../kit/frame.js"></script>
+<script src="../../kit/play.js"></script>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

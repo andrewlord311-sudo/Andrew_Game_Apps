@@ -54,7 +54,7 @@
     el.append(root);
     var fog = o.fog, slots = (o.slots || []).slice(), holeAt = [], placed = [], aim = 0, locked = false, dead = false;
     slots.forEach(function (s, i) { if (!s) holeAt.push(i); });
-    var guess = null, lifted = null, lastTap = { t: 0 }, dragged = false, drag = null, curled = 0, homeOf = null, chips = null, standing = 0, half = false, marks = false, walking = false;
+    var guess = null, lifted = null, dragged = false, drag = null, curled = 0, homeOf = null, chips = null, standing = 0, half = false, marks = false, walking = false;
     var G = {};   // the layout, in px
 
     function changed() { if (o.onChange) o.onChange(); }
@@ -97,7 +97,7 @@
     o.loose.forEach(function (s, i) {
       var b = add(make('button', 'hl-plank hl-loose'));
       b.setAttribute('aria-label', s.label || 'loose plank ' + s.v);
-      b.addEventListener('click', function (e) { tapLoose(i, e); });
+      b.addEventListener('click', function () { tapLoose(i); });
       b.addEventListener('pointerdown', function (e) { grab(e, i, b); });
       loose.push(b);
     });
@@ -121,11 +121,8 @@
       aim = h; if (placed[h]) placed[h] = null;
       draw(); changed();
     }
-    function tapLoose(i, e) {
+    function tapLoose(i) {
       if (locked || dragged) return;
-      // A double tap on the same plank counts once.
-      if (e.detail > 1 && lastTap.i === i && Date.now() - lastTap.t < 400) return;
-      lastTap = { i: i, t: Date.now() };
       if (fog) return place(guess === null ? Math.round((fog.lo + fog.hi) / 2) : guess);
       if (!holeAt.length || free(i)) return;
       var held = document.activeElement === loose[i];

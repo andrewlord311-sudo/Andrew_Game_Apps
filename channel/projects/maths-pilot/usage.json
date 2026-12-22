@@ -271,19 +271,64 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Who's Hiding",
-   "start": "2026-12-22T15:30:02"
+   "start": "2026-12-22T15:30:02",
+   "tokens": 177671,
+   "result": "ok",
+   "end": "2026-12-22T15:57:10"
   },
   {
    "agent": "maths-checker",
    "model": "Opus",
    "job": "All Aboard third look, Mend the Jetty",
-   "start": "2026-12-22T15:37:04"
+   "start": "2026-12-22T15:37:04",
+   "tokens": 90906,
+   "result": "ok",
+   "end": "2026-12-22T15:55:12"
   },
   {
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Two Ropes",
-   "start": "2026-12-22T15:44:02"
+   "start": "2026-12-22T15:44:02",
+   "tokens": 178486,
+   "result": "ok",
+   "end": "2026-12-22T16:10:16"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Mend the Jetty fixes",
+   "start": "2026-12-22T15:55:12",
+   "tokens": 51790,
+   "result": "ok",
+   "end": "2026-12-22T16:24:03"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Break Who's Hiding and Fair Shares",
+   "start": "2026-12-22T15:57:29",
+   "tokens": 144486,
+   "result": "ok",
+   "end": "2026-12-22T16:16:30"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fill and Sail",
+   "start": "2026-12-22T16:10:16"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Who's Hiding fixes",
+   "start": "2026-12-22T16:16:30"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Two Ropes, second pass",
+   "start": "2026-12-22T16:24:04"
   }
  ]
 }

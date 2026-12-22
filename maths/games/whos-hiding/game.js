@@ -56,13 +56,13 @@
       [0, 1].forEach(function (r) {
         var c = Math.max(0, Math.min(5, from - k * 10 - r * 5));
         if (c > 4) return;
-        var x = 62 + 100 * c, w = 116 + 100 * (4 - c), y = r ? 204 : 102, h = r ? 138 : 130;
+        var x = 62 + 100 * c, w = 116 + 100 * (4 - c), y = r ? 204 : 102, h = r ? 138 : 142;
         out.push(piece(host, [x / 6.8, y / 4.4, w / 6.8, h / 4.4], w, h));
       });
     });
     // Nothing left to cover: it lies folded in the bows, the same as ever.
     if (!out.length) out.push(piece(hosts[hosts.length - 1], [32, 5, 30, 19], 204, 84));
-    out[out.length - 1].wh.boots = 2;
+    else out[out.length - 1].wh.boots = 2;
     return out;
   }
 
@@ -127,11 +127,34 @@
     if (s.full) {
       var strip = make('div', 'wh-strip');
       for (var k = 0; k < s.full; k++) { var w = make('span'); w.append(mini(10, colour)); strip.append(w); }
-      sea.append(strip);
+      sea.append(strip); sea.classList.add('wh-full');
     }
     sea.append(water); load.append(queue);
     root.append(sea, sign, load, captain); el.append(root);
     H.still(root, true);
+
+    // The sea begins 40% down the screen. The full boats stay below that line, under or beside the last boat,
+    // whichever keeps both big: a full boat about a third the width of the last one.
+    function placeFull() {
+      var strip = sea.querySelector('.wh-strip');
+      if (!strip || gone) return;
+      var r = sea.getBoundingClientRect(), W = r.width, Ht = r.height, tall = 440 / 680;
+      var wet = Math.max(40, Math.min(Ht, r.bottom - innerHeight * .41)), best = null;
+      [false, true].forEach(function (beside) {
+        for (var cols = 1; cols <= s.full; cols++) for (var w = 40; w <= 170; w += 2) {
+          var rows = Math.ceil(s.full / cols), sw = cols * w, sh = rows * w * tall;
+          if (sw > W || sh > wet) continue;
+          var big = beside ? Math.min(W - sw, Ht / tall, 760) : Math.min(W, (Ht - sh) / tall, 760);
+          var score = Math.min(big, w * 3.2) * 1000 + big + w;
+          if (!best || score > best.score) best = { score: score, beside: beside, w: w, sw: sw, sh: sh, big: big };
+        }
+      });
+      if (!best) return;
+      var left = best.beside ? (W - best.sw - best.big) / 2 : (W - best.sw) / 2;
+      strip.style.cssText = 'left:' + left + 'px;bottom:0;width:' + (best.sw + 1) + 'px';
+      [].forEach.call(strip.children, function (c) { c.style.width = best.w + 'px'; });
+      water.style.cssText = best.beside ? 'left:' + (left + best.sw) + 'px;width:' + best.big + 'px;top:0;bottom:0' : 'left:0;right:0;top:0;bottom:' + best.sh + 'px';
+    }
 
     /* ---- the boats ---- */
     function build(real) {
@@ -154,7 +177,8 @@
     }
     function buildTens() {
       grid = make('div', 'wh-tens'); water.append(grid); hosts = []; bobs = [];
-      for (var p = 0; p < 10; p++) {
+      // Ten places for boats, and one more so that one too many can be put on.
+      for (var p = 0; p < 11; p++) {
         var cell = make('div', 'wh-cell'); grid.append(cell); hosts.push(cell);
         if (p < s.whole) { var b = make('span', 'wh-bob'); b.append(mini(10, colour)); cell.append(b); bobs.push(b); }
       }
@@ -162,7 +186,7 @@
       function fit() {
         if (gone) return;
         var W = water.clientWidth, Ht = water.clientHeight;
-        var two = Math.min(W / 2, Ht / 5 * 680 / 440), five = Math.min(W / 5, Ht / 2 * 680 / 440);
+        var two = Math.min(W / 2, Ht / 6 * 680 / 440), five = Math.min(W / 5, Ht / 3 * 680 / 440);
         var cols = two > five ? 2 : 5, cw = Math.floor(Math.max(two, five)), changed = grid.cols !== cols;
         grid.cols = cols;
         grid.style.gridTemplateColumns = 'repeat(' + cols + ',' + cw + 'px)';
@@ -178,13 +202,13 @@
     function cover(fall) {
       if (s.open) return;
       if (tens) {
-        var cols = grid.cols, rows = 10 / cols;
+        var cols = grid.cols, rows = 10 / cols, all = Math.ceil(11 / cols);
         for (var r = 0; r < rows; r++) {
           var c = Math.max(0, Math.min(cols, s.seen - r * cols));
-          if (c < cols) quilts.push(piece(grid, [c / cols * 100, r / rows * 100 - 1, (cols - c) / cols * 100, 100 / rows + 2], (cols - c) * 210, 140));
+          if (c < cols) quilts.push(piece(grid, [c / cols * 100, r / all * 100 - 1, (cols - c) / cols * 100, 100 / all + 2], (cols - c) * 210, 140));
         }
         if (!quilts.length) quilts.push(piece(grid, [30, -12, 40, 16], 204, 84));
-        quilts[quilts.length - 1].wh.boots = 2;
+        else quilts[quilts.length - 1].wh.boots = 2;
       } else quilts = coverBoats(hosts, picture ? s.seen : 0);
       paint(quilts, fall);
       quilts.forEach(function (b) {
@@ -244,7 +268,7 @@
       if (p < total) return { host: hosts[p / 10 | 0], p: p, at: seatAt(p) };
       return { host: hosts[hosts.length - 1], p: -1, at: { cx: 215 + (p - total) * 105, cy: 100 } };
     }
-    function most() { return tens ? 10 - from : total - from + 4; }
+    function most() { return tens ? 11 - from : total - from + 4; }
     function ghostEl(i) {
       var b = make('button', 'wh-ghost' + (tens ? ' wh-ten' : '')), in_ = make('span');
       b.type = 'button'; b.setAttribute('aria-label', 'Ghost ' + (i + 1) + ': take off');
@@ -265,7 +289,8 @@
       if (locked || !ready || ghosts.length >= most()) return false;
       var b = ghostEl(ghosts.length); ghosts.push(b); last = Date.now();
       var a = queue.getBoundingClientRect(), z = b.getBoundingClientRect();
-      move(b, [{ transform: 'translate(' + (a.left + a.width / 2 - z.left - z.width / 2) + 'px,' + (a.top - z.top) + 'px) scale(.7)' }, { transform: 'translateY(-30%)', offset: .7 }, { transform: 'none' }], { duration: 380 });
+      var flight = move(b, [{ transform: 'translate(' + (a.left + a.width / 2 - z.left - z.width / 2) + 'px,' + (a.top - z.top) + 'px) scale(.7)' }, { transform: 'translateY(-30%)', offset: .7 }, { transform: 'none' }], { duration: 380 });
+      if (flight) { b.style.pointerEvents = 'none'; flight.onfinish = flight.oncancel = function () { b.style.pointerEvents = ''; }; }
       if (!quiet) H.noise('bob');
       changed();
       return true;
@@ -366,6 +391,10 @@
     window.addEventListener('pointercancel', onUp);
 
     /* ---- start: the crew is seen first ---- */
+    if (s.full) {
+      placeFull();
+      if (window.ResizeObserver) { sizer = new ResizeObserver(placeFull); sizer.observe(sea); }
+    }
     build(picture);
     if (!picture) { ready = true; cover(false); fidget(); }
     else if (tens) {
@@ -461,7 +490,7 @@
       test: {
         right: function () { showAll(s.hidden); },
         // Too many, then too few, turn about.
-        wrong: function () { showAll(wrongs++ % 2 && s.hidden ? s.hidden - 1 : s.hidden + 1 > (tens ? 10 - from : 99) ? s.hidden - 1 : s.hidden + 1); },
+        wrong: function () { showAll(wrongs++ % 2 && s.hidden ? s.hidden - 1 : s.hidden + 1); },
         mend: function () { showAll(s.hidden); }
       }
     };

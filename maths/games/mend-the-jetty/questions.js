@@ -45,20 +45,35 @@
       return lists.map(function (l) { return { w: 1, list: l }; });
     };
   }
-  // Five planks to choose from, none past `top`. Where the right one comes in size order is picked first.
-  function planks(full, gaps, top) {
-    var out = gaps.map(function (i) { return full[i]; }), v = out[0], need = 5 - out.length;
-    var r = rng(v * 131 + full[0] * 17 + gaps[0] * 5 + full.length), below = [], above = [];
+  // Five planks to choose from, none past `top`, chosen so that no habit pays: something as near the row as
+  // the answer on each side of it, and in a counting-in-steps row other numbers just as round.
+  function roundness(n) { return n % 10 === 0 ? 3 : n % 5 === 0 ? 2 : n % 2 === 0 ? 1 : 0; }
+  function planks(full, gaps, top, must) {
+    var out = gaps.map(function (i) { return full[i]; }), v = out[0];
+    var r = rng(v * 131 + full[0] * 17 + gaps[0] * 5 + full.length); r(); r();   // the first draws of near seeds run alike
+    function free(c) { return c >= 0 && c <= top && full.indexOf(c) < 0 && out.indexOf(c) < 0; }
+    function add(c) { if (out.length < 5 && free(c)) out.push(c); }
+    function some(list, n) { return shuffled(list.slice(0, n + 2), Math.floor(r() * 1e6)).slice(0, n); }
+    must.forEach(add);
+    var step = Math.abs(full[1] - full[0]);
+    if (step > 1 && roundness(v)) {
+      var peers = range(0, top).filter(function (c) { return free(c) && roundness(c) >= roundness(v); })
+        .sort(function (a, b) { return Math.abs(a - v) - Math.abs(b - v); });
+      some(peers, Math.min(2, 5 - out.length)).forEach(add);
+    }
+    var below = [], above = [];
     [1, 2, 9, 10, 11, 3, 4, 5, 6, 7, 8, 12, 13, 14, 15].forEach(function (d) {
-      [v - d, v + d].forEach(function (c) { if (c >= 0 && c <= top && full.indexOf(c) < 0) (c < v ? below : above).push(c); });
+      if (free(v - d)) below.push(v - d);
+      if (free(v + d)) above.push(v + d);
     });
-    var low = Math.min(Math.floor(r() * 5), need, below.length);
-    low = Math.max(low, need - above.length);
-    function some(list, n) { return shuffled(list.slice(0, n + 3), Math.floor(r() * 1e6)).slice(0, n); }
-    return shuffled(out.concat(some(below, low), some(above, need - low)), v * 31 + full[0]);
+    var need = 5 - out.length, low = Math.max(Math.min(Math.floor(r() * (need + 1)), below.length), need - above.length);
+    some(below, low).concat(some(above, need - low), below, above).forEach(add);
+    return shuffled(out, v * 31 + full[0]);
   }
   function gapQ(full, gaps, step, top) {
-    return { kind: 'gap', row: full.map(function (n, i) { return gaps.indexOf(i) < 0 ? n : null; }), gaps: gaps, step: step, planks: planks(full, gaps, top || 110) };
+    // in ones, the numbers just off each end of the row are as near to it as the answer
+    var ends = Math.abs(step) === 1 ? [Math.min.apply(null, full) - 1, Math.max.apply(null, full) + 1] : [];
+    return { kind: 'gap', row: full.map(function (n, i) { return gaps.indexOf(i) < 0 ? n : null; }), gaps: gaps, step: step, planks: planks(full, gaps, top || 110, ends) };
   }
   function window5(start, step) { return range(0, 4).map(function (i) { return start + i * step; }); }
   function ones(lo, hi) {
@@ -124,7 +139,7 @@
           range(0, 30).forEach(function (n) {
             ['before', 'after'].forEach(function (ask) {
               var v = ask === 'before' ? n - 1 : n + 1;
-              if (v >= 0 && v <= 30) l.push({ kind: 'near', n: n, ask: ask, planks: planks([n, v], [1], 30) });
+              if (v >= 0 && v <= 30) l.push({ kind: 'near', n: n, ask: ask, planks: planks([n, v], [1], 30, [2 * n - v]) });   // both neighbours, always
             });
           });
           return l;

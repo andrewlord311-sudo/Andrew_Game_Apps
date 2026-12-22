@@ -23,3 +23,7 @@ Play every stage of every stop by script, right and wrong, in WebKit and Chrome.
 **Places.** Set `place` on your game so it happens somewhere of its own: `picnic` Fair Shares, `bakery` Cut the Cake, `shop` Shell Shop, `slipway` Build a Boat, `cove` Turn and Go, `lamproom` Lighthouse Clock, `market` Catch of the Day, `deck` Two Ropes. All Aboard, Who's Hiding, Fill and Sail and Mend the Jetty stay in the harbour. `ctx.place.surface` and `.host` say where things and the host go. Nothing floats: use the artist's props, never plain boxes. The host is big enough for a child to see his face.
 
 **Showing the answer.** After four slips on one question play.js calls `reveal()` on your view if it has one: show the whole answer being done, slowly and kindly. Give every game one. `mend()` has no time limit; `right` and `help` must finish within 15 seconds and `slip` within 30.
+
+**Habits.** Before you report, simulate a child who always picks the nearest, the middle, the biggest or the first choice. None should win more than about 45% of questions (50% where there are only two choices).
+
+**Scale to the question.** Two Bobs should be huge; twenty should fill the same space. The things to count fill about 85% of the surface, whatever the number. No big empty areas.
