@@ -28,3 +28,5 @@ Add to the end; never rewrite.
 - **22 Dec 2026, 16:11** For under a minute four agents were running, one over the limit of three (manager's slip). Two Ropes stopped; its second pass restarts when a place is free, with the notes already sent to builder-ropes.
 - **22 Dec 2026, 16:16** Checker: Who's Hiding fails on one small-phone fault only; Fair Shares fails on eight (list in `REVIEW-fair-shares.md`). Queue: Who's Hiding fixes, then Two Ropes, then Fair Shares.
 - **22 Dec 2026, 16:24** Mend the Jetty fixed; a habit now wins at most 52% (one stage, two real choices). One answer was refused once in Chrome (stop 3 stage 2) and never again in 324 tries: for the checker to watch.
+- **22 Dec 2026, 16:30** Telegram sent, warning of a likely pause until the 19:30 reset.
+- **22 Dec 2026, 16:33** Fill and Sail built, right but with its tens floating in the sky. Decision: the artist adds a `bay` with a high horizon, for this game and All Aboard's bigger numbers. Fix list in `REVIEW-fill-and-sail.md`.

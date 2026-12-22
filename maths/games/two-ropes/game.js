@@ -2,7 +2,11 @@
 (function () {
   var H = window.HARBOUR, Q = window.TWO_ROPES_QUESTIONS;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var levels = 0, turn = 0, wrongs = 0;
+  var levels = 0, turn = 0, wrongs = 0, learnt = false;
+  var GLYPH = { '<': '<', '=': '=', '>': '>' };
+  function arrow(up) {
+    return '<svg viewBox="0 0 40 44" aria-hidden="true"><path ' + (up ? '' : 'transform="rotate(180 20 22)" ') + 'd="M20 3 L37 22 H27 V41 H13 V22 H3 Z" fill="#ffc737" stroke="#2b2250" stroke-width="3.5" stroke-linejoin="round"/></svg>';
+  }
 
   function make(tag, cls, html) {
     var e = document.createElement(tag);
@@ -30,11 +34,13 @@
 
   // ---------------------------------------------------------------- Twill, with his tea
   function Twill(stage, T) {
+    var size = T;
     var el = make('div', 'tr-twill'), who = make('div', 'tr-who'), cup = make('div', 'tr-cup'), at = { x: 0, y: 0 };
-    el.style.width = T * .63 + 'px'; el.style.height = T + 'px';
+    function resize(t) { size = t; el.style.width = t * .63 + 'px'; el.style.height = t + 'px'; }
+    resize(T);
     el.append(who, cup); stage.append(el);
     function pose(p, spill, look) { who.innerHTML = H.who.twill({ pose: p, look: look }); cup.innerHTML = H.props.teacup({ spill: !!spill, steam: !spill }); H.still(who, true); }
-    function place(x, y) { at = { x: x, y: y }; el.style.left = (x - T * .28) + 'px'; el.style.top = (y - T * .945) + 'px'; }
+    function place(x, y) { at = { x: x, y: y }; el.style.left = (x - size * .28) + 'px'; el.style.top = (y - size * .945) + 'px'; }
     // Through points [{x, y, r}] (r turns him); ends at the last one.
     function go(points, ms, easing) {
       var end = points[points.length - 1], frames = [at].concat(points).map(function (p) { return { transform: 'translate(' + (p.x - end.x) + 'px,' + (p.y - end.y) + 'px) rotate(' + (p.r || 0) + 'deg)' }; });
@@ -44,7 +50,7 @@
     }
     pose('idle');
     return {
-      el: el, pose: pose, place: place, go: go, get at() { return at; },
+      el: el, resize: resize, pose: pose, place: place, go: go, get at() { return at; },
       toe: function () { move(who, [{ transform: 'none' }, { transform: 'translate(12%,5%) rotate(9deg)' }, { transform: 'none' }], { duration: 650, delay: 250 }); }
     };
   }
@@ -98,58 +104,83 @@
     return 'Which rope sign?';
   }
 
-  // The towers a question stands up: what is in each, its label, and how tall the tallest may ever be.
+  // The towers a question stands up: what is in each, its label, the tallest (which sets the scale)
+  // and, where the child builds, the most a tower may hold.
   function plan(q) {
-    var n, max;
-    if (q.kind === 'pick') return { towers: [[q.left], [q.right]], labels: ['', ''], max: 10 };
-    if (q.kind === 'match') return { towers: [[q.target], [q.have]], labels: ['', ''], max: 10 };
-    if (q.kind === 'one') { max = q.n < 10 ? 10 : Math.max(20, Math.ceil((q.n + 1) / 10) * 10); return { towers: [[q.n], [q.n]], labels: [q.n + (q.ask === 'more' ? ' + 1' : ' − 1'), '?'], max: max }; }
-    if (q.kind === 'gap') { n = q.a + q.b + q.c; return { towers: [[q.a, q.b], [q.c, 0]], labels: [q.a + ' + ' + q.b, '? + ' + q.c], max: q.a + q.b <= 10 ? 10 : 20, hard: Math.max(20, n) }; }
-    if (q.kind === 'three') { max = Math.max.apply(null, q.towers); return { towers: q.towers.map(function (v) { return [v]; }), labels: q.towers.map(String), max: max <= 10 ? 10 : 20 }; }
-    if (q.kind === 'order') return { towers: q.numbers.map(function (v) { return [v]; }), labels: q.numbers.map(String), max: 100 };
+    function p(towers, labels, hard) {
+      var max = Math.max.apply(null, towers.map(function (t) { return t.reduce(function (a, b) { return a + b; }, 0); }));
+      return { towers: towers, labels: labels, max: max, hard: hard };
+    }
+    if (q.kind === 'pick') return p([[q.left], [q.right]], ['', '']);
+    if (q.kind === 'match') return p([[q.target], [q.have]], ['', ''], 10);
+    if (q.kind === 'one') {
+      var one = p([[q.n], [q.n]], [q.n + (q.ask === 'more' ? ' + 1' : ' − 1'), '?'], q.n < 10 ? 10 : Math.max(20, Math.ceil((q.n + 1) / 10) * 10));
+      one.max = q.n + 1; return one;
+    }
+    if (q.kind === 'gap') { var g = p([[q.a, q.b], [q.c, 0]], [q.a + ' + ' + q.b, '? + ' + q.c], Math.max(20, q.a + q.b + q.c)); g.max = q.a + q.b; return g; }
+    if (q.kind === 'three') return p(q.towers.map(function (v) { return [v]; }), q.towers.map(String));
+    if (q.kind === 'order') return p(q.numbers.map(function (v) { return [v]; }), q.numbers.map(String));
     if (q.kind === 'compare' || q.kind === 'measure') {
       var unit = q.kind === 'measure' ? (q.unit === 'litres' ? ' l' : ' ' + q.unit) : '';
-      return { towers: [[q.a], [q.b]], labels: [q.a + unit, q.b + unit], max: 100 };
+      return p([[q.a], [q.b]], [q.a + unit, q.b + unit]);
     }
-    if (q.op === '+') return { towers: [[q.a, q.b], [q.b, q.a]], labels: [q.a + ' + ' + q.b, q.b + ' + ' + q.a], max: Math.max(10, q.a + q.b) };
-    return { towers: [[q.a], [q.b]], labels: [q.a + ' − ' + q.b, q.b + ' − ' + q.a], max: 10 };
+    if (q.op === '+') return p([[q.a, q.b], [q.b, q.a]], [q.a + ' + ' + q.b, q.b + ' + ' + q.a]);
+    return p([[q.a], [q.b]], [q.a + ' − ' + q.b, q.b + ' − ' + q.a]);
   }
 
   function show(el, q, ctx) {
-    var root = make('div', 'tr'), say = make('p', 'tr-say', promptText(q)), stage = make('div', 'tr-stage'), foot = make('div', 'tr-foot');
+    var root = make('div', 'tr'), say = q.kind === 'three' ? button('tr-say tr-arrow', WORDS[q.ask], arrow(q.ask === 'most'), function () { H.say(q.ask); }) : make('p', 'tr-say', promptText(q)), stage = make('div', 'tr-stage'), foot = make('div', 'tr-foot');
     var p = plan(q), n = p.towers.length, building = q.kind === 'match' || q.kind === 'one' || q.kind === 'gap', signs = q.kind === 'compare' || q.kind === 'measure' || q.kind === 'sums';
     var towers = [], labels = [], picks = [], ropes = [], twill = null, dead = false, serial = ++turn;
     var chosen = null, order = [], mine = null, mended = null, busy = false, extra = null, helped = false, done = false;
-    var scale, W, Ht, u, blocks, T, colX, gapS, bw, bs;
+    var scale, W, Ht, u, mode, unit, tall, colX, host, Trope, Thost, sky = false;
     root.append(say, stage, foot); el.append(root);
     if (building) mine = q.kind === 'gap' ? 0 : q.kind === 'one' ? q.n : q.have;
     var start = mine, joined = false;
 
+    function built(v) { return v + (q.kind === 'gap' ? q.c : 0); }
     function measure() {
-      var w = innerWidth, h = innerHeight, low = h < 500 && w > h, small = h < 600;
+      var w = innerWidth, h = innerHeight, low = h < 500 && w > h, small = h < 600 || w <= 360, narrow = w < h && w < 600;
+      var at = ctx.place ? ctx.place.surface : { x: 14.5, y: 26.5, w: 71, h: 52 };
+      var sx = w * at.x / 100, sw = w * at.w / 100, bar = small ? 68 : 92;
       root.classList.toggle('is-low', low);
-      var bar = small || w <= 360 ? 68 : 92;
       root.style.setProperty('--say', (low ? 72 : bar) + 'px');
-      var left = low ? 156 : 8, right = low ? 104 : 8, top = low ? 60 : bar + say.offsetHeight;
-      var base = low ? h - 44 : h - (small ? 136 : w < h ? Math.max(164, h * .17) : h < 900 ? 140 : h * .17);
-      W = Math.min(w - left - right, 1000); Ht = base - top;
-      stage.style.cssText = 'left:' + (left + (w - left - right - W) / 2) + 'px;top:' + top + 'px;width:' + W + 'px;height:' + Ht + 'px';
-      T = Math.max(72, Math.min(180, Ht * .25, W * .34));
-      var maxH = Ht - T - 4;
+      W = w; Ht = Math.round(h * (low ? .85 : .832));
+      // Sign cards along the bottom must not cover the numbers.
+      if (signs && !low && !narrow) Ht = Math.min(Ht, h - 138);
+      tall = h * at.h / 100 * .85;
+      stage.style.cssText = 'left:0;top:0;width:' + W + 'px;height:' + Ht + 'px';
+      var share = n === 2 ? (narrow ? [.22, .78] : [.25, .75]) : n === 3 ? [.14, .5, .86] : [.125, .375, .625, .875];
+      colX = share.map(function (k) { return sx + sw * k; });
+      var apart = colX[1] - colX[0], cap = n === 2 ? (narrow ? apart - (building ? 40 : 20) : apart * .66) : apart * (narrow ? .88 : .76);
+      // Never out as far as the rigging.
+      cap = Math.min(cap, 2 * (colX[0] - sx) + 8);
       var most = p.max;
-      // A tower that overshoots shrinks the scale so that it still fits.
-      if (q.kind === 'gap' && q.c + mine > most) most = Math.ceil((q.c + mine) / 10) * 10;
+      // A tower built taller than that shrinks the scale so that it still fits.
+      if (building) most = Math.max(most, built(mine));
       scale = most;
-      blocks = most > 20 || (most > 10 && maxH / most < (q.kind === 'gap' ? 14 : 22));
-      var col = W / (n === 2 ? 2.6 : n);
-      u = blocks ? maxH / (Math.ceil(most / 10) * 10) : Math.min(maxH / most, col * .8, 64);
-      bw = Math.min(col * .4, 92); bs = Math.min((col - bw - 8) / 2, maxH / 6, 44);
-      var edge = Math.max(W * .19, blocks ? bw / 2 + bs * 2 + 6 : 0);
-      colX = n === 2 ? [edge, W - edge] : p.towers.map(function (_, i) { return W * (i + .5) / n + (blocks ? bs * .7 : 0); });
-      gapS = colX[1] - colX[0];
+      mode = most <= 10 ? 'column' : most <= 20 ? 'rows' : 'boats';
+      var hats = q.kind === 'gap' || (q.kind === 'sums' && q.op === '+');
+      var high = q.kind === 'pick' && q.spread ? tall * .7 : tall;
+      var deep = mode === 'column' ? most : mode === 'rows' ? Math.ceil(most / 5) : most / 10;
+      u = Math.min(high / deep, cap / H.towerWidth(mode, 1, hats));
+      unit = u / (mode === 'boats' ? 10 : mode === 'rows' ? 5 : 1);
+      // Twill: big on the rope, and at his own spot on the deck, clear of the left tower.
+      var edge = colX[0] - H.towerWidth(mode, u, hats) / 2 - 4;
+      Trope = Math.max(90, Math.min(h * (low ? .34 : .27), w * .58, Ht - tall - (low ? 34 : bar - 20)));
+      Thost = Math.min(Trope, Math.max(low ? 96 : 110, edge / .7));
+      host = { x: Thost * .28 + 6, y: h * .975 };
+      sky = narrow && signs;
+      root.classList.toggle('is-sky', sky);
+      foot.style.left = low ? '' : sky ? '8px' : Thost * .63 + 12 + 'px';
+      foot.style.right = sky ? '8px' : narrow ? '100px' : '';
+      foot.style.top = sky ? bar + say.offsetHeight + 8 + 'px' : '';
+      foot.style.bottom = sky ? 'auto' : '';
     }
+    function rest() { twill.resize(n > 2 ? Math.min(Thost, 150) : Thost); twill.pose('idle'); twill.place(host.x, host.y); }
     function parts(i) {
       if (building && i === 1) return q.kind === 'gap' ? [q.c, mine] : [mine];
+      if (i === 0 && q.kind === 'sums' && q.op === '+') return p.towers[0];
       if (i === 0 && q.kind === 'one' && joined) return [q.n + (q.ask === 'more' ? 1 : -1)];
       return p.towers[i];
     }
@@ -158,7 +189,7 @@
     function stepFor(i) {
       if (closed) return undefined;
       var long = q.spread === 'left' ? 0 : 1, v = p.towers[i][0];
-      return i === long ? Math.min((Ht - T) / Math.max(1, v), u * 2.6) : u * .8;
+      return i === long && v > 1 ? (tall - u) / (v - 1) : u;
     }
     function label(i) {
       if (building && i === 1) {
@@ -176,19 +207,21 @@
       stage.innerHTML = ''; towers = []; labels = []; picks = []; ropes = []; extra = null;
       measure();
       for (var i = 0; i < n; i++) {
-        towers.push(H.tower(stage, { x: colX[i], u: u, blocks: blocks, bw: bw, bs: bs, side: n === 2 && i === 1 ? 1 : -1 }));
+        towers.push(H.tower(stage, { x: colX[i], u: u, mode: mode, inner: n === 2 && i === 1 ? -1 : 1 }));
         labels.push(make('div', 'tr-label')); stage.append(labels[i]); drawTower(i);
       }
       if (q.kind === 'pick' || q.kind === 'three' || q.kind === 'order') towers.forEach(function (t, i) {
-        var w = Math.max(56, Math.min(W / n - 6, 190));
+        var w = Math.max(56, Math.min(colX[1] - colX[0] - 6, 260));
         var b = button('tr-pick', (q.kind === 'order' ? 'Tower ' + q.numbers[i] : 'Tower ' + (i + 1) + ' of ' + n), '<b></b>', function () { tapTower(i); });
-        b.style.left = (colX[i] - (blocks ? bs * .7 : 0) - w / 2) + 'px'; b.style.width = w + 'px';
+        b.style.left = (colX[i] - w / 2) + 'px'; b.style.width = w + 'px'; b.style.top = Ht - tall - 8 + 'px';
+        // The order number goes above its tower, never over a Bob.
+        b.firstChild.style.top = Math.max(0, tall - towers[i].value * unit - (mode === 'boats' ? u * .8 : u) - 34) + 'px';
         stage.append(b); picks.push(b);
       });
-      twill = Twill(stage, n > 2 ? Math.min(T, 110) : T);
+      twill = Twill(stage, Thost);
       if (building && q.kind !== 'one') { tie(); waiting(); }
-      else if (n === 2) twill.place(W / 2 - T * .04, Ht);
-      else twill.el.style.display = 'none';
+      else rest();
+      if (signs) cards();
       paint();
     }
     // ---- ropes
@@ -202,7 +235,8 @@
         ropes[i].set(seg(i));
       }
     }
-    function waiting() { var at = ropeAt(seg(0), .16); twill.pose('idle'); twill.place(at.x, at.y); }
+    // He waits at the higher end, so that he is above the Bobs and never in front of them.
+    function waiting() { var s = seg(0), at = ropeAt(s, s.y1 < s.y0 - .5 ? .96 : .04); twill.resize(Trope); twill.pose('idle'); twill.place(at.x, at.y); }
     function ropesUp() {
       var flat = [];
       for (var i = 0; i < n - 1; i++) {
@@ -213,22 +247,28 @@
       H.tick();
       return Promise.all(flat);
     }
-    // The ropes leave the towers and become the sign, in the middle of the gap.
+    // The ropes leave the towers and become the sign, in the space between.
     function toSign() {
       var moves = [];
       ropes.forEach(function (r, i) {
         var a = towers[i].value, b = towers[i + 1].value, sign = a < b ? '<' : a > b ? '>' : '=';
-        var gap = towers[i + 1].left() - towers[i].right(), s = Math.max(30, Math.min(gap * .9, 170));
-        var x = (towers[i].right() + towers[i + 1].left()) / 2, y = Ht - Math.min((Ht - T) * .55, Ht * .4);
-        // Among three or four towers the signs go up into the clear sky, over the space between.
-        if (n > 2) {
-          s = Math.max(52, Math.min((colX[i + 1] - colX[i]) * .62, 130)); x = (colX[i] + colX[i + 1]) / 2;
-          y = Math.max(s * .5 + 8, Ht - Math.max.apply(null, towers.map(function (t) { return t.value; })) * u - s * .5 - 24);
+        var gap = towers[i + 1].left() - towers[i].right(), s = Math.min(gap * .9, 200);
+        var x = (towers[i].right() + towers[i + 1].left()) / 2, y = Ht - tall * .45;
+        // Where the space between is tight, the sign goes up into the clear sky.
+        if (n > 2 || gap < 90) {
+          s = n > 2 ? Math.max(52, Math.min((colX[i + 1] - colX[i]) * .62, 130)) : 88; x = (colX[i] + colX[i + 1]) / 2;
+          y = Ht - Math.max.apply(null, towers.map(function (t) { return t.value * unit; })) - s * .5 - 26;
         }
         moves.push(r.to(signShape(sign, x, y, s), 1300));
       });
-      if (n === 2) twill.go([{ x: W / 2 - T * .04, y: Ht }], 500); else twill.el.style.display = 'none';
-      return Promise.all(moves);
+      rest();
+      foot.style.opacity = '';
+      return Promise.all(moves).then(function () { if (!dead) { learnt = true; cards(); } });
+    }
+    // Once the ropes have made a sign, the cards carry the written one too.
+    function cards() {
+      if (!learnt) return;
+      [].forEach.call(foot.querySelectorAll('[data-v]'), function (b) { if (!b.querySelector('b')) b.append(make('b', '', '')), b.lastChild.textContent = GLYPH[b.dataset.v]; });
     }
     // Hands across the rows, pair by pair; whoever is left over waves.
     function pairUp() {
@@ -288,7 +328,7 @@
             var holes = [];
             for (var k = 0; k < off - have; k++) {
               var g = make('div', 'tr-bob', H.ghostBob());
-              g.style.cssText = 'left:' + (colX[s[0]] - u * .58) + 'px;width:' + u * 1.16 + 'px;height:' + u * 1.22 + 'px;bottom:' + k * u + 'px';
+              g.style.cssText = hole(colX[s[0]], k);
               stage.append(g); holes.push(g);
             }
             wave(holes);
@@ -299,6 +339,8 @@
       return chain;
     }
 
+    function hole(x, k) { var h = u * 64 / 56.5; return 'left:' + (x - h * 30 / 64) + 'px;width:' + h * 60 / 64 + 'px;height:' + h + 'px;bottom:' + (k * u - h / 32) + 'px'; }
+
     // ---- the child's controls
     function paint() {
       picks.forEach(function (b, i) {
@@ -308,6 +350,8 @@
       });
       [].forEach.call(foot.querySelectorAll('[data-v]'), function (b) { b.classList.toggle('is-on', chosen === b.dataset.v); });
     }
+    // The hand lands on a Bob (or the number, under an empty tower), never on open water.
+    function onTower(i) { var b = towers[i].bobs; return b[Math.floor((b.length - 1) / 2)] || labels[i]; }
     function right(v) { return Q.isRight(q, v); }
     function settle() { var done_ = mended; mended = null; done_(); }
     function choose(v, wrongEl) {
@@ -338,15 +382,15 @@
     function change(d) {
       if (dead || busy) return false;
       var next = mine + d, total = next + (q.kind === 'gap' ? q.c : 0);
-      if (next < 0 || total > (p.hard || p.max)) { move(twill.el, [{ translate: '0' }, { translate: '-6px' }, { translate: '6px' }, { translate: '0' }], { duration: 300 }); return false; }
+      if (next < 0 || total > p.hard) { move(twill.el, [{ translate: '0' }, { translate: '-6px' }, { translate: '6px' }, { translate: '0' }], { duration: 300 }); return false; }
       var before = towers[1].value, had = scale;
       mine = next;
       // Past the top of the scale, or back under it: stand both towers up again.
-      if (q.kind === 'gap' && Math.max(p.max, Math.ceil(total / 10) * 10) !== had) { ropes = []; draw(); } else drawTower(1);
+      if (Math.max(p.max, total) !== had) { ropes = []; draw(); } else drawTower(1);
       if (d > 0) { H.noise('bob'); var b = towers[1].bobs[towers[1].bobs.length - 1]; move(b, [{ transform: 'translateY(-70px)' }, { transform: 'none' }], { duration: 300, easing: 'ease-in' }); }
       else H.tick();
       // Ten singles join into a block, or a block opens: show it happen.
-      if (blocks && Math.floor(before / 10) !== Math.floor(towers[1].value / 10)) towers[1].bobs.forEach(function (b) { move(b, [{ scale: 1.3 }, { scale: 1 }], { duration: 400 }); });
+      if (mode === 'boats' && Math.floor(before / 10) !== Math.floor(towers[1].value / 10)) towers[1].bobs.forEach(function (b) { move(b, [{ scale: 1.3 }, { scale: 1 }], { duration: 400 }); });
       if (q.kind !== 'one' || joined) { tie(); waiting(); twill.toe(); }
       ctx.changed();
       if (mended && right(mine)) { busy = true; var m = mended; mended = null; celebrate().then(function () { busy = false; m(); }); }
@@ -360,7 +404,7 @@
       var same = button('hb-btn tr-sign', 'The same', signArt('=') + '<span>same</span>', function () { choose('same', same); });
       same.dataset.v = 'same'; foot.append(same);
     } else if (signs) ['<', '=', '>'].forEach(function (s) {
-      var b = button('hb-btn tr-sign', SIGN_SAY[s].replace('-', ' '), signArt(s), function () { choose(s, b); });
+      var b = button('hb-btn tr-sign tr-card', SIGN_SAY[s].replace('-', ' '), signArt(s), function () { choose(s, b); });
       b.dataset.v = s; foot.append(b);
     });
 
@@ -374,16 +418,20 @@
       var was = colX.slice(), xs = colX.slice();
       picks.forEach(function (b) { b.style.display = 'none'; });
       var vals = list.map(function (i) { return p.towers[i]; }), names = list.map(function (i) { return p.labels[i]; });
-      stage.querySelectorAll('.tr-bob,.tr-ten,.tr-post').forEach(function (e) { e.remove(); });
+      stage.querySelectorAll('.tr-bob,.tr-hull').forEach(function (e) { e.remove(); });
       vals.forEach(function (v, k) {
-        towers[k] = H.tower(stage, { x: xs[k], u: u, blocks: blocks, bw: bw, bs: bs, side: -1 });
+        towers[k] = H.tower(stage, { x: xs[k], u: u, mode: mode });
         towers[k].set(v); labels[k].textContent = names[k]; labels[k].style.left = xs[k] + 'px';
         var from = was[list[k]] - xs[k];
         towers[k].bobs.forEach(function (b) { move(b, [{ transform: 'translateX(' + from + 'px)' }, { transform: 'none' }], { duration: 700, easing: 'ease-in-out' }); });
       });
       return wait(800);
     }
-    function onRope(i, near) { twill.el.style.display = ''; if (n > 2 && !twill.at.x) twill.place(seg(i).x0, seg(i).y0); return cross(stage, twill, seg(i), near); }
+    function onRope(i, near) {
+      twill.resize(n > 2 ? Math.min(Trope, 130) : Trope);
+      if (sky) foot.style.opacity = 0;
+      return cross(stage, twill, seg(i), near).then(function () { foot.style.opacity = ''; });
+    }
 
     // Everything is right: show it, the ropes, and the sign where signs have started.
     function celebrate() {
@@ -473,14 +521,14 @@
         if (q.kind === 'match' || q.kind === 'gap' || q.kind === 'one') {
           var want = q.kind === 'gap' ? q.a + q.b : towers[0].value + (q.kind === 'one' && !joined ? (q.ask === 'more' ? 1 : -1) : 0);
           // Empty places up to where it would be level (a gold line where the towers are in blocks).
-          if (!blocks) for (var k = towers[1].value; k < want; k++) {
+          if (mode === 'column') for (var k = towers[1].value; k < want; k++) {
             var g = make('div', 'tr-bob', H.ghostBob());
-            g.style.cssText = 'z-index:2;left:' + (colX[1] - u * .58) + 'px;width:' + u * 1.16 + 'px;height:' + u * 1.22 + 'px;bottom:' + k * u + 'px';
+            g.style.cssText = 'z-index:2;' + hole(colX[1], k);
             stage.append(g);
           }
-          if (blocks || towers[1].value > want) {
+          if (mode !== 'column' || towers[1].value > want) {
             var line = make('div', 'tr-part');
-            line.style.cssText = 'left:' + (colX[1] - towers[1].width) + 'px;width:' + towers[1].width * 2 + 'px;top:' + (Ht - want * u - 4) + 'px;height:8px;background:#ffe25a;border:0;z-index:4';
+            line.style.cssText = 'left:' + (colX[1] - towers[1].width) + 'px;width:' + towers[1].width * 2 + 'px;top:' + (Ht - want * unit - 4) + 'px;height:8px;background:#ffe25a;border:0;z-index:4';
             stage.append(line);
           }
         } else if (q.kind === 'pick') closeUp().then(function () { if (!dead) pairUp(); });
@@ -508,8 +556,8 @@
         if (mended) return [];
         if (answer() != null) return [bell];
         // Shows what can be tapped, never which is right.
-        if (q.kind === 'order') return [picks[order.length ? picks.findIndex(function (_, i) { return order.indexOf(i) < 0; }) : 0]];
-        if (picks.length) return [picks[0], picks[picks.length - 1], bell];
+        if (q.kind === 'order') return [onTower(order.length ? picks.findIndex(function (_, i) { return order.indexOf(i) < 0; }) : 0)];
+        if (picks.length) return [onTower(0), onTower(n - 1), bell];
         return [foot.firstChild, foot.lastChild, bell];
       },
       key: function (e) {
@@ -525,7 +573,7 @@
         wrong: function () {
           var a = Q.slip(q);
           if (building) {
-            var good = Q.answer(q), cap = (p.hard || p.max) - (q.kind === 'gap' ? q.c : 0);
+            var good = Q.answer(q), cap = p.hard - (q.kind === 'gap' ? q.c : 0);
             var other = [a, good + (wrongs % 2 ? -1 : 1), good - (wrongs % 2 ? -1 : 1), good + 2, good - 2];
             wrongs++;
             a = other.filter(function (v) { return v !== good && v !== start && v >= 0 && v <= cap; })[0];
@@ -555,7 +603,7 @@
     var W = stage.clientWidth || innerWidth, Hh = stage.clientHeight || innerHeight;
     var base = Hh * (Hh < 500 ? .8 : .79), maxH = Math.min(Hh * .34, W * .6);
     stage.style.bottom = (Hh - base) + 'px';
-    var u = maxH / 5.4, s = Math.min(W * .9, 760), x0 = W / 2 - s * .38, x1 = W / 2 + s * .38, T = Math.min(Hh * .3, W * .42, 260);
+    var u = Math.min(maxH / 5, W * .16), s = Math.min(W * .9, 760), x0 = W / 2 - s * .34, x1 = W / 2 + s * .34, T = Math.min(Hh * .34, W * .55, 300);
     var a = H.tower(stage, { x: x0, u: u }).set([left]), b = H.tower(stage, { x: x1, u: u }).set([right]);
     var seg = { x0: a.right(), x1: b.left(), y0: a.top(), y1: b.top(), f0: base - 4, f1: base - 4 };
     var rope = H.ropeBetween(stage).set(seg), twill = Twill(stage, T);

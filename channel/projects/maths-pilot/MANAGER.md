@@ -9,3 +9,20 @@
 - Voice: 85 characters left, for retakes only. Takes are in `~/Movies/Maths pilot/voice takes`.
 - Telegram about every hour, and at stage ends, pauses and the finish.
 - Still to do after the games: party check, whole-site check from a clean start, home-page switch script (door on `/maths/`, noindex off, sitemap) tested on a branch, `DONE.md`, the maths line in `PLAN.md`, the vault note.
+
+## Where things stand (22 Dec 2026, 16:27)
+| Piece | State | Next |
+|---|---|---|
+| All Aboard stop 1, play.js, frame.js | Passed both reviewers | Build stops 5, 11, 22 (questions in `questions-more.js`), new builder |
+| Mend the Jetty | Checker's fixes in | Recheck (watch stop 3 stage 2 in Chrome), then child's-eye |
+| Who's Hiding | `builder-hiding` on five small fixes | Recheck, then child's-eye |
+| Fair Shares | Eight faults in `REVIEW-fair-shares.md` | Send to `builder-shares` |
+| Two Ropes | `builder-ropes` on a second pass: make the counting big | Look, then checker and child's-eye |
+| Fill and Sail | `builder-sail` building | Look, then checker and child's-eye |
+| Cut the Cake, Catch of the Day | Not started (share.js, places bakery, market) | |
+| Shell Shop | Not started (frame.js, place shop) | |
+| Lighthouse Clock | Not started (line.js curls, place lamproom) | |
+| Build a Boat, Turn and Go | Not started (new snap.js; places slipway, cove) | |
+| Grown-ups page, printables, map | Built; page check passes | Checker and child's-eye at stage 6; grown-ups page advice needs checking against the games |
+
+Never more than three agents at once: count the running ones before starting or resuming any.

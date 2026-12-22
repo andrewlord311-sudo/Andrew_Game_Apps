@@ -77,12 +77,13 @@
     .fs-sea { justify-content: center; }
   }
   @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
-    #game { --sw: clamp(246px, 36vw, 330px); --mw: clamp(56px, 9vw, 80px); }
-    .fs { grid-template: "sea sum" minmax(0, 1fr) "sea slot" auto "sea gap" 68px / minmax(0, 1fr) auto; }
-    .fs-sum, .fs button.fs-sum { font-size: 24px; }
-    .fs-ruler { width: 280px; }
-    .fs-purse { width: 118px; }
-    .fs-purse svg { width: 19px; height: 19px; }
+    #game { --sw: clamp(246px, 33vw, 300px); --mw: clamp(56px, 9vw, 80px); }
+    .fs { grid-template: "sea sum" minmax(0, 1fr) "sea slot" auto "sea gap" 60px / minmax(0, 1fr) auto; }
+    .fs-sum, .fs button.fs-sum { font-size: 21px; gap: 0; padding: 0 10px; border-width: 3px; }
+    .fs-ruler { width: 228px; }
+    .fs-coins { gap: 4px; }
+    .fs-purse { width: 106px; }
+    .fs-purse svg { width: 16px; height: 16px; }
   }
 
   /* Pictures (cover, story, between stages, finish, surprise). */

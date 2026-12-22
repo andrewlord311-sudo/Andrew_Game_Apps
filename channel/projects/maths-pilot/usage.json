@@ -316,7 +316,10 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Fill and Sail",
-   "start": "2026-12-22T16:10:16"
+   "start": "2026-12-22T16:10:16",
+   "tokens": 189835,
+   "result": "ok",
+   "end": "2026-12-22T16:33:10"
   },
   {
    "agent": "maths-builder",
@@ -329,6 +332,12 @@
    "model": "Sonnet",
    "job": "Two Ropes, second pass",
    "start": "2026-12-22T16:24:04"
+  },
+  {
+   "agent": "maths-artist",
+   "model": "Opus",
+   "job": "The bay, for tens",
+   "start": "2026-12-22T16:33:40"
   }
  ]
 }

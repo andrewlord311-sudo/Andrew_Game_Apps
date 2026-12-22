@@ -253,7 +253,7 @@
     }
     function boardBoat() {
       if (!can() && !demo) return;
-      if (busy || locked || !boats) return;
+      if (busy || (locked && !demo) || !boats) return;
       var b = waiting.querySelector('button'); if (!b) return;
       busy = true; H.noise('dollop');
       fly(b, nextMooring(), function () { busy = false; boats--; tens++; paintDock(); label(); paintCrew(); settle(); });
@@ -457,7 +457,7 @@
         // Ten step up into two rows of five and link arms.
         bobs.slice(0, 10).forEach(function (b, i) {
           var from = b.getBoundingClientRect();
-          b.style.left = (i % 5) * 14 + 15.5 + '%'; b.style.top = (i / 5 | 0) * 34 - 30 + '%'; b.style.zIndex = 3;
+          b.style.left = (i % 5) * 17 + 8.75 + '%'; b.style.top = (i / 5 | 0) * 36 - 76 + '%'; b.style.zIndex = 3;
           var to = b.getBoundingClientRect();
           move(b, [{ transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px)' }, { transform: 'none' }], { duration: 600 });
         });
@@ -465,8 +465,8 @@
       }).then(function () {
         // Arm in arm: along each row, and round the end.
         var arms = '';
-        for (var k = 0; k < 9; k++) if (k !== 4) arms += '<path d="M' + (((k % 5) * 14 + 22.75) * 5.8 + 24) + ',' + (k < 5 ? -30 : 107) + ' q16,20 33,0"/>';
-        arms += '<path d="M476,-30 q52,62 0,137"/>';
+        for (var k = 0; k < 9; k++) if (k !== 4) arms += '<path d="M' + (((k % 5) * 17 + 16) * 5.8 + 28) + ',' + (k < 5 ? -142 : -48) + ' q22,22 43,0"/>';
+        arms += '<path d="M515,-142 q50,50 0,94"/>';
         deck.append(make('span', 'fs-arms', '<svg class="fs-link" viewBox="0 0 580 260" style="z-index:4"><g fill="none" stroke="#2b2250" stroke-width="7" stroke-linecap="round">' + arms + '</g></svg>'));
         H.noise('tick');
         return wait(900);
@@ -528,7 +528,7 @@
         return wait(700).then(function () { return crowded ? exchange() : null; }).then(function () {
           // After the exchange the sign may already say it: the child has seen why.
           if (crowded && value() === Q.answer(q)) { numbers = true; label(); return wait(1200); }
-          return run(1).then(count);
+          return run(.75).then(count);
         }).then(function () {
           if (value() === Q.answer(q)) setWheels(0, 0, 0);
           handOver(); busy = false;
