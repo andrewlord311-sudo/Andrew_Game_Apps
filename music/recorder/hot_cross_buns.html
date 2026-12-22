@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Descant recorder pilot (Andrew, 22 Dec 2026). DRAFT: not listed; a recorder player should try it.
+     In G (B A G), so it does not match the piano sheet, which is in C. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hot Cross Buns for recorder</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+  body { margin:0; background:#e9e6e1; font-family:Quicksand, system-ui, sans-serif; color:#1d1a17; }
+  .page { width:1240px; height:1754px; margin:0 auto; background:#fff; padding:80px 100px; position:relative; overflow:hidden; box-sizing:border-box; }
+  h1 { font-size:62px; margin:0; line-height:1.1; }
+  .sub { font-size:27px; color:#5b5650; margin-top:10px; }
+  h2 { font-size:26px; color:#1f7a4d; text-transform:uppercase; letter-spacing:1px; margin:44px 0 6px; }
+  #charts { display:flex; justify-content:space-between; }
+  #music svg text { stroke:none; }
+  #music svg text.name { font:700 30px Quicksand, sans-serif; fill:#1d4ed8; }
+  .tips { border-top:3px solid #1d1a17; margin-top:30px; padding-top:14px; font-size:28px; line-height:1.5; }
+  .brand { position:absolute; left:100px; right:100px; bottom:30px; display:flex; justify-content:space-between; font-size:17px; color:#9a948c; }
+  @media print { @page { size:A4; margin:0; } body { background:#fff; } .page { zoom:.64; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Hot Cross Buns</h1>
+  <div class="sub">For descant recorder · three notes: B, A and G</div>
+  <h2>Your three notes</h2>
+  <div id="charts"></div>
+  <h2>The tune</h2>
+  <div id="music"></div>
+  <div class="tips">Left hand goes at the top. A black hole means cover it.<br>Say “doo” softly to start each note. A squeak usually means a hole is leaking.</div>
+  <div class="brand"><span>Melody &amp; Barnaby's Music Nuggets · melodyandbarnaby.com</span><span>Traditional tune · this arrangement © Andrew Lord 2027</span></div>
+</div>
+<script src="../../video-pipeline/vendor/vexflow.js"></script>
+<script>
+// thumb, then front holes 1 to 7 (1 = covered)
+const NOTES = [["B",1,"1000000"],["A",1,"1100000"],["G",1,"1110000"]];
+document.getElementById("charts").innerHTML = NOTES.map(([n,t,h]) => {
+  const hole = (x,y,r,on) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${on ? "#1d1a17" : "#fff"}" stroke="#1d1a17" stroke-width="3"/>`;
+  const ys = [48,84,120,170,206,242,278];
+  return `<svg width="220" height="350" viewBox="0 0 220 350" font-family="Quicksand" font-weight="700">
+    <text x="125" y="22" text-anchor="middle" font-size="28" fill="#1d4ed8">${n}</text>
+    <rect x="97" y="30" width="56" height="276" rx="24" fill="#fff6e8" stroke="#1d1a17" stroke-width="3"/>
+    <line x1="80" y1="146" x2="170" y2="146" stroke="#9a948c" stroke-width="2" stroke-dasharray="6 5"/>
+    ${[...h].map((c,i) => hole(125, ys[i], 13, c === "1")).join("")}
+    ${hole(48, 48, 15, t)}<text x="48" y="88" text-anchor="middle" font-size="19">thumb</text><text x="48" y="110" text-anchor="middle" font-size="19">(back)</text>
+    <text x="125" y="338" text-anchor="middle" font-size="20" fill="#5b5650">${t ? "thumb on" : "thumb off"}</text></svg>`;
+}).join("");
+
+(async () => {
+  const VF = VexFlow;
+  await VF.loadFonts("Bravura", "Academico"); VF.setFonts("Bravura", "Academico");
+  await document.fonts.load("700 30px Quicksand"); await document.fonts.ready;
+  const bars = ["b4q a4q g4h", "b4q a4q g4h", "g48 g48 g48 g48 a48 a48 a48 a48", "b4q a4q g4h"];
+  const S = 1.45, W = 1040, ROW = 140;
+  const r = new VF.Renderer(document.getElementById("music"), VF.Renderer.Backends.SVG);
+  r.resize(W, ROW * 2 * S + 20); const ctx = r.getContext(); ctx.scale(S, S);
+  const labels = [];
+  for (let line = 0; line < 2; line++) {
+    let x = 2; const y = line * ROW;
+    for (let i = 0; i < 2; i++) {
+      const head = i ? 0 : (line ? 34 : 62), w = (W / S - 6 - (line ? 34 : 62)) / 2 + head;
+      const st = new VF.Stave(x, y, w);
+      if (!i) st.addClef("treble");
+      if (!i && !line) st.addTimeSignature("4/4");
+      if (line && i === 1) st.setEndBarType(VF.Barline.type.END);
+      st.setContext(ctx).draw();
+      const notes = bars[line * 2 + i].split(" ").map(s => {
+        const n = new VF.StaveNote({ keys: [s[0] + "/" + s[1]], duration: s.slice(2), autoStem: true });
+        n.letter = s[1] === "5" ? "D′" : s[0].toUpperCase(); return n;
+      });
+      const v = new VF.Voice({ numBeats: 4, beatValue: 4 }).addTickables(notes);
+      new VF.Formatter().joinVoices([v]).formatToStave([v], st);
+      const beams = bars[line * 2 + i].includes("g48") ? [new VF.Beam(notes.slice(0,4), true), new VF.Beam(notes.slice(4), true)] : [];
+      v.draw(ctx, st); beams.forEach(b => b.setContext(ctx).draw());
+      notes.forEach(n => labels.push([(n.getNoteHeadBeginX() + n.getNoteHeadEndX()) / 2, st.getYForLine(4) + 46, n.letter]));
+      x += w;
+    }
+  }
+  const svg = document.querySelector("#music svg");
+  labels.forEach(([x, y, t]) => { const e = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    e.setAttribute("x", x); e.setAttribute("y", y); e.setAttribute("text-anchor", "middle"); e.setAttribute("class", "name");
+    e.style.fontSize = "19px"; e.textContent = t; svg.appendChild(e); });
+  document.body.dataset.ready = "1";
+})().catch(e => { document.body.dataset.ready = "error: " + e; });
+</script>
+</body>
+</html>
