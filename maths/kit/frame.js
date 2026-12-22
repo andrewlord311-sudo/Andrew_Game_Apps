@@ -21,7 +21,7 @@
     '.hf-bob,.hf-ghost,.hf-glow{position:absolute;left:8%;top:5.2%;width:84%;height:89.6%;pointer-events:none}' +
     '.hf-glow{left:-6%;top:12%;width:112%;height:100%;border-radius:50%;background:radial-gradient(closest-side,#fff27a 55%,rgba(255,242,122,0));display:none}' +
     '.hf-seat.is-missing .hf-glow{display:block}' +
-    '.hf-num{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);min-width:1.5em;height:1.5em;border-radius:1em;background:#2b2250;color:#fff;border:2px solid #fff;font:400 clamp(16px,4.6vmin,34px)/1.5em "Fredoka One",sans-serif;text-align:center;pointer-events:none;z-index:2}' +
+    '.hf-num{position:absolute;left:50%;bottom:-12%;transform:translateX(-50%);min-width:1.5em;height:1.5em;border-radius:1em;background:#2b2250;color:#fff;border:2px solid #fff;font:400 clamp(16px,4.6vmin,34px)/1.5em "Fredoka One",sans-serif;text-align:center;pointer-events:none;z-index:2}' +
     '.hf-queue{position:relative;display:block;width:clamp(230px,44vmin,340px);height:clamp(72px,13vmin,100px);margin:0;padding:0;border:4px solid #2b2250;border-radius:999px;background:rgba(255,248,234,.92);cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}' +
     '.hf-queue span{position:absolute;bottom:6%;width:23%;height:86%;pointer-events:none}' +
     '.hf-drag{position:fixed;z-index:20;pointer-events:none;width:64px;height:68px;margin:-34px 0 0 -32px}' +

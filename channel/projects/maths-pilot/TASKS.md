@@ -15,9 +15,20 @@ Status: `todo` · `doing` · `checking` · `done` · `blocked` · `dropped`. Onl
 | 8 | 2 | Check the design against the curriculum and the year-by-year progression | maths-checker | Gate 2 passed | done |
 | 9 | 3 | Shared kit: look, sounds, stars, game frame | maths-artist, then maths-builder | Kit page passes the page check | done |
 | 10 | 3 | Voice the shared lines, within budget | Manager | Clips listened to by transcript, spend logged | done |
-| 11 | 3 | One perfect piece, start to finish | maths-builder | Gate 3 passed by both reviewers | doing |
-| 12 | 4 | Build waves | maths-builder | Added after job 8 | todo |
-| 13 | 5 | Maths home, path, printables, grown-ups pages | maths-builder | Each passes the page check | doing |
+| 11 | 3 | One perfect piece, start to finish | maths-builder | Gate 3 passed by both reviewers | checking |
+| 12a | 4 | All Aboard: stops 5, 11, 22 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
+| 12b | 4 | Who's Hiding: stops 4, 7, 12, 25 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
+| 12c | 4 | Mend the Jetty and the LINE engine: stops 3, 9, 10, 16, 23 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
+| 12d | 4 | Two Ropes: stops 6, 14, 24 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
+| 12e | 4 | Fill and Sail: stops 13, 26, 27 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
+| 12f | 4 | Fair Shares and the SHARE engine: stops 8, 18, 29 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
+| 12g | 4 | Cut the Cake: stops 19, 30 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
+| 12h | 4 | Build a Boat and the SNAP engine: stops 2, 15, 32 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
+| 12i | 4 | Turn and Go: stops 20, 33 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
+| 12j | 4 | Shell Shop: stops 17, 28 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
+| 12k | 4 | Lighthouse Clock: stops 21, 31 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
+| 12l | 4 | Catch of the Day: stop 34 | maths-builder | Sums script, page check, checker and child's-eye all pass | todo |
+| 13 | 5 | Harbour map (artist); grown-ups page and printables (built) | maths-artist, maths-builder | Each passes the page check | doing |
 | 14 | 6 | Whole-site check from a clean start | maths-checker, maths-child-eye | No open faults | todo |
 | 15 | 6 | Prepare and test the switch-on | Manager | Tested on a branch, not live | todo |
 | 16 | 7 | `DONE.md`, final Telegram | Manager | Sent with the link | todo |

@@ -1,0 +1,91 @@
+/* The harbour map. The world is one long strip inside a native scroller, so panning is as smooth as the device can make it. */
+.mp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+.mp-sky, .mp-sky i { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.mp-t1 { background: linear-gradient(#7cc0f0, #ffdccb 26%, #fff0c8 40%, #b4ebe4 40.1%, #58c3d2 54%, #2492b6 78%, #167aa3); }
+.mp-t2 { background: linear-gradient(#349fe4, #8fd7f7 24%, #eefaff 40%, #a5e6ea 40.1%, #4cb9d4 54%, #1f8bb8 78%, #146b98); opacity: 0; }
+.mp-t3 { background: linear-gradient(#55479c, #e0708f 22%, #ffc873 40%, #ffd09a 40.1%, #c98aa6 50%, #6e64ab 70%, #3f4690); opacity: 0; }
+.mp-sky i.mp-sun { right: auto; bottom: auto; width: 26vmin; height: 26vmin; margin: -13vmin; border-radius: 50%; background: radial-gradient(circle, #fff3a8 0 36%, rgba(255, 240, 160, .6) 38%, transparent 70%); will-change: transform; }
+.mp-scroll { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-x; cursor: grab; scrollbar-width: none; outline: none; }
+.mp-scroll::-webkit-scrollbar { display: none; }
+.mp-scroll.is-drag { cursor: grabbing; } .mp-scroll.is-drag * { pointer-events: none; }
+.mp-world { position: relative; height: 100%; overflow: hidden; }
+.mp-world > * { position: absolute; }
+.mp-world svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mp-ripples { left: 0; right: 0; top: 41%; bottom: 0; background-size: 420px 260px; opacity: .55; }
+.mp-land { pointer-events: none; }
+.mp-it { pointer-events: none; }
+.mp-it:not(.is-near):not(.mp-stop) { visibility: hidden; }
+.mp-it:not(.is-near), .mp-it:not(.is-near) * { animation: none !important; }     /* nothing off screen moves */
+button.mp-it, a.mp-it { pointer-events: auto; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-drag: none; }
+
+/* a stop: a little boat with somebody in it */
+.mp-stop { text-decoration: none; border-radius: 28px; transition: transform .15s; }
+.mp-stop > * { position: absolute; display: block; pointer-events: none; }
+.mp-stop .mp-back, .mp-stop .mp-front { left: 0; top: 0; width: 100%; height: 100%; }
+.mp-stop:active { transform: scale(.95); }
+.mp-stop:focus-visible, .mp-it.mp-tap:focus-visible, .mp-bottle:focus-visible { outline: 5px solid #fff; outline-offset: 0; box-shadow: 0 0 0 5px var(--ink); }
+.mp-stop:not(.is-next) .hb-breathe { animation-iteration-count: infinite; }
+.mp-stop.is-done .hb-breathe, .mp-stop.is-done .hb-arm { animation: none; }
+.mp-stop.is-done.is-near .hb-breathe { animation: hb-breathe 2.4s ease-in-out infinite alternate; }
+.mp-stop.is-done.is-near .mp-bunting { animation: mp-flutter 1.7s ease-in-out infinite alternate; transform-origin: 100px -6px; }
+.mp-stop.is-next.is-near { animation: mp-bob 2s ease-in-out infinite alternate; }
+.mp-stop.is-next .mp-halo { left: -17%; top: -12%; width: 134%; height: 128%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 250, 190, .98) 30%, rgba(255, 236, 120, .7) 52%, rgba(255, 236, 120, 0) 70%); }
+.mp-stop.is-next.is-near .mp-halo { animation: hb-glow 1.6s ease-in-out infinite alternate; }
+.mp-stop.is-soon.is-near .mp-zz { animation: mp-zz 3.4s ease-in-out infinite; }
+.mp-stop.is-soon.is-snoring .mp-front { animation: mp-snore .8s ease-in-out 2; transform-origin: 50% 90%; }
+@keyframes mp-bob { from { transform: translateY(-5px) rotate(-1.4deg); } to { transform: translateY(5px) rotate(1.4deg); } }
+@keyframes mp-flutter { from { transform: skewX(-3deg); } to { transform: skewX(3deg); } }
+@keyframes mp-zz { 0% { transform: translate(0, 6px); opacity: .2; } 40% { opacity: 1; } 100% { transform: translate(8px, -8px); opacity: .1; } }
+@keyframes mp-snore { 50% { transform: scale(1.05, .94); } }
+
+.mp-friend .mp-shut { position: absolute; top: 0; left: 0; opacity: 0; }
+.mp-friend.is-near { animation: mp-sway 1.3s ease-in-out infinite alternate; transform-origin: 50% 96%; }
+.mp-friend.is-near .mp-shut { animation: mp-shut 4.6s steps(1) infinite; } .mp-friend.is-near .mp-open { animation: mp-shut 4.6s steps(1) infinite reverse; }
+.mp-friend.is-near .mp-open { animation: mp-open 4.6s steps(1) infinite; }
+@keyframes mp-shut { 0%, 97%, 100% { opacity: 0; } 94% { opacity: 1; } }
+@keyframes mp-open { 0%, 97%, 100% { opacity: 1; } 94% { opacity: 0; } }
+@keyframes mp-sway { from { transform: rotate(-2deg); } to { transform: rotate(2.4deg); } }
+
+.mp-bottle.is-near { animation: mp-floatin 2.6s ease-out 1, mp-bob 2.2s 2.6s ease-in-out infinite alternate; }
+@keyframes mp-floatin { from { transform: translateX(60vw) rotate(24deg); } 60% { transform: translateX(8vw) rotate(-14deg); } to { transform: translateY(-5px) rotate(-1.4deg); } }
+.mp-spin.is-near .mp-sails { animation: mp-turn 16s linear infinite; } .mp-spin.is-on .mp-sails { animation-duration: 2s; }
+@keyframes mp-turn { to { transform: rotate(360deg); } }
+.mp-drift.is-near { animation: mp-drift 9s ease-in-out infinite alternate; }
+@keyframes mp-drift { from { transform: translate(-10px, 5px); } to { transform: translate(14px, -7px); } }
+.mp-crab { transform: translateY(46px); opacity: 0; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; } .is-on .mp-crab { transform: none; opacity: 1; }
+.mp-whale { overflow: hidden; } .mp-whale .hb-whale-in { height: 100%; }
+.mp-world .hb-splash { display: block; }
+.mp-chest-lid { transition: transform .5s; transform-origin: 86px 134px; } .is-open .mp-chest-lid { transform: rotate(-38deg); }
+
+/* controls */
+.mp-top, .mp-bar { position: absolute; z-index: 6; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.mp-top { top: 0; padding: calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left)); }
+.mp-bar { bottom: 0; padding: 0 calc(10px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)); }
+.mp-top > *, .mp-bar button { pointer-events: auto; }
+.mp-top .hb-btn--round, .mp-bar .hb-btn--round { width: 64px; height: 64px; min-width: 64px; min-height: 64px; flex: none; } .hb-btn--round svg { width: 34px; height: 34px; }
+.mp-links { display: flex; background: rgba(255, 253, 247, .9); border-radius: 26px; padding: 0 6px; }
+.mp-links a { min-height: 52px; padding: 0 12px; display: flex; align-items: center; font: 700 1rem/1 var(--body); color: var(--ink); text-decoration: none; } .mp-links a:hover { text-decoration: underline; }
+.mp-years { display: flex; pointer-events: none; }
+.mp-year { width: 66px; height: 74px; margin: 0 3px; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .2s; }
+.mp-year svg { width: 100%; height: 100%; overflow: visible; display: block; } .mp-year[aria-current] { transform: translateY(-8px) scale(1.12); }
+.mp-year:focus-visible { outline: 4px solid #fff; outline-offset: 2px; border-radius: 14px; box-shadow: 0 0 0 4px var(--ink); }
+.mp-bar .is-end { opacity: .35; }
+
+/* the party */
+.mp-party { position: absolute; z-index: 20; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; }
+.mp-fleet, .mp-crowd, .mp-works { position: absolute; z-index: 5; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; }
+.mp-crowd { z-index: 7; } .mp-crowd > div { position: absolute; bottom: 2.5%; } .mp-crowd svg { width: 100%; height: 100%; overflow: visible; }
+.mp-crowd > div { animation: mp-jig .7s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.mp-crowd .hb-breathe { animation-iteration-count: infinite; animation-duration: 1.4s; }
+@keyframes mp-jig { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(-2%); } }
+.mp-sail { position: absolute; left: 0; will-change: transform; animation: mp-sail linear 1 both; }
+@keyframes mp-sail { from { transform: translateX(-100%); } to { transform: translateX(var(--far)); } }
+.mp-sail .hb-boat { position: absolute; top: 0; left: 0; } .mp-seat, .mp-helm { position: absolute; }
+.mp-sail .hb-bob *, .mp-sail .hb-char * { animation: none !important; }
+.mp-work { position: absolute; width: 34vmin; height: 34vmin; margin: -17vmin; opacity: 0; animation: mp-burst 3.6s ease-out infinite; } .mp-work svg { width: 100%; height: 100%; }
+@keyframes mp-burst { 0% { transform: scale(.05); opacity: 0; } 6% { opacity: 1; } 34% { transform: scale(1); opacity: 1; } 55%, 100% { transform: scale(1.08) translateY(4%); opacity: 0; } }
+.mp-close { position: absolute; z-index: 9; top: calc(10px + env(safe-area-inset-top)); left: calc(10px + env(safe-area-inset-left)); }
+
+@media (max-width: 420px) { .mp-links a { padding: 0 9px; } .mp-year { width: 58px; height: 66px; margin: 0 2px; } }
+@media (prefers-reduced-motion: reduce) { #map .mp-sail { animation: none !important; left: 50%; transform: translateX(-50%); } #map .mp-work { opacity: .9; } .mp-stop.is-next { transform: none; } }
+.mp-flip > svg { transform: scaleX(-1); }
