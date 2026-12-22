@@ -1,0 +1,271 @@
+<!doctype html>
+<!-- Top-100 weekly tune, Mon 11 Jan 2027. Made by make_tunes.py; DRAFT for Andrew to check, not listed yet. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mary Had a Little Lamb · Step 2 – print and play</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+  /* Carol sheet style guide (vault: Music teaching/Characters and art/Carol sheet style guide):
+     lots of white space, 4 bars a line, big music, Didone title + quiet sans, colour only in the pictures. */
+  :root { --ink: #1d1a17; --soft: #5b5650; --red: #c8102e; --green: #1f7a4d; --paper: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e6e1; font-family: Quicksand, system-ui, sans-serif; color: var(--ink); }
+  #fit { margin: 0 auto; transform-origin: top left; }
+  .printbar { text-align: center; padding: 14px 12px; }
+  .printbar button { font: 700 18px Quicksand, sans-serif; background: #1f7a4d; color: #fff; border: 0; border-radius: 30px; padding: 10px 26px; cursor: pointer; }
+  .printbar a { margin-left: 14px; color: #5b5650; font-size: 16px; }
+  @media print {
+    @page { size: A4; margin: 0; }
+    body { background: #fff; }
+    .printbar { display: none; }
+    #fit { transform: none !important; width: auto !important; height: auto !important; zoom: 0.64; }
+  }
+  .page { width: 1240px; height: 1754px; margin: 0 auto; background: var(--paper); padding: 90px 100px 70px; position: relative; overflow: hidden; }
+  header { display: grid; grid-template-columns: 430px 1fr; gap: 40px; align-items: center; }
+  header svg.banner { width: 430px; height: 190px; display: block; }
+  h1 { font-family: "Bodoni Moda", Didot, serif; font-weight: 800; font-size: 76px; line-height: 1; white-space: nowrap; margin: 0; letter-spacing: -1px; }
+  .credits { text-align: right; font-size: 25px; line-height: 1.45; color: var(--soft); margin-top: 22px; }
+  .lesson { margin: 22px 0 0; display: flex; gap: 18px; align-items: baseline; font-size: 24px; color: var(--soft); }
+  .lesson b { color: var(--green); font-weight: 700; letter-spacing: .5px; text-transform: uppercase; font-size: 19px; }
+  #music { margin-top: 10px; }
+  #music svg text.lyric { font-family: Quicksand, system-ui, sans-serif; font-weight: 600; font-size: 17px; fill: var(--ink); }
+  #music svg text.tempo { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 16px; fill: var(--ink); }
+  #music svg text.ital { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 15px; fill: var(--ink); }
+  #music svg text.hand { fill: var(--green); }
+  #music svg text.low { fill: #1d4ed8; }
+  #music svg text.finger { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 16px; fill: var(--ink); }
+  #music svg text { stroke: none; }
+  #music svg text.finger.low { fill: #1d4ed8; }
+  #music svg text.barno { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; font-size: 11px; fill: var(--ink); }
+  #music svg text.dyn { font-family: Bravura; font-size: 30px; fill: var(--ink); }
+  .look { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 12px; }
+  .look div { border: 2.5px solid #e4ded5; border-radius: 18px; padding: 12px 18px 14px; font-size: 18px; line-height: 1.3; color: var(--soft); }
+  .look b { display: block; color: var(--ink); font-size: 21px; margin-bottom: 4px; }
+  .look i { font-style: normal; color: var(--red); font-weight: 700; }
+  footer { position: absolute; left: 100px; right: 100px; bottom: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+  .hand { border-top: 3px solid var(--ink); padding-top: 18px; }
+  .hand h2, .friends h2 { margin: 0 0 12px; font-size: 19px; text-transform: uppercase; letter-spacing: 1px; color: var(--green); }
+  .hand p { margin: 12px 0 0; font-size: 21px; color: var(--soft); line-height: 1.4; }
+  .friends { display: flex; align-items: flex-end; gap: 10px; border-top: 3px solid var(--ink); padding-top: 18px; }
+  .friends .pals { display: flex; align-items: flex-end; }
+  .friends .pals svg { width: 120px; height: 150px; }
+  .bubble { position: relative; background: #fff6e8; border: 2.5px solid var(--ink); border-radius: 22px; padding: 16px 20px; font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 60px; }
+  .bubble small { display: block; font-weight: 400; font-size: 18px; color: var(--soft); margin-top: 6px; }
+  .bubble:after { content: ""; position: absolute; left: -16px; bottom: 26px; border: 14px solid transparent; border-right-color: var(--ink); border-left: 0; }
+  .brand { position: absolute; left: 100px; right: 100px; bottom: 26px; display: flex; justify-content: space-between; font-size: 16px; color: #9a948c; }
+</style>
+</head>
+<body>
+<div class="printbar"><button onclick="print()">🖨 Print this page</button><a href="../print/">← Printables</a></div>
+<div id="fit"><div class="page">
+  <header>
+    <svg class="banner" viewBox="0 0 430 190" aria-hidden="true" id="banner"></svg>
+    <div>
+      <h1 style="white-space:normal;font-size:66px">Mary Had a Little Lamb</h1>
+      <div class="credits">Traditional nursery rhyme<br>Arranged by Andrew Lord</div>
+    </div>
+  </header>
+  <div class="lesson"><b>Step 2</b> Same tune · one low note in each bar</div>
+  <div id="music"></div>
+  <footer>
+    <div class="hand">
+      <h2>Ready, steady…</h2>
+      <svg id="keys" viewBox="0 0 470 150" width="470" height="150" aria-label="Left hand fingers 5 to 1 on F to Middle C, right hand fingers 1 to 5 on D to A"></svg>
+      <p>Both thumbs on Middle C. The left hand holds one low note in each bar.</p>
+    </div>
+    <div class="friends">
+      <div class="pals" id="pals"></div>
+      <div class="bubble">Play it with me!<small>Top line: right hand, black numbers. Bottom line: left hand, blue numbers. Learn it slowly, one line at a time.</small></div>
+    </div>
+  </footer>
+  <div class="brand"><span>Melody &amp; Barnaby's Music Nuggets · melodyandbarnaby.com</span><span>Melody out of copyright · this arrangement © Andrew Lord 2027</span></div>
+</div></div>
+
+<script src="mascots.js"></script>
+<script src="../video-pipeline/vendor/vexflow.js"></script>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const el = (parent, tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.appendChild(e); return e; };
+
+// ---------- banner: midnight sky over snowy hills, fireworks for New Year ----------
+(function banner() {
+  const b = document.getElementById("banner");
+  const burst = (cx, cy, r, col) => Array.from({ length: 10 }, (_, i) => {
+    const a = i * Math.PI / 5, x2 = cx + r * Math.cos(a), y2 = cy + r * Math.sin(a);
+    return `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`;
+  }).join("") + `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${col}"/>`;
+  b.innerHTML = `
+  <defs><clipPath id="bc"><path d="M0,34 Q0,8 26,8 L150,8 Q190,-6 240,10 L404,10 Q430,10 430,36 L430,190 L0,190 Z"/></clipPath></defs>
+  <g clip-path="url(#bc)">
+    <rect width="430" height="190" fill="#cdeeff"/>
+    <path d="M0,70 Q120,40 230,62 T430,52 L430,190 L0,190Z" fill="#b5e3fb"/>
+    <path d="M0,118 Q100,92 210,110 T430,98 L430,190 L0,190Z" fill="#a9dcae"/>
+    <circle cx="70" cy="52" r="22" fill="#ffd25a"/><g fill="#fff"><ellipse cx="160" cy="46" rx="26" ry="10"/><ellipse cx="176" cy="38" rx="16" ry="10"/></g>
+    <path d="M0,146 Q110,126 220,142 T430,134 L430,190 L0,190Z" fill="#8fd19a"/>
+    <path d="M0,166 Q140,150 260,164 T430,160 L430,190 L0,190Z" fill="#6fbf7f"/>
+  </g>
+  <svg x="232" y="40" width="110" height="140">${MASCOTS.melody({ pose: "cheer" }).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>
+  <svg x="318" y="34" width="118" height="150">${MASCOTS.barnaby({ pose: "wave" }).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>`;
+  const svgs = b.querySelectorAll(":scope > svg");
+  svgs[0].setAttribute("viewBox", "0 -40 100 163"); svgs[1].setAttribute("viewBox", "0 -40 100 163");
+})();
+
+// ---------- footer friends and the hand-position keyboard ----------
+document.getElementById("pals").innerHTML = MASCOTS.barnaby({ pose: "point" }).replace("<svg ", '<svg viewBox="0 -40 100 163" ').replace(/viewBox="0 -9 100 123" /, "");
+(function keys() {
+  const k = document.getElementById("keys"), W = 46, names = ["F","G","A","B","C","D","E","F","G","A"];
+  names.forEach((nm, i) => {
+    const x = 5 + i * W, left = i < 5, col = left ? "#1d4ed8" : "#1d1a17";
+    el(k, "rect", { x, y: 10, width: W - 3, height: 120, rx: 6, fill: left ? "#e8efff" : "#fff6e8", stroke: "#1d1a17", "stroke-width": 2.5 });
+    el(k, "text", { x: x + (W - 3) / 2, y: 122, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 18, "font-weight": 700, fill: "#1d1a17" }, nm);
+    el(k, "circle", { cx: x + (W - 3) / 2, cy: 90, r: 13, fill: col });
+    el(k, "text", { x: x + (W - 3) / 2, y: 96, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 17, "font-weight": 700, fill: "#fff" }, left ? 5 - i : i - 4);
+  });
+  [0, 1, 2, 4, 5, 7, 8].forEach(i => el(k, "rect", { x: 5 + i * W + W - 14, y: 10, width: 24, height: 58, rx: 4, fill: "#1d1a17" }));
+  el(k, "text", { x: 5 + 4 * W + (W - 3) / 2, y: 147, "text-anchor": "middle", "font-family": "Quicksand", "font-size": 15, "font-weight": 700, fill: "#c8102e" }, "Middle C");
+})();
+
+// ---------- the music ----------
+(async function music() {
+  const VF = VexFlow;
+  await VF.loadFonts("Bravura", "Academico");
+  VF.setFonts("Bravura", "Academico");
+  await document.fonts.load("600 17px Quicksand"); await document.fonts.ready;
+  const { Renderer, Stave, StaveNote, Voice, Formatter, Dot, Barline } = VF;
+
+  // Grand staff: right hand treble, left hand bass. 8 bars in 4/4, four bars a line.
+  const SYSH = 250, W = 1040, H = 592, S = H / (30 + SYSH * 2);
+  const host = document.getElementById("music");
+  const r = new Renderer(host, Renderer.Backends.SVG); r.resize(W, H);
+  const ctx = r.getContext(); ctx.scale(S, S);
+  const UW = W / S, L = 16, R = UW - 4;
+
+  // [key, duration, syllable, finger, hyphen-after] — finger "3" = right
+  // hand, "L3" = left hand. Lyric slots are "" on purpose: Andrew types
+  // the words himself. "h" = minim (2 beats), "hd" = dotted minim (3).
+  const BARS = [[["e/4", "q", "", "3"], ["d/4", "q", "", "2"], ["c/4", "q", "", "1"], ["d/4", "q", "", "2"]], [["e/4", "q", "", "3"], ["e/4", "q", "", "3"], ["e/4", "h", "", "3"]], [["d/4", "q", "", "2"], ["d/4", "q", "", "2"], ["d/4", "h", "", "2"]], [["e/4", "q", "", "3"], ["g/4", "q", "", "5"], ["g/4", "h", "", "5"]], [["e/4", "q", "", "3"], ["d/4", "q", "", "2"], ["c/4", "q", "", "1"], ["d/4", "q", "", "2"]], [["e/4", "q", "", "3"], ["e/4", "q", "", "3"], ["e/4", "q", "", "3"], ["e/4", "q", "", "3"]], [["d/4", "q", "", "2"], ["d/4", "q", "", "2"], ["e/4", "q", "", "3"], ["d/4", "q", "", "2"]], [["c/4", "w", "", "1"]]];
+  // held bass note by bar number: [key, finger]
+  const BASS = { 0: ["c/4","L1"], 1: ["c/4","L1"], 2: ["g/3","L4"], 3: ["c/4","L1"], 4: ["c/4","L1"], 5: ["c/4","L1"], 6: ["g/3","L4"], 7: ["c/4","L1"] };
+  // children's-book spacing: almost even, a long note gets only a little more room; never so tight the words collide
+  const BEATS = { "8": .5, q: 1, qd: 1.5, h: 2, hd: 3, w: 4 };
+  const space = d => Math.max(0.9, 1 + 0.45 * Math.log2(BEATS[d]));
+  const meas = document.createElement("canvas").getContext("2d"); meas.font = "600 17px Quicksand";
+  const wid = n => meas.measureText(n[2] || "").width;
+  const need = (n, nx) => Math.max(29 * space(n[1]), (wid(n) + (nx ? wid(nx) : wid(n))) / 2 + (n[4] ? 20 : 12));
+  const SYS = [[0, 4], [4, 4]].map(([from, count], i) => ({ y: 30 + i * SYSH, from, count }));
+  const svg = host.querySelector("svg");
+  const overlay = [];                                   // text we add after drawing, in drawing units
+  const { StaveConnector } = VF;
+
+  SYS.forEach((sys, si) => {
+    const head = si === 0 ? 56 : 32;                    // room for clefs (+ time signature)
+    const beatsOf = i => BARS[i].reduce((s, n) => s + BEATS[n[1]], 0);
+    const weight = i => 4;
+    let total = 0; for (let b = 0; b < sys.count; b++) total += weight(sys.from + b);
+    let x = L;
+    for (let b = 0; b < sys.count; b++) {
+      const w = (R - L - head) * weight(sys.from + b) / total + (b === 0 ? head : 0);
+      const top_ = new Stave(x, sys.y, w), low = new Stave(x, sys.y + 92, w);
+      if (b === 0) {
+        top_.addClef("treble"); low.addClef("bass");
+        if (si === 0) { top_.addTimeSignature("4/4"); low.addTimeSignature("4/4"); }
+        const nsx = Math.max(top_.getNoteStartX(), low.getNoteStartX());
+        top_.setNoteStartX(nsx); low.setNoteStartX(nsx);
+      }
+      const last = si === SYS.length - 1 && b === sys.count - 1;
+      if (last) { top_.setEndBarType(Barline.type.END); low.setEndBarType(Barline.type.END); }
+      top_.setContext(ctx).draw(); low.setContext(ctx).draw();
+      if (b === 0) {
+        new StaveConnector(top_, low).setType("brace").setContext(ctx).draw();
+        new StaveConnector(top_, low).setType("singleLeft").setContext(ctx).draw();
+      }
+      new StaveConnector(top_, low).setType(last ? "boldDoubleRight" : "singleRight").setContext(ctx).draw();
+
+      const bass = BASS[sys.from + b];
+      const spec = BARS[sys.from + b], beats = beatsOf(sys.from + b);
+      const isLH = n => (n[3] || "").startsWith("L");
+      const hands = [false, true].map(left => {
+        const clef = left ? "bass" : "treble", restKey = left ? "d/3" : "b/4";
+        const rest = (duration, extra) => new StaveNote({ clef, keys: [restKey], duration, ...extra });
+        if (spec.every(n => isLH(n) !== left) && beats === 4 && !(left && bass))   // silent all bar: one centred bar rest
+          return { whole: true, notes: [rest("wr", { alignCenter: true })] };
+        const notes = [];
+        let pos = 0, gap = 0;
+        const fill = () => {                                    // rests for the stretch the other hand plays
+          let at = pos - gap;
+          if (left && bass && at === 0 && gap > 0) {            // the bass note fills the opening stretch
+            const d = gap >= 4 ? "w" : gap >= 3 ? "hd" : gap >= 2 ? "h" : gap >= 1.5 ? "qd" : "q";
+            const note = new StaveNote({ clef, keys: [bass[0]], duration: d, autoStem: true });
+            if (d.endsWith("d")) Dot.buildAndAttach([note], { all: true });
+            note.spec = [bass[0], d, "", bass[1]]; note.at = 0; notes.push(note); at = BEATS[d];
+          }
+          while (at < pos) {
+            const d = at % 2 === 0 && pos - at >= 2 ? "h" : at % 1 === 0 && pos - at >= 1 ? "q" : "8";
+            const r_ = rest(d + "r"); r_.at = at; notes.push(r_); at += BEATS[d];
+          }
+          gap = 0;
+        };
+        spec.forEach(n => {
+          const [k, d] = n;
+          if (isLH(n) === left) {
+            fill();
+            const note = new StaveNote({ clef, keys: [k], duration: d, autoStem: true });
+            if (d.endsWith("d")) Dot.buildAndAttach([note], { all: true });
+            note.spec = n; note.at = pos; notes.push(note);
+          } else gap += BEATS[d];
+          pos += BEATS[d];
+        });
+        fill();
+        return { whole: false, notes };
+      });
+      if (spec.some(n => n[4] === "pause"))             // pause sign on both staves
+        hands.forEach(h => h.notes.forEach(n => n.addModifier(new VF.Articulation("a@a").setPosition(VF.Modifier.Position.ABOVE))));
+      const voices = hands.map(h => new Voice({ numBeats: beats, beatValue: 4 }).setMode(Voice.Mode.SOFT).addTickables(h.notes));
+      const avail = w - (top_.getNoteStartX() - x);
+      voices.forEach(v => new Formatter().joinVoices([v]));
+      new Formatter().format(voices, avail - 16);
+      // place each beat ourselves, so the two hands line up and bars are even
+      hands.forEach(h => {
+        if (h.whole) return;
+        h.notes.forEach(n => n.getTickContext().setX(10 + n.at * (avail - 14) / beats));
+      });
+      const beams = [];                                    // beam quavers inside one beat group
+      hands.forEach(h => { const g = {}; h.notes.forEach(n => { if (n.spec && n.spec[1] === "8") (g[Math.floor(n.at / 1)] ||= []).push(n); });
+        Object.values(g).forEach(x => { if (x.length > 1) beams.push(new VF.Beam(x, true)); }); });
+      voices[0].draw(ctx, top_); voices[1].draw(ctx, low); beams.forEach(x => x.setContext(ctx).draw());
+      const rhTop = top_.getYForLine(0), lhBottom = low.getYForLine(4);
+      hands.forEach((h, left) => h.notes.forEach(n => {
+        if (!n.spec) return;
+        const fing = n.spec[3], cx = (n.getNoteHeadBeginX() + n.getNoteHeadEndX()) / 2;
+        overlay.push([left ? "finger low" : "finger", cx, left ? lhBottom + 26 : rhTop - (n.spec[4] === "pause" ? 30 : 9), left ? fing.slice(1) : fing, "middle"]);
+      }));
+      if (si === 0 && b === 0) {
+        overlay.push(["tempo", top_.getX(), rhTop - 26, "Gently", "start"]);
+        overlay.push(["ital", top_.getNoteStartX() + 4, top_.getYForLine(4) + 30, "mf", "start"]);
+      }
+      if (si === 0 && b === sys.count - 1) overlay.push(["tempo hand", top_.getX() + top_.getWidth(), rhTop - 26, "Both hands", "end"]);
+      if (si > 0 && b === 0) overlay.push(["barno", top_.getX() + 4, top_.getYForLine(0) - 14, String(sys.from + 1), "start"]);
+      x += w;
+    }
+  });
+
+  const g = el(svg, "g");
+  overlay.forEach(o => {
+    const [cls, x, y, t, anchor] = o;
+    if (cls === "barno") { el(g, "rect", { x: x - 6, y: y - 10, width: 13, height: 13, fill: "none", stroke: "#1d1a17", "stroke-width": .8 }); el(g, "text", { class: cls, x: x + .5, y: y, "text-anchor": "middle" }, t); return; }
+    el(g, "text", { class: cls, x, y, "text-anchor": anchor }, t);
+  });
+  document.body.dataset.ready = "1";
+})().catch(e => { document.body.dataset.ready = "error: " + e; console.error(e); });
+</script>
+<script>
+// fit the A4 page to the screen width (phones); printing uses the full page
+function fitPage() { const f = document.getElementById("fit"), s = Math.min(1, (document.documentElement.clientWidth - 16) / 1240);
+  f.style.transform = `scale(${s})`; f.style.width = 1240 * s + "px"; f.style.height = 1754 * s + "px"; }
+addEventListener("resize", fitPage); fitPage();
+</script>
+</body>
+</html>
