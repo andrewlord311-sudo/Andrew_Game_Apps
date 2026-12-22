@@ -15,8 +15,8 @@
 |---|---|---|
 | All Aboard stop 1, play.js, frame.js | Passed both reviewers | Build stops 5, 11, 22 (questions in `questions-more.js`), new builder |
 | Mend the Jetty | Checker's fixes in | Recheck (watch stop 3 stage 2 in Chrome), then child's-eye |
-| Who's Hiding | `builder-hiding` on five small fixes | Recheck, then child's-eye |
-| Fair Shares | Eight faults in `REVIEW-fair-shares.md` | Send to `builder-shares` |
+| Who's Hiding | Five fixes in, looks right to me | Recheck by checker, then child's-eye |
+| Fair Shares | `builder-shares` on the eight faults in REVIEW-fair-shares.md | Look, then recheck and child's-eye |
 | Two Ropes | `builder-ropes` on a second pass: make the counting big | Look, then checker and child's-eye |
 | Fill and Sail | `builder-sail` on a second pass, moving to the bay (REVIEW-fill-and-sail.md) | Look, then checker and child's-eye |
 | Cut the Cake, Catch of the Day | Not started (share.js, places bakery, market) | |

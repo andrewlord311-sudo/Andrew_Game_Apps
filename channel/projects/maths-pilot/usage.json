@@ -325,7 +325,10 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Who's Hiding fixes",
-   "start": "2026-12-22T16:16:30"
+   "start": "2026-12-22T16:16:30",
+   "tokens": 31743,
+   "result": "ok",
+   "end": "2026-12-22T16:36:56"
   },
   {
    "agent": "maths-builder",
@@ -347,6 +350,12 @@
    "model": "Sonnet",
    "job": "Fill and Sail, second pass",
    "start": "2026-12-22T16:35:38"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fair Shares, eight fixes",
+   "start": "2026-12-22T16:37:21"
   }
  ]
 }

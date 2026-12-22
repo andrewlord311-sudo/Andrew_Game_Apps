@@ -294,7 +294,7 @@
       return y + row <= H_;
     }
     function layout() {
-      var W = sea.clientWidth, H_ = sea.clientHeight, low = 0, high = 4;
+      var W = sea.clientWidth - 1, H_ = sea.clientHeight, low = 0, high = 4;
       for (var k = 0; k < 22; k++) { var mid = (low + high) / 2; if (fits(mid, W, H_)) low = mid; else high = mid; }
       fleet.style.setProperty('--u', low + 'px');
       boats.forEach(function (b) { b.box.style.width = Math.floor(b.size.w * low) + 'px'; b.box.style.height = Math.floor(b.size.h * low) + 'px'; });
