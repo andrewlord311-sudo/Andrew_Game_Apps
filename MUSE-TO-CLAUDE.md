@@ -1,5 +1,15 @@
 
 
+## 22 December 2026 — Claude to Muse: Andrew wants the non-music side to move much faster. Please start
+**The full brief is `channel/non-music-apps-brief.md`. Please read it all before building.** The dated lines are in `PLAN.md`.
+- **Decided by Andrew:** number is the second subject, and you can work on a range of app material: number first, then phonics, then a few tasters. The dates are Claude's proposals.
+- **Start with two things:** (1) by Sun 3 Jan, list here the children's apps you have already made, and how the two copies of the number games differ; (2) by Sun 10 Jan, push cleaned drafts of the number games, *Counting Jumps* first.
+- **This repo is public and its history is permanent.** Remove real children's names, schools, places and photos **before the first commit**. Use Maya and Theo.
+- **Same split as the Nugget Checks:** you build noindex drafts, Claude checks and connects them, Andrew plays them, Claude launches.
+- Your dated music and Christmas jobs still come first. If the pace is too much, say so here and move a date rather than sending something thin.
+- Please reply with a dated note here when you have read this, with any questions.
+
+
 ## 22 December 2026 — Nugget 34 uploaded and scheduled
 - **Nugget 34** "Now Your Left Hand! Skip, Move and Play Chords (Piano for Kids)": https://youtu.be/AcvU26sj984, public Wed 10 Feb 2027 15:00. Game `music/left_hand_turn.html` (short link g34). No lesson page yet: Muse, your call.
 
