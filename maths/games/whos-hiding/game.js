@@ -98,6 +98,8 @@
     var colour = HULLS[(ctx.stage - 1) % HULLS.length], tusks = s.hidden > 0 && Math.random() < .3;
     var f = null, grid = null, hosts = [], bobs = [], ghosts = [], quilts = [], timers = [];
     var ready = false, lifted = false, locked = false, picture = !later, mended = null, last = 0, sizer = null;
+    var noneOk = q.hidden === 0 || window.WHOS_HIDING_QUESTIONS.all(ctx.stop, ctx.stage).some(function (x) { return x.hidden === 0; });
+    function call() { queue.classList.toggle('is-calling', ready && !noneOk && !lifted && !ghosts.length); }
     var from = s.seen;                              // ghost number i sits at place from + i
     var total = tens ? 10 : s.boats * 10;
     if (ctx.scene) ctx.scene.still(true);
@@ -231,7 +233,7 @@
     function hide() { bobs.forEach(function (b, p) { if (p >= s.seen) b.classList.add('is-under'); }); }
     function flop() {
       if (ready || gone) return;
-      ready = true; hide(); cover(true);
+      ready = true; hide(); cover(true); call();
       for (var i = 0; i < 3; i++) later_(500 + i * 170, function () { H.noise('bob'); });
       ctx.changed();
     }
@@ -336,7 +338,7 @@
       });
     }
     function changed() {
-      ctx.changed();
+      call(); ctx.changed();
       if (!lifted) return;
       marks();
       if (mended && ghosts.length === s.hidden) { var done = mended; mended = null; locked = true; pose('happy'); done(); }
@@ -396,7 +398,7 @@
       if (window.ResizeObserver) { sizer = new ResizeObserver(placeFull); sizer.observe(sea); }
     }
     build(picture);
-    if (!picture) { ready = true; cover(false); fidget(); }
+    if (!picture) { ready = true; cover(false); fidget(); call(); }
     else if (tens) {
       // Three Bobs in a boat; then each one grows into a whole boat.
       var first = make('div', 'wh-first');
@@ -421,7 +423,7 @@
     }
 
     return {
-      answer: function () { return ready ? ghosts.length * s.unit : null; },
+      answer: function () { return ready && (ghosts.length || noneOk) ? ghosts.length * s.unit : null; },   // the bell stays quiet until a ghost is on, unless none can be right
       right: function () {
         locked = true; pose('happy'); clearMarks();
         H.still(root, false); if (ctx.scene) ctx.scene.still(false);
@@ -470,7 +472,7 @@
           return [queue];
         }
         if (!ready) return [];
-        return ghosts.length ? [bell] : [queue, bell];
+        return ghosts.length ? [bell] : [queue];
       },
       key: function (e) {
         if (e.key === '+' || e.key === '=') add();

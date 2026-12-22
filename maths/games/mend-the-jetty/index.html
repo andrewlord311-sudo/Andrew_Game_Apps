@@ -10,10 +10,10 @@
 <style>
   .mj { position: relative; flex: 1; width: 100%; min-height: 0; }
   .mj svg { display: block; }
-  .mj-chip { min-width: 30px; height: 30px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: var(--cream); border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; font: 400 16px/1 var(--head); color: var(--ink); }
-  .mj-chip svg { width: 20px; height: 20px; }
+  .mj-chip { --c: clamp(30px, min(5.8vh, 7vw), 48px); min-width: var(--c); height: var(--c); padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: var(--cream); border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; font: 400 calc(var(--c) * .54)/1 var(--head); color: var(--ink); }
+  .mj-chip svg { width: calc(var(--c) * .67); height: calc(var(--c) * .67); }
   .mj-recipe { display: flex; gap: 6px; padding: 8px 14px; background: var(--cream); border: 4px solid var(--ink); border-radius: 999px; }
-  .mj-recipe svg { width: clamp(18px, min(6vw, 4vh), 40px); height: auto; aspect-ratio: 1; }
+  .mj-recipe svg { width: clamp(18px, min(6.4vw, 6.5vh), 56px); height: auto; aspect-ratio: 1; }
 
   /* Pictures (cover, story, between stages, finish): a little jetty over the sea. */
   .mj-tale { position: absolute; inset: 0; container-type: size; }

@@ -98,7 +98,7 @@
       var b = add(make('button', 'hl-plank hl-loose'));
       b.setAttribute('aria-label', s.label || 'loose plank ' + s.v);
       var last = -1e9;   // a double tap fits one plank, not two
-      b.addEventListener('click', function (e) { if (e.timeStamp - last > 350) { last = e.timeStamp; tapLoose(i); } });
+      b.addEventListener('click', function (e) { if (!e.isTrusted || e.timeStamp - last > 350) { last = e.timeStamp; tapLoose(i); } });
       b.addEventListener('pointerdown', function (e) { grab(e, i, b); });
       loose.push(b);
     });

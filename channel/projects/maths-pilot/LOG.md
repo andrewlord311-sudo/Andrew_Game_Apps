@@ -35,3 +35,4 @@ Add to the end; never rewrite.
 - **22 Dec 2026, 19:48** Second passes in for Fair Shares, Two Ropes and Fill and Sail; all three look right. Old builders retired. Fresh ones on Cut the Cake and the rest of All Aboard; a fresh checker on Who's Hiding and Mend the Jetty.
 - **22 Dec 2026, 20:18** Checker failed Who's Hiding on one stage that copying could win, and Mend the Jetty on a last-digit habit and covered signs on small phones. Manager fixed all three, plus double taps; sums rechecked.
 - **22 Dec 2026, 20:23** Cut the Cake built. Always saying 'same' or always answering 2 used to pay in two stages: manager changed the mixes and both checks. Catch of the Day started.
+- **22 Dec 2026, 20:28** Who's Hiding and Mend the Jetty passed both reviewers (three games now). Manager also did the child's-eye suggestions. Stops 3, 4, 7, 9, 10, 12, 16, 23, 25 opened.

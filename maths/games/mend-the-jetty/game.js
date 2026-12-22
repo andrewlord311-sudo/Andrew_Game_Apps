@@ -46,6 +46,7 @@
   // The little signs under planks that show the rule.
   var DOTS = [['#2b7fd0', '<circle cx="10" cy="10" r="8"/>'], ['#f08a24', '<rect x="2.5" y="2.5" width="15" height="15" rx="2"/>'], ['#8a63d2', '<path d="M10 1.5 L19 17.5 H1 Z"/>']];
   function dot(letter) { var d = DOTS[letter.charCodeAt(0) - 65]; return svg('<g fill="' + d[0] + '" stroke="' + INK + '" stroke-width="2">' + d[1] + '</g>', '0 0 20 20'); }
+  var shown = {};
   function chip(inner) { return '<span class="mj-chip">' + inner + '</span>'; }
   function arrow(cw) { return svg('<g' + (cw ? '' : ' transform="matrix(-1 0 0 1 20 0)"') + '><path d="M4 11 A6.5 6.5 0 1 1 11 17" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/><path d="M.5 8 L4 13.5 L8.5 9 Z" fill="' + INK + '"/></g>', '0 0 20 20'); }
 
@@ -261,10 +262,16 @@
       },
       ghost: function () {
         if ((!mending || own) && current() !== null) return [bell];
-        var some = l.looseEls()[turn % o.loose.length];
+        // Show the move once a stage with a plank that fits; after that point at the gap, never at a wrong plank.
+        var some = l.looseEls()[turn % o.loose.length], key = ctx.stop + ':' + ctx.stage, fits = [].concat(answer);
         if (isFog) return [some, l.water];
         var at = l.values().indexOf(null);
-        return [some, l.holes()[at < 0 ? 0 : at]];
+        var hole = l.holes()[at < 0 ? 0 : at];
+        if (own) return [some, hole];
+        if (shown[key]) return [hole];
+        shown[key] = true;
+        var good = o.loose.findIndex(function (s) { return s.v === fits[at < 0 ? 0 : at]; });
+        return good < 0 ? [hole] : [l.looseEls()[good], hole];
       },
       key: function (e) {
         if (e.key !== 'Backspace' || isFog) return;
