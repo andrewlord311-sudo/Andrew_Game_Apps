@@ -44,35 +44,42 @@
 
   // Length or money, drawn true: a on the ruler or in coins, then b.
   function ruler(q) {
-    var W = 440, x = function (cm) { return 20 + cm * 4; }, out = '';
-    var take = q.kind === 'take';
+    var take = q.kind === 'take', total = take ? q.a : q.a + q.b, end = Math.ceil(total / 10) * 10, out = '';
+    var x = function (cm) { return 24 + cm * 392 / end; };          // only as long as is needed, so it is big
     function strip(from, to, fill, dashed) {
-      out += '<rect x="' + x(from) + '" y="6" width="' + (x(to) - x(from)) + '" height="30" rx="4" fill="' + fill + '" stroke="#2b2250" stroke-width="3"' + (dashed ? ' stroke-dasharray="7 5" fill-opacity=".35"' : '') + '/>';
+      out += '<rect x="' + x(from) + '" y="44" width="' + (x(to) - x(from)) + '" height="56" rx="4" fill="' + fill + '" stroke="#2b2250" stroke-width="3"' + (dashed ? ' stroke-dasharray="7 5" fill-opacity=".35"' : '') + '/>';
     }
-    function label(at, text) { out += '<text x="' + at + '" y="28" text-anchor="middle" font-size="20" fill="#2b2250" stroke="#fff" stroke-width="5" paint-order="stroke" font-family="Fredoka One,sans-serif">' + text + '</text>'; }
-    if (take) { strip(0, q.a - q.b, '#ffd02e'); strip(q.a - q.b, q.a, '#e8568a', true); label(x(q.a - q.b / 2), '&minus;' + q.b); label(x((q.a - q.b) / 2), '?'); }
-    else { strip(0, q.a, '#ffd02e'); strip(q.a, q.a + q.b, '#7ee0d2'); label(x(q.a / 2), q.a); label(x(q.a + q.b / 2), q.b); }
-    out += '<rect x="12" y="40" width="416" height="30" rx="5" fill="#f6cd92" stroke="#2b2250" stroke-width="3"/>';
-    for (var i = 0; i <= 100; i += 2) out += '<path d="M' + x(i) + ',41v' + (i % 10 ? 7 : 12) + '" stroke="#2b2250" stroke-width="' + (i % 10 ? 1 : 2) + '"/>';
-    for (i = 0; i <= 100; i += 10) out += '<text x="' + x(i) + '" y="66" text-anchor="middle" font-size="12" fill="#2b2250" font-family="Fredoka One,sans-serif">' + i + '</text>';
-    return '<svg class="fs-ruler" viewBox="0 0 ' + W + ' 74" role="img" aria-label="ruler">' + out + '</svg>';
+    // Lengths are named above their strips, kept apart when a strip is short.
+    function labels(at1, one, at2, two) {
+      var l = Math.max(40, Math.min(x(at1), 310)), r = Math.min(400, Math.max(x(at2), l + 90));
+      [[l, x(at1), one], [r, x(at2), two]].forEach(function (p) {
+        out += '<path d="M' + p[0] + ',34L' + p[1] + ',50" stroke="#2b2250" stroke-width="2.5"/><text x="' + p[0] + '" y="30" text-anchor="middle" font-size="32" fill="#2b2250" font-family="Fredoka One,sans-serif">' + p[2] + '</text>';
+      });
+    }
+    if (take) { strip(0, q.a - q.b, '#ffd02e'); strip(q.a - q.b, q.a, '#e8568a', true); labels((q.a - q.b) / 2, '?', q.a - q.b / 2, '&minus;' + q.b); }
+    else { strip(0, q.a, '#ffd02e'); strip(q.a, total, '#7ee0d2'); labels(q.a / 2, q.a, q.a + q.b / 2, q.b); }
+    out += '<rect x="12" y="104" width="416" height="52" rx="6" fill="#f6cd92" stroke="#2b2250" stroke-width="3"/>';
+    var fine = end > 50 ? 2 : 1, every = end > 50 ? 10 : 5;
+    for (var i = 0; i <= end; i += fine) out += '<path d="M' + x(i) + ',105v' + (i % every ? 10 : 20) + '" stroke="#2b2250" stroke-width="' + (i % every ? 1.5 : 3) + '"/>';
+    for (i = 0; i <= end; i += 10) out += '<text x="' + x(i) + '" y="148" text-anchor="middle" font-size="20" fill="#2b2250" font-family="Fredoka One,sans-serif">' + i + '</text>';
+    return '<svg class="fs-ruler" viewBox="0 0 440 160" role="img" aria-label="ruler">' + out + '</svg>';
   }
   function purse(n, gone) {
-    var out = '';
-    for (var i = 0; i < (n / 10 | 0); i++) out += H.props.coin({ value: '10p', fit: true });
-    for (i = 0; i < n % 10; i++) out += H.props.coin({ value: '1p', fit: true });
-    return '<span class="fs-purse' + (gone ? ' fs-gone' : '') + '">' + out + '</span>';
+    var tens = '', ones = '';
+    for (var i = 0; i < (n / 10 | 0); i++) tens += H.props.coin({ value: '10p', fit: true });
+    for (i = 0; i < n % 10; i++) ones += H.props.coin({ value: '1p', fit: true });
+    return '<span class="fs-purse' + (gone ? ' fs-gone' : '') + '">' + (tens ? '<span>' + tens + '</span>' : '') + (ones ? '<span>' + ones + '</span>' : '') + '</span>';
   }
   function sumHtml(q, shown) {
     var u = q.unit || '', ans = (shown == null ? '?' : shown) + u, text;
-    if (q.kind === 'missing') text = q.result + ' = ? &minus; ' + q.b;
+    if (q.kind === 'missing') text = q.result + ' = ' + (shown == null ? '?' : shown) + ' &minus; ' + q.b;
     else if (q.kind === 'three') text = q.a + ' + ' + q.b + ' + ' + q.c + ' = ' + ans;
     else text = q.a + u + (q.kind === 'add' ? ' + ' : ' &minus; ') + q.b + u + ' = ' + ans;
-    if (q.kind === 'missing' && shown != null) text = q.result + ' = ' + shown + ' &minus; ' + q.b;
-    var pic = '';
-    if (q.unit === 'cm') pic = ruler(q);
-    if (q.unit === 'p') pic = '<span class="fs-coins">' + purse(q.a) + (q.kind === 'add' ? '+' : '&minus;') + purse(q.b, q.kind === 'take') + '</span>';
-    return pic + '<span>' + text + '</span>';
+    return '<span>' + text + '</span>';
+  }
+  function moneyOrLength(q) {
+    if (q.unit === 'cm') return ruler(q);
+    return '<span class="fs-coins">' + purse(q.a) + '<b>' + (q.kind === 'add' ? '+' : '&minus;') + '</b>' + purse(q.b, q.kind === 'take') + '</span>';
   }
 
   var turn = 0;
@@ -82,7 +89,7 @@
     var colour = HULLS[(ctx.stage - 1) % HULLS.length];
     var root = make('div', 'fs'), sea = make('div', 'fs-sea'), dock = make('div', 'fs-dock'), water = make('div', 'fs-water'), hold = make('div', 'fs-hold');
     var sum = button('fs-sum', 'The sum: hear the question'), slot = make('div', 'fs-slot'), captain = make('div', 'fs-dollop');
-    var f = null, tens, ones, boats, groups, bags, wheels = [0, 0, 0], touched = false, glow = null;
+    var card = null, f = null, tens, ones, boats, groups, bags, wheels = [0, 0, 0], touched = false, glow = null;
     var phase = 'move', busy = false, locked = false, demo = false, numbers = false, speed = 1, mended = null, skiing = null;
     if (ctx.scene) ctx.scene.still(true);
 
@@ -122,22 +129,38 @@
     function label() {
       root.querySelectorAll('.fs-label').forEach(function (n) { n.remove(); });
       if (!numbers) return;
-      [].forEach.call(dock.children, function (b, i) { b.append(make('span', 'fs-label', String((i + 1) * 10))); });
+      [].forEach.call(dock.querySelectorAll('.fs-moored'), function (b, i) { b.append(make('span', 'fs-label', String((i + 1) * 10))); });
       for (var i = 0; i < ones; i++) f.seats[i].append(make('span', 'fs-label', String(tens * 10 + i + 1)));
     }
 
-    /* ---- the full boats ---- */
+    /* ---- the full boats, moored in the bay: ten spots ---- */
+    var NEXT = HULLS[(ctx.stage) % HULLS.length];
+    function spot(i) {
+      var m = ctx.place.moorings.at(Math.max(0, Math.min(9, i)));
+      var w = m.w * innerWidth / 100, h = m.h * innerHeight / 100, tall = Math.max(44, h);
+      return { left: m.x * innerWidth / 100, top: m.y * innerHeight / 100 - (tall - h) / 2, width: w, height: tall };
+    }
+    function oneRow() { return Math.abs(spot(0).top - spot(9).top) < 2; }
+    // Those on the way wait at the far end of the moorings, bobbing, in another colour.
+    function comingSpot(k) { return (oneRow() || s.tens + s.boats > 5 ? 9 : 4) - k; }
+    function put(e, r) { e.style.left = r.left + 'px'; e.style.top = r.top + 'px'; e.style.width = r.width + 'px'; e.style.height = r.height + 'px'; return e; }
     function paintDock() {
       dock.innerHTML = '';
-      for (var i = 0; i < tens; i++) dock.append(dockBoat());
+      for (var i = 0; i < tens; i++) dock.append(dockBoat(i));
+      if (!s.take) for (var k = 0; k < boats; k++) dock.append(comingBoat(k));
+      bagBoats();
     }
-    function dockBoat() {
-      var b = button('fs-boat', s.take ? 'Full boat of ten: send away or open' : 'Full boat of ten');
-      var art = mini(10, colour); b.append(art);
-      if (s.take && story && boats) b.dataset.full = '1';
+    function dockBoat(i) {
+      var b = button('fs-boat fs-moored', s.take ? 'Full boat of ten: send away or open' : 'Full boat of ten', H.props.tenboat({ colour: colour }));
       b.addEventListener('click', function () { dockTap(b); });
       if (!s.take) b.tabIndex = -1;
-      return b;
+      return put(b, spot(i));
+    }
+    function comingBoat(k) {
+      var b = button('fs-boat fs-coming', 'A full boat of ten on the way: bring it in', '<span class="fs-float">' + H.props.tenboat({ colour: NEXT }) + '</span>');
+      if (q.kind === 'missing' && story) b.append(make('span', 'fs-bag', BAG));
+      b.addEventListener('click', boardBoat);
+      return put(b, spot(comingSpot(k)));
     }
     // In a picture story, as many moored boats as are going carry a suitcase.
     function bagBoats() {
@@ -149,47 +172,32 @@
       });
     }
 
-    /* ---- the crew: boats and a pontoon, waiting to board (or to be filled by those getting off) ---- */
-    var waiting, pontoons = [];
+    /* ---- the pontoon: singles waiting to board (or places for those getting off) ---- */
+    var pontoons = [];
     function paintCrew() {
       var old = slot.querySelector('.fs-crew'); if (old) old.remove();
-      var crew = make('div', 'fs-crew'); waiting = make('div', 'fs-waiting'); pontoons = [];
-      var row = make('div', 'fs-pontoons');
-      for (var i = 0; i < s.boats; i++) {
-        var here = s.take ? i >= boats : i < boats;    // taking away: a boat arrives in its empty place
-        var b = here ? button('fs-boat', 'A full boat of ten: send it over') : make('span', 'fs-empty');
-        if (here) {
-          b.append(mini(10, colour, s.take ? 'happy' : 'up'));
-          if (s.take) b.disabled = true;
-          else {
-            b.addEventListener('click', boardBoat);
-            if (q.kind === 'missing' && story) b.append(make('span', 'fs-bag', BAG));
-          }
-        }
-        waiting.append(b);
-      }
+      var crew = make('div', 'fs-crew'); pontoons = [];
       s.groups.forEach(function (n, g) {
         var p = button('fs-pontoon', s.take ? 'The pontoon: one gets off' : 'The pontoon: one Bob boards');
         var deck = make('span', 'fs-deck', H.props.pontoon({ pads: 9 }));
         var total = s.take ? n : groups[g], full = s.take ? n - groups[g] : groups[g];
         for (var k = 0; k < total; k++) {
-          var at = padAt(k), one = make('span', 'fs-on', k < full ? H.bob({ look: 'up', suitcase: (s.take && story) || q.kind === 'missing' }) : H.ghostBob());
+          var at = padAt(k), one = make('span', 'fs-on' + (k < full ? ' is-here' : ''), k < full ? H.bob({ look: 'up', suitcase: (s.take && story) || q.kind === 'missing' }) : H.ghostBob());
           one.style.left = (at.x - 42) / 5.8 + '%'; one.style.top = (at.y - 74) / 2.6 + '%';
           deck.append(one);
         }
         p.append(deck);
         p.addEventListener('click', function () { if (!dragged) pontoonTap(g); });
         p.addEventListener('pointerdown', function (e) { if (!s.take && groups[g]) dragStart(e, g); });
-        row.append(p); pontoons.push(p);
+        crew.append(p); pontoons.push(p);
       });
-      crew.append(waiting, row); slot.append(crew);
+      slot.append(crew);
       crew.hidden = phase === 'wheels';
-      bagBoats();
     }
     function padAt(k) { return k < 9 ? H.props.pontoon.at(k) : { x: 140 + (k - 9) * 100, y: 110 }; }
 
     /* ---- moving ---- */
-    function can() { return !locked && !busy && !demo && phase === 'move'; }
+    function can() { return !card && !locked && !busy && !demo && phase === 'move'; }
     function seatTap(i) { if (!can() || dragged) return; if (s.take) { if (i < ones) off(); } else if (i >= ones) board(firstGroup()); }
     function pontoonTap(g) { if (!can()) return; if (s.take) off(); else board(g); }
     function dockTap(b) {
@@ -234,11 +242,7 @@
       var svg = make('span', 'fs-link', '<svg viewBox="0 0 680 440" width="100%" height="100%"><g fill="none" stroke="#2b2250" stroke-width="9" stroke-linecap="round">' + arms + '</g></svg>');
       box.append(svg);
     }
-    function nextMooring() {
-      var ghost = make('span', 'fs-boat'); dock.append(ghost);
-      var r = ghost.getBoundingClientRect(); ghost.remove();
-      return r;
-    }
+    function nextMooring() { return spot(tens); }
     // A copy of a boat glides to a place on the screen.
     function fly(from, to, then) {
       var r = from.getBoundingClientRect(), c = from.cloneNode(true);
@@ -254,7 +258,7 @@
     function boardBoat() {
       if (!can() && !demo) return;
       if (busy || (locked && !demo) || !boats) return;
-      var b = waiting.querySelector('button'); if (!b) return;
+      var b = dock.querySelector('.fs-coming'); if (!b) return;
       busy = true; H.noise('dollop');
       fly(b, nextMooring(), function () { busy = false; boats--; tens++; paintDock(); label(); paintCrew(); settle(); });
       ctx.changed();
@@ -268,16 +272,16 @@
       settle();
     }
     function leave(b) {
-      var place = waiting.querySelector('.fs-empty');
+      var r = b.getBoundingClientRect();
       busy = true; H.noise('dollop');
-      fly(b, place.getBoundingClientRect(), function () { busy = false; tens--; boats--; paintDock(); bagBoats(); label(); paintCrew(); settle(); });
+      fly(b, { left: innerWidth + 20, top: r.top, width: r.width, height: r.height }, function () { busy = false; tens--; boats--; paintDock(); label(); paintCrew(); settle(); });
       ctx.changed();
     }
     // Not enough singles: a full boat opens and ten step out into the empty boat.
     function openBoat(b) {
       busy = true; H.noise('tick');
       fly(b, water.querySelector('.hf-boat').getBoundingClientRect(), function () {
-        tens--; ones = 10; bags = story ? groups[0] : 0; paintDock(); paintBoat(); bagBoats(); H.noise('splash');
+        tens--; ones = 10; bags = story ? groups[0] : 0; paintDock(); paintBoat(); H.noise('splash');
         f.seats.forEach(function (seat, i) {
           move(seat.querySelector('.hf-bob'), [{ transform: 'scale(.1)' }, { transform: 'scale(1.2)', offset: .7 }, { transform: 'none' }], { duration: 300 * speed, delay: i * 60 * speed, fill: 'backwards' });
         });
@@ -289,15 +293,15 @@
     // The next right move, for the ghost hand, the demonstration and the tests.
     function nextMove() {
       if (s.take) {
-        if (groups[0] && ones) return { el: pontoons[0], act: off, ms: 330 };
+        if (groups[0] && ones) return { el: f.seats[ones - 1], act: off, ms: 330 };
         if (groups[0]) { var last = dock.lastElementChild; return { el: last, act: function () { openBoat(last); }, ms: 1650 }; }
         if (boats) { var b = dock.lastElementChild; return { el: b, act: function () { leave(b); }, ms: 750 }; }
         return null;
       }
-      if (boats) return { el: waiting.querySelector('button'), act: boardBoat, ms: 750 };
+      if (boats) return { el: dock.querySelector('.fs-coming'), act: boardBoat, ms: 750 };
       var g = firstGroup();
       if (g < 0) return null;
-      return { el: pontoons[g], act: function () { board(g); }, ms: ones === 9 ? 2000 : 380 };
+      return { el: pontoons[g].querySelector('.fs-on.is-here'), act: function () { board(g); }, ms: ones === 9 ? 2000 : 380 };
     }
     // All moved: the pontoon gives way to the sign.
     function settle() {
@@ -383,15 +387,94 @@
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onUp);
 
+    /* ---- money and length: the picture, big, first; a tap on the sum brings it back ---- */
+    function openCard() {
+      if (card) return;
+      card = button('fs-card', 'Ready: start', moneyOrLength(q) + '<span class="fs-cardsum">' + sumHtml(q) + '</span><span class="fs-go"></span>');
+      card.addEventListener('click', function () { closeCard(); ctx.changed(); });
+      root.append(card); sum.style.visibility = 'hidden'; size();
+    }
+    function closeCard() { if (card) card.remove(); card = null; sum.style.visibility = ''; }
+
+    /* ---- where things go: tens at the moorings, the boat as big as it will go ---- */
+    function box(e, x, y, w, h) { e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.width = w + 'px'; e.style.height = h + 'px'; }
+    function size() {
+      if (gone) return;
+      var W = innerWidth, Ht = innerHeight, host = ctx.place.host, R = 680 / 440;
+      var hx = host.x * W / 100, hy = host.y * Ht / 100, dh = host.h * Ht / 100, dw = dh * 1.1;
+      var most = Math.max(s.tens + (s.take ? 0 : s.boats), Q.answer(q) / 10 | 0);
+      var moor = spot(most > 5 && !oneRow() ? 9 : 0), top = most ? moor.top + moor.height + 4 : moor.top;
+      var two = W >= 700 || W > Ht, tiny = !two && Ht < 650, three = s.groups.length > 1;
+      captain.hidden = tiny;
+      box(captain, hx, hy, dw, dh);
+      sum.style.width = sum.style.height = '';
+      sum.style.left = '0px';
+      var sumH = sum.hidden ? 0 : sum.offsetHeight, sumW = sum.hidden ? 0 : sum.offsetWidth;
+      var sw, sh, x, y, cw, bw, bh;
+      if (two) {
+        var low = Ht <= 500, bell = low ? 86 : 112;
+        // A long sum spans the bay above both; a short one sits over the pontoon or sign.
+        var wide = sumW > Math.max(246, Math.min(470, W * .38)), head = wide ? sumH + 4 : 0, own = wide ? 0 : sumH + 4;
+        var from_ = top + head;
+        sw = Math.max(246, Math.min(470, W * .38, (Ht - from_ - own - 4) / .627));
+        cw = Math.max(sw, wide ? 0 : sumW, three ? Math.min(640, W - bell - 390) : 0);
+        sh = sw * .627;
+        y = Math.max(0, Math.min(from_ + (low ? 0 : 12), Ht - 4 - own - sh));
+        var right = y + own + sh > Ht - bell ? W - bell : W - 8;
+        x = right - cw;
+        box(sum, wide ? (W - sumW) / 2 : x + (cw - sumW) / 2, wide ? top : y, sumW, sumH);
+        box(slot, x, y + own, cw, sh);
+        box(panel, x + (cw - sw) / 2, y + own, sw, sh);
+        top = from_;
+        // The boat: above Dollop, or beside him, whichever makes it bigger.
+        var room = x - 8, above = Math.min(room - 8, (hy - top) * R), beside = Math.min(room - hx - dw, (Ht - 4 - top) * R);
+        var high = above >= beside;
+        bw = Math.max(above, beside); bh = bw / R;
+        var from = high ? 8 : hx + dw, floor = high ? hy : Ht - 4;
+        box(water, from + (room - from - bw) / 2, top + Math.max(0, (floor - top - bh) / 2), bw, bh);
+      } else {
+        sw = tiny ? 243 : Math.max(246, Math.min(W - 8, Ht * .34, 430));
+        sh = sw * .627;
+        var bottom = tiny ? Ht - 2 : hy - 2;
+        x = tiny ? 1 : (W - sw) / 2; y = bottom - sh;
+        cw = three && !tiny ? W - 4 : sw;
+        box(panel, x, y, sw, sh);
+        box(slot, three ? 2 : x, y, three ? W - 4 : cw, three && tiny ? sh - 80 : sh);   // the bell keeps its corner
+        box(sum, (W - sumW) / 2, y - sumH - 2, sumW, sumH);
+        var space = y - sumH - 4 - top;
+        bw = Math.min(W - 4, (space / .92) * R); bh = bw / R;
+        // A tenth of the boat's box is sky, which may lie over the moorings.
+        box(water, (W - bw) / 2, y - sumH - 4 - bh - Math.max(0, space - bh * .92) / 2, bw, bh);
+      }
+      if (card) {
+        var ct = Math.max(72, Ht * .1), cb = Ht - (Ht <= 500 ? 8 : 112), cwide = Math.min(W - 16, 760), cl = (W - cwide) / 2;
+        if (Ht <= 500) { cwide = W - 104; cl = 8; }
+        box(card, cl, ct, cwide, cb - ct);
+        var side = Math.min((cwide - 70) / 10.8, (cb - ct - 170) / 4.6), stack = Math.min((cwide - 40) / 5.4, (cb - ct - 210) / 9);
+        card.style.setProperty('--ruler', Math.max(120, cb - ct - 170) * 440 / 160 + 'px');
+        card.style.setProperty('--coin', Math.min(68, Math.max(side, stack)) + 'px');
+        card.classList.toggle('is-stack', stack > side);
+        // Only as tall as what is in it.
+        card.style.height = 'auto';
+        card.style.top = ct + Math.max(0, (cb - ct - card.offsetHeight) / 2) + 'px';
+      }
+      [].forEach.call(dock.querySelectorAll('.fs-moored'), function (b, i) { put(b, spot(i)); });
+      [].forEach.call(dock.querySelectorAll('.fs-coming'), function (b, k) { put(b, spot(comingSpot(k))); });
+    }
+
     /* ---- the picture ---- */
-    sea.append(dock, water, hold); slot.append(panel);
+    sea.append(water, hold);
     sum.innerHTML = story ? '' : sumHtml(q);
     sum.hidden = !!story;
-    sum.addEventListener('click', function () { say(); ctx.changed(); });
-    root.append(sea, sum, slot, captain); el.append(root);
+    sum.addEventListener('click', function () { say(); if (q.unit && phase === 'move') openCard(); ctx.changed(); });
+    root.append(sea, dock, sum, slot, panel, captain); el.append(root);
     pose('idle'); H.still(root, true);
+    size();
     reset(); paintSign();
     if (done()) toWheels();
+    if (q.unit) openCard();
+    window.addEventListener('resize', size);
+    document.addEventListener('harbour:place', size);
 
     function say() {
       var ids = [];
@@ -409,7 +492,7 @@
       n += s.take ? -left : left;
       if (s.take && !s.tens) { tens = 0; ones = n; } else { tens = n / 10 | 0; ones = n % 10; }
       boats = 0; groups = groups.map(function () { return 0; }); bags = 0;
-      paintBoat(); paintDock(); paintCrew(); toWheels(); ctx.changed();
+      closeCard(); paintBoat(); paintDock(); paintCrew(); toWheels(); ctx.changed();
     }
 
     /* ---- showing it done: from the start, one move at a time, then count ---- */
@@ -428,7 +511,7 @@
     }
     function count() {
       numbers = true; label();
-      var marks = [].slice.call(root.querySelectorAll('.fs-sea .fs-label')), values = marks.map(function (m) { return +m.textContent; });
+      var marks = [].slice.call(root.querySelectorAll('.fs-label')), values = marks.map(function (m) { return +m.textContent; });
       var step = Math.min(500, 3600 / Math.max(1, marks.length));
       marks.forEach(function (m, i) {
         m.style.visibility = 'hidden';
@@ -442,7 +525,7 @@
       var t = wheels[1], o = wheels[2];
       water.querySelector('.hf-fleet').style.visibility = 'hidden';
       dock.innerHTML = '';
-      for (var i = 0; i < t; i++) dock.append(dockBoat());
+      for (var i = 0; i < t; i++) dock.append(dockBoat(i));
       var deck = make('span', 'fs-deck', H.props.pontoon({ pads: 9 })), bobs = [];
       deck.style.width = 'min(96%, 460px)'; deck.style.bottom = '8%';
       for (i = 0; i < o; i++) {
@@ -482,7 +565,7 @@
           return new Promise(function (ok) { fly(made, nextMooring(), function () { holder.remove(); ok(); }); });
         });
       }).then(function () {
-        dock.append(dockBoat());
+        dock.append(dockBoat(t));
         glow = 1; setWheels(wheels[0], t + 1, o); H.tick();
         move(art, [{ scale: 1 }, { scale: 1.12 }, { scale: 1 }], { duration: 500 });
         return wait(900);
@@ -501,7 +584,7 @@
       c.append(sk);
       for (var i = 0; i < n; i++) c.append(mini(10, HULLS[i % HULLS.length], 'happy'));
       document.body.append(c); skiing = c;
-      sea.style.visibility = sum.style.visibility = captain.style.visibility = 'hidden';
+      [sea, dock, sum, captain].forEach(function (e) { e.style.visibility = 'hidden'; });
       H.noise('splash'); H.noise('cheer');
       var w = c.getBoundingClientRect().width;
       var a = move(c, [{ transform: 'translateX(' + -w + 'px)' }, { transform: 'translateX(' + innerWidth + 'px)' }], { duration: 3600, easing: 'linear', fill: 'forwards' });
@@ -510,20 +593,20 @@
     }
 
     return {
-      answer: function () { return phase === 'wheels' && (touched || Q.answer(q) === 0) ? value() : null; },
+      answer: function () { return !card && phase === 'wheels' && (touched || Q.answer(q) === 0) ? value() : null; },
       right: function () {
         locked = true; pose('happy'); H.still(root, false); if (ctx.scene) ctx.scene.still(false);
-        sum.innerHTML = sumHtml(q, Q.answer(q)); sum.hidden = false;
+        sum.innerHTML = sumHtml(q, Q.answer(q)); sum.hidden = false; size();
         var n = Q.answer(q);
         H.say([turn % 2 ? 'yes' : 'brilliant'].concat(H.numberIds(n)));
         return wait(1300).then(function () {
           if (n > 0 && n % 10 === 0) return ski(n / 10);
-          var a = move(sea, [{ translate: '0 0' }, { translate: '130vw 0' }], { duration: 1300, easing: 'ease-in', fill: 'forwards' });
+          var a = null; [water, dock].forEach(function (e) { a = move(e, [{ translate: '0 0' }, { translate: '130vw 0' }], { duration: 1300, easing: 'ease-in', fill: 'forwards' }); });
           return wait(a ? 1300 : 500);
         });
       },
       slip: function () {
-        locked = true; pose('oops');
+        locked = true; closeCard(); pose('oops');
         var crowded = wheels[2] > 9;
         return wait(700).then(function () { return crowded ? exchange() : null; }).then(function () {
           // After the exchange the sign may already say it: the child has seen why.
@@ -541,11 +624,12 @@
       // After two slips: numbers on the boats and Bobs.
       help: function () { numbers = true; label(); },
       reveal: function () {
-        locked = true; pose('point'); H.say('lets-look');
-        return run(.6).then(count).then(function () { handOver(); setNumber(Q.answer(q)); sum.hidden = false; sum.innerHTML = sumHtml(q, Q.answer(q)); return wait(900); });
+        locked = true; closeCard(); pose('point'); H.say('lets-look');
+        return run(.6).then(count).then(function () { handOver(); setNumber(Q.answer(q)); sum.hidden = false; sum.innerHTML = sumHtml(q, Q.answer(q)); size(); return wait(900); });
       },
       ghost: function () {
         var bell = document.querySelector('.hb-bell');
+        if (card) return [card.querySelector('.fs-go')];
         if (phase === 'move') { var m = nextMove(); return m && !busy ? [m.el] : []; }
         var want = Q.answer(q), digits = [want / 100 | 0, (want / 10 | 0) % 10, want % 10];
         if (mended) {
@@ -560,6 +644,8 @@
         window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp);
         window.removeEventListener('pointercancel', onUp);
+        window.removeEventListener('resize', size);
+        document.removeEventListener('harbour:place', size);
         if (f) f.destroy();
       },
       test: {
@@ -628,7 +714,7 @@
     questions: Q,
     game: {
       id: 'fill-and-sail', title: 'Fill and Sail', who: 'dollop', nextUrl: '/maths/harbour/',
-      story: story,
+      story: story, place: 'bay',
       prompt: function (q) {
         if (q.kind === 'add' || q.kind === 'take') {
           if (q.story) return ['how-many'];

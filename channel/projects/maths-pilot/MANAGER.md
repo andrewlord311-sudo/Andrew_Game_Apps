@@ -15,12 +15,12 @@
 ## Where things stand (22 Dec 2026, 19:35)
 | Piece | State | Next |
 |---|---|---|
-| All Aboard stop 1, play.js, frame.js | Passed both reviewers | Build stops 5, 11, 22 (questions in `questions-more.js`), new builder |
+| All Aboard | Stop 1 passed; `builder-aboard` on stops 5, 11, 22 | Look, then checker and child's-eye |
 | Mend the Jetty | Fixes in; `checker-3` rechecking | Child's-eye |
 | Who's Hiding | Fixes in; `checker-3` rechecking | Child's-eye |
 | Fair Shares | All eight faults fixed, looks great | Recheck by a fresh checker, then child's-eye |
 | Two Ropes | Second pass in: bold and easy to count | Fresh checker with REVIEW-two-ropes.md, then child's-eye |
-| Fill and Sail | `builder-sail` on a second pass, moving to the bay (REVIEW-fill-and-sail.md) | Look, then checker and child's-eye |
+| Fill and Sail | Second pass in: lovely in the bay. Seats 34px at 320x568 with over five boats, accepted | Fresh checker, then child's-eye |
 | Cut the Cake | `builder-cake` building | Look, then checker and child's-eye |
 | Catch of the Day | Not started (share.js, market) | |
 | Shell Shop | Not started (frame.js, place shop) | |

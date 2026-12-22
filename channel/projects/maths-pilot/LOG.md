@@ -32,3 +32,4 @@ Add to the end; never rewrite.
 - **22 Dec 2026, 16:33** Fill and Sail built, right but with its tens floating in the sky. Decision: the artist adds a `bay` with a high horizon, for this game and All Aboard's bigger numbers. Fix list in `REVIEW-fill-and-sail.md`.
 - **22 Dec 2026, 19:32** The 5-hour limit cut off builder-ropes, builder-sail and builder-shares; all three resumed after the 19:30 reset. Removed maths/undefined (10 stray test screenshots).
 - **22 Dec 2026, 19:34** Waking three old builders after the pause re-read about 1 million tokens. New rule in SPEC.md: fresh agents with a short note after a pause or past about 120,000 tokens. The three running now finish their piece, then retire.
+- **22 Dec 2026, 19:48** Second passes in for Fair Shares, Two Ropes and Fill and Sail; all three look right. Old builders retired. Fresh ones on Cut the Cake and the rest of All Aboard; a fresh checker on Who's Hiding and Mend the Jetty.
