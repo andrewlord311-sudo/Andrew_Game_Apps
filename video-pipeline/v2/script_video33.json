@@ -1,0 +1,397 @@
+{
+ "title": "Skip and Move",
+ "titleAt": "skip",
+ "nugget": 33,
+ "game": "Skip and Move",
+ "gameFile": "skip_and_move.html",
+ "todayLead": "Today we are going to learn about",
+ "beats": [],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "a1": 4.8,
+  "a2": 4.8,
+  "qwell": 1.2
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today we are going to learn about… skip and move!",
+   "show": "Today we are going to learn about… skip and move!",
+   "speed": 0.85
+  },
+  {
+   "id": "home",
+   "who": "melody",
+   "text": "Start at home… thumb on C, one finger on each key.",
+   "show": "Start at home… thumb on C, one finger on each key.",
+   "speed": 0.8
+  },
+  {
+   "id": "skip",
+   "who": "ivory",
+   "text": "Hello! Let's miss one out. Fingers one, three and five… play C, E and G.",
+   "show": "Hello! Let's miss one out. Fingers one, three and five… play C, E and G.",
+   "speed": 0.8
+  },
+  {
+   "id": "still",
+   "who": "melody",
+   "text": "Your hand stays still… your fingers stretch!",
+   "show": "Your hand stays still… your fingers stretch!",
+   "speed": 0.8
+  },
+  {
+   "id": "move",
+   "who": "barnaby",
+   "text": "Now lift your whole hand… and move up one key.",
+   "show": "Now lift your whole hand… and move up one key.",
+   "speed": 0.8
+  },
+  {
+   "id": "new",
+   "who": "ivory",
+   "text": "Same fingers… new notes! D, F and A.",
+   "show": "Same fingers… new notes! D, F and A.",
+   "speed": 0.8
+  },
+  {
+   "id": "tune",
+   "who": "melody",
+   "text": "Here is a little tune. Watch the hand move!",
+   "show": "Here is a little tune. Watch the hand move!",
+   "speed": 0.8
+  },
+  {
+   "id": "yourturn",
+   "who": "barnaby",
+   "text": "Your turn! Can you name the fingers?",
+   "src": "../video32/yourturn"
+  },
+  {
+   "id": "q1ask",
+   "who": "melody",
+   "text": "Which finger plays E?",
+   "show": "Which finger plays E?",
+   "speed": 0.82
+  },
+  {
+   "id": "a1",
+   "who": "ivory",
+   "text": "The middle one… finger three!",
+   "show": "The middle one… finger three!",
+   "speed": 0.82
+  },
+  {
+   "id": "q2ask",
+   "who": "barnaby",
+   "text": "We move up one key. Which note is under your thumb?",
+   "show": "We move up one key. Which note is under your thumb?",
+   "speed": 0.82
+  },
+  {
+   "id": "a2",
+   "who": "ivory",
+   "text": "It's D!",
+   "show": "It's D!",
+   "speed": 0.82
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "game33",
+   "who": "ivory",
+   "text": "Next time… your left hand! Now come and play Skip and Move.",
+   "show": "Next time… your left hand! Now come and play Skip and Move.",
+   "speed": 0.82
+  },
+  {
+   "id": "like31",
+   "who": "barnaby",
+   "text": "And if you liked this Nugget, please give it a like! It helps the channel grow.",
+   "src": "../video31/like31"
+  },
+  {
+   "id": "sub33",
+   "who": "melody",
+   "text": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today33",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.8
+  },
+  {
+   "id": "v33home",
+   "clips": [
+    "home"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.0
+  },
+  {
+   "id": "v33skip",
+   "clips": [
+    "skip"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.6
+  },
+  {
+   "id": "v33stretch",
+   "clips": [
+    "still"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.6
+  },
+  {
+   "id": "v33move",
+   "clips": [
+    "move"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.4
+  },
+  {
+   "id": "v33new",
+   "clips": [
+    "new"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.6
+  },
+  {
+   "id": "v33tune",
+   "clips": [
+    "tune"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 9.8
+  },
+  {
+   "id": "v33turn",
+   "clips": [
+    "yourturn"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.0
+  },
+  {
+   "id": "v33q1",
+   "clips": [
+    "q1ask",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.8
+  },
+  {
+   "id": "v33q2",
+   "clips": [
+    "q2ask",
+    "a2",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.4
+  },
+  {
+   "id": "outro31",
+   "clips": [
+    "game1",
+    "game33"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.4
+  },
+  {
+   "id": "outro31like",
+   "clips": [
+    "like31"
+   ],
+   "lead": 0.4,
+   "gap": 0.0,
+   "tail": 1.4
+  },
+  {
+   "id": "outro31b",
+   "clips": [
+    "sub33",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "d4",
+    "e4",
+    "f4",
+    "g4"
+   ],
+   "step": 0.55,
+   "clip": "home",
+   "from": "end",
+   "off": 0.3,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0.8,
+   "clip": "skip",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4",
+    "e4",
+    "c4"
+   ],
+   "step": 0.65,
+   "clip": "still",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4",
+    "f4",
+    "a4"
+   ],
+   "step": 0.8,
+   "clip": "new",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4",
+    "e4"
+   ],
+   "step": 0.55,
+   "clip": "tune",
+   "from": "end",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4",
+    "f4",
+    "a4",
+    "f4"
+   ],
+   "step": 0.55,
+   "clip": "tune",
+   "from": "end",
+   "off": 3.2,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4",
+    "e4",
+    "c4"
+   ],
+   "step": 0.55,
+   "clip": "tune",
+   "from": "end",
+   "off": 5.9,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "tick",
+   "clip": "a1",
+   "off": -0.2
+  },
+  {
+   "kind": "pop",
+   "clip": "a2",
+   "off": -0.2
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell",
+   "off": -0.1
+  }
+ ]
+}

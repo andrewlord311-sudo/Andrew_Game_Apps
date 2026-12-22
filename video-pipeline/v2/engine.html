@@ -2441,6 +2441,28 @@ S.v32round=sc31({badges:ALL32,state(t,L,c){const a=CL.round.end+0.4,b=CL.round.e
 S.v32turn=sc31({state(t,L,c){return {keys:[],chip:['YOUR TURN!','#0d9488',L+0.2]}}});
 S.v32q1=q31(9,3,'q1ask','a1','FINGER 3 CROSSES OVER');S.v32q2=q31(7,1,'q2ask','a2','THE THUMB! FINGER 1');
 
+// ======================================================================== VIDEO 33: skip a note (1 3 5 on C E G), then lift and move the hand up one key (D F A). Right hand.
+const DX33=()=>KX15(8)-KX15(7), fo33=k=>k%2?k-7:k-8;
+function hand33(self,r){self.h=[1,3,5].map((f,i)=>bad31(r,f,KX15(7+2*i),440))}
+// off: keys moved right (0..1); lift: pixels up
+function place33(self,t,show,off,lift){self.h.forEach((d,i)=>{pop(d,t,show,0.4);d.style.left=(KX15(7+2*i)+off*DX33()-28)+'px';d.style.top=(440-(lift||0)-28)+'px'})}
+const ease33=p=>p*p*(3-2*p);
+S.today33=Object.assign({},S.today,{build(r){S.today.build.call(this,r);this.chip.textContent='Season 2 · Nugget 33';this.chip.style.left=(640-this.chip.offsetWidth/2)+'px'}});
+S.v33home=sc31({noIv:true,badges:[[1,7],[2,8],[3,9],[4,10],[5,11]],state(t,L,c){const a=CL.home.end+0.3;return {show:[0,1,2,3,4].map(i=>L+0.4+i*0.25),keys:seq32([7,8,9,10,11],a,0.55).map(([k,x])=>[k,x,x+0.5]),fingerOf:k=>k-7,chip:['HOME: THUMB ON C','#7c3aed',L+0.4]}}});
+S.v33skip=sc31({build(r){hand33(this,r);this.sk=[8,10].map(k=>{const d=chip(r,'skip','#64748b',KX15(k),440,'c');d.style.fontSize='22px';d.style.padding='2px 9px';d.style.left=(KX15(k)-d.offsetWidth/2)+'px';d.style.top=(440-d.offsetHeight/2)+'px';d.style.opacity=0;return d})},
+ state(t,L,c){const a=CL.skip.end+0.4;return {ivUp:t>=CL.skip.start&&t<CL.skip.start+2,keys:seq32([7,9,11],a,0.8).map(([k,x])=>[k,x,x+0.75]),fingerOf:fo33,chip:['FINGERS 1 · 3 · 5','#2563eb',L+0.5]}},
+ after(t){const d=CL.skip.end-CL.skip.start;place33(this,t,CL.skip.start+d*0.4,0,0);this.sk.forEach((s,i)=>pop(s,t,CL.skip.start+d*0.65+i*0.2,0.35))}});
+S.v33stretch=sc31({build(r){hand33(this,r)},state(t,L,c){const a=CL.still.end+0.4;return {keys:seq32([7,9,11,9,7],a,0.65).map(([k,x])=>[k,x,x+0.6]),fingerOf:fo33,chip:['STRETCH, DON’T MOVE','#0d9488',L+0.4]}},after(t,L){place33(this,t,L+0.1,0,0)}});
+S.v33move=sc31({build(r){hand33(this,r)},state(t,L,c){return {keys:[],chip:['LIFT AND MOVE ➜','#ea580c',wt('move','lift')-0.1]}},
+ after(t,L){const go=CL.move.start+(CL.move.end-CL.move.start)*0.55,p=ease33(prog(t,go,1.3));place33(this,t,L+0.1,p,110*Math.sin(Math.PI*p))}});
+S.v33new=sc31({build(r){hand33(this,r)},state(t,L,c){const a=CL.new.end+0.4;return {ivUp:t>=CL.new.start&&t<CL.new.start+2,keys:seq32([8,10,12],a,0.8).map(([k,x])=>[k,x,x+0.75]),fingerOf:fo33,chip:['SAME FINGERS: D · F · A','#7c3aed',L+0.4]}},after(t,L){place33(this,t,L+0.1,1,0)}});
+S.v33tune=sc31({build(r){hand33(this,r)},state(t,L,c){const e=CL.tune.end;return {keys:seq32([7,9,11,9],e+0.5,0.55).concat(seq32([8,10,12,10],e+3.2,0.55),seq32([7,9,11,9,7],e+5.9,0.55)).map(([k,x])=>[k,x,x+0.5]),fingerOf:fo33,chip:['A LITTLE TUNE','#2563eb',L+0.4]}},
+ after(t,L){const e=CL.tune.end,p=ease33(prog(t,e+2.7,0.45)),q=ease33(prog(t,e+5.4,0.45));place33(this,t,L+0.1,p-q,70*Math.sin(Math.PI*p)+70*Math.sin(Math.PI*q))}});
+S.v33turn=sc31({state(t,L,c){return {keys:[],chip:['YOUR TURN!','#0d9488',L+0.2]}}});
+S.v33q1=q31(9,3,'q1ask','a1','FINGER 3: THE MIDDLE ONE');
+S.v33q2=sc31({build(r){hand33(this,r)},state(t,L,c){const a=CL.a2.start-0.2;return {ivUp:t>=a,keys:t>=a?[[8,a,a+3.5]]:[],fingerOf:fo33,chip:t>=a?['D IS UNDER YOUR THUMB',F31[0],a]:['?','#475569',CL.q2ask.start]}},
+ after(t,L){const go=CL.q2ask.start+0.5,p=ease33(prog(t,go,1.0));place33(this,t,L+0.1,p,90*Math.sin(Math.PI*p))}});
+
 // ======================================================================== VIDEO 30: ledger lines (treble clef), and the end of Season 1
 const LC30='#ea580c';
 // one stave; each note's head/stem and each note's ledger line(s) are shown separately, so a ledger line can grow before its note arrives

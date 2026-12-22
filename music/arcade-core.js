@@ -235,6 +235,14 @@
                 comingSoon: false
             },
             {
+                title: "Skip and Move",
+                description: "Miss a note out with fingers 1, 3 and 5, then lift your hand and move it up. Ivory the panda helps.",
+                emoji: "🖐️",
+                color: "#7c3aed", // Purple
+                file: "skip_and_move.html",
+                comingSoon: false
+            },
+            {
                 title: "Beat Tapper",
                 description: "Feel the beat! Tap along with the drum, keep the beat going when it stops, and decide: steady or wobbly?",
                 emoji: "🥁",
