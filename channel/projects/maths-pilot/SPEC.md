@@ -49,7 +49,9 @@ Batches 1 to 3 in `channel/non-music-apps-brief.md` cover some of the same games
 - **Pass on extracts, not documents.** A builder gets its own game's section of `DESIGN.md`, not all of it.
 - **Cheapest model that can do it well.** Lists and counts go to Haiku; Opus is kept for design, art and checking.
 - **Scripts before agents.** Anything a script can check (sums, links, sizes) is checked by a script first, so agents only see work that already passes.
-- **Fixes go back to the same agent**, which already knows the page, rather than to a new one that has to read it again.
+- **Fixes go back to the same agent while it is fresh**: under about 120,000 tokens of history and used within the last hour. Otherwise retire it and give a fresh agent a short note: the files, the fault list and `BUILDING.md`. Waking an old agent after a pause re-reads its whole history (about 1 million tokens for three builders on 22 Dec).
+- **Before a limit pause**, each builder writes what is left in its game's `REVIEW-<game>.md`, so a fresh one can pick it up.
+- **Test output and screenshots stay small.** Quality and checks do not change.
 - **Token guide per job:** list 25,000, research or build 80,000, design, art or check 100,000. The manager looks into any job that goes over and tightens the next note.
 - One writer per file. Only the manager commits, pushes, voices or sends messages.
 - Reports are under 200 words: what was made, where, what was tested, what is doubtful.

@@ -27,3 +27,5 @@ Play every stage of every stop by script, right and wrong, in WebKit and Chrome.
 **Habits.** Before you report, simulate a child who always picks the nearest, the middle, the biggest or the first choice. None should win more than about 45% of questions (50% where there are only two choices).
 
 **Scale to the question.** Two Bobs should be huge; twenty should fill the same space. The things to count fill about 85% of the surface, whatever the number. No big empty areas.
+
+**Save tokens, not quality.** Print only short results from tests (failures and a count). Look at pictures as one small contact sheet, not many full-size ones. Read only the parts of files you need. Keep `channel/projects/maths-pilot/REVIEW-<game>.md` up to date with what is done and left, so a fresh builder could take over at any moment.

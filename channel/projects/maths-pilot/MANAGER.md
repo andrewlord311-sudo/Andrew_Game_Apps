@@ -5,7 +5,9 @@
 - `python3 tools/finish_job.py "<job starts with>" <tokens>` closes one named job in `usage.json` (team.py's `finish` closes the oldest of that type). `tools/agent_tokens.py <agent output file>` gives an agent's tokens; for a second round, log only the difference.
 - Sums: `node check_questions.js` and `node check_sums.js` must both pass after any change to a `questions.js`.
 - Each finished game: add its stops to `openStops` at the bottom of `maths/kit/stops.js`.
-- Review: look at the sheet myself, then `maths-checker` and `maths-child-eye` (two games per agent). Fixes go back to the builder.
+- Review: look at the sheet myself, then `maths-checker` and `maths-child-eye` (two games per agent). Fixes go back to the builder only if it has under about 120,000 tokens of history and was used in the last hour; otherwise retire it and brief a fresh one (files, fault list, `BUILDING.md`).
+- After a limit pause always start fresh agents. From about 90% used, have each builder write what is left in `REVIEW-<game>.md`.
+- All builders and reviewers from 22 Dec afternoon are past that size: retire each when its current piece ends.
 - Voice: 85 characters left, for retakes only. Takes are in `~/Movies/Maths pilot/voice takes`.
 - Telegram about every hour, and at stage ends, pauses and the finish.
 - Still to do after the games: party check, whole-site check from a clean start, home-page switch script (door on `/maths/`, noindex off, sitemap) tested on a branch, `DONE.md`, the maths line in `PLAN.md`, the vault note.
