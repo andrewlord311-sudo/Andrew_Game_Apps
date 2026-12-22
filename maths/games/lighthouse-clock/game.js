@@ -455,7 +455,9 @@
 
     // ---- why it is not so ----
     var note = null;
-    function hideWhy() { if (note) { note.remove(); note = null; } root.querySelectorAll('.lc-why').forEach(function (e) { e.remove(); }); }
+    // Make room for a note at the top or bottom of the picture, so it never covers what it explains.
+    function squeeze(share, edge) { banner.style.transformOrigin = '50% ' + (edge === 'top' ? '100%' : '0'); banner.style.transform = 'scale(' + (1 - share) + ')'; }
+    function hideWhy() { if (note) { note.remove(); note = null; banner.style.transform = ''; } root.querySelectorAll('.lc-why').forEach(function (e) { e.remove(); }); }
     // The lamp shines along the short hand, to where it really points.
     function shine() {
       var a = q.kind === 'time' ? t / 2 : short, s = '';
@@ -511,6 +513,7 @@
         var x = q.lengths[0], y = q.lengths[1];
         note = add('div', 'lc-card lc-why', '<b>' + x + ' ' + (x < y ? 'is less than' : x > y ? 'is more than' : 'equals') + ' ' + y + '</b>');
         var br = banner; at(note, br.offsetLeft, br.offsetTop, br.offsetWidth, Math.max(44, br.offsetHeight * .2)); note.style.zIndex = 3;
+        squeeze(Math.min(.4, note.offsetHeight / br.offsetHeight + .02), 'top');
         note.firstChild.style.fontSize = Math.max(16, Math.min(30, br.offsetWidth * .06)) + 'px';
         return wait(3200);
       }
@@ -521,6 +524,7 @@
         wob(choices[i].el);
         note = add('div', 'lc-card lc-why', '<b>' + DAYS[(i + 6) % 7] + ' &rarr; ' + q.today + ' &rarr; ' + DAYS[(i + 1) % 7] + '</b>');
         at(note, banner.offsetLeft, banner.offsetTop + banner.offsetHeight * .7, banner.offsetWidth, banner.offsetHeight * .3); note.style.zIndex = 3;
+        squeeze(.32, 'bottom');
         note.firstChild.style.fontSize = Math.max(14, Math.min(28, banner.offsetWidth * .048)) + 'px';
         return wait(3600);
       }
