@@ -45,3 +45,5 @@ Add to the end; never rewrite.
 - **22 Dec 2026, 21:34** The hand rule is now in the shared runner: it goes to the bell only when the answer is right. Four games' hands also changed so they never point at a wrong choice. Watched in nine stages, replayed in both browsers.
 - **22 Dec 2026, 21:54** Turn and Go and Build a Boat built: all twelve games now exist. Checks of the last eight under way, two games at a time.
 - **22 Dec 2026, 21:56** Switch-on rehearsed on a throwaway copy (tools/switch_on.py --try): 20 pages, 212 links, no faults; the new door on /maths/ looks right on a tablet and a phone and opens the harbour. Nothing is live or linked: that waits for Andrew. Rehearse once more after the last fixes.
+- **22 Dec 2026, 22:20** Checker failed Fill and Sail and All Aboard: play and sums right, but on small phones things are covered or too small to count. One fresh builder fixes both. Rule for size: on phones anything counted is at least 24px (44px where it is tapped, or the whole boat takes the tap).
+- **22 Dec 2026, 22:21** The hand now goes to the bell only on a stage's first question, so waiting for it can't tell a child whether they are right.

@@ -17,12 +17,12 @@
 ## Where things stand (22 Dec 2026, 21:57). Queue: check Cut the Cake + Catch of the Day; check Build a Boat + Turn and Go; then child's-eye, two games each; then map, grown-ups page, printables
 | Piece | State | Next |
 |---|---|---|
-| All Aboard | `checker-5` checking | Fixes, then child's-eye |
+| All Aboard | Checker's faults (REVIEW file); `builder-fix-2` on both | Recheck the faults only, then child's-eye |
 | Mend the Jetty | PASSED both reviewers; stops open | Whole-site check |
 | Who's Hiding | PASSED both reviewers; stops open | Whole-site check |
 | Fair Shares | Checker's faults (REVIEW files); `builder-fix-1` on both | Recheck the faults only, then child's-eye |
 | Two Ropes | Checker's faults (REVIEW files); `builder-fix-1` on both | Recheck the faults only, then child's-eye |
-| Fill and Sail | `checker-5` checking | Fixes, then child's-eye |
+| Fill and Sail | Checker's faults (REVIEW file); `builder-fix-2` on both | Recheck the faults only, then child's-eye |
 | Cut the Cake | Built, looks lovely; question mixes fixed | Fresh checker (phone and 568x320 sizes; compare pieces small), then child's-eye |
 | Catch of the Day | Built, clear charts | Fresh checker with REVIEW-catch-of-the-day.md, then child's-eye |
 | Shell Shop | `checker-6` checking | Fixes, then child's-eye |

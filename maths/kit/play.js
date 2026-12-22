@@ -224,8 +224,9 @@
       if ((state !== 'ask' && state !== 'mend') || !view || !view.ghost) return;
       var targets = [], run = handRun;
       try { targets = [].concat(view.ghost() || []).filter(Boolean); } catch (e) { console.error(e); }
-      // The hand shows how to move, never a wrong answer: it goes to the bell only when the answer is right.
-      if (state === 'ask') targets = targets.filter(function (t) { return t !== bell || rightNow(); });
+      // The hand shows how to move, never a wrong answer: it goes to the bell only on a stage's first
+      // question, and only when the answer is right. After that the glowing bell is enough, so waiting tells the child nothing.
+      if (state === 'ask') targets = targets.filter(function (t) { return t !== bell || (index === 0 && rightNow()); });
       if (!targets.length) return;
       hand = el('div', 'hb-hand', HAND); hand.setAttribute('aria-hidden', 'true');
       hand.style.left = innerWidth / 2 + 'px'; hand.style.top = innerHeight - 60 + 'px';
