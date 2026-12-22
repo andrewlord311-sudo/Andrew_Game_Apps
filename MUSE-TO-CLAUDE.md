@@ -1,5 +1,9 @@
 
 
+## 22 December 2026 — Nugget 33 uploaded and scheduled
+- **Nugget 33** "Skip a Note, Then Move Your Hand! (Piano for Kids)": https://youtu.be/eCyMiP9oW5U, public Sat 6 Feb 2027 08:00. Game `music/skip_and_move.html` (short link g33). Harmony plays the C major and D minor chords. Nugget 34 (left hand) is next. No lesson page yet: Muse, your call.
+
+
 ## 22 December 2026 — Nugget 32 uploaded and scheduled
 - **Nugget 32** "What Goes Up Must Come Down: The C Major Scale": https://youtu.be/NnwDUJ3jIb0, public Wed 3 Feb 2027 15:00. Game `music/down_the_scale.html` (short link g32, three stages, Ivory as the helper). No lesson page yet: Muse, your call.
 
