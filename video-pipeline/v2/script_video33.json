@@ -58,6 +58,13 @@
    "speed": 0.8
   },
   {
+   "id": "cchord",
+   "who": "melody",
+   "text": "All together now… that is the chord of C major!",
+   "show": "All together now… that is the chord of C major!",
+   "speed": 0.82
+  },
+  {
    "id": "move",
    "who": "barnaby",
    "text": "Now lift your whole hand… and move up one key.",
@@ -70,6 +77,13 @@
    "text": "Same fingers… new notes! D, F and A.",
    "show": "Same fingers… new notes! D, F and A.",
    "speed": 0.8
+  },
+  {
+   "id": "dchord",
+   "who": "melody",
+   "text": "And all together… D minor!",
+   "show": "And all together… D minor!",
+   "speed": 0.82
   },
   {
    "id": "tune",
@@ -185,6 +199,15 @@
    "tail": 4.6
   },
   {
+   "id": "v33chordc",
+   "clips": [
+    "cchord"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.6
+  },
+  {
    "id": "v33move",
    "clips": [
     "move"
@@ -197,6 +220,15 @@
    "id": "v33new",
    "clips": [
     "new"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.6
+  },
+  {
+   "id": "v33chordd",
+   "clips": [
+    "dchord"
    ],
    "lead": 0.5,
    "gap": 0.0,
@@ -321,6 +353,34 @@
   {
    "kind": "run",
    "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0.0,
+   "clip": "cchord",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.5
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0.0,
+   "clip": "cchord",
+   "from": "end",
+   "off": 2.0,
+   "vol": 0.45,
+   "dur": 1.5
+  },
+  {
+   "kind": "run",
+   "notes": [
     "d4",
     "f4",
     "a4"
@@ -331,6 +391,34 @@
    "off": 0.4,
    "vol": 0.45,
    "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4",
+    "f4",
+    "a4"
+   ],
+   "step": 0.0,
+   "clip": "dchord",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.5
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4",
+    "f4",
+    "a4"
+   ],
+   "step": 0.0,
+   "clip": "dchord",
+   "from": "end",
+   "off": 2.0,
+   "vol": 0.45,
+   "dur": 1.5
   },
   {
    "kind": "run",
