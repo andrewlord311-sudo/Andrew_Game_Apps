@@ -1,5 +1,5 @@
 """Nugget 1 captions and listing text in Indonesian, Vietnamese and Hindi (22 Dec 2026). Machine translation by
-Claude, NOT checked by a native speaker, NOT uploaded. Timings come from the English file. usage: python3 make_video1.py"""
+Claude, NOT checked by a native speaker, published in Studio 22 Dec 2026. Timings come from the English file. usage: python3 make_video1.py"""
 import os, re
 here = os.path.dirname(os.path.abspath(__file__))
 en = open(os.path.join(here, '..', 'captions', 'video1.en-GB.srt'), encoding='utf-8').read().strip()

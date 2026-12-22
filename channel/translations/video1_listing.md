@@ -1,7 +1,7 @@
 # Nugget 1: titles and descriptions to paste into Studio
 
 Studio > Subtitles > video 1 > Add language. Paste title and description, then upload the matching .srt ("With timing").
-**Not checked by a native speaker.**
+**Not checked by a native speaker.** Published on Nugget 1 on 22 Dec 2026.
 
 ## Indonesian
 
