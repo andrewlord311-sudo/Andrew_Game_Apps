@@ -18,6 +18,8 @@ say('home', 'melody', 'Now your left hand. Little finger on C, thumb on G.', 0.8
 scene('v34home', ['home'], tail=4.0); run(['c3', 'd3', 'e3', 'f3', 'g3'], 'home', 0.3, 0.55)
 say('skip', 'ivory', 'Miss one out! Five, three, one.', 0.8)
 scene('v34skip', ['skip'], tail=3.6); run(['c3', 'e3', 'g3'], 'skip', 0.4, 0.8)
+clip('meet', 'barnaby', 'And this is our friend… <break time="0.5s" /> Harmony! <break time="0.5s" /> She loves notes that play together.', '../video15/meet')
+scene('v15meet', ['meet'], tail=1.4)
 clip('cchord', 'melody', 'All together now… that is the chord of C major!', '../video33/cchord')
 scene('v34chordc', ['cchord'], tail=3.6)
 for o in (0.4, 2.0): run(['c3', 'e3', 'g3'], 'cchord', o, 0.0, 1.5)

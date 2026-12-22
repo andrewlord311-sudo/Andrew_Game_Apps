@@ -58,6 +58,12 @@
    "speed": 0.8
   },
   {
+   "id": "meet",
+   "who": "barnaby",
+   "text": "And this is our friend… <break time=\"0.5s\" /> Harmony! <break time=\"0.5s\" /> She loves notes that play together.",
+   "src": "../video15/meet"
+  },
+  {
    "id": "cchord",
    "who": "melody",
    "text": "All together now… that is the chord of C major!",
@@ -194,6 +200,15 @@
    "lead": 0.5,
    "gap": 0.0,
    "tail": 3.6
+  },
+  {
+   "id": "v15meet",
+   "clips": [
+    "meet"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.4
   },
   {
    "id": "v34chordc",
