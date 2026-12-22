@@ -155,7 +155,9 @@ html.hb-page, html.hb-page body { margin: 0; height: 100%; overflow: hidden; ove
 .hb-place-lamproom .hb-cloud-a { top: 24%; } .hb-place-lamproom .hb-cloud-b { right: 30%; top: 38%; } .hb-place-cove .hb-cloud { display: none; }
 @media (orientation: portrait) { .hb-place-lamproom .hb-cloud-a { top: 31%; } }
 .hb-place .hb-fog-1 { top: -2%; height: 30%; }                                          /* mist stays far off, never over the counting */
-.hb-place-ripple { animation: hb-sway 7s ease-in-out infinite alternate; }
+.hb-place-ripple { animation: hb-ripple 7s ease-in-out infinite alternate; }
+@keyframes hb-ripple { from { transform: translateX(-1.2vw); } to { transform: translateX(1.2vw); } }
+.hb-place-bay .hb-cloud { width: 15vmin; height: 7.5vmin; } .hb-place-bay .hb-orb { transform: scale(1); }
 .hb-s { transform: var(--from, none); opacity: 0; } .hb-s.is-on { transform: none; opacity: 1; } .hb-swap.is-on { opacity: 0; }
 
 /* tapping the scenery */

@@ -11,6 +11,7 @@
  *           teacup({spill, steam}) [90x80]
  *   SAIL    sign({wheels:[null|0-9.., tens, ones], glow:1}) [360x250]   any text fits a wheel, 13 too. sign.at(i, wheels) -> {x, y, w, h}. null leaves a wheel out.
  *           pontoon({pads:9, tip:0}) [580x260]   pontoon.at(i) -> {x, y}, the middle of a pad; rows of five, 100 apart, like a boat
+ *           tenboat({colour}) [120x78]   a small, bold, full boat: one ten, still countable at 90 px wide. For HARBOUR.place 'bay' moorings.
  *   JETTY   plank({text | shell | shape, turn, state:'still|afloat|lit|gap'}) [100x140]   post() [50x170]   fog({w:400, h:160}) [w x h]
  *   SHARE   biscuit({bitten}) [70x70]   plate({w:220}) [w x w*0.7]   plate.at(i, n, w) -> {x, y, d}: middle and width for biscuit i of n, so none overlap (n to 12)
  *           tray({rows:2, cols:5, fill:10}) [cols*76+44 x rows*76+44]   tray.at(row, col) -> {x, y}
@@ -143,6 +144,9 @@
     return pic("shape", 200, 200, hole ? `<path d="${d}" ${dash}/>` : `<path d="${d}" transform="translate(0 7)" fill="${INK}" ${line(5)}/><path d="${d}" fill="${colour || TINT[kind]}" ${line(5)}/>${round(kind) ? shine("M" + inset.slice(...(kind === "circle" ? [37, 45] : [4, 12])).map(q => q.map(r1).join(",")).join(" L"), 8) : shine(`M${at(.12)} L${at(.62)} M${at(.8)} L${at(.86)}`, 7)}`, p);
   };
   P.shape.corners = (kind, size = 1, turn = 0) => round(kind) ? [] : spin(SHAPE[kind], turn, size);
+
+  P.tenboat = ({ colour = "#e8503f", ...p } = {}) => pic("tenboat", 120, 78, `<path d="M3,10 Q1,4 8,4 H112 Q119,4 117,11 C115,40 108,60 100,70 Q97,74 91,74 H29 Q23,74 20,70 C12,60 5,40 3,10 Z" fill="${colour}" ${line(3)}/><path d="M19,63 H101 L97,69 Q95,72 90,72 H30 Q25,72 23,69 Z" fill="#fff3dc"/>
+    <path d="M9,9 H111 C110,30 106,44 102,53 Q101,56 97,56 H23 Q19,56 18,53 C14,44 10,30 9,9 Z" fill="#28488f" ${line(2)}/>${Array.from({ length: 10 }, (_, i) => { const x = i < 5 ? 20 + i * 20 : 25 + (i - 5) * 17.5, y = i < 5 ? 20.5 : 43, r = i < 5 ? 8.8 : 8; return `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd02e" ${line(1.8)}/><path d="M${x - 3},${y - 2} v1.6 M${x + 3},${y - 2} v1.6" ${line(2.3)}/><path d="M${x - 2.8},${y + 3} q2.8,2.600 5.600,0" ${none} ${line(1.500)}/>`; }).join("")}<path d="M6,74 q7.700,-6 15.400,0 t15.400,0 t15.400,0 t15.400,0 t15.400,0 t15.400,0 t15.400,0" ${none} ${line(3.4, "#fff")}/>`, p);
 
   // ============================================================ MEND THE JETTY
   P.plank = ({ text: t, shell, shape, turn = 0, state = "still", ...p } = {}) => {

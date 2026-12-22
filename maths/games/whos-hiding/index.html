@@ -21,6 +21,8 @@
   .wh-water { flex: 1; position: relative; min-height: 0; }
   /* The frame engine lays out and sails the boats; this game puts its own crew and ghosts in them. */
   .wh .hf-seat { display: none; }
+  /* frame.js sizes boats to within half a pixel of the width, which can wrap the second one off the sea: give it slack. */
+  .wh .hf-fleet { margin: 0 -2px; }
   .wh-mini { position: relative; display: block; width: 100%; aspect-ratio: 680 / 440; }
   .wh-mini > .hb-boat { position: absolute; inset: 0; }
   .wh-mini > span { position: absolute; }
@@ -79,7 +81,7 @@
     .wh-twoline > .wh-line + .wh-line { border-left: 4px solid #2b2250; padding-left: 14px; }
   }
   /* Small and wide (568 x 320): the sum stacks up and the tray shows two ghosts, so nothing covers the sum. */
-  @media (max-height: 500px) and (max-width: 700px) and (min-aspect-ratio: 1/1) {
+  @media (max-height: 500px) and (max-width: 1000px) and (min-aspect-ratio: 1/1) {
     .wh-sign { flex-direction: column; gap: 2px; }
     .wh-board { min-height: 0; padding: 1px 8px; border-width: 4px; font-size: 22px; }
     .wh-small { font-size: 15px; }

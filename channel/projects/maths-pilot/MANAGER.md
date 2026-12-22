@@ -18,7 +18,7 @@
 | Who's Hiding | `builder-hiding` on five small fixes | Recheck, then child's-eye |
 | Fair Shares | Eight faults in `REVIEW-fair-shares.md` | Send to `builder-shares` |
 | Two Ropes | `builder-ropes` on a second pass: make the counting big | Look, then checker and child's-eye |
-| Fill and Sail | `builder-sail` building | Look, then checker and child's-eye |
+| Fill and Sail | `builder-sail` on a second pass, moving to the bay (REVIEW-fill-and-sail.md) | Look, then checker and child's-eye |
 | Cut the Cake, Catch of the Day | Not started (share.js, places bakery, market) | |
 | Shell Shop | Not started (frame.js, place shop) | |
 | Lighthouse Clock | Not started (line.js curls, place lamproom) | |

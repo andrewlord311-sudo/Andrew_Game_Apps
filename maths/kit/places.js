@@ -15,6 +15,8 @@
  *   lamproom Lighthouse Clock  the big round window   lamp, telescope, trapdoor       surface is always a true square; sky shows round it
  *   market   Catch of the Day  marble slab            ice, gull, scales
  *   deck     Two Ropes         water between masts    nest, lifebelt, barrel
+ *   bay      Fill and Sail     open water             rock, pot        also s.moorings {x, y, w, h}: a strip for ten full boats, props.tenboat();
+ *            All Aboard                                                s.moorings.at(i) -> {x, y, w, h} for boat i (0 to 9), in fives, as big as will fit
  */
 (function () {
   const HARBOUR = window.HARBOUR = window.HARBOUR || {}, INK = "#2b2250", none = 'fill="none"';
@@ -240,10 +242,29 @@
     }
   };
 
+  // ============================================================ BAY: the harbour from higher up, mostly calm water
+  PLACE.bay = {
+    names: { rock: "A little rock", pot: "A lobster pot" }, hz: .2, orb: .62, far: .68,
+    layout(c) {
+      const { W, H, u } = c, R = 120 / 78, pad = W * .03, y = H * .235, gx = u * 1.4, gy = u * 1.6, five = u * 4, room = W - pad * 2;
+      const two = Math.min((room - gx * 4) / 5, (H * .25 - gy) / 2 * R), one = Math.min((room - gx * 8 - five) / 10, H * .25 * R), rows = one > two ? 1 : 2, w = Math.max(one, two), h = w / R;
+      const sw = rows === 1 ? w * 10 + gx * 8 + five : w * 5 + gx * 4, sh = h * rows + gy * (rows - 1), x = (W - sw) / 2, top = y + sh + H * .025;
+      return { moorings: { x, y, w: sw, h: sh }, berth: i => rows === 1 ? { x: x + i * (w + gx) + (i > 4 ? five - gx : 0), y, w, h } : { x: x + (i % 5) * (w + gx), y: y + Math.floor(i / 5) * (h + gy), w, h }, surface: { x: W * .04, y: top, w: W * .92, h: H * .81 - top }, host: { ...hostAt(c), y: H * .975 - Math.min(H * .155, u * 24), h: Math.min(H * .155, u * 24) } };
+    },
+    draw(c) {
+      const { W, H, u, lw } = c, qy = H * .83, d = H - qy, k = Math.min(u / 11, d / 95), rx = W * .53, ry = H * .2 + u * 1.2, px = W * .56, py = H * .982;
+      return { art: `${hide("rock", `translate(0px, ${r1(u * 5)}px)`, put(rx, ry - u * 2.4, u / 17, visitor("octopus")))}
+        ${way(`M${rx - u * 7},${ry} q${u},${-u * 4.4} ${u * 4.4},${-u * 3.4} q${u * 2.2},${-u * 2.2} ${u * 4.4},0 q${u * 4},${-u * .6} ${u * 5.2},${u * 3.4} Z`, "#8f86b0", line(lw * .8))}${way(`M${rx - u * 8},${ry + u * .3} q${u * 2},${-u} ${u * 4},0 t${u * 4},0 t${u * 4},0 t${u * 4},0`, "none", line(lw, "#ffffff"))}
+        ${box(-9, qy, W + 18, d + 12, "#e2a964", line(lw))}${way([.36, .66].map(t => `M0,${qy + d * t} H${W} `).join("") + times(6, i => `M${W * (i + .4) / 6},${qy + d * .1} V${qy + d * .36} M${W * (i + .85) / 6},${qy + d * .36} V${qy + d * .66} `), "none", line(lw * .7, "#b57c42"))}${box(-9, qy, W + 18, Math.max(u * 1.4, d * .1), "#f3c588", line(lw))}
+        ${put(px, py, k, `${hide("pot", "translate(0px, 40px)", `<g transform="translate(0 -26) scale(.72)">${visitor("fish")}</g>`)}<path d="M-40,0 V-24 C-40,-58 40,-58 40,-24 V0 Z" fill="#a9682f" fill-opacity=".9" ${o}/><path d="M-26,-2 V-42 M-9,-2 V-49 M9,-2 V-49 M26,-2 V-42 M-38,-16 H38 M-37,-31 H37" ${line(3, "#f0c07a")}/><path d="M-44,-4 H44 V5 H-44 Z" fill="#c98d4e" ${o}/>`)}`,
+        taps: { rock: [rx - u * 7, ry - u * 7, u * 14, u * 9], pot: [px - u * 5, py - 60 * k, u * 10, 64 * k] } };
+    }
+  };
+
   // ============================================================ putting a place on the page
   const measure = (W, H) => { const u = Math.min(W, H) / 100; return { W, H, u, tall: H > W, lw: Math.max(2, u * .4) }; };
   const share = (q, W, H) => q && { x: r1(q.x / W * 100), y: r1(q.y / H * 100), w: r1(q.w / W * 100), h: r1(q.h / H * 100) };
-  const layout = (name, W, H) => { const l = PLACE[name].layout(measure(W, H)); return { surface: share(l.surface, W, H), host: share(l.host, W, H), wall: share(l.wall, W, H) }; };
+  const layout = (name, W, H) => { const l = PLACE[name].layout(measure(W, H)); return { moorings: l.moorings && { ...share(l.moorings, W, H), at: i => share(l.berth(i), W, H) }, surface: share(l.surface, W, H), host: share(l.host, W, H), wall: share(l.wall, W, H) }; };
   let n = 0;
 
   HARBOUR.place = function (el, name, { time = "day", weather = "clear" } = {}) {
@@ -256,12 +277,12 @@
       const c = measure(W, H), time = root.dataset.time, { u } = c, hz = H * P.hz, l = P.layout(c), art = P.draw(c, l), k = P.inside ? LAMP[time] : LIGHT[time];
       now = layout(name, W, H);
       if (P.hz) {
-        const lent = lend(time), th = Math.min(u * 19, W * .2), lh = u * 24, indoor = P.inside;
+        const lent = lend(time), far = P.far || 1, th = Math.min(u * 19, W * .2) * far, lh = u * 24 * far, indoor = P.inside;
         const stars = times(26, i => `<circle cx="${r1((i * 173.3) % W)}" cy="${r1((i * 61.7) % (hz * .85))}" r="${r1(u * (.14 + (i % 3) * .08))}"/>`);
         $(".hb-place-far").innerHTML = svg(`<defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset=".6" style="stop-color:var(--s2)"/><stop offset="1" style="stop-color:var(--s3)"/></linearGradient><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w1)"/><stop offset=".2" style="stop-color:var(--w2)"/><stop offset=".75" style="stop-color:var(--w3)"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${id}s)"/><g class="hb-place-stars" fill="#fffbe6">${stars}</g>`);
         const wv = (y, w, a) => { let d = `M${-w},${y}`; for (let q = -w; q < W + w; q += w) d += ` q${w / 4},${-a} ${w / 2},0 t${w / 2},0`; return `<path d="${d}" ${none} stroke="var(--glint)" stroke-opacity=".5" stroke-width="${r1(c.lw * .7)}" stroke-linecap="round"/>`; };
         $(".hb-place-land").innerHTML = svg(`<path d="M0,${r1(hz)} V${r1(hz - u * 3)} Q${r1(W * .2)},${r1(hz - u * 7)} ${r1(W * .42)},${r1(hz - u * 3)} T${r1(W * .8)},${r1(hz - u * 4)} T${W},${r1(hz - u * 3)} V${r1(hz)} Z" fill="var(--hill1)"/><rect y="${r1(hz)}" width="${W}" height="${r1(H - hz)}" fill="url(#${id}w)"/>${name === "lamproom" || indoor ? "" : nest(lent.town, 0, hz - th * .93, th * 2.4, th) + nest(lent.townLit, 0, hz - th * .93, th * 2.4, th, 'opacity="0" class="hb-place-lit"') + nest(lent.light, W - lh * .62, hz - lh * .86, lh * .625, lh) + nest(lent.lightLit, W - lh * .62, hz - lh * .86, lh * .625, lh, 'opacity="0" class="hb-place-lit"')}
-          ${indoor ? nest(lent.light, name === "shop" ? W * .84 : name === "bakery" ? W / 2 + Math.min(W * .4, u * 58) * .22 : W, hz - u * 13, u * 9.4, u * 15) : ""}<g class="hb-place-ripple">${wv(hz + u * 2.2, u * 9, u * .5)}${wv(hz + u * 5, u * 13, u * .7)}</g>`);
+          ${indoor ? nest(lent.light, name === "shop" ? W * .84 : name === "bakery" ? W / 2 + Math.min(W * .4, u * 58) * .22 : W, hz - u * 13, u * 9.4, u * 15) : ""}<g class="hb-place-ripple">${wv(hz + u * 2.2, u * 9, u * .5)}${P.far ? "" : wv(hz + u * 5, u * 13, u * .7)}</g>`);
         $(".hb-cloud-a").innerHTML = lent.cloudA; $(".hb-cloud-b").innerHTML = lent.cloudB;
       }
       const orb = $(".hb-orb"), low = time === "dawn" || time === "dusk", ox = P.orb == null ? l.win ? l.win[0] + l.win[2] * .62 : 0 : W * P.orb, oy = l.win ? low ? hz - u * 6 : l.win[1] - l.win[2] * .62 : low ? hz - u * 4 : Math.max(H * .09, hz - u * 14);
@@ -277,7 +298,7 @@
     }
     const api = {
       el: root, surprises: Object.keys(P.names),
-      get surface() { fit(); return now.surface; }, get host() { fit(); return now.host; }, get wall() { fit(); return now.wall; },
+      get surface() { fit(); return now.surface; }, get host() { fit(); return now.host; }, get wall() { fit(); return now.wall; }, get moorings() { fit(); return now.moorings; },
       set(p) { if (p.weather) root.dataset.weather = p.weather; if (p.time && p.time !== root.dataset.time) { root.dataset.time = p.time; if (W) { hush(); draw(); } } return api; },
       still(on = true) { root.classList.toggle("hb-still", on); if (on) hush(); return api; },
       surprise(q) {
