@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Measuring hunt | Tenpenny Harbour printable</title>
+<link rel="stylesheet" href="../sheet.css"></head>
+<body data-p="Y1-17 Y1-18 Y1-19 Y1-20 Y2-22 Y2-23">
+<div class="bar"><a href="/maths/grown-ups/">For grown-ups</a><button type="button" onclick="print()">Print this page</button></div>
+<svg class="paper" viewBox="0 0 210 297" role="img" aria-label="Measuring hunt"></svg>
+<script src="../sheet.js"></script>
+<script>
+S.title('Measuring hunt', 'Find it, guess, then measure. A grown-up can help with the writing.');
+var y = 36;
+function block(head, tasks) {
+  S.text(14, y + 5, head, 6.4); S.text(132, y + 5, 'My guess', 4.4, 'middle'); S.text(174, y + 5, 'I measured', 4.4, 'middle'); y += 8;
+  tasks.forEach(function (t) {
+    S.rect(14, y, 98, 11.5, .4); S.rect(112, y, 40, 11.5, .4); S.rect(152, y, 44, 11.5, .4);
+    S.text(17, y + 7.4, t, 4.3); y += 11.5;
+  });
+  y += 3.5;
+}
+block('How long?', ['The table, in spoons', 'The table, in centimetres (cm)', 'Something longer than my shoe:']);
+block('How heavy?', ['An apple, in cubes or blocks', 'A tin, in grams (g)']);
+block('How much does it hold?', ['Cups that fill a jug', 'My cup of water, in millilitres (ml)']);
+block('How long does it take?', ['Brushing my teeth', 'Ten hops']);
+block('How warm?', ['The room, in degrees (°C)']);
+S.text(14, y + 6, 'Which is more? Write <, > or = in the circle.', 5.4); y += 16;
+[0, 1].forEach(function (k) {
+  var x = 14 + k * 96; S.rect(x, y, 34, 14, .5); S.circle(x + 44, y + 7, 7, .7); S.rect(x + 54, y, 34, 14, .5);
+});
+S.done();
+</script>
+</body></html>

@@ -15,9 +15,9 @@ Status: `todo` · `doing` · `checking` · `done` · `blocked` · `dropped`. Onl
 | 8 | 2 | Check the design against the curriculum and the year-by-year progression | maths-checker | Gate 2 passed | done |
 | 9 | 3 | Shared kit: look, sounds, stars, game frame | maths-artist, then maths-builder | Kit page passes the page check | doing |
 | 10 | 3 | Voice the shared lines, within budget | Manager | Clips listened to by transcript, spend logged | done |
-| 11 | 3 | One perfect piece, start to finish | maths-builder | Gate 3 passed by both reviewers | todo |
+| 11 | 3 | One perfect piece, start to finish | maths-builder | Gate 3 passed by both reviewers | doing |
 | 12 | 4 | Build waves | maths-builder | Added after job 8 | todo |
-| 13 | 5 | Maths home, path, printables, grown-ups pages | maths-builder | Each passes the page check | todo |
+| 13 | 5 | Maths home, path, printables, grown-ups pages | maths-builder | Each passes the page check | doing |
 | 14 | 6 | Whole-site check from a clean start | maths-checker, maths-child-eye | No open faults | todo |
 | 15 | 6 | Prepare and test the switch-on | Manager | Tested on a branch, not live | todo |
 | 16 | 7 | `DONE.md`, final Telegram | Manager | Sent with the link | todo |

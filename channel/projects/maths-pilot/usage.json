@@ -88,7 +88,25 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Shared game runner, sound, voice, stops",
-   "start": "2026-12-22T14:17:57"
+   "start": "2026-12-22T14:17:57",
+   "tokens": 73229,
+   "result": "ok",
+   "end": "2026-12-22T14:23:40"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Boat engine and All Aboard stop 1",
+   "start": "2026-12-22T14:23:40",
+   "tokens": 70766,
+   "result": "ok",
+   "end": "2026-12-22T14:27:00"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Grown-ups page and printables",
+   "start": "2026-12-22T14:23:51"
   }
  ]
 }

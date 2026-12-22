@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Boat and Bobs to cut out | Tenpenny Harbour printable</title>
+<link rel="stylesheet" href="../sheet.css"></head>
+<body data-p="">
+<div class="bar"><a href="/maths/grown-ups/">For grown-ups</a><button type="button" onclick="print()">Print this page</button></div>
+<svg class="paper" viewBox="0 0 210 297" role="img" aria-label="Boat and Bobs to cut out"></svg>
+<script src="../sheet.js"></script>
+<script>
+S.title('Boat and Bobs', 'Cut out the ten Bobs along the dotted lines. Put some in the boat.');
+S.path('M12,82 H198 L175,130 Q105,145 35,130 Z', 1.2);
+S.ln(105, 82, 105, 36, 1.6); S.path('M108,38 L140,72 H108 Z', .8);
+for (var i = 0; i < 10; i++) S.circle(45 + (i % 5) * 30, 94 + Math.floor(i / 5) * 24, 11.5, .6, { 'stroke-dasharray': '2 2' });
+S.path('M10,145 q10,-6 20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0', .8);
+S.text(105, 155, 'How many in the boat? How many seats are empty?', 5.4, 'middle');
+for (var i = 0; i < 10; i++) {
+  var x = 16 + (i % 5) * 36, y = 163 + Math.floor(i / 5) * 50;
+  S.rect(x, y, 34, 46, .5, { 'stroke-dasharray': '2.5 2' });
+  var c = x + 17, m = y + 20;
+  [-1, 1].forEach(function (s) { S.path('M' + (c + s * 3) + ',' + (m + 9.5) + 'h' + s * 6 + 'v4q' + s * 4 + ',1 ' + s * 3 + ',5h' + (-s * 10) + 'z', .8, { fill: '#fff' }); });
+  S.circle(c, m, 11.5, 1.1, { fill: '#fff' });
+  [-5, 5].forEach(function (e) { S.el('ellipse', { cx: c + e, cy: m - 2, rx: 2, ry: 2.4, fill: '#000' }); S.el('circle', { cx: c + e + .7, cy: m - 3, r: .7, fill: '#fff' }); });
+  S.path('M' + (c - 4) + ',' + (m + 4) + 'q4,4.5 8,0', .9);
+}
+S.text(105, 275, 'Try it: 7 in the boat, how many on the quay?', 5, 'middle');
+S.done();
+</script>
+</body></html>

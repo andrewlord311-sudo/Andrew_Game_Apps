@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clock with movable hands | Tenpenny Harbour printable</title>
+<link rel="stylesheet" href="../sheet.css"></head>
+<body data-p="Y1-24 Y2-28">
+<div class="bar"><a href="/maths/grown-ups/">For grown-ups</a><button type="button" onclick="print()">Print this page</button></div>
+<svg class="paper" viewBox="0 0 210 297" role="img" aria-label="Clock with movable hands"></svg>
+<script src="../sheet.js"></script>
+<script>
+S.title('My clock', 'Cut out both hands. Join them to the middle with a split pin.');
+var cx = 105, cy = 118;
+function at(a, r) { var t = (a - 90) * Math.PI / 180; return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; }
+S.circle(cx, cy, 84, .5, { 'stroke-dasharray': '2 2' }); S.circle(cx, cy, 68, 1.4);
+for (var i = 0; i < 60; i++) { var a = at(i * 6, 68), b = at(i * 6, i % 5 ? 65 : 62); S.ln(a[0], a[1], b[0], b[1], i % 5 ? .4 : 1.1); }
+for (var h = 1; h <= 12; h++) {
+  var p = at(h * 30, 53); S.text(p[0], p[1] + 4, h, 11, 'middle');
+  var q = at(h * 30, 76); S.text(q[0], q[1] + 2, (h * 5) % 60, 5.4, 'middle');
+}
+S.circle(cx, cy, 2.2, .8);
+S.text(cx, cy - 24, 'o’clock', 5, 'middle'); S.text(cx, cy + 29, 'half past', 5, 'middle');
+S.text(cx + 27, cy + 2, 'past', 5, 'middle'); S.text(cx - 27, cy + 2, 'to', 5, 'middle');
+S.text(105, 213, 'Small numbers round the edge are the minutes.', 4.6, 'middle');
+function hand(y, len, label) {
+  var x = 40;
+  S.path('M' + x + ',' + (y - 6) + ' h' + (len - 12) + ' l14,6 l-14,6 h' + (12 - len) + ' a6,6 0 0 1 0,-12 z', 1);
+  S.circle(x, y, 1.8, .8);
+  S.text(x + 8, y + 1.8, label, 4.8);
+}
+hand(228, 52, 'hour (short)'); hand(248, 80, 'minute (long)');
+S.text(105, 268, 'Make 3 o’clock. Make half past 7. Make quarter to 5.', 5, 'middle');
+S.text(105, 278, 'Draw your bedtime by moving the hands, then say it.', 5, 'middle');
+S.done();
+</script>
+</body></html>

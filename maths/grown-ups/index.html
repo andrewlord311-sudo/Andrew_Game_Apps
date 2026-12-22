@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>For grown-ups: how Tenpenny Harbour works</title>
+<link rel="stylesheet" href="/music/fonts.css">
+<style>
+:root{--ink:#2b2250;--paper:#fffdf7;--sea:#0f5f8c;--sun:#ffe88a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#c4e8fd;font:600 19px/1.55 Quicksand,"Arial Rounded MT Bold",sans-serif}
+main{max-width:46rem;margin:0 auto;padding:16px}
+h1,h2{font-family:'Fredoka One',"Arial Rounded MT Bold",sans-serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2rem,7vw,3rem);margin:12px 0}
+h2{font-size:1.7rem;margin:0 0 8px}
+h3{font-size:1.05rem;margin:16px 0 2px;color:var(--sea)}
+p{margin:4px 0 8px}
+section{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:18px 20px;margin:18px 0;scroll-margin-top:8px}
+ul{margin:4px 0;padding-left:1.2em}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;padding:0;list-style:none}
+a{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 16px;border:2.5px solid var(--ink);border-radius:18px;background:#fff;text-decoration:none;font-weight:700;line-height:1.25}
+.btn:hover{background:var(--sun)}
+a:focus-visible{outline:4px solid var(--sea);outline-offset:3px}
+.try{background:#fff4c2;border-radius:14px;padding:10px 14px}
+</style></head>
+<body><main>
+<h1>For grown-ups</h1>
+<section>
+<h2>How the harbour works</h2>
+<p>Tenpenny Harbour is maths for children aged about 4 to 7. The map is a winding quay with 34 stops. Every stop is open from the start, and the next one bobs gently to suggest where to go.</p>
+<ul>
+<li>Flags with one, two or three stripes jump to Reception, Year 1 or Year 2 stops.</li>
+<li>After every third stop a bottle floats in with the hardest part of an earlier stop, for another go.</li>
+<li>A wrong answer shows why, then your child tries again. Nothing is lost.</li>
+<li>Sound only starts after a tap, and everything works with sound off.</li>
+</ul>
+<p><strong>What is saved:</strong> which stages are finished, which stories have been shown, and whether the sound is off. It stays on this device, and nothing is sent anywhere.</p>
+<p>Sit alongside when you can. "Show me how you know" is the most useful thing you can say. Ten minutes is plenty.</p>
+<p>The games cannot hear counting aloud or judge pencil writing, and real measuring needs real things. That is what the kitchen table is for.</p>
+</section>
+<section>
+<h2>Things to print</h2>
+<ul class="row">
+<li><a class="btn" href="/maths/print/number-writing/">Number writing</a></li>
+<li><a class="btn" href="/maths/print/boat-and-bobs/">Boat and Bobs to cut out</a></li>
+<li><a class="btn" href="/maths/print/moving-clock/">Clock with movable hands</a></li>
+<li><a class="btn" href="/maths/print/week-and-year-wheel/">Week and year wheels</a></li>
+<li><a class="btn" href="/maths/print/measuring-hunt/">Measuring hunt</a></li>
+<li><a class="btn" href="/maths/print/blank-sums-and-chart/">Sums, fractions and chart</a></li>
+</ul>
+</section>
+<section>
+<h2>The big ideas</h2>
+<p>Ages are a guide: Reception is 4 to 5, Year 1 is 5 to 6, Year 2 is 6 to 7. Children move at their own pace.</p>
+<ul id="contents" class="row"></ul>
+</section>
+<div id="ideas"></div>
+</main>
+<script src="/maths/kit/stops.js"></script>
+<script>
+// name, Reception, Year 1, Year 2, stops, before and after, mistake, say, table activities [id, text], printables
+var P = { numbers: ['number-writing', 'Number writing'], boat: ['boat-and-bobs', 'Boat and Bobs'], clock: ['moving-clock', 'Clock'], wheel: ['week-and-year-wheel', 'Week and year wheels'], hunt: ['measuring-hunt', 'Measuring hunt'], sums: ['blank-sums-and-chart', 'Sums, fractions and chart'] };
+var IDEAS = [
+ ['Counting', 'Counting things, claps and jumps, and counting on past 20.', 'Counting to and past 100 from any number, and in 2s, 5s and 10s.', 'Counting in 3s from 0, and in 10s from any number.', [1,5,9,10,16,23],
+  'Starts with saying number names. Leads to place value, adding and times tables.', 'Saying the words faster than the finger moves, or getting stuck at 29, 39 and 49.', '"Touch one, say one. After twenty-nine comes the next ten: thirty."',
+  [['R-04','Count the stairs aloud together, and keep going past 20.'],['R-07','Clap while your child listens with eyes shut. How many claps?'],['Y1-01','Take turns counting on from 95, then back again.']], ['numbers']],
+ ['Seeing and writing numbers', 'Seeing up to 5 at a glance, and matching a numeral to that many things.', 'Reading and writing numerals to 100 and words to 20.', 'Tens and ones, sensible estimates, and number words to 100.', [1,5,11,22],
+  'Builds on counting. Leads to comparing and to sums with bigger numbers.', 'Writing 16 as 61, or fourteen as 40 then 4.', '"Let us build it: how many tens? How many ones left over? Tens go first."',
+  [['','Put some pasta on the table, cover it after a second, and ask how many. Then make bundles of ten.']], ['numbers','boat']],
+ ['Comparing and ordering', 'More, fewer, the same, one more and one less, up to 10.', 'Most, least and equal to.', 'Putting 0 to 100 in order, and using <, > and =.', [6,10,14,24],
+  'Builds on counting. Leads to difference problems and charts.', 'Thinking a spread-out row has more, or that = means "here comes the answer".', '"Match them up in pairs. Is anything left over?" For =, say "is the same as".',
+  [['','Deal two small piles of coins or buttons. Who has more? How do you know? Make them the same.']], []],
+ ['Parts of numbers (bonds)', 'Seeing that 5 can be 4 and 1, or 3 and 2. Parts of numbers to 10.', 'Pairs and take-away facts within 20.', 'Knowing facts to 20 quickly, and using them up to 100 (3 + 7 helps with 30 + 70).', [4,7,12,25],
+  'Builds on seeing small numbers at a glance. Leads to all adding and taking away.', 'Counting every object again from one instead of using the part already known.', '"You know there are 5 here. Count on from 5."',
+  [['','Hide some of 10 spoons under a tea towel. Count the ones showing. How many are hiding?']], ['boat']],
+ ['Adding and taking away', 'Putting groups together and taking some away, with objects and no written sums.', '+, − and = within 20, including missing numbers.', 'Two-digit sums, adding three numbers, and seeing that taking away undoes adding.', [13,14,26,27],
+  'Builds on parts of numbers. Leads to money and measuring problems.', 'Counting the starting number as the first step: 6 + 3 giving 8. Or thinking take away can go in either order.', '"Stand on 6. Now take three jumps." For take away: "Start with the whole amount."',
+  [['','Play shop with fruit: put some in the bag, take some out, and say the sum together.']], ['sums','boat']],
+ ['Sharing, groups and times', 'Fair sharing, doubles, and odd and even up to 10.', 'Making equal groups and rows, with help.', 'The 2, 5 and 10 times tables, and sharing with ÷.', [8,18,29],
+  'Builds on counting in steps and fair sharing. Leads to fractions and later tables.', 'Making groups that are not equal, or muddling "3 groups of 2" with "3 and 2".', '"Are the groups fair? How many in each? How many groups?"',
+  [['','Lay the table: two pieces of cutlery for each person. How many altogether?']], []],
+ ['Fractions', 'Sharing fairly comes first; fraction names come later.', 'Halves and quarters of shapes and of small groups.', 'Thirds, quarters and three quarters, and seeing that two quarters is the same as a half.', [8,19,30],
+  'Builds on equal sharing. Leads to fractions in later years.', 'Calling any piece "a half", even when the pieces are different sizes.', '"Are the pieces the same size? Lay one on top of the other."',
+  [['','Cut toast into halves, then quarters. Which piece would you rather have, and why?']], ['sums']],
+ ['Measuring', 'Comparing: longer, heavier, holds more.', 'Comparing and starting to measure and write it down.', 'Centimetres, grams, millilitres and degrees, and comparing with <, > and =.', [24],
+  'Builds on comparing words. Leads to reading scales in later years. The games touch this only a little, so real things matter most here.', 'Starting a ruler at 1 or at its end instead of 0, or thinking bigger always means heavier.', '"Line it up with the zero." "Hold both. Which pulls your hand down more?"',
+  [['R-18','Which spoon is longer? Is the tin heavier? Which cup is fuller?'],['Y1-13','Line up shoes from shortest to longest.'],['Y1-14','Hold two tins, guess which is heavier, then weigh them.'],['Y1-15','Fill a cup half full, then a quarter full.'],['Y1-17','Measure the table in spoons, then in centimetres.'],['Y1-18','Balance an apple against cubes or blocks, and write how many.'],['Y1-19','Count the cups that fill a jug, and write it down.'],['Y2-22','Choose a ruler, scales, jug or thermometer. Estimate, then measure.']], ['hunt']],
+ ['Time', 'Not usually a set topic yet. Talk about today, tomorrow, before and after.', 'Order of events, days and months, o\'clock and half past.', 'Five minutes, quarter past and quarter to, and how long things take.', [21,31],
+  'Builds on daily routines and counting in 5s. Leads to reading any time.', 'Reading the long hand as the hour, or half past 3 as half past 4.', '"Short hand first: which number has it gone past?"',
+  [['Y1-16','Who can find a sock quicker? Who eats their tea later?'],['Y1-20','Time brushing teeth, boiling an egg and ten hops.'],['Y1-23','Turn the week wheel at breakfast.']], ['clock','wheel','hunt']],
+ ['Money', 'Not usually a set topic yet. Play shops and let your child handle coins.', 'Knowing the coins and notes.', 'Pounds and pence, making an amount in different ways, and giving change.', [17,28],
+  'Builds on counting in 2s, 5s and 10s. Leads to money problems in later years.', 'Thinking more coins means more money, or that a bigger coin is worth more.', '"Look at the number on it. What is this one worth?"',
+  [['','Tip out some real coins. Sort them, then pay for a biscuit in two different ways.']], []],
+ ['Shapes', 'Turning, fitting, joining and splitting shapes.', 'Naming flat and solid shapes.', 'Sides, corners, faces, edges and mirror lines.', [2,15,32],
+  'Builds on shape play. Leads to angles and measuring shapes.', 'Not recognising a triangle or square once it is turned round.', '"Turn your head. Has the shape changed, or only the way it sits?"',
+  [['Y1-26','Hunt for cuboids, spheres and pyramids in the cupboards.'],['Y2-31','Put a sticker on each face of a box, then count its edges and corners.']], []],
+ ['Patterns', 'Copying, carrying on and making repeating patterns.', 'No set statement this year, so keep playing with patterns.', 'Ordering patterns and sequences.', [3,23],
+  'Builds on noticing what is the same. Leads to number patterns and times tables.', 'Adding whichever piece they like next instead of finding the part that repeats.', '"Say it aloud: red, blue, red, blue. Which bit keeps coming back?"',
+  [['','Make a fork, spoon, spoon pattern along the table. Ask your child to carry it on.']], []],
+ ['Position and turns', 'Everyday position talk: under, behind, next to.', 'Position and movement words; whole, half, quarter and three-quarter turns.', 'Straight lines, right angles, clockwise and anticlockwise.', [20,33],
+  'Builds on position words. Leads to angles and grid positions.', 'Muddling left and right, especially for someone facing them.', '"Turn your whole body the same way, then tell me which side it is."',
+  [['','Be a robot: your child steers you to the kettle with "forward two, quarter turn left".']], []],
+ ['Charts', 'Not usually a set topic yet. Sorting toys or socks is a good start.', 'Not usually a set topic yet. Keep sorting and counting.', 'Tally charts, pictograms, block diagrams and tables, and questions about them.', [34],
+  'Builds on counting, sorting and comparing. Leads to graphs in later years.', 'Losing track of a tally, or reading a picture as 1 when the key says it stands for 2.', '"Five is a bundle: four lines and one across. What is one picture worth?"',
+  [['','Tally the colours of socks in the washing, then draw a block for each sock.']], ['sums']]
+];
+var stops = HARBOUR.stops, years = ['Reception (age 4 to 5)', 'Year 1 (5 to 6)', 'Year 2 (6 to 7)'];
+document.getElementById('contents').innerHTML = IDEAS.map(function (d, i) { return '<li><a class="btn" href="#idea-' + (i + 1) + '">' + d[0] + '</a></li>'; }).join('');
+document.getElementById('ideas').innerHTML = IDEAS.map(function (d, i) {
+  var links = d[4].map(function (n) {
+    var s = stops.filter(function (s) { return s.stop === n; })[0];
+    return '<li><a class="btn" href="/maths/games/' + s.slug + '/?stop=' + n + '">Stop ' + n + ': ' + s.game + ', ' + s.title + '</a></li>';
+  }).join('');
+  var table = d[8].map(function (a) { return '<p class="try"' + (a[0] ? ' data-g="' + a[0] + '"' : '') + '>' + a[1] + '</p>'; });
+  var sheets = d[9].map(function (k) { return '<li><a class="btn" href="/maths/print/' + P[k][0] + '/">Print: ' + P[k][1] + '</a></li>'; }).join('');
+  return '<section id="idea-' + (i + 1) + '"><h2>' + d[0] + '</h2>' +
+    years.map(function (y, k) { return '<h3>Usually taught in ' + y + ' in England</h3><p>' + d[k + 1] + '</p>'; }).join('') +
+    '<h3>Play it</h3><ul class="row">' + links + '</ul>' +
+    '<h3>Before and after</h3><p>' + d[5] + '</p>' +
+    '<h3>Mistake to watch for</h3><p>' + d[6] + '</p><h3>What to say</h3><p>' + d[7] + '</p>' +
+    '<h3>At the kitchen table</h3>' + table[0] +
+    (table.length > 1 ? '<h3>More to try</h3>' + table.slice(1).join('') : '') +
+    (sheets ? '<ul class="row">' + sheets + '</ul>' : '') + '</section>';
+}).join('');
+</script>
+</body></html>

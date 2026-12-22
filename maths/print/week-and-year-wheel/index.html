@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Week and year wheel | Tenpenny Harbour printable</title>
+<link rel="stylesheet" href="../sheet.css"></head>
+<body data-p="Y1-23">
+<div class="bar"><a href="/maths/grown-ups/">For grown-ups</a><button type="button" onclick="print()">Print this page</button></div>
+<svg class="paper" viewBox="0 0 210 297" role="img" aria-label="Week and year wheel"></svg>
+<script src="../sheet.js"></script>
+<script>
+S.title('Week and year wheels', 'Cut out the wheels and arrows. Pin an arrow to each middle and turn it.');
+function at(cx, cy, a, r) { var t = (a - 90) * Math.PI / 180; return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; }
+function wheel(cx, cy, R, names, size) {
+  var n = names.length, step = 360 / n;
+  S.circle(cx, cy, R, 1.1); S.circle(cx, cy, 2, .8);
+  names.forEach(function (name, i) {
+    var a = at(cx, cy, i * step - step / 2, R); S.ln(cx, cy, a[0], a[1], .5);
+    var m = i * step, p = at(cx, cy, m, R * .65), rot = m < 180 ? m - 90 : m + 90;
+    S.text(p[0], p[1] + size * .35, name, size, 'middle', { transform: 'rotate(' + rot + ' ' + p[0] + ' ' + p[1] + ')' });
+  });
+}
+wheel(105, 93, 58, ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 6);
+wheel(105, 219, 62, ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], 6);
+function arrow(x, y, label) {
+  S.path('M' + (x - 4) + ',' + (y + 42) + ' V' + (y + 12) + ' h-4 L' + x + ',' + y + ' l8,12 h-4 V' + (y + 42) + ' a4,4 0 0 1 -8,0 z', .9, { 'stroke-dasharray': '2 1.5' });
+  S.circle(x, y + 40, 1.4, .7);
+  S.text(x, y + 53, label, 4.4, 'middle');
+}
+arrow(24, 62, 'week'); arrow(186, 62, 'year');
+S.text(105, 288, 'What day is today? What comes next? What was yesterday?', 4.8, 'middle');
+S.done();
+</script>
+</body></html>
