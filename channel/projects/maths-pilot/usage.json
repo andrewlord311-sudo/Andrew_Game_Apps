@@ -118,7 +118,10 @@
    "agent": "maths-artist",
    "model": "Opus",
    "job": "The harbour map",
-   "start": "2026-12-22T14:28:42"
+   "start": "2026-12-22T14:28:42",
+   "tokens": 81704,
+   "result": "ok",
+   "end": "2026-12-22T14:41:51"
   },
   {
    "agent": "maths-checker",
@@ -143,6 +146,12 @@
    "model": "Sonnet",
    "job": "All Aboard fix round 1",
    "start": "2026-12-22T14:41:39"
+  },
+  {
+   "agent": "maths-artist",
+   "model": "Opus",
+   "job": "Two fixes and props for eleven games",
+   "start": "2026-12-22T14:42:29"
   }
  ]
 }

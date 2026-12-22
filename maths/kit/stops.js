@@ -73,5 +73,8 @@
       from: [24, 27, 29], to: 'party', ids: ['Y2-36', 'Y2-37', 'Y2-38'], stages: null }
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = stops;
+  // Stops a child can play today. The manager adds a game's stops here once it has passed its checks.
+  var openStops = [1];
   if (root) (root.HARBOUR = root.HARBOUR || {}).stops = stops;
+  if (root) root.HARBOUR.openStops = openStops;
 })(typeof window !== 'undefined' ? window : null);
