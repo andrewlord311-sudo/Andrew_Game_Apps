@@ -14,21 +14,21 @@
 - Telegram about every hour, and at stage ends, pauses and the finish.
 - Still to do after the games: party check, whole-site check from a clean start, home-page switch script (door on `/maths/`, noindex off, sitemap) tested on a branch, `DONE.md`, the maths line in `PLAN.md`, the vault note.
 
-## Where things stand (22 Dec 2026, 20:29)
+## Where things stand (22 Dec 2026, 21:57). Queue: check Cut the Cake + Catch of the Day; check Build a Boat + Turn and Go; then child's-eye, two games each; then map, grown-ups page, printables
 | Piece | State | Next |
 |---|---|---|
-| All Aboard | All four stops built, clear and bold | Fresh checker for stops 5, 11, 22, then child's-eye |
+| All Aboard | `checker-5` checking | Fixes, then child's-eye |
 | Mend the Jetty | PASSED both reviewers; stops open | Whole-site check |
 | Who's Hiding | PASSED both reviewers; stops open | Whole-site check |
 | Fair Shares | Checker's faults (REVIEW files); `builder-fix-1` on both | Recheck the faults only, then child's-eye |
 | Two Ropes | Checker's faults (REVIEW files); `builder-fix-1` on both | Recheck the faults only, then child's-eye |
-| Fill and Sail | Second pass in: lovely in the bay. Seats 34px at 320x568 with over five boats, accepted | Fresh checker, then child's-eye |
+| Fill and Sail | `checker-5` checking | Fixes, then child's-eye |
 | Cut the Cake | Built, looks lovely; question mixes fixed | Fresh checker (phone and 568x320 sizes; compare pieces small), then child's-eye |
 | Catch of the Day | Built, clear charts | Fresh checker with REVIEW-catch-of-the-day.md, then child's-eye |
-| Shell Shop | Built, looks great; coin pairs balanced (size is no clue) | Fresh checker with REVIEW-shell-shop.md, then child's-eye |
-| Lighthouse Clock | Built, superb; day names voiced and wired in | Fresh checker with REVIEW-lighthouse-clock.md, then child's-eye |
-| Build a Boat | `builder-boat` building, with snap.js | Look, then checker and child's-eye |
-| Turn and Go | `builder-turn` building | Look, then checker and child's-eye |
+| Shell Shop | `checker-6` checking | Fixes, then child's-eye |
+| Lighthouse Clock | `checker-6` checking | Fixes, then child's-eye |
+| Build a Boat | Built, all three stops; snap.js | Fresh checker (with Turn and Go), then child's-eye |
+| Turn and Go | Built; cut-off words on the turn card fixed by manager (check at 4 sizes) | Fresh checker (with Build a Boat), then child's-eye |
 | Grown-ups page, printables, map | Built; page check passes | Checker and child's-eye at stage 6; grown-ups page advice needs checking against the games |
 
 Never more than three agents at once: count the running ones before starting or resuming any.

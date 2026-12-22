@@ -452,19 +452,37 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Build a Boat and snap.js",
-   "start": "2026-12-22T21:19:07"
+   "start": "2026-12-22T21:19:07",
+   "tokens": 205943,
+   "result": "ok",
+   "end": "2026-12-22T21:54:38"
   },
   {
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Turn and Go",
-   "start": "2026-12-22T21:28:31"
+   "start": "2026-12-22T21:28:31",
+   "tokens": 148007,
+   "result": "ok",
+   "end": "2026-12-22T21:52:28"
   },
   {
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Fixes: Two Ropes and Fair Shares",
    "start": "2026-12-22T21:31:45"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check Fill and Sail, All Aboard",
+   "start": "2026-12-22T21:52:29"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check Lighthouse Clock, Shell Shop",
+   "start": "2026-12-22T21:54:38"
   }
  ]
 }
