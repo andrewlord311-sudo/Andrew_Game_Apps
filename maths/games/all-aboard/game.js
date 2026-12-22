@@ -330,11 +330,11 @@
         if (mended) return sameWay && load2().tens === kept.tens ? [f.pieces()[0]] : [f.hint()];
         if (two && kept) return load2().tens === kept.tens && loaded() ? [f.pieces()[0], f.sources[1]] : [bell];
         if (two && loaded()) return [slot];
-        if (f.count()) return [two ? slot : bell];
+        if (f.count()) return two ? [] : [bell];
         // A shut porthole has its own tapping hand.
         if (q.kind === 'porthole' && !card.classList.contains('is-open')) return [];
         var next = pieces ? f.sources[10] : f.queue;
-        return (horn ? [horn, next] : [next]).concat(two ? slot : bell);
+        return horn ? [horn, next] : [next];
       },
       key: function (e) {
         if (e.key === '+' || e.key === '=') f.add(pieces ? 1 : undefined);

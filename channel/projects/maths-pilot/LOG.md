@@ -41,3 +41,5 @@ Add to the end; never rewrite.
 - **22 Dec 2026, 21:20** Lighthouse Clock built. Decision: the seven day names voiced (63 characters; 994 of 1,000 used), because young children can't read them. That ends the voice budget. Build a Boat started.
 - **22 Dec 2026, 21:27** Switch-on step written (`tools/switch_on.py`), with a rehearsal on a separate copy. It refuses until all twelve games exist.
 - **22 Dec 2026, 21:30** Shell Shop built. The bigger-looking coin won 93% of one stage: manager balanced the pairs, so it now wins half. Turn and Go, the last game, started.
+- **22 Dec 2026, 21:31** Checker failed Two Ropes and Fair Shares, mostly because the pointing hand could show wrong or finished answers. New rule for the hand in BUILDING.md, for every game. One fresh builder fixes both. Other games' hands to be checked for the same thing.
+- **22 Dec 2026, 21:34** The hand rule is now in the shared runner: it goes to the bell only when the answer is right. Four games' hands also changed so they never point at a wrong choice. Watched in nine stages, replayed in both browsers.

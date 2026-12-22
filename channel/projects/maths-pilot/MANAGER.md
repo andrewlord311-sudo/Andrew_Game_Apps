@@ -20,8 +20,8 @@
 | All Aboard | All four stops built, clear and bold | Fresh checker for stops 5, 11, 22, then child's-eye |
 | Mend the Jetty | PASSED both reviewers; stops open | Whole-site check |
 | Who's Hiding | PASSED both reviewers; stops open | Whole-site check |
-| Fair Shares | Second pass in; `checker-4` checking | Fixes, then child's-eye |
-| Two Ropes | Second pass in; `checker-4` checking | Fixes, then child's-eye |
+| Fair Shares | Checker's faults (REVIEW files); `builder-fix-1` on both | Recheck the faults only, then child's-eye |
+| Two Ropes | Checker's faults (REVIEW files); `builder-fix-1` on both | Recheck the faults only, then child's-eye |
 | Fill and Sail | Second pass in: lovely in the bay. Seats 34px at 320x568 with over five boats, accepted | Fresh checker, then child's-eye |
 | Cut the Cake | Built, looks lovely; question mixes fixed | Fresh checker (phone and 568x320 sizes; compare pieces small), then child's-eye |
 | Catch of the Day | Built, clear charts | Fresh checker with REVIEW-catch-of-the-day.md, then child's-eye |

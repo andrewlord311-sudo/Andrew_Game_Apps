@@ -625,6 +625,7 @@
         if (clockQ) {
           if (!mending && moved && Q.isRight(q, value())) return [bell];
           var mm = clock.querySelector('.hb-hand-m path');
+          if (!mending) return [mm];   // where to take hold; which way to turn is the question
           if (q.kind === 'time') {
             var d = mod(q.h % 12 * 60 + q.m - t, 720);
             return [mm, d > 0 && d <= 360 ? fwd : back];

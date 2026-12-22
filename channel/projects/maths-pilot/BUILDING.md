@@ -29,3 +29,5 @@ Play every stage of every stop by script, right and wrong, in WebKit and Chrome.
 **Scale to the question.** Two Bobs should be huge; twenty should fill the same space. The things to count fill about 85% of the surface, whatever the number. No big empty areas.
 
 **Save tokens, not quality.** Print only short results from tests (failures and a count). Look at pictures as one small contact sheet, not many full-size ones. Read only the parts of files you need. Keep `channel/projects/maths-pilot/REVIEW-<game>.md` up to date with what is done and left, so a fresh builder could take over at any moment.
+
+**The ghost hand** shows how to move, never what to answer. At the start of a stage it may show one true first step (for "smallest first", the smallest one). After that it only points at where to begin: the queue, the gap, the tin. It never points at something wrong, never undoes a right answer, and when the answer looks finished it points at the bell. Copying the hand from start to end must not win a question.

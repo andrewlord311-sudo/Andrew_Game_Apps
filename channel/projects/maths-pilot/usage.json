@@ -425,7 +425,10 @@
    "agent": "maths-checker",
    "model": "Opus",
    "job": "Check Two Ropes and Fair Shares",
-   "start": "2026-12-22T20:28:59"
+   "start": "2026-12-22T20:28:59",
+   "tokens": 210270,
+   "result": "ok",
+   "end": "2026-12-22T21:31:45"
   },
   {
    "agent": "maths-builder",
@@ -456,6 +459,12 @@
    "model": "Sonnet",
    "job": "Turn and Go",
    "start": "2026-12-22T21:28:31"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fixes: Two Ropes and Fair Shares",
+   "start": "2026-12-22T21:31:45"
   }
  ]
 }

@@ -17,6 +17,7 @@
   function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   function move(el, frames, opt) { if (!calm.matches && el && el.animate) return el.animate(frames, opt); }
   function num(n) { return H.numberIds(n); }
+  var taught = {};
   function words() { return [].concat.apply([], [].slice.call(arguments).map(function (a) { return typeof a === 'number' ? num(a) : a; })); }
   function frac(a, b) { return '<span class="ct-f"><b>' + a + '</b><b>' + b + '</b></span>'; }
   function fracIds(take, parts) {
@@ -515,7 +516,8 @@
           if (c.cuts().length && !mended) return [bell()];
           if (mended && c.cuts().length) return [undo];
           var s = cutsOf()[0];
-          return [c.peg(s[0], s[1]), c.peg(s[2], s[3])];
+          var k = ctx.stop + ':' + ctx.stage, first = !taught[k]; taught[k] = true;   // show a whole string once a stage, then only where one can start
+          return first || mended ? [c.peg(s[0], s[1]), c.peg(s[2], s[3])] : [c.peg(s[0], s[1])];
         },
         key: function (e) { if (e.key === 'Backspace') { c.undo(); e.preventDefault(); } },
         test: {
@@ -599,7 +601,7 @@
           });
         },
         reveal: function () { return rearrange().then(function () { if (alive()) { choose(truth); return wait(600); } }); },
-        ghost: function () { return picked && !mended ? [bell()] : [buttons.left, buttons.right, sameKey]; },
+        ghost: function () { return picked && !mended ? [bell()] : mended ? [buttons[truth]] : []; },
         test: {
           right: function () { buttons[truth].click(); },
           wrong: function () { buttons[Q.slip(q)].click(); },
@@ -702,9 +704,9 @@
           });
         },
         ghost: function () {
-          if (writing) return chosen ? (value === null ? [tiles] : [bell()]) : [fracs, tiles];
+          if (writing) return chosen && value !== null ? [bell()] : [];
           if (share.left()) return [share.tin];
-          return value === null ? [share.places[0], tiles] : [bell()];
+          return value === null ? [share.places[0]] : [bell()];
         },
         key: function (e) {
           if (writing) return;

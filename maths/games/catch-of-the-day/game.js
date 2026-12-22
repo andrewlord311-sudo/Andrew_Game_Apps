@@ -473,9 +473,8 @@
         var a = ask(), bell = document.querySelector('.hb-bell');
         if (!a) return [root.querySelector('[data-k="card0"]')];
         if (answer() !== null && !mended) return [bell];
-        if (a.ask === 'howmany') return [board.querySelector('[data-k="col' + a.of[0] + '"]'), ctl.querySelector('[data-k="n5"]')];
-        if (/most|fewest|order/.test(a.ask)) return [board.querySelector('[data-k="col0"]')];
-        return [ctl.querySelector('[data-k="n5"]')];
+        if (a.ask === 'howmany') return [board.querySelector('[data-k="col' + a.of[0] + '"]')];
+        return [];   // any column or number it pointed at would be an answer
       },
       key: function (e) {
         if (/^[0-9]$/.test(e.key)) type_(e.key);
