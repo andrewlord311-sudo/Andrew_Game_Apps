@@ -824,3 +824,9 @@ Andrew asked for a sticker chart of Nugget progress: `/my-nuggets/` (noindex; re
 
 - My stickers: the link is now in the homepage footer and the games hub (arcade) footer. Both pushed and verified in the repo.
 - Recorder card: draft ready for Andrew at `/print/recorder-coming-soon-draft/` (noindex, not linked anywhere). It uses the print page's dashed "coming" card style, smaller than the tune cards, with the words "Coming soon: recorder. Got one at home? Look out for our first tunes." It is NOT on `/print/` yet — waiting for Andrew's yes. The two draft recorder sheets (Mary Had a Little Lamb, Hot Cross Buns in `music/recorder/`) stay unlisted and unlinked.
+
+## 22 December 2026 — Muse: Monday demo Shorts prepped (4 Jan – 25 Jan)
+
+- Drafts ready in `channel/shorts/` for Andrew to OK, then Claude makes and schedules: Happy Birthday (Mon 4 Jan), Mary Had a Little Lamb (Mon 11 Jan), Old MacDonald (Mon 18 Jan, moo verse), Row Your Boat (Mon 25 Jan). Each has a bullet script and graphics (9:16, animated, captions only, subscribe call to action, pointer to `/print/`), following the Auld Lang Syne prep pattern. No animation.html files yet — each script's §G carries the full bar-by-bar note data for Claude to build the animation from the site's piano kit.
+- Flag: Mary Had a Little Lamb's sheet (`music/top100/02_mary_had_a_little_lamb.html`) is right-hand only — no left-hand part — so its Short is honestly one hand / five fingers, not both hands on two staves as the brief asked. If a two-hand version is wanted, the sheet needs a left-hand part first. Andrew to decide.
+- Tempos are proposals (the sheets give words only): Happy Birthday ~108, Mary ~72, Old MacDonald ~104, Row Your Boat ~76. The four PDFs on `/print/` to be re-checked before publishing, per the standing rule.
