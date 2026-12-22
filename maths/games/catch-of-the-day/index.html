@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Catch of the Day | Tenpenny Harbour</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../kit/harbour.css">
+<style>
+  /* game.js places each part in pixels: question card, chart board, controls (pile, keys or cards), Fettle. */
+  @media (orientation: landscape) { .hb-stage .hb-foot { position: absolute; right: 8px; bottom: 4px; min-height: 0; } }
+  /* A short screen has the question where the dots were (z-index lifts it over the bar). */
+  @media (orientation: landscape) and (max-height: 419px) { .hb-stage .hb-dots { visibility: hidden; } .hb-stage .hb-area { z-index: 4; } }
+  .cd, .cd > * { pointer-events: none; }
+  .cd button, .cd-board { pointer-events: auto; }
+  .cd > * { position: fixed; box-sizing: border-box; margin: 0; }
+  .cd svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .cd button { -webkit-appearance: none; appearance: none; font: 400 1rem "Fredoka One", sans-serif; color: #2b2250; cursor: pointer; touch-action: none; margin: 0; }
+  .cd button:focus-visible { outline: 5px solid #e4572e; outline-offset: 2px; }
+
+  /* The chart: the star. A board that changes its look each stage. */
+  .cd-board { background: #fffdf4; border: 6px solid #a9682f; border-radius: 18px; box-shadow: 0 0 0 3px #2b2250, 0 8px 0 rgba(43,34,80,.22); }
+  .cd-board.is-tallies { background: #f4fbf8; border-color: #3fae9f; }
+  .cd-board.is-table { background: #fff; border-color: #6c49b5; }
+  .cd-board.is-pictures { background: #eef6ff; border-color: #3f8fdc; }
+  .cd-board > * { position: absolute; }
+  .cd button.cd-col { display: block; padding: 0; border: 3px solid transparent; border-radius: 14px; background: none; }
+  .cd button.cd-col.is-on { border-color: #2b2250; background: #fff27a; }
+  .cd button.cd-col.is-dim > * { opacity: .28; }
+  .cd button.cd-col > * { position: absolute; pointer-events: none; }
+  .cd-label { background: #fff; border: 3px solid #2b2250; border-radius: 12px; padding: 2px; box-sizing: border-box; }
+  .cd-base { height: 6px; background: #2b2250; border-radius: 4px; }
+  .cd-item { box-sizing: border-box; }
+  .cd-item.is-block { background: #fff; border: 2.5px solid #2b2250; border-radius: 8px; padding: 1px; }
+  .cd-item.is-new { animation: cd-drop .35s ease-out both; }
+  .cd-item.is-lit { outline: 4px solid #e4572e; outline-offset: -1px; border-radius: 8px; }
+  @keyframes cd-drop { from { opacity: 0; transform: translateY(-40px); } }
+  .cd-num, .cd-tag { position: absolute; display: flex; align-items: center; justify-content: center; font: 400 1rem/1 "Fredoka One", sans-serif; color: #2b2250; background: #fff27a; border: 2.5px solid #2b2250; border-radius: 999px; box-sizing: border-box; padding: 0 5px; min-width: 1.6em; height: 1.6em; white-space: nowrap; z-index: 2; }
+  .cd-tag { background: #fff; }
+  .cd-line { position: absolute; left: 4px; right: 4px; height: 0; border-top: 4px dashed #e4572e; z-index: 1; pointer-events: none; }
+  .cd-rule { position: absolute; left: 4px; right: 4px; height: 0; border-top: 3px dashed #8595b3; pointer-events: none; }
+  .cd-key { display: flex; align-items: center; justify-content: center; gap: 6px; font: 400 1.7rem/1 "Fredoka One", sans-serif; color: #2b2250; background: #fff27a; border: 3px solid #2b2250; border-radius: 14px; box-sizing: border-box; }
+  .cd-key span { display: block; height: 90%; aspect-ratio: 16 / 13; }
+  .cd-num-big { display: flex; align-items: center; justify-content: center; font: 400 3rem/1 "Fredoka One", sans-serif; color: #2b2250; }
+
+  /* The question, in pictures. */
+  .cd-ask { display: flex; align-items: center; justify-content: center; gap: 6px; background: #fff; border: 4px solid #2b2250; border-radius: 20px; padding: 3px 8px; font: 400 2rem/1 "Fredoka One", sans-serif; color: #2b2250; }
+  .cd-ic { display: block; flex: none; }
+  .cd-slot { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 1.6em; height: 1.3em; padding: 0 4px; border: 3px dashed #2b2250; border-radius: 12px; background: #fff3c4; gap: 2px; }
+  .cd button.cd-swap { width: 52px; height: 52px; flex: none; padding: 8px; border: 3px solid #2b2250; border-radius: 14px; background: #fff; }
+  .cd-said { display: flex; align-items: center; gap: 2px; padding: 0 6px; border: 3px solid #2b2250; border-radius: 14px; background: #e8f4ff; flex: none; }
+
+  /* Controls. */
+  .cd-ctl { display: grid; justify-content: center; align-content: center; gap: 6px; }
+  .cd button.cd-fish { padding: 3px; border: 3px solid #2b2250; border-radius: 16px; background: #dff5ff; box-shadow: 0 5px 0 #7f9ec0; }
+  .cd button.cd-fish.is-gone { visibility: hidden; }
+  .cd button.cd-fish.is-no { animation: cd-no .5s ease 2; }
+  @keyframes cd-no { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+  .cd button.cd-fish.is-drag { z-index: 9; box-shadow: 0 12px 14px rgba(43,34,80,.3); }
+  .cd button.cd-num-key { padding: 0; border: 4px solid #2b2250; border-radius: 16px; background: linear-gradient(#ffe3ae, #f2bd6c); box-shadow: 0 5px 0 #9c5f2b; font-size: 1.8rem; }
+  .cd button.cd-num-key:active { transform: translateY(4px); box-shadow: none; }
+  .cd button.cd-card { display: flex; align-items: center; justify-content: space-around; gap: 4px; padding: 4px; border: 4px solid #2b2250; border-radius: 18px; background: #fffdf4; box-shadow: 0 5px 0 rgba(43,34,80,.3); min-width: 0; overflow: hidden; }
+  .cd-card.is-up { flex-direction: column; }
+  .cd-hint { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 4px 10px; background: #fffdf4; border: 4px solid #2b2250; border-radius: 18px; font: 400 2rem/1 "Fredoka One", sans-serif; color: #2b2250; }
+  .cd-fettle { transition: transform .3s; }
+  .cd-board.is-right .cd-item { animation: cd-hop .5s ease-in-out 2; }
+  @keyframes cd-hop { 40% { transform: translateY(-7px); } }
+
+  /* Story, cover, between stages, finish. */
+  .cd-tale { position: absolute; inset: 0; }
+  .cd-tale > * { position: absolute; transition: left 1s ease-in-out, top 1s ease-in-out, opacity .6s; }
+  .cd-tale svg { width: 100%; height: 100%; overflow: visible; }
+  .cd-post { background: #a9682f; border: 2px solid #2b2250; border-radius: 4px; box-sizing: border-box; }
+  @media (prefers-reduced-motion: reduce) { .cd-item, .cd-board.is-right .cd-item { animation: none !important; } }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<script src="../../kit/characters.js"></script>
+<script src="../../kit/props.js"></script>
+<script src="../../kit/scene.js"></script>
+<script src="../../kit/places.js"></script>
+<script src="../../kit/sound.js"></script>
+<script src="../../kit/voice.js"></script>
+<script src="../../kit/stops.js"></script>
+<script src="../../kit/play.js"></script>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

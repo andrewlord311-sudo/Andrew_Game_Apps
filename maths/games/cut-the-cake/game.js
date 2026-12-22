@@ -947,7 +947,7 @@
 
   function prompt(q) {
     switch (q.kind) {
-      case 'cut': return words(q.parts, 'equal-parts');
+      case 'cut': return (q.done ? ['another-way'] : []).concat(words(q.parts, 'equal-parts'));
       case 'compare': return ['which-has-more'];
       case 'set': case 'shape': case 'ribbon': return fracIds(q.take, q.parts);
       case 'write': return ['your-turn'];

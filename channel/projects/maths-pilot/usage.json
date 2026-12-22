@@ -411,7 +411,10 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Catch of the Day",
-   "start": "2026-12-22T20:21:35"
+   "start": "2026-12-22T20:21:35",
+   "tokens": 142018,
+   "result": "ok",
+   "end": "2026-12-22T20:53:35"
   },
   {
    "agent": "maths-checker",
@@ -424,6 +427,12 @@
    "model": "Sonnet",
    "job": "Shell Shop",
    "start": "2026-12-22T20:30:32"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Lighthouse Clock",
+   "start": "2026-12-22T20:53:36"
   }
  ]
 }
