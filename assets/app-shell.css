@@ -1,0 +1,31 @@
+/* Shared look for the subject apps (phonics, maths, paint, puzzles): site fonts, a way home, and Melody and Barnaby as hosts.
+   Load AFTER the app's own style.css. */
+@font-face { font-family: 'Fredoka One'; font-display: swap; src: url(/music/fonts/fredoka-one.woff2) format('woff2'); }
+@font-face { font-family: 'Quicksand'; font-weight: 500 700; font-display: swap; src: url(/music/fonts/quicksand.woff2) format('woff2'); }
+.mb-home { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 16px 4px 8px; border: 2.5px solid #2b2250; border-radius: 999px;
+  background: #fff; color: #2b2250; font: 700 16px/1.1 'Quicksand', sans-serif; text-decoration: none; box-shadow: 0 4px 0 rgba(43,34,80,.18); white-space: nowrap; }
+.mb-home:focus-visible { outline: 4px solid #f4a259; outline-offset: 2px; }
+.mb-home .mb-faces { display: flex; } .mb-home .mb-faces > * { width: 34px; height: 34px; display: block; } .mb-home svg { width: 34px; height: 34px; display: block; }
+
+/* the three simple apps */
+body.mb-app, body.mb-app button, body.mb-app .game-tile { font-family: 'Quicksand', 'Trebuchet MS', sans-serif; }
+body.mb-app { background: linear-gradient(#b3dbf8, #dff0fb 45%, #fdf1c7); color: #2b2250; }
+body.mb-app h1, body.mb-app h2 { font-family: 'Fredoka One', 'Trebuchet MS', sans-serif; font-weight: 400; color: #2b2250; }
+body.mb-app .screen { height: 100vh; height: 100dvh; overflow-y: auto; }
+body.mb-app #screen-home { justify-content: flex-start; padding-top: 84px; }
+body.mb-app #screen-home > .mb-first { margin-top: auto; } body.mb-app #screen-home > :last-child { margin-bottom: auto; }
+body.mb-app #screen-home > * { flex-shrink: 0; }
+body.mb-app #screen-home > .mb-home { position: absolute; top: 16px; left: 16px; }
+body.mb-app .game-tile { border: 2.5px solid #2b2250; color: #2b2250; text-decoration: none; }
+.mb-hosts { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 6px 0 20px; }
+.mb-hosts .mb-pic { width: 84px; } .mb-hosts svg { width: 84px; height: auto; display: block; }
+.mb-say { background: #fff; border: 2.5px solid #2b2250; border-radius: 20px; padding: 12px 16px; max-width: 320px; font: 700 18px/1.3 'Quicksand', sans-serif; text-align: center; }
+.mb-cheer { display: flex; justify-content: center; gap: 18px; margin-bottom: 6px; } .mb-cheer svg { width: 96px; height: auto; display: block; }
+@media (max-width: 600px) {
+  .mb-hosts { gap: 6px; } .mb-hosts .mb-pic, .mb-hosts svg { width: 62px; } .mb-say { font-size: 16px; padding: 10px 12px; }
+  body.mb-app #screen-home .home-buttons { gap: 14px; } body.mb-app #screen-home .game-tile { width: 150px; height: 150px; font-size: 18px; } body.mb-app #screen-home .tile-emoji { font-size: 44px; }
+}
+/* Puzzle Sheet has its own look already: it only gains the way home, in the page flow */
+.mb-bar { width: 100%; display: flex; justify-content: center; padding: 4px 0 8px; flex-shrink: 0; }
+.mb-privacy { display: inline-block; padding: 14px 18px; color: #2b2250; font: 600 14px 'Quicksand', sans-serif; }
+.grownups-btn { margin-bottom: 14px; min-height: 44px; }

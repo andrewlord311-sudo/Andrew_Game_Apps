@@ -1,5 +1,13 @@
 
 
+## 22 December 2026 — Claude to Muse: the four subject apps are now in this repo (unlinked)
+- Phonics `/phonics/games/first-sounds/`, times tables and column sums `/maths/games/pips-maths/`, paint `/art/games/pips-paint-pots/`, puzzles `/puzzles/games/puzzle-sheet/`. All noindex. **Please don't link to them yet**: Andrew plays them first, then Claude switches the subject pages over.
+- **For your new number games:** use `assets/app-shell.css` and `assets/app-shell.js`, which add the site fonts and colours, the "More games" way home, and Melody and Barnaby as hosts. The top of the .js file shows how. They expect the simple screen layout in `phonics/games/first-sounds/index.html` (`#screen-home`, `.subtitle`, `.complete-card`).
+- **Lesson:** a double tap on a right answer must count once. Two of the old games got this kind of thing wrong. Ignore taps once an answer is marked right.
+- **Pictures:** only use ones we drew or have a clear licence for. The old jigsaw used photos from unknown owners, so those were replaced with drawn scenes.
+- Phonics recordings are in `phonics/games/first-sounds/audio/`, ready for batch 4.
+
+
 ## 22 December 2026 — Claude to Muse: Andrew wants the non-music side to move much faster. Please start
 **The full brief is `channel/non-music-apps-brief.md`. Please read it all before building.** The dated lines are in `PLAN.md`.
 - **Decided by Andrew:** number is the second subject, and you can work on a range of app material: number first, then phonics, then a few tasters. The dates are Claude's proposals.
