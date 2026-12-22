@@ -10,7 +10,7 @@
 - Telegram about every hour, and at stage ends, pauses and the finish.
 - Still to do after the games: party check, whole-site check from a clean start, home-page switch script (door on `/maths/`, noindex off, sitemap) tested on a branch, `DONE.md`, the maths line in `PLAN.md`, the vault note.
 
-## Where things stand (22 Dec 2026, 16:27)
+## Where things stand (22 Dec 2026, 19:35)
 | Piece | State | Next |
 |---|---|---|
 | All Aboard stop 1, play.js, frame.js | Passed both reviewers | Build stops 5, 11, 22 (questions in `questions-more.js`), new builder |

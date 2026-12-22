@@ -30,3 +30,4 @@ Add to the end; never rewrite.
 - **22 Dec 2026, 16:24** Mend the Jetty fixed; a habit now wins at most 52% (one stage, two real choices). One answer was refused once in Chrome (stop 3 stage 2) and never again in 324 tries: for the checker to watch.
 - **22 Dec 2026, 16:30** Telegram sent, warning of a likely pause until the 19:30 reset.
 - **22 Dec 2026, 16:33** Fill and Sail built, right but with its tens floating in the sky. Decision: the artist adds a `bay` with a high horizon, for this game and All Aboard's bigger numbers. Fix list in `REVIEW-fill-and-sail.md`.
+- **22 Dec 2026, 19:32** The 5-hour limit cut off builder-ropes, builder-sail and builder-shares; all three resumed after the 19:30 reset. Removed maths/undefined (10 stray test screenshots).
