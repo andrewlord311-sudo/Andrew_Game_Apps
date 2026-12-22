@@ -1,0 +1,456 @@
+{
+ "title": "Coming Back Down",
+ "titleAt": "coming",
+ "nugget": 32,
+ "game": "Down the Scale",
+ "gameFile": "down_the_scale.html",
+ "todayLead": "Today we are going to learn about",
+ "beats": [],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "a1": 4.8,
+  "a2": 4.8,
+  "qwell": 1.2
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today we are going to learn about… coming back down!",
+   "show": "Today we are going to learn about… coming back down!",
+   "speed": 0.88
+  },
+  {
+   "id": "rem32",
+   "who": "melody",
+   "text": "Last time… we played the scale going up.",
+   "show": "Last time… we played the scale going up.",
+   "speed": 0.78
+  },
+  {
+   "id": "hi32",
+   "who": "melody",
+   "text": "Here is Ivory again!",
+   "show": "Here is Ivory again!",
+   "speed": 0.88
+  },
+  {
+   "id": "hi32b",
+   "who": "ivory",
+   "text": "Hello… I'm Ivory, the piano panda. Let's help your fingers… come back down!",
+   "show": "Hello… I'm Ivory, the piano panda. Let's help your fingers… come back down!",
+   "speed": 0.8
+  },
+  {
+   "id": "down1",
+   "who": "ivory",
+   "text": "Start with your little finger on the top C. Five, four, three, two, then your thumb.",
+   "show": "Start with your little finger on the top C. Five, four, three, two, then your thumb.",
+   "speed": 0.9
+  },
+  {
+   "id": "prob",
+   "who": "barnaby",
+   "text": "Three notes to go, and no more fingers!",
+   "show": "Three notes to go, and no more fingers!",
+   "speed": 0.88
+  },
+  {
+   "id": "cross",
+   "who": "melody",
+   "text": "So finger three crosses over the thumb, to play E.",
+   "show": "So finger three crosses over the thumb, to play E.",
+   "speed": 0.88
+  },
+  {
+   "id": "cross2",
+   "who": "ivory",
+   "text": "Over the top it goes!",
+   "show": "Over the top it goes!",
+   "speed": 0.92
+  },
+  {
+   "id": "then",
+   "who": "melody",
+   "text": "Then two and one, on D and C.",
+   "show": "Then two and one, on D and C.",
+   "speed": 0.88
+  },
+  {
+   "id": "whole",
+   "who": "melody",
+   "text": "Here it is, all the way down.",
+   "show": "Here it is, all the way down.",
+   "speed": 0.88
+  },
+  {
+   "id": "round",
+   "who": "barnaby",
+   "text": "Now all the way up, and back down!",
+   "show": "Now all the way up, and back down!",
+   "speed": 0.88
+  },
+  {
+   "id": "yourturn",
+   "who": "barnaby",
+   "text": "Your turn! Can you name the fingers?",
+   "show": "Your turn! Can you name the fingers?",
+   "speed": 0.88
+  },
+  {
+   "id": "q1ask",
+   "who": "melody",
+   "text": "Coming down, which finger plays E?",
+   "show": "Coming down, which finger plays E?",
+   "speed": 0.85
+  },
+  {
+   "id": "a1",
+   "who": "ivory",
+   "text": "Finger three! It crosses over!",
+   "show": "Finger three! It crosses over!",
+   "speed": 0.9
+  },
+  {
+   "id": "q2ask",
+   "who": "barnaby",
+   "text": "Which finger plays the bottom C?",
+   "show": "Which finger plays the bottom C?",
+   "speed": 0.85
+  },
+  {
+   "id": "a2",
+   "who": "barnaby",
+   "text": "The thumb! Finger one!",
+   "src": "../video31/a1"
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "game32",
+   "who": "ivory",
+   "text": "Come and play… Down the Scale… with me!",
+   "show": "Come and play… Down the Scale… with me!",
+   "speed": 0.8
+  },
+  {
+   "id": "like31",
+   "who": "barnaby",
+   "text": "And if you liked this Nugget, please give it a like! It helps the channel grow.",
+   "src": "../video31/like31"
+  },
+  {
+   "id": "sub32",
+   "who": "melody",
+   "text": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today32",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.8
+  },
+  {
+   "id": "v32rem",
+   "clips": [
+    "rem32"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 5.0
+  },
+  {
+   "id": "v32ivory",
+   "clips": [
+    "hi32",
+    "hi32b"
+   ],
+   "lead": 0.5,
+   "gap": 0.4,
+   "tail": 1.6
+  },
+  {
+   "id": "v32a",
+   "clips": [
+    "down1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.8
+  },
+  {
+   "id": "v32prob",
+   "clips": [
+    "prob"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.2
+  },
+  {
+   "id": "v32cross",
+   "clips": [
+    "cross",
+    "cross2"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 2.2
+  },
+  {
+   "id": "v32b",
+   "clips": [
+    "then"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.2
+  },
+  {
+   "id": "v32whole",
+   "clips": [
+    "whole"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 6.6
+  },
+  {
+   "id": "v32round",
+   "clips": [
+    "round"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 9.4
+  },
+  {
+   "id": "v32turn",
+   "clips": [
+    "yourturn"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.0
+  },
+  {
+   "id": "v32q1",
+   "clips": [
+    "q1ask",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.8
+  },
+  {
+   "id": "v32q2",
+   "clips": [
+    "q2ask",
+    "a2",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.4
+  },
+  {
+   "id": "outro31",
+   "clips": [
+    "game1",
+    "game32"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.4
+  },
+  {
+   "id": "outro31like",
+   "clips": [
+    "like31"
+   ],
+   "lead": 0.4,
+   "gap": 0.0,
+   "tail": 1.4
+  },
+  {
+   "id": "outro31b",
+   "clips": [
+    "sub32",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "d4",
+    "e4",
+    "f4",
+    "g4",
+    "a4",
+    "b4",
+    "c5"
+   ],
+   "step": 0.5,
+   "clip": "rem32",
+   "from": "end",
+   "off": 0.3,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c5",
+    "b4",
+    "a4",
+    "g4",
+    "f4"
+   ],
+   "step": 0.7,
+   "clip": "down1",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "cross2",
+   "from": "end",
+   "off": 0.3,
+   "vol": 0.45,
+   "dur": 1.4
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4",
+    "c4"
+   ],
+   "step": 0.8,
+   "clip": "then",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c5",
+    "b4",
+    "a4",
+    "g4",
+    "f4",
+    "e4",
+    "d4",
+    "c4"
+   ],
+   "step": 0.7,
+   "clip": "whole",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "d4",
+    "e4",
+    "f4",
+    "g4",
+    "a4",
+    "b4",
+    "c5"
+   ],
+   "step": 0.5,
+   "clip": "round",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c5",
+    "b4",
+    "a4",
+    "g4",
+    "f4",
+    "e4",
+    "d4",
+    "c4"
+   ],
+   "step": 0.5,
+   "clip": "round",
+   "from": "end",
+   "off": 4.9,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "tick",
+   "clip": "a1",
+   "off": -0.2
+  },
+  {
+   "kind": "pop",
+   "clip": "a2",
+   "off": -0.2
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell",
+   "off": -0.1
+  }
+ ]
+}

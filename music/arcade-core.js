@@ -227,6 +227,14 @@
                 comingSoon: false
             },
             {
+                title: "Down the Scale",
+                description: "Come back down the C major scale! Five fingers down to the thumb, then finger 3 crosses over. Ivory the panda helps.",
+                emoji: "🐼",
+                color: "#2563eb", // Blue
+                file: "down_the_scale.html",
+                comingSoon: false
+            },
+            {
                 title: "Beat Tapper",
                 description: "Feel the beat! Tap along with the drum, keep the beat going when it stops, and decide: steady or wobbly?",
                 emoji: "🥁",

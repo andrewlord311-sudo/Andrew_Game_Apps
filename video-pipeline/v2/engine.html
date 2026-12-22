@@ -2414,6 +2414,33 @@ S.outro31like={cut:true,ui:{ribbon:0,hosts:'bye',bubble:false},build(r){
   fade(this.n,t,wt('like31','channel')-0.2,0.5);iv31show(this.iv,t,L+0.1,false)}};
 S.outro31b=Object.assign({},S.outro12b,{cut:true,build(r){S.outro12b.build.call(this,r);this.iv=ivOut31(r)},update(t,L,c){S.outro12b.update.call(this,t,L,c);iv31show(this.iv,t,L+0.1,false)}});
 
+// ======================================================================== VIDEO 32: the C major scale coming back down, right hand (5 4 3 2 1, finger 3 crosses OVER the thumb, 3 2 1). Ivory returns.
+const ALL32=[[5,14],[4,13],[3,12],[2,11],[1,10],[3,9],[2,8],[1,7]];
+const keys32=(times,len=0.6)=>times.map(([k,a])=>[k,a,a+len]);
+const seq32=(keys,a,step)=>keys.map((k,i)=>[k,a+i*step]);
+const UPK32=[7,8,9,10,11,12,13,14],DNK32=[14,13,12,11,10,9,8,7];
+S.today32=Object.assign({},S.today,{build(r){S.today.build.call(this,r);this.chip.textContent='Season 2 · Nugget 32';this.chip.style.left=(640-this.chip.offsetWidth/2)+'px'}});
+S.v32rem=sc31({noIv:true,state(t,L,c){return {keys:keys32(seq32(UPK32,CL.rem32.end+0.3,0.5),0.48),fingerOf:fo31,chip:['LAST TIME: GOING UP','#7c3aed',L+0.4]}}});
+S.v32ivory=v15s({kb:false,build(r){this.iv=iv31(r,640,230,300);this.nm=chip(r,'IVORY','#0f172a',640,560,'c');this.nm.style.fontSize='54px';this.nm.style.left=(640-this.nm.offsetWidth/2)+'px';this.nm.style.opacity=0},
+ update(t,L,c){iv31show(this.iv,t,L+0.3,t>=CL.hi32b.start);pop(this.nm,t,wt('hi32','ivory')-0.1,0.45)}});
+S.v32a=sc31({badges:ALL32.slice(0,5),state(t,L,c){const d=CL.down1.end-CL.down1.start,a=CL.down1.end+0.4;
+  return {show:[0,1,2,3,4].map(i=>CL.down1.start+d*0.45+i*d*0.11),keys:keys32(seq32(DNK32.slice(0,5),a,0.7),0.65),fingerOf:fo31,chip:['5 · 4 · 3 · 2 · 1','#2563eb',L+0.4]}}});
+S.v32prob=sc31({badges:ALL32.slice(0,5),state(t,L,c){return {show:[0,0,0,0,0].map(()=>L+0.1),keys:[7,8,9].map(k=>[k,wt('prob','notes'),CL.prob.end+2]),chip:['3 NOTES LEFT: E D C','#dc2626',wt('prob','notes')-0.1]}}});
+S.v32cross=sc31({badges:ALL32.slice(0,5),build(r){this.mv=bad31(r,3,KX15(12),440)},
+ state(t,L,c){const go=CL.cross.start+(CL.cross.end-CL.cross.start)*0.3,done=go+1.6,n=CL.cross2.end+0.3;
+  return {show:[0,0,0,0,0].map(()=>L+0.1),keys:[[9,n,n+2]],fingerOf:k=>k===9?2:0,ivUp:t>=CL.cross2.start,chip:[t>=n?'E = FINGER 3':'FINGER 3 CROSSES OVER',F31[2],t>=n?n:go]}},
+ after(t,L,c){const go=CL.cross.start+(CL.cross.end-CL.cross.start)*0.3,p=prog(t,go,1.6),q=p*p*(3-2*p);
+  this.mv.style.opacity=String(clamp(prog(t,L+0.2,0.4)*2.2));this.mv.style.left=(lerp(KX15(12),KX15(9),q)-28)+'px';this.mv.style.top=(440-150*Math.sin(Math.PI*q)-28)+'px';this.mv.style.zIndex=5;
+  if(this.bd[2])this.bd[2].style.opacity=String(clamp(1-q*4+prog(t,CL.cross2.end+0.3,0.4)))}});
+S.v32b=sc31({badges:[[5,14],[4,13],[3,12],[2,11],[1,10],[3,9],[2,8],[1,7]],state(t,L,c){const a=CL.then.end+0.4;
+  return {show:[L+0.1,L+0.1,L+0.1,L+0.1,L+0.1,L+0.1,lerp(CL.then.start,CL.then.end,0.2),lerp(CL.then.start,CL.then.end,0.42)],keys:keys32(seq32([8,7],a,0.8),0.75),fingerOf:fo31,chip:['THEN 2 · 1','#0d9488',L+0.4]}}});
+S.v32whole=sc31({badges:ALL32,state(t,L,c){const a=CL.whole.end+0.4;
+  return {show:ALL32.map(()=>L+0.2),keys:keys32(seq32(DNK32,a,0.7),0.65),fingerOf:fo31,chip:['5 4 3 2 1 · 3 2 1','#7c3aed',L+0.4]}}});
+S.v32round=sc31({badges:ALL32,state(t,L,c){const a=CL.round.end+0.4,b=CL.round.end+4.9;
+  return {show:ALL32.map(()=>L+0.2),keys:keys32(seq32(UPK32,a,0.5).concat(seq32(DNK32,b,0.5)),0.46),fingerOf:fo31,chip:t<b-0.2?['UP: THUMB TUCKS UNDER','#ea580c',L+0.4]:['DOWN: FINGER 3 CROSSES OVER','#0d9488',b-0.2]}}});
+S.v32turn=sc31({state(t,L,c){return {keys:[],chip:['YOUR TURN!','#0d9488',L+0.2]}}});
+S.v32q1=q31(9,3,'q1ask','a1','FINGER 3 CROSSES OVER');S.v32q2=q31(7,1,'q2ask','a2','THE THUMB! FINGER 1');
+
 // ======================================================================== VIDEO 30: ledger lines (treble clef), and the end of Season 1
 const LC30='#ea580c';
 // one stave; each note's head/stem and each note's ledger line(s) are shown separately, so a ledger line can grow before its note arrives
