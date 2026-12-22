@@ -39,3 +39,4 @@ Add to the end; never rewrite.
 - **22 Dec 2026, 20:32** All Aboard stops 5, 11 and 22 built. New clip 'Now another way!' (16 characters, 931 of 1,000 used). Shell Shop started.
 - **22 Dec 2026, 20:54** Catch of the Day built; it draws its own charts and uses the fish we have. Lighthouse Clock started.
 - **22 Dec 2026, 21:20** Lighthouse Clock built. Decision: the seven day names voiced (63 characters; 994 of 1,000 used), because young children can't read them. That ends the voice budget. Build a Boat started.
+- **22 Dec 2026, 21:27** Switch-on step written (`tools/switch_on.py`), with a rehearsal on a separate copy. It refuses until all twelve games exist.

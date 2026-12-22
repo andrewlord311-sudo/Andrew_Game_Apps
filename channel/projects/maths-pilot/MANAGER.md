@@ -9,6 +9,8 @@
 - After a limit pause always start fresh agents. From about 90% used, have each builder write what is left in `REVIEW-<game>.md`.
 - All builders and reviewers from 22 Dec afternoon are past that size: retire each when its current piece ends.
 - Voice: 6 characters left: no more voicing. Takes are in `~/Movies/Maths pilot/voice takes`.
+- Switch-on: `python3 tools/switch_on.py --try` rehearses on a fresh copy (uses committed files). `--for-real` ONLY after Andrew says yes. To do before the end: run the rehearsal, serve that folder, look at `/maths/`.
+- Quick replay of stages in both browsers: `node tools/replay.mjs <slug> 21:3 31:1`.
 - Telegram about every hour, and at stage ends, pauses and the finish.
 - Still to do after the games: party check, whole-site check from a clean start, home-page switch script (door on `/maths/`, noindex off, sitemap) tested on a branch, `DONE.md`, the maths line in `PLAN.md`, the vault note.
 
