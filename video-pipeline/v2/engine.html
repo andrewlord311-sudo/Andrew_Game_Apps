@@ -2469,6 +2469,32 @@ S.v33q1=q31(9,3,'q1ask','a1','FINGER 3: THE MIDDLE ONE');
 S.v33q2=sc31({build(r){hand33(this,r)},state(t,L,c){const a=CL.a2.start-0.2;return {ivUp:t>=a,keys:t>=a?[[8,a,a+3.5]]:[],fingerOf:fo33,chip:t>=a?['D IS UNDER YOUR THUMB',F31[0],a]:['?','#475569',CL.q2ask.start]}},
  after(t,L){const go=CL.q2ask.start+0.5,p=ease33(prog(t,go,1.0));place33(this,t,L+0.1,p,90*Math.sin(Math.PI*p))}});
 
+// ======================================================================== VIDEO 34: the left hand (5 3 1 on C E G, the lower octave), the move, the chords, then both hands taking turns.
+const loL=k=>k<=4&&k%2===0?4-k:(k%2?5-k:4-k);   // finger index (finger-1) for low keys: C=5 E=3 G=1, D=5 F=3 A=1
+function hand34(self,r){self.h=[5,3,1].map((f,i)=>bad31(r,f,KX15(2*i),440))}
+function place34(self,t,show,off,lift){self.h.forEach((d,i)=>{pop(d,t,show,0.4);d.style.left=(KX15(2*i)+off*DX33()-28)+'px';d.style.top=(440-(lift||0)-28)+'px'})}
+S.today34=Object.assign({},S.today,{build(r){S.today.build.call(this,r);this.chip.textContent='Season 2 · Nugget 34';this.chip.style.left=(640-this.chip.offsetWidth/2)+'px'}});
+S.v34rem=sc31({noIv:true,badges:[[1,7],[3,9],[5,11]],state(t,L,c){const a=CL.rem.end+0.4;return {show:[L+0.3,L+0.5,L+0.7],keys:seq32([7,9,11],a,0.7).map(([k,x])=>[k,x,x+0.65]),fingerOf:fo33,chip:['LAST TIME: RIGHT HAND','#475569',L+0.3]}}});
+S.v34home=sc31({noIv:true,badges:[[5,0],[4,1],[3,2],[2,3],[1,4]],state(t,L,c){const a=CL.home.end+0.3;return {show:[0,1,2,3,4].map(i=>L+0.4+i*0.25),keys:seq32([0,1,2,3,4],a,0.55).map(([k,x])=>[k,x,x+0.5]),fingerOf:k=>4-k,chip:['LEFT HAND: LITTLE FINGER ON C','#7c3aed',L+0.4]}}});
+S.v34skip=sc31({build(r){hand34(this,r)},state(t,L,c){const a=CL.skip.end+0.4;return {ivUp:t>=CL.skip.start&&t<CL.skip.start+2,keys:seq32([0,2,4],a,0.8).map(([k,x])=>[k,x,x+0.75]),fingerOf:loL,chip:['FINGERS 5 · 3 · 1','#2563eb',L+0.5]}},after(t){place34(this,t,CL.skip.start+(CL.skip.end-CL.skip.start)*0.4,0,0)}});
+function chord34(keys,id,name,col,off){return sc31({noIv:true,build(r){hand34(this,r);this.hm=harm15(r,985,500,150)},
+ state(t,L,c){const a=CL[id].end+0.4;return {keys:[a,a+1.6].flatMap(x=>keys.map(k=>[k,x,x+1.4])),fingerOf:loL,chip:[name,col,CL[id].start+(CL[id].end-CL[id].start)*0.65]}},
+ after(t,L){place34(this,t,L+0.1,off,0);harmShow(this.hm,t,L+0.3,t>=CL[id].end+0.4?'cheer':'wave')}})}
+S.v34chordc=chord34([0,2,4],'cchord','C MAJOR CHORD','#7c3aed',0);
+S.v34chordd=chord34([1,3,5],'dchord','D MINOR CHORD','#db2777',1);
+S.v34move=sc31({build(r){hand34(this,r)},state(t,L,c){return {keys:[],chip:['LIFT AND MOVE ➜','#ea580c',L+0.4]}},
+ after(t,L){const go=CL.move.start+(CL.move.end-CL.move.start)*0.6,p=ease33(prog(t,go,1.3));place34(this,t,L+0.1,p,110*Math.sin(Math.PI*p))}});
+S.v34new=sc31({build(r){hand34(this,r)},state(t,L,c){const a=CL.new.end+0.4;return {ivUp:t>=CL.new.start&&t<CL.new.start+2,keys:seq32([1,3,5],a,0.8).map(([k,x])=>[k,x,x+0.75]),fingerOf:loL,chip:['SAME FINGERS: D · F · A','#7c3aed',L+0.4]}},after(t,L){place34(this,t,L+0.1,1,0)}});
+S.v34tune=sc31({build(r){hand33(this,r);this.rh=this.h;hand34(this,r)},
+ state(t,L,c){const e=CL.tune.end,lh=k=>k<7?loL(k):fo33(k);const q=[[0,2,4,0.5],[7,9,11,2.3],[1,3,5,4.1],[8,10,12,5.9]].flatMap(([a,b,d,o])=>seq32([a,b,d],e+o,0.55).map(([k,x])=>[k,x,x+0.5])).concat([0,2,4].map(k=>[k,e+8.0,e+9.2]),[7,9,11].map(k=>[k,e+9.3,e+10.9]));
+  return {keys:q,fingerOf:lh,chip:['TAKE TURNS: LEFT, THEN RIGHT','#2563eb',L+0.4]}},
+ after(t,L){const e=CL.tune.end,p=ease33(prog(t,e+3.6,0.45))-ease33(prog(t,e+7.4,0.45)),hop=60*Math.sin(Math.PI*clamp(Math.abs(p)));place34(this,t,L+0.1,p,hop);
+  const l=this.h;this.h=this.rh;place33(this,t,L+0.1,p,hop);this.h=l}});
+S.v34turn=sc31({state(t,L,c){return {keys:[],chip:['YOUR TURN!','#0d9488',L+0.2]}}});
+S.v34q1=q31(0,5,'q1ask','a1','FINGER 5: THE LITTLE ONE');
+S.v34q2=sc31({build(r){hand34(this,r)},state(t,L,c){const a=CL.a2.start-0.2;return {ivUp:t>=a,keys:t>=a?[[5,a,a+3.5]]:[],fingerOf:loL,chip:t>=a?['A IS UNDER YOUR THUMB',F31[0],a]:['?','#475569',CL.q2ask.start]}},
+ after(t,L){const go=CL.q2ask.start+0.5,p=ease33(prog(t,go,1.0));place34(this,t,L+0.1,p,90*Math.sin(Math.PI*p))}});
+
 // ======================================================================== VIDEO 30: ledger lines (treble clef), and the end of Season 1
 const LC30='#ea580c';
 // one stave; each note's head/stem and each note's ledger line(s) are shown separately, so a ledger line can grow before its note arrives

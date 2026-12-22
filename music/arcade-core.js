@@ -243,6 +243,14 @@
                 comingSoon: false
             },
             {
+                title: "Left Hand's Turn",
+                description: "Your left hand plays C, E and G, moves up, then both hands take turns.",
+                emoji: "🤚",
+                color: "#2563eb", // Blue
+                file: "left_hand_turn.html",
+                comingSoon: false
+            },
+            {
                 title: "Beat Tapper",
                 description: "Feel the beat! Tap along with the drum, keep the beat going when it stops, and decide: steady or wobbly?",
                 emoji: "🥁",

@@ -1,0 +1,518 @@
+{
+ "title": "Left Hand's Turn",
+ "titleAt": "left",
+ "nugget": 34,
+ "game": "Left Hand's Turn",
+ "gameFile": "left_hand_turn.html",
+ "todayLead": "Today we are going to learn about",
+ "beats": [],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "a1": 4.8,
+  "a2": 4.8,
+  "qwell": 1.2
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today we are going to learn about… your left hand!",
+   "show": "Today we are going to learn about… your left hand!",
+   "speed": 0.85
+  },
+  {
+   "id": "rem",
+   "who": "melody",
+   "text": "Last time, your right hand did this.",
+   "show": "Last time, your right hand did this.",
+   "speed": 0.82
+  },
+  {
+   "id": "home",
+   "who": "melody",
+   "text": "Now your left hand. Little finger on C, thumb on G.",
+   "show": "Now your left hand. Little finger on C, thumb on G.",
+   "speed": 0.8
+  },
+  {
+   "id": "skip",
+   "who": "ivory",
+   "text": "Miss one out! Five, three, one.",
+   "show": "Miss one out! Five, three, one.",
+   "speed": 0.8
+  },
+  {
+   "id": "cchord",
+   "who": "melody",
+   "text": "All together now… that is the chord of C major!",
+   "src": "../video33/cchord"
+  },
+  {
+   "id": "move",
+   "who": "barnaby",
+   "text": "I love low notes! Now move your hand up one key.",
+   "show": "I love low notes! Now move your hand up one key.",
+   "speed": 0.8
+  },
+  {
+   "id": "new",
+   "who": "ivory",
+   "text": "Same fingers… new notes! D, F and A.",
+   "src": "../video33/new"
+  },
+  {
+   "id": "dchord",
+   "who": "melody",
+   "text": "And all together… D minor!",
+   "src": "../video33/dchord"
+  },
+  {
+   "id": "tune",
+   "who": "melody",
+   "text": "Now your two hands take turns. Listen!",
+   "show": "Now your two hands take turns. Listen!",
+   "speed": 0.82
+  },
+  {
+   "id": "yourturn",
+   "who": "barnaby",
+   "text": "Your turn! Can you name the fingers?",
+   "src": "../video32/yourturn"
+  },
+  {
+   "id": "q1ask",
+   "who": "melody",
+   "text": "Left hand: which finger plays C?",
+   "show": "Left hand: which finger plays C?",
+   "speed": 0.82
+  },
+  {
+   "id": "a1",
+   "who": "ivory",
+   "text": "Your little finger… five!",
+   "show": "Your little finger… five!",
+   "speed": 0.82
+  },
+  {
+   "id": "q2ask",
+   "who": "barnaby",
+   "text": "We move up one key. Which note is under your thumb?",
+   "show": "We move up one key. Which note is under your thumb?",
+   "speed": 0.82
+  },
+  {
+   "id": "a2",
+   "who": "ivory",
+   "text": "It's A!",
+   "show": "It's A!",
+   "speed": 0.82
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "game34",
+   "who": "ivory",
+   "text": "Now come and play Left Hand's Turn.",
+   "show": "Now come and play Left Hand's Turn.",
+   "speed": 0.82
+  },
+  {
+   "id": "like31",
+   "who": "barnaby",
+   "text": "And if you liked this Nugget, please give it a like! It helps the channel grow.",
+   "src": "../video31/like31"
+  },
+  {
+   "id": "sub34",
+   "who": "melody",
+   "text": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today34",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.8
+  },
+  {
+   "id": "v34rem",
+   "clips": [
+    "rem"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v34home",
+   "clips": [
+    "home"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.0
+  },
+  {
+   "id": "v34skip",
+   "clips": [
+    "skip"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.6
+  },
+  {
+   "id": "v34chordc",
+   "clips": [
+    "cchord"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.6
+  },
+  {
+   "id": "v34move",
+   "clips": [
+    "move"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.4
+  },
+  {
+   "id": "v34new",
+   "clips": [
+    "new"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.6
+  },
+  {
+   "id": "v34chordd",
+   "clips": [
+    "dchord"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.6
+  },
+  {
+   "id": "v34tune",
+   "clips": [
+    "tune"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 11.4
+  },
+  {
+   "id": "v34turn",
+   "clips": [
+    "yourturn"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.0
+  },
+  {
+   "id": "v34q1",
+   "clips": [
+    "q1ask",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.8
+  },
+  {
+   "id": "v34q2",
+   "clips": [
+    "q2ask",
+    "a2",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.4
+  },
+  {
+   "id": "outro31",
+   "clips": [
+    "game1",
+    "game34"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.4
+  },
+  {
+   "id": "outro31like",
+   "clips": [
+    "like31"
+   ],
+   "lead": 0.4,
+   "gap": 0.0,
+   "tail": 1.4
+  },
+  {
+   "id": "outro31b",
+   "clips": [
+    "sub34",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0.7,
+   "clip": "rem",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c3",
+    "d3",
+    "e3",
+    "f3",
+    "g3"
+   ],
+   "step": 0.55,
+   "clip": "home",
+   "from": "end",
+   "off": 0.3,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c3",
+    "e3",
+    "g3"
+   ],
+   "step": 0.8,
+   "clip": "skip",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c3",
+    "e3",
+    "g3"
+   ],
+   "step": 0.0,
+   "clip": "cchord",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.5
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c3",
+    "e3",
+    "g3"
+   ],
+   "step": 0.0,
+   "clip": "cchord",
+   "from": "end",
+   "off": 2.0,
+   "vol": 0.45,
+   "dur": 1.5
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d3",
+    "f3",
+    "a3"
+   ],
+   "step": 0.8,
+   "clip": "new",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d3",
+    "f3",
+    "a3"
+   ],
+   "step": 0.0,
+   "clip": "dchord",
+   "from": "end",
+   "off": 0.4,
+   "vol": 0.45,
+   "dur": 1.5
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d3",
+    "f3",
+    "a3"
+   ],
+   "step": 0.0,
+   "clip": "dchord",
+   "from": "end",
+   "off": 2.0,
+   "vol": 0.45,
+   "dur": 1.5
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c3",
+    "e3",
+    "g3"
+   ],
+   "step": 0.55,
+   "clip": "tune",
+   "from": "end",
+   "off": 0.5,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0.55,
+   "clip": "tune",
+   "from": "end",
+   "off": 2.3,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d3",
+    "f3",
+    "a3"
+   ],
+   "step": 0.55,
+   "clip": "tune",
+   "from": "end",
+   "off": 4.1,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4",
+    "f4",
+    "a4"
+   ],
+   "step": 0.55,
+   "clip": "tune",
+   "from": "end",
+   "off": 5.9,
+   "vol": 0.45,
+   "dur": 1.1
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c3",
+    "e3",
+    "g3"
+   ],
+   "step": 0.0,
+   "clip": "tune",
+   "from": "end",
+   "off": 8.0,
+   "vol": 0.45,
+   "dur": 1.8
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4",
+    "e4",
+    "g4"
+   ],
+   "step": 0.0,
+   "clip": "tune",
+   "from": "end",
+   "off": 9.3,
+   "vol": 0.45,
+   "dur": 1.8
+  },
+  {
+   "kind": "tick",
+   "clip": "a1",
+   "off": -0.2
+  },
+  {
+   "kind": "pop",
+   "clip": "a2",
+   "off": -0.2
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell",
+   "off": -0.1
+  }
+ ]
+}
