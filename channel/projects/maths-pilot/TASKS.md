@@ -4,11 +4,11 @@ Status: `todo` · `doing` · `checking` · `done` · `blocked` · `dropped`. Onl
 
 | # | Stage | Job | Agent | Done when | Status |
 |---|---|---|---|---|---|
-| 1 | 1 | Read Muse's latest notes; ask her to hold number batches 1 to 3 | Manager | Note pushed | todo |
-| 2 | 1 | Curriculum: Reception, Year 1, Year 2, plus the 2026 draft changes | maths-researcher | `CURRICULUM.md`, every line sourced | todo |
+| 1 | 1 | Read Muse's latest notes; ask her to hold number batches 1 to 3 | Manager | Note pushed | done |
+| 2 | 1 | Curriculum: Reception, Year 1, Year 2, plus the 2026 draft changes | maths-researcher | `CURRICULUM.md`, every line sourced | doing |
 | 3 | 1 | How the best early maths teaching orders and shows ideas; common mistakes children make | maths-researcher | Section in `CURRICULUM.md`, sourced | todo |
 | 3a | 1 | Lay each strand out across Reception, Year 1 and Year 2, with what each step builds on | maths-researcher (same agent as 2) | `PROGRESSION.md`, one row per strand, each cell pointing to numbered lines in `CURRICULUM.md` | todo |
-| 4 | 1 | List reusable parts: sounds, clips, characters, scripts, existing number games | maths-runner | `REUSE.md` with paths | todo |
+| 4 | 1 | List reusable parts: sounds, clips, characters, scripts, existing number games | maths-runner | `REUSE.md` with paths | doing |
 | 5 | 1 | Check the research, including that each idea is in the right year | maths-checker | Gate 1 passed | todo |
 | 6 | 2 | Choose the shape, path, games and voice list | maths-designer | `DESIGN.md` | todo |
 | 7 | 2 | Characters: three or four, with personalities and looks | maths-designer, then maths-artist | Character sheet, drawn and moving | todo |
