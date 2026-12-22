@@ -1,7 +1,13 @@
 {
  "name": "Maths pilot",
  "voice_cap": 1000,
- "voice": [],
+ "voice": [
+  {
+   "chars": 214,
+   "what": "numbers",
+   "at": "2026-12-22T14:04:20"
+  }
+ ],
  "agents": [
   {
    "agent": "maths-researcher",
@@ -35,15 +41,19 @@
    "model": "Sonnet",
    "job": "Seven fixes from gate 1",
    "start": "2026-12-22T13:56:23",
-   "tokens": -165,
+   "tokens": 4000,
    "result": "ok",
-   "end": "2026-12-22T13:57:09"
+   "end": "2026-12-22T13:57:09",
+   "note": "estimate: second round in the same context"
   },
   {
    "agent": "maths-designer",
    "model": "Opus",
    "job": "Shape, path, games, characters, voice list",
-   "start": "2026-12-22T13:57:09"
+   "start": "2026-12-22T13:57:09",
+   "tokens": 87828,
+   "result": "ok",
+   "end": "2026-12-22T14:03:25"
   }
  ]
 }
