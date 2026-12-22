@@ -373,7 +373,7 @@ const RANGE = {
   '19.4': W(fr, [...frs(1, 2, 2, 20), ...frs(1, 4, 4, 20)]),
   '30.1': W(q => q.take + '/' + q.parts + (q.cm || q.shape), cross(['1/3', '1/4', '2/4', '3/4'], ['circle', 'square', 'rectangle', 12, 24]).map(p => p.join(''))), '30.2': W(fr, [...frs(1, 3, 3, 30), ...frs(1, 4, 4, 40)]),
   '30.3': W(fr, [...frs(2, 4, 4, 40), ...frs(3, 4, 4, 40)]), '30.4': K(q => q.total % q.parts === 0 && q.total <= 40), '30.5': K(q => q.kind === 'cover' || (q.kind === 'write' && q.total % 4 === 0 && ((q.take === 2 && q.parts === 4 && q.total <= 40) || (q.take === 1 && q.parts === 2 && q.total <= 20)))),
-  '17.1': K(q => (q.coins || [q.price]).every(c => c <= 10)), '17.2': K(q => (q.coins || [q.price]).every(c => c <= 50)), '17.3': K(q => (q.coins || [q.price]).every(c => c >= 100)),
+  '17.1': K(q => (q.coins || [q.price]).every(c => c <= 10)), '17.2': K(q => (q.coins || [q.price]).every(c => c <= 50)), '17.3': K(q => (q.coins || [q.price]).every(c => c >= 100) || (q.kind === 'more' && q.coins.includes(100) && q.coins.some(c => [2, 10, 50].includes(c)))),
   '28.1': W(q => q.price, R(3, 20)), '28.2': W(q => q.price, R(21, 99)), '28.3': W(q => q.price, R(300, 5000, 100)), '28.4': W(q => q.price, [...R(3, 99), ...R(300, 5000, 100)]),
   '28.5': W(q => asc(q.items), cross(R(1, 49), R(1, 49)).filter(([a, b]) => a <= b && a + b <= 50)), '28.6': W(q => q.paid + '-' + q.price, [10, 20, 50].flatMap(p => R(1, p - 1).map(c => p + '-' + c))), '28.7': W(q => q.paid + '-' + q.price, R(5, 95, 5).map(c => '100-' + c)),
   '21.1': W(q => [...q.cards].sort((a, b) => SCENE[a] - SCENE[b]).join(), scenes(3)), '21.2': W(q => [...q.cards].sort((a, b) => SCENE[a] - SCENE[b]).join(), scenes(4)),

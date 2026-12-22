@@ -431,7 +431,10 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Shell Shop",
-   "start": "2026-12-22T20:30:32"
+   "start": "2026-12-22T20:30:32",
+   "tokens": 174009,
+   "result": "ok",
+   "end": "2026-12-22T21:28:31"
   },
   {
    "agent": "maths-builder",
@@ -447,6 +450,12 @@
    "model": "Sonnet",
    "job": "Build a Boat and snap.js",
    "start": "2026-12-22T21:19:07"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Turn and Go",
+   "start": "2026-12-22T21:28:31"
   }
  ]
 }

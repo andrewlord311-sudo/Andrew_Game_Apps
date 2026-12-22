@@ -8,13 +8,16 @@
 // Stop 28: 1 make 3p-20p; 2 21p-99p; 3 £3-£50; 4 another way; 5 two items to 50p; 6 change from 10p,20p,50p; 7 £1 in fives.
 (function (root) {
   var COINS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
-  function coinStage(fresh, choices) {
+  // How wide each looks (mm). Half the "which has more" pairs have the smaller coin worth more, so size is no clue.
+  var WIDE = { 1: 20.3, 2: 25.9, 5: 18, 10: 24.5, 20: 21.4, 50: 27.3, 100: 23.4, 200: 28.4, 500: 125, 1000: 132, 2000: 139, 5000: 146 };
+  function coinStage(fresh, choices, old) {
     return function () {
-      var match = fresh.map(function (c) { return { kind: 'match', price: c, choices: choices }; }), more = [];
+      var match = fresh.map(function (c) { return { kind: 'match', price: c, choices: choices }; }), more = [], tricky = [];
       choices.forEach(function (a) { choices.forEach(function (b) {
-        if (a !== b && (fresh.indexOf(a) >= 0 || fresh.indexOf(b) >= 0)) more.push({ kind: 'more', coins: [a, b] });
+        if (a !== b && (fresh.indexOf(a) >= 0 || fresh.indexOf(b) >= 0)) (WIDE[a] < WIDE[b] === a > b ? tricky : more).push({ kind: 'more', coins: [a, b] });
       }); });
-      return [{ w: match.length, list: match }, { w: 2 * match.length, list: more }];
+      (old || []).forEach(function (c) { tricky.push({ kind: 'more', coins: [c, 100] }, { kind: 'more', coins: [100, c] }); });
+      return [{ w: match.length, list: match }, { w: match.length, list: more }, { w: match.length, list: tricky }];
     };
   }
   function greedy(v) {
@@ -24,6 +27,7 @@
   }
   function other(used) {       // break the biggest coin that can be broken, or join pennies
     var c = used.slice().sort(function (a, b) { return b - a; });
+    if (c.every(function (v) { return v >= 100; })) return c[0] > 100 ? greedy(c[0] - 100).concat(100, c.slice(1)) : c.length > 1 ? greedy(c.length * 100) : [50, 50];
     if (c[0] > 1) return greedy(c[0] - 1).concat(1, c.slice(1));
     return greedy(c.length);
   }
@@ -33,7 +37,7 @@
   function change(paid, step) { return range(step, paid - step, step).map(function (p) { return { kind: 'change', paid: paid, price: p }; }); }
   var STAGES = {
     17: [coinStage([1, 2, 5, 10], [1, 2, 5, 10]), coinStage([20, 50], [1, 2, 5, 10, 20, 50]),
-         coinStage([100, 200, 500, 1000, 2000, 5000], [100, 200, 500, 1000, 2000, 5000])],
+         coinStage([100, 200, 500, 1000, 2000, 5000], [100, 200, 500, 1000, 2000, 5000], [2, 10, 50])],
     28: [make(3, 20), make(21, 99), make(3, 50, 100),
          function () {
            var f = function (p) { return { kind: 'another', price: p, used: greedy(p) }; };

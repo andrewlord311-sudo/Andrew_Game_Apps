@@ -10,6 +10,9 @@ This follows real money; changing it means changing the questions or drawing mon
 For the kit / questions, not forked:
 - Q.answer for "another way" in pounds returns penny coins; the game works out its own pounds-only set for reveal and tests.
 - The kit hat is cropped in game.js (small inside its own box).
-- Clip `another-way` not yet in maths/kit/voice/ (silent until added).
+- Clip `another-way` is now in maths/kit/voice/ and used.
 
 Weak: notes are small in the purse on short landscape; 60p-99p makes many small seats on phones; story and cover need a person's eye.
+
+Tested: all 10 stages (right, slip and mend, four slips to reveal, rest of round) in WebKit and Chrome at 1024x768, 390x844, 568x320; drag and keyboard; check_page.mjs clean.
+Not tested: a real touch screen, sound by ear, 768x1024 / 844x390 / 320x568 play (check_page covers load only for some).

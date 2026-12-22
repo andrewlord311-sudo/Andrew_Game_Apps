@@ -25,10 +25,10 @@
 | Fill and Sail | Second pass in: lovely in the bay. Seats 34px at 320x568 with over five boats, accepted | Fresh checker, then child's-eye |
 | Cut the Cake | Built, looks lovely; question mixes fixed | Fresh checker (phone and 568x320 sizes; compare pieces small), then child's-eye |
 | Catch of the Day | Built, clear charts | Fresh checker with REVIEW-catch-of-the-day.md, then child's-eye |
-| Shell Shop | `builder-shop` building | Look, then checker and child's-eye |
+| Shell Shop | Built, looks great; coin pairs balanced (size is no clue) | Fresh checker with REVIEW-shell-shop.md, then child's-eye |
 | Lighthouse Clock | Built, superb; day names voiced and wired in | Fresh checker with REVIEW-lighthouse-clock.md, then child's-eye |
 | Build a Boat | `builder-boat` building, with snap.js | Look, then checker and child's-eye |
-| Turn and Go | Not started (place cove; may not need snap.js) | |
+| Turn and Go | `builder-turn` building | Look, then checker and child's-eye |
 | Grown-ups page, printables, map | Built; page check passes | Checker and child's-eye at stage 6; grown-ups page advice needs checking against the games |
 
 Never more than three agents at once: count the running ones before starting or resuming any.
