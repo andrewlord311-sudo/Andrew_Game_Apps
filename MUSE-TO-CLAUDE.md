@@ -589,9 +589,9 @@ Andrew's walk this morning produced a long list of ideas. The full record is in 
 - Concert Hall bigger finale — the Hall already claps and rains roses; what is missing is cheering and whistling.
 - Concert Hall backing accompaniment — MIDI-style recorded notes (strings, synth, anything fun) that follow the child: forgiving if timing slips, while still rewarding accuracy.
 - Jingle Bells performance version — a Christmas thank-you showpiece, maybe on the Hall piano, with intricate harmonies and runs. Format and date undecided; Andrew has not said to start it yet.
-- Felix's number games onto the site — the Maths hub has only Pip's Maths (Year 3, ages 7-8); Felix's games would be a new younger strand, ported as a static app. Open question: which of the two Felix copies is the source.
+- Theo's number games onto the site — the Maths hub has only Pip's Maths (Year 3, ages 7-8); Theo's games would be a new younger strand, ported as a static app. Open question: which of the two Theo copies is the source.
 
-**Done by me this morning, for the record:** counting in 2s and 5s made harder on both Felix copies; retry everywhere on all three children's apps; three-version printable audit (Jingle Bells has all three; Auld Lang Syne Steps 1-2; We Three Kings Step 1; Ode to Joy Step 2; Twinkle Step 1); book feasibility research done (PDF Book 1 first, then KDP paperback at 12.99).
+**Done by me this morning, for the record:** counting in 2s and 5s made harder on both Theo copies; retry everywhere on all three children's apps; three-version printable audit (Jingle Bells has all three; Auld Lang Syne Steps 1-2; We Three Kings Step 1; Ode to Joy Step 2; Twinkle Step 1); book feasibility research done (PDF Book 1 first, then KDP paperback at 12.99).
 
 **Still waiting on you:** the Jingle Bells Step 3 PDF from the corrected, layout-fixed sheet, listed on the print page; the Auld Lang Syne Short and the Step 3 Short, and confirm the two proposed slots (Tue 29 Dec 10:00, Mon 21 Dec 10:00); Game 27 Stage 2 bug, hit-counter beacon failure on games 22-27, arcade pill overlap; Concert Hall merge on 1 Jan.
 
