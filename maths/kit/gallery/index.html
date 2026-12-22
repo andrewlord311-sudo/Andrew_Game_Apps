@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Tenpenny Harbour: the art kit</title><link rel="stylesheet" href="/maths/kit/harbour.css">
+<style>
+body.g{margin:0;background:#dff3f7;color:var(--ink);font:600 1.05rem/1.4 var(--body)} .g main{max-width:1240px;margin:auto;padding:20px 16px 60px} .g h2{font:400 1.7rem/1.1 var(--head);margin:34px 0 10px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px} .cell{background:#fff8ea;border-radius:22px;padding:14px 12px 8px;text-align:center;overflow:hidden} .cell .pic{height:190px;padding-top:12px} .cell .pic.tall{height:250px}
+.bobs{display:flex;flex-wrap:wrap;gap:26px 22px;align-items:flex-end;background:#fff8ea;border-radius:22px;padding:34px 20px 18px} .bobs figure{margin:0;text-align:center;font-size:.85rem} .bobs figure div{width:72px;margin:auto} .bobs .s div{width:40px}
+.boats{display:flex;flex-wrap:wrap;gap:30px;align-items:flex-end;background:#6cc6da;border-radius:22px;padding:30px 24px} .fleet{position:relative;width:min(560px,100%)} .fleet.one{width:165px}
+.seat{position:absolute} iframe{display:block;width:100%;height:min(76vh,760px);border:0;border-radius:22px;margin-top:12px;background:#8fd3ee} .bar{display:flex;flex-wrap:wrap;gap:14px 12px;align-items:center}
+@media(max-width:700px){.row{grid-template-columns:repeat(2,1fr)}}
+/* the demonstration stage */
+.demo-boat{position:absolute;left:50%;top:33%;width:min(94vw,72vh);transform:translateX(-50%)} .demo-q{position:absolute;bottom:3%} .demo-bell{position:absolute;right:max(2vw,8px);bottom:3%}
+@media(orientation:portrait){.demo-boat{top:43%;width:min(92vw,58vh)}}
+</style></head><body>
+<script src="/maths/kit/characters.js"></script><script src="/maths/kit/scene.js"></script>
+<script>
+const H = HARBOUR, q = new URLSearchParams(location.search);
+function fleet(opts, count, looks) { const b = H.boat(opts); return `<div style="position:relative">${b.svg}${b.seats.map((s, i) => `<div class="seat" style="left:${s.x}%;top:${s.y}%;width:${s.w}%;height:${s.h}%">${i < count ? H.bob({ look: looks || (i % 4 ? "ahead" : "happy") }) : ""}</div>`).join("")}</div>`; }
+if (q.get("only") === "scene") {                       // one full screen, as a game would build it
+  document.documentElement.className = "hb-page";
+  document.body.innerHTML = `<div class="hb-stage"><div class="hb-play" style="pointer-events:none">
+    <div class="demo-boat"><div class="hb-afloat">${fleet({ flag: "10", glow: [9] }, 9)}</div></div>
+    <div class="demo-q" style="left:21%;width:min(24vw,27vh);height:min(23vw,24vh)">${H.who.dollop({ pose: "point" })}</div>
+    <div class="demo-q" style="left:52%;width:min(11vw,9vh);height:min(12vw,10vh)">${H.bob({ look: "up", suitcase: true })}</div>
+    <button class="hb-bell is-ready demo-bell" aria-label="Ring the bell">${H.bell()}</button></div></div>`;
+  const stage = document.querySelector(".hb-stage"), s = H.scene(stage, { time: q.get("time") || "day", weather: q.get("weather") || "clear" });
+  document.querySelector(".hb-bell").onclick = e => { const b = e.currentTarget; b.classList.remove("is-ringing"); void b.offsetWidth; b.classList.add("is-ringing"); };
+  if (q.get("tap")) q.get("tap").split(",").forEach(s.surprise);
+  window.addEventListener("message", e => { if (e.origin !== location.origin) return; if (e.data.still != null) H.still(stage, e.data.still); else s.set(e.data); });
+} else {
+  document.body.className = "g";
+  const poses = ["idle", "happy", "oops", "point", "joke"], people = { dollop: "Dollop", twill: "Twill", snick: "Snick", fettle: "Fettle" }, jokes = { dollop: "takes the last seat", twill: "what fish?", snick: "that last biscuit", fettle: "one piece left" };
+  document.body.innerHTML = `<main><h1 class="hb-title">Tenpenny Harbour: the art kit</h1>
+    <h2>The harbour</h2><div class="bar">${["dawn", "day", "dusk", "night"].map(t => `<button class="hb-btn hb-btn--sun" data-t="${t}">${t}</button>`).join("")}<button class="hb-btn" data-w>fog</button><button class="hb-btn hb-btn--go" data-s>hold still</button></div>
+    <iframe title="A full scene" src="?only=scene"></iframe><p>Tap the cloud, the lighthouse, the sea on the left and the barrel.</p>
+    ${Object.keys(people).map(k => `<h2>${people[k]}</h2><div class="row">${poses.map(p => `<div class="cell"><div class="pic${k === "twill" ? " tall" : ""}">${H.who[k]({ pose: p })}</div>${p === "joke" ? jokes[k] : p}</div>`).join("")}</div>`).join("")}
+    <h2>The Bobs</h2><div class="bobs">${["ahead", "left", "right", "up", "down", "happy", "wow", "worried", "asleep"].map(l => `<figure><div>${H.bob({ look: l })}</div>${l}</figure>`).join("")}${["bobble", "rain", "captain", "party", "bow"].map(h => `<figure><div>${H.bob({ hat: h })}</div>${h}</figure>`).join("")}<figure style="margin-right:12px"><div>${H.bob({ look: "worried", suitcase: true })}</div>suitcase</figure><figure><div>${H.ghostBob()}</div>ghost</figure><figure><div>${H.ghostBob({ glow: true })}</div>glowing</figure>
+      ${["ahead", "left", "happy", "wow"].map(l => `<figure class="s"><div>${H.bob({ look: l })}</div>40px</figure>`).join("")}</div>
+    <h2>The boats</h2><div class="boats"><div class="fleet">${fleet({}, 0)}</div><div class="fleet">${fleet({ flag: "7", colour: "#2f9e8f" }, 7)}</div><div class="fleet one">${fleet({ seats: 1, colour: "#8a63d2", flag: "1" }, 1)}</div></div>
+    <h2>The bell and buttons</h2><div class="bar"><button class="hb-bell is-ready" aria-label="Bell">${H.bell()}</button><button class="hb-btn hb-btn--go">Play</button><button class="hb-btn hb-btn--choice">7</button><button class="hb-btn hb-btn--round" aria-label="Back">&#8592;</button><button class="hb-btn" disabled>Resting</button></div></main>`;
+  const f = document.querySelector("iframe"), send = m => f.contentWindow.postMessage(m, location.origin); let fog = false, still = false;
+  document.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.t) send({ time: b.dataset.t }); if ("w" in b.dataset) send({ weather: (fog = !fog) ? "fog" : "clear" }); if ("s" in b.dataset) { send({ still: still = !still }); b.textContent = still ? "move again" : "hold still"; } if (b.classList.contains("hb-bell")) { b.classList.remove("is-ringing"); void b.offsetWidth; b.classList.add("is-ringing"); } });
+}
+</script></body></html>

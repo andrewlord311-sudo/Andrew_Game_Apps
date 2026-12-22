@@ -13,3 +13,4 @@ Add to the end; never rewrite.
 - **22 Dec 2026, 14:20** Gate 2 failed first time: 19 faults, all accepted, back to the designer. Shared runner started alongside, since none of the faults touch it.
 - **22 Dec 2026, 14:25** Gate 2 passed: all 19 faults fixed, then a script confirmed that all 83 curriculum lines have a home, no stop leans on a later one, and the path's links agree both ways.
 - **22 Dec 2026, 14:28** All words and prompts voiced: 915 of 1,000 characters used in total, 85 kept for retakes. Every clip checked by transcript; five were recut free from the saved takes. The takes are in `~/Movies/Maths pilot/voice takes`, not in the repo.
+- **22 Dec 2026, 14:35** Characters, harbour scene, shared runner, grown-ups page and six printables in. Manager looked at the art and the printables. The map has started; the boat engine and All Aboard stop 1 are being built.

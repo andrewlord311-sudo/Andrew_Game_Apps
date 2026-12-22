@@ -1,0 +1,170 @@
+/* Tenpenny Harbour: colours, type, the full-screen stage, buttons, the bell, and how everyone moves.
+   Only transform and opacity are ever animated, so an old iPad can keep up. */
+@import url("/music/fonts.css");
+
+:root {
+  --ink: #2b2250; --cream: #fff8ea; --paper: #fffdf7; --brass: #ffc737; --brass-dark: #b46a14;
+  --sea: #1f8fb8; --sea-deep: #0f5f8c; --bob: #ffd02e; --coral: #ff7657; --rust: #c4683c; --lime: #b9e23f; --scarf: #ec4040;
+  --yes: #17a673; --yes-dark: #0c7550; --try: #f08a24;
+  --head: "Fredoka One", "Arial Rounded MT Bold", system-ui, sans-serif; --body: Quicksand, "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+
+/* ---- the stage: the whole screen, never scrolls ---- */
+html.hb-page, html.hb-page body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #8fd3ee; }
+.hb-stage { position: fixed; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; color: var(--ink); font: 700 1.25rem/1.3 var(--body);
+  touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.hb-stage *, .hb-scene * { box-sizing: border-box; }
+.hb-play { position: absolute; z-index: 5; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;      /* the game goes here, above the scenery */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.hb-play > * { pointer-events: auto; }
+.hb-title { font: 400 clamp(1.6rem, 5vmin, 3rem)/1.1 var(--head); color: var(--ink); margin: 0; }
+.hb-big { font: 400 clamp(3rem, 13vmin, 7rem)/1 var(--head); color: var(--ink); }
+.hb-card { background: var(--paper); border: 4px solid var(--ink); border-radius: 28px; box-shadow: 0 8px 0 rgba(43, 34, 80, .22); padding: 16px 22px; }
+
+/* ---- buttons ---- */
+.hb-btn { -webkit-appearance: none; appearance: none; min-width: 72px; min-height: 72px; padding: 10px 26px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  font: 400 1.6rem/1 var(--head); color: var(--ink); background: linear-gradient(#fff, #ffeec4); border: 4px solid var(--ink); border-radius: 26px;
+  box-shadow: 0 8px 0 var(--ink), inset 0 4px 0 rgba(255, 255, 255, .8); transition: transform .09s; touch-action: manipulation; }
+.hb-btn > * + * { margin-left: 10px; }
+.hb-btn:active, .hb-btn.is-down { transform: translateY(6px); box-shadow: 0 2px 0 var(--ink), inset 0 4px 0 rgba(255, 255, 255, .6); }
+.hb-btn:focus-visible, .hb-bell:focus-visible, .hb-tap:focus-visible { outline: 5px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 5px var(--ink); }
+.hb-btn[disabled] { opacity: .5; cursor: default; }
+.hb-btn--go { background: linear-gradient(#5fe0a4, #17a673); }
+.hb-btn--sun { background: linear-gradient(#ffe88a, #ffc02e); }
+.hb-btn--round { width: 72px; height: 72px; padding: 0; border-radius: 50%; }
+.hb-btn--choice { min-width: 96px; min-height: 96px; font-size: 3rem; }
+
+.hb-bell { -webkit-appearance: none; appearance: none; width: 112px; height: 116px; min-width: 88px; min-height: 88px; padding: 6px; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.hb-bell svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 6px 0 rgba(43, 34, 80, .22)); }
+.hb-bell:active { transform: translateY(4px); }
+.hb-bell-swing, .hb-clapper { transform-origin: 50px 8px; }
+.hb-bell.is-ready .hb-bell-swing { animation: hb-ready 2.6s ease-in-out infinite; }       /* "you can ring me now" */
+.hb-bell.is-ringing .hb-bell-swing { animation: hb-ring 1.1s ease-out 1; }
+.hb-bell.is-ringing .hb-clapper { animation: hb-clap 1.1s ease-out 1; }
+
+/* ---- characters ---- */
+.hb-char, .hb-bob { display: block; width: 100%; height: 100%; overflow: visible; }
+.hb-blink { transform-box: fill-box; transform-origin: 50% 55%; animation: hb-blink 5.3s linear infinite; animation-delay: var(--d, 0s); }
+.hb-breathe { transform-origin: 50% 96%; animation: hb-breathe 3.6s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.hb-is-happy .hb-breathe { animation: hb-hop .62s cubic-bezier(.3, 0, .5, 1) 3; }
+.hb-is-happy .hb-arm-l { animation: hb-flap .31s ease-in-out 6 alternate; }
+.hb-is-happy .hb-arm-r, .hb-is-happy .hb-wing { animation: hb-flap-r .31s ease-in-out 6 alternate; }
+.hb-is-happy .hb-claw { animation: hb-snip .2s steps(2) 8 alternate; }
+.hb-is-oops .hb-breathe { animation: hb-wobble .9s ease-out 1; }
+.hb-is-point .hb-arm-r { animation: hb-nudge .5s ease-in-out 4 alternate; }
+.hb-stars path { transform-box: fill-box; }
+.hb-stars { animation: hb-twinkle .8s ease-in-out 3; }
+.hb-drop { animation: hb-drip 1.6s ease-in 1; }
+.hb-is-idle .hb-scarf, .hb-is-joke .hb-scarf { animation: hb-scarf 2.8s ease-in-out infinite alternate; }
+.hb-is-joke .hb-fish { animation: hb-fish 2.4s ease-in-out infinite; }
+.hb-is-joke .hb-tail, .hb-fettle.hb-is-idle .hb-tail { transform-origin: 50% 80%; animation: hb-tail 1.7s ease-in-out infinite alternate; }
+.hb-stretch { transform-origin: 40% 50%; animation: hb-stretch 1.9s ease-in-out infinite alternate; }
+.hb-spare { animation: hb-spare 1.8s ease-in-out infinite; }
+.hb-bob-in { transform-origin: 50% 96%; }
+.hb-bob.is-hopping .hb-bob-in { animation: hb-hop .5s cubic-bezier(.3, 0, .5, 1) 1; }     /* add for one hop */
+.hb-bob.is-waving .hb-bob-in { animation: hb-hop .5s cubic-bezier(.3, 0, .5, 1) 1; animation-delay: calc(var(--i, 0) * .08s); }
+.hb-glow { animation: hb-glow 1.4s ease-in-out infinite alternate; }
+
+@keyframes hb-blink { 0%, 95%, 100% { transform: scaleY(1); } 97%, 98% { transform: scaleY(.08); } }
+@keyframes hb-breathe { from { transform: scale(1, 1); } to { transform: scale(1.012, .982); } }
+@keyframes hb-hop { 0%, 100% { transform: translateY(0) scale(1.06, .93); } 30%, 60% { transform: translateY(-11%) scale(.97, 1.04); } }
+@keyframes hb-flap { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
+@keyframes hb-flap-r { from { transform: rotate(10deg); } to { transform: rotate(-14deg); } }
+@keyframes hb-snip { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+@keyframes hb-nudge { to { transform: rotate(-6deg) translateY(3px); } }
+@keyframes hb-wobble { 0% { transform: rotate(0); } 20% { transform: rotate(-5deg); } 45% { transform: rotate(4deg); } 70% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
+@keyframes hb-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes hb-drip { 0% { transform: translateY(-6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: none; } }
+@keyframes hb-scarf { from { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
+@keyframes hb-fish { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-9deg) translateY(-3px); } 82% { transform: rotate(8deg); } 88% { transform: rotate(-6deg) translateY(-2px); } 94% { transform: rotate(4deg); } }
+@keyframes hb-tail { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+@keyframes hb-stretch { from { transform: scale(.95, 1.02); } to { transform: scale(1.03, 1); } }
+@keyframes hb-spare { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-12deg); } 80% { transform: rotate(9deg); } 90% { transform: rotate(-5deg); } }
+@keyframes hb-glow { from { opacity: .72; } to { opacity: 1; } }
+@keyframes hb-ready { 0%, 60%, 100% { transform: rotate(0); } 68% { transform: rotate(9deg); } 78% { transform: rotate(-8deg); } 88% { transform: rotate(4deg); } }
+@keyframes hb-ring { 0% { transform: rotate(0); } 15% { transform: rotate(24deg); } 38% { transform: rotate(-20deg); } 58% { transform: rotate(13deg); } 78% { transform: rotate(-7deg); } 100% { transform: rotate(0); } }
+@keyframes hb-clap { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-16deg); } 48% { transform: rotate(16deg); } 70% { transform: rotate(-9deg); } }
+
+/* ---- the scene (built by scene.js). Horizon at 40%, quay from 80%. ---- */
+.hb-scene { position: absolute; z-index: 0; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; background: linear-gradient(var(--s1), var(--s2) 24%, var(--s3) 40%);
+  --s1: #38a5e6; --s2: #8fd6f5; --s3: #fff0cf; --w1: #9be0e6; --w2: #56bfd4; --w3: #2b9fc4; --w4: #1b7fae; --w5: #11608f; --cloud: #ffffff; --cloud2: #d5ecfa;
+  --hill1: #a9d3d6; --hill2: #7cc09a; --glint: #fff; --orb: #fff3a8; --halo: rgba(255, 243, 170, .75); --lit: 0; }
+.hb-scene[data-time=dawn] { --s1: #7a8fdc; --s2: #f7b3c2; --s3: #ffe6b0; --w1: #ffd9c0; --w2: #c9b3d6; --w3: #7fa3cf; --w4: #4a81b5; --w5: #2d6096; --cloud: #ffeef0; --cloud2: #f6b9c8; --hill1: #c9a9cb; --hill2: #8fae9e; --glint: #fff4d6; --orb: #fff0b0; --halo: rgba(255, 220, 150, .85); }
+.hb-scene[data-time=dusk] { --s1: #4b3a8c; --s2: #e2688a; --s3: #ffc168; --w1: #ffc58a; --w2: #d9839a; --w3: #8b66a8; --w4: #58529a; --w5: #393c7c; --cloud: #ffb9a0; --cloud2: #c96a93; --hill1: #9a6a9c; --hill2: #5e6b86; --glint: #ffe3a3; --orb: #ffd36b; --halo: rgba(255, 180, 90, .85); --lit: 1; }
+.hb-scene[data-time=night] { --s1: #11163f; --s2: #26337a; --s3: #5a6bb5; --w1: #6f86c9; --w2: #41599f; --w3: #2c4384; --w4: #1e316b; --w5: #152453; --cloud: #55659f; --cloud2: #37457f; --hill1: #3a4a86; --hill2: #263a63; --glint: #dfe8ff; --orb: #fdf6d8; --halo: rgba(210, 222, 255, .5); --lit: 1; }
+.hb-scene > * { position: absolute; }
+.hb-scene svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hb-art { pointer-events: none; }
+.hb-orb { left: 50%; top: 27%; width: 17vmin; height: 17vmin; margin: -8.5vmin; border-radius: 50%; background: radial-gradient(circle, var(--orb) 0 38%, var(--halo) 40%, transparent 70%); transform: scale(1.7); }
+.hb-scene[data-time=day] .hb-orb { left: 62%; top: 12%; }
+.hb-scene[data-time=dawn] .hb-orb, .hb-scene[data-time=dusk] .hb-orb { left: 54%; top: 34%; }
+.hb-scene[data-time=night] .hb-orb { left: 56%; top: 12%; }
+.hb-crater { opacity: 0; } .hb-scene[data-time=night] .hb-crater { opacity: 1; }
+.hb-stars-sky { top: 0; left: 0; width: 100%; height: 34%; opacity: 0; }
+.hb-scene[data-time=night] .hb-stars-sky { opacity: 1; } .hb-scene[data-time=dusk] .hb-stars-sky { opacity: .4; }
+.hb-cloud { width: 34vmin; height: 17vmin; }
+.hb-cloud-a { left: 21%; top: 2%; animation: hb-drift 38s ease-in-out infinite alternate; }
+.hb-cloud-b { right: 38%; top: 19%; width: 22vmin; height: 11vmin; animation: hb-drift 52s ease-in-out infinite alternate-reverse; opacity: .85; }
+.hb-cloud-c { right: -6vmin; top: 1%; width: 28vmin; height: 14vmin; animation: hb-drift 46s ease-in-out infinite alternate-reverse; opacity: .9; }
+.hb-far { left: 0; right: 0; top: 30.5%; height: 10%; }
+.hb-town { left: 0; top: 17%; width: 60%; height: 25%; }
+.hb-town-lit, .hb-light-lit { opacity: var(--lit); }
+.hb-light, .hb-lamp { right: -1vmin; bottom: 51.5%; width: 30vmin; height: 48vmin; }
+.hb-light-lit { z-index: 1; }
+.hb-sea { left: 0; right: 0; top: 40%; bottom: 0; background: linear-gradient(var(--w1), var(--w2) 12%, var(--w3) 34%, var(--w4) 64%); }
+.hb-wave { left: -8%; width: 116%; animation: hb-sway 6s ease-in-out infinite alternate; }
+.hb-wave-1 { top: 45%; height: 6%; animation-duration: 9s; } .hb-wave-2 { top: 52%; height: 8%; animation-duration: 7.5s; animation-direction: alternate-reverse; }
+.hb-wave-3 { top: 62%; height: 11%; animation-duration: 6.4s; } .hb-wave-4 { top: 73%; height: 14%; animation-duration: 5.2s; animation-direction: alternate-reverse; }
+.hb-glints { left: 34%; width: 40%; top: 40.4%; height: 26%; animation: hb-glint 3.4s ease-in-out infinite alternate; }
+.hb-scene[data-time=day] .hb-glints { left: 42%; } .hb-scene[data-time=night] .hb-glints { left: 36%; }
+.hb-quay { left: 0; right: 0; bottom: 0; height: 20%; background-repeat: repeat-x; background-position: 50% 0; background-size: auto 100%; }
+.hb-props-l, .hb-props-r { bottom: 3%; height: 25%; width: 34vmin; max-width: 26%; }
+.hb-props-l { left: 0; } .hb-props-r { right: 0; }
+.hb-props-r svg { overflow: visible; }
+.hb-fog { left: -20%; width: 140%; opacity: 0; transition: opacity 1.4s; border-radius: 50%; pointer-events: none; }
+.hb-fog-1 { top: 20%; height: 34%; background: radial-gradient(ellipse, rgba(240, 246, 250, .97) 0 34%, rgba(240, 246, 250, 0) 70%); animation: hb-drift 16s ease-in-out infinite alternate; }
+.hb-fog-2 { top: 40%; height: 34%; background: radial-gradient(ellipse, rgba(233, 241, 247, .85) 0 24%, rgba(233, 241, 247, 0) 70%); animation: hb-drift 21s ease-in-out infinite alternate-reverse; }
+.hb-fog-3 { top: 0; bottom: 0; left: 0; width: 100%; border-radius: 0; background: linear-gradient(rgba(226, 235, 242, .55), rgba(236, 243, 247, .6) 45%, rgba(236, 243, 247, .12)); }
+.hb-scene[data-weather=fog] .hb-fog { opacity: 1; } .hb-scene[data-weather=fog][data-time=night] .hb-fog { opacity: .42; } .hb-scene[data-weather=fog][data-time=dusk] .hb-fog { opacity: .7; }
+.hb-beam { position: absolute; right: 50%; top: 23.1%; width: 95vmax; height: 34vmin; margin-top: -17vmin; opacity: 0; transform-origin: 100% 50%;
+  background: linear-gradient(to left, rgba(255, 244, 170, .85), rgba(255, 244, 170, 0) 92%); -webkit-clip-path: polygon(100% 47%, 100% 53%, 0 100%, 0 0); clip-path: polygon(100% 47%, 100% 53%, 0 100%, 0 0); animation: hb-beam 7s ease-in-out infinite alternate; }
+.hb-scene[data-time=dusk] .hb-beam { opacity: .45; } .hb-scene[data-time=night] .hb-beam, .hb-scene[data-weather=fog] .hb-beam { opacity: .55; }
+
+/* tapping the scenery */
+.hb-tap { z-index: 2; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 24px; min-width: 64px; min-height: 64px; -webkit-tap-highlight-color: transparent; }
+.hb-tap-cloud { left: 21%; top: 2%; width: 34vmin; height: 17vmin; } .hb-tap-lighthouse { right: 2vmin; bottom: 52%; width: 24vmin; height: 46vmin; }
+.hb-tap-whale { left: 1%; top: 46%; width: 26vmin; height: 12%; } .hb-tap-barrel { left: 0; bottom: 2%; width: 22vmin; max-width: 24%; height: 20%; }
+.hb-pop { transition: transform .55s cubic-bezier(.3, 1.5, .5, 1), opacity .3s; }
+.hb-rainbow { left: 12%; top: 9%; width: 66%; height: 32%; opacity: 0; transition: opacity 1s; } .is-cloud .hb-rainbow { opacity: .85; }
+.hb-rain { opacity: 0; transform: translateY(-14px); transition: transform 1.3s ease-in, opacity .5s; } .is-cloud .hb-rain { opacity: 1; transform: translateY(26px); }
+.hb-cloud-face-b { opacity: 0; } .is-cloud .hb-cloud-face-a { opacity: 0; } .is-cloud .hb-cloud-face-b { opacity: 1; }
+.hb-puffin { transform: translateX(30px); opacity: 0; } .is-lighthouse .hb-puffin { transform: none; opacity: 1; }
+.is-lighthouse .hb-light-lit { opacity: 1; } .is-lighthouse .hb-beam { opacity: .95 !important; }
+.hb-whale { left: 1%; top: 37%; width: 27vmin; height: 18%; overflow: hidden; } .hb-whale-in { transform: translateY(105%); height: 100%; transition: transform .9s cubic-bezier(.3, 1.25, .5, 1); } .is-whale .hb-whale-in { transform: translateY(4%); }
+.hb-splash { position: absolute; left: 0; right: 0; bottom: 0; height: 2.8vmin; opacity: 0; } .is-whale .hb-splash { opacity: .95; }
+.hb-spout { transform: scaleY(0); transform-origin: 112px 52px; transition: transform .4s .7s cubic-bezier(.3, 1.6, .5, 1); } .is-whale .hb-splash { position: absolute; left: 0; right: 0; bottom: 0; height: 2.8vmin; opacity: 0; } .is-whale .hb-splash { opacity: .95; }
+.hb-spout { transform: none; }
+.hb-kitten { transform: translateY(52px); opacity: 0; } .is-barrel .hb-kitten { transform: none; opacity: 1; }
+.hb-lid { transform-origin: 104px 92px; } .is-barrel .hb-lid { transform: translate(3px, -4px) rotate(58deg); }
+
+@keyframes hb-drift { from { transform: translateX(-2vw); } to { transform: translateX(4vw); } }
+@keyframes hb-sway { from { transform: translate(-2.2%, 0); } to { transform: translate(2.2%, 6%); } }
+@keyframes hb-glint { from { opacity: .45; } to { opacity: .95; } }
+@keyframes hb-beam { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+
+/* ---- the boat ---- */
+.hb-boat { display: block; width: 100%; height: 100%; overflow: visible; }
+.hb-afloat { animation: hb-bobbing 4.4s ease-in-out infinite alternate; transform-origin: 50% 80%; }   /* wrap boat and Bobs together in this */
+@keyframes hb-bobbing { from { transform: translateY(-2px) rotate(-.5deg); } to { transform: translateY(4px) rotate(.5deg); } }
+
+/* ---- counting: everything holds still, with eyes open ---- */
+.hb-still, .hb-still * { animation-play-state: paused !important; }
+.hb-still .hb-blink { animation: none !important; }
+.hb-still .hb-scene *, .hb-scene.hb-still * { transition: none !important; }
+.hb-still .hb-bell.is-ringing * { animation-play-state: running !important; }   /* the bell still answers a press */
+
+@media (orientation: portrait) { .hb-whale { height: 11.5%; } .hb-tap-whale { top: 40%; height: 9%; } .hb-light, .hb-lamp { width: 38vmin; height: 60.8vmin; } .hb-tap-lighthouse { width: 32vmin; height: 56vmin; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-stage *, .hb-scene, .hb-scene *, .hb-char *, .hb-bob, .hb-bob *, .hb-bell *, .hb-afloat { animation: none !important; transition-property: opacity !important; }
+}

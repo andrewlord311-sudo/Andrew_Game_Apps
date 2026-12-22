@@ -73,7 +73,10 @@
    "agent": "maths-artist",
    "model": "Opus",
    "job": "Characters, look and harbour scene",
-   "start": "2026-12-22T14:15:47"
+   "start": "2026-12-22T14:15:47",
+   "tokens": 133323,
+   "result": "ok",
+   "end": "2026-12-22T14:28:08"
   },
   {
    "agent": "maths-designer",
@@ -107,6 +110,12 @@
    "model": "Sonnet",
    "job": "Grown-ups page and printables",
    "start": "2026-12-22T14:23:51"
+  },
+  {
+   "agent": "maths-artist",
+   "model": "Opus",
+   "job": "The harbour map",
+   "start": "2026-12-22T14:28:42"
   }
  ]
 }

@@ -11,9 +11,9 @@ Status: `todo` · `doing` · `checking` · `done` · `blocked` · `dropped`. Onl
 | 4 | 1 | List reusable parts: sounds, clips, characters, scripts, existing number games | maths-runner | `REUSE.md` with paths | done |
 | 5 | 1 | Check the research, including that each idea is in the right year | maths-checker | Gate 1 passed | done |
 | 6 | 2 | Choose the shape, path, games and voice list | maths-designer | `DESIGN.md` | done |
-| 7 | 2 | Characters: three or four, with personalities and looks | maths-designer, then maths-artist | Character sheet, drawn and moving | doing |
+| 7 | 2 | Characters: three or four, with personalities and looks | maths-designer, then maths-artist | Character sheet, drawn and moving | done |
 | 8 | 2 | Check the design against the curriculum and the year-by-year progression | maths-checker | Gate 2 passed | done |
-| 9 | 3 | Shared kit: look, sounds, stars, game frame | maths-artist, then maths-builder | Kit page passes the page check | doing |
+| 9 | 3 | Shared kit: look, sounds, stars, game frame | maths-artist, then maths-builder | Kit page passes the page check | done |
 | 10 | 3 | Voice the shared lines, within budget | Manager | Clips listened to by transcript, spend logged | done |
 | 11 | 3 | One perfect piece, start to finish | maths-builder | Gate 3 passed by both reviewers | doing |
 | 12 | 4 | Build waves | maths-builder | Added after job 8 | todo |

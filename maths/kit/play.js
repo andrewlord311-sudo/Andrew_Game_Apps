@@ -1,0 +1,344 @@
+/* HARBOUR.play({ game, questions, mount }): runs one stop. Needs sound.js, voice.js, stops.js;
+   uses harbour.css, characters.js and scene.js when the page has them.
+   questions (questions.js, also runs in Node):
+     make(stop, stage, seed) -> one question | all(stop, stage) -> every question
+     isRight(q, answer)      | stages(stop) -> how many stages (else stops.js, else game.stages)
+   game:
+     id (slug as in stops.js), title, who ('dollop'...), bell (default true)
+     story: 3 x { draw(el, stop), noise, say, ms (5000) }   (or function(stop) returning them)
+     prompt(q) -> voice id or [ids]
+     show(el, q, ctx) -> view. Draw the question into el with real <button>s.
+   ctx: stop, stage, scene (scene.js handle or null), changed() (child did something), answer(a) (only when bell:false)
+   view (all optional except answer, when there is a bell, and test):
+     answer()  -> current answer, or null if not ready yet
+     right()   -> celebrate; may return a promise
+     slip(a)   -> show why it is not so; may return a promise
+     mend()    -> promise, resolves when the child has put it right (then same question again)
+     help()    -> bring back the earlier picture (after two slips)
+     ghost()   -> [elements] the ghost hand touches for the first move
+     key(e)    -> extra keys (Tab, arrows, Enter and Space already work)
+     test: { right(), wrong(), mend() }  press the real controls
+   game.cover(el), game.finish(el, stop): optional pictures for the first and last screens.
+   HARBOUR.makeRound(questions, stop, stage, stages, seed, earlier) -> 6 questions (pure).
+   window.HARBOUR_TEST: start() skip() ready() state() question() answerRight() answerWrong() mend()
+   ?stop=N picks the stop. Saves to localStorage harbour.v1: {done:{stop:[stages]}, seen, mute}. */
+(function (root) {
+  var H = root.HARBOUR = root.HARBOUR || {};
+
+  function shuffle(list, seed) {
+    var s = seed >>> 0 || 1;
+    for (var i = list.length - 1; i > 0; i--) {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      var j = Math.floor(s / 4294967296 * (i + 1)), t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+    return list;
+  }
+
+  // Four new and two from an earlier stage, no repeats. earlier = [stop, stage] or null.
+  H.makeRound = function (Q, stop, stage, stages, seed, earlier) {
+    if (earlier === undefined) earlier = stage > 1 ? [stop, stage - 1] : null;
+    var seen = {}, round = [];
+    function take(st, sg, n, s) {
+      var add = function (q) {
+        var k = JSON.stringify(q);
+        if (n > 0 && q != null && !seen[k]) { seen[k] = 1; round.push(q); n--; }
+      };
+      if (Q.make) for (var i = 0; i < 60 && n > 0; i++) add(Q.make(st, sg, s + i * 7919));
+      if (n > 0) shuffle(Q.all(st, sg).slice(), s).forEach(add);
+    }
+    if (earlier) take(earlier[0], earlier[1], 2, seed + 500009);
+    take(stop, stage, 6 - round.length, seed);
+    return shuffle(round, seed + 3);
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { makeRound: H.makeRound };
+  if (typeof document === 'undefined') return;
+
+  // Zero-weight selectors, so harbour.css wins wherever it says something.
+  var CSS = ':where(html,body){margin:0;height:100%;overflow:hidden;font-family:Quicksand,system-ui,sans-serif;background:#cfeaf5;color:#173a4d}' +
+    ':where(.hb-stage){position:fixed;inset:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}' +
+    '.hb-stage>.hb-play{display:flex;flex-direction:column}.hb-stage .hb-area,.hb-stage .hb-foot{pointer-events:none}.hb-area>*,.hb-foot>*{pointer-events:auto}' +
+    ':where(.hb-back){position:absolute;inset:0}' +
+    ':where(.hb-bar){position:relative;z-index:3;display:flex;align-items:center;gap:10px;padding:10px}' +
+    ':where(.hb-dots){flex:1;display:flex;justify-content:center;gap:8px}' +
+    ':where(.hb-dot){width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #173a4d}' +
+    ':where(.hb-dot.on){background:#f4c430}' +
+    ':where(.hb-area){position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}' +
+    ':where(.hb-foot){position:relative;z-index:1;min-height:104px;display:flex;justify-content:center;align-items:center;padding-bottom:env(safe-area-inset-bottom)}' +
+    ':where(.hb-btn){box-sizing:border-box;min-width:64px;min-height:64px;padding:0 16px;border-radius:18px;border:3px solid #173a4d;background:#fff;color:inherit;font:700 1.2rem Quicksand,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer}' +
+    ':where(.hb-stage button:focus-visible,.hb-stage a:focus-visible){outline:5px solid #e4572e;outline-offset:3px}' +
+    ':where(.hb-bell){min-width:96px;min-height:96px;border:0;background:none;font-size:4rem;cursor:pointer}' +
+    ':where(.hb-bell.is-wait){animation:hb-wig .5s ease 2}' +
+    ':where(.hb-over){position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fdf3dc;padding:16px;text-align:center}' +
+    ':where(.hb-frame){width:min(92vw,720px);height:min(62vh,480px);display:flex;align-items:center;justify-content:center;overflow:hidden}' +
+    ':where(.hb-row){display:flex;gap:16px;flex-wrap:wrap;justify-content:center}' +
+    ':where(.hb-hand){position:fixed;z-index:8;pointer-events:none;width:56px;height:64px;margin:-4px 0 0 -18px;transition:left .7s,top .7s,transform .15s}' +
+    ':where(.hb-hand.tap){transform:scale(.82)}' +
+    '@keyframes hb-wig{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}' +
+    '@media (prefers-reduced-motion:reduce){.hb-stage *,.hb-hand{animation:none!important;transition:none!important}}';
+  var HAND = '<svg viewBox="0 0 56 64" width="56" height="64"><path d="M14 6c0-6 9-6 9 0v22l3-1c1-4 8-4 8 1 2-3 8-2 8 2 3-2 8 0 8 4v12c0 10-6 16-15 16h-7c-7 0-10-4-18-18-3-6 3-9 7-4l4 5z" fill="#fff" stroke="#173a4d" stroke-width="3" stroke-linejoin="round"/></svg>';
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function button(cls, label, text, onTap) {
+    var b = el('button', 'hb-btn ' + cls, text);
+    b.type = 'button'; b.setAttribute('aria-label', label); b.addEventListener('click', onTap);
+    return b;
+  }
+  function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function after(ms, work) { return Promise.all([Promise.resolve(work), wait(ms)]).catch(function (e) { console.error(e); }); }
+
+  H.play = function (opt) {
+    var game = opt.game, Q = opt.questions, mount = opt.mount || document.body;
+    var hasBell = game.bell !== false;
+    if (!document.getElementById('hb-css')) {
+      var style = el('style', '', CSS); style.id = 'hb-css';
+      document.head.insertBefore(style, document.head.firstChild);
+    }
+
+    // Which stop
+    var stops = H.stops || [];
+    var mine = stops.filter(function (s) { return s.slug === game.id; });
+    var asked = +new URLSearchParams(location.search).get('stop');
+    function count(s) { return (Q.stages && Q.stages(s.stop)) || s.stages || game.stages || 1; }
+    function doneOf(n) { return H.store.get().done[n] || []; }
+    var info = mine.filter(function (s) { return s.stop === asked; })[0] ||
+      mine.filter(function (s) { return doneOf(s.stop).length < count(s); })[0] ||
+      mine[0] || { stop: asked || 0, title: game.title };
+    var stop = info.stop, stages = count(info);
+
+    var state = 'cover', stage, round, index, view = null, q = null, slips, unaided, again = 0;
+    var idle = 0, hand = null, handRun = 0, serial = 0, storyEnd = null;
+
+    document.documentElement.classList.add('hb-page');
+    var wrap = el('div', 'hb-stage'), sea = el('div', 'hb-back'), layer = el('div', 'hb-play'), bar = el('div', 'hb-bar');
+    var area = el('main', 'hb-area'), foot = el('div', 'hb-foot'), dots = el('div', 'hb-dots');
+    var home = el('a', 'hb-btn hb-btn--round hb-home', '&#8962;');
+    home.href = '/maths/harbour/'; home.setAttribute('aria-label', 'Back to the harbour');
+    var replay = button('hb-btn--round hb-replay', 'Watch the story again', '&#8634;', function () { if (state === 'ask' || state === 'mend') story(resume); });
+    var mute = button('hb-btn--round hb-mute', 'Sound', '', function () { H.mute(!H.muted()); showMute(); });
+    function showMute() {
+      mute.innerHTML = H.muted() ? '&#128263;' : '&#128266;';
+      mute.setAttribute('aria-pressed', String(H.muted()));
+      mute.setAttribute('aria-label', H.muted() ? 'Sound is off' : 'Sound is on');
+    }
+    showMute();
+    var bell = button('', 'Ring the bell', H.bell ? H.bell() : '&#128276;', ring);
+    bell.className = 'hb-bell';
+    if (!hasBell) bell.hidden = true;
+    bar.append(home, replay, dots, mute);
+    foot.append(bell);
+    layer.append(bar, area, foot);
+    wrap.append(sea, layer);
+    mount.append(wrap);
+    var scene = null;
+    if (H.scene) try { scene = H.scene(sea, { time: game.time || 'day', weather: game.weather || 'clear' }); } catch (e) { console.error(e); }
+
+    // Once an answer is in, the play area takes nothing more: a double tap counts once.
+    ['pointerdown', 'pointerup', 'click', 'keydown'].forEach(function (t) {
+      area.addEventListener(t, function (e) {
+        if (state !== 'ask' && state !== 'mend') { e.stopPropagation(); e.preventDefault(); }
+      }, true);
+    });
+
+    // Ghost hand
+    function noHand() { handRun++; clearTimeout(idle); if (hand) hand.remove(); hand = null; }
+    function ready() { bell.classList.toggle('is-ready', state === 'ask' && !!view && !!view.answer && view.answer() != null); }
+    function rest() { ready(); noHand(); if (state === 'ask') idle = setTimeout(ghost, 8000); }
+    function ghost() {
+      noHand();
+      if (state !== 'ask' || !view || !view.ghost) return;
+      var targets = [].concat(view.ghost() || []).filter(Boolean), run = handRun;
+      if (!targets.length) return;
+      hand = el('div', 'hb-hand', HAND); hand.setAttribute('aria-hidden', 'true');
+      hand.style.left = innerWidth / 2 + 'px'; hand.style.top = innerHeight - 60 + 'px';
+      document.body.append(hand);
+      var chain = wait(50);
+      targets.forEach(function (t) {
+        chain = chain.then(function () {
+          if (run !== handRun) return;
+          var r = t.getBoundingClientRect();
+          hand.style.left = r.left + r.width / 2 + 'px'; hand.style.top = r.top + r.height / 2 + 'px';
+          return wait(800).then(function () { if (hand) hand.classList.add('tap'); return wait(300); })
+            .then(function () { if (hand) hand.classList.remove('tap'); });
+        });
+      });
+      chain.then(function () { return wait(400); }).then(function () { if (run === handRun) rest(); });
+    }
+    function touched(e) { if (e.isTrusted !== false && !e.repeat) rest(); }
+    window.addEventListener('pointerdown', touched, true);
+    window.addEventListener('keydown', touched, true);
+
+    window.addEventListener('keydown', function (e) {
+      if (e.repeat && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return; }
+      var all = [].filter.call(wrap.querySelectorAll('button,a[href]'), function (b) { return !b.disabled && b.offsetParent !== null && b.tabIndex >= 0; });
+      var over = wrap.querySelector('.hb-over');
+      if (over) all = all.filter(function (b) { return over.contains(b); });
+      if (/^Arrow/.test(e.key) && all.length) {
+        var i = all.indexOf(document.activeElement), step = /Left|Up/.test(e.key) ? -1 : 1;
+        all[i < 0 ? 0 : (i + step + all.length) % all.length].focus(); e.preventDefault(); return;
+      }
+      if (over || !view) return;
+      if (e.key === 'b' || (e.key === 'Enter' && document.activeElement === document.body)) { if (hasBell) ring(); }
+      else if (view.key && (state === 'ask' || state === 'mend')) view.key(e);
+    });
+
+    function overlay(cls) { var o = el('div', 'hb-over ' + cls); wrap.append(o); return o; }
+    function focusIn(b) { b.focus({ preventScroll: true }); }
+
+    // Story: three scenes over the top of everything, skippable.
+    function story(then) {
+      var scenes = (typeof game.story === 'function' ? game.story(stop) : game.story) || [];
+      if (storyEnd || !scenes.length) { if (!storyEnd) then(); return; }
+      var was = state, o = overlay('hb-story'), box = el('div', 'hb-frame'), timer, i = 0;
+      state = 'story'; noHand(); H.hush();
+      storyEnd = function () {
+        clearTimeout(timer); o.remove(); storyEnd = null; state = was; H.hush();
+        H.store.set(function (d) { d.seen[stop] = 1; });
+        then();
+      };
+      var skip = button('hb-skip', 'Skip the story', 'Skip &#9654;&#9654;', function () { if (storyEnd) storyEnd(); });
+      o.append(box, skip); focusIn(skip);
+      (function next() {
+        if (i >= scenes.length) return storyEnd();
+        var s = scenes[i++]; box.innerHTML = '';
+        if (s.draw) s.draw(box, stop);
+        if (s.noise) H.noise(s.noise);
+        if (s.say) H.say(s.say);
+        timer = setTimeout(next, s.ms || 5000);
+      })();
+    }
+    // After a replay: carry on where we were.
+    function resume() {
+      if (state === 'ask') { speak(); rest(); }
+      replay.blur();
+    }
+
+    function cover() {
+      var o = overlay('hb-cover'), h = el('h1', 'hb-title');
+      h.textContent = game.title || info.title || '';
+      var go = button('hb-btn--go hb-go', 'Play', 'Play &#9654;', function () {
+        if (state !== 'cover') return;
+        o.remove(); state = 'starting';
+        var first = 1; while (first <= stages && doneOf(stop).indexOf(first) >= 0) first++;
+        var begin = function () { startStage(first > stages ? 1 : first); };
+        if (H.store.get().seen[stop]) begin(); else story(begin);
+      });
+      var art = el('div', 'hb-frame');
+      if (game.cover) o.append(art);
+      o.append(h, go); if (game.cover) game.cover(art); focusIn(go);
+    }
+
+    function earlierOf(sg) {
+      if (sg > 1) return [stop, sg - 1];
+      var before = mine.filter(function (s) { return s.stop < stop; }).pop();
+      return before ? [before.stop, count(before)] : null;
+    }
+    function startStage(sg) {
+      stage = sg; index = 0; unaided = [];
+      round = H.makeRound(Q, stop, sg, stages, Math.floor(Math.random() * 1e9), earlierOf(sg));
+      if (!round.length) return finish();
+      ask();
+    }
+    function speak() { if (game.prompt && q != null) H.say(game.prompt(q)); }
+    function clear() { if (view && view.destroy) view.destroy(); view = null; area.innerHTML = ''; }
+
+    function ask() {
+      clear(); slips = 0; q = round[index]; serial++; state = 'ask';
+      dots.innerHTML = '';
+      round.forEach(function (_, i) { dots.append(el('span', 'hb-dot dot' + (i < index ? ' on' : ''))); });
+      var n = serial;
+      view = game.show(area, q, {
+        stop: stop, stage: stage, scene: scene,
+        changed: function () { if (n === serial) rest(); },
+        answer: function (a) { if (n === serial && !hasBell) judge(a); }
+      }) || {};
+      speak(); rest();
+      if (stage === 1 && index === 0 && !again) idle = (clearTimeout(idle), setTimeout(ghost, 900));
+    }
+
+    function ring() {
+      if (state !== 'ask' || !view || !view.answer) return;
+      var a = view.answer();
+      if (a == null) { wiggle('is-wait'); ghost(); return; }
+      H.ding(); wiggle('is-ringing'); judge(a);
+    }
+    function wiggle(c) { bell.classList.remove('is-ready', 'is-ringing', 'is-wait'); void bell.offsetWidth; bell.classList.add(c); }
+
+    function judge(a) {
+      if (state !== 'ask') return;
+      noHand();
+      var n = serial;
+      if (Q.isRight(q, a)) {
+        state = 'won'; H.hush(); unaided.push(slips === 0);
+        var dot = dots.children[index]; if (dot) dot.classList.add('on');
+        setTimeout(function () { H.splash(); }, hasBell ? 250 : 0);
+        after(1400, view.right && view.right()).then(function () { if (n === serial) next(); });
+      } else {
+        state = 'slip'; slips++; H.say('lets-look');
+        setTimeout(function () { if (game.who) H.noise(game.who); }, hasBell ? 250 : 0);
+        var v = view;
+        after(900, v.slip && v.slip(a)).then(function () {
+          if (slips >= 2 && v.help) v.help();
+          if (!v.mend) return;
+          var mended = v.mend();
+          state = 'mend';
+          return mended;
+        }).then(function () { if (n !== serial) return; state = 'ask'; speak(); rest(); });
+      }
+    }
+
+    function next() {
+      if (state === 'story') return setTimeout(next, 500);
+      if (++index < round.length) return ask();
+      // Move on after four unaided in the last five; otherwise one more round, then on regardless.
+      var good = unaided.slice(-5).filter(Boolean).length >= Math.min(4, unaided.length - 1);
+      if (!good && !again) { again = 1; return startStage(stage); }
+      again = 0;
+      var sg = stage;
+      H.store.set(function (d) {
+        d.done[stop] = d.done[stop] || [];
+        if (d.done[stop].indexOf(sg) < 0) d.done[stop].push(sg);
+      });
+      if (sg < stages) { H.cheer(); startStage(sg + 1); } else finish();
+    }
+
+    function finish() {
+      clear(); noHand(); if (scene) scene.still(false); q = null; state = 'finished'; serial++;
+      var o = overlay('hb-finish'), h = el('h1', 'hb-title', 'Well done!'), pic = el('div', 'hb-frame');
+      var row = el('div', 'hb-row');
+      if (game.finish) game.finish(pic, stop); else pic.hidden = true;
+      var after_ = stops.filter(function (s) { return s.stop === stop + 1; })[0];
+      var url = game.nextUrl || (after_ ? '/maths/games/' + after_.slug + '/?stop=' + after_.stop : '/maths/harbour/');
+      var redo = button('hb-btn--sun hb-again', 'Play again', '&#8634; Again', function () {
+        if (state !== 'finished') return;
+        o.remove(); startStage(1);
+      });
+      var on = el('a', 'hb-btn hb-btn--go hb-next', 'Next &#9654;'); on.href = url;
+      row.append(redo, on); o.append(h, pic, row);
+      H.cheer(); H.say('brilliant');
+      setTimeout(function () { if (o.isConnected) focusIn(on); }, 600);
+    }
+
+    function tap(e) { if (e) e.click(); }
+    function answer(kind) {
+      if (state !== 'ask' || !view || !view.test) return false;
+      view.test[kind](); if (hasBell) tap(bell); return true;
+    }
+    window.HARBOUR_TEST = {
+      start: function () { tap(wrap.querySelector('.hb-go')); },
+      skip: function () { tap(wrap.querySelector('.hb-skip')); },
+      ready: function () { return state === 'ask'; },
+      state: function () { return { state: state, stop: stop, stage: stage, stages: stages, index: index, slips: slips, serial: serial }; },
+      question: function () { return q; },
+      answerRight: function () { return answer('right'); },
+      answerWrong: function () { return answer('wrong'); },
+      mend: function () { if (state !== 'mend' || !view.test.mend) return false; view.test.mend(); return true; }
+    };
+    cover();
+    return window.HARBOUR_TEST;
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
