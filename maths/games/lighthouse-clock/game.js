@@ -296,7 +296,7 @@
     }
     function lengthChoice(c) {
       var sym = { '<': 'M62,14 L28,35 L62,56', '>': 'M38,14 L72,35 L38,56', '=': 'M28,25 H72 M28,45 H72' }[c];
-      return svg('<path d="' + sym + '" fill="none"' + st(9) + '/><text x="50" y="84" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="17" fill="' + INK + '">' + { '<': 'less than', '>': 'more than', '=': 'equals' }[c] + '</text>', '0 0 100 90');
+      return svg('<path d="' + sym + '" fill="none"' + st(9) + '/><text x="50" y="' + (innerHeight <= 500 ? 90 : 84) + '" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="' + (innerHeight <= 500 ? 21 : 17) + '" fill="' + INK + '">' + { '<': 'less than', '>': 'more than', '=': 'equals' }[c] + '</text>', '0 0 100 90');
     }
     function buildChoices() {
       var list, label, html;
@@ -400,6 +400,7 @@
       var rows = Math.ceil(n / perRow), stack = !land && n === 3 && W < 600;
       var w, h;
       var side = land ? Math.min(100, W * .12) : 0, full = W;
+      if (land && innerHeight <= 500) side = Math.max(side, 90);       // the bell sits in the corner
       W -= side * 2;
       if (stack) {   // phone, three: the places down the left, the pictures down the right
         h = Math.min((Hh - g * 4) / 3, (W - g * 3) / 2 / ratio); w = h * ratio;

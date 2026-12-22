@@ -14,7 +14,7 @@
 - Telegram about every hour, and at stage ends, pauses and the finish.
 - Still to do after the games: party check, whole-site check from a clean start, home-page switch script (door on `/maths/`, noindex off, sitemap) tested on a branch, `DONE.md`, the maths line in `PLAN.md`, the vault note.
 
-## Where things stand (22 Dec 2026, 22:24, limit at 93%, resets 00:30). If cut off: read what builder-fix-1 (Two Ropes, Fair Shares), builder-fix-2 (Fill and Sail, All Aboard) left in the REVIEW files, then fresh agents for what is unfinished. Queue: fix Shell Shop and the Clock; check Cut the Cake + Catch of the Day; check Build a Boat + Turn and Go; then child's-eye, two games each; then map, grown-ups page, printables
+## Where things stand (22 Dec 2026, 22:24, limit at 93%, resets 00:30). If cut off: read what builder-fix-1 (Two Ropes, Fair Shares), builder-fix-2 (Fill and Sail, All Aboard) left in the REVIEW files, then fresh agents for what is unfinished. Queue: fix Shell Shop; check Cut the Cake + Catch of the Day; check Build a Boat + Turn and Go; then child's-eye, two games each; then map, grown-ups page, printables
 | Piece | State | Next |
 |---|---|---|
 | All Aboard | Checker's faults (REVIEW file); `builder-fix-2` on both | Recheck the faults only, then child's-eye |
@@ -26,7 +26,7 @@
 | Cut the Cake | Built, looks lovely; question mixes fixed | Fresh checker (phone and 568x320 sizes; compare pieces small), then child's-eye |
 | Catch of the Day | Built, clear charts | Fresh checker with REVIEW-catch-of-the-day.md, then child's-eye |
 | Shell Shop | Failed check: 7 faults in REVIEW-shell-shop.md | Fresh builder after 00:30, then recheck, child's-eye |
-| Lighthouse Clock | Failed on the slip note covering the clocks (REVIEW file); manager fixing | Finish the 4 small faults, then child's-eye |
+| Lighthouse Clock | All four faults fixed by manager 22 Dec, replayed | Child's-eye, then open stops 21, 31 |
 | Build a Boat | Built, all three stops; snap.js | Fresh checker (with Turn and Go), then child's-eye |
 | Turn and Go | Built; cut-off words on the turn card fixed by manager (check at 4 sizes) | Fresh checker (with Build a Boat), then child's-eye |
 | Grown-ups page, printables, map | Built; page check passes | Checker and child's-eye at stage 6; grown-ups page advice needs checking against the games |
