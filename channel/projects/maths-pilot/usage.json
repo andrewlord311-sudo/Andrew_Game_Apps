@@ -1,0 +1,49 @@
+{
+ "name": "Maths pilot",
+ "voice_cap": 1000,
+ "voice": [],
+ "agents": [
+  {
+   "agent": "maths-researcher",
+   "model": "Sonnet",
+   "job": "Curriculum facts, teaching order, progression",
+   "start": "2026-12-22T13:49:07",
+   "tokens": 128869,
+   "result": "ok",
+   "end": "2026-12-22T13:54:06"
+  },
+  {
+   "agent": "maths-runner",
+   "model": "Haiku",
+   "job": "List reusable parts",
+   "start": "2026-12-22T13:49:07",
+   "tokens": 82402,
+   "result": "ok",
+   "end": "2026-12-22T13:51:04"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check the research (gate 1)",
+   "start": "2026-12-22T13:54:14",
+   "tokens": 82627,
+   "result": "ok",
+   "end": "2026-12-22T13:56:23"
+  },
+  {
+   "agent": "maths-researcher",
+   "model": "Sonnet",
+   "job": "Seven fixes from gate 1",
+   "start": "2026-12-22T13:56:23",
+   "tokens": -165,
+   "result": "ok",
+   "end": "2026-12-22T13:57:09"
+  },
+  {
+   "agent": "maths-designer",
+   "model": "Opus",
+   "job": "Shape, path, games, characters, voice list",
+   "start": "2026-12-22T13:57:09"
+  }
+ ]
+}
