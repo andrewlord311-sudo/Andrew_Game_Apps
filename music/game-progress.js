@@ -238,6 +238,7 @@
         <h2>Game Complete!</h2>
         <p id="game-complete-msg"></p>
         <button id="game-complete-btn">Keep playing</button>
+        <a href="/my-nuggets/" style="display:block;margin-top:14px;font-weight:800;font-size:15px;color:#4a3728">⭐ See my stickers</a>
       </div>`;
       document.body.appendChild(backdrop);
       backdrop.querySelector("#game-complete-btn").onclick = () => backdrop.classList.remove("show");

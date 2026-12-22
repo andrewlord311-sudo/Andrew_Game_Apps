@@ -789,3 +789,7 @@ Please draft a small card for the print page (`/print/`) saying recorder music i
 - Keep it quiet: smaller than the tune cards, below them. Big clear Quicksand. Nothing to sign up to.
 - Context: two unlisted draft sheets are in `music/recorder/` (Mary Had a Little Lamb, Hot Cross Buns). Please don't link or list them; a recorder player has to try them first.
 - Put the draft somewhere Andrew can open it (noindex), and say where in this file.
+
+## 2026-12-22 (Claude): new "My stickers" page
+
+Andrew asked for a sticker chart of Nugget progress: `/my-nuggets/` (noindex; reads the stars the games already save on the device, and reads the Nugget list from `index.html`, so keep that array in its current `["Title","ytid","game","text","date"]` shape). The only link so far is in the "Game Complete" popup. **Muse: please add a "My stickers" link to the homepage footer and the games hub footer.**

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My stickers | Melody &amp; Barnaby's Music Nuggets</title>
+<meta name="description" content="Your Music Nugget stickers. Play a game all the way through to win its sticker.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/channel/profile_800.png">
+<link rel="stylesheet" href="/music/fonts.css">
+<style>
+:root{--ink:#2b2250;--deep:#b93f04}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:600 19px/1.5 Quicksand,system-ui,sans-serif;background:linear-gradient(#c4e8fd,#fff0b8 440px,#fff 640px) no-repeat}
+.in{max-width:1100px;margin:0 auto;padding:0 clamp(14px,4vw,48px) 48px}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--deep);outline-offset:3px;border-radius:12px}
+.top{display:flex;gap:22px;flex-wrap:wrap;padding-top:8px}
+.top a{display:inline-flex;align-items:center;min-height:52px;font-weight:700}
+h1{font:400 clamp(40px,7vw,72px)/1.05 'Fredoka One',sans-serif;margin:12px 0 6px}
+#count{font-size:1.25em;margin:0}
+ul{list-style:none;padding:0;margin:28px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+li a{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;text-decoration:none;text-align:center;background:#fff;border:2.5px solid var(--ink);border-radius:24px;padding:16px 10px;box-shadow:0 6px 0 var(--ink);line-height:1.25}
+.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ffb72b var(--p),#e8e5ee 0)}
+.face{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;background:#fff;font:400 38px 'Fredoka One',sans-serif;color:#a49dbb;border:3px dashed #cfcadd}
+.won .ring{background:#ffb72b;box-shadow:0 0 0 5px #fff,0 0 0 8px #ffb72b}
+.won .face{border:0;background:radial-gradient(#fffbe8,#ffe08a)}
+.won .face svg{width:82px;height:82px}
+.won a{background:#fff8df}
+small{font-size:15px;color:#6a6288}
+.note{font-size:16px;max-width:36em}
+</style></head><body>
+<div class="in">
+<nav class="top"><a href="/#nuggets">← Music Nuggets</a><a href="/music/arcade.html">All the games</a></nav>
+<h1>My stickers</h1>
+<p id="count" role="status"></p>
+<ul id="list"></ul>
+<p class="note"><b>For grown-ups:</b> finish every stage of a game to win its sticker. Stickers are saved in this browser on this device only, with no name or account, and nothing is sent anywhere. Clearing website data removes them, and Safari on an iPhone or iPad may forget them after a while without a visit. <a href="/privacy/">Privacy</a></p>
+</div>
+<script src="/music/mascots.js"></script>
+<script src="/music/hit-counter.js"></script>
+<script>
+// The Nugget list is read from the homepage, so a new Nugget gets its sticker space without editing this page.
+(async()=>{
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem("tga_game_progress::guest"))||{}}catch(e){}
+  const $=id=>document.getElementById(id);
+  let nuggets=[];
+  try{
+    const home=await (await fetch("/index.html",{cache:"no-cache"})).text();
+    nuggets=[...home.matchAll(/\["([^"]+)","[^"]+","([a-z0-9_]+)","[^"]*","([0-9T:Z-]+)"\]/g)]
+      .map((m,i)=>({n:i+1,title:m[1],game:m[2],date:new Date(m[3])})).filter(x=>x.date<=new Date());
+  }catch(e){}
+  if(!nuggets.length){$("count").textContent="The stickers couldn’t load. Please try again.";return}
+  let won=0;
+  for(const x of nuggets){
+    const e=saved[x.game]||{}, total=e.totalStages||3;
+    // games that teach two clefs need every stage on both
+    const done=e.clefs?e.clefs.treble.stagesCleared.length+e.clefs.bass.stagesCleared.length:(e.stagesCleared||[]).length;
+    const max=e.clefs?total*2:total, gold=!!e.completed;
+    if(gold)won++;
+    const li=document.createElement("li"); if(gold)li.className="won";
+    li.innerHTML=`<a href="/music/${x.game}.html"><span class="ring" style="--p:${Math.min(100,done/max*100)}%"><span class="face"></span></span><span></span><small></small></a>`;
+    const a=li.firstChild, face=a.querySelector(".face");
+    if(gold){try{face.innerHTML=MASCOTS[x.n%2?"melody":"barnaby"]({pose:"cheer",mouth:.3})}catch(err){face.textContent="★"}}
+    else face.textContent=x.n;
+    a.children[1].textContent=x.title;
+    a.children[2].textContent=gold?"Sticker won!":done?`${done} of ${max} stages`:"Play";
+    $("list").append(li);
+  }
+  $("count").textContent=won?`You have ${won} of ${nuggets.length} stickers!`:`${nuggets.length} stickers to win. Pick a game!`;
+})();
+</script>
+</body></html>
