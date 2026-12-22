@@ -10,12 +10,15 @@
      f.why(target, say)   -> promise. Counts aloud (say(n) per step: 1,2,3 or 10,20,30,31; under 8 s), then
                           marks what is missing or spare until the load is right. Locked while counting.
      f.lock(bool)         refuse taps and drops (drops any drag in progress)
+     f.reveal(n, say)     -> promise: empties and loads n, counting as it goes. Stays locked.
+     f.hint()             what to touch next when mending: something spare, else what to add from
      f.el  f.queue  f.destroy()
    Seats only:
      f.seats              buttons, numbered across the fleet, top row first; a Bob takes the first free one.
      f.ghosts(n)          outline Bobs in the first n seats      f.wave()  Bob wave and bubble ring
      f.sail()             -> promise: the fleet leaves
-   Pieces only:  f.pieces() -> the moored buttons.   f.sources = {10: button, 1: button}
+   Pieces only:  boats moor where dropped (ten spots); dinghies gather in rows of five (twenty), a row
+     being one button. f.pieces() -> what is aboard.   f.sources = {10: button, 1: button}
    Tap what is waiting to load it, tap what is aboard to unload it, or drag either way. */
 (function () {
   var H = window.HARBOUR = window.HARBOUR || {};
@@ -40,9 +43,13 @@
     '.hf-queue span{width:clamp(40px,min(10vw,6.4vh),62px);height:clamp(43px,min(10.7vw,6.9vh),66px);flex:none;pointer-events:none}' +
     '.hf-drag{position:fixed;z-index:20;pointer-events:none;width:64px;height:68px;margin:-34px 0 0 -32px}' +
     '.hf-ring{position:absolute;left:14%;top:6%;width:13%;aspect-ratio:1;border:5px solid #fff;border-radius:50%;pointer-events:none}' +
-    '.hf-moor{position:absolute;inset:0;pointer-events:none}.hf-piece{position:absolute;pointer-events:auto}' +
+    '.hf-moor{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;pointer-events:none}.hf-docks{position:relative;flex:none}' +
+    '.hf-piece{position:absolute;width:20%;height:50%;pointer-events:auto}.hf-docks>.hf-gap{position:absolute;width:20%;height:50%}' +
+    '.hf-pens{display:grid;grid-auto-rows:1fr;flex:none}.hf-row{display:flex;margin:0;padding:0;border:0;min-width:0;min-height:0;background:none;cursor:pointer;pointer-events:auto;touch-action:none}.hf-row:disabled{cursor:default}' +
+    '.hf-place{position:relative;flex:1;min-width:0}.hf-one{position:absolute;inset:0;display:block}' +
+    '.hf-gap{pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,#fff27a 60%,rgba(255,242,122,0))}.hf-place>.hf-gap{position:absolute;inset:0}' +
     '.hf-art{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}.hf-art>span{position:absolute}' +
-    '.hf-piece>.hf-art{top:0;height:68%}.hf-piece>.hf-num,.hf-piece>.hf-arrow{top:68%;width:auto;height:32%;aspect-ratio:1.3;border-radius:999px;font-size:18px}' +
+    '.hf-piece>.hf-art,.hf-one>.hf-art{top:0;height:66%;max-width:100%}.hf-piece>.hf-num,.hf-piece>.hf-arrow,.hf-one>.hf-num,.hf-one>.hf-arrow{top:64%;width:auto;height:36%;max-width:100%;aspect-ratio:1.3;border-radius:999px;font-size:clamp(12px,2.6vh,20px)}' +
     '.hf-sources{display:flex;gap:14px}.hf-source{position:relative;width:112px;height:76px;border:4px solid #2b2250;border-radius:24px;background:rgba(255,248,234,.92)}' +
     '.hf-source[data-worth="1"]{width:72px}.hf-source>.hf-art{top:2px;height:calc(100% - 4px)}.hf-source.is-missing{box-shadow:0 0 0 8px #fff27a}';
 
@@ -232,6 +239,27 @@
         timers.push(setTimeout(function () { target = n; lock(false); remark(); done(); }, aboard.length * step + 200));
       });
     }
+    function reveal(n, say) {
+      clearNumbers(); target = null; lock(true);
+      full.forEach(function (_, i) { full[i] = false; paintSeat(i); bounce(seats[i], false); });
+      seats.forEach(function (b) { var bob = b.querySelector('.hf-bob'); if (bob) bounce(bob, false); });
+      remark(); paintQueue();
+      var step = Math.min(800, 6800 / Math.max(1, n));
+      return new Promise(function (done) {
+        for (var k = 0; k < n; k++) (function (k) {
+          timers.push(setTimeout(function () {
+            full[k] = true; paintSeat(k); paintQueue();
+            var num = make('span', 'hf-num ' + rows[k], String(k + 1)); seats[k].append(num); pop(num);
+            if (say) say(k + 1);
+          }, 400 + k * step));
+        })(k);
+        timers.push(setTimeout(done, 400 + n * step + 600));
+      });
+    }
+    function hint() {
+      var spare = fleet.querySelectorAll('.hf-seat.is-spare');
+      return spare.length ? spare[spare.length - 1] : queue;
+    }
     function ghosts(n) {
       seats.forEach(function (b, i) {
         var g = b.querySelector('.hf-ghost'); if (g) g.remove();
@@ -278,7 +306,7 @@
 
     return {
       el: fleet, queue: queue, seats: seats, count: count, counts: counts, add: add, remove: remove,
-      why: why, lock: lock, ghosts: ghosts, wave: wave, sail: sail,
+      why: why, lock: lock, reveal: reveal, hint: hint, ghosts: ghosts, wave: wave, sail: sail,
       destroy: function () {
         dead = true; clearNumbers(); watch.stop(); drag.destroy();
         document.querySelectorAll('body>.hf-drag').forEach(function (d) { d.remove(); });
@@ -298,16 +326,27 @@
     }
     return box;
   }
+  // Ten mooring spots for boats; twenty places for dinghies, in rows of five. Nothing ever runs out.
+  var SPOTS = 10, ROW = 5, ROWS = 4;
   function moored(sea, quay, opt) {
-    var cols = 1, rows = 1, pieces = [], target = null, timers = [], dead = false, locked = false;
+    var boats = [], ones = [], target = null, timers = [], dead = false, locked = false;
     var moor = make('div', 'hf-moor'), bar = make('div', 'hf-sources'), sources = {};
-    sea.append(moor); quay.append(bar);
+    var docks = make('div', 'hf-docks'), pens = make('div', 'hf-pens'), rows = [];
+    moor.append(docks, pens); sea.append(moor); quay.append(bar);
     var drag = dragger(function (from) { return picture(from.worth, colour(from.worth)).outerHTML; }, function (from, e) {
-      var at = { x: e.clientX, y: e.clientY };
-      if (from.piece) { if (!inside(sea, e)) remove(pieces.indexOf(from.piece)); else shift(from.piece, at); }
-      else if (inside(sea, e)) add(from.worth, at);
+      var at = { x: e.clientX, y: e.clientY }, out = !inside(sea, e);
+      if (from.boat) { if (out) drop(from.boat); else shift(from.boat, at); }
+      else if (from.row != null) { if (out) drop(lastIn(from.row)); }
+      else if (!out) add(from.worth, at);
     });
     function colour(worth) { return opt.colour || COLOURS[worth === 10 ? 0 : 1]; }
+    for (var r = 0; r < ROWS; r++) (function (r) {
+      var row = button('hf-row', 'Row of dinghies: send one away');
+      for (var i = 0; i < ROW; i++) row.append(make('span', 'hf-place'));
+      row.addEventListener('click', function () { if (!drag.dragged) drop(lastIn(r)); });
+      row.addEventListener('pointerdown', function (e) { if (!locked && lastIn(r)) drag.start(e, { worth: 1, row: r }); });
+      pens.append(row); rows.push(row);
+    })(r);
     [10, 1].forEach(function (worth) {
       var b = button('hf-source', worth === 10 ? 'A full boat: ten Bobs' : 'A dinghy: one Bob');
       b.dataset.worth = worth; b.append(picture(worth, colour(worth))); bar.append(b); sources[worth] = b;
@@ -315,101 +354,161 @@
       b.addEventListener('pointerdown', function (e) { if (!locked) drag.start(e, { worth: worth }); });
     });
 
-    function count() { return pieces.reduce(function (n, p) { return n + p.worth; }, 0); }
-    function counts() { var t = pieces.filter(function (p) { return p.worth === 10; }).length; return { tens: t, ones: pieces.length - t }; }
-    function freeCell(at, self) {
-      var taken = pieces.filter(function (p) { return p !== self; }).map(function (p) { return p.cell; });
-      var r = moor.getBoundingClientRect(), best = -1, near = Infinity;
-      for (var c = 0; c < cols * rows; c++) {
+    function count() { return boats.length * 10 + ones.length; }
+    function counts() { return { tens: boats.length, ones: ones.length }; }
+    function lastIn(r) { return ones.slice(r * ROW, r * ROW + ROW).pop(); }
+    function spot(at, self) {
+      var taken = boats.filter(function (p) { return p !== self; }).map(function (p) { return p.cell; });
+      var box = docks.getBoundingClientRect(), best = -1, near = Infinity;
+      for (var c = 0; c < SPOTS; c++) {
         if (taken.indexOf(c) >= 0) continue;
         if (!at) return c;
-        var d = Math.hypot(r.left + (c % cols + .5) * r.width / cols - at.x, r.top + (Math.floor(c / cols) + .5) * r.height / rows - at.y);
+        var d = Math.hypot(box.left + (c % 5 + .5) * box.width / 5 - at.x, box.top + (Math.floor(c / 5) + .5) * box.height / 2 - at.y);
         if (d < near) { near = d; best = c; }
       }
       return best;
     }
-    function place(p) {
-      p.el.style.left = (p.cell % cols) * 100 / cols + '%'; p.el.style.top = Math.floor(p.cell / cols) * 100 / rows + '%';
-      p.el.style.width = 100 / cols + '%'; p.el.style.height = 100 / rows + '%';
+    function place(el, cell) {
+      el.style.left = (cell % 5) * 20 + '%'; el.style.top = Math.floor(cell / 5) * 50 + '%';
+    }
+    // Dinghies fill the rows in order, so five to a row can be seen at a glance.
+    function pack() {
+      rows.forEach(function (row, r) {
+        [].forEach.call(row.children, function (slot, i) {
+          var p = ones[r * ROW + i];
+          if (p) { if (p.el.parentNode !== slot) { slot.append(p.el); } }
+        });
+        row.disabled = !lastIn(r);
+      });
+    }
+    function make1(worth) {
+      if (worth === 10) {
+        var b = button('hf-piece', 'Full boat: send away'), p = { worth: 10, cell: 0, el: b };
+        b.append(make('span', 'hf-glow'), picture(10, colour(10)));
+        b.addEventListener('click', function () { if (!drag.dragged) drop(p); });
+        b.addEventListener('pointerdown', function (e) { if (!locked) drag.start(e, { worth: 10, boat: p }); });
+        return p;
+      }
+      var s = make('span', 'hf-one'); s.append(make('span', 'hf-glow'), picture(1, colour(1)));
+      return { worth: 1, el: s };
+    }
+    function put(worth, at) {
+      var p = make1(worth);
+      if (worth === 10) {
+        p.cell = spot(at);
+        if (p.cell < 0) return null;
+        boats.push(p); docks.append(p.el); place(p.el, p.cell);
+      } else {
+        if (ones.length >= ROW * ROWS) return null;
+        ones.push(p); pack();
+      }
+      return p;
     }
     function add(worth, at) {
-      if (dead || locked) return false;
-      var cell = freeCell(at), source = sources[worth];
-      if (cell < 0 || !source) return false;
-      var p = { worth: worth, cell: cell, el: button('hf-piece', worth === 10 ? 'Full boat: send away' : 'Dinghy: send away') };
-      p.el.append(make('span', 'hf-glow'), picture(worth, colour(worth)));
-      p.el.addEventListener('click', function () { if (!drag.dragged) remove(pieces.indexOf(p)); });
-      p.el.addEventListener('pointerdown', function (e) { if (!locked) drag.start(e, { worth: worth, piece: p }); });
-      pieces.push(p); moor.append(p.el); place(p); clear(); remark();
-      if (!at) hop(p.el, source.getBoundingClientRect(), p.el.getBoundingClientRect());
+      if (dead || locked || !sources[worth]) return false;
+      var p = put(worth, at);
+      if (!p) return false;
+      clear(); remark();
+      if (!at) hop(p.el, sources[worth].getBoundingClientRect(), p.el.getBoundingClientRect());
       if (H.noise) H.noise('bob');
       if (opt.onChange) opt.onChange(count(), 'in');
       return true;
     }
-    function shift(p, at) { if (locked) return; var c = freeCell(at, p); if (c >= 0) { p.cell = c; place(p); } }
-    function remove(i) {
-      if (i == null) i = pieces.length - 1;
-      if (i < 0 || !pieces[i] || dead || locked) return false;
-      pieces.splice(i, 1)[0].el.remove(); clear(); remark();
+    function shift(p, at) { if (locked) return; var c = spot(at, p); if (c >= 0) { p.cell = c; place(p.el, c); } }
+    function take(p) {
+      var list = p.worth === 10 ? boats : ones;
+      list.splice(list.indexOf(p), 1); p.el.remove(); pack();
+    }
+    function drop(p) {
+      if (!p || dead || locked) return false;
+      take(p); clear(); remark();
       if (H.tick) H.tick();
       if (opt.onChange) opt.onChange(count(), 'out');
       return true;
     }
+    // Tens first, then ones, each lot in reading order: how they are counted, and which are last.
+    function counted() { return boats.slice().sort(function (a, b) { return a.cell - b.cell; }).concat(ones); }
+    function remove(i) { var all = counted(); return drop(all[i == null ? all.length - 1 : i]); }
     function clear() {
       timers.forEach(clearTimeout); timers = [];
       moor.querySelectorAll('.hf-num').forEach(function (n) { n.remove(); });
     }
+    function badge(p, cls, inner) { p.el.append(make('span', cls, inner)); return p.el.lastChild; }
+    // Place value decides what is spare or missing: 40 or 43 for 34 is a boat too many, not odd ones.
     function remark() {
-      var over = target == null ? 0 : count() - target, order = counted();
-      for (var i = order.length - 1; i >= 0; i--) {
-        var p = order[i], spare = over >= p.worth, old = p.el.querySelector('.hf-arrow');
-        if (spare) over -= p.worth;
+      var most = target == null ? 0 : Math.floor(target / 10);
+      var spareTens = target == null || count() === target ? 0 : Math.max(0, boats.length - most);
+      var need = target == null || count() === target ? ones.length : target - 10 * (boats.length - spareTens);
+      var spareOnes = Math.max(0, ones.length - need), short = Math.max(0, need - ones.length);
+      var all = counted(), extra = all.slice(boats.length - spareTens, boats.length).concat(spareOnes ? ones.slice(-spareOnes) : []);
+      all.forEach(function (p) {
+        var spare = extra.indexOf(p) >= 0, old = p.el.querySelector('.hf-arrow');
         p.el.classList.toggle('is-spare', spare);
         if (old) old.remove();
         if (spare) {
           var num = p.el.querySelector('.hf-num'); if (num) num.remove();
-          p.el.append(make('span', 'hf-arrow', ARROW));
+          badge(p, 'hf-arrow', ARROW);
         }
         if (spare || p.el.moving) bounce(p.el, spare);
+      });
+      var lackTens = Math.floor(short / 10), lackOnes = short % 10;
+      sources[10].classList.toggle('is-missing', lackTens > 0);
+      sources[1].classList.toggle('is-missing', lackOnes > 0);
+      // Glowing empty moorings show how many are wanting, as glowing empty seats do.
+      moor.querySelectorAll('.hf-gap').forEach(function (g) { g.remove(); });
+      for (var c = 0, left = lackTens; c < SPOTS && left > 0; c++) {
+        if (boats.some(function (p) { return p.cell === c; })) continue;
+        var gap = make('span', 'hf-gap'); docks.append(gap); place(gap, c); left--;
       }
-      var short = target == null ? 0 : target - count();
-      sources[10].classList.toggle('is-missing', short >= 10);
-      sources[1].classList.toggle('is-missing', short > 0 && short < 10);
+      for (var k = ones.length; k < Math.min(ROW * ROWS, ones.length + lackOnes); k++) rows[Math.floor(k / ROW)].children[k % ROW].append(make('span', 'hf-gap'));
     }
-    // Tens first, then ones, each lot in reading order: how they are counted, and which are last.
-    function counted() { return pieces.slice().sort(function (a, b) { return b.worth - a.worth || a.cell - b.cell; }); }
     function lock(on) { locked = !!on; if (locked) drag.drop(); }
+    function number(p, value) { pop(badge(p, 'hf-num', String(value))); }
     function why(n, say) {
       clear(); target = null; remark(); lock(true);
-      var order = counted();
-      var step = Math.min(750, 6800 / Math.max(1, order.length)), total = 0;
+      var order = counted(), step = Math.min(750, 6800 / Math.max(1, order.length)), total = 0;
       return new Promise(function (done) {
         order.forEach(function (p, k) {
           var here = total += p.worth;
-          timers.push(setTimeout(function () {
-            var num = make('span', 'hf-num', String(here)); p.el.append(num); pop(num);
-            if (say) say(here);
-          }, k * step));
+          timers.push(setTimeout(function () { number(p, here); if (say) say(here); }, k * step));
         });
         timers.push(setTimeout(function () { target = n; lock(false); remark(); done(); }, order.length * step + 200));
       });
     }
-    // Cells are never smaller than 64 across, so every boat is an easy target.
-    function layout() {
-      cols = Math.max(1, Math.min(6, Math.floor(sea.clientWidth / 76)));
-      rows = Math.max(1, Math.min(6, Math.floor(sea.clientHeight / 68)));
-      var used = {};
-      pieces.forEach(function (p) {
-        if (p.cell >= cols * rows || used[p.cell]) p.cell = Math.max(0, freeCell(null, p));
-        used[p.cell] = 1; place(p);
+    function reveal(n, say) {
+      clear(); target = null; lock(true);
+      counted().forEach(take); remark();
+      var tens = Math.floor(n / 10), steps = tens + n % 10, step = Math.min(800, 6800 / Math.max(1, steps));
+      return new Promise(function (done) {
+        for (var k = 0; k < steps; k++) (function (k) {
+          timers.push(setTimeout(function () {
+            var p = put(k < tens ? 10 : 1);
+            number(p, count()); if (say) say(count());
+          }, 400 + k * step));
+        })(k);
+        timers.push(setTimeout(done, 400 + steps * step + 600));
       });
     }
+    function hint() {
+      var spare = moor.querySelectorAll('.is-spare');
+      if (spare.length) { var last = spare[spare.length - 1]; return last.closest('.hf-row') || last; }
+      return sources[sources[10].classList.contains('is-missing') ? 10 : 1];
+    }
+    // Boats in two rows of five; under them the dinghy rows, side by side when the sea is low or wide.
+    function layout() {
+      var W = sea.clientWidth, H_ = sea.clientHeight, across = W >= 640 ? 4 : H_ >= 380 ? 1 : 2, down = ROWS / across;
+      var unit = H_ / (2 + down);
+      docks.style.height = Math.min(2 * unit, 2 * W / 5 * 1.1) + 'px';
+      pens.style.height = Math.min(down * unit, down * 84) + 'px';
+      pens.style.gridTemplateColumns = 'repeat(' + across + ',1fr)';
+    }
     var watch = watchSize(sea, layout);
-    layout();
+    layout(); pack();
 
     return {
-      el: moor, queue: bar, sources: sources, count: count, counts: counts, add: add, remove: remove, why: why, lock: lock,
-      pieces: function () { return pieces.map(function (p) { return p.el; }); },
+      el: moor, queue: bar, sources: sources, count: count, counts: counts, add: add, remove: remove,
+      why: why, lock: lock, reveal: reveal, hint: hint,
+      pieces: function () { return counted().map(function (p) { return p.el; }); },
       destroy: function () { dead = true; clear(); watch.stop(); drag.destroy(); moor.remove(); bar.remove(); }
     };
   }

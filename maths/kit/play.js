@@ -14,7 +14,8 @@
      right()   -> celebrate; may return a promise
      slip(a)   -> show why it is not so; may return a promise
      mend()    -> promise, resolves when the child has put it right (then same question, from new)
-     help()    -> bring back the earlier picture (after two slips)
+     help()    -> bring back the earlier picture (after two slips; first two of a repeat round)
+     reveal()  -> after four slips: show the whole answer being done; then the next question
      ghost()   -> [elements] the ghost hand touches for the first move
      key(e)    -> extra keys (Tab, arrows, Enter and Space already work)
      test: { right(), wrong(), mend() }  press the real controls
@@ -23,7 +24,8 @@
    HARBOUR.makeRound(questions, stop, stage, stages, seed, earlier, last) -> 6 questions (pure).
    window.HARBOUR_TEST: start() skip() ready() state() question() answerRight() answerWrong() mend()
    ?stop=N&stage=M picks both. A stage is done with 4 unaided in the last 5; else the round repeats with
-   the earlier picture (twice), then moves on as tried. A mended question is shown again from new.
+   help on two (twice over), then moves on as tried. Helped answers never count. A mended question is
+   shown again from new. slip (30 s), right, help, mend, reveal (15 s) can fail without freezing play.
    Saves to localStorage harbour.v1: {done:{stop:[stages]}, tried, seen, mute}. */
 (function (root) {
   var H = root.HARBOUR = root.HARBOUR || {};
@@ -86,6 +88,7 @@
     ':where(.hb-stage button:focus-visible,.hb-stage a:focus-visible){outline:5px solid #e4572e;outline-offset:3px}' +
     ':where(.hb-bell){min-width:96px;min-height:96px;border:0;background:none;font-size:4rem;cursor:pointer}' +
     ':where(.hb-bell.is-wait){animation:hb-wig .5s ease 2}' +
+    '.hb-stage .hb-bar .hb-btn{padding:0}.hb-stage .hb-bar .hb-btn svg{width:64%;height:64%;display:block}' +
     ':where(.hb-over){position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fdf3dc;padding:12px;text-align:center}' +
     '.hb-over>:not(.hb-scene){position:relative;z-index:1}.hb-over>.hb-frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}' +
     '.hb-over.has-art{justify-content:space-between}.hb-over .hb-title{text-shadow:0 0 8px #fff,0 0 3px #fff}' +
@@ -112,7 +115,24 @@
     return b;
   }
   function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
-  function after(ms, work) { return Promise.all([Promise.resolve(work), wait(ms)]).catch(function (e) { console.error(e); }); }
+  function after(ms, work) { return Promise.all([work, wait(ms)]); }
+  // A game's own code may throw, reject or never finish: play carries on regardless.
+  function safe(what, work, ms) {
+    return new Promise(function (ok) {
+      var late = setTimeout(function () { console.error('HARBOUR: ' + what + ' took too long; carrying on'); ok(); }, ms);
+      function done() { clearTimeout(late); ok(); }
+      function fail(e) { console.error('HARBOUR: ' + what + ' failed; carrying on', e); done(); }
+      try { Promise.resolve(work()).then(done, fail); } catch (e) { fail(e); }
+    });
+  }
+  function drawn(inner) { return '<svg viewBox="0 0 40 40" aria-hidden="true">' + inner + '</svg>'; }
+  var INK = 'stroke="#2b2250" stroke-linecap="round" stroke-linejoin="round"';
+  var HOME = drawn('<path d="M5,20 L20,6 L35,20 M10,17 V34 H30 V17 M17,34 V25 H23 V34" fill="none" stroke-width="4" ' + INK + '/>');
+  var SHELL = drawn('<path d="M15,35 L5,21 C2,14 8,9 12,12 C12,5 19,3 20,8 C21,3 28,5 28,12 C32,9 38,14 35,21 L25,35 Z" fill="#ffb7a6" stroke-width="3.2" ' + INK + '/><path d="M18,33 L11,14 M20,33 V11 M22,33 L29,14" fill="none" stroke-width="2.6" ' + INK + '/>');
+  function speaker(off) {
+    return drawn('<path d="M5,15 h8 L22,7 V33 L13,25 H5 Z" fill="#2b2250" stroke-width="3" ' + INK + '/><path d="' +
+      (off ? 'M28,15 L37,25 M37,15 L28,25' : 'M27,14 q5,6 0,12 M32,9 q9,11 0,22') + '" fill="none" stroke-width="4" ' + INK + '/>');
+  }
 
   H.play = function (opt) {
     var game = opt.game, Q = opt.questions, mount = opt.mount || document.body;
@@ -133,18 +153,18 @@
       mine[0] || { stop: asked || 0, title: game.title };
     var stop = info.stop, stages = count(info);
 
-    var state = 'cover', stage, round, index, view = null, q = null, slips, unaided, repeats = 0;
+    var state = 'cover', stage, round, index, view = null, q = null, slips, unaided, helped, repeats = 0;
     var idle = 0, hand = null, handRun = 0, serial = 0, storyEnd = null;
 
     document.documentElement.classList.add('hb-page');
     var wrap = el('div', 'hb-stage'), sea = el('div', 'hb-back'), layer = el('div', 'hb-play'), bar = el('div', 'hb-bar');
     var area = el('main', 'hb-area'), foot = el('div', 'hb-foot'), dots = el('div', 'hb-dots');
-    var home = el('a', 'hb-btn hb-btn--round hb-home', '&#8962;');
+    var home = el('a', 'hb-btn hb-btn--round hb-home', HOME);
     home.href = '/maths/harbour/'; home.setAttribute('aria-label', 'Back to the harbour');
-    var replay = button('hb-btn--round hb-replay', 'Watch the story again', '&#8634;', function () { if (state === 'ask' || state === 'mend') story(resume); });
+    var replay = button('hb-btn--round hb-replay', 'Watch the story again', SHELL, function () { if (state === 'ask' || state === 'mend') story(resume); });
     var mute = button('hb-btn--round hb-mute', 'Sound', '', function () { H.mute(!H.muted()); showMute(); });
     function showMute() {
-      mute.innerHTML = H.muted() ? '&#128263;' : '&#128266;';
+      mute.innerHTML = speaker(H.muted());
       mute.setAttribute('aria-pressed', String(H.muted()));
       mute.setAttribute('aria-label', H.muted() ? 'Sound is off' : 'Sound is on');
     }
@@ -174,7 +194,8 @@
     function ghost() {
       noHand();
       if ((state !== 'ask' && state !== 'mend') || !view || !view.ghost) return;
-      var targets = [].concat(view.ghost() || []).filter(Boolean), run = handRun;
+      var targets = [], run = handRun;
+      try { targets = [].concat(view.ghost() || []).filter(Boolean); } catch (e) { console.error(e); }
       if (!targets.length) return;
       hand = el('div', 'hb-hand', HAND); hand.setAttribute('aria-hidden', 'true');
       hand.style.left = innerWidth / 2 + 'px'; hand.style.top = innerHeight - 60 + 'px';
@@ -275,8 +296,9 @@
     function speak() { if (game.prompt && q != null) H.say(game.prompt(q)); }
     function clear() { if (view && view.destroy) view.destroy(); view = null; area.innerHTML = ''; }
 
+    function giveHelp(v) { if (v.help) { helped = true; safe('help', function () { return v.help(); }, 15000); } }
     function ask(anew) {
-      clear(); if (!anew) slips = 0; q = round[index]; serial++; state = 'ask';
+      clear(); if (!anew) { slips = 0; helped = false; } q = round[index]; serial++; state = 'ask';
       dots.innerHTML = '';
       round.forEach(function (_, i) { dots.append(el('span', 'hb-dot dot' + (i < index ? ' on' : ''))); });
       var n = serial;
@@ -285,7 +307,7 @@
         changed: function () { if (n === serial) rest(); },
         answer: function (a) { if (n === serial && !hasBell) judge(a); }
       }) || {};
-      if ((repeats || slips >= 2) && view.help) view.help();
+      if ((repeats && index < 2) || slips >= 2) giveHelp(view);
       speak(); rest();
       if (stage === 1 && index === 0 && !repeats && !anew) idle = (clearTimeout(idle), setTimeout(ghost, 900));
     }
@@ -303,33 +325,42 @@
       noHand();
       var n = serial;
       if (Q.isRight(q, a)) {
-        state = 'won'; H.hush(); unaided.push(slips === 0);
+        state = 'won'; H.hush(); unaided.push(slips === 0 && !helped);
         var dot = dots.children[index]; if (dot) dot.classList.add('on');
         setTimeout(function () { H.splash(); }, hasBell ? 250 : 0);
-        after(1400, view.right && view.right()).then(function () { if (n === serial) next(); });
+        var w = view;
+        after(1400, safe('right', function () { return w.right && w.right(); }, 15000)).then(function () { if (n === serial) next(); });
       } else {
         state = 'slip'; slips++; H.say('lets-look');
         setTimeout(function () { if (game.who) H.noise(game.who); }, hasBell ? 250 : 0);
-        var v = view, mending = false;
-        after(900, v.slip && v.slip(a)).then(function () {
+        var v = view;
+        after(900, safe('slip', function () { return v.slip && v.slip(a); }, 30000)).then(function () {
           if (n !== serial) return;
-          if (slips >= 2 && v.help) v.help();
-          if (!v.mend) return;
-          state = 'mend'; mending = true;
-          var mended = v.mend();
+          if (slips >= 4) return showAnswer(v, n);
+          if (slips >= 2) giveHelp(v);
+          if (!v.mend) { state = 'ask'; speak(); rest(); return; }
+          state = 'mend';
+          var mended = safe('mend', function () { return v.mend(); }, 15000);
           rest(); idle = (clearTimeout(idle), setTimeout(ghost, 500));
-          return mended;
-        }).then(function () {
-          if (n !== serial) return;
-          if (!mending) { state = 'ask'; speak(); rest(); return; }
-          state = 'mended'; noHand(); H.tick();
-          setTimeout(function again() {
+          mended.then(function () {
             if (n !== serial) return;
-            if (state === 'story') return setTimeout(again, 500);
-            ask(true);
-          }, 1100);
+            state = 'mended'; noHand(); H.tick();
+            setTimeout(function again() {
+              if (n !== serial) return;
+              if (state === 'story') return setTimeout(again, 500);
+              ask(true);
+            }, 1100);
+          });
         });
       }
+    }
+    // Four slips: show it being done, kindly, and go on. It doesn't count as known yet.
+    function showAnswer(v, n) {
+      state = 'reveal'; noHand(); if (!v.reveal) giveHelp(v);
+      after(2000, safe('reveal', function () { return v.reveal && v.reveal(); }, 15000)).then(function () {
+        if (n !== serial) return;
+        unaided.push(false); next();
+      });
     }
 
     function next() {
@@ -341,6 +372,8 @@
       repeats = 0;
       var sg = stage;
       H.store.set(function (d) {
+        // A stage once done stays done, however a later go turns out.
+        if (!good && (d.done[stop] || []).indexOf(sg) >= 0) return;
         var put = good ? d.done : d.tried;
         put[stop] = put[stop] || [];
         if (put[stop].indexOf(sg) < 0) put[stop].push(sg);

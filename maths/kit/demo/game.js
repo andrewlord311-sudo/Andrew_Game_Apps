@@ -38,6 +38,7 @@
           slip: function (a) { why.textContent = 'Count them: that is not ' + a + '. Tap ' + a + ' to put it back.'; numberBobs(); },
           mend: function () { return new Promise(function (ok) { mended = ok; }); },
           help: function () { numberBobs(); },
+          reveal: function () { chosen = q.n; mark(); numberBobs(); why.textContent = 'It was ' + q.n + '.'; },
           ghost: function () { return [find(q.choices[0]), document.querySelector('.hb-bell')]; },
           key: function (e) { var b = find(+(e.key === '0' ? 10 : e.key)); if (b) b.click(); },
           test: {

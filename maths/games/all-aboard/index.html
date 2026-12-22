@@ -15,7 +15,12 @@
   .aa-load { grid-area: load; display: flex; justify-content: center; }
   .hb-area > .aa, .aa > * { pointer-events: none; }
   .aa button, .hf-boat { pointer-events: auto; }
-  .aa-dollop { position: fixed; left: 4px; bottom: 4px; width: clamp(64px, min(26vw, 13vh), 170px); height: clamp(64px, min(26vw, 13vh), 170px); }
+  /* Dollop has the left of the quay to himself (no barrel); the bell sits to the right. */
+  #game { --dollop: clamp(120px, min(50vw, 23vh), 300px); }
+  .hb-scene .hb-props-l { display: none; }
+  .aa-dollop { position: fixed; left: 2px; bottom: 2px; width: var(--dollop); height: var(--dollop); }
+  #game .hb-foot { justify-content: flex-end; padding-right: 14px; }
+  .aa { padding-bottom: max(0px, calc(var(--dollop) - 108px)); }
   .aa-flagbtn, .aa-port { border: 0; padding: 0; margin: 0; background: none; cursor: pointer; }
   .aa-flag { position: relative; display: flex; align-items: flex-start; }
   .aa-flag > i { width: 10px; align-self: stretch; margin-right: -4px; border-radius: 6px; background: #d9a25a; border: 3px solid #2b2250; }
@@ -31,15 +36,22 @@
   .aa-glass span { position: absolute; }
   .aa-port.is-open .aa-glass { visibility: visible; }
   .aa-lid { background: radial-gradient(circle, #b98a55 58%, #9c6f42); transition: transform .28s ease-in; }
-  .aa-lid svg { width: 100%; height: 100%; }
-  .aa-eyes { transform-origin: 50px 46px; }
+  .aa-lid b { position: absolute; inset: 14%; border-radius: 50%; border: 6px solid #2b2250; box-shadow: inset 0 0 0 6px #ffc737; }
+  .aa-tap { position: absolute; left: 38%; top: 40%; width: 36%; height: 42%; }
+  .aa-tap svg { width: 100%; height: 100%; }
   .aa-port.is-open .aa-lid { transform: translateY(-101%); }
   @media (min-aspect-ratio: 1/1) {
+    #game { --dollop: clamp(110px, min(24vw, 34vh), 300px); }
     .aa { grid-template: "sign sea" minmax(0, 1fr) "sign load" auto / minmax(180px, 30%) minmax(0, 1fr); padding: 0 16px; }
-    .aa-sign { padding-bottom: clamp(70px, 14vh, 150px); }
+    .aa-sign { padding-bottom: calc(var(--dollop) * .84); }
     .aa-port { width: min(27vw, 46vh, 380px); height: min(27vw, 46vh, 380px); }
     .aa-cloth { width: clamp(150px, 24vw, 300px); height: clamp(110px, 24vh, 220px); }
   }
+
+  /* Low and wide: the bell takes the corner, so the boat keeps clear of it. */
+  @media (max-height: 500px) and (min-aspect-ratio: 1/1) { .aa { padding-right: 92px; } #game .hb-foot { padding-right: 0; } .aa-port { width: min(27vw, 42vh); height: min(27vw, 42vh); } }
+  @media (max-height: 600px) and (max-aspect-ratio: 1/1) { .aa-port { width: 20vh; height: 20vh; margin: 3px; } }
+  @media (max-height: 600px) and (max-aspect-ratio: 1/1) { .aa { padding-bottom: max(0px, calc(var(--dollop) - 82px)); } }
 
   /* Pictures (cover, story, between stages, finish): boats on the real sea, people on the real quay. */
   .aa-tale { position: absolute; inset: 0; container-type: size; }

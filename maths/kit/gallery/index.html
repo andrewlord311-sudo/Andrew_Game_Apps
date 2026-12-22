@@ -13,7 +13,7 @@ body.g{margin:0;background:#dff3f7;color:var(--ink);font:600 1.05rem/1.4 var(--b
 .demo-boat{position:absolute;left:50%;top:33%;width:min(94vw,72vh);transform:translateX(-50%)} .demo-q{position:absolute;bottom:3%} .demo-bell{position:absolute;right:max(2vw,8px);bottom:3%}
 @media(orientation:portrait){.demo-boat{top:43%;width:min(92vw,58vh)}}
 </style></head><body>
-<script src="/maths/kit/characters.js"></script><script src="/maths/kit/scene.js"></script><script src="/maths/kit/props.js"></script>
+<script src="/maths/kit/characters.js"></script><script src="/maths/kit/scene.js"></script><script src="/maths/kit/props.js"></script><script src="/maths/kit/places.js"></script>
 <script>
 const H = HARBOUR, q = new URLSearchParams(location.search);
 function fleet(opts, count, looks) { const b = H.boat(opts); return `<div style="position:relative">${b.svg}${b.seats.map((s, i) => `<div class="seat" style="left:${s.x}%;top:${s.y}%;width:${s.w}%;height:${s.h}%">${i < count ? H.bob({ look: looks || (i % 4 ? "ahead" : "happy") }) : ""}</div>`).join("")}</div>`; }
@@ -28,6 +28,11 @@ if (q.get("only") === "scene") {                       // one full screen, as a 
   document.querySelector(".hb-bell").onclick = e => { const b = e.currentTarget; b.classList.remove("is-ringing"); void b.offsetWidth; b.classList.add("is-ringing"); };
   if (q.get("tap")) q.get("tap").split(",").forEach(s.surprise);
   window.addEventListener("message", e => { if (e.origin !== location.origin) return; if (e.data.still != null) H.still(stage, e.data.still); else s.set(e.data); });
+} else if (q.get("only") === "place") {                // ?only=place&name=picnic&time=dusk&weather=fog&tap=basket&show=1 (show marks surface, host and wall)
+  document.documentElement.className = "hb-page"; document.body.innerHTML = `<div class="hb-stage"><div class="hb-play" style="pointer-events:none"></div></div>`;
+  const stage = document.querySelector(".hb-stage"), play = document.querySelector(".hb-play"), s = window.PLACE = H.place(stage, q.get("name") || "picnic", { time: q.get("time") || "day", weather: q.get("weather") || "clear" });
+  const mark = () => { if (q.get("show")) play.innerHTML = ["surface", "host", "wall"].map(k => { const a = s[k]; return a ? `<div style="position:absolute;box-sizing:border-box;border:4px dashed #d6006e;left:${a.x}%;top:${a.y}%;width:${a.w}%;height:${a.h}%">${k}</div>` : ""; }).join(""); };
+  mark(); stage.addEventListener("harbour:place", mark); if (q.get("tap")) (q.get("tap") === "all" ? s.surprises : q.get("tap").split(",")).forEach(s.surprise);
 } else {
   document.body.className = "g";
   // k = how much to shrink; the figure's size comes from the drawing's own viewBox
@@ -49,12 +54,13 @@ if (q.get("only") === "scene") {                       // one full screen, as a 
   document.body.innerHTML = `<main><h1 class="hb-title">Tenpenny Harbour: the art kit</h1>
     <h2>The harbour</h2><div class="bar">${["dawn", "day", "dusk", "night"].map(t => `<button class="hb-btn hb-btn--sun" data-t="${t}">${t}</button>`).join("")}<button class="hb-btn" data-w>fog</button><button class="hb-btn hb-btn--go" data-s>hold still</button></div>
     <iframe title="A full scene" src="?only=scene"></iframe><p>Tap the cloud, the lighthouse, the sea on the left and the barrel.</p>
+    <h2>The places</h2><div class="bar">${H.place.names.map(k => `<button class="hb-btn hb-btn--choice" style="font-size:1.1rem" data-p="${k}">${k}</button>`).join("")}</div><iframe id="where" title="A place" src="?only=place&name=picnic"></iframe>
     ${Object.keys(people).map(k => `<h2>${people[k]}</h2><div class="row">${poses.map(p => `<div class="cell"><div class="pic${k === "twill" ? " tall" : ""}">${H.who[k]({ pose: p })}</div>${p === "joke" ? jokes[k] : p}</div>`).join("")}</div>`).join("")}
     <h2>The Bobs</h2><div class="bobs">${["ahead", "left", "right", "up", "down", "happy", "wow", "worried", "asleep"].map(l => `<figure><div>${H.bob({ look: l })}</div>${l}</figure>`).join("")}${["bobble", "rain", "captain", "party", "bow"].map(h => `<figure><div>${H.bob({ hat: h })}</div>${h}</figure>`).join("")}<figure style="margin-right:12px"><div>${H.bob({ look: "worried", suitcase: true })}</div>suitcase</figure><figure><div>${H.ghostBob()}</div>ghost</figure><figure><div>${H.ghostBob({ glow: true })}</div>glowing</figure>
       ${["ahead", "left", "happy", "wow"].map(l => `<figure class="s"><div>${H.bob({ look: l })}</div>40px</figure>`).join("")}</div>
     <h2>The boats</h2><div class="boats"><div class="fleet">${fleet({}, 0)}</div><div class="fleet">${fleet({ flag: "7", colour: "#2f9e8f" }, 7)}</div><div class="fleet one">${fleet({ seats: 1, colour: "#8a63d2", flag: "1" }, 1)}</div></div>
     <h2>The bell and buttons</h2><div class="bar"><button class="hb-bell is-ready" aria-label="Bell">${H.bell()}</button><button class="hb-btn hb-btn--go">Play</button><button class="hb-btn hb-btn--choice">7</button><button class="hb-btn hb-btn--round" aria-label="Back">&#8592;</button><button class="hb-btn" disabled>Resting</button></div>${props}</main>`;
   const f = document.querySelector("iframe"), send = m => f.contentWindow.postMessage(m, location.origin); let fog = false, still = false;
-  document.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.t) send({ time: b.dataset.t }); if ("w" in b.dataset) send({ weather: (fog = !fog) ? "fog" : "clear" }); if ("s" in b.dataset) { send({ still: still = !still }); b.textContent = still ? "move again" : "hold still"; } if (b.classList.contains("hb-bell")) { b.classList.remove("is-ringing"); void b.offsetWidth; b.classList.add("is-ringing"); } });
+  document.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.p) document.getElementById("where").src = "?only=place&name=" + b.dataset.p; if (b.dataset.t) send({ time: b.dataset.t }); if ("w" in b.dataset) send({ weather: (fog = !fog) ? "fog" : "clear" }); if ("s" in b.dataset) { send({ still: still = !still }); b.textContent = still ? "move again" : "hold still"; } if (b.classList.contains("hb-bell")) { b.classList.remove("is-ringing"); void b.offsetWidth; b.classList.add("is-ringing"); } });
 }
 </script></body></html>

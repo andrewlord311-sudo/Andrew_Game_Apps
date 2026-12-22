@@ -109,7 +109,7 @@
 
   var saidTry = '', turn = 0;
 
-  var EYES = '<svg viewBox="0 0 100 100" aria-hidden="true"><g class="aa-eyes"><ellipse cx="34" cy="46" rx="13" ry="16" fill="#fff" stroke="#2b2250" stroke-width="4"/><ellipse cx="66" cy="46" rx="13" ry="16" fill="#fff" stroke="#2b2250" stroke-width="4"/><circle cx="36" cy="49" r="6" fill="#2b2250"/><circle cx="64" cy="49" r="6" fill="#2b2250"/></g><path d="M38 72q12 10 24 0" fill="none" stroke="#2b2250" stroke-width="5" stroke-linecap="round"/></svg>';
+  var HAND = '<svg viewBox="0 0 56 64" aria-hidden="true"><path d="M14 6c0-6 9-6 9 0v22l3-1c1-4 8-4 8 1 2-3 8-2 8 2 3-2 8 0 8 4v12c0 10-6 16-15 16h-7c-7 0-10-4-18-18-3-6 3-9 7-4l4 5z" fill="#fff" stroke="#2b2250" stroke-width="3" stroke-linejoin="round"/></svg>';
 
   function show(el, q, ctx) {
     var root = make('div', 'aa'), sign = make('div', 'aa-sign'), sea = make('div', 'aa-sea'), quay = make('div', 'aa-load');
@@ -118,12 +118,11 @@
     if (ctx.scene) ctx.scene.still(true);
 
     if (q.kind === 'porthole') {
-      card = make('button', 'aa-port', '<span class="aa-glass">' + bobsAt(q.n, q.layout) + '</span><span class="aa-lid">' + EYES + '</span>');
+      card = make('button', 'aa-port', '<span class="aa-glass">' + bobsAt(q.n, q.layout) + '</span><span class="aa-lid"><b></b><span class="aa-tap">' + HAND + '</span></span>');
       card.type = 'button'; card.setAttribute('aria-label', 'Porthole: look again');
       card.addEventListener('click', function () { H.tick(); look(1800); ctx.changed(); });
-      // Shut, it blinks: "tap me".
-      var eyes = card.querySelector('.aa-eyes');
-      move(eyes, [{ transform: 'none', offset: 0 }, { transform: 'none', offset: .88 }, { transform: 'scaleY(.08)', offset: .93 }, { transform: 'none', offset: 1 }], { duration: 2400, iterations: Infinity });
+      // Shut, a hand taps it: "your turn to look".
+      move(card.querySelector('.aa-tap'), [{ transform: 'translate(18%,22%)' }, { transform: 'none', offset: .35 }, { transform: 'scale(.82)', offset: .45 }, { transform: 'none', offset: .55 }, { transform: 'translate(18%,22%)' }], { duration: 2000, iterations: Infinity });
     } else {
       card = make('button', 'aa-flagbtn');
       card.type = 'button'; card.setAttribute('aria-label', 'The flag: hear what to do');
@@ -185,14 +184,18 @@
         else if (q.kind === 'numeral') { var c = card.querySelector('.aa-cloth'); c.innerHTML = '<span class="aa-numeral">' + q.n + '</span>' + dots(q.n, 'row'); c.classList.add('aa-both'); }
         else { keepOpen = true; look(); }
       },
+      // Four tries are enough: the whole load, counted in, then on to the next flag.
+      reveal: function () {
+        pose('point'); keepOpen = true; if (q.kind === 'porthole') look();
+        H.say('lets-look');
+        return new Promise(function (ok) { setTimeout(ok, 900); }).then(function () { if (serial === turn) return f.reveal(q.n, H.sayNumber); });
+      },
       ghost: function () {
         var bell = document.querySelector('.hb-bell');
-        if (mended) {
-          var spare = sea.querySelectorAll('.is-spare');
-          return [spare.length ? spare[spare.length - 1] : f.queue];
-        }
+        if (mended) return [f.hint()];
         if (f.count()) return [bell];
-        if (q.kind === 'porthole') return card.classList.contains('is-open') ? [f.queue, bell] : [card];
+        // A shut porthole has its own tapping hand.
+        if (q.kind === 'porthole' && !card.classList.contains('is-open')) return [];
         return [f.queue, bell];
       },
       key: function (e) {

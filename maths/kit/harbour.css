@@ -147,6 +147,17 @@ html.hb-page, html.hb-page body { margin: 0; height: 100%; overflow: hidden; ove
 @keyframes hb-jet { from { transform: scale(1); } to { transform: scale(1.02, 1.035); } }
 @keyframes hb-hatspin { to { transform: rotate(360deg); } }
 
+/* ---- places (places.js) ---- */
+.hb-place-far, .hb-place-land, .hb-place-art { top: 0; left: 0; width: 100%; height: 100%; }
+.hb-place-stars { opacity: 0; } .hb-scene[data-time=night] .hb-place-stars { opacity: 1; } .hb-scene[data-time=dusk] .hb-place-stars { opacity: .4; }
+.hb-place .hb-place-lit { opacity: var(--lit); }
+.hb-place .hb-cloud { width: 24vmin; height: 12vmin; } .hb-place .hb-cloud-a { left: 34%; top: 9%; } .hb-place .hb-cloud-b { right: 6%; top: 12%; width: 17vmin; height: 8.5vmin; }
+.hb-place-lamproom .hb-cloud-a { top: 24%; } .hb-place-lamproom .hb-cloud-b { right: 30%; top: 38%; } .hb-place-cove .hb-cloud { display: none; }
+@media (orientation: portrait) { .hb-place-lamproom .hb-cloud-a { top: 31%; } }
+.hb-place .hb-fog-1 { top: -2%; height: 30%; }                                          /* mist stays far off, never over the counting */
+.hb-place-ripple { animation: hb-sway 7s ease-in-out infinite alternate; }
+.hb-s { transform: var(--from, none); opacity: 0; } .hb-s.is-on { transform: none; opacity: 1; } .hb-swap.is-on { opacity: 0; }
+
 /* tapping the scenery */
 .hb-tap { z-index: 2; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 24px; min-width: 64px; min-height: 64px; -webkit-tap-highlight-color: transparent; }
 .hb-tap-cloud { left: 21%; top: 2%; width: 34vmin; height: 17vmin; } .hb-tap-lighthouse { right: 2vmin; bottom: 52%; width: 24vmin; height: 46vmin; }

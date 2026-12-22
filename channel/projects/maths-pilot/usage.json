@@ -199,13 +199,19 @@
    "agent": "maths-checker",
    "model": "Opus",
    "job": "Recheck All Aboard",
-   "start": "2026-12-22T15:03:15"
+   "start": "2026-12-22T15:03:15",
+   "tokens": 39939,
+   "result": "ok",
+   "end": "2026-12-22T15:06:20"
   },
   {
    "agent": "maths-child-eye",
    "model": "Sonnet",
    "job": "Second look at All Aboard",
-   "start": "2026-12-22T15:03:16"
+   "start": "2026-12-22T15:03:16",
+   "tokens": 17696,
+   "result": "ok",
+   "end": "2026-12-22T15:06:20"
   },
   {
    "agent": "maths-builder",
@@ -215,6 +221,51 @@
    "tokens": 10000,
    "result": "ok",
    "end": "2026-12-22T15:04:10"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "All Aboard fix round 2",
+   "start": "2026-12-22T15:06:20"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Mend the Jetty and LINE engine",
+   "start": "2026-12-22T15:06:36",
+   "tokens": 180519,
+   "result": "ok",
+   "end": "2026-12-22T15:29:32"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fair Shares and SHARE engine",
+   "start": "2026-12-22T15:06:36",
+   "tokens": 163976,
+   "result": "ok",
+   "end": "2026-12-22T15:21:15"
+  },
+  {
+   "agent": "maths-artist",
+   "model": "Opus",
+   "job": "A place for each game",
+   "start": "2026-12-22T15:21:47",
+   "tokens": 68169,
+   "result": "ok",
+   "end": "2026-12-22T15:29:10"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fair Shares, second pass",
+   "start": "2026-12-22T15:29:28"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Who's Hiding",
+   "start": "2026-12-22T15:30:02"
   }
  ]
 }
