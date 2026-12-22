@@ -97,7 +97,8 @@
     o.loose.forEach(function (s, i) {
       var b = add(make('button', 'hl-plank hl-loose'));
       b.setAttribute('aria-label', s.label || 'loose plank ' + s.v);
-      b.addEventListener('click', function () { tapLoose(i); });
+      var last = -1e9;   // a double tap fits one plank, not two
+      b.addEventListener('click', function (e) { if (e.timeStamp - last > 350) { last = e.timeStamp; tapLoose(i); } });
       b.addEventListener('pointerdown', function (e) { grab(e, i, b); });
       loose.push(b);
     });
@@ -207,7 +208,8 @@
       if (!W || !Ht) return false;
       G.W = W; G.Ht = Ht;
       var looseN = o.loose.length, n = slots.length, cols = n, unit = o.unit || 1;
-      if (!fog && n > 5 && (W - 8) / n < 70) {
+      var short = Ht < 380;   // a phone on its side: one row, and room kept for the signs
+      if (!fog && n > 5 && (W - 8) / n < (short ? 36 : 70)) {
         cols = Math.ceil(Math.ceil(n / 2) / unit) * unit;
         while (cols > 3 && (W - 8) / cols < 52) cols -= unit > 1 && cols > unit ? unit : 1;
       }
@@ -217,15 +219,16 @@
       var signH = sign ? Math.max(48, Math.min(80, Ht * .12)) : 0;
       if (modelN) mw = Math.min(mw, Ht * .1);
       var top = signH + (modelN ? mw * 1.4 + 14 : 0);
-      var units = fog ? 6 : 1.45 + rows * 1.4 + (rows - 1) * 1.1 + .55 + 1.4;
+      var head = short ? 1.05 : 1.45, sg = short ? 36 : 0;   // sg: height of the signs when it isn't pw * .55
+      var units = fog ? 6 : head + rows * 1.4 + (rows - 1) * 1.1 + (sg ? 0 : .55) + 1.4;
       var pw = Math.min((W - 8) / (fog ? 5 : Math.max(cols, 4)) - 8, (Ht - top - 12) / units, 140);
       if (cols === n && rows === 1) pw = Math.max(pw, Math.min(52, (W - 8) / cols - 3));
-      var lw = Math.min(lfit, Math.max(pw, 60));
-      if (!fog && lw > pw) pw = Math.min(pw, (Ht - top - 12 - lw * 1.4) / (units - 1.4));   // short screens: leave the sea its planks
+      var lw = Math.min(lfit, short && !fog ? Math.max(44, (Ht - top - 12 - sg) / units) : Math.max(pw, 60));
+      if (!fog && (short || lw > pw)) pw = Math.min(pw, (Ht - top - 12 - sg - lw * 1.4) / (units - 1.4));   // short screens: leave the sea its planks
       var ph = pw * 1.4, rowStep = ph + pw * 1.1;
-      var used = fog ? pw * 5.6 : pw * 1.45 + rows * ph + (rows - 1) * pw * 1.1 + pw * .55 + lw * 1.4;
+      var used = fog ? pw * 5.6 : pw * head + rows * ph + (rows - 1) * pw * 1.1 + (sg || pw * .55) + lw * 1.4;
       var spare = Math.max(0, Ht - top - used);
-      var y0 = top + spare * .45 + pw * 1.45;
+      var y0 = top + spare * .45 + pw * head;
       G.pw = pw; G.lw = lw; G.ph = ph; G.spot = [];
       if (sign) at(sign, 0, spare * .15, null, signH).style.width = '100%';
       model.forEach(function (m, i) { at(m, (W - modelN * (mw + 3)) / 2 + i * (mw + 3), signH + spare * .2 + 4, mw, mw * 1.4); });
@@ -247,7 +250,7 @@
             G.spot[i] = { x: W / 2 + R * Math.cos(a) - small / 2, y: Ht / 2 + R * Math.sin(a) - small * .7, w: small };
           });
         }
-        G.looseY = Math.min(Ht - lw * 1.4 - 6, y0 + (rows - 1) * rowStep + ph + pw * .55 + spare * .25);
+        G.looseY = Math.min(Ht - lw * 1.4 - 6, y0 + (rows - 1) * rowStep + ph + (sg || pw * .55) + spare * .25);
       }
       return true;
     }

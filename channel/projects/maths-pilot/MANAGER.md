@@ -16,8 +16,8 @@
 | Piece | State | Next |
 |---|---|---|
 | All Aboard | Stop 1 passed; `builder-aboard` on stops 5, 11, 22 | Look, then checker and child's-eye |
-| Mend the Jetty | Fixes in; `checker-3` rechecking | Child's-eye |
-| Who's Hiding | Fixes in; `checker-3` rechecking | Child's-eye |
+| Mend the Jetty | Checker's points all fixed and tested; `child-eye-2` looking | Open the stops |
+| Who's Hiding | Checker's points all fixed and tested; `child-eye-2` looking | Open the stops |
 | Fair Shares | All eight faults fixed, looks great | Recheck by a fresh checker, then child's-eye |
 | Two Ropes | Second pass in: bold and easy to count | Fresh checker with REVIEW-two-ropes.md, then child's-eye |
 | Fill and Sail | Second pass in: lovely in the bay. Seats 34px at 320x568 with over five boats, accepted | Fresh checker, then child's-eye |

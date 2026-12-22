@@ -70,10 +70,10 @@
     some(below, low).concat(some(above, need - low), below, above).forEach(add);
     return shuffled(out, v * 31 + full[0]);
   }
-  function gapQ(full, gaps, step, top) {
+  function gapQ(full, gaps, step, top, must) {
     // in ones, the numbers just off each end of the row are as near to it as the answer
     var ends = Math.abs(step) === 1 ? [Math.min.apply(null, full) - 1, Math.max.apply(null, full) + 1] : [];
-    return { kind: 'gap', row: full.map(function (n, i) { return gaps.indexOf(i) < 0 ? n : null; }), gaps: gaps, step: step, planks: planks(full, gaps, top || 110, ends) };
+    return { kind: 'gap', row: full.map(function (n, i) { return gaps.indexOf(i) < 0 ? n : null; }), gaps: gaps, step: step, planks: planks(full, gaps, top || 110, must || ends) };
   }
   function window5(start, step) { return range(0, 4).map(function (i) { return start + i * step; }); }
   function ones(lo, hi) {
@@ -107,7 +107,10 @@
     var f = [], b = [];
     function add(list, start, step) {
       var full = window5(start, step).filter(function (x) { return x >= 0 && x <= 110; });
-      range(0, full.length - 1).forEach(function (i) { list.push(gapQ(full, [i], step)); });
+      // two more planks with the same ending, so matching the last digit isn't enough
+      var lo = Math.min.apply(null, full), hi = Math.max.apply(null, full);
+      var same = [lo - 10, hi + 10, lo - 20, hi + 20, lo - 30, hi + 30].filter(function (x) { return x >= 0 && x <= 110; }).slice(0, 2);
+      range(0, full.length - 1).forEach(function (i) { list.push(gapQ(full, [i], step, 110, same)); });
     }
     range(1, 90).forEach(function (n) { add(f, n, 10); });
     range(20, 99).forEach(function (n) { add(b, n, -10); });

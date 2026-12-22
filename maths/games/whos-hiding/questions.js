@@ -5,7 +5,7 @@
 // Stop 12: 1 ten and a bit, 2 any split of 11-20. kind 'sum', form 'add' (13 = seen + ?) or 'take' (13 - seen = ?).
 // Stop 25: 1 kind 'facts' (form as above; picture only after the bell), 2 kind 'boats' (each Bob a full
 //   boat; also small:{whole,seen,hidden} to show beside it; form 'add' 30 + ? = 100, 'take' 100 - 30 = ?),
-//   3 kind 'nextten' (23 + ? = 30), 4 kind 'turn' {a, b}: show a + b = whole, ask whole - b = ?.
+//   3 kind 'nextten' (23 + ? = 30), 4 kind 'turn' {a, b}: show a + b = whole (b + a when `swap`), ask whole - b = ?.
 (function (root) {
   function h(kind, whole, hidden, extra) {
     var q = { kind: kind, whole: whole, seen: whole - hidden, hidden: hidden };
@@ -51,7 +51,7 @@
          },
          function () {
            var l = [];
-           range(1, 19).forEach(function (a) { range(1, 20 - a).forEach(function (b) { l.push(h('turn', a + b, a, { a: a, b: b })); }); });
+           range(1, 19).forEach(function (a) { range(1, 20 - a).forEach(function (b) { l.push(h('turn', a + b, a, { a: a, b: b, swap: (a * 2 + b) % 4 < 2 })); }); });
            return l;
          }]
   };

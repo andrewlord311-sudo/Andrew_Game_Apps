@@ -370,7 +370,10 @@
    "agent": "maths-checker",
    "model": "Opus",
    "job": "Recheck Who's Hiding and Mend the Jetty",
-   "start": "2026-12-22T19:38:35"
+   "start": "2026-12-22T19:38:35",
+   "tokens": 127124,
+   "result": "ok",
+   "end": "2026-12-22T20:14:27"
   },
   {
    "agent": "maths-builder",
@@ -383,6 +386,12 @@
    "model": "Sonnet",
    "job": "All Aboard stops 5, 11, 22",
    "start": "2026-12-22T19:48:32"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Child's eye: Who's Hiding, Mend the Jetty",
+   "start": "2026-12-22T20:18:02"
   }
  ]
 }

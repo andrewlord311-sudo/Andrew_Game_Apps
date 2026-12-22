@@ -78,7 +78,7 @@
     function n(v, cls) { return '<span class="' + (cls || '') + '">' + v + '</span>'; }
     var hid = n(shown == null ? '?' : shown, 'wh-hid'), seen = n(q.seen, 'wh-seen');
     function line(parts) { return '<span class="wh-line">' + parts.join(' ') + '</span>'; }
-    if (q.kind === 'turn') return line([n(q.a), n('+'), n(q.b, 'wh-seen'), n('='), n(q.whole)]) + line([n(q.whole), n('&minus;'), n(q.b, 'wh-seen'), n('='), hid]);
+    if (q.kind === 'turn') return line((q.swap ? [n(q.b, 'wh-seen'), n('+'), n(q.a)] : [n(q.a), n('+'), n(q.b, 'wh-seen')]).concat([n('='), n(q.whole)])) + line([n(q.whole), n('&minus;'), n(q.b, 'wh-seen'), n('='), hid]);
     if (q.form === 'take') return line([n(q.whole), n('&minus;'), seen, n('='), hid]);
     if (q.kind === 'boats' || q.kind === 'nextten') return line([seen, n('+'), hid, n('='), n(q.whole)]);
     return line([n(q.whole), n('='), seen, n('+'), hid]);
