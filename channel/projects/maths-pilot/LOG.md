@@ -9,3 +9,7 @@ Add to the end; never rewrite.
 - **22 Dec 2026, 14:10** Design in: Tenpenny Harbour, 12 games on four engines, 34 stops. Nuggets rejected as the shape (a weekly film leaves gaps and needs too much voice). Not yet checked.
 - **22 Dec 2026, 14:10** Decision: the map goes at `/maths/harbour/`, not over the live `/maths/` page, so nothing live changes until switch-on. Build rules in `KIT.md`.
 - **22 Dec 2026, 14:15** Number words voiced: 214 characters, zero to one hundred by joining clips. Each clip, and eight joined numbers, transcribed correctly. Tone not judged by ear. 5-hour limit at 82%, so no new agents until the 14:30 reset.
+- **22 Dec 2026, 14:10** Rule change, passed on by the session that set this up: Andrew said "No need to stop until it hit 100%". The 80% and 90% stops are gone; `PROJECT.md` updated. Paid extra usage stays off. Design check and character drawing started.
+- **22 Dec 2026, 14:20** Gate 2 failed first time: 19 faults, all accepted, back to the designer. Shared runner started alongside, since none of the faults touch it.
+- **22 Dec 2026, 14:25** Gate 2 passed: all 19 faults fixed, then a script confirmed that all 83 curriculum lines have a home, no stop leans on a later one, and the path's links agree both ways.
+- **22 Dec 2026, 14:28** All words and prompts voiced: 915 of 1,000 characters used in total, 85 kept for retakes. Every clip checked by transcript; five were recut free from the saved takes. The takes are in `~/Movies/Maths pilot/voice takes`, not in the repo.

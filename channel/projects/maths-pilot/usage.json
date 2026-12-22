@@ -6,6 +6,11 @@
    "chars": 214,
    "what": "numbers",
    "at": "2026-12-22T14:04:20"
+  },
+  {
+   "chars": 701,
+   "what": "words",
+   "at": "2026-12-22T14:19:40"
   }
  ],
  "agents": [
@@ -54,6 +59,36 @@
    "tokens": 87828,
    "result": "ok",
    "end": "2026-12-22T14:03:25"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check the design (gate 2)",
+   "start": "2026-12-22T14:15:47",
+   "tokens": 53710,
+   "result": "ok",
+   "end": "2026-12-22T14:17:57"
+  },
+  {
+   "agent": "maths-artist",
+   "model": "Opus",
+   "job": "Characters, look and harbour scene",
+   "start": "2026-12-22T14:15:47"
+  },
+  {
+   "agent": "maths-designer",
+   "model": "Opus",
+   "job": "19 fixes from gate 2",
+   "start": "2026-12-22T14:17:57",
+   "tokens": 28386,
+   "result": "ok",
+   "end": "2026-12-22T14:19:19"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Shared game runner, sound, voice, stops",
+   "start": "2026-12-22T14:17:57"
   }
  ]
 }
