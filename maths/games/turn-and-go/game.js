@@ -20,7 +20,7 @@
   function pie(n, way) {
     var s = '<circle cx="50" cy="50" r="34" fill="#fff"' + st(4) + '/>';
     if (n === 4) s += '<circle cx="50" cy="50" r="34" fill="#ffb13d"' + st(4) + '/>';
-    else { var end = [[84, 50], [50, 84], [16, 50]][n - 1]; s += '<path d="M50,50 V16 A34,34 0 ' + (n > 2 ? 1 : 0) + ' 1 ' + end + ' Z" fill="#ffb13d"' + st(4) + '/>'; }
+    else if (n) { var end = [[84, 50], [50, 84], [16, 50]][n - 1]; s += '<path d="M50,50 V16 A34,34 0 ' + (n > 2 ? 1 : 0) + ' 1 ' + end + ' Z" fill="#ffb13d"' + st(4) + '/>'; }
     s += '<path d="M50,16 V84 M16,50 H84" fill="none"' + st(2) + '/>';
     if (way) s += '<g' + (way === 'anticlockwise' ? ' transform="matrix(-1 0 0 1 100 0)"' : '') + '><path d="M58,5 A46,46 0 0 1 93,37" fill="none"' + st(7) + '/><path d="M82,34 L96,49 L103,29 Z" fill="' + INK + '"' + st(3) + '/></g>';
     return svg(s);
@@ -159,6 +159,21 @@
       deckBtns.push({ c: c, el: b });
     });
     if (hasCards) for (var i = 0; i < max; i++) slots.push(add('div', 'tg-slot'));
+    // On the longer routes the next empty card place glows, and the hand takes a first card to it.
+    var guided = ctx.stop === 33 && ctx.stage > 1 && hasCards, carried = null;
+    function glow() { if (guided) slots.forEach(function (s, i) { s.classList.toggle('is-next', i === cards.length); }); }
+    function uncarry() { if (carried) carried.remove(); carried = null; }
+    function carry(from, to, c) {
+      uncarry();
+      var e = carried = add('div', 'tg-carry', cardArt(c));
+      e.setAttribute('aria-hidden', 'true');
+      at(e, from.offsetLeft, from.offsetTop, from.offsetWidth, from.offsetHeight);
+      // in step with the kit's hand: it reaches the card, taps, then moves on
+      setTimeout(function () { if (e.isConnected) at(e, to.offsetLeft, to.offsetTop, to.offsetWidth, to.offsetHeight); }, 1150);
+      setTimeout(function () { e.remove(); }, 2600);
+    }
+    window.addEventListener('pointerdown', uncarry, true); window.addEventListener('keydown', uncarry, true);
+    glow();
     function wobble(e) { if (!e) return; e.classList.remove('tg-wob'); void e.offsetWidth; e.classList.add('tg-wob'); }
     function drawTrack() {
       track.forEach(function (b) { b.remove(); });
@@ -167,7 +182,7 @@
         b.addEventListener('click', function () { if (locked) return; cards.splice(i, 1); H.noise('tick'); changed(); });
         return b;
       });
-      placeTrack();
+      placeTrack(); glow();
     }
     function placeTrack() { track.forEach(function (b, i) { if (L.slots) { var s = L.slots[i]; at(b, s.x, s.y, s.w, s.h); } }); }
     function changed() {
@@ -320,15 +335,22 @@
       });
       return chain.then(function () { boat.classList.remove('is-mitt'); });
     }
+    // A faint boat left facing the way it started, under the real one.
+    function ghostBoat() {
+      var g = add('div', 'tg-thing tg-was', '<div>' + H.props.rowboat({ turn: home.deg }) + '</div><div>' + NOSE + '</div>', board);
+      g.querySelector('.tg-nose').style.cssText = 'transform-origin:90px 90px;transform:rotate(' + home.deg + 'deg)';
+      cellBox(g, home.x, home.y, 1.55);   // a little bigger, so it still shows after a half turn
+    }
+    function fill(n) { if (kind === 'turn') sign.querySelector('.tg-art').innerHTML = pie(n); }
     // Turning on the spot, one right angle at a time, each left on the water.
     function count(n, way) {
-      place(home, 0); marks.corners = ''; draw();
+      place(home, 0); marks.corners = ''; draw(); fill(0);
       var chain = wait(250);
       for (var i = 0; i < n; i++) (function (i) {
         chain = chain.then(function () {
           if (dead) return;
           H.noise('tick'); place({ x: 1, y: 1, deg: home.deg + way * 90 * (i + 1) }, 0);
-          return wait(750).then(function () { if (dead) return; marks.corners += corner(i, way, true); draw(); return wait(200); });
+          return wait(750).then(function () { if (dead) return; marks.corners += corner(i, way, true); draw(); fill(i + 1); return wait(200); });
         });
       })(i);
       return chain;
@@ -368,6 +390,7 @@
         locked = true;
         if (kind === 'buoy') { buoy.classList.add('tg-wob'); return wait(700).then(function () { if (dead) return; lightRight(); sign.classList.add('tg-wob'); return wait(1500); }); }
         if (kind === 'angles') { var w = q.way === 'clockwise' ? 1 : -1; return count(quartersOf(), w).then(function () { return wait(900); }); }
+        if (kind === 'turn') ghostBoat();
         return row(a, true).then(function () {
           if (dead) return;
           if (kind === 'turn') { wobble(sign); return wait(900).then(function () { return count(q.quarters, 1); }).then(function () { return wait(600); }); }
@@ -439,12 +462,13 @@
         // When one card is the whole answer, the hand stays over the row and leaves the choosing to the child.
         if (!mending && good.length === 1) return [overRow(), slots[Math.min(cards.length, max - 1)]];
         var d = deckBtns.filter(function (o) { return o.c === good[i]; })[0];
+        if (d && guided && first && !cards.length && !mending) carry(d.el, slots[0], d.c);
         return d ? [d.el, slots[Math.min(cards.length, max - 1)]] : [];
       },
       key: function (e) {
         if ((e.key === 'Backspace' || e.key === 'Delete') && !locked && cards.length) { e.preventDefault(); cards.pop(); H.noise('tick'); changed(); }
       },
-      destroy: function () { dead = true; mending = null; window.removeEventListener('resize', relayout); },
+      destroy: function () { dead = true; mending = null; window.removeEventListener('resize', relayout); window.removeEventListener('pointerdown', uncarry, true); window.removeEventListener('keydown', uncarry, true); },
       test: {       // press the real controls
         right: function () { load(Q.answer(q)); },
         wrong: function () {

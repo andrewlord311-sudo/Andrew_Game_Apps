@@ -12,3 +12,7 @@ All 6 stages by real taps in WebKit and Chrome: right, slip and mend, four slips
 
 ## Not tested
 Real iPad or finger, sound by ear, keyboard, reduced motion.
+
+## Small changes, 23 Dec (game.js, index.html)
+- 20:3 wrong turn: a faint boat stays at the starting heading; the sign's pie empties, then fills a quarter at a time as the boat turns correctly.
+- 33 stage 2 and route questions in stage 3: next empty card place glows (steady with reduced motion); on a stage's first question the hand carries one true first card there, once. Stage 3's own questions (right angles) have no card places, so nothing changed for them.

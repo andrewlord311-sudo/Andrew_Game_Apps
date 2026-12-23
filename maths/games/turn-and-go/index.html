@@ -39,6 +39,11 @@
   .tg > button.tg-num { border: 4px solid #2b2250; border-radius: 18px; background: #fff; box-shadow: 0 5px 0 rgba(43,34,80,.25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
   .tg-num span { font-size: 36px; }
   .tg > button.tg-num.is-on { background: #ffe08a; box-shadow: 0 0 0 6px #e4572e; }
+  .tg-slot.is-next { border: 4px solid #2b2250; background: #ffe27a; box-shadow: 0 0 0 4px #ffb13d, 0 0 14px 7px #ffd02e; animation: tg-glow 1.1s ease-in-out infinite alternate; }
+  @keyframes tg-glow { from { box-shadow: 0 0 0 3px #ffb13d, 0 0 4px 2px #ffd02e; } }
+  .tg-carry { z-index: 7; pointer-events: none; transition: left .7s, top .7s, width .7s, height .7s; filter: drop-shadow(0 6px 5px rgba(43,34,80,.45)); }
+  .tg-board > .tg-was { z-index: 1; opacity: .5; }
+  .tg-was > * { position: absolute; inset: 0; }
   .tg-wob { animation: tg-wob .5s ease 3; }
   @keyframes tg-wob { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
   .tg-tale { position: absolute; inset: 0; container-type: size; }

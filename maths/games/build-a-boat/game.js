@@ -6,6 +6,7 @@
 
   var INK = '#2b2250', turns = 0;
   var shown = {};   // the hand carries a piece once, on each stage's first question
+  var slippedOn = null;   // the fetch question last got wrong: it keeps its little outline
   var COLOUR = { square: '#5aa9f0', rect: '#ffd34d', tri: '#ff8a5c', bigtri: '#ff8fc0', ell: '#6fd06a' };
   var TINTS = ['#ff8fc0', '#ffd34d', '#5aa9f0', '#6fd06a', '#ff8a5c', '#b99bf0'];
   var SOLID = { cube: 'cube', cuboid: 'cuboid', sphere: 'sphere', pyramid: 'pyramid', 'square pyramid': 'pyramid', cylinder: 'cylinder' };
@@ -77,6 +78,11 @@
     '.bb .bb-card.is-wrong{animation:sn-no .4s 3}.bb .bb-card.is-miss{animation:bb-pulse .7s 4 alternate}@keyframes bb-pulse{to{transform:scale(1.1);background:#bfeaff}}' +
     '.bb .bb-say{min-height:66px;gap:10px;padding:4px 16px;font-size:1.7rem;border-radius:999px;background:#fffdf7;z-index:3}.bb .bb-say svg{width:44px;height:44px;display:block}' +
     '@media (max-height:500px) and (orientation:landscape){.bb .bb-say{flex-direction:column;gap:2px;padding:2px 4px;font-size:1.05rem;border-radius:18px;text-align:center}.bb .bb-say svg{width:30px;height:30px}}' +
+    '.bb .bb-fetch{gap:8px;padding:4px 10px}.bb .bb-fetch>span{flex:none;display:block}.bb .bb-say .bb-outline path,.bb .bb-say .bb-outline circle{stroke-width:11;stroke-dasharray:none}' +
+    '.bb .bb-say .bb-outline svg{width:52px;height:52px;overflow:visible}.bb .bb-say .bb-outline path[fill^="rgb"],.bb .bb-say .bb-outline circle{fill:#fff;stroke:#2b2250}.bb .bb-say .bb-outline path[fill^="rgb"]{stroke:#fff;stroke-width:1}' +
+    '.bb .bb-say.bb-count svg{width:var(--ic);height:var(--ic);flex:none}' +
+    '@media (max-height:500px) and (orientation:landscape){.bb .bb-fetch{flex-direction:row;flex-wrap:wrap;align-content:center;gap:1px 2px;padding:1px}.bb .bb-fetch>.bb-word{order:3;flex-basis:100%}.bb .bb-say .bb-outline svg{width:32px;height:32px}}' +
+    '.bb-flash{animation:bb-flash 1.1s ease-in-out infinite alternate}@keyframes bb-flash{to{opacity:.35}}@media (prefers-reduced-motion:reduce){.bb-flash{animation:none!important}}' +
     '.bb-badge{position:absolute;right:-6px;top:-10px;min-width:1.6em;padding:2px 6px;border:3px solid #2b2250;border-radius:999px;background:#fff;font:400 1.3rem/1.3 "Fredoka One",sans-serif}' +
     '.bb-thing{z-index:1}.bb-thing>svg{width:100%;height:100%;display:block;overflow:visible}' +
     '.bb-note{display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);min-width:30px;height:30px;padding:0 6px;border:3px solid #2b2250;border-radius:999px;background:#fff27a;font:400 1.1rem/1 "Fredoka One",sans-serif;color:#2b2250;z-index:5}' +
@@ -153,7 +159,7 @@
       return m;
     }
     function note(text, x, y) { var n = make('div', 'bb-note', text); n.style.left = x + 'px'; n.style.top = y + 'px'; root.append(n); notes.push(n); return n; }
-    function clearNotes() { notes.forEach(function (n) { n.remove(); }); notes = []; root.querySelectorAll('.bb-fx,.bb-badge,.bb-ghosted').forEach(function (n) { n.remove(); }); }
+    function clearNotes() { notes.forEach(function (n) { n.remove(); }); notes = []; root.querySelectorAll('.bb-fx,.bb-badge,.bb-ghosted,.bb-one').forEach(function (n) { n.remove(); }); }
     function card(html, label, onTap, into) {
       var b = make('button', 'bb-card', html); b.type = 'button'; b.setAttribute('aria-label', label); b.addEventListener('click', onTap); (into || root).append(b); return b;
     }
@@ -483,7 +489,34 @@
     // ================= stop 15: fetch it by name =================
     if (q.kind === 'fetch') {
       var solid = !!SOLID[q.name] && q.tray.some(function (t) { return t.shape === 'sphere'; });
-      var say = order(q.name, 'Fetch the ' + q.name);
+      var say = order('<span class="bb-ear">' + svg(44, 44, '<circle cx="22" cy="22" r="20" fill="#ffd34d" ' + LINE(3) + '/><path d="M9,17 H15 L23,10 V34 L15,27 H9 Z" fill="#fff" ' + LINE(2.5) + '/><path d="M28,16 q5,6 0,12 M32,11 q10,11 0,22" fill="none" ' + LINE(3) + '/>') + '</span><span class="bb-word">' + q.name + '</span>', 'Fetch the ' + q.name + '. Say it again');
+      say.classList.add('bb-fetch');
+      // A small outline to help, never matching the right thing on the shelf like for like.
+      function hint() {
+        if (say.querySelector('.bb-outline')) return;
+        var art;
+        if (solid) art = P.solid({ kind: q.name, view: q.name === 'sphere' ? 2 : 1, hidden: false });
+        else {
+          var best = 0, far = -1;
+          for (var t = 0; t < 180; t += 15) {
+            var near = Math.min.apply(null, q.tray.filter(function (o, i) { return Q.isRight(q, i); }).map(function (o) {
+              var p = { square: 90, rectangle: 180, triangle: 120 }[o.shape] || 180, d = (((t - o.tilt) % p) + p) % p;
+              return Math.min(d, p - d);
+            }));
+            if (near > far) { far = near; best = t; }
+          }
+          art = P.shape({ kind: q.name, turn: best, hole: true });
+        }
+        say.insertAdjacentHTML('beforeend', '<span class="bb-outline">' + art + '</span>');
+      }
+      if (slippedOn === q) hint();
+      // Sound off and nothing done for eight seconds: the word alone is no help to a child who cannot read it.
+      var quietFor;
+      function quiet() {
+        clearTimeout(quietFor);
+        quietFor = setTimeout(function () { if (!alive()) return; if (H.muted()) hint(); else quiet(); }, 8000);
+      }
+      window.addEventListener('pointerdown', quiet, true); window.addEventListener('keydown', quiet, true); quiet();
       var tints = shuffle(TINTS.slice());
       var things = q.tray.map(function (t, i) {
         var art = solid ? P.solid({ kind: t.shape, view: 0 }) : P.shape({ kind: t.shape, turn: t.tilt, colour: tints[i] });
@@ -499,7 +532,7 @@
       });
       parts.push(function (r) {
         var f = r.full; paintHull(f, true); bench.style.display = 'none';
-        grid(things, head(say, r, f, 260), 300);
+        grid(things, head(say, r, f, 320), 300);
       });
       // Solids come down a ramp first: the ball rolls, the others slide and tip.
       if (solid) setTimeout(function () {
@@ -514,18 +547,19 @@
         H.noise('tick');
       }, 100);
       var named = function (i) { var n = note(q.tray[i].shape, 0, 0), r = things[i].getBoundingClientRect(); n.style.left = r.left + r.width / 2 + 'px'; n.style.top = r.bottom - 14 + 'px'; };
-      return finishView({
+      var fetchView = finishView({
         answer: pick.answer,
         right: function () { var i = pick.answer(); H.say(q.name); things.forEach(function (c, k) { if (k !== i) c.style.opacity = .35; }); return wait(1600); },
-        slip: function (a) { things[a].classList.add('is-wrong'); named(a); H.say(q.tray[a].shape); return wait(2600); },
+        slip: function (a) { slippedOn = q; hint(); things[a].classList.add('is-wrong'); named(a); H.say(q.tray[a].shape); return wait(2600); },
         again: function () { pick.clear(); },
-        help: function () {
-          say.innerHTML = q.name + (solid ? P.solid({ kind: q.name }) : P.shape({ kind: q.name, hole: true }));
-        },
+        help: hint,
         reveal: function () { clearNotes(); pick.show(Q.answer(q)); named(Q.answer(q)); H.say(q.name); return wait(2200); },
         ghost: function () { var a = pick.answer(); return a != null && Q.isRight(q, a) ? [bell()] : [say]; },
         test: tests(pick)
       });
+      var gone = fetchView.destroy;
+      fetchView.destroy = function () { clearTimeout(quietFor); window.removeEventListener('pointerdown', quiet, true); window.removeEventListener('keydown', quiet, true); gone(); };
+      return fetchView;
     }
 
     // ================= stop 32: count the sides =================
@@ -691,27 +725,52 @@
 
     // ================= faces, edges, corners =================
     if (q.kind === 'count') {
+      var CUBE = 'M6,14 H30 V38 H6 Z M6,14 L14,6 H38 L30,14 M38,6 V30 L30,38';
       var icon = {
-        faces: '<path d="M6,14 H30 V38 H6 Z" fill="#ffd34d" ' + LINE(3) + '/><path d="M6,14 L14,6 H38 L30,14 M38,6 V30 L30,38" fill="none" ' + LINE(3) + '/>',
-        edges: '<path d="M6,14 H30 V38 H6 Z M6,14 L14,6 H38 L30,14 M38,6 V30 L30,38" fill="none" ' + LINE(3) + '/><path d="M6,14 V38" stroke="#e4572e" stroke-width="7" stroke-linecap="round"/>',
-        corners: '<path d="M6,14 H30 V38 H6 Z M6,14 L14,6 H38 L30,14 M38,6 V30 L30,38" fill="none" ' + LINE(3) + '/><circle cx="30" cy="14" r="7" fill="#e4572e" ' + LINE(2) + '/>'
+        faces: '<path d="M6,14 H30 V38 H6 Z" fill="#ffd34d"/><path class="bb-flash" d="M6,14 H30 V38 H6 Z" fill="#e4572e"/><path d="' + CUBE + '" fill="none" ' + LINE(2.5) + '/>',
+        edges: '<path d="' + CUBE + '" fill="none" ' + LINE(2.5) + '/><path class="bb-flash" d="M6,14 V38" stroke="#e4572e" stroke-width="6" stroke-linecap="round"/>',
+        corners: '<path d="' + CUBE + '" fill="none" ' + LINE(2.5) + '/><circle class="bb-flash" cx="30" cy="14" r="6.5" fill="#e4572e" ' + LINE(1.5) + '/>'
       };
       var labelC = order(svg(44, 44, icon[q.of]) + '<span>' + q.of + '</span>', 'How many ' + q.of + '?');
+      labelC.classList.add('bb-count');
       var big = make('div', 'bb-thing'); root.append(big);
       big.innerHTML = P.solid({ kind: SOLID[q.solid] });
+      // At the start one face, edge or corner of the big solid shows what is meant, then goes.
+      (function () {
+        var v = corners(), box = q.solid === 'square pyramid';
+        var mark = q.of === 'faces' ? '<path d="M' + (box ? FACES.pyramid[2] : FACES.box[0]).map(function (i) { return v[i].join(','); }).join('L') + 'Z" fill="#e4572e" fill-opacity=".75" ' + LINE(5) + '/>' :
+          q.of === 'edges' ? (function (a, b) { var d = 'M' + v[a].join(',') + 'L' + v[b].join(','); return '<path d="' + d + '" fill="none" ' + LINE(15) + '/><path d="' + d + '" fill="none" stroke="#ff6a3d" stroke-width="9" stroke-linecap="round"/>'; })(box ? 3 : 6, box ? 2 : 7) :
+          '<circle cx="' + v[box ? 4 : 6][0] + '" cy="' + v[box ? 4 : 6][1] + '" r="13" fill="#ff6a3d" ' + LINE(4) + '/>';
+        big.firstChild.insertAdjacentHTML('beforeend', '<g class="bb-one"><g class="bb-flash">' + mark + '</g></g>');
+        setTimeout(function () { var one = big.querySelector('.bb-one'); if (one) one.remove(); }, 4500);
+      })();
+      // where each corner of the solid is drawn, on the picture's 200 by 200
+      function corners() {
+        var hold = make('div', null, P.solid({ kind: SOLID[q.solid], corners: true }));
+        return [].map.call(hold.querySelectorAll('circle'), function (c) { return [+c.getAttribute('cx'), +c.getAttribute('cy')]; });
+      }
       var tilesC = numberTiles([5, 6, 8, 12]), pickC = chooser(tilesC, [5, 6, 8, 12], false, function (i) { H.say(H.numberIds([5, 6, 8, 12][i])); });
       var geoC = { x: 0, y: 0, s: 100 };
       parts.push(function (r) {
         var b = r.board; paintHull(b, true); put(bench, r.tray.x, r.tray.y, r.tray.w, r.tray.h);
-        var in_ = head(labelC, r, b, 220), s = Math.min(in_.w, in_.h);
+        var in_, lh, ic;
+        if (r.short) {
+          lh = clamp(r.who.y - r.top - 4, 72, 116); ic = Math.min(lh - 30, r.who.w - 8);
+          put(labelC, 3, r.top, r.who.w + 2, lh); in_ = { x: b.x + 10, y: b.y + 12, w: b.w - 20, h: b.h - 24 };
+        } else {
+          lh = clamp(b.h * .26, 70, 150); ic = lh - 14;
+          var lw = Math.min(ic + 180, b.w - 30);
+          put(labelC, b.x + (b.w - lw) / 2, b.y + 24, lw, lh); in_ = { x: b.x + 14, y: b.y + lh + 32, w: b.w - 28, h: b.h - lh - 46 };
+        }
+        labelC.style.setProperty('--ic', ic + 'px');
+        var s = Math.min(in_.w, in_.h);
         geoC = { x: in_.x + (in_.w - s) / 2, y: in_.y + (in_.h - s) / 2, s: s };
         put(big, geoC.x, geoC.y, s, s); grid(tilesC, r.tray, 150);
       });
       // Number every one of them, in turn.
       var tally = function () {
         clearNotes();
-        var hold = make('div', null, P.solid({ kind: SOLID[q.solid], corners: true }));
-        var v = [].map.call(hold.querySelectorAll('circle'), function (c) { return [+c.getAttribute('cx'), +c.getAttribute('cy')]; });
+        var v = corners();
         var faces = q.solid === 'square pyramid' ? FACES.pyramid : FACES.box, seen = {}, edges = [];
         faces.forEach(function (f) { f.forEach(function (a, i) { var b = f[(i + 1) % f.length], k = Math.min(a, b) + '-' + Math.max(a, b); if (!seen[k]) { seen[k] = 1; edges.push([a, b]); } }); });
         var groups = q.of === 'corners' ? v.map(function (_, i) { return [i]; }) : q.of === 'edges' ? edges : faces;

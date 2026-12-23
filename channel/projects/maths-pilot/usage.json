@@ -596,7 +596,10 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Child's-eye fixes: Build a Boat, Turn and Go",
-   "start": "2026-12-23T02:19:23"
+   "start": "2026-12-23T02:19:23",
+   "tokens": 132570,
+   "result": "ok",
+   "end": "2026-12-23T02:27:36"
   },
   {
    "agent": "maths-child-eye",

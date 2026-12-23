@@ -16,3 +16,7 @@ All 12 stages by real taps and drags in WebKit and Chrome: right, slip and mend,
 
 ## Not tested
 Real iPad or finger, sound by ear, keyboard, reduced motion.
+
+## Small changes, 23 Dec (game.js only)
+- 15:1, 15:2: speaker on the word card; a small outline (turned, or another view) after a slip or 8 quiet seconds with sound off; the two-slip help now uses the same outline, not a copy of the right solid.
+- 32:4: much bigger "what to count" picture with one face, edge or corner flashing; one also flashes on the big solid for 4.5 s. Steady with reduced motion.
