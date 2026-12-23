@@ -74,7 +74,7 @@
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = stops;
   // Stops a child can play today. The manager adds a game's stops here once it has passed its checks.
-  var openStops = [1, 3, 4, 7, 9, 10, 12, 16, 23, 25];
+  var openStops = [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 22, 23, 24, 25, 26, 27, 29];
   if (root) (root.HARBOUR = root.HARBOUR || {}).stops = stops;
   if (root) root.HARBOUR.openStops = openStops;
 })(typeof window !== 'undefined' ? window : null);

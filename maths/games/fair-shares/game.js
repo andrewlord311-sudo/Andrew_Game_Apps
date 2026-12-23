@@ -336,8 +336,8 @@
 
     if (q.kind === 'rows') {
       var mini = ''; for (var m = 0; m < q.cols; m++) mini += biscuit();
-      var lines = ''; for (var l = 0; l < q.rows; l++) lines += '<rect x="2" y="' + (l * 9 + 2) + '" width="32" height="6" rx="3" fill="#7db4ea" stroke="#2b2250" stroke-width="1.5"/>';
-      order('<span>' + q.rows + '</span><svg width="36" height="' + (q.rows * 9 + 2) + '" viewBox="0 0 36 ' + (q.rows * 9 + 2) + '">' + lines + '</svg><span class="fs-mini">' + mini + '</span>',
+      // "3 of this row": the number, then one row of the tray with its biscuits in
+      order('<span>' + q.rows + '</span><span class="fs-mini" style="background:#7db4ea;border:3px solid #2b2250;border-radius:12px;padding:3px 6px">' + mini + '</span>',
         q.rows + ' rows of ' + q.cols, words(q.rows, 'groups-of', q.cols));
       var t = engine(box(main), { style: 'row', places: 5, holes: 5, tap: 'fill', onChange: changed });
       var hole = function (r, c) { return t.places[r].querySelectorAll('.sh-hole')[c]; };

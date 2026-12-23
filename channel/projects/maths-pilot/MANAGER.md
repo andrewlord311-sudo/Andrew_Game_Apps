@@ -17,16 +17,16 @@
 ## Where things stand (23 Dec 2026, 00:35, fresh limit, resets 05:30). Queue: check Build a Boat + Turn and Go; child's-eye, two games each; then map, grown-ups page, printables; whole-site check; switch-on rehearsal; DONE.md
 | Piece | State | Next |
 |---|---|---|
-| All Aboard | Checked and fixed 23 Dec; `eye-2` looking as a child | Small fixes, then open its stops |
+| All Aboard | DONE: checker, child's-eye, fixes; stops open | Nothing |
 | Mend the Jetty | PASSED both reviewers; stops open | Whole-site check |
 | Who's Hiding | PASSED both reviewers; stops open | Whole-site check |
-| Fair Shares | Checked and fixed 23 Dec; `eye-2` looking as a child | Small fixes, then open its stops |
-| Two Ropes | Checked and fixed 23 Dec; `eye-2` looking as a child | Small fixes, then open its stops |
-| Fill and Sail | Checked and fixed 23 Dec; `eye-2` looking as a child | Small fixes, then open its stops |
+| Fair Shares | DONE: checker, child's-eye, fixes; stops open | Nothing |
+| Two Ropes | DONE: checker, child's-eye, fixes; stops open | Nothing |
+| Fill and Sail | DONE: checker, child's-eye, fixes; stops open | Nothing |
 | Cut the Cake | `builder-fix-5` on both | Child's-eye |
 | Catch of the Day | `builder-fix-5` on both | Child's-eye |
-| Shell Shop | All faults fixed 23 Dec, replayed | Child's-eye, then open stops 17, 28 |
-| Lighthouse Clock | All four faults fixed by manager 22 Dec, replayed | Child's-eye, then open stops 21, 31 |
+| Shell Shop | `eye-3` looking as a child | Small fixes, then open its stops |
+| Lighthouse Clock | `eye-3` looking as a child | Small fixes, then open its stops |
 | Build a Boat | Checker's faults: questions fixed; `builder-fix-6` on the rest of both | Child's-eye |
 | Turn and Go | Checker's faults: questions fixed; `builder-fix-6` on the rest of both | Child's-eye |
 | Grown-ups page, printables, map | Built; page check passes | Checker and child's-eye at stage 6; grown-ups page advice needs checking against the games |

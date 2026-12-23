@@ -337,12 +337,12 @@
     }
 
     /* ---- the harbour sign ---- */
-    var panel = make('div', 'fs-wheels'), art = make('div'), turns = [];
+    var panel = make('div', 'fs-wheels'), art = make('div'), turns = [], noHundreds = ctx.stop === 13;   // sums to 20 never need them
     [0, 1, 2].forEach(function (i) {
-      var at = H.props.sign.at(i, [0, 0, 0]);
+      var at = H.props.sign.at(i, [noHundreds ? null : 0, 0, 0]);
       [1, -1].forEach(function (d) {
         var b = button('fs-turn ' + (d > 0 ? 'fs-up' : 'fs-down'), ['Hundreds', 'Tens', 'Ones'][i] + (d > 0 ? ' up' : ' down'));
-        b.style.left = (at.x - 8 - 14) / 3.32 + '%'; b.style.top = (d > 0 ? 62 - 10 : 133 - 10) / 2.08 + '%';
+        if (!at) b.hidden = true; else b.style.left = (at.x - 8 - 14) / 3.32 + '%'; b.style.top = (d > 0 ? 62 - 10 : 133 - 10) / 2.08 + '%';
         b.addEventListener('click', function () { if (!spun) spin(i, d); });
         b.addEventListener('pointerdown', function (e) { if (e.button > 0) return; spun = false; wheelDrag = { id: e.pointerId, i: i, y: e.clientY }; });
         turns.push(b); panel.append(b);
@@ -356,7 +356,7 @@
     }
     function paintSign() {
       panel.hidden = phase !== 'wheels';
-      art.innerHTML = H.props.sign({ wheels: wheels, glow: glow }).replace('viewBox="0 0 360 250"', 'viewBox="14 10 332 208"');
+      art.innerHTML = H.props.sign({ wheels: noHundreds ? [null, wheels[1], wheels[2]] : wheels, glow: glow }).replace('viewBox="0 0 360 250"', 'viewBox="14 10 332 208"');
       var svg = art.firstChild; svg.setAttribute('style', 'position:absolute;inset:0;width:100%;height:100%');
       turns.forEach(function (b, k) { b.setAttribute('aria-description', String(wheels[k / 2 | 0])); });
     }

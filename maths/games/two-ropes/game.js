@@ -375,7 +375,7 @@
             t.set([Math.max(0, have - off)]);
             if (off <= have) { labels[s[0]].textContent = p.labels[s[0]] + ' = ' + (have - off); return; }
             // Still more to take, and nobody there: empty places show how many.
-            labels[s[0]].textContent = p.labels[s[0]] + ': run out!';
+            labels[s[0]].textContent = p.labels[s[0]] + ' \u2717';
             var holes = [];
             for (var k = 0; k < off - have; k++) {
               var g = make('div', 'tr-bob', H.ghostBob());
@@ -612,7 +612,11 @@
             if (mine === a) return [bell];
             return hint && mine === start ? [key()] : [onTower(1)];
           }
-          if (mended) return [];
+          if (mended) {      // putting it right: the hand may show where
+            if (q.kind === 'order') return order.length < n ? [onTower(q.numbers.indexOf(a[order.length]))] : [bell];
+            var t = q.kind === 'pick' ? ['left', 'right'].indexOf(a) : picks.length && typeof a === 'number' ? a : -1;
+            return t >= 0 && towers[t] ? [onTower(t)] : [].slice.call(foot.children).filter(function (b) { return b.dataset.v === String(a); });
+          }
           if (q.kind === 'order') {
             if (order.length === n) return [bell];
             if (order.length) return over([say]);
