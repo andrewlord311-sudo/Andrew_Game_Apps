@@ -563,7 +563,16 @@
    "agent": "maths-child-eye",
    "model": "Sonnet",
    "job": "Child's eye: Shell Shop, Lighthouse Clock",
-   "start": "2026-12-23T01:21:16"
+   "start": "2026-12-23T01:21:16",
+   "tokens": 48179,
+   "result": "ok",
+   "end": "2026-12-23T01:32:07"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Child's-eye fixes: Shell Shop, Lighthouse Clock",
+   "start": "2026-12-23T01:32:08"
   }
  ]
 }

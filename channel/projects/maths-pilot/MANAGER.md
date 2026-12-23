@@ -25,8 +25,8 @@
 | Fill and Sail | DONE: checker, child's-eye, fixes; stops open | Nothing |
 | Cut the Cake | `builder-fix-5` on both | Child's-eye |
 | Catch of the Day | `builder-fix-5` on both | Child's-eye |
-| Shell Shop | `eye-3` looking as a child | Small fixes, then open its stops |
-| Lighthouse Clock | `eye-3` looking as a child | Small fixes, then open its stops |
+| Shell Shop | `builder-fix-7` making the child's-eye changes | Look, then open its stops (17, 28; 21, 31) |
+| Lighthouse Clock | `builder-fix-7` making the child's-eye changes | Look, then open its stops (17, 28; 21, 31) |
 | Build a Boat | Checker's faults: questions fixed; `builder-fix-6` on the rest of both | Child's-eye |
 | Turn and Go | Checker's faults: questions fixed; `builder-fix-6` on the rest of both | Child's-eye |
 | Grown-ups page, printables, map | Built; page check passes | Checker and child's-eye at stage 6; grown-ups page advice needs checking against the games |
