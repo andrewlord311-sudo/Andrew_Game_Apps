@@ -142,12 +142,63 @@
     }
     function praise(more) { return words(turns % 2 ? 'yes' : 'brilliant', more === undefined ? [] : more); }
 
+    // ---- WATCH ME and YOUR TURN ----
+    var learning = !!(ctx.watching || ctx.helping);
+    // A pointing move, made once, in the show only: from one thing to another.
+    function pointer() {
+      var done = {};
+      return function (name, from, to, act, ms) {
+        if (!ctx.watching || done[name]) return null;
+        return { el: from, to: to || from, act: function () { done[name] = true; if (act) act(); }, ms: ms || 900 };
+      };
+    }
+    var point = pointer();
+    // Counting done as a move: in the first go a tap on the thing counts it. runs: one promise-maker for each count.
+    function counting(boxEl, runs) {
+      var i = 0, busy = false;
+      var c = {
+        done: function () { return i >= runs.length; },
+        go: function () {
+          if (busy || i >= runs.length || !alive()) return;
+          busy = true; runs[i]().then(function () { busy = false; i++; });
+        },
+        step: function () { return busy ? false : { el: boxEl.querySelector('.sh-board,.fs-crowd') || boxEl, act: c.go, ms: 2400 }; }
+      };
+      if (learning) { boxEl.classList.add('fs-countable'); boxEl.addEventListener('click', c.go); }
+      return c;
+    }
+    // A number under each plate, and both ringed when they are the same.
+    function plateCounts(s, level) {
+      var was = [];
+      function draw() {
+        [].forEach.call(main.querySelectorAll('.fs-count'), function (e) { e.remove(); });
+        if (!learning || !alive()) return;
+        var c = s.counts(), M = main.getBoundingClientRect(), same = level(c), before = null;
+        s.places.forEach(function (p, i) {
+          var r = p.getBoundingClientRect(), y = r.bottom - M.top - 8;
+          p.classList.toggle('is-level', same);
+          var tag = make('b', 'fs-count' + (same ? ' is-level' : ''), String(c[i]));
+          tag.style.left = r.left - M.left + r.width / 2 + 'px'; tag.style.top = y + 'px'; main.append(tag);
+          if (same && before && Math.abs(before.top - r.top) < 8) {
+            var eq = make('b', 'fs-count fs-equal', '=');
+            eq.style.left = (before.right + r.left) / 2 - M.left + 'px'; eq.style.top = r.bottom - M.top - r.height * .3 + 'px'; main.append(eq);
+          }
+          before = r;
+          if (ctx.watching && c[i] > (was[i] || 0)) H.sayNumber(c[i]);
+        });
+        was = c;
+      }
+      after.push(function () { draw(); setTimeout(draw, 120); });
+      setTimeout(draw, 120);
+      return draw;
+    }
+
     // ---- dealing: share, double, groups, rows ----
     if (q.kind === 'share') {
       var two = q.plates === 2 && ctx.stop === 8;
-      var s = engine(box(main), { places: q.plates, total: q.total, tin: ctl, per: q.total > 10 ? 'round' : 'one', onChange: function () { unpick(); cardsShow(); changed(); },
+      var s = engine(box(main), { places: q.plates, total: q.total, tin: ctl, per: q.total > 10 ? 'round' : 'one', onChange: function () { unpick(); cardsShow(); tags(); changed(); },
         sitter: function (i) { return two && i === 1 ? H.who.snick({ pose: 'idle' }) : bob(); } });
-      var touched = false;
+      var touched = false, tags = plateCounts(s, function (c) { return s.left() < q.plates && c.every(function (v) { return v === c[0]; }); });
       s.tin.addEventListener('click', function () { touched = true; });
       var all = function (k) { return fill(q.plates, k); };
       // Emptying the tin is not enough: the child also says how many each got.
@@ -185,6 +236,16 @@
           }
           if (!touched && s.left() === q.total) return null;
           return { plates: c, left: s.left() };
+        },
+        goal: function () { return s.left() ? s.tin : s.places.slice(); },
+        match: function () { return s.places.slice(); },
+        // One for this plate, one for that, until the tin can't go round; look, the same; then that number.
+        step: function () {
+          var c = s.counts(), most = Math.max.apply(null, c);
+          if (most > each) return s.places[c.indexOf(most)];
+          if (s.left() > q.total % q.plates) return s.tin;
+          return point('same', s.places[0], s.places[q.plates - 1], function () { if (s.left()) s.tin.classList.add('is-extra'); tags(); }, 1100) ||
+            (card_ === each ? null : [].filter.call(cards.children, function (b) { return +b.dataset.v === each; })[0]);
         },
         again: unpick,
         right: function () {
@@ -252,10 +313,20 @@
 
     if (q.kind === 'double') {
       order('<span>Double</span><span>' + q.n + '</span>', 'Double ' + q.n, words('double', q.n));
-      var d = engine(box(main), { places: 2, total: q.n + 10, tin: ctl, fixed: [0], counts: [q.n, 0], onChange: changed, sitter: function (i) { return i ? bob() : H.who.snick({ pose: 'idle' }); } });
+      var d = engine(box(main), { places: 2, total: q.n + 10, tin: ctl, fixed: [0], counts: [q.n, 0], onChange: function () { dtags(); changed(); }, sitter: function (i) { return i ? bob() : H.who.snick({ pose: 'idle' }); } });
+      var dtags = plateCounts(d, function (c) { return c[0] === c[1]; });
+      if (ctx.helping) d.ghosts([q.n, q.n]);
       // The tin holds plenty, so what is left in it gives nothing away.
       return finishView({
         answer: function () { var c = d.counts(); return c[1] ? c[0] + c[1] : null; },
+        goal: function () { return d.places[0]; },
+        match: function () { return d.places.slice(); },
+        // Count the first plate, draw the same on the second, then fill it.
+        step: function () {
+          var c = d.counts()[1];
+          return point('copy', d.places[0], d.places[1], function () { d.ghosts([q.n, q.n]); dtags(); }, 1300) ||
+            (c < q.n ? d.tin : c > q.n ? d.places[1] : null);
+        },
         right: function () { H.say(words('double', q.n, 2 * q.n)); return wait(1600); },
         slip: function () { d.line(true); H.say('make-them-the-same'); return wait(2600).then(function () { if (alive()) d.line(false); }); },
         help: function () { d.ghosts([q.n, q.n]); },
@@ -278,7 +349,7 @@
 
     if (q.kind === 'groups') {
       order('<svg viewBox="0 0 220 154" width="64" height="45">' + P.plate({ w: 220 }) + '</svg><span>' + q.size + '</span>', 'Groups of ' + q.size, words('groups-of', q.size));
-      var g = engine(box(main), { places: 1, total: q.total, tin: ctl, onChange: function () { redraw(); changed(); } });
+      var g = engine(box(main), { places: 1, total: q.total, tin: ctl, onChange: function () { redraw(); gtags(); changed(); } });
       // Tapping the first plate takes one back (and the copies with it); tapping a copy sends the whole plate back.
       g.tapPlace = function (i) {
         if (i) return g.remove(i);
@@ -290,6 +361,7 @@
         if (c && g.left() >= c && g.counts().length < 12) g.add(c);
       });
       ctl.append(copy);
+      var gtags = plateCounts(g, function (c) { return !g.left() && c.every(function (v) { return v === q.size; }); });
       var redraw = function () {
         var c = g.counts()[0];
         copy.disabled = !c || g.left() < c;
@@ -304,6 +376,17 @@
       };
       return finishView({
         answer: function () { var c = g.counts().filter(Boolean); return c.length ? (g.left() ? c.concat(0) : c) : null; },
+        goal: function () { return card.firstChild; },
+        match: function () { return g.places.slice(); },
+        // So many on a plate, then the same again until the tin is empty.
+        step: function () {
+          var c = g.counts(), first = point('card', card.firstChild, g.places[0]);
+          if (first) return first;
+          if (c[0] > q.size || (c[0] < q.size && c.length > 1)) return g.places[0];
+          if (c[0] < q.size) return g.tin;
+          for (var i = 1; i < c.length; i++) if (c[i] !== q.size) return g.places[i];
+          return g.left() && !copy.disabled ? copy : null;
+        },
         right: function () { H.say(praise(words('groups-of', q.size))); return wait(1200); },
         slip: function () {
           var c = g.counts(), odd = c.filter(function (v) { return v !== q.size; })[0];
@@ -340,6 +423,7 @@
       order('<span>' + q.rows + '</span><span class="fs-mini" style="background:#7db4ea;border:3px solid #2b2250;border-radius:12px;padding:3px 6px">' + mini + '</span>',
         q.rows + ' rows of ' + q.cols, words(q.rows, 'groups-of', q.cols));
       var t = engine(box(main), { style: 'row', places: 5, holes: 5, tap: 'fill', onChange: changed });
+      var rowNow = 0;
       var hole = function (r, c) { return t.places[r].querySelectorAll('.sh-hole')[c]; };
       // Empty rows in between are closed up, so nothing empty is ever counted.
       var close = function () { var c = t.counts().filter(Boolean); while (c.length < 5) c.push(0); t.set(c); };
@@ -349,6 +433,31 @@
       };
       return finishView({
         answer: function () { var c = t.counts().filter(Boolean); return c.length ? c : null; },
+        goal: function () { return card.firstChild; },
+        match: function () { var l = t.places.filter(function (_, i) { return t.counts()[i]; }); return l.length ? l : null; },
+        // The number of rows, shown growing.
+        tally: function () { return learning ? t.counts().filter(Boolean).length : null; },
+        // Beside the tray, not over the card it is being checked against.
+        tallyAt: function () {
+          var b = t.places[0].parentNode.getBoundingClientRect();
+          return { getBoundingClientRect: function () { return { right: Math.min(b.right + 40, innerWidth - 34), top: b.top, height: b.height }; } };
+        },
+        // The little row on the card is one row: fill one, count along it, then as many rows as the number says.
+        step: function () {
+          var c = t.counts(), filled = [], r;
+          if (rowNow) return false;
+          for (r = 0; r < 5; r++) { if (c[r] && c[r] !== q.cols) return hole(r, c[r] > q.cols ? q.cols : q.cols - 1); if (c[r]) filled.push(r); }
+          if (filled.length > q.rows) return hole(filled[filled.length - 1], 0);
+          var first = point('card', card.firstChild.lastChild, hole(0, q.cols - 1));
+          if (first) return first;
+          if (filled.length === 1) {
+            var along = point('along', hole(filled[0], 0), hole(filled[0], q.cols - 1), function () { rowNow = 1; t.count('along', H.sayNumber, 2000).then(function () { rowNow = 0; }); }, 2600);
+            if (along) return along;
+          }
+          if (filled.length === q.rows) return null;
+          for (r = 0; c[r]; r++);
+          return hole(r, q.cols - 1);
+        },
         right: function () { close(); return t.count('total', H.sayNumber).then(function () { return wait(500); }); },
         slip: function () {
           close(); t.compare(fill(q.rows, q.cols)); H.say(words(q.rows, 'groups-of', q.cols));
@@ -383,8 +492,13 @@
       var tr = engine(box(main), q.kind === 'total' ? { style: 'row', places: rows, holes: cols, tap: 'none', drag: false, counts: fill(rows, cols) }
         : q.kind === 'howmany' ? { style: 'row', places: rows, holes: cols, grow: true, per: 'full', total: q.total, tin: ctl, onChange: changed }
         : { style: 'row', places: rows, holes: 12, per: 'round', total: q.total, tin: ctl, sitter: function () { return bob(); }, onChange: changed });
-      if (q.kind === 'howmany') tr.tapPlace = function () { var i = tr.counts().filter(Boolean).length - 1; if (i >= 0) tr.back(i, q.size); };   // any row: the last one goes back
-      if (q.kind === 'each') tr.tapPlace = function () { if (tr.counts()[0]) { tr.set(tr.counts().map(function (c) { return Math.max(0, c - 1); })); changed(); } };
+      // In the first go, once all are dealt, a tap on the tray counts it.
+      var toCount = function () { return learning && !tr.left() && !tally_.done(); };
+      if (q.kind === 'howmany') tr.tapPlace = function () {   // any row: the last one goes back
+        if (toCount()) return;
+        var c = tr.counts(), i = c.length - 1; while (i >= 0 && !c[i]) i--; if (i >= 0) tr.back(i, q.size);
+      };
+      if (q.kind === 'each') tr.tapPlace = function () { if (!toCount() && tr.counts()[0]) { tr.set(tr.counts().map(function (c) { return Math.max(0, c - 1); })); changed(); } };
       var pad = make('div', 'fs-pad'), slotEl = sum.querySelector('.fs-slot');
       var type = function (k) {
         if (k === 'del') typed = typed.slice(0, -1); else if (typed.length < 3) typed += k; else typed = String(k);
@@ -395,10 +509,32 @@
       ctl.append(pad);
       var say = q.kind === 'total' ? words(q.groups, 'groups-of', q.size) : q.kind === 'howmany' ? words('how-many', 'groups-of', q.size) : words(q.total, 'shared-by', q.groups);
       sum.addEventListener('click', function () { H.say(say); });
+      // total: along the rows in 2s, 5s or 10s. howmany: the rows, 1, 2, 3. each: along one row.
+      var tally_ = counting(tr.places[0].closest('.fs-box'), [function () { return tr.count(q.kind === 'total' ? 'total' : q.kind === 'howmany' ? 'rows' : 'along', H.sayNumber, 2200); }]);
       var whole = function () { tr.set(q.kind === 'each' ? fill(rows, want) : fill(rows, cols)); };
       var enter = function (n) { while (typed) pad.lastChild.click(); String(n).split('').forEach(function (c) { pad.children[c === '0' ? 9 : c - 1].click(); }); };
       return finishView({
         answer: function () { return typed ? +typed : null; },
+        goal: function () { return sum; },
+        match: function () { return tr.places.filter(function (_, i) { return tr.counts()[i]; }); },
+        // Deal if there is a tin, count, carry the number up to the box, press it.
+        step: function () {
+          var c = tr.counts(), most = Math.max.apply(null, c);
+          if (q.kind === 'each' && c.some(function (v) { return v !== most; }) && (!tr.left() || most > want)) return tr.places[c.indexOf(most)];
+          if (tr.tin && tr.left()) {
+            var part = q.kind === 'howmany' && c.filter(function (v) { return !v; }).length === 0;
+            return part ? tr.places[rows - 1] : tr.tin;
+          }
+          if (!tally_.done()) return tally_.step();
+          var nums = [].filter.call(main.querySelectorAll('.sh-num'), function (e) { return e.textContent; });
+          var carry = point('carry', nums[nums.length - 1] || tr.places[0], slotEl);
+          if (carry) return carry;
+          var w = String(want);
+          if (typed === w) return null;
+          if (w.indexOf(typed) !== 0) return pad.lastChild;
+          var d = w[typed.length];
+          return pad.children[d === '0' ? 9 : d - 1];
+        },
         right: function () { if (q.kind !== 'total') whole(); H.say(praise(want)); return wait(1200); },
         slip: function () {
           whole();
@@ -476,14 +612,32 @@
 
     if (q.kind === 'sign') {
       var n = q.numbers, big = n[0] * n[1] === n[2] ? [n[0], n[1]] : [n[2], n[1]];
-      var line = make('div', 'fs-sum', n[0] + ' <button type="button" class="fs-slot" aria-label="First sign"></button> ' + n[1] + ' <button type="button" class="fs-slot" aria-label="Second sign"></button> ' + n[2]);
+      var num_ = function (v) { return '<span class="fs-n">' + v + '</span>'; };
+      var line = make('div', 'fs-sum', num_(n[0]) + ' <button type="button" class="fs-slot" aria-label="First sign"></button> ' + num_(n[1]) + ' <button type="button" class="fs-slot" aria-label="Second sign"></button> ' + num_(n[2]));
       card.append(line);
       slots = [].slice.call(line.querySelectorAll('.fs-slot'));
       slots.forEach(function (s, i) { s.addEventListener('click', function () { picked[i] = undefined; paint(); ctx.changed(); }); });
       // times: groups × size. shared: total ÷ size = groups.
       var st = trayIn(box(main), n[0] * n[1] === n[2] ? big[0] : n[2], big[1]);
       choose(CHOICES.sign, 2);
+      // Count what the first number says, then what the last says: rows then biscuits for times, biscuits then rows for sharing.
+      var times = n[0] * n[1] === n[2], nums = line.querySelectorAll('.fs-n');
+      var countAs = (times ? ['rows', 'total'] : ['total', 'rows']).map(function (how) { return function () { return st.count(how, H.sayNumber, 2200); }; });
+      var seen = counting(st.places[0].closest('.fs-box'), countAs), got = 0;
       return choiceView({
+        goal: function () { return line; },
+        match: function () { return st.places.slice(); },
+        step: function () {
+          var next = seen.step();
+          if (next === false) return false;
+          var shown = [].filter.call(main.querySelectorAll('.sh-num'), function (e) { return e.textContent; });
+          var counted = (ctx.watching && got < 2 && shown.length) ? point('n' + got, shown[shown.length - 1], nums[got ? 2 : 0], function () { nums[got ? 2 : 0].classList.add('is-met'); got++; }) : null;
+          if (counted) return counted;
+          if (!seen.done()) return next;
+          var want = Q.answer(q);
+          for (var i = 0; i < 2; i++) if (picked[i] !== want[i]) return picked[i] ? slots[i] : tiles.querySelector('[data-v="' + want[i] + '"]');
+          return null;
+        },
         right: function () { H.say(praise()); return wait(1100); },
         slip: function () { return st.count('total', H.sayNumber).then(function () { return wait(700); }); },
         help: function () { var list = [], run = 0; st.counts().forEach(function (c) { list.push(run += c); }); st.number(list); },
@@ -518,10 +672,10 @@
             });
           });
           head.append(spin);
-          return { tray: tray, spin: spin };
+          return { tray: tray, spin: spin, box: b };
         }
-        if (p[0] >= p[1]) return { tray: engine(b, { style: 'row', places: p[1], holes: p[0] / p[1], tap: 'none', drag: false, counts: fill(p[1], p[0] / p[1]), sitter: function () { return bob(); } }) };
-        return { crowd: crowd(b, p[1], p[0]) };
+        if (p[0] >= p[1]) return { box: b, tray: engine(b, { style: 'row', places: p[1], holes: p[0] / p[1], tap: 'none', drag: false, counts: fill(p[1], p[0] / p[1]), sitter: function () { return bob(); } }) };
+        return { box: b, crowd: crowd(b, p[1], p[0]) };
       });
       // Side by side, or one above the other: whichever makes the things to count bigger.
       var shapes = pairs.map(function (p) {
@@ -558,7 +712,26 @@
           });
         }, Promise.resolve());
       };
+      var seen = made.map(function (m) {
+        return counting(m.box, [function () {
+          return m.crowd ? dealOut(m.crowd) : m.tray.count(q.kind === 'turn' ? 'total' : 'along', H.sayNumber, 2200);
+        }]);
+      });
       return choiceView({
+        goal: function () { return sums; },
+        match: function () { return made.map(function (m) { return m.box; }); },
+        // Turn the tray to see it is the same; count one side, then the other; then the sign.
+        step: function () {
+          var want = Q.answer(q);
+          if (q.kind === 'turn' && want === '=') {
+            if (made[1].spin.disabled) return false;
+            if (pairs[0][0] !== pairs[1][0]) return made[1].spin;
+          }
+          for (var i = 0; i < 2; i++) if (!seen[i].done()) return seen[i].step();
+          var big = want === '>' ? 0 : want === '<' ? 1 : null;
+          return (big === null ? point('both', made[0].box, made[1].box) : point('big', made[big].box, mid)) ||
+            (picked[0] === want ? null : tiles.querySelector('[data-v="' + want + '"]'));
+        },
         reveal: function () { clearPicked(); return countBoth(4000).then(tell); },
         right: function () { H.say(praise()); return wait(1100); },
         slip: function () {
@@ -607,7 +780,7 @@
     var watch = new ResizeObserver(size); watch.observe(main); size();
     function mini(n) {
       var pairUp = '<span>' + bob('happy') + bob('happy') + '</span>';
-      return '<span>' + (n ? bob('happy') + bob('happy') + '<i></i>' + bob('worried') : pairUp) + '</span>' + (n ? 'Odd' : 'Even');
+      return '<span>' + (n ? bob('happy') + bob('happy') + '<i></i>' + bob('up') : pairUp) + '</span>' + (n ? 'Odd' : 'Even');
     }
     choose([['odd', 'odd', 'fs-pair', mini(1)], ['even', 'even', 'fs-pair', mini(0)]], 1);
     function pairUp() {
@@ -623,7 +796,20 @@
         });
       }, Promise.resolve()).then(function () { return wait(500); }).then(function () { if (alive()) H.say(q.n % 2 ? 'odd' : 'even'); return wait(1300); });
     }
-    var v = choiceView({ right: pairUp, slip: pairUp, help: function () { pairUp(); }, reveal: function () {
+    var paired = 0;   // 1 walking, 2 done
+    function pairOnce() { if (paired) return; paired = 1; pairUp().then(function () { paired = 2; }); }
+    if (learning) { bobs.classList.add('fs-countable'); bobs.addEventListener('click', pairOnce); }
+    var v = choiceView({
+      goal: function () { return card.firstChild; },
+      match: function () { return [].slice.call(bobs.children); },
+      // Walk them into pairs: is one left without a partner?
+      step: function () {
+        if (paired === 1) return false;
+        if (!paired) return { el: bobs.firstChild, act: pairOnce, ms: 1200 };
+        var want = Q.answer(q);
+        return picked[0] === want ? null : tiles.querySelector('[data-v="' + want + '"]');
+      },
+      right: pairUp, slip: pairUp, help: function () { pairUp(); }, reveal: function () {
       clearPicked();
       return pairUp().then(function () { if (alive()) { picked = [Q.answer(q)]; paint(); return wait(1200); } });
     } });
@@ -635,7 +821,7 @@
   // More people than biscuits: a crowd of Bobs, and only some get one.
   function crowd(el, people, things) {
     var c = make('div', 'fs-crowd');
-    for (var i = 0; i < people; i++) c.append(make('span', '', bob(i < things ? 'happy' : 'worried') + (i < things ? '<b>' + biscuit() + '</b>' : '')));
+    for (var i = 0; i < people; i++) c.append(make('span', '', bob(i < things ? 'happy' : 'up') + (i < things ? '<b>' + biscuit() + '</b>' : '')));
     el.append(c);
     function size() {
       var W = el.clientWidth, Ht = el.clientHeight; if (!W) return;
@@ -644,6 +830,18 @@
     }
     new ResizeObserver(size).observe(el); size();
     return c;
+  }
+
+  // The biscuits go round one at a time, until there are none for the rest.
+  function dealOut(c) {
+    var got = [].slice.call(c.querySelectorAll('b')), ms = Math.min(500, 1800 / got.length);
+    got.forEach(function (b) { b.style.visibility = 'hidden'; });
+    return got.reduce(function (p, b, i) {
+      return p.then(function () { b.style.visibility = ''; H.noise('bob'); H.sayNumber(i + 1); return wait(ms); });
+    }, wait(200)).then(function () {
+      [].forEach.call(c.children, function (s) { if (!s.querySelector('b')) s.classList.add('is-waiting'); });
+      return wait(500);
+    });
   }
 
   // ---------------------------------------------------------------- pictures
@@ -670,7 +868,7 @@
   }
   // Everything on the cloth: two plates, with Snick and a Bob sitting behind their own.
   function scene(el, his, theirs, pose, look) {
-    var t = tale(el), a = dish(his), b = dish(theirs), s = host(pose), g = guest(look), tin = null;
+    var t = tale(el), a = dish(his), b = dish(theirs), s = host(pose), g = guest(look);
     t.append(s, g, a, b);
     function arrange(e) {
       if (!t.isConnected && e) return document.removeEventListener('harbour:place', arrange);
@@ -680,44 +878,11 @@
       function put(n, cx, bottom, wide, high) { n.style.cssText += ';left:' + (cx - wide / 2) + 'px;top:' + (bottom - high) + 'px;width:' + wide + 'px;height:' + high + 'px'; }
       put(a, x + w * .26, foot, d, ph); put(b, x + w * .74, foot, d, ph);
       put(s, x + w * .26, foot - ph * .72, d * .92, d * .66); put(g, x + w * .74, foot - ph * .72, d * .5, d * .53);
-      if (t.tin) put(t.tin, x + w / 2, foot, d * 1.3, d * .91);
       if (t.feed) put(t.feed, x + w / 2, foot - ph * .72 - d * .66 - 4, 84, 84);
     }
     t.arrange = arrange; document.addEventListener('harbour:place', arrange); arrange();
     return { t: t, his: a, bobs: b, snick: s, bob: g };
   }
-  function dealt(x, i, from) {
-    var el = x.children[i + 1];
-    move(el, [{ transform: 'translate(' + from + ',-260%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 450, delay: 500 + i * 600, fill: 'backwards' });
-  }
-  var story = [
-    { noise: 'snick', ms: 4800, draw: function (el) {
-      var s = scene(el, 6, 3, 'happy', 'ahead');
-      for (var i = 0; i < 6; i++) dealt(s.his, i, '120%');
-      for (i = 0; i < 3; i++) dealt(s.bobs, i, '-200%');
-      move(s.snick, [{ transform: 'translateX(0)' }, { transform: 'translateX(20%)' }, { transform: 'translateX(0)' }], { duration: 900, iterations: 4 });
-    } },
-    { noise: 'bob', ms: 4200, draw: function (el) {
-      var s = scene(el, 6, 1, 'idle', 'worried');
-      move(s.bob, [{ transform: 'none' }, { transform: 'scale(1.3)' }], { duration: 600, delay: 700, fill: 'forwards' });
-    } },
-    { ms: 5000, draw: function (el) {
-      var s = scene(el, 0, 0, 'oops', 'happy');
-      // Back into the middle: everything goes again, this time one each.
-      var tin = make('div', 'fs-dish', P.plate({ w: 220 }));
-      s.his.remove(); s.bobs.remove(); s.t.tin = tin;
-      for (var i = 0; i < 8; i++) {
-        var b = make('span', 'fs-bit', biscuit());
-        b.style.cssText = 'left:' + (22 + (i % 4) * 14) + '%;top:' + (24 + (i / 4 | 0) * 22) + '%;width:14%;height:20%';
-        tin.append(b);
-        move(b, [{ transform: 'translateX(-260%)' }, { transform: 'none' }], { duration: 900, delay: 900 + i * 120, fill: 'backwards', easing: 'ease-in-out' });
-      }
-      s.t.append(tin); s.t.arrange();
-      move(s.snick, [{ transform: 'none' }, { transform: 'translateX(12%)' }, { transform: 'none' }], { duration: 1800, delay: 800 });
-      setTimeout(function () { if (s.t.isConnected) H.noise('snick'); }, 1000);
-    } }
-  ];
-
   function burp() {
     var ac = H.audio(); if (!ac || H.muted()) return;
     var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
@@ -758,12 +923,43 @@
   }
   var tried = '';
 
+  function task(q) {
+    if (q.kind === 'share') return q.total % q.plates ? 'share-over' : 'share';
+    if (q.kind === 'sign') return q.numbers[0] * q.numbers[1] === q.numbers[2] ? 'sign' : 'sign-share';
+    if (q.kind === 'turn') return q.a * q.b === q.c * q.d ? 'turn' : 'turn-more';
+    if (q.kind === 'sharing') return q.a === q.b ? 'sharing-same' : 'sharing';
+    return q.kind;
+  }
+  // The small one the crab shows.
+  function sample(q) {
+    var p = q.plates, t = q.size, g = q.groups;
+    switch (task(q)) {
+      case 'share': return { kind: 'share', total: p === 2 ? 6 : p * 2, plates: p };
+      case 'share-over': return { kind: 'share', total: p * 2 + 1, plates: p };
+      case 'double': return { kind: 'double', n: 3 };
+      case 'groups': return { kind: 'groups', total: 6, size: 2 };
+      case 'rows': return { kind: 'rows', rows: 3, cols: 4 };
+      case 'total': return { kind: 'total', groups: 3, size: t };
+      case 'howmany': return { kind: 'howmany', total: 3 * t, size: t };
+      case 'each': g = g === 10 ? 5 : g; return { kind: 'each', total: 3 * g, groups: g };
+      case 'sign': t = q.numbers[1]; return { kind: 'sign', numbers: [3, t, 3 * t] };
+      case 'sign-share': t = q.numbers[1]; return { kind: 'sign', numbers: [3 * t, t, 3] };
+      case 'turn': return { kind: 'turn', a: 2, b: 5, c: 5, d: 2 };
+      case 'turn-more': return { kind: 'turn', a: 2, b: 5, c: 4, d: 2 };
+      case 'sharing': return { kind: 'sharing', a: 6, b: 2 };
+      case 'sharing-same': return { kind: 'sharing', a: 2, b: 2 };
+      case 'parity': return { kind: 'parity', n: 7 };
+    }
+  }
+
   H.play({
     mount: mount,
     questions: Q,
     game: {
       id: 'fair-shares', title: 'Fair Shares', who: 'snick', nextUrl: '/maths/harbour/', place: 'picnic',
-      story: story,
+      // Each of these is something new to work out; a bigger number is not.
+      task: task,
+      sample: sample,
       prompt: function (q) { var first = tried !== q.kind; tried = q.kind; return (first ? ['lets-try'] : []).concat(prompt(q)); },
       show: show,
       cover: function (el) { scene(el, 3, 3, 'happy', 'happy'); },

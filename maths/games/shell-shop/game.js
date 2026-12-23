@@ -59,6 +59,11 @@
     var first = !document.querySelector('.hb-dot.on');        // the stage's first question
     var mat = [], sel = null, gone = false, timers = [], mended = null, shown = null, locked = false;
     var live = ctx.stop === 28 && ctx.stage === 1 && q.kind === 'make', tipped = false, helped = false, lack = false, bundle = false;
+    // Watch me and Your turn: coins tip into their holes as they are put down. In the show the working-out is
+    // done one piece at a time: each coin of a pair opened, two prices added, the price covered before counting on.
+    var demo = !!(ctx.watching || ctx.helping), opened = ctx.watching ? [false, false] : [true, true], fresh = -1, pointed = false;
+    var counted = ctx.watching && (q.kind === 'two' || q.kind === 'change') ? 0 : 2;
+    if (demo) { if (q.kind === 'more') tipped = true; else live = true; }
     var root = make('div', 'sh'), sign = button('sh-sign', 'Hear the price again'), trays = make('div', 'sh-trays');
     var matEl = make('div', 'sh-mat'), purse = make('div', 'sh-purse'), host = make('div', 'sh-host');
     var bought = false, L = null;
@@ -118,13 +123,21 @@
       var kind = hatKind(q), who = Math.min(h * .72, inner * .2), f = Math.min(h * .62, inner * .16);
       var buyer = bob(who, bought ? { hat: kind, look: 'happy' } : { look: 'up' });
       if (q.kind === 'more') {
-        html = bob(who, { hat: 'party' }) + price('?', f) + forSale('bow', Math.min(h * .9, inner * .2)) + forSale('captain', Math.min(h * .9, inner * .2)) + bob(who, { hat: 'rain', look: 'happy' });
+        // a small pile and a big pile, the star on the big one
+        var dot = function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="#e08a4f" stroke="#2b2250" stroke-width="3"/>'; };
+        var worth = Math.min(h, inner * .34);
+        html = bob(who, { hat: 'party' }) + forSale('bow', Math.min(h * .9, inner * .16)) + '<span class="sh-worth" style="width:' + worth * 1.2 + 'px;height:' + worth + 'px"><svg viewBox="0 0 120 100" aria-hidden="true">' +
+          dot(14, 88) + dot(34, 88) + dot(68, 88) + dot(88, 88) + dot(108, 88) + dot(78, 72) + dot(98, 72) + dot(88, 56) +
+          '<path d="M88,4 l6,13 14,2 -10,10 2,14 -12,-7 -12,7 2,-14 -10,-10 14,-2z" fill="#ffc02e" stroke="#2b2250" stroke-width="3" stroke-linejoin="round"/></svg></span>' +
+          forSale('captain', Math.min(h * .9, inner * .16)) + bob(who, { hat: 'rain', look: 'happy' });
       } else if (q.kind === 'two') {
-        var k2 = H.props.hats[(H.props.hats.indexOf(kind) + 2) % 5], hh = Math.min(h * .8, inner * .17); f = Math.min(h * .5, inner * .12);
-        html = forSale(kind, hh) + price(name(q.items[0]), f) + price('+', f) + forSale(k2, hh) + price(name(q.items[1]), f);
+        var summed = demo && counted === 2;
+        var k2 = H.props.hats[(H.props.hats.indexOf(kind) + 2) % 5], hh = Math.min(h * .8, inner * (summed ? .12 : .17)); f = Math.min(h * .5, inner * (summed ? .08 : .12));
+        html = forSale(kind, hh) + price(name(q.items[0]), f) + price('+', f) + forSale(k2, hh) + price(name(q.items[1]), f) +
+          (summed ? price('=', f) + '<span class="sh-price sh-total" style="--f:' + f * 1.2 + 'px">' + name(due(q)) + '</span>' : '');
       } else if (q.kind === 'change') {
         var cs = Math.min(h * .78, inner * .22); f = Math.min(h * .5, inner * .13);
-        html = buyer + '<span style="width:' + cs + 'px;height:' + cs + 'px">' + art(q.paid) + '</span>' + price('&#10140;', f * .8) + forSale(kind, Math.min(h * .9, inner * .2)) + price(name(q.price), f);
+        html = buyer + '<span class="sh-paid" style="width:' + cs + 'px;height:' + cs + 'px">' + art(q.paid) + '</span>' + price('&#10140;', f * .8) + forSale(kind, Math.min(h * .9, inner * .2)) + price(name(q.price), f);
       } else if (q.kind === 'another') {
         // the hat and price on top, the coins the other Bob used underneath, big
         var n = q.used.length + 1, per = Math.min(n, 7), lines = Math.ceil(n / per);
@@ -240,8 +253,12 @@
         if (!pour) return;
         var most = Math.max(q.coins[0], q.coins[1]) / unit, pound = unit === 1 && most === 100;   // £1 is ten trays of ten
         q.coins.forEach(function (v, i) {
-          drawTens(trays, pairSpot(i).seats, group(v, v, 0), animate ? 0 : null, most, pound);
+          if (opened[i]) drawTens(trays, pairSpot(i).seats, group(v, v, 0), animate && (fresh < 0 || fresh === i) ? 0 : null, most, pound);
         });
+        return;
+      }
+      if (counted < 2) {      // the show: the first price's holes, or the holes for what was paid
+        if (counted) drawTens(trays, t, group(0, q.kind === 'two' ? q.items[0] : q.paid, 0), null);
         return;
       }
       var total = choosing ? (sel == null || !pour ? 0 : sel) : pour ? sum(mat) : 0, from = 0;
@@ -322,6 +339,7 @@
         var s = make('span', '', art(v)), d = px * small;
         if (v > 200) box(s, 0, (px - w * .55) / 2, w, w * .55); else box(s, (w - d) / 2, (px - d) / 2, d, d);
         b.append(s);
+        if (demo && opened[i]) b.append(make('span', 'sh-count', String(v / unit)));
         b.addEventListener('click', function () { choosePair(i); });
         matEl.append(b); return b;
       });
@@ -343,7 +361,8 @@
       if (!open()) return;
       if (q.kind === 'match') {
         sel = v; H.noise('bob'); paintPurse();
-        if (mended) { shown = 0; paintTrays(true); if (v === q.price) finishMend(); }
+        // In the show and Your turn the coin tips out into the holes at once: this coin is that price.
+        if (mended || demo) { shown = 0; paintTrays(true); if (mended && v === q.price) finishMend(); }
         ctx.changed(); return;
       }
       if (sum(mat) + v > Math.max(150 * unit, need)) return;
@@ -404,14 +423,15 @@
 
     /* ---- what happens after the bell ---- */
     function pourOut() {
-      tipped = true; shown = 0;
+      tipped = true; shown = 0; opened = [true, true]; fresh = -1; counted = 2;
       if (q.kind === 'more') paintMat();
       paintTrays(true); H.noise('splash');
     }
     function putOn() {
-      bought = true; paintSign(); sales++;
+      bought = true; paintSign();
+      if (!demo) sales++;
       var h = L.host; stack(host, h.w, h.h, L.low ? h.h * .5 : h.h * .9);
-      var last = host.lastElementChild;
+      var last = !demo && host.lastElementChild;
       if (last && last.classList.contains('sh-hat')) move(last, [{ transform: 'translateY(-160px) rotate(40deg)' }, { transform: 'none' }], { duration: 600, easing: 'ease-in' });
     }
 
@@ -440,7 +460,66 @@
       } };
     }
 
+    /* ---- watch me, your turn ---- */
+    function prices() { return [].slice.call(sign.querySelectorAll('.sh-price')); }
+    function lastPrice() { return prices().pop(); }
+    function trayList() { return [].slice.call(trays.children); }
+    // The count so far: pennies down, or for change, counting on from the price.
+    function counting() {
+      if (q.kind === 'more') return 0;
+      if (counted < 2) return counted ? (q.kind === 'two' ? q.items[0] : q.paid) : 0;
+      if (choosing) return sel || 0;
+      return (q.kind === 'change' ? q.price : 0) + sum(mat);
+    }
+    function think(el, fn) { return { el: el, ms: 1100, act: fn }; }
+    function step() {
+      if (locked) return false;
+      if (q.kind === 'more') {
+        var i = opened.indexOf(false), win = Q.answer(q);
+        if (i >= 0) return think(pair[i], function () { opened[i] = true; fresh = i; paintMat(); paintTrays(true); H.sayNumber(q.coins[i] / unit); });
+        return sel === win ? null : pair[win];
+      }
+      if (q.kind === 'match') return sel === q.price ? null : purse.querySelector('[data-v="' + q.price + '"]');
+      if (counted < 2) return think(q.kind === 'two' ? prices()[counted * 2] : counted ? lastPrice() : sign.querySelector('.sh-paid'), function () {
+        counted++; paintSign(); paintTrays(true);
+        if (q.kind === 'two' && counted === 2) H.sayNumber(due(q) / unit);
+      });
+      if (ctx.watching && q.kind === 'another' && !pointed) return think(sign.querySelector('.sh-old'), function () {
+        pointed = true; H.say('another-way'); move(sign.querySelector('.sh-old'), [{ scale: 1 }, { scale: 1.12 }, { scale: 1 }], { duration: 700 });
+      });
+      if (Q.isRight(q, mat.slice())) return null;
+      var left = target(q).slice(), extra = 0;
+      mat.forEach(function (c) { var k = left.indexOf(c); if (k >= 0) left.splice(k, 1); else extra = c; });
+      return extra ? piles[extra] : purse.querySelector('[data-v="' + left[0] + '"]');
+    }
+
     return {
+      step: step,
+      goal: function () {
+        if (q.kind === 'more') return sign.querySelector('.sh-worth');
+        if (q.kind === 'another') return [sign.querySelector('.sh-row'), sign.querySelector('.sh-old')];
+        if (q.kind === 'change') return [sign.querySelector('.sh-paid'), lastPrice()];
+        return prices();
+      },
+      match: function () {
+        if (q.kind === 'more') {
+          if (sel == null) return pair.slice();
+          var s = pairSpot(sel).seats;
+          return [pair[sel], { getBoundingClientRect: function () { return { left: s.x, top: s.y, right: s.x + s.w, bottom: s.y + s.h, width: s.w, height: s.h }; } }];
+        }
+        return q.kind === 'another' ? [].slice.call(matEl.querySelectorAll('.sh-pile')) : trayList();
+      },
+      tally: function () { var n = counting(); return !n ? null : unit === 1 ? n : name(n); },
+      // The count sits beside the price tag it is counting towards.
+      tallyAt: function () {
+        var p = lastPrice();
+        return { getBoundingClientRect: function () {
+          var r = p.getBoundingClientRect(), right = r.right + 40, top = r.top, h = r.height;
+          // A narrow screen has no room beside it: the count hangs under the price, never over it.
+          if (right > innerWidth - 36) { right = r.left + r.width / 2; top = sign.getBoundingClientRect().bottom + 14; h = 0; }
+          return { left: right, right: right, top: top, bottom: top + h, width: 0, height: h };
+        } };
+      },
       answer: function () { return choosing ? sel : mat.length ? mat.slice() : null; },
       right: function () {
         locked = true;
@@ -508,7 +587,7 @@
     };
   }
 
-  /* ---- pictures: story, cover, between stages, finish ---- */
+  /* ---- pictures: cover, between stages, finish ---- */
   function scene(el) { var t = make('div', 'sh-tale'), b = make('div', 'sh-box'); t.append(b); el.append(t); return b; }
   // Everything is placed in the shop's own units, 440 x 360.
   function at(b, x, y, w, h, html, cls) {
@@ -521,39 +600,6 @@
   function coinAt(b, v, x, y, s) { return at(b, x, y, s, s, art(v)); }
   function snickAt(b, x, y, w, pose) { return at(b, x, y, w, w * .72, H.who.snick({ pose: pose })); }
   function hatAt(b, x, y, w, k, half) { return at(b, x, y, w, w * .88, hat(k, half)); }
-  function word(b, x, y, t) { return at(b, x, y, 0, 0, t, 'sh-word'); }
-  // Told on the shop's own counter, so everything can be big.
-  var story = [
-    // A Bob proudly pays five pennies for a 10p hat.
-    { noise: 'bob', ms: 5000, draw: function (el) {
-      var b = scene(el);
-      hatAt(b, 40, 60, 170, 'captain'); word(b, 72, 6, '10p');
-      bobAt(b, 270, 40, 150, { look: 'happy' });
-      for (var i = 0; i < 5; i++) {
-        var c = coinAt(b, 1, 20 + i * 82, 240, 96);
-        move(c, [{ transform: 'translate(40%,-200%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, delay: 700 + i * 450, fill: 'backwards' });
-      }
-    } },
-    // Snick hands over half a hat.
-    { noise: 'bob', ms: 4600, draw: function (el) {
-      var b = scene(el); snickAt(b, 0, 120, 230, 'point');
-      var half = hatAt(b, 100, 20, 170, 'captain', true);
-      move(half, [{ transform: 'none' }, { transform: 'translate(75%, 130%)' }], { duration: 1500, delay: 800, fill: 'both' });
-      bobAt(b, 280, 60, 150, { look: 'wow' });
-    } },
-    // Another pays one coin and gets a whole one. The first Bob looks at us.
-    { noise: 'splash', ms: 5400, draw: function (el) {
-      var b = scene(el);
-      var c = coinAt(b, 10, 10, 230, 130);
-      move(c, [{ transform: 'translateY(-150%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, delay: 500, fill: 'backwards' });
-      var whole = bobAt(b, 60, 60, 150, { look: 'happy', hat: 'captain' });
-      move(whole, [{ transform: 'translateY(-20%)' }, { transform: 'none' }], { duration: 400, delay: 1800, iterations: 3 });
-      var first = bobAt(b, 270, 90, 150, { look: 'worried' });
-      hatAt(b, 300, 254, 110, 'captain', true);
-      move(first, [{ scale: 1 }, { scale: 1.18 }], { duration: 900, delay: 2600, fill: 'forwards' });
-    } }
-  ];
-
   // Snick with n hats, outside his own door.
   function tower(el, n, stuck) {
     var b = scene(el); shop(b, 'back'); if (!stuck) shop(b, 'front');
@@ -568,7 +614,17 @@
   }
 
   var game = {
-    id: 'shell-shop', title: 'Shell Shop', who: 'snick', story: story, place: 'shop',
+    id: 'shell-shop', title: 'Shell Shop', who: 'snick', place: 'shop',
+    // One small turn for each kind. For "which is more" the smaller coin is worth more, so size is no help.
+    sample: function (q) {
+      var pounds = (q.price || 0) >= 100 && q.kind !== 'change';
+      if (q.kind === 'match') return { kind: 'match', price: q.choices[2], choices: q.choices };
+      if (q.kind === 'more') return { kind: 'more', coins: [2, 5] };
+      if (q.kind === 'make') return { kind: 'make', price: pounds ? 700 : 7 };
+      if (q.kind === 'another') return pounds ? { kind: 'another', price: 300, used: [200, 100] } : { kind: 'another', price: 5, used: [5] };
+      if (q.kind === 'two') return { kind: 'two', items: [3, 4] };
+      return { kind: 'change', paid: 10, price: 7 };
+    },
     prompt: function (q) {
       if (q.kind === 'more') return ['which-has-more'];
       if (q.kind === 'another') return ['another-way'];

@@ -24,6 +24,25 @@
   function svg(w, h, inner) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="100%" overflow="visible" aria-hidden="true">' + inner + '</svg>'; }
   var LINE = function (w) { return 'stroke="' + INK + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"'; };
 
+  // ------------------------------------------------------------ counting, seen: used by the shows
+  // where each corner of a solid is drawn, on its picture's 200 by 200
+  function solidCorners(kind, view) {
+    var hold = make('div', null, P.solid({ kind: kind, view: view || 0, corners: true }));
+    return [].map.call(hold.querySelectorAll('circle'), function (c) { return [+c.getAttribute('cx'), +c.getAttribute('cy')]; });
+  }
+  // A point of a picture (its own units) on the screen.
+  function onScreen(pic, p) { var m = pic.getScreenCTM(); return [m.a * p[0] + m.c * p[1] + m.e, m.b * p[0] + m.d * p[1] + m.f]; }
+  function number(x, y, n, k) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + 9 * k + '" fill="#fff27a" ' + LINE(2.5 * k) + '/><text x="' + x + '" y="' + (y + 4.6 * k) + '" text-anchor="middle" font-family="Fredoka One,sans-serif" font-size="' + 13 * k + '" fill="' + INK + '">' + n + '</text>';
+  }
+  function lit(pic, inner) { pic.insertAdjacentHTML('beforeend', '<g class="bb-lit">' + inner + '</g>'); }
+  // Side i of a flat shape lit and numbered. size: the width of the picture's own units.
+  function litSide(pic, pts, i, size) {
+    var k = size / 100, a = pts[i], b = pts[(i + 1) % pts.length], d = 'M' + a.join(',') + 'L' + b.join(',');
+    lit(pic, '<path d="' + d + '" fill="none" ' + LINE(10 * k) + '/><path d="' + d + '" fill="none" stroke="#ff3d2e" stroke-width="' + 5.5 * k + '" stroke-linecap="round"/>' +
+      '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="' + 4 * k + '" fill="#fff" ' + LINE(2 * k) + '/>' + number((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, i + 1, k));
+  }
+
   // ------------------------------------------------------------ the side of a boat, any size
   function hull(w, h, panel) {
     var r = Math.min(w, h) * .2, top = Math.min(26, h * .08), m = Math.min(w, h) * .055;
@@ -86,7 +105,9 @@
     '.bb-badge{position:absolute;right:-6px;top:-10px;min-width:1.6em;padding:2px 6px;border:3px solid #2b2250;border-radius:999px;background:#fff;font:400 1.3rem/1.3 "Fredoka One",sans-serif}' +
     '.bb-thing{z-index:1}.bb-thing>svg{width:100%;height:100%;display:block;overflow:visible}' +
     '.bb-note{display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);min-width:30px;height:30px;padding:0 6px;border:3px solid #2b2250;border-radius:999px;background:#fff27a;font:400 1.1rem/1 "Fredoka One",sans-serif;color:#2b2250;z-index:5}' +
-    '.bb-mark{width:2px;height:2px}' +
+    '.bb-mark{width:2px;height:2px}.bb-lit{pointer-events:none}.bb .bb-card.is-left>svg{opacity:.4}' +
+    '.bb-clue{position:fixed;box-sizing:border-box;margin:0;padding:12px;border:5px solid #2b2250;border-radius:28px;background:#fffdf7;box-shadow:0 8px 0 rgba(43,34,80,.35);z-index:4}.bb-clue>svg{width:100%;height:100%;display:block;overflow:visible}' +
+    '.bb-no{position:absolute;right:6px;top:6px;width:26%;max-width:70px}' +
     '.bb .bb-cell{position:fixed;margin:0;padding:0;border:3px dashed rgba(43,34,80,.45);border-radius:8px;background:#fffdf7;cursor:pointer;z-index:2}' +
     '.bb .bb-cell.is-on{border:4px solid #2b2250;background:#ff8a5c}.bb .bb-cell.is-wrong{animation:sn-no .4s 4}.bb .bb-cell.is-miss{animation:bb-pulse .7s 4 alternate}' +
     '@keyframes sn-no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}' +
@@ -158,8 +179,27 @@
       m.style.left = x + 'px'; m.style.top = y + 'px';
       return m;
     }
+    // One spot the hand can be sent to, to point at a thing without touching a control.
+    var spot = null;
+    function at(x, y) {
+      if (!spot || !spot.isConnected) { spot = make('div', 'bb-mark is-used'); root.append(spot); }
+      spot.style.left = x + 'px'; spot.style.top = y + 'px';
+      return spot;
+    }
+    function middle(e) { var r = e.getBoundingClientRect(); return at(r.left + r.width / 2, r.top + r.height / 2); }
+    function counted(n) { H.noise('tick'); H.say(H.numberIds(n)); }
+    // In the child's own first go the counting plays by itself, and the hand waits for it.
+    var counting = 0;   // 0 not begun, 1 going, 2 done
+    function byItself(steps) {
+      if (counting === 2) return true;
+      if (!counting) {
+        counting = 1;
+        steps.reduce(function (ch, f) { return ch.then(function () { if (!alive()) return; f(); return wait(550); }); }, wait(100)).then(function () { counting = 2; });
+      }
+      return false;
+    }
     function note(text, x, y) { var n = make('div', 'bb-note', text); n.style.left = x + 'px'; n.style.top = y + 'px'; root.append(n); notes.push(n); return n; }
-    function clearNotes() { notes.forEach(function (n) { n.remove(); }); notes = []; root.querySelectorAll('.bb-fx,.bb-badge,.bb-ghosted,.bb-one').forEach(function (n) { n.remove(); }); }
+    function clearNotes() { notes.forEach(function (n) { n.remove(); }); notes = []; root.querySelectorAll('.bb-fx,.bb-badge,.bb-ghosted,.bb-one,.bb-lit,.bb-clue').forEach(function (n) { n.remove(); }); }
     function card(html, label, onTap, into) {
       var b = make('button', 'bb-card', html); b.type = 'button'; b.setAttribute('aria-label', label); b.addEventListener('click', onTap); (into || root).append(b); return b;
     }
@@ -248,7 +288,10 @@
         if (ctx.stage >= 3) return Math.floor(Math.random() * 4);
         return want.turn;
       });
-      if (ctx.stage === 1 && !another) {
+      // The show, and the go after it: one piece goes straight in, the small triangle needs one turn first.
+      var teaching = ctx.watching || ctx.helping;
+      if (teaching && !another) turnsAt = turnsAt.map(function (t, i) { return q.tray[i] === 'tri' ? (t + 3) % 4 : t; });
+      if (ctx.stage === 1 && !another && !teaching) {
         var looks = function (i, t) { return S.keys(S.cells(q.shapes[q.tray[i]], t)).sort().join(); };
         var wrong = [];
         q.tray.forEach(function (n, i) {
@@ -257,7 +300,7 @@
         });
         if (wrong.length) { var w = wrong[Math.floor(Math.random() * wrong.length)]; turnsAt[w.i] = w.ways[Math.floor(Math.random() * w.ways.length)]; }
       }
-      if (ctx.stage === 2) {
+      if (ctx.stage === 2 && !teaching) {
         var odd = q.tray.map(function (n, i) { return i; }).filter(function (i) { return q.tray[i] !== 'square'; });
         if (odd.length) { var one = odd[Math.floor(Math.random() * odd.length)]; turnsAt[one] = (turnsAt[one] + 1) % 4; }
       }
@@ -278,7 +321,9 @@
         var u = old.u;
         old.innerHTML = svg(z.w * u, z.h * u, q.done.map(function (p) {
           return '<path d="' + S.path(S.keys(S.cells(q.shapes[p.piece], p.turn), p.x, p.y), u) + '" fill="' + COLOUR[p.piece] + '" ' + LINE(4) + '/>';
-        }).join(''));
+        }).join('') +
+          // not this way again
+          '<g transform="translate(' + z.w * u + ' 0)"><circle r="' + u * .3 + '" fill="#fff" stroke="' + INK + '" stroke-width="' + u * .17 + '"/><circle r="' + u * .3 + '" fill="none" stroke="#8a86a8" stroke-width="' + u * .11 + '"/><path d="M' + -u * .21 + ',' + -u * .21 + 'L' + u * .21 + ',' + u * .21 + '" stroke="#8a86a8" stroke-width="' + u * .11 + '"/></g>');
       }
       var pieces = S.pieces({
         root: root, shapes: q.shapes, names: q.tray, turns: turnsAt, outline: q.outline, colour: COLOUR,
@@ -410,6 +455,31 @@
         }, Promise.resolve());
       }
       function full() { var a = pieces.placements(); return a.length === q.tray.length; }
+      // The next move from here: which loose piece, how many turns, and where; or which to take back.
+      function nextMove(placed) {
+        var sol = S.solve(q.outline, q.shapes, q.tray, placed, accept);
+        var loose = pieces.list.filter(function (p) { return !p.at; });
+        if (sol && loose.length) {
+          var sig = function (n, t) { return S.keys(S.cells(q.shapes[n], t)).sort().join(); };
+          var best = null;
+          sol.slice(placed.length).forEach(function (s) {
+            loose.forEach(function (p) {
+              if (p.name !== s.piece) return;
+              var taps = 0; while (sig(p.name, p.turn + taps) !== sig(s.piece, s.turn)) taps++;
+              if (!best || taps < best.taps) best = { p: p, s: s, taps: taps };
+            });
+          });
+          var size = S.size(S.cells(q.shapes[best.s.piece], best.s.turn));
+          best.x = geo.ox + (best.s.x + size.w / 2) * geo.u; best.y = geo.oy + (best.s.y + size.h / 2) * geo.u;
+          return best;
+        }
+        // Something in the hole is in the way: take it back to the bench.
+        var stuck = pieces.list.filter(function (p) { return p.at; }).reverse();
+        var culprit = stuck.filter(function (p) {
+          return S.solve(q.outline, q.shapes, q.tray, pieces.list.filter(function (o) { return o.at && o !== p; }).map(function (o) { return { piece: o.name, turn: o.turn, x: o.at.x, y: o.at.y }; }), accept);
+        })[0] || stuck[0];
+        return culprit ? { p: culprit, home: true } : null;
+      }
       function dragAll(list) {
         pieces.list.forEach(function (p) { if (p.at) pieces.home(p.i); });
         var used = {};
@@ -455,28 +525,23 @@
             var from = first.el.getBoundingClientRect();
             return [first.el, mark((from.left + from.width / 2 + geo.ox + z.w * geo.u / 2) / 2, (from.top + from.height / 2 + geo.oy + z.h * geo.u / 2) / 2)];
           }
-          var sol = S.solve(q.outline, q.shapes, q.tray, placed, accept);
-          var loose = pieces.list.filter(function (p) { return !p.at; });
-          if (sol && loose.length) {
-            var sig = function (n, t) { return S.keys(S.cells(q.shapes[n], t)).sort().join(); };
-            var next = sol.slice(placed.length), best = null;
-            next.forEach(function (s) {
-              loose.forEach(function (p) {
-                if (p.name !== s.piece) return;
-                var taps = 0; while (sig(p.name, p.turn + taps) !== sig(s.piece, s.turn)) taps++;
-                if (!best || taps < best.taps) best = { p: p, s: s, taps: taps };
-              });
-            });
-            var size = S.size(S.cells(q.shapes[best.s.piece], best.s.turn)), path = [best.p.el];
-            for (var i = 0; i < best.taps; i++) path.push(best.p.el);
-            return path.concat(mark(geo.ox + (best.s.x + size.w / 2) * geo.u, geo.oy + (best.s.y + size.h / 2) * geo.u));
-          }
-          // Something in the hole is in the way: take it back to the bench.
-          var stuck = pieces.list.filter(function (p) { return p.at; }).reverse();
-          var culprit = stuck.filter(function (p) {
-            return S.solve(q.outline, q.shapes, q.tray, pieces.list.filter(function (o) { return o.at && o !== p; }).map(function (o) { return { piece: o.name, turn: o.turn, x: o.at.x, y: o.at.y }; }), accept);
-          })[0] || stuck[0];
-          return culprit ? [culprit.el, mark(slots[culprit.i].x, slots[culprit.i].y)] : [];
+          var n = nextMove(placed);
+          if (!n) return [];
+          if (n.home) return [n.p.el, mark(slots[n.p.i].x, slots[n.p.i].y)];
+          var path = [n.p.el];
+          for (var i = 0; i < n.taps; i++) path.push(n.p.el);
+          return path.concat(mark(n.x, n.y));
+        },
+        goal: function () { return holeSvg; },
+        match: function () { return pieces.list.filter(function (p) { return p.at; }).map(function (p) { return p.el; }); },
+        step: function () {
+          if (full() && Q.isRight(q, pieces.placements())) return null;
+          var n = nextMove(pieces.placements());
+          if (!n) return null;
+          var i = n.p.i;
+          if (n.home) return { el: n.p.el, to: at(slots[i].x, slots[i].y), act: function () { pieces.home(i); }, ms: 700 };
+          if (n.taps) return { el: n.p.el, act: function () { pieces.tap(i); } };
+          return { el: n.p.el, to: at(n.x, n.y), act: function () { pieces.put(i, n.s.turn, n.s.x, n.s.y); H.noise('bob'); }, ms: 900 };
         },
         test: {
           right: function () { dragAll(S.solve(q.outline, q.shapes, q.tray, [], accept)); },
@@ -497,19 +562,11 @@
         var art;
         if (solid) art = P.solid({ kind: q.name, view: q.name === 'sphere' ? 2 : 1, hidden: false });
         else {
-          var best = 0, far = -1;
-          for (var t = 0; t < 180; t += 15) {
-            var near = Math.min.apply(null, q.tray.filter(function (o, i) { return Q.isRight(q, i); }).map(function (o) {
-              var p = { square: 90, rectangle: 180, triangle: 120 }[o.shape] || 180, d = (((t - o.tilt) % p) + p) % p;
-              return Math.min(d, p - d);
-            }));
-            if (near > far) { far = near; best = t; }
-          }
-          art = P.shape({ kind: q.name, turn: best, hole: true });
+          art = P.shape({ kind: q.name, turn: hintTurn(), hole: true });
         }
         say.insertAdjacentHTML('beforeend', '<span class="bb-outline">' + art + '</span>');
       }
-      if (slippedOn === q) hint();
+      if (slippedOn === q || ctx.helping) hint();
       // Sound off and nothing done for eight seconds: the word alone is no help to a child who cannot read it.
       var quietFor;
       function quiet() {
@@ -546,6 +603,51 @@
         });
         H.noise('tick');
       }, 100);
+      // The show's clue with no words: the wanted outline, big, its sides (or a solid's corners) counted;
+      // then the same count on the thing that matches, turned and another size.
+      var clue = null, seen = { clue: 0, thing: 0 }, stage_ = 0;
+      function points(pic, turn, view) { return solid ? solidCorners(q.name, view) : P.shape.corners(q.name, 1, turn); }
+      function countOn(key, pic, pts) {
+        var i = seen[key], a = pts[i], b = solid ? a : pts[(i + 1) % pts.length], xy = onScreen(pic, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+        return { el: at(xy[0], xy[1]), ms: 260, act: function () {
+          seen[key] = i + 1; counted(i + 1);
+          if (solid) lit(pic, number(a[0], a[1], i + 1, 1.7)); else litSide(pic, pts, i, 200);
+        } };
+      }
+      function showClue() {
+        hint();
+        var small = say.querySelector('.bb-outline svg');
+        clue = make('div', 'bb-clue'); root.append(clue);
+        var side = Math.min(innerWidth, innerHeight) * .46, top = say.getBoundingClientRect().bottom + 16;
+        put(clue, (innerWidth - side) / 2, top, side, side);
+        clue.innerHTML = small.outerHTML;
+      }
+      // the turn the little outline was drawn at
+      function hintTurn() {
+        var best = 0, far = -1;
+        for (var t = 0; t < 180; t += 15) {
+          var near = Math.min.apply(null, q.tray.filter(function (o, i) { return Q.isRight(q, i); }).map(function (o) {
+            var p = { square: 90, rectangle: 180, triangle: 120 }[o.shape] || 180, d = (((t - o.tilt) % p) + p) % p;
+            return Math.min(d, p - d);
+          }));
+          if (near > far) { far = near; best = t; }
+        }
+        return best;
+      }
+      function showStep() {
+        var want = Q.answer(q), pts;
+        if (ctx.watching) {
+          if (stage_ === 0) return { el: middle(say), ms: 500, act: function () { stage_ = 1; showClue(); } };
+          if (stage_ === 1) {
+            pts = points(null, solid ? 0 : hintTurn(), 1);
+            if (seen.clue < pts.length) return countOn('clue', clue.firstChild, pts);
+            return { el: middle(clue), ms: 400, act: function () { stage_ = 2; clue.remove(); } };
+          }
+          pts = points(null, q.tray[want].tilt, 0);
+          if (seen.thing < pts.length) return countOn('thing', things[want].querySelector('.bb-obj>svg'), pts);
+        }
+        return things[want];
+      }
       var named = function (i) { var n = note(q.tray[i].shape, 0, 0), r = things[i].getBoundingClientRect(); n.style.left = r.left + r.width / 2 + 'px'; n.style.top = r.bottom - 14 + 'px'; };
       var fetchView = finishView({
         answer: pick.answer,
@@ -555,6 +657,9 @@
         help: hint,
         reveal: function () { clearNotes(); pick.show(Q.answer(q)); named(Q.answer(q)); H.say(q.name); return wait(2200); },
         ghost: function () { var a = pick.answer(); return a != null && Q.isRight(q, a) ? [bell()] : [say]; },
+        goal: function () { return say; },
+        match: function () { var a = pick.answer(); return a == null ? null : things[a]; },
+        step: showStep,
         test: tests(pick)
       });
       var gone = fetchView.destroy;
@@ -568,7 +673,7 @@
       var label = order(svg(44, 44, '<path d="M22,6 L40,38 H4 Z" fill="#fff" ' + LINE(3) + '/><path d="M22,6 L40,38" stroke="#e4572e" stroke-width="7" stroke-linecap="round"/>') + '<span>sides</span>', 'How many sides?');
       var shape = make('div', 'bb-thing'), snail = make('div', 'bb-thing'); root.append(shape, snail); snail.style.display = 'none';
       var tiles = numberTiles([3, 4, 5, 6]), pickS = chooser(tiles, [3, 4, 5, 6], false, function (i) { H.say(H.numberIds(i + 3)); });
-      var box = { x: 0, y: 0, s: 100 };
+      var box = { x: 0, y: 0, s: 100 }, sideAt = 0;
       var pts = function () { return q.points.map(function (p) { return [box.x + p[0] * box.s, box.y + p[1] * box.s]; }); };
       parts.push(function (r) {
         var b = r.board; paintHull(b, true); put(bench, r.tray.x, r.tray.y, r.tray.w, r.tray.h);
@@ -613,6 +718,18 @@
         help: function () { snail.style.display = ''; var p = pts()[0], sn = clamp(box.s * .2, 44, 90); put(snail, p[0] - sn / 2, p[1] - sn * .7, sn, sn * .77); snail.innerHTML = P.snail({ flag: '' }); },
         reveal: function () { return walk().then(function () { pickS.show(q.sides); }); },
         ghost: function () { var a = pickS.answer(); return a === q.sides ? [bell()] : [label]; },
+        goal: function () { return shape; },
+        match: function () { var a = pickS.answer(); return a == null ? null : tiles[a - 3]; },
+        step: function () {
+          var pic = shape.firstChild, own = q.points.map(function (p) { return [p[0] * 100, p[1] * 100]; });
+          var light = function (i) { return function () { sideAt = i + 1; litSide(pic, own, i, 100); counted(i + 1); }; };
+          if (ctx.watching && sideAt < q.sides) {
+            var a = own[sideAt], b = own[(sideAt + 1) % q.sides], xy = onScreen(pic, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+            return { el: at(xy[0], xy[1]), ms: 320, act: light(sideAt) };
+          }
+          if (ctx.helping && !byItself(own.map(function (_, i) { return light(i); }))) return false;
+          return tiles[q.sides - 3];
+        },
         test: tests(pickS)
       });
     }
@@ -623,6 +740,8 @@
       var half = make('div', 'bb-thing'); root.append(half); bench.style.display = 'none';
       var spots = [], on = {}, geoM = { x: 0, y: 0, u: 60 };
       for (var yy = 0; yy < 4; yy++) for (var xx = 3; xx < 6; xx++) spots.push([xx, yy]);
+      var left = make('div', 'bb-thing'); root.append(left);
+      var folded = false;
       var keys = spots.map(function (c) {
         var b = make('button', 'bb-cell'); b.type = 'button'; b.setAttribute('aria-label', 'Square: row ' + (c[1] + 1) + ', ' + (c[0] - 2) + ' from the mirror'); b.setAttribute('aria-pressed', 'false'); root.append(b);
         b.addEventListener('click', function () { if (locked) return; on[c] = !on[c]; b.classList.remove('is-wrong', 'is-miss'); paintCells(); H.noise('bob'); changed(); });
@@ -635,7 +754,7 @@
         var f = r.full; paintHull(f, true);
         var in_ = head(labelM, r, f, 220), u = Math.min((in_.w + 10) / 6, in_.h / 4);
         geoM = { x: in_.x + (in_.w - 6 * u) / 2, y: in_.y + (in_.h - 4 * u) / 2, u: u };
-        put(half, geoM.x, geoM.y, 6 * u, 4 * u);
+        put(half, geoM.x, geoM.y, 6 * u, 4 * u); put(left, geoM.x, geoM.y, 3 * u, 4 * u);
         var lines = '';
         for (var y = 0; y < 4; y++) for (var x = 0; x < 3; x++) {
           var filled = q.cells.some(function (c) { return c[0] === x && c[1] === y; });
@@ -658,7 +777,37 @@
           return wait(2200).then(function () { fx.remove(); });
         });
       };
+      // The show: the painted half lifts, swings over the mirror and leaves its outline there.
+      var flip = function () {
+        var u = geoM.u, fx = make('div', 'bb-thing bb-ghosted'); fx.style.zIndex = 4; root.append(fx);
+        put(fx, geoM.x + 3 * u, geoM.y, 3 * u, 4 * u);
+        fx.innerHTML = svg(300, 400, Q.answer(q).map(function (c) { return '<rect x="' + ((c[0] - 3) * 100 + 8) + '" y="' + (c[1] * 100 + 8) + '" width="84" height="84" rx="12" fill="#ff8a5c" fill-opacity=".85" stroke="' + INK + '" stroke-width="6" stroke-dasharray="16 10"/>'; }).join(''));
+        fx.style.transformOrigin = '0 50%';
+        move(fx, [{ transform: 'scaleX(-1)' }, { transform: 'scaleX(-1)', offset: .15 }, { transform: 'scaleX(1)' }], { duration: 2000, easing: 'ease-in-out' });
+        H.noise('bob');
+        setTimeout(function () { fx.querySelectorAll('rect').forEach(function (r) { r.setAttribute('fill-opacity', 0); }); }, 2100);
+      };
+      // which square to tap next: a wrong one first, then from the mirror outwards
+      var nextCell = function () {
+        var want = {}; Q.answer(q).forEach(function (c) { want[c] = 1; });
+        var wrong = spots.filter(function (c) { return on[c] && !want[c]; })[0];
+        return wrong || Q.answer(q).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).filter(function (c) { return !on[c]; })[0];
+      };
       return finishView({
+        goal: function () { return left; },
+        match: function () { return keys.filter(function (_, i) { return on[spots[i]]; }); },
+        step: function () {
+          if (ctx.watching && !folded) return { el: middle(left), ms: 2500, act: function () { folded = true; flip(); } };
+          if (ctx.helping && !byItself([flip, function () {}, function () {}, function () {}])) return false;
+          var c = nextCell();
+          if (!c) return null;
+          var key = keys[spots.map(String).indexOf(String(c))];
+          return { el: key, ms: 450, act: function () {
+            // its partner, the same way from the mirror, lights as it is tapped
+            if (Q.answer(q).map(String).indexOf(String(c)) >= 0) lit(half.firstChild, '<rect x="' + ((5 - c[0]) * 100 + 4) + '" y="' + (c[1] * 100 + 4) + '" width="92" height="92" rx="12" fill="none" stroke="#fff27a" stroke-width="12"/>');
+            key.click();
+          } };
+        },
         answer: chosen,
         right: function () { H.say('the-same'); move(half, [{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 600, iterations: 2 }); return wait(1600); },
         slip: function () { H.say('make-it-match'); return fold(); },
@@ -701,8 +850,9 @@
         extra.innerHTML = '<div style="display:flex;flex-direction:column;height:100%"><div style="flex:1;min-height:0">' + P.solid({ kind: SOLID[kind], hidden: false }) + '</div><div style="flex:1;min-height:0">' + P.print({ kind: SOLID[kind] }) + '</div></div>';
         extra.querySelectorAll('svg').forEach(function (s) { s.style.cssText = 'width:100%;height:100%'; });
         lay();
-        var top = extra.firstChild.firstChild;
-        move(top, [{ transform: 'translateY(0)' }, { transform: 'translateY(75%)' }, { transform: 'translateY(0)' }], { duration: 1400, delay: 200 });
+        var top = extra.firstChild.firstChild, mark_ = extra.firstChild.lastChild;
+        move(top, [{ transform: 'translateY(0)' }, { transform: 'translateY(85%) scaleY(.92)', offset: .4 }, { transform: 'translateY(85%) scaleY(.92)', offset: .6 }, { transform: 'translateY(0)' }], { duration: 1700, delay: 200 });
+        move(mark_, [{ opacity: 0 }, { opacity: 0, offset: .55 }, { opacity: 1, offset: .65 }, { opacity: 1 }], { duration: 1700, delay: 200, fill: 'backwards' });
         H.noise('bob');
         return marks[kind];
       };
@@ -719,6 +869,13 @@
         help: function () { var t = target.querySelector('svg'); if (t) t.style.filter = 'drop-shadow(0 0 10px #ffc737)'; },
         reveal: function () { pickP.show(Q.answer(q)); press(toPrint ? q.solid : Q.answer(q)); return wait(3000); },
         ghost: function () { var a = pickP.answer(); return a != null && Q.isRight(q, a) ? [bell()] : [labelP]; },
+        goal: function () { return target; },
+        match: function () { var a = pickP.answer(); return a == null ? null : toPrint ? opts[names.indexOf(a)] : extra.firstChild && extra.firstChild.lastChild; },
+        step: function () {
+          var i = names.indexOf(Q.answer(q));
+          if (ctx.watching && !extra.firstChild) return { el: toPrint ? target : opts[i], ms: 2300, act: function () { press(toPrint ? q.solid : names[i]); } };
+          return opts[i];
+        },
         test: tests(pickP)
       });
     }
@@ -736,7 +893,7 @@
       var big = make('div', 'bb-thing'); root.append(big);
       big.innerHTML = P.solid({ kind: SOLID[q.solid] });
       // At the start one face, edge or corner of the big solid shows what is meant, then goes.
-      (function () {
+      if (!ctx.watching && !ctx.helping) (function () {
         var v = corners(), box = q.solid === 'square pyramid';
         var mark = q.of === 'faces' ? '<path d="M' + (box ? FACES.pyramid[2] : FACES.box[0]).map(function (i) { return v[i].join(','); }).join('L') + 'Z" fill="#e4572e" fill-opacity=".75" ' + LINE(5) + '/>' :
           q.of === 'edges' ? (function (a, b) { var d = 'M' + v[a].join(',') + 'L' + v[b].join(','); return '<path d="' + d + '" fill="none" ' + LINE(15) + '/><path d="' + d + '" fill="none" stroke="#ff6a3d" stroke-width="9" stroke-linecap="round"/>'; })(box ? 3 : 6, box ? 2 : 7) :
@@ -744,11 +901,7 @@
         big.firstChild.insertAdjacentHTML('beforeend', '<g class="bb-one"><g class="bb-flash">' + mark + '</g></g>');
         setTimeout(function () { var one = big.querySelector('.bb-one'); if (one) one.remove(); }, 4500);
       })();
-      // where each corner of the solid is drawn, on the picture's 200 by 200
-      function corners() {
-        var hold = make('div', null, P.solid({ kind: SOLID[q.solid], corners: true }));
-        return [].map.call(hold.querySelectorAll('circle'), function (c) { return [+c.getAttribute('cx'), +c.getAttribute('cy')]; });
-      }
+      function corners() { return solidCorners(SOLID[q.solid]); }
       var tilesC = numberTiles([5, 6, 8, 12]), pickC = chooser(tilesC, [5, 6, 8, 12], false, function (i) { H.say(H.numberIds([5, 6, 8, 12][i])); });
       var geoC = { x: 0, y: 0, s: 100 };
       parts.push(function (r) {
@@ -767,25 +920,38 @@
         geoC = { x: in_.x + (in_.w - s) / 2, y: in_.y + (in_.h - s) / 2, s: s };
         put(big, geoC.x, geoC.y, s, s); grid(tilesC, r.tray, 150);
       });
-      // Number every one of them, in turn.
-      var tally = function () {
-        clearNotes();
+      // Every face, edge or corner, and where its number goes.
+      function every() {
         var v = corners();
         var faces = q.solid === 'square pyramid' ? FACES.pyramid : FACES.box, seen = {}, edges = [];
         faces.forEach(function (f) { f.forEach(function (a, i) { var b = f[(i + 1) % f.length], k = Math.min(a, b) + '-' + Math.max(a, b); if (!seen[k]) { seen[k] = 1; edges.push([a, b]); } }); });
         var groups = q.of === 'corners' ? v.map(function (_, i) { return [i]; }) : q.of === 'edges' ? edges : faces;
-        var at = groups.map(function (g) { return [0, 1].map(function (k) { return geoC[k ? 'y' : 'x'] + g.reduce(function (t, i) { return t + v[i][k]; }, 0) / g.length * geoC.s / 200; }); });
+        var spots = groups.map(function (g) { return [0, 1].map(function (k) { return geoC[k ? 'y' : 'x'] + g.reduce(function (t, i) { return t + v[i][k]; }, 0) / g.length * geoC.s / 200; }); });
         // nudge labels apart so each one can be counted
-        for (var n = 0; n < 60; n++) at.forEach(function (a, i) {
-          at.forEach(function (b, j) {
+        for (var n = 0; n < 60; n++) spots.forEach(function (a, i) {
+          spots.forEach(function (b, j) {
             if (i >= j) return;
             var dx = a[0] - b[0] || (i - j) * .5, dy = a[1] - b[1], d = Math.hypot(dx, dy) || 1;
             if (d < 36) { var k = (36 - d) / d / 2; a[0] += dx * k; a[1] += dy * k; b[0] -= dx * k; b[1] -= dy * k; }
           });
         });
-        return at.reduce(function (ch, p, i) { return ch.then(function () { if (!alive()) return; note(String(i + 1), p[0], p[1]); H.noise('tick'); return wait(400); }); }, wait(100))
-          .then(function () { if (alive()) H.say(H.numberIds(groups.length).concat(q.of)); return wait(1800); });
+        return { v: v, groups: groups, at: spots };
+      }
+      var lightOne = function (all, i) {
+        var d = 'M' + all.groups[i].map(function (k) { return all.v[k].join(','); }).join('L');
+        lit(big.firstChild, q.of === 'faces' ? '<path d="' + d + 'Z" fill="#e4572e" fill-opacity=".3" ' + LINE(5) + '/>' :
+          q.of === 'edges' ? '<path d="' + d + '" fill="none" ' + LINE(14) + '/><path d="' + d + '" fill="none" stroke="#ff6a3d" stroke-width="8" stroke-linecap="round"/>' :
+          '<circle cx="' + all.v[i][0] + '" cy="' + all.v[i][1] + '" r="12" fill="#ff6a3d" ' + LINE(4) + '/>');
+        note(String(i + 1), all.at[i][0], all.at[i][1]);
       };
+      // Number every one of them, in turn.
+      var tally = function () {
+        clearNotes();
+        var all = every(), n = all.groups.length;
+        return all.groups.reduce(function (ch, _, i) { return ch.then(function () { if (!alive()) return; lightOne(all, i); H.noise('tick'); return wait(400); }); }, wait(100))
+          .then(function () { if (alive()) H.say(H.numberIds(n).concat(q.of)); return wait(1800); });
+      };
+      var oneAt = 0;
       return finishView({
         answer: pickC.answer,
         right: function () { H.say(H.numberIds(Q.answer(q)).concat(q.of)); move(big, [{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 600, iterations: 2 }); return wait(1800); },
@@ -794,13 +960,26 @@
         help: function () { big.innerHTML = P.solid({ kind: SOLID[q.solid], corners: q.of === 'corners' }); },
         reveal: function () { return tally().then(function () { pickC.show(Q.answer(q)); }); },
         ghost: function () { var a = pickC.answer(); return a === Q.answer(q) ? [bell()] : [labelC]; },
+        goal: function () { return [labelC, big]; },
+        match: function () { var a = pickC.answer(); return a == null ? null : tilesC[[5, 6, 8, 12].indexOf(a)]; },
+        step: function () {
+          var all = every();
+          var light = function (i) { return function () { oneAt = i + 1; lightOne(all, i); counted(i + 1); }; };
+          if (ctx.watching && oneAt < all.groups.length) return { el: at(all.at[oneAt][0], all.at[oneAt][1]), ms: 300, act: light(oneAt) };
+          if (ctx.helping && !byItself(all.groups.map(function (_, i) { return light(i); }))) return false;
+          return tilesC[[5, 6, 8, 12].indexOf(Q.answer(q))];
+        },
         test: tests(pickC)
       });
     }
 
     // ================= sort by one rule =================
     var RULE = { 'three sides': ['3 sides', ['three', 'sides']], 'four sides': ['4 sides', ['four', 'sides']], 'no corners': ['no corners', ['zero', 'corners']], 'more than four sides': ['more than 4 sides', ['greater-than', 'four', 'sides']] };
-    var labelR = order('<span>' + RULE[q.rule][0] + '</span>', 'Choose all with ' + q.rule);
+    // the rule as a picture too: the sides to count, in red
+    var flat = function (d) { return '<path d="' + d + '" fill="#fff" stroke="#e4572e" stroke-width="6" stroke-linejoin="round"/>'; };
+    var rulePic = { 'three sides': flat('M22,6 L40,38 H4 Z'), 'four sides': flat('M7,7 H37 V37 H7 Z'), 'no corners': '<circle cx="22" cy="22" r="17" fill="#fff" stroke="#e4572e" stroke-width="6"/>',
+      'more than four sides': flat('M22,4 L40,17 L33,39 H11 L4,17 Z') + '<path d="M22,16 V32 M14,24 H30" ' + LINE(4) + '/>' }[q.rule];
+    var labelR = order(svg(44, 44, rulePic) + '<span>' + RULE[q.rule][0] + '</span>', 'Choose all with ' + q.rule);
     bench.style.display = 'none';
     var sorts = q.items.map(function (t, i) { return card(itemArt(t.name, TINTS[i]), t.name, function () {}); });
     var pickR = chooser(sorts, q.items.map(function (_, i) { return i; }), true);
@@ -809,7 +988,43 @@
       grid(sorts, head(labelR, r, f, 340), 260);
     });
     function badge(i) { var n = q.items[i].sides; sorts[i].insertAdjacentHTML('beforeend', '<span class="bb-badge">' + n + '</span>'); }
+    // each thing's corners, on its picture's 100 by 100 (the round ones have none)
+    var CORNERS = { sail: [[50, 8], [90, 86], [10, 86]], pennant: [[10, 18], [94, 48], [10, 80]], window: [[16, 16], [84, 16], [84, 84], [16, 84]],
+      door: [[28, 6], [72, 6], [72, 94], [28, 94]], 'crate lid': [[14, 20], [86, 20], [86, 80], [14, 80]], hatch: [[30, 16], [70, 16], [92, 50], [70, 84], [30, 84], [8, 50]],
+      'lamp glass': [[50, 8], [90, 38], [74, 88], [26, 88], [10, 38]] };
+    var checked = {};
+    // Count one thing's sides, one after another, and leave the number on it. A shape by its name uses the kit's corners.
+    function check(i) {
+      var t = q.items[i], pic = sorts[i].querySelector('svg'), pts = CORNERS[t.name], size = 100;
+      if (!pts && t.sides) { pts = P.shape.corners(t.name, 1, 0); size = 200; }
+      if (!t.sides) { pts = []; lit(pic, '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + size * .46 + '" fill="none" stroke="#e8503f" stroke-width="' + size * .04 + '" stroke-dasharray="' + size * .07 + ' ' + size * .05 + '"/>'); }
+      checked[i] = 1;
+      pts.forEach(function (_, k) { setTimeout(function () { if (!alive()) return; litSide(pic, pts, k, size); counted(k + 1); }, k * 320); });
+      setTimeout(function () { if (alive()) { badge(i); if (!pts.length) counted(0); } }, pts.length * 320);
+      return pts.length * 320 + 250;
+    }
     return finishView({
+      goal: function () { return labelR; },
+      match: function () { return sorts.filter(function (c) { return c.classList.contains('is-on'); }); },
+      step: function () {
+        var want = Q.answer(q), on = function (i) { return sorts[i].classList.contains('is-on'); };
+        if (ctx.watching) for (var i = 0; i < q.items.length; i++) {
+          var pass = want.indexOf(i) >= 0;
+          if (!checked[i]) return (function (i) {
+            var ms = Math.max(300, (q.items[i].sides || 1) * 320 + 150);
+            return { el: middle(sorts[i].querySelector('svg')), ms: ms, act: function () { check(i); } };
+          })(i);
+          if (pass && !on(i)) return sorts[i];
+          if (!pass && checked[i] === 1) return (function (i) {
+            return { el: middle(sorts[i]), ms: 500, act: function () {
+              checked[i] = 2; sorts[i].classList.add('is-left'); H.noise('tick');
+              sorts[i].style.opacity = .35;      // not one of them: it fades, no cross
+            } };
+          })(i);
+        }
+        var odd = sorts.map(function (_, i) { return i; }).filter(function (i) { return on(i) !== (want.indexOf(i) >= 0); })[0];
+        return odd === undefined ? null : sorts[odd];
+      },
       answer: pickR.answer,
       right: function () { H.say('yes'); sorts.forEach(function (c, i) { if (!c.classList.contains('is-on')) c.style.opacity = .3; }); return wait(1800); },
       slip: function (a) {
@@ -821,7 +1036,7 @@
         H.say(RULE[q.rule][1]);
         return wait(3200);
       },
-      again: function () { pickR.clear(); clearNotes(); sorts.forEach(function (c) { c.classList.remove('is-wrong', 'is-miss'); }); },
+      again: function () { pickR.clear(); clearNotes(); sorts.forEach(function (c) { c.classList.remove('is-wrong', 'is-miss', 'is-left'); }); },
       help: function () { sorts.forEach(function (_, i) { badge(i); }); },
       reveal: function () { pickR.show(Q.answer(q)); Q.answer(q).forEach(badge); return wait(2600); },
       ghost: function () { var a = pickR.answer(); return a && Q.isRight(q, a) ? [bell()] : [labelR]; },
@@ -854,8 +1069,7 @@
     var t = tale(el), add = function (html) { var d = make('div', null, html); t.append(d); return d; };
     var b = add(boat(opt)), f = add(H.who.fettle({ pose: opt.fettle || 'idle' })), d = opt.dollop ? add(H.who.dollop({ pose: opt.dollop })) : null;
     var s = { t: t, boat: b, fettle: f, dollop: d, add: add, at: {} };
-    var extra = [], covers = [];
-    s.over = function (node) { covers.push(node); arrange(); };
+    var extra = [];
     s.on = function (node, fx, fy, fw) { extra.push([node, fx, fy, fw]); arrange(); };
     function arrange() {
       if (!t.isConnected) return;
@@ -866,43 +1080,13 @@
       var fw = wide ? Math.min(W * .2, Ht * .36) : W * .36;
       put(f, wide ? x - fw * .95 : W * .04, (wide ? foot : Ht * .9) - fw * 1.3, fw, fw * 1.3);
       if (d) { var dw = wide ? Math.min(W * .2, Ht * .38) : W * .34; put(d, wide ? Math.min(W - dw - 4, x + bw * .98) : W - dw - 6, (wide ? foot : Ht * .9) - dw * 1.4, dw, dw * 1.4); }
-      covers.forEach(function (n) { put(n, x, foot - bh, bw, bh); });
       extra.forEach(function (e) { var w = bw * e[3]; put(e[0], x + bw * e[1] - w / 2, foot - bh + bh * e[2] - w / 2, w, w); });
     }
     window.addEventListener('resize', arrange); arrange(); requestAnimationFrame(arrange); setTimeout(arrange, 0);
     return s;
   }
   function piece(name, turn) { var c = S.cells(piecesFor[name], turn || 0), z = S.size(c); return S.art(c, 100 / Math.max(z.w, z.h), COLOUR[name]); }
-  var piecesFor = { square: [[0, 0, 'N'], [0, 0, 'E'], [0, 0, 'S'], [0, 0, 'W']], tri: [[0, 0, 'N'], [0, 0, 'W']] };
-  var PLAN = svg(100, 100, '<rect x="4" y="12" width="92" height="76" rx="6" fill="#cfe6ff" ' + LINE(4) + '/><g transform="rotate(180 50 50)" fill="none" ' + LINE(3) + '><path d="M18,56 H82 L72,74 H30 Z M50,56 V22 L68,46 H50"/></g>');
-
-  var story = [
-    { noise: 'fettle', ms: 4800, draw: function (el) {
-      var s = scene(el, { hole: 'triangle', fettle: 'happy' });
-      var plan = s.add(PLAN); s.on(plan, .12, .42, .24);
-      move(plan, [{ transform: 'rotate(-6deg)' }, { transform: 'rotate(8deg)' }], { duration: 1200, iterations: 4, direction: 'alternate' });
-    } },
-    { noise: 'splash', ms: 4800, draw: function (el) {
-      var s = scene(el, { hole: 'triangle', fettle: 'oops', dollop: 'oops' });
-      var c = P.shape.corners('triangle').map(function (p) { return [190 + (p[0] - 100) * .6, 232 + (p[1] - 110) * .6]; });
-      var water = s.add(svg(420, 310, jet('M' + c.join('L') + 'Z', 190, 232, 70, 1))); s.over(water);
-      water.style.transformOrigin = '45% 75%';
-      move(water, [{ transform: 'scale(.2)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 900 });
-    } },
-    { noise: 'fettle', ms: 5200, draw: function (el) {
-      var s = scene(el, { hole: 'triangle', fettle: 'point', dollop: 'idle' });
-      var round = s.add(svg(100, 100, '<circle cx="50" cy="50" r="40" fill="#ff8fc0" ' + LINE(5) + '/>')); s.on(round, .45, .75, .2);
-      setTimeout(function () { if (!s.t.isConnected) return; H.noise('bob'); move(round, [{ transform: 'none' }, { transform: 'translate(60%,-190%)' }, { transform: 'translate(150%,60%)' }], { duration: 1100, fill: 'forwards' }); }, 1200);
-      setTimeout(function () {
-        if (!s.t.isConnected) return;
-        s.fettle.innerHTML = H.who.fettle({ pose: 'happy' });
-        var box = s.add('<div style="display:flex;flex-wrap:wrap;gap:4%;align-content:center;justify-content:center;height:100%;background:#c98d4e;border:4px solid ' + INK + ';border-radius:18px">' +
-          [piece('tri'), piece('square'), piece('tri', 2)].map(function (a) { return '<div style="width:28%;height:28%">' + a + '</div>'; }).join('') + '</div>');
-        s.on(box, .2, .96, .3);
-        move(box, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 500 });
-      }, 2800);
-    } }
-  ];
+  var piecesFor = { square: [[0, 0, 'N'], [0, 0, 'E'], [0, 0, 'S'], [0, 0, 'W']] };
 
   function prompt(q) {
     switch (q.kind) {
@@ -916,15 +1100,43 @@
       case 'sort': return q.rule === 'no corners' ? ['zero', 'corners'] : q.rule === 'more than four sides' ? ['greater-than', 'four', 'sides'] : [q.rule.split(' ')[0], 'sides'];
     }
   }
-  var tried = '';
+  // A name for each turn that looks or works differently.
+  function task(q) {
+    if (q.kind === 'fetch') return q.tray.some(function (t) { return t.shape === 'sphere'; }) ? 'fetch-solid' : 'fetch';
+    if (q.kind === 'print') return q.solid ? 'print-make' : 'print-find';
+    if (q.kind === 'count') return 'count-' + q.of;
+    if (q.kind === 'sort') return q.rule === 'no corners' ? 'sort-round' : q.rule === 'more than four sides' ? 'sort-more' : 'sort';
+    return q.kind;
+  }
+  // The one question each show does.
+  function sample(q) {
+    var item = function (name, sides) { return { name: name, sides: sides }; }, flat = function (shape, size, tilt) { return { shape: shape, size: size, tilt: tilt }; };
+    switch (task(q)) {
+      case 'fit': return Q.all(2, 1).filter(function (o) { return o.tray.join() === 'square,tri'; })[0];
+      case 'another': return Q.all(2, 5)[0];
+      case 'fetch': return { kind: 'fetch', name: 'triangle', tray: [flat('circle', .8, 0), flat('square', .8, 25), flat('rectangle', 1, 100), flat('triangle', .65, 100)] };
+      case 'fetch-solid': return { kind: 'fetch', name: 'pyramid', tray: [flat('sphere', .8, 0), flat('cube', .8, 0), flat('pyramid', .8, 0), flat('cuboid', .8, 0)] };
+      case 'sides': return { kind: 'sides', sides: 5, tilt: 0, points: [[.5, .04], [.957, .372], [.782, .908], [.218, .908], [.043, .372]] };
+      case 'mirror': return { kind: 'mirror', cells: [[2, 0], [2, 1], [0, 2]] };
+      case 'print-find': return { kind: 'print', print: 'rectangle', choices: ['cube', 'cuboid', 'cylinder', 'square pyramid'] };
+      case 'print-make': return { kind: 'print', solid: 'cube', choices: ['square', 'rectangle', 'triangle', 'circle'] };
+      case 'count-faces': return { kind: 'count', solid: 'cube', of: 'faces' };
+      case 'count-edges': return { kind: 'count', solid: 'square pyramid', of: 'edges' };
+      case 'count-corners': return { kind: 'count', solid: 'square pyramid', of: 'corners' };
+      case 'sort': return { kind: 'sort', rule: 'three sides', items: [item('sail', 3), item('window', 4), item('pennant', 3)] };
+      case 'sort-round': return { kind: 'sort', rule: 'no corners', items: [item('porthole', 0), item('window', 4), item('lifebuoy', 0)] };
+      case 'sort-more': return { kind: 'sort', rule: 'more than four sides', items: [item('hatch', 6), item('window', 4), item('lamp glass', 5)] };
+    }
+  }
 
   H.play({
     mount: document.getElementById('game'),
     questions: Q,
     game: {
       id: 'build-a-boat', title: 'Build a Boat', who: 'fettle', place: 'slipway',
-      story: story,
-      prompt: function (q) { var first = tried !== q.kind; tried = q.kind; return (first ? ['lets-try'] : []).concat(prompt(q)); },
+      task: task,
+      sample: sample,
+      prompt: prompt,
       show: show,
       cover: function (el) {
         var s = scene(el, { hole: 'square', fettle: 'happy', dollop: 'idle', top: .9, foot: .76 });

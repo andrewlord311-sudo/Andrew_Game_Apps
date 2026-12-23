@@ -17,7 +17,7 @@
         return to;
       }
       d = object(d);
-      return { done: stages(d.done), tried: stages(d.tried), seen: object(d.seen), mute: d.mute === true };
+      return { done: stages(d.done), tried: stages(d.tried), seen: object(d.seen), taught: object(d.taught), mute: d.mute === true };
     },
     set: function (change) {
       var d = H.store.get(); change(d); memory = d;

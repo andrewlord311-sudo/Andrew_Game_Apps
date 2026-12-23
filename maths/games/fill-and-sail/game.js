@@ -337,7 +337,7 @@
     }
 
     /* ---- the harbour sign ---- */
-    var panel = make('div', 'fs-wheels'), art = make('div'), turns = [], noHundreds = ctx.stop === 13;   // sums to 20 never need them
+    var panel = make('div', 'fs-wheels'), art = make('div'), turns = [], noHundreds = ctx.stop === 13 || q.kind === 'three';   // these sums never need them
     [0, 1, 2].forEach(function (i) {
       var at = H.props.sign.at(i, [noHundreds ? null : 0, 0, 0]);
       [1, -1].forEach(function (d) {
@@ -628,6 +628,15 @@
       return wait(a ? 3600 : 1800).then(function () { c.remove(); });
     }
 
+    // Everybody on the boats now.
+    function aboard() {
+      var on = [].slice.call(dock.querySelectorAll('.fs-moored')).concat(f.seats.filter(function (b) { return b.querySelector('.hf-bob'); }));
+      return on.length ? on : [water];
+    }
+    // In the show and the first go everyone aboard wears a number, so the last one is how many.
+    var counted = false;
+    if (ctx.watching || ctx.helping) { numbers = true; label(); }
+
     return {
       answer: function () { return !card && phase === 'wheels' && (touched || Q.answer(q) === 0) ? value() : null; },
       right: function () {
@@ -662,6 +671,20 @@
       reveal: function () {
         locked = true; closeCard(); pose('point'); H.say('lets-look');
         return run(.6).then(count).then(function () { handOver(); setNumber(Q.answer(q)); sum.hidden = false; sum.innerHTML = sumHtml(q, Q.answer(q)); size(); return wait(900); });
+      },
+      // First who has to move; at the end, how many are aboard beside what the sign says.
+      goal: function () { return card ? card.firstElementChild || card : phase === 'wheels' ? aboard() : [sum.hidden ? null : sum, slot.querySelector('.fs-crew')]; },
+      match: function () { return phase === 'wheels' ? [panel] : null; },
+      step: function () {
+        if (card) return card.querySelector('.fs-go');
+        if (busy) return false;
+        if (phase === 'move') { var m = nextMove(); return m ? { el: m.el, act: m.act, ms: Math.max(m.ms, 600) } : false; }
+        if (ctx.watching && !counted) {
+          return { el: aboard()[0], ms: Math.min(3600, 500 * root.querySelectorAll('.fs-label').length) + 1200, act: function () { counted = true; count(); } };
+        }
+        var want = Q.answer(q), digits = [want / 100 | 0, (want / 10 | 0) % 10, want % 10];
+        for (var j = 2; j >= 0; j--) if (wheels[j] !== digits[j]) return { el: turns[j * 2 + (wheels[j] > digits[j] ? 1 : 0)], ms: 250 };      // always counting up to it
+        return null;
       },
       ghost: function () {
         var bell = document.querySelector('.hb-bell');
@@ -714,46 +737,27 @@
     return b;
   }
   function jetty(tip) { return make('div', 'fs-jetty', H.props.pontoon({ pads: 9, tip: tip || 0 })); }
-  var story = [
-    // Two crews climb on one tiny pontoon.
-    { noise: 'bob', ms: 4600, draw: function (el) {
-      var t = tale(el), j = jetty(); t.append(j);
-      for (var k = 0; k < 10; k++) {
-        var b = on(j, k, 'up'), left = k % 5 < 3;
-        move(b, [{ transform: 'translate(' + (left ? -700 : 700) + '%, -60%)', opacity: 0 }, { transform: 'translateY(-30%)', opacity: 1, offset: .8 }, { transform: 'none' }], { duration: 900, delay: 300 + k * 230, fill: 'backwards' });
-      }
-    } },
-    // It tips.
-    { noise: 'splash', ms: 4200, draw: function (el) {
-      var t = tale(el), j = jetty(); t.append(j);
-      for (var k = 0; k < 10; k++) on(j, k, 'up');
-      move(j, [{ rotate: '0deg' }, { rotate: '13deg', offset: .35 }, { rotate: '-11deg', offset: .65 }, { rotate: '12deg' }], { duration: 2600, delay: 400, fill: 'both' });
-    } },
-    // Dollop offers his empty seats; the boat fills, honks and goes, leaving him behind.
-    { ms: 6000, draw: function (el) {
-      var t = tale(el), j = jetty(), sh = ship(0), box = sh.firstChild, cap = dollop('point', 'fs-ashore');
-      t.append(sh, j, cap);
-      var art = H.boat({ colour: HULLS[0] });
-      for (var k = 0; k < 10; k++) {
-        var s = art.seat(k), b = make('span', '', H.bob());
-        b.style.cssText = 'left:' + s.x + '%;top:' + s.y + '%;width:' + s.w + '%;height:' + s.h + '%';
-        box.append(b);
-        move(b, [{ transform: 'translateY(420%)', opacity: 0 }, { transform: 'translateY(-30%)', opacity: 1, offset: .7 }, { transform: 'none' }], { duration: 600, delay: 400 + k * 200, fill: 'backwards' });
-      }
-      setTimeout(function () {
-        if (!t.isConnected) return;
-        H.noise('dollop'); cap.innerHTML = H.who.dollop({ pose: 'oops' });
-        move(sh, [{ transform: 'none' }, { transform: 'translateX(130cqw)' }], { duration: 2000, easing: 'ease-in', fill: 'forwards' });
-      }, 3300);
-    } }
-  ];
 
   H.play({
     mount: mount,
     questions: Q,
     game: {
       id: 'fill-and-sail', title: 'Fill and Sail', who: 'dollop', nextUrl: '/maths/harbour/',
-      story: story, place: 'bay',
+      place: 'bay',
+      // Crossing ten, whole boats, money and lengths each ask for something new.
+      task: function (q) {
+        if (q.unit) return q.unit;
+        if (q.kind === 'add') return q.b >= 10 ? 'add-boats' : q.a % 10 + q.b % 10 > 9 ? 'add-full' : 'add';
+        if (q.kind === 'take') return q.b >= 10 ? 'take-boats' : q.a % 10 < q.b % 10 ? 'take-open' : 'take';
+        return q.kind;
+      },
+      sample: function (q, stop) {
+        var small = stop === 13, t = this.task(q), two = { add: [3, 2], 'add-full': [9, 3], 'add-boats': small ? [3, 10] : [11, 12], take: [5, 2], 'take-open': [12, 3], 'take-boats': small ? [12, 10] : [23, 11] }[t];
+        if (two) return { kind: q.kind, a: two[0], b: two[1], story: false, unit: null };
+        if (t === 'three') return { kind: 'three', a: 3, b: 2, c: 1, story: false, unit: null };
+        if (t === 'missing') return { kind: 'missing', result: 3, b: 2, story: false, unit: null };
+        return { kind: 'add', a: 21, b: 10, story: false, unit: q.unit };
+      },
       prompt: function (q) {
         if (q.kind === 'add' || q.kind === 'take') {
           if (q.story) return ['how-many'];

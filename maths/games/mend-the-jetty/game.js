@@ -83,6 +83,29 @@
     return { slots: row.map(function (n) { return n === null ? null : number(n); }), loose: q.planks.map(number) };
   }
 
+  // One name for each kind of turn that looks or works differently.
+  function task(q) {
+    if (q.kind === 'pattern') return q.task === 'copy' || q.task === 'own' ? q.task : 'pattern';
+    if (q.kind === 'gap') return Math.abs(q.step) === 1 ? 'ones' : 'steps';
+    if (q.kind === 'fog' && q.hi !== 20) return q.hi === 100 ? 'fog-tens' : 'fog-on';
+    return q.kind === 'near' ? 'near-' + q.ask : q.kind;
+  }
+  // The small, clear one the character shows.
+  function sample(q) {
+    var t = task(q);
+    if (q.kind === 'pattern') {
+      var a = q.planks[0], b = q.planks[1], o = { kind: 'pattern', task: t === 'pattern' ? 'continue' : t, type: 'AB', planks: q.planks };
+      if (t === 'own') o.length = 4; else o.row = t === 'copy' ? [a, b, a, b] : [a, b, a, b, null];
+      return o;
+    }
+    if (t === 'ones') return { kind: 'gap', row: [1, 2, 3, null, 5], gaps: [3], step: 1, planks: [6, 4, 0, 8, 7] };
+    if (t === 'steps') return { kind: 'gap', row: [2, 4, 6, null, 10], gaps: [3], step: 2, planks: [12, 8, 7, 14, 0] };
+    if (q.kind === 'near') return { kind: 'near', n: 5, ask: q.ask, planks: [3, 6, 9, 4, 7] };
+    // Count in ones from nought, in tens to a hundred, or on from the first post.
+    if (q.kind === 'fog') return t === 'fog-tens' ? { kind: 'fog', lo: 0, hi: 100, n: 30, tol: 5 } : t === 'fog-on' ? { kind: 'fog', lo: 20, hi: 30, n: 24, tol: 1 } : { kind: 'fog', lo: 0, hi: 20, n: 5, tol: 1 };
+    return { kind: 'turn', shape: 'flag', dir: 'cw', row: [0, 90, 180, null, 0], planks: [0, 90, 180, 270, 'flip'] };
+  }
+
   var said = '', turn = 0;
 
   function show(el, q, ctx) {
@@ -94,6 +117,14 @@
       isFog ? [] : o.slots.map(function (s) { return s && s.v; }).concat(answer).filter(function (v) { return v !== null; }).sort(function (a, b) { return a - b; });
     el.append(root);
     if (ctx.scene) ctx.scene.still(true);
+    // WATCH ME and YOUR TURN: the rule is read along before the plank goes in, and the gap shows what it wants.
+    var guided = !!(ctx.watching || ctx.helping), read = 0, pointed = -1, clue = null, marks = null, timers = [];
+    var track = [];
+    if (guided && q.kind === 'near') {
+      for (var t = Math.max(0, q.n - 4); t <= q.n + 1; t++) track.push(t);
+      o.sign = '<div class="mj-track">' + track.map(function (n) { return '<span>' + n + '</span>'; }).join('') + '</div>';
+    }
+    function soon(ms, fn) { timers.push(setTimeout(function () { if (serial === turn) fn(); }, ms)); }
     function sound(spec) {
       if (!spec) return;
       var r = rowValues.indexOf(spec.v);
@@ -108,9 +139,118 @@
         else if (v !== null && Q.isRight(q, v)) return mended();
         else bounce();
       }
+      tidyClue();
       ctx.changed();
     };
     l = H.line(root, o);
+
+    function all(sel) { return [].slice.call(l.el.querySelectorAll(sel)); }
+    function row() { return all('.hl-plank:not(.hl-loose):not(.hl-home)'); }
+    function cells() { return all('.mj-track span'); }
+    function chips() {
+      if (q.kind === 'pattern') return o.slots.map(function (_, i) { return chip(dot(q.type[i % q.type.length])); });
+      if (q.kind === 'turn') return o.slots.map(function (_, i) { return i ? chip(arrow(q.dir === 'cw')) : null; });
+      var by = q.kind === 'near' ? 1 : q.step;
+      return o.slots.map(function (_, i) { return i ? chip((by > 0 ? '+' : '&minus;') + Math.abs(by)) : null; });
+    }
+    // A pale copy of the plank that belongs, standing in the gap.
+    function showClue() {
+      var h = l.holes()[0], v = [].concat(answer)[0];
+      if (clue) clue.remove();
+      clue = make('div', 'mj-clue', q.kind === 'turn' ? '<span style="transform:rotate(' + v + 'deg)">' + ART[q.shape] + '</span>' :
+        q.kind === 'pattern' ? '<span>' + art(v) + '</span>' : '<b>' + v + '</b>');
+      clue.style.cssText = 'left:' + h.offsetLeft + 'px;top:' + h.offsetTop + 'px;width:' + h.offsetWidth + 'px;height:' + h.offsetHeight + 'px';
+      l.el.append(clue);
+    }
+    function tidyClue() { if (clue) clue.hidden = l.values()[0] !== null; }
+    function bob(e) { move(e, [{ translate: '0 0' }, { translate: '0 -18%' }, { translate: '0 0' }], { duration: 420 }); }
+    function spin(e, to) {
+      var by = q.dir === 'cw' ? 90 : -90;
+      move(e, [{ transform: 'rotate(' + (to - by) + 'deg)' }, { transform: 'rotate(' + to + 'deg)' }], { duration: 600, easing: 'ease-in-out' });
+    }
+    // Plank i read: it hops and chimes (a flag turns into it), and its sign appears underneath.
+    function readPlank(i) {
+      var p = row()[i], spec = o.slots[i], gap = !spec;
+      read = i + 1;
+      l.under(chips().slice(0, read));
+      if (gap) showClue();
+      bob(gap ? clue : p);
+      if (q.kind === 'turn') spin((gap ? clue : p).querySelector(gap ? 'span' : '.hl-mark'), gap ? answer[0] : q.row[i]);
+      var v = gap ? [].concat(answer)[0] : spec.v;
+      sound({ v: v });
+      if (q.kind === 'gap') H.sayNumber(v);
+    }
+    function light(i) { var c = cells()[i]; c.classList.add('is-lit'); bob(c); H.sayNumber(track[i]); }
+    // Marks along the water, counting on from the first post.
+    function pips() {
+      var w = l.water, list = [], by = q.hi - q.lo > 20 ? 10 : 1;
+      for (var i = by; i <= q.n - q.lo; i += by) {
+        var d = make('span', 'mj-pip', String(q.lo + i));
+        d.style.left = w.offsetLeft + 12 + i / (q.hi - q.lo) * (w.offsetWidth - 24) + 'px';
+        // Too close together on a phone: every other one steps down.
+        d.style.top = w.offsetTop + w.offsetHeight * .6 + ((w.offsetWidth - 24) / (q.hi - q.lo) * by < 30 && i / by % 2 === 0 ? 28 : 0) + 'px';
+        d.style.visibility = 'hidden'; l.el.append(d); list.push(d);
+      }
+      return list;
+    }
+    // Clues already there for the child's own practice turn.
+    function allClues() {
+      if (isFog) { marks = pips(); marks.forEach(function (d) { d.style.visibility = ''; }); }
+      else if (q.kind === 'near') {
+        cells().forEach(function (c, i) { if (track[i] <= q.n || track[i] === answer) c.classList.add('is-lit'); if (track[i] === answer) c.classList.add('is-it'); });
+        l.under(q.ask === 'before' ? [chips()[1], null] : chips()); showClue();
+      } else if (q.task !== 'copy') {
+        l.under(chips());
+        if (holes.length === 1) showClue();
+      }
+    }
+    if (ctx.helping) soon(60, allClues);
+
+    // What belongs in gap h, given what is already laid (a row of their own may start with any shell).
+    function belongs(h) {
+      if (!own) return [].concat(answer)[h];
+      var v = l.values(), u = q.type.length, letter = q.type[h % u], used = [];
+      for (var i = 0; i < v.length; i++) if (v[i] !== null && i !== h) {
+        if (q.type[i % u] === letter) return v[i];
+        used.push(v[i]);
+      }
+      return q.planks.filter(function (p) { return used.indexOf(p) < 0; })[0];
+    }
+    // What the character looks at before each plank goes in.
+    function lookFirst() {
+      if (isFog) {
+        if (marks) return null;
+        marks = pips();
+        return { el: row()[0], to: marks[marks.length - 1], ms: 600 + marks.length * 420, act: function () {
+          marks.forEach(function (d, i) { soon(200 + i * 420, function () { d.style.visibility = ''; bob(d); H.sayNumber(q.lo + i + 1); }); });
+        } };
+      }
+      if (q.kind === 'near') {
+        var here = track.indexOf(q.n), there = track.indexOf(answer);
+        if (read === 0) return { el: cells()[0], to: cells()[here], ms: 500 + (here + 1) * 420, act: function () {
+          read = 1;
+          for (var i = 0; i <= here; i++) (function (i) { soon(150 + i * 420, function () { light(i); }); })(i);
+        } };
+        if (read === 1) return { el: cells()[here], to: cells()[there], ms: 1100, act: function () {
+          read = 2; light(there); cells()[there].classList.add('is-it');
+          l.under(q.ask === 'before' ? [chips()[1], null] : chips()); showClue();
+        } };
+        return null;
+      }
+      if (q.task === 'copy' || own) {
+        var h = l.values().indexOf(null);
+        if (h < 0 || pointed >= h) return null;
+        var from = own ? all('.mj-recipe svg')[h] : all('.hl-model')[h];
+        if (own && !read) { read = 1; l.under(chips()); }
+        return { el: from, ms: 120, act: function () {
+          pointed = h; bob(from);
+          var want = belongs(h); sound(o.loose.filter(function (s) { return s.v === want; })[0]);
+        } };
+      }
+      if (read >= o.slots.length) return null;
+      var i = read;
+      return { el: row()[i], ms: 250, act: function () { readPlank(i); } };
+    }
 
     function mended() { var done = mending; mending = null; l.lock(); if (done) done(); }
     // The bell while mending a row of their own: right finishes; wrong shows why, and they try again.
@@ -204,6 +344,8 @@
       answer: current,
       right: function () {
         l.lock();
+        if (clue) clue.remove();
+        all('.mj-pip').forEach(function (d) { d.remove(); });
         if (ctx.scene) ctx.scene.still(false);
         if (isFog) {
           return l.lift(q.n, false).then(function () {
@@ -236,6 +378,32 @@
         return new Promise(function (ok) { mending = ok; });
       },
       help: rule,
+      goal: function () {
+        if (isFog) return [l.looseEls()[0].style.visibility === 'hidden' ? row()[2] : l.looseEls()[0]];
+        if (q.task === 'copy') return all('.hl-model');
+        if (own) return all('.mj-recipe');
+        return l.holes();
+      },
+      match: function () { return isFog ? [row()[2]] : row(); },
+      step: function () {
+        if (ctx.watching) { var m = lookFirst(); if (m) return m; }
+        var v = l.values(), h;
+        if (isFog) {
+          if (v[0] !== null) return Q.isRight(q, v[0]) ? null : row()[2];
+          if (!marks) return false;
+          var at = marks[marks.length - 1];
+          return { el: at, act: function () {
+            var r = l.water.getBoundingClientRect(), x = at.getBoundingClientRect();
+            l.water.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: x.left + x.width / 2, clientY: r.top + r.height / 2 }));
+          } };
+        }
+        for (h = 0; h < v.length; h++) if (v[h] !== null && v[h] !== belongs(h)) return l.holes()[h];
+        h = l.holes().findIndex(function (e, i) { return v[i] === null && e.classList.contains('is-aim'); });
+        if (h < 0) h = v.indexOf(null);
+        if (h < 0) return null;
+        var want = belongs(h);
+        return l.looseEls()[o.loose.findIndex(function (s) { return s.v === want; })];
+      },
       // Four slips: the whole answer, one plank at a time, then Twill walks it.
       reveal: function () {
         var chain = wait(600);
@@ -281,7 +449,7 @@
         e.preventDefault();
       },
       destroy: function () {
-        turn++; mending = null; l.destroy();
+        turn++; mending = null; timers.forEach(clearTimeout); l.destroy();
         if (bell) bell.removeEventListener('click', look);
         window.removeEventListener('keydown', ringKey);
       },
@@ -341,33 +509,6 @@
     move(w, Array.from({ length: n + 1 }, function (_, k) { return { transform: 'translate(' + (k - n) * 48 + '%,' + (k % 2 ? -5 : 0) + '%)' }; }), { duration: ms, delay: delay || 0, fill: 'backwards' });
   }
 
-  function story(stop) {
-    return [
-      { ms: 4200, draw: function (el) {
-        var j = jetty(el, stop, [2]), flying = j.loose(j.row[2], 330, 236), other = j.loose(PLAIN[stop][4] === j.row[2] ? j.row[0] : j.row[2], 60, 250);
-        other.remove();
-        j.twill(0, 'idle', 'right');
-        move(flying, [{ transform: 'translate(-168%,-77%)' }, { transform: 'translate(-90%,-190%) rotate(-200deg)', offset: .5 }, { transform: 'none' }], { duration: 1800, delay: 600, fill: 'backwards', easing: 'ease-in-out' });
-        setTimeout(function () { if (el.isConnected) H.splash(); }, 2300);
-      } },
-      { ms: 4200, draw: function (el) {
-        var j = jetty(el, stop, [2]); j.loose(j.row[2], 330, 236);
-        walkAcross(j, j.twill(1, 'idle', 'up'), 3200, 300, 1);
-      }, noise: 'twill' },
-      { ms: 5000, draw: function (el) {
-        var j = jetty(el, stop, [2]); j.loose(j.row[2], 360, 236);
-        var w = j.twill(2, 'oops', 'ahead');
-        w.style.top = '18%'; w.style.clipPath = 'inset(-20% -20% 34% -20%)';
-        var sea = make('div', '', svg('<path d="M2 8 q12 -9 24 0 t24 0 t24 0 t24 0 q-2 10 -48 10 t-48 -10 Z" fill="#bdeaf4" stroke="#2b9fc4" stroke-width="2.5"/>', '0 0 100 20'));
-        sea.style.cssText = 'left:40%;top:' + (18 + 45.1 * .63) + '%;width:20%;height:6%';
-        j.box.append(sea);
-        move(w, [{ transform: 'translate(-70%,-22%)', clipPath: 'inset(-20% -20% -20% -20%)' }, { transform: 'translate(0,-30%)', clipPath: 'inset(-20% -20% -20% -20%)', offset: .7 }, { transform: 'none', clipPath: 'inset(-20% -20% 34% -20%)' }], { duration: 1500, fill: 'backwards' });
-        move(sea, [{ opacity: 0 }, { opacity: 0, offset: .8 }, { opacity: 1 }], { duration: 1600, fill: 'backwards' });
-        setTimeout(function () { if (el.isConnected) { H.splash(); H.noise('twill'); } }, 1400);
-      } }
-    ];
-  }
-
   function prompt(q) {
     var ids = q.kind === 'fog' ? H.numberIds(q.n).concat('where-does-it-go') :
       q.kind === 'near' ? [q.ask].concat(H.numberIds(q.n)) :
@@ -386,7 +527,8 @@
     questions: Q,
     game: {
       id: 'mend-the-jetty', title: 'Mend the Jetty', who: 'twill', nextUrl: '/maths/harbour/',
-      story: story,
+      task: task,
+      sample: sample,
       prompt: prompt,
       show: show,
       cover: function (el) {

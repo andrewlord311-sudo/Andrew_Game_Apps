@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript, no build step. Everything lives under `/maths/`.
 | `sound.js` | `HARBOUR.noise('dollop')`, `.tick()`, `.cheer()`, mute | builder |
 | `voice.js` | `HARBOUR.say('how-many')`, `HARBOUR.sayNumber(47)`; clips in `maths/kit/voice/`; silent if a clip is missing | builder |
 | `stops.js` | The 34 stops as data: number, year, game, title, from, to, IDs, stages | builder |
-| `play.js` | Runs a stop: story, questions, bell, slip, mend, move on, finish, save, ghost hand, keyboard | builder |
+| `play.js` | Runs a stop: Watch me and Your turn (see BUILDING.md), questions, bell, slip, mend, move on, finish, save, ghost hand, keyboard | builder |
 | `frame.js` `line.js` `share.js` `snap.js` | The four engines | builder, one at a time |
 
 ## Each game

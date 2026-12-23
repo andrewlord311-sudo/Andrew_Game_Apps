@@ -97,8 +97,12 @@
   .aa-unroll { --ten: clamp(38px, 6.4vmin, 58px); --one: clamp(20px, 3.6vmin, 32px); transform-origin: top; }
   .aa-sign { flex-direction: column; gap: 4px; }
   .aa-ways { display: flex; gap: 8px; justify-content: center; }
-  .aa-way { --ten: clamp(24px, 4.6vmin, 40px); --one: clamp(14px, 2.6vmin, 22px); width: clamp(128px, 19vmin, 150px); min-height: 72px; margin: 0; color: #2b2250; font: 400 22px "Fredoka One", sans-serif; }
-  .aa-way b { font-weight: 400; }
+  .aa-way { --ten: clamp(24px, 5.6vmin, 46px); --one: clamp(14px, 3vmin, 24px); width: clamp(128px, 19vmin, 150px); min-height: 72px; margin: 0; color: #2b2250; font: 400 22px "Fredoka One", sans-serif; }
+  .aa-way b { font-weight: 400; font-size: 1.5em; }
+  /* The first way is kept: the empty second place asks for the other. */
+  .aa-way.aa-full + .aa-second:not(.aa-full) { background: #ffc02e; border-style: solid; animation: aa-ask .6s ease-in-out infinite alternate; }
+  @keyframes aa-ask { to { transform: scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .aa-way.aa-full + .aa-second { animation: none; } }
   .aa button.aa-keep { cursor: pointer; background: #ffc737; }
   .aa button.aa-full:disabled { background: #fffdf7; color: inherit; opacity: 1; }
   .aa-second { border-style: dashed; }

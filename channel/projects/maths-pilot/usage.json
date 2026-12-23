@@ -627,6 +627,177 @@
    "tokens": 115443,
    "result": "ok",
    "end": "2026-12-23T02:57:21"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Blind clarity check, round 1: A-D",
+   "start": "2026-12-23T07:52:42",
+   "tokens": 78356,
+   "result": "ok",
+   "end": "2026-12-23T07:55:24"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Blind clarity check, round 1: E-H",
+   "start": "2026-12-23T07:52:42",
+   "tokens": 77880,
+   "result": "ok",
+   "end": "2026-12-23T07:55:24"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Blind clarity check, round 1: I-L",
+   "start": "2026-12-23T07:52:42",
+   "tokens": 63212,
+   "result": "ok",
+   "end": "2026-12-23T07:55:24"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Blind clarity check, round 2: the first game with Watch me",
+   "start": "2026-12-23T07:59:17",
+   "tokens": 78600,
+   "result": "ok",
+   "end": "2026-12-23T08:01:33"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Mend the Jetty, Who's Hiding",
+   "start": "2026-12-23T08:01:40",
+   "tokens": 181229,
+   "result": "ok",
+   "end": "2026-12-23T08:14:34"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Shell Shop, Turn and Go",
+   "start": "2026-12-23T08:01:40",
+   "tokens": 155003,
+   "result": "ok",
+   "end": "2026-12-23T08:14:34"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Two Ropes, Catch of the Day",
+   "start": "2026-12-23T08:01:40",
+   "tokens": 176225,
+   "result": "ok",
+   "end": "2026-12-23T08:15:21"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Fair Shares",
+   "start": "2026-12-23T08:14:22",
+   "tokens": 149505,
+   "result": "ok",
+   "end": "2026-12-23T08:28:00"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Lighthouse Clock",
+   "start": "2026-12-23T08:14:34",
+   "tokens": 155758,
+   "result": "ok",
+   "end": "2026-12-23T08:44:05"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Cut the Cake",
+   "start": "2026-12-23T08:15:21",
+   "tokens": 153318,
+   "result": "ok",
+   "end": "2026-12-23T08:31:27"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Build a Boat",
+   "start": "2026-12-23T08:28:00",
+   "tokens": 154944,
+   "result": "ok",
+   "end": "2026-12-23T08:36:38"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 1",
+   "start": "2026-12-23T08:36:56",
+   "tokens": 114546,
+   "result": "ok",
+   "end": "2026-12-23T08:39:23"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 2",
+   "start": "2026-12-23T08:36:56",
+   "tokens": 121119,
+   "result": "ok",
+   "end": "2026-12-23T08:39:37"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 3",
+   "start": "2026-12-23T08:47:08",
+   "tokens": 120345,
+   "result": "ok",
+   "end": "2026-12-23T08:49:24"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 4",
+   "start": "2026-12-23T08:47:08",
+   "tokens": 134821,
+   "result": "ok",
+   "end": "2026-12-23T08:49:38"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 5",
+   "start": "2026-12-23T08:50:30",
+   "tokens": 114069,
+   "result": "ok",
+   "end": "2026-12-23T08:51:47"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 6",
+   "start": "2026-12-23T08:50:30",
+   "tokens": 151537,
+   "result": "ok",
+   "end": "2026-12-23T08:53:10"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check the Watch me round",
+   "start": "2026-12-23T08:50:30",
+   "tokens": 176280,
+   "result": "ok",
+   "end": "2026-12-23T08:56:55"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 7",
+   "start": "2026-12-23T08:56:16",
+   "tokens": 113449,
+   "result": "ok",
+   "end": "2026-12-23T08:58:53"
   }
  ]
 }

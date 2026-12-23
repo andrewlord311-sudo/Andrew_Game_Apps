@@ -4,10 +4,6 @@
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var levels = 0, turn = 0, wrongs = 0, learnt = false, hinted = null;
   var GLYPH = { '<': '<', '=': '=', '>': '>' };
-  function arrow(up) {
-    return '<svg viewBox="0 0 40 44" aria-hidden="true"><path ' + (up ? '' : 'transform="rotate(180 20 22)" ') + 'd="M20 3 L37 22 H27 V41 H13 V22 H3 Z" fill="#ffc737" stroke="#2b2250" stroke-width="3.5" stroke-linejoin="round"/></svg>';
-  }
-
   function make(tag, cls, html) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -91,6 +87,29 @@
       .then(function () { twill.pose('joke', false); move(twill.el.lastChild, [{ transform: 'none' }, { transform: 'translate(-70%,-45%) rotate(-25deg)' }, { transform: 'none' }], { duration: 900 }); return wait(900); });
   }
 
+  // A small picture of what is wanted, for a child who can't read the words: little towers, the wanted one gold.
+  function clue(q) {
+    var kind = q.kind, hs = [2, 4], lit = [], w = 18, gap = 10, s = '', extra = '';
+    if (kind === 'pick') { hs = [4, 2]; lit = [q.ask === 'more' ? 0 : 1]; }
+    else if (kind === 'three') { hs = q.ask === 'most' ? [2, 4, 3] : [3, 1, 4]; lit = [1]; }
+    else if (kind === 'order') hs = [1, 2, 3];
+    else if (kind === 'match' || kind === 'gap') hs = [3, 3];
+    else if (kind === 'one') hs = q.ask === 'more' ? [3, 4] : [3, 2];
+    else { gap = 30; extra = '<text x="33" y="34" font-size="30">?</text>'; }
+    var W = hs.length * w + (hs.length - 1) * gap + 4;
+    hs.forEach(function (h, i) {
+      var x = 2 + i * (w + gap);
+      for (var k = 0; k < h; k++) s += '<rect x="' + x + '" y="' + (42 - k * 10) + '" width="' + w + '" height="10" rx="3" fill="' + (lit.indexOf(i) >= 0 || (kind === 'one' && i === 1 && k === 3) ? '#ffc737' : '#8fd0dd') + '" stroke="#2b2250" stroke-width="2.500"/>';
+    });
+    if (kind === 'match' || kind === 'gap') extra = '<path d="M11,19 H39" stroke="#e4572e" stroke-width="6" stroke-linecap="round"/>';
+    if (kind === 'one') {
+      if (q.ask === 'less') extra = '<rect x="30" y="22" width="18" height="10" rx="3" fill="none" stroke="#e4572e" stroke-width="3" stroke-dasharray="4 3"/>';
+      extra += '<text x="' + (W + 2) + '" y="38" font-size="28">' + (q.ask === 'more' ? '+1' : '\u22121') + '</text>'; W += 36;
+    }
+    if (kind === 'order') hs.forEach(function (h, i) { extra += '<text x="' + (11 + i * (w + gap)) + '" y="' + (38 - h * 10) + '" font-size="15" text-anchor="middle">' + (i + 1) + '</text>'; });
+    return '<svg class="tr-clue" viewBox="0 0 ' + W + ' 54" style="aspect-ratio:' + W + '/54" aria-hidden="true" fill="#2b2250" font-family="Fredoka One,sans-serif">' + s + extra + '</svg>';
+  }
+
   // ---------------------------------------------------------------- one question
   var WORDS = { more: 'Which has more?', fewer: 'Which has fewer?', most: 'Which has most?', least: 'Which has least?' };
   var SIGN_SAY = { '<': 'less-than', '>': 'greater-than', '=': 'equals' };
@@ -129,10 +148,11 @@
   }
 
   function show(el, q, ctx) {
-    var root = make('div', 'tr'), say = q.kind === 'three' ? button('tr-say tr-arrow', WORDS[q.ask], arrow(q.ask === 'most'), function () { H.say(q.ask); }) : make('p', 'tr-say', promptText(q)), stage = make('div', 'tr-stage'), foot = make('div', 'tr-foot');
+    var root = make('div', 'tr'), say = q.kind === 'three' ? button('tr-say tr-arrow', WORDS[q.ask], clue(q), function () { H.say(q.ask); }) : make('p', 'tr-say', clue(q) + '<span>' + promptText(q) + '</span>'), stage = make('div', 'tr-stage'), foot = make('div', 'tr-foot');
     var p = plan(q), n = p.towers.length, building = q.kind === 'match' || q.kind === 'one' || q.kind === 'gap', signs = q.kind === 'compare' || q.kind === 'measure' || q.kind === 'sums';
     var towers = [], labels = [], picks = [], ropes = [], twill = null, dead = false, serial = ++turn;
     var chosen = null, order = [], mine = null, mended = null, busy = false, extra = null, helped = false, done = false;
+    var paired = 0, waved = false, tops = 0, roped = false, signed = false;   // how far WATCH ME has got with its thinking
     var scale, W, Ht, u, mode, unit, tall, colX, host, Tmax, Thost, ceil, wideMax, sky = false;
     root.append(say, stage, foot); el.append(root);
     if (building) mine = q.kind === 'gap' ? 0 : q.kind === 'one' ? q.n : q.have;
@@ -321,20 +341,23 @@
       if (!learnt) return;
       [].forEach.call(foot.querySelectorAll('[data-v]'), function (b) { if (!b.querySelector('b')) b.append(make('b', '', '')), b.lastChild.textContent = GLYPH[b.dataset.v]; });
     }
+    function pairLine(svg, k) {
+      var x = towers[0].bobs[k], y = towers[1].bobs[k], path = document.createElementNS(svg.namespaceURI, 'path');
+      path.setAttribute('d', 'M' + (x.offsetLeft + x.offsetWidth * .9) + ',' + (x.offsetTop + x.offsetHeight * .6) + ' L' + (y.offsetLeft + y.offsetWidth * .1) + ',' + (y.offsetTop + y.offsetHeight * .6));
+      path.setAttribute('stroke', '#a9661a'); path.setAttribute('stroke-width', 6); path.setAttribute('stroke-linecap', 'round'); svg.append(path);
+      H.noise('bob'); H.sayNumber(k + 1);
+    }
+    function pairSvg() {
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'tr-pairs'); svg.setAttribute('width', W); svg.setAttribute('height', Ht);
+      if (extra) extra.remove(); extra = svg; stage.append(svg); return svg;
+    }
     // Hands across the rows, pair by pair; whoever is left over waves.
     function pairUp() {
-      var a = towers[0], b = towers[1], m = Math.min(a.bobs.length, b.bobs.length), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('class', 'tr-pairs'); svg.setAttribute('width', W); svg.setAttribute('height', Ht);
-      if (extra) extra.remove(); extra = svg; stage.append(svg);
+      var a = towers[0], b = towers[1], m = Math.min(a.bobs.length, b.bobs.length), svg = pairSvg();
       var chain = wait(200);
       for (var k = 0; k < m; k++) (function (k) {
-        chain = chain.then(function () {
-          if (dead) return;
-          var x = a.bobs[k], y = b.bobs[k], path = document.createElementNS(svg.namespaceURI, 'path');
-          path.setAttribute('d', 'M' + (x.offsetLeft + x.offsetWidth * .9) + ',' + (x.offsetTop + x.offsetHeight * .6) + ' L' + (y.offsetLeft + y.offsetWidth * .1) + ',' + (y.offsetTop + y.offsetHeight * .6));
-          path.setAttribute('stroke', '#a9661a'); path.setAttribute('stroke-width', 6); path.setAttribute('stroke-linecap', 'round'); svg.append(path);
-          H.noise('bob'); H.sayNumber(k + 1); return wait(550);
-        });
+        chain = chain.then(function () { if (dead) return; pairLine(svg, k); return wait(550); });
       })(k);
       return chain.then(function () { if (dead) return; var left = a.bobs.slice(m).concat(b.bobs.slice(m)); wave(left); return wait(left.length ? 1200 : 300); });
     }
@@ -375,7 +398,7 @@
             t.set([Math.max(0, have - off)]);
             if (off <= have) { labels[s[0]].textContent = p.labels[s[0]] + ' = ' + (have - off); return; }
             // Still more to take, and nobody there: empty places show how many.
-            labels[s[0]].textContent = p.labels[s[0]] + ' \u2717';
+            labels[s[0]].style.opacity = .4;      // it cannot be done: it fades, no cross
             var holes = [];
             for (var k = 0; k < off - have; k++) {
               var g = make('div', 'tr-bob', H.ghostBob());
@@ -522,6 +545,65 @@
       }).then(function () { return wait(900); });
     }
 
+    function topOf(i) { var b = towers[i].bobs; return b[b.length - 1] || labels[i]; }
+    function tapPick(i) { return { el: onTower(i), act: function () { picks[i].click(); } }; }
+    function card(v) { return foot.querySelector('[data-v="' + v + '"]'); }
+    // A line across the sky at a tower's top, so that heights can be compared.
+    function mark(i) {
+      var line = make('div', 'tr-part tr-mark');
+      line.style.cssText = 'left:0;width:' + W + 'px;top:' + (towers[i].top() - 3) + 'px';
+      stage.append(line); H.sayNumber(towers[i].value);
+    }
+    // The next single move. The moves that only point (pairs, tops, ropes) are WATCH ME's thinking aloud.
+    function step() {
+      if (dead || busy) return false;
+      var a = Q.answer(q);
+      if (building) return mine < a ? foot.children[1] : mine > a ? foot.children[0] : null;
+      if (q.kind === 'pick') {
+        if (ctx.watching) {
+          var m = Math.min(q.left, q.right);
+          if (paired < m) return { el: towers[0].bobs[paired], to: towers[1].bobs[paired], ms: 300, act: function () { pairLine(extra || pairSvg(), paired++); } };
+          if (!waved && q.left !== q.right) {
+            var more = towers[q.left > q.right ? 0 : 1], left = more.bobs.slice(m);
+            waved = true; return { el: left[left.length - 1], ms: 900, act: function () { wave(left); } };
+          }
+          if (!waved) { waved = true; return { el: topOf(0), to: topOf(1), ms: 900, act: ropesUp }; }
+        }
+        if (chosen === a) return null;
+        return a === 'same' ? card('same') : tapPick(a === 'left' ? 0 : 1);
+      }
+      if (q.kind === 'three') {
+        if (ctx.watching && tops < n) return { el: topOf(tops), ms: 250, act: function () { mark(tops++); } };
+        return chosen === a ? null : tapPick(a);
+      }
+      if (q.kind === 'order') {
+        var want = a.map(function (v) { return q.numbers.indexOf(v); });
+        if (order.some(function (i, k) { return i !== want[k]; })) return tapPick(order[order.length - 1]);
+        return order.length < n ? tapPick(want[order.length]) : null;
+      }
+      if (ctx.watching) {
+        var big = towers[1].value > towers[0].value ? 1 : 0, take = q.kind === 'sums' && q.op !== '+';
+        // Ropes first, from top to top: then they close up into the sign, open end at the bigger.
+        if (!roped) { roped = true; return { el: topOf(0), to: topOf(1), ms: take ? 5200 : 1400, act: function () { takeAway().then(function () { if (!dead) ropesUp(); }); } }; }
+        if (!signed) { signed = true; return { el: topOf(big), ms: 1700, act: function () { learnt = true; toSign(); } }; }
+      }
+      return chosen === a ? null : card(a);
+    }
+    function goal() {
+      if (q.kind === 'match') return towers[0].bobs;
+      if (q.kind === 'gap') return towers[0].bobs.concat(labels[0]);
+      if (signs) return [topOf(0), topOf(1)];
+      return say;
+    }
+    function match() {
+      if (building) return towers[1].bobs.length ? towers[1].bobs : labels[1];
+      if (q.kind === 'order') return order.length === n ? [].concat.apply([], towers.map(function (t) { return t.bobs; })) : null;
+      if (chosen === null) return null;
+      if (signs) return card(chosen);
+      if (q.kind === 'three') return towers[chosen].bobs;
+      return chosen === 'same' ? card('same') : towers[chosen === 'left' ? 0 : 1].bobs;
+    }
+
     draw();
     var resized = 0;
     function onResize() { clearTimeout(resized); resized = setTimeout(function () { if (!busy && !done) { ropes = []; draw(); } }, 200); }
@@ -529,6 +611,8 @@
 
     return {
       answer: answer,
+      goal: goal, match: match, step: step,
+      tally: function () { return building ? towers[1].value : null; },
       right: function () { busy = true; H.say(turn % 2 ? 'yes' : 'brilliant'); return celebrate(); },
       slip: function (a) {
         busy = true;
@@ -603,7 +687,7 @@
         var bell = document.querySelector('.hb-bell'), a = Q.answer(q), hint = first, hover = false;
         first = false;
         function over(list) { hover = true; return list; }
-        function sweep(list) { return over(list.concat(say)); }
+        function sweep(list) { return over(list); }
         var to = (function () {
           if (building) {
             var key = function () { return foot.children[a > mine ? 1 : 0]; };
@@ -619,7 +703,7 @@
           }
           if (q.kind === 'order') {
             if (order.length === n) return [bell];
-            if (order.length) return over([say]);
+            if (order.length) return sweep(towers.map(function (_, i) { return i; }).filter(function (i) { return order.indexOf(i) < 0; }).map(onTower));
             return hint ? [onTower(q.numbers.indexOf(a[0]))] : sweep(towers.map(function (_, i) { return onTower(i); }));
           }
           if (answer() != null) return [bell];
@@ -664,7 +748,7 @@
     }
   }
 
-  // ---------------------------------------------------------------- pictures: cover, story, between, finish
+  // ---------------------------------------------------------------- pictures: cover, between, finish
   function tableau(el, left, right, opt) {
     opt = opt || {};
     var t = make('div', 'tr-tale'), stage = make('div', 'tr-stage'); t.append(stage); el.append(t);
@@ -679,39 +763,34 @@
     twill.place(at.x, at.y);
     return { stage: stage, twill: twill, rope: rope, seg: seg, T: T, W: W, base: base, mid: (seg.x0 + seg.x1) / 2 };
   }
-  function story(stop) {
-    var beats = [
-      { ms: 4200, noise: 'twill', draw: function (el) {
-        var s = tableau(el, 4, 4, { t: .12 }), to = ropeAt(s.seg, .45);
-        setTimeout(function () { s.twill.go([to], 2600, 'linear'); }, 600);
-      } },
-      { ms: 4200, draw: function (el) {
-        var s = tableau(el, 5, 2, { t: .25 }), was = { x0: s.seg.x0, x1: s.seg.x1, y0: s.seg.y0, y1: s.seg.y0, f0: s.seg.f0, f1: s.seg.f1 };
-        s.rope.set(was);
-        var a = ropeAt(was, .25); s.twill.place(a.x, a.y);
-        setTimeout(function () { s.rope.to(s.seg, 900); var to = ropeAt(s.seg, .8); s.twill.pose('idle', true); s.twill.go([{ x: to.x, y: to.y, r: 8 }], 1800, 'ease-in'); }, 900);
-      } },
-      { ms: 4600, draw: function (el) {
-        var s = tableau(el, 5, 2);
-        s.twill.place(s.mid, s.base); s.twill.pose('joke', true);
-        splash(s.stage, s.mid, s.base - 6);
-        setTimeout(function () { s.twill.pose('joke'); move(s.twill.el.lastChild, [{ transform: 'none' }, { transform: 'translate(-70%,-45%) rotate(-25deg)' }, { transform: 'none' }], { duration: 1200 }); }, 1800);
-      } }
-    ];
-    // Where signs begin, the last scene shows the ropes turning into them.
-    if (stop === 24) beats[2] = { ms: 6500, draw: function (el) {
-      var s = tableau(el, 2, 5), cy = s.base - (s.base - s.seg.y1) * .5, size = Math.min((s.seg.x1 - s.seg.x0) * .8, 220);
-      s.twill.el.style.display = 'none';
-      setTimeout(function () { if (s.stage.isConnected) { s.rope.to(signShape('<', s.mid, cy, size), 2000); H.say('less-than'); } }, 1200);
-    } };
-    return beats;
-  }
-
   H.play({
     mount: document.getElementById('game'),
     questions: Q,
     game: {
-      id: 'two-ropes', title: 'Two Ropes', who: 'twill', place: 'deck', story: story,
+      id: 'two-ropes', title: 'Two Ropes', who: 'twill', place: 'deck',
+      // One show for each kind of turn that looks or works differently.
+      task: function (q) {
+        if (q.kind === 'pick') return q.left === q.right ? 'same' : q.ask;
+        if (q.kind === 'match') return 'level';
+        if (q.kind === 'one') return 'one-' + q.ask;
+        if (q.kind === 'three') return q.ask;
+        if (q.kind === 'sums') return q.op === '+' ? 'sums-add' : 'sums-take';
+        return q.kind;
+      },
+      sample: function (q) {
+        if (q.kind === 'pick') {
+          var level = q.left === q.right;
+          return { kind: 'pick', left: level ? 3 : q.ask === 'more' ? 4 : 5, right: level ? 3 : 2, ask: q.ask, spread: null };
+        }
+        if (q.kind === 'match') return { kind: 'match', have: 2, target: 5 };
+        if (q.kind === 'one') return { kind: 'one', n: q.ask === 'more' ? 4 : 5, ask: q.ask };
+        if (q.kind === 'gap') return { kind: 'gap', a: 3, b: 2, c: 2 };
+        if (q.kind === 'three') return { kind: 'three', towers: q.ask === 'most' ? [3, 7, 5] : [6, 2, 4], ask: q.ask };
+        if (q.kind === 'order') return { kind: 'order', numbers: [7, 2, 5] };
+        if (q.kind === 'compare') return { kind: 'compare', a: 3, b: 8 };
+        if (q.kind === 'measure') return { kind: 'measure', what: q.what, unit: q.unit, a: 8, b: 5 };
+        return { kind: 'sums', op: q.op, a: q.op === '+' ? 3 : 5, b: q.op === '+' ? 2 : 3 };
+      },
       prompt: function (q) {
         if (q.kind === 'pick') return q.ask === 'more' ? 'which-has-more' : 'fewer';
         if (q.kind === 'three') return q.ask;

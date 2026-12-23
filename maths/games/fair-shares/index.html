@@ -123,7 +123,16 @@
     .fs-head { flex-direction: row; }
   }
 
-  /* Pictures: cover, story, between stages, finish. All on the cloth. */
+  /* Watch me and your turn: a number under each plate, both ringed when the same; a tray that is tapped to count it. */
+  .fs-count { position: absolute; z-index: 2; transform: translate(-50%, -50%); min-width: 1.5em; box-sizing: border-box; padding: 0 .25em; text-align: center; border: 3px solid #2b2250; border-radius: 999px; background: #fffdf7; color: #2b2250; font: 400 1.6rem/1.4 "Fredoka One", sans-serif; pointer-events: none; }
+  .fs-count.is-level { background: #ffc02e; }
+  .fs-equal { font-size: 2rem; }
+  .sh-place.is-level .sh-plate { filter: drop-shadow(0 0 3px #ffc02e) drop-shadow(0 0 7px #ffc02e) drop-shadow(0 0 2px #2b2250); }
+  .fs .fs-countable { pointer-events: auto; cursor: pointer; }
+  .fs-n.is-met { background: #fff27a; border-radius: 12px; }
+  .fs-crowd > span.is-waiting { outline: 3px dashed #2b2250; border-radius: 50%; }
+
+  /* Pictures: cover, between stages, finish. All on the cloth. */
   .fs-tale { position: absolute; inset: 0; }
   .fs-host, .fs-guest, .fs-dish, .fs-bit { position: absolute; }
   .fs-dish > svg, .fs-bit > svg, .fs-host > svg, .fs-guest > svg { width: 100%; height: 100%; overflow: visible; }

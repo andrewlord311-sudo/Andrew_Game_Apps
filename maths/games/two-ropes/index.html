@@ -12,14 +12,17 @@
   .hb-area > .tr { position: fixed; inset: 0; pointer-events: none; }
   .tr button { pointer-events: auto; }
   .tr-say { position: absolute; left: 50%; top: var(--say); transform: translateX(-50%); white-space: nowrap; margin: 0; padding: 4px 18px; border: 4px solid var(--ink); border-radius: 999px; background: var(--paper); font: 400 clamp(1.1rem, 3.4vmin, 2rem)/1.3 var(--head); }
+  .tr-say .tr-clue { height: 1.9em; vertical-align: middle; margin-right: 10px; }
+  .tr.is-low .tr-say .tr-clue { display: block; margin: 0 auto 4px; }
   .tr-stage { position: absolute; }
   .tr-rope, .tr-pairs { position: absolute; left: 0; top: 0; pointer-events: none; }
   .tr-rope { z-index: 1; } .tr-rope svg { display: block; overflow: visible; }
   .tr-pairs { z-index: 2; overflow: visible; }
   .tr-bob, .tr-hull { position: absolute; z-index: 3; pointer-events: none; }
-  .tr-arrow { width: 72px; height: 72px; padding: 10px; border-radius: 24px; cursor: pointer; }
+  .tr-arrow { width: 84px; height: 76px; padding: 8px; border-radius: 24px; cursor: pointer; }
   .tr-arrow svg { width: 100%; height: 100%; display: block; }
   .tr-part { position: absolute; z-index: 2; border-radius: 14px; border: 3px solid var(--ink); box-sizing: border-box; }
+  .tr-mark { height: 7px; border: 0; background: #ffe25a; }
   .tr-label { position: absolute; z-index: 4; top: calc(100% + 4px); transform: translateX(-50%); white-space: nowrap; padding: 0 10px; border: 3px solid var(--ink); border-radius: 14px; background: var(--paper); font: 400 clamp(1.1rem, 3.6vmin, 2.2rem)/1.35 var(--head); }
   .tr-label:empty { display: none; }
   .tr-pick { position: absolute; z-index: 2; top: 0; bottom: -40px; margin: 0; padding: 0; border: 4px solid transparent; border-radius: 24px; background: none; cursor: pointer; }

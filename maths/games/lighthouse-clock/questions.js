@@ -12,7 +12,8 @@
   var SCENES = ['wake', 'breakfast', 'school', 'lunch', 'tea', 'bath', 'bed'];
   var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   var FACTS = { 'half-turn': [30, 'minutes'], turn: [60, 'minutes'], 'one-trip': [12, 'hours'], 'two-trips': [24, 'hours'] };
-  var OFF = [-120, -90, -60, -30, 30, 60, 90, 120];
+  // Never a whole number of hours, or the long hand would stand right before anything is done.
+  var OFF = [-90, -30, 30, 90], FIVES = [-95, -70, -50, -25, 25, 50, 70, 95];
   function order(n) {
     return function () {
       var l = [];
@@ -27,14 +28,14 @@
       return l;
     };
   }
-  function time(h, m) {
-    var at = ((h % 12) * 60 + m + OFF[(h * 3 + m / 5) % 8] + 720) % 720;
+  function time(h, m, fives) {
+    var off = fives ? FIVES : OFF, at = ((h % 12) * 60 + m + off[(h * 3 + m / 5) % off.length] + 720) % 720;
     return { kind: 'time', h: h, m: m, start: { h: Math.floor(at / 60) || 12, m: at % 60 } };
   }
-  function times(ms) {
+  function times(ms, fives) {
     return function () {
       var l = [];
-      ms.forEach(function (m) { range(1, 12).forEach(function (h) { l.push(time(h, m)); }); });
+      ms.forEach(function (m) { range(1, 12).forEach(function (h) { l.push(time(h, m, fives)); }); });
       return l;
     };
   }
@@ -51,9 +52,9 @@
            [0, 30].forEach(function (m) { range(1, 12).forEach(function (h) { l.push({ kind: 'hands', h: h, m: m }); }); });
            return l;
          }],
-    31: [times(range(0, 55, 5)), times([15, 45]),
+    31: [times(range(0, 55, 5), true), times([15, 45], true),
          function () {
-           return times([35, 40, 50, 55])().map(function (q) { q.to = 60 - q.m; q.toHour = q.h % 12 + 1; return q; });
+           return times([35, 40, 50, 55], true)().map(function (q) { q.to = 60 - q.m; q.toHour = q.h % 12 + 1; return q; });
          },
          function () {
            var two = [], three = [], m = range(5, 60, 5);

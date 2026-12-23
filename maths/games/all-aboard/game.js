@@ -62,53 +62,6 @@
   function flag(inner, cls) { return make('div', 'aa-flag ' + (cls || ''), '<i></i><div class="aa-cloth">' + inner + '</div>'); }
   function tableau(el) { var t = make('div', 'aa-tale'); el.append(t); return t; }
 
-  // Where something on the quay is, as a shift from where it ends up.
-  function fromQuay(el, t, x) {
-    var r = el.getBoundingClientRect(), box = t.getBoundingClientRect();
-    return { x: box.left + box.width * x - r.left - r.width / 2, y: box.bottom - box.height * .06 - r.bottom, up: box.height * .2 };
-  }
-  function jump(el, t, x, opt) {
-    var d = fromQuay(el, t, x);
-    move(el, [{ transform: 'translate(' + d.x + 'px,' + d.y + 'px)' }, { transform: 'translate(' + d.x / 2 + 'px,' + (d.y / 2 - d.up) + 'px)' }, { transform: 'none' }], opt);
-  }
-
-  // Wordless beats. The page as drawn is how each beat ends, so it still reads with motion off.
-  var story = [
-    { noise: 'dollop', ms: 4000, draw: function (el) {
-      var t = tableau(el), ship = make('div', 'aa-ship');
-      ship.append(picture(9), who('happy', 'aa-captain'));
-      t.append(ship);
-      move(ship, [{ transform: 'none' }, { transform: 'translateX(-3%)', offset: .15 }, { transform: 'translateX(0)', offset: .45 }, { transform: 'translateX(130%)' }],
-        { duration: 4000, fill: 'forwards', easing: 'ease-in' });
-    } },
-    { noise: 'bob', ms: 4000, draw: function (el) {
-      var t = tableau(el), far = make('div', 'aa-ship aa-far'), left = make('div', 'aa-left', H.bob({ look: 'worried', suitcase: true }));
-      far.append(picture(9, [9]));
-      t.append(far, left);
-      move(far, [{ transform: 'translateX(-12%) scale(.92)' }, { transform: 'none' }], { duration: 2500, easing: 'ease-out' });
-      move(left, [{ transform: 'translateY(0)' }, { transform: 'translateY(-18%)' }, { transform: 'translateY(0)' }], { duration: 600, delay: 1200, iterations: 3 });
-    } },
-    { ms: 4200, draw: function (el) {
-      var t = tableau(el), ship = make('div', 'aa-ship'), boat = picture(10), captain = who('happy', 'aa-captain');
-      ship.append(boat, captain); t.append(ship);
-      move(ship, [{ transform: 'translateX(130%)' }, { transform: 'none' }], { duration: 1300, easing: 'ease-out', fill: 'backwards' });
-      // The last Bob hops into the empty seat; then Dollop hops into the empty space by the funnel.
-      jump(boat.querySelectorAll('.aa-sit')[9], t, .2, { duration: 800, delay: 1400, fill: 'backwards' });
-      jump(captain, t, .82, { duration: 900, delay: 2400, fill: 'backwards' });
-      setTimeout(function () { if (t.isConnected) H.noise('dollop'); }, 3200);
-    } },
-    { ms: 5500, draw: function (el) {
-      var t = tableau(el), ship = make('div', 'aa-ship'), boat = picture(5);
-      var up = flag(dots(5, 'dice'), 'aa-rise');
-      ship.append(boat); t.append(ship, up, who('point', 'aa-ashore'));
-      move(up, [{ transform: 'translateY(70%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, fill: 'backwards' });
-      [].slice.call(boat.querySelectorAll('.aa-sit'), 0, 5).forEach(function (seat, i) {
-        jump(seat, t, .14 + i * .09, { duration: 500, delay: 600 + i * 550, fill: 'backwards' });
-        setTimeout(function () { if (t.isConnected) { H.noise('bob'); H.sayNumber(i + 1); } }, 1100 + i * 550);
-      });
-    } }
-  ];
-
   var saidTry = '', turn = 0;
 
   // A dinghy with its one Bob, and the flag unrolled: so many full boats, so many dinghies.
@@ -132,7 +85,7 @@
   function show(el, q, ctx) {
     var root = make('div', 'aa'), sign = make('div', 'aa-sign'), sea = make('div', 'aa-sea'), quay = make('div', 'aa-load');
     var captain = who('idle', 'aa-dollop'), card, shutting, nudge, mended = null, serial = ++turn;
-    var keepOpen = false;
+    var keepOpen = false, looked = false, pointed = false;
     if (ctx.scene) ctx.scene.still(true);
     var pieces = inPieces(q), two = q.kind === 'twoways', kept = null, sameWay = false, demo = false;
     var colour = HULLS[(ctx.stage - 1) % HULLS.length];
@@ -143,14 +96,15 @@
     if (q.kind === 'porthole') {
       card = make('button', 'aa-port', '<span class="aa-glass">' + bobsAt(q.n, q.layout) + '</span><span class="aa-lid"><b></b><span class="aa-tap">' + HAND + '</span></span>');
       card.type = 'button'; card.setAttribute('aria-label', 'Porthole: look again');
-      card.addEventListener('click', function () { H.tick(); look(1800); ctx.changed(); });
+      card.addEventListener('click', function () { looked = true; H.tick(); look(1800); ctx.changed(); });
       // Shut, a hand taps it: "your turn to look".
-      move(card.querySelector('.aa-tap'), [{ transform: 'translate(18%,22%)' }, { transform: 'none', offset: .35 }, { transform: 'scale(.82)', offset: .45 }, { transform: 'none', offset: .55 }, { transform: 'translate(18%,22%)' }], { duration: 2000, iterations: Infinity });
+      if (ctx.watching) card.querySelector('.aa-tap').remove();   // the big hand is enough
+      else move(card.querySelector('.aa-tap'), [{ transform: 'translate(18%,22%)' }, { transform: 'none', offset: .35 }, { transform: 'scale(.82)', offset: .45 }, { transform: 'none', offset: .55 }, { transform: 'translate(18%,22%)' }], { duration: 2000, iterations: Infinity });
     } else if (q.kind === 'honks') {
       card = horn = make('button', 'aa-horn', HORN + '<span class="aa-puffs"></span>');
       card.type = 'button'; card.setAttribute('aria-label', 'Foghorn: hear the honks again');
       puffs = card.querySelector('.aa-puffs');
-      card.addEventListener('click', function () { honk(false); ctx.changed(); });
+      card.addEventListener('click', function () { looked = true; honk(!!(ctx.watching || ctx.helping)); ctx.changed(); });
       if (ctx.scene && ctx.scene.set) ctx.scene.set({ weather: 'fog' });
     } else {
       card = make('button', 'aa-flagbtn');
@@ -165,8 +119,8 @@
       for (var i = 0; i < q.n; i++) (function (i) {
         later(250 + i * 900, function () {
           H.noise('dollop');
-          if (numbered) { H.sayNumber(i + 1); puffs.append(make('span', 'aa-puff', String(i + 1))); }
-          else { puffs.innerHTML = ''; puffs.append(make('span', 'aa-puff aa-going', '')); }
+          if (numbered) { if (!ctx.watching) H.sayNumber(i + 1); puffs.append(make('span', 'aa-puff', String(i + 1))); }
+          else { if (!H.muted()) puffs.innerHTML = ''; puffs.append(make('span', 'aa-puff' + (H.muted() ? '' : ' aa-going'), '')); }
           card.classList.remove('is-honking'); void card.offsetWidth; card.classList.add('is-honking');
         });
       })(i);
@@ -181,10 +135,10 @@
     if (two) {
       // Two empty places: it wants loading two ways. The first is filled by tapping it.
       var ways = make('div', 'aa-ways');
-      slot = make('button', 'aa-way aa-keep', '<b>Keep it</b>');
+      slot = make('button', 'aa-way aa-keep', '<b>1</b>');
       slot.type = 'button'; slot.setAttribute('aria-label', 'Keep this way of loading');
       slot.addEventListener('click', keep);
-      second = make('span', 'aa-way aa-second', '<b>?</b>');
+      second = make('span', 'aa-way aa-second', '<b>2</b>');
       ways.append(slot, second);
       sign.append(ways);
     }
@@ -205,7 +159,7 @@
       if (q.kind === 'dots' && ctx.stage === 1 && n && !mended) nudge = setTimeout(function () { if (serial === turn && window.HARBOUR_TEST.ready()) H.say('ring-the-bell'); }, 4500);
     } });
     if (q.kind === 'porthole') look(2200);
-    if (q.kind === 'honks') later(900, function () { honk(false); });
+    if (q.kind === 'honks') later(900, function () { if (!ctx.watching && !ctx.helping) honk(false); });
     if (pieces) {
       // Moored tens wear the small bold boat, so ten of them still read as boats of ten.
       var dress = function () {
@@ -286,7 +240,7 @@
             }
             if (pieces && !sameWay) flagOut();
             return f.why(q.n, H.sayNumber).then(function () {
-              if (sameWay) { second.className = 'aa-way aa-second'; second.innerHTML = '<b>?</b>'; }
+              if (sameWay) { second.className = 'aa-way aa-second'; second.innerHTML = '<b>2</b>'; }
             });
           });
         });
@@ -325,6 +279,25 @@
             return wait(2900).then(function () { showWay(second, load2()); return wait(900); });
           });
         });
+      },
+      goal: function () { return two ? [card, slot, second] : [card]; },
+      match: function () { return pieces ? f.pieces() : f.seats.filter(function (b) { return b.querySelector('.hf-bob'); }); },
+      tally: function () { return f.count(); },
+      tallyAt: pieces ? function () { return card; } : null,
+      // The next single move: look or listen, load up, and for two ways keep the first.
+      step: function () {
+        if (!looked && (q.kind === 'porthole' || horn)) return { el: card, ms: horn ? 250 + q.n * 900 : 1500, act: function () { keepOpen = true; card.click(); } };
+        var now = pieces ? load2() : null;
+        if (!pieces) return f.count() > q.n ? f.hint() : f.count() < q.n ? f.queue : null;
+        var ways = two ? MORE.answer(q) : null, want = !two ? { tens: Math.floor(q.n / 10), ones: q.n % 10 } : !kept ? ways[0] : ways[kept.tens === ways[1].tens ? 0 : 1];
+        // Two ways, once the first is kept: the second place is empty, so a boat of ten goes and ten dinghies come.
+        if (ctx.watching && kept && !pointed) return { el: second, ms: 900, act: function () { pointed = true; H.say('another-way'); } };
+        if (ctx.watching && kept && now.tens === want.tens && now.ones < want.ones) return { el: f.sources[1], ms: 2700, act: function () { for (var i = now.ones; i < want.ones; i++) later((i - now.ones) * 230, function () { f.sources[1].click(); }); } };
+        if (now.tens < want.tens) return f.sources[10];
+        if (now.tens > want.tens) return f.pieces()[0];
+        if (now.ones < want.ones) return f.sources[1];
+        if (now.ones > want.ones) return f.pieces().pop();
+        return two && !kept ? slot : null;
       },
       ghost: function () {
         var bell = document.querySelector('.hb-bell');
@@ -384,7 +357,14 @@
     questions: Q,
     game: {
       id: 'all-aboard', title: 'All Aboard', who: 'dollop', nextUrl: '/maths/harbour/',
-      story: story,
+      // One small, clear load for each kind of flag.
+      sample: function (q, stop) {
+        if (q.kind === 'dots' || q.kind === 'porthole') return { kind: q.kind, n: 3, layout: 'dice' };
+        if (q.kind === 'numeral') return q.boats === 2 ? { kind: 'numeral', n: 12, boats: 2 } : { kind: 'numeral', n: 4, boats: q.boats || 1 };
+        if (q.kind === 'honks') return { kind: 'honks', n: 3 };
+        return null;
+      },
+      task: function (q) { return q.kind + (q.boats === 2 ? '2' : ''); },
       place: function (stop, stage) { return stop === 22 || (stop === 11 && stage > 1) ? 'bay' : null; },
       prompt: function (q) {
         var first = saidTry !== q.kind; saidTry = q.kind;

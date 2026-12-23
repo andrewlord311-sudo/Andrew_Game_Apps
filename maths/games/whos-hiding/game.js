@@ -76,9 +76,9 @@
   // The sum on the sign, exactly as the picture: yellow is in sight, pink is under the blanket.
   function sum(q, shown) {
     function n(v, cls) { return '<span class="' + (cls || '') + '">' + v + '</span>'; }
-    var hid = n(shown == null ? '?' : shown, 'wh-hid'), seen = n(q.seen, 'wh-seen');
+    var hid = n(shown == null ? '?' : shown, 'wh-hid'), a = n(q.a, 'wh-a'), seen = n(q.seen, 'wh-seen');
     function line(parts) { return '<span class="wh-line">' + parts.join(' ') + '</span>'; }
-    if (q.kind === 'turn') return line((q.swap ? [n(q.b, 'wh-seen'), n('+'), n(q.a)] : [n(q.a), n('+'), n(q.b, 'wh-seen')]).concat([n('='), n(q.whole)])) + line([n(q.whole), n('&minus;'), n(q.b, 'wh-seen'), n('='), hid]);
+    if (q.kind === 'turn') return line((q.swap ? [n(q.b, 'wh-seen'), n('+'), a] : [a, n('+'), n(q.b, 'wh-seen')]).concat([n('='), n(q.whole)])) + line([n(q.whole), n('&minus;'), n(q.b, 'wh-seen'), n('='), hid]);
     if (q.form === 'take') return line([n(q.whole), n('&minus;'), seen, n('='), hid]);
     if (q.kind === 'boats' || q.kind === 'nextten') return line([seen, n('+'), hid, n('='), n(q.whole)]);
     return line([n(q.whole), n('='), seen, n('+'), hid]);
@@ -104,6 +104,74 @@
     var total = tens ? 10 : s.boats * 10;
     if (ctx.scene) ctx.scene.still(true);
 
+    // WATCH ME and YOUR TURN: count who is in sight, then on as each ghost goes on, to the number on the sign.
+    var guided = !!(ctx.watching || ctx.helping), turning = q.kind === 'turn';
+    var counted = 0, fulls = false, thought = false, lit = 0;
+    function value(n) { return (fulls ? s.full * 10 : 0) + n * s.unit; }
+    function pipRow() {
+      if (!guided || turning || q.kind === 'hide') return;
+      var n = tens ? q.whole / 10 : s.whole, html = '';
+      for (var i = 0; i < n; i++) html += '<i></i>';
+      sign.insertAdjacentHTML('beforeend', '<span class="wh-dots wh-pips" style="--c:' + Math.min(10, n) + '">' + html + '</span>');
+    }
+    function pips() {
+      if (!guided) return;
+      [].forEach.call(sign.querySelectorAll('.wh-dots i'), function (d, i) {
+        d.className = i < counted ? 'is-seen' : i < counted + ghosts.length && thought ? 'is-ghost' : '';
+      });
+    }
+    function countGhosts() {
+      if (!guided || lifted) return;
+      root.querySelectorAll('.wh-gn').forEach(function (n) { n.remove(); });
+      ghosts.forEach(function (g, i) {
+        var p = from + i;
+        if (p < (tens ? 11 : total)) number(p, turning ? i + 1 : value(p + 1), 'wh-gn');
+      });
+      pips();
+    }
+    function countSeen(p) {
+      counted = p + 1;
+      if (picture) number(p, value(p + 1));
+      pips();
+    }
+    // Turned round: the yellow number is in both sums, so the other one up there is who is hiding.
+    function light(sel) { [].forEach.call(sign.querySelectorAll(sel), function (e) { e.classList.add('wh-lit'); }); }
+    function thinkNow() {
+      if (thought || gone) return;
+      thought = true;
+      if (turning) return light('.wh-seen,.wh-a');
+      if (s.full) { fulls = true; [].forEach.call(sea.querySelectorAll('.wh-strip > span'), numberBoat); }
+      for (var p = 0; p < s.seen; p++) countSeen(p);
+      countGhosts();
+    }
+    function numberBoat(box, k) {
+      var n = make('span', 'wh-num', String((k + 1) * 10));
+      n.style.left = '50%'; n.style.top = '45%'; box.style.position = 'relative'; box.append(n);
+    }
+    // The counting the character does before the first ghost, as moves of the hand.
+    function think() {
+      if (turning) {
+        if (lit === 2) return null;
+        if (!lit) return { el: sign.querySelector('.wh-seen'), to: sign.querySelectorAll('.wh-seen')[1], ms: 900, act: function () { lit = 1; light('.wh-seen'); } };
+        return { el: sign.querySelector('.wh-a'), ms: 900, act: function () { lit = 2; thought = true; light('.wh-a'); H.sayNumber(q.a); } };
+      }
+      if (thought) return null;
+      if (s.full && !fulls) {
+        var boats = sea.querySelectorAll('.wh-strip > span');
+        return { el: boats[0], to: boats[boats.length - 1], ms: 500 + boats.length * 300, act: function () {
+          fulls = true;
+          [].forEach.call(boats, function (b, k) { later_(k * 300, function () { numberBoat(b, k); }); });
+        } };
+      }
+      var marks_ = picture ? bobs : sign.querySelectorAll('.wh-dots i'), step_ = Math.min(420, 2400 / s.seen);
+      return { el: marks_[0], to: marks_[s.seen - 1], ms: 500 + s.seen * step_, act: function () {
+        thought = true;
+        for (var p = 0; p < s.seen; p++) (function (p) {
+          later_(150 + p * step_, function () { countSeen(p); if (p < s.seen - 1) H.sayNumber(value(p + 1)); });
+        })(p);
+      } };
+    }
+
     function later_(ms, fn) { timers.push(setTimeout(function () { if (serial === turn && !gone) fn(); }, ms)); }
     function wait(ms) { return new Promise(function (ok) { later_(ms, ok); }); }
     function who(pose, cls) { return make('div', cls, H.who.dollop({ pose: pose })); }
@@ -120,6 +188,7 @@
         sign.innerHTML = (tens ? '<span class="wh-board wh-small">' + smallSum(q, shown == null ? null : shown / 10) + '</span>' : '') +
           '<span class="wh-board' + (q.kind === 'turn' ? ' wh-twoline' : '') + '">' + sum(q, shown) + '</span>';
       }
+      if (shown == null) pipRow();
     }
     sign.addEventListener('click', function () { H.say('how-many-are-hiding'); ctx.changed(); });
     if (tens) queue.append(make('span', 'wh-q10')), queue.firstChild.append(mini(10, colour, true));
@@ -234,6 +303,7 @@
     function flop() {
       if (ready || gone) return;
       ready = true; hide(); cover(true); call();
+      if (ctx.helping) later_(800, thinkNow);
       for (var i = 0; i < 3; i++) later_(500 + i * 170, function () { H.noise('bob'); });
       ctx.changed();
     }
@@ -305,7 +375,7 @@
     }
     function clearMarks() { root.querySelectorAll('.wh-num,.wh-arrow,.wh-glow').forEach(function (n) { n.remove(); }); }
     function number(p, v, key) {
-      var n = make('span', 'wh-num' + (tens ? ' wh-ten-num' : ''), String(v));
+      var n = make('span', 'wh-num' + (tens ? ' wh-ten-num' : '') + (key ? ' ' + key : ''), String(v));
       if (tens) { n.style.left = '50%'; n.style.top = '8%'; hosts[p].append(n); }
       else { var at = seatAt(p); n.style.left = at.cx / 6.8 + '%'; n.style.top = (at.cy + (p % 10 < 5 ? -97 : 46)) / 4.4 + '%'; hosts[p / 10 | 0].append(n); }
       move(n, [{ scale: .2 }, { scale: 1.3 }, { scale: 1 }], { duration: 300 });
@@ -338,7 +408,7 @@
       });
     }
     function changed() {
-      call(); ctx.changed();
+      call(); countGhosts(); ctx.changed();
       if (!lifted) return;
       marks();
       if (mended && ghosts.length === s.hidden) { var done = mended; mended = null; locked = true; pose('happy'); done(); }
@@ -398,7 +468,7 @@
       if (window.ResizeObserver) { sizer = new ResizeObserver(placeFull); sizer.observe(sea); }
     }
     build(picture);
-    if (!picture) { ready = true; cover(false); fidget(); call(); }
+    if (!picture) { ready = true; cover(false); fidget(); call(); if (ctx.helping) later_(300, thinkNow); }
     else if (tens) {
       // Three Bobs in a boat; then each one grows into a whole boat.
       var first = make('div', 'wh-first');
@@ -465,6 +535,16 @@
           return sink().then(countHidden).then(function () { writeSign(q.hidden); return wait(600); });
         });
       },
+      goal: function () { return turning ? [sign.querySelector('.wh-hid')] : [sign]; },
+      match: function () { return turning || !picture ? ghosts : bobs.slice(0, s.seen).concat(ghosts); },
+      tallyAt: function () { return captain; },   // the running count is Dollop's: beside him it covers nothing
+      tally: function () { return !guided || lifted ? null : turning ? ghosts.length : value(counted + (thought ? ghosts.length : 0)); },
+      step: function () {
+        if (!ready) return false;
+        if (ctx.watching) { var m = think(); if (m) return m; }
+        if (ghosts.length > s.hidden) return ghosts[ghosts.length - 1];
+        return ghosts.length < s.hidden ? queue : null;
+      },
       ghost: function () {
         var bell = document.querySelector('.hb-bell');
         if (mended) {
@@ -502,7 +582,7 @@
     }
   }
 
-  /* ---- pictures: story, cover, between stages, finish ---- */
+  /* ---- pictures: cover, between stages, finish ---- */
   function tableau(el) { var t = make('div', 'wh-tale'); el.append(t); return t; }
   function dollop(pose, cls) { return make('div', cls, H.who.dollop({ pose: pose })); }
   // A boat of n Bobs, with the blanket over all the places after `from` (left out: no blanket).
@@ -520,35 +600,26 @@
   function flopIn(quilts, delay) {
     quilts.forEach(function (b) { move(b, [{ transform: 'translateY(-300%)', opacity: 0 }, { transform: 'translateY(0) scale(1.14, .76)', opacity: 1, offset: .65 }, { transform: 'none' }], { duration: 800, delay: delay, fill: 'backwards', easing: 'ease-in' }); });
   }
-  var story = [
-    { ms: 4500, draw: function (el) {
-      var t = tableau(el), sh = ship(5); sh.append(dollop('point', 'wh-captain')); t.append(sh);
-      move(sh, [{ transform: 'translateX(-130%)' }, { transform: 'none' }], { duration: 1600, easing: 'ease-out' });
-    } },
-    { noise: 'bob', ms: 4800, draw: function (el) {
-      var t = tableau(el), sh = ship(5, 2), cap = dollop('oops', 'wh-captain'); sh.append(cap); t.append(sh);
-      flopIn(sh.quilts, 700);
-      setTimeout(function () { if (t.isConnected) { paint(sh.quilts, true); H.noise('bob'); } }, 1800);
-      setTimeout(function () { if (t.isConnected) paint(sh.quilts, false); }, 3300);
-    } },
-    { say: 'how-many-are-hiding', ms: 4800, draw: function (el) {
-      var t = tableau(el), sh = ship(5, 2); sh.append(dollop('idle', 'wh-captain')); t.append(sh);
-      [2, 3, 4].forEach(function (p, i) {
-        var g = make('span', '', H.ghostBob()); g.style.cssText = 'position:absolute;z-index:4';
-        bobBox(g, seatAt(p)); sh.boat.append(g);
-        move(g, [{ transform: 'translateY(350%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 600, delay: 900 + i * 800, fill: 'backwards' });
-        setTimeout(function () { if (t.isConnected) H.noise('bob'); }, 900 + i * 800);
-      });
-    } }
-  ];
-
   var said = false;
   H.play({
     mount: mount,
     questions: window.WHOS_HIDING_QUESTIONS,
     game: {
       id: 'whos-hiding', title: 'Who\'s Hiding', who: 'dollop', nextUrl: '/maths/harbour/',
-      story: story,
+      // One small, clear hide for each kind of turn: never nobody hiding.
+      sample: function (q) {
+        function h(whole, hidden, more) {
+          var o = { kind: q.kind, whole: whole, seen: whole - hidden, hidden: hidden };
+          for (var k in more) o[k] = more[k];
+          return o;
+        }
+        if (q.kind === 'hide') return h(5, 2);
+        if (q.kind === 'sum') return h(12, 2, { form: q.form });
+        if (q.kind === 'facts') return h(7, 3, { form: q.form });
+        if (q.kind === 'boats') return h(50, 20, { form: q.form, small: { whole: 5, seen: 3, hidden: 2 } });
+        if (q.kind === 'nextten') return h(30, 3);
+        return h(8, 3, { a: 3, b: 5, swap: false });
+      },
       prompt: function () { var first = !said; said = true; return first ? ['lets-try', 'how-many-are-hiding'] : ['how-many-are-hiding']; },
       show: show,
       cover: function (el) {

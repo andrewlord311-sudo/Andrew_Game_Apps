@@ -45,7 +45,9 @@
   function moreIcon(a, b) {
     var row = function (kind, y, n) {
       var s = '<svg x="0" y="' + y + '" width="34" height="24" viewBox="0 0 140 100">' + fish(kind).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg>';
-      for (var i = 0; i < n; i++) s += '<rect x="' + (38 + i * 15) + '" y="' + (y + 4) + '" width="14" height="16" rx="3" fill="' + (i > 1 ? '#ffc737' : '#8fd0dd') + '" stroke="' + INK + '" stroke-width="2.500"' + (i > 1 ? ' stroke-dasharray="4 3"' : '') + '/>';
+// Smooth bars, not boxes: nothing here to count, the numbers are on the chart.
+      s += '<rect x="38" y="' + (y + 4) + '" width="29" height="16" rx="3" fill="#8fd0dd" stroke="' + INK + '" stroke-width="2.500"/>';
+      if (n > 2) s += '<rect x="68" y="' + (y + 4) + '" width="29" height="16" rx="3" fill="#ffc737" stroke="' + INK + '" stroke-width="2.500" stroke-dasharray="4 3"/><text x="82.500" y="' + (y + 17) + '" text-anchor="middle" font-family="Fredoka One,Quicksand" font-size="14" fill="' + INK + '">?</text>';
       return s;
     };
     return '<svg viewBox="0 0 101 52">' + row(a, 0, 4) + row(b, 27, 2) + '</svg>';
@@ -71,11 +73,13 @@
     // The child sorts the first few; the rest of the catch follows them in.
     var all = [];
     items.forEach(function (c, i) { for (var k = 0; k < c; k++) all.push(i); });
-    var most = again ? 3 : innerHeight < 400 || (innerHeight >= innerWidth && innerHeight < 700) ? 6 : 8, picks = kinds.map(function (k, i) { return i; }).slice(0, most), left = items.map(function (c) { return c - 1; });
+    var most = again || ctx.index > 0 ? 3 : innerHeight < 400 || (innerHeight >= innerWidth && innerHeight < 700) ? 6 : 8, picks = kinds.map(function (k, i) { return i; }).slice(0, most), left = items.map(function (c) { return c - 1; });
     mix(all, sum(q.counts) * 7 + n).forEach(function (i) { if (picks.length < most && left[i] > 0) { picks.push(i); left[i]--; } });
     var pile = mix(picks, sum(q.counts) + q.counts[0] * 31 + 5).map(function (i) { return { col: i, gone: false }; });
 
     var sorting = true, card = q.kind === 'cards' ? -1 : null, typed = '', chosen = null, order = [];
+    // How far WATCH ME has got with its thinking: what it has read off the chart, and Dollop's answer checked.
+    var dragged = false, running = false, asked = false, counted = false, read = {}, extras = 0, sumRead = false, judged = false, wrongSaid = false;
     var badges = false, lit = null, pairs = null, mended = null, help = false, flying = false, since = 0, dead = false, lastTap = ['', 0], tight = false, upright = false, boardAt = null, askAt = null, ctlAt = null;
     function ask() { return q.kind === 'cards' ? (card < 0 ? null : q.cards[card]) : q; }
     function value() {
@@ -117,7 +121,9 @@
       if (!sorting) return;
       pile.forEach(function (x) { x.gone = true; }); placed = items.slice(); sorting = false; since = Date.now(); flying = true;
       changed(); flying = false;
+      popAsk();
     }
+    function popAsk() { askBox.classList.remove('is-pop'); void askBox.offsetWidth; askBox.classList.add('is-pop'); }
     function dragFish(b, p) {
       var start = null, moved = false;
       b.addEventListener('pointerdown', function (e) { start = [e.clientX, e.clientY]; moved = false; try { b.setPointerCapture(e.pointerId); } catch (x) {} });
@@ -246,18 +252,13 @@
       });
       if (miss) showMiss(tops, x0, cw, worth && !asTallies ? unit : 0, keyH || 2);
     }
-    // A cross on the column picked, and its top carried across to the right one.
+    // The top of the column picked, carried across to the right one.
     function showMiss(tops, x0, cw, unit, keyed) {
       var i = miss.col, j = miss.right, y = tops[i];
       // Half a crate stands as high as a whole one: then the line goes at the true amount.
       if (unit && Math.abs(y - tops[j]) < 1) y += (Math.ceil(q.pictures[i]) - q.pictures[i]) * unit;
       var line = make('div', 'cd-line');
       board.append(put(line, x0 + Math.min(i, j) * cw + 6, y - 2, Math.abs(i - j) * cw + cw - 12, 0));
-      var s = tight ? 18 : 26, cross = make('div', 'cd-cross', '<svg viewBox="0 0 20 20"><path d="M5,5 L15,15 M15,5 L5,15" stroke="' + INK + '" stroke-width="3.500" stroke-linecap="round"/></svg>');
-      cross.setAttribute('aria-label', 'not this one');
-      // Above the pile, or beside its top where the key leaves no room.
-      var cx = x0 + i * cw + cw / 2, over = tops[i] - s - 3 >= keyed;
-      board.append(put(cross, over ? cx + Math.min(cw / 2 - s - 2, 16) : x0 + i * cw + cw - s - 2, over ? tops[i] - s - 3 : tops[i] + 2, s, s));
     }
     var placedByChild = items.map(function () { return 0; });
     function numAt(v, x, y) { var t = make('div', 'cd-num', String(v)); t.style.left = x + 'px'; t.style.top = y + 'px'; return t; }
@@ -368,7 +369,9 @@
       askBox.innerHTML = '';
       askBox.hidden = false;
       if (sorting) {
-        askBox.innerHTML = '<span class="cd-ic" style="width:' + s * 1.3 + 'px;height:' + s + 'px">' + fish(kinds[pile.filter(function (p) { return !p.gone; })[0].col]) + '</span><span class="cd-ic" style="width:' + s + 'px;height:' + s + 'px"><svg viewBox="0 0 40 40"><path d="M4,20 H30 M22,10 L33,20 L22,30" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cd-ic" style="width:' + s * 1.3 + 'px;height:' + s + 'px">' + bars('order') + '</span>';
+        // Every kind there is, on its way to the chart.
+        var fishes = kinds.map(function (k) { return '<span class="cd-ic" style="width:' + s * .95 + 'px;height:' + s + 'px">' + fish(k) + '</span>'; }).join('');
+        askBox.innerHTML = '<span class="cd-ic" style="display:flex;width:' + s * .95 * kinds.length + 'px;height:' + s + 'px">' + fishes + '</span><span class="cd-ic" style="width:' + s + 'px;height:' + s + 'px"><svg viewBox="0 0 40 40"><path d="M4,20 H30 M22,10 L33,20 L22,30" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cd-ic" style="width:' + s * 1.3 + 'px;height:' + s + 'px">' + bars('order') + '</span>';
         return;
       }
       if (!a) { askBox.innerHTML = dollop(s * .9) + '<span>?</span>'; return; }
@@ -379,7 +382,7 @@
       }
       var small = q.kind === 'cards' && askAt.w < 460 ? s * .72 : s;
       askBox.insertAdjacentHTML('beforeend', picture(a, small));
-      if (q.kind === 'cards') askBox.insertAdjacentHTML('beforeend', '<span class="cd-said">' + dollop(small * .7) + said(a, a.dollop, small * .8) + '</span>');
+      if (q.kind === 'cards') askBox.insertAdjacentHTML('beforeend', '<span class="cd-said' + (wrongSaid ? ' is-wrong' : '') + '">' + dollop(small * .7) + said(a, a.dollop, small * .8) + '</span>');
       var v = a.ask === 'order' ? (order.length ? order.map(function (i) { return mini(i, small * .55); }).join('') : '?')
         : a.ask === 'most' || a.ask === 'fewest' ? (chosen === null ? '?' : mini(chosen, small * .8)) : (typed === '' ? '?' : typed);
       var slot = make('span', 'cd-slot', v); slot.style.fontSize = small * .82 + 'px';
@@ -442,6 +445,7 @@
       if (flying) placedByChild = shown.slice();
       shown = placed.slice();
       if (pairs) paintPairs(); else paintBoard();
+      paintRead();
       [].forEach.call(board.querySelectorAll('.cd-col'), function (c) { tapped(c, function () { column(+c.dataset.i); }); });
       paintAsk(); paintCtl();
       if (had) { var f = root.querySelector('[data-k="' + had + '"]:not(:disabled)') || root.querySelector('button:not(:disabled)'); if (f) f.focus({ preventScroll: true }); }
@@ -511,11 +515,10 @@
       paint();
       if (a.ask === 'howmany' && type === 'table') { help = true; paint(); }
     }
+    function truth(a) { return q.kind === 'cards' ? Q.answer({ kind: 'cards', chart: q.chart, kinds: q.kinds, counts: q.counts, worth: q.worth, cards: [a] }).value : Q.answer(q); }
     function marks() {
-      var a = ask(), v = a.ask;
+      var a = ask(), v = a.ask, right = truth(a);
       typed = ''; chosen = null; order = [];
-      var right = Q.answer(q.kind === 'cards' ? { kind: 'cards', chart: q.chart, kinds: q.kinds, counts: q.counts, worth: q.worth, cards: [a] } : q);
-      if (q.kind === 'cards') right = right.value;
       if (v === 'most' || v === 'fewest') chosen = right; else if (v === 'order') order = right.slice(); else typed = String(right);
     }
     function enter(a) {
@@ -528,8 +531,125 @@
       else { if (a.v % 1) a.v = Math.ceil(a.v) + 10; while (typed) press('nx'); String(a.v).split('').forEach(function (d) { press('n' + d); }); }
     }
 
+    // ---- WATCH ME and the helping hand ----
+    function key(k) { return root.querySelector('[data-k="' + k + '"]'); }
+    function colEl(i) { return board.querySelector('[data-k="col' + i + '"]'); }
+    function itemsOf(i) { return [].slice.call(colEl(i).querySelectorAll('.cd-item')); }
+    function topOf(i) { var l = itemsOf(i); return l[l.length - 1] || colEl(i).querySelector('.cd-num-big') || colEl(i); }
+    // What item k of column i counts up to: one each, five a gate, or the picture's worth.
+    function upTo(i, k) { return type === 'tallies' && !help ? Math.min(q.counts[i], k * 5 + 5) : total(i, k + 1); }
+    // What has been read off so far lights up, each with its running number.
+    function paintRead() {
+      if (pairs) {
+        var more = [].slice.call(board.querySelectorAll('.cd-item.is-extra')), t = 0;
+        more.slice(0, extras).forEach(function (e) {
+          t += +e.dataset.v;
+          board.append(numAt(t, e.offsetLeft + e.offsetWidth - 14, e.offsetTop + e.offsetHeight / 2 - 13));
+        });
+        return;
+      }
+      Object.keys(read).forEach(function (i) {
+        var col = colEl(i), items = itemsOf(+i), num = col.querySelector('.cd-num-big');
+        if (num) { num.classList.add('is-lit'); return; }
+        items.slice(0, read[i]).forEach(function (e, k) {
+          e.classList.add('is-lit');
+          if (!counted && k < items.length - 1) return;    // a glance: just how high it goes
+          var size = Math.max(13, Math.min(20, e.offsetHeight * .6));
+          var t = numAt(upTo(+i, k), Math.min(col.clientWidth - size * 2, e.offsetLeft + e.offsetWidth - size * .7), e.offsetTop + (e.offsetHeight - size * 1.6) / 2);
+          t.style.fontSize = size + 'px'; col.append(t);
+        });
+      });
+    }
+    function later(ms, fn) { setTimeout(function () { if (!dead) fn(); }, ms); }
+    function lookAt(cols) { cols.forEach(function (i) { read[i] = 99; }); paint(); }
+    // Count up one column, bottom to top, the hand going up with it.
+    function countUp(i) {
+      var items = itemsOf(i), num = colEl(i).querySelector('.cd-num-big');
+      if (num) return { el: num, ms: 900, act: function () { lookAt([i]); H.sayNumber(q.counts[i]); } };
+      var each = 500;
+      return { el: items[0], to: items[items.length - 1], ms: items.length * each + 300, act: function () {
+        counted = true;
+        items.forEach(function (e, k) { later(k * each, function () { read[i] = k + 1; paint(); H.sayNumber(upTo(i, k)); }); });
+      } };
+    }
+    // Moves that only read the chart, so that the answer is seen to come from it. WATCH ME only.
+    function reading(a) {
+      var all = kinds.map(function (x, i) { return i; }), i;
+      if (!asked) { asked = true; return { el: askBox, ms: 900, act: function () { popAsk(); if (a.ask === 'order') lookAt(all); } }; }
+      if (a.ask === 'howmany' && !sumRead) { sumRead = true; return countUp(a.of[0]); }
+      if (a.ask === 'most' || a.ask === 'fewest' || a.ask === 'altogether') {
+        i = Object.keys(read).length;
+        if (i < n) return { el: topOf(i), ms: a.ask === 'altogether' ? 500 : 100, act: function () { lookAt([i]); H.sayNumber(q.counts[i]); } };
+      }
+      if (a.ask === 'more') {
+        if (!pairs) return { el: colEl(a.of[0]), ms: 1100, act: function () { pairs = a.of.slice(); paint(); } };
+        var extra = [].slice.call(board.querySelectorAll('.cd-item.is-extra'));
+        if (!sumRead) {
+          sumRead = true;
+          return { el: extra[0], to: extra[extra.length - 1], ms: extra.length * 500 + 300, act: function () {
+            var t = 0;
+            extra.forEach(function (e, k) { t += +e.dataset.v; var so = t; later(k * 500, function () { extras = k + 1; paint(); H.sayNumber(so); }); });
+          } };
+        }
+      }
+      // A card: is what Dollop said right? A question mark if not.
+      if (q.kind === 'cards' && !judged) {
+        judged = true;
+        return { el: askBox.querySelector('.cd-said'), ms: 900, act: function () { wrongSaid = JSON.stringify(a.dollop) !== JSON.stringify(truth(a)); paint(); } };
+      }
+      return null;
+    }
+    // The next single move from wherever things stand.
+    function step() {
+      if (dead || running) return false;
+      var i;
+      if (sorting) {
+        var k = 0; while (pile[k].gone) k++;
+        var move = { el: key('fish' + k), to: colEl(pile[k].col) };
+        if (!ctx.watching) return move;
+        // One by itself to show how, then the rest of them in a quick run.
+        if (!dragged && q.kind !== 'cards') { dragged = true; move.act = function () { sortOne(pile[k]); }; move.ms = 400; return move; }
+        var rest = pile.filter(function (p) { return !p.gone; });
+        move.ms = rest.length * 200 + 600;
+        move.act = function () { running = true; rest.forEach(function (p, j) { later(j * 200, function () { sortOne(p); if (j === rest.length - 1) running = false; }); }); };
+        return move;
+      }
+      var a = ask();
+      if (!a) return key('card0');
+      if (ctx.watching) { var look = reading(a); if (look) return look; }
+      var right = truth(a);
+      if (a.ask === 'most' || a.ask === 'fewest') return chosen === right ? null : colEl(right);
+      if (a.ask === 'order') {
+        if (order.some(function (c, j) { return c !== right[j]; })) return colEl(order[order.length - 1]);
+        return order.length < n ? colEl(right[order.length]) : null;
+      }
+      var want = String(right);
+      if (typed === want) return null;
+      return key(want.indexOf(typed) === 0 ? 'n' + want[typed.length] : 'nx');
+    }
+    // The part of the chart the answer comes from.
+    function match() {
+      var a = ask(); if (!a || sorting) return null;
+      var all = [].slice.call(board.querySelectorAll('.cd-col'));
+      if (pairs) return [].slice.call(board.querySelectorAll('.cd-item.is-extra'));
+      if (a.ask === 'howmany') return colEl(a.of[0]);
+      if (a.ask === 'more') return a.of.map(colEl);
+      if (a.ask === 'most' || a.ask === 'fewest') return chosen === null ? all : colEl(chosen);
+      return all;
+    }
+
     var view = {
       answer: answer,
+      step: step,
+      goal: function () { return askBox; },
+      match: match,
+      // Altogether is the one that adds as it goes.
+      tally: function () {
+        var a = !sorting && ask();
+        if (!a || a.ask !== 'altogether') return null;
+        return sum(Object.keys(read).map(function (i) { return q.counts[i]; })) || null;
+      },
+      tallyAt: function () { return askBox; },
       right: function () { pose('happy'); board.classList.add('is-right'); return wait(500); },
       slip: function (v) {
         if (!q.cards && columnAsk(ask())) {
@@ -575,7 +695,8 @@
           document.body.classList.add('cd-hover');
           return kinds.map(function (x, i) { return at(i); });
         }
-        return [];   // any column or number it pointed at would be an answer
+        document.body.classList.add('cd-hover');
+        return [askBox];   // any column or number it pointed at would be an answer
       },
       key: function (e) {
         if (/^[0-9]$/.test(e.key)) type_(e.key);
@@ -591,7 +712,7 @@
     return view;
   }
 
-  // ---- pictures for the story, cover and between ----
+  // ---- pictures for the cover and between ----
   function stage(el) {
     var t = make('div', 'cd-tale'); el.append(t);
     var W = innerWidth, Ht = innerHeight, floor = Ht * (Ht > W ? .76 : Ht < 420 ? .7 : .81), u = Math.min(W / 5.8, (floor - Ht * .14) / 6, 130);
@@ -611,22 +732,6 @@
       }
     };
   }
-  function scene(el, k) {
-    var s = stage(el), W = s.W, u = s.u, f = W * .2, sn = W * .8;
-    var mine = s.stack(3, f, 1.2, 'puffer'), theirs = s.stack(5, sn, 0, 'herring');
-    var wide = Math.min(u * 1.2, W * .15);
-    s.who('fettle', f + u * .5 + wide * .36, wide * .8, k === 0 ? 'idle' : k === 1 ? 'happy' : 'oops');
-    s.who('snick', sn - u * .5 - wide * .4, wide * .85, k === 2 ? 'happy' : 'idle', true);
-    s.who('dollop', W * .5, Math.min(u * 1.7, W * .22), k === 2 ? 'oops' : 'point', k === 1);
-    var cs = Math.min(u * .7, W * .11), at = { x: W * .5 - cs / 2, y: s.floor - cs * .5 };
-    var cup = s.add(P.trophy(), at.x, at.y, cs, cs * 1.23); cup.style.zIndex = 2;
-    // The cup sits on top of the winner's stack.
-    var fTop = { x: f - cs / 2, y: s.floor - u * .8 * (3 + 2.4) - cs * 1.15 }, sTop = { x: sn - cs / 2, y: s.floor - u * 4 - cs * 1.15 };
-    function move(p) { cup.style.left = p.x + 'px'; cup.style.top = p.y + 'px'; }
-    if (k === 1) setTimeout(function () { move(fTop); }, 900);
-    if (k === 2) { move(fTop); setTimeout(function () { mine.close(); cup.style.top = s.floor - u * 2.4 - cs * 1.15 + 'px'; }, 700); setTimeout(function () { move(sTop); }, 2400); }
-  }
-  var story = [0, 1, 2].map(function (k) { return { draw: function (el) { scene(el, k); }, ms: 5000 }; });
   function cover(el) {
     var s = stage(el), u = s.u * 1.1, W = s.W, fw = Math.min(u * 2.2, W * .34);
     // A leaning tower of the day's catch, one of each, and a boot.
@@ -645,7 +750,24 @@
   H.play({
     game: {
       id: 'catch-of-the-day', title: 'Catch of the Day', who: 'fettle', place: 'market',
-      story: story, cover: cover, show: show,
+      cover: cover, show: show,
+      // Each kind of question is its own turn. On a picture chart a number is read in twos, fives or tens: new again.
+      task: function (q) {
+        if (q.kind === 'cards') return 'cards';
+        return (q.chart === 'pictures' && /howmany|altogether|more/.test(q.ask) ? 'pictures-' : '') + q.ask;
+      },
+      sample: function (q) {
+        var pictures = q.chart === 'pictures', w = q.worth || 1;
+        var counts = pictures ? [1, 3, 2].map(function (x) { return x * w; }) : [2, 4, 3];
+        if (q.chart === 'tallies') counts = [3, 7, 2];   // past five, so that a gate is read
+        // Pictures of ten: the three together must stay at 50 or under.
+        if (w === 10) counts = [10, 20, 10];
+        var s = { kind: q.kind, chart: q.chart, kinds: ['herring', 'crab', 'starfish'], counts: counts };
+        if (pictures) { s.worth = w; s.pictures = counts.map(function (c) { return c / w; }); }
+        if (q.kind === 'cards') s.cards = [{ ask: 'howmany', of: [1], dollop: counts[1] + 1 }, { ask: 'most', dollop: 0 }, { ask: 'altogether', dollop: sum(counts) + 1 }];
+        else { s.ask = q.ask; if (q.ask === 'howmany') s.of = [1]; if (q.ask === 'more') s.of = [1, 0]; }
+        return s;
+      },
       prompt: function (q) {
         if (q.kind === 'cards') return 'your-turn';
         return { howmany: 'how-many', most: 'most', fewest: 'fewest', order: ['fewest', 'to', 'most'], altogether: 'how-many', more: ['how-many', 'more'] }[q.ask];

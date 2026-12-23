@@ -17,6 +17,10 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = { numberIds: H.numberIds };
   if (typeof document === 'undefined') return;
 
+  // "What to do" lines, for Watch me and Your turn. To add one: put the clip in voice/ and
+  // name it here as '<slug>:<task>': '<clip>'. One clip can serve many tasks. Nothing else changes.
+  H.howClips = {};
+
   var base = new URL('voice/', document.currentScript.src).href;
   var clips = {}, playing = [], turn = 0;
 

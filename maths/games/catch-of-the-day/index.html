@@ -39,7 +39,6 @@
   .cd-num, .cd-tag { position: absolute; display: flex; align-items: center; justify-content: center; font: 400 1rem/1 "Fredoka One", sans-serif; color: #2b2250; background: #fff27a; border: 2.5px solid #2b2250; border-radius: 999px; box-sizing: border-box; padding: 0 5px; min-width: 1.6em; height: 1.6em; white-space: nowrap; z-index: 2; }
   .cd-tag { background: #fff; }
   .cd-line { position: absolute; left: 4px; right: 4px; height: 0; border-top: 4px dashed #e4572e; z-index: 1; pointer-events: none; }
-  .cd-cross { background: #fff; border: 2.5px solid #2b2250; border-radius: 999px; box-sizing: border-box; z-index: 3; pointer-events: none; }
   .cd-hover .hb-hand.tap { transform: none; }
   .cd-rule { position: absolute; left: 4px; right: 4px; height: 0; border-top: 3px dashed #8595b3; pointer-events: none; }
   .cd-key { display: flex; align-items: center; justify-content: center; gap: 6px; font: 400 1.7rem/1 "Fredoka One", sans-serif; color: #2b2250; background: #fff27a; border: 3px solid #2b2250; border-radius: 14px; box-sizing: border-box; }
@@ -57,6 +56,11 @@
   /* The question, in pictures. */
   .cd-ask { display: flex; align-items: center; justify-content: center; gap: 6px; background: #fff; border: 4px solid #2b2250; border-radius: 20px; padding: 3px 8px; font: 400 2rem/1 "Fredoka One", sans-serif; color: #2b2250; }
   .cd-ic { display: block; flex: none; }
+  .cd-ask.is-pop { animation: cd-pop .45s ease-in-out 3; }
+  @keyframes cd-pop { 50% { transform: scale(1.1); box-shadow: 0 0 0 8px #ffc737; } }
+  .cd-said.is-wrong { position: relative; border-style: dashed; }
+  .cd-said.is-wrong::after { content: '?'; position: absolute; right: -10px; top: -12px; width: 26px; height: 26px; border-radius: 50%; background: #ffc02e; color: #2b2250; font: 700 20px/26px sans-serif; text-align: center; }
+  .cd-num-big.is-lit { background: #fff27a; border-radius: 14px; }
   .cd-slot { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 1.6em; height: 1.3em; padding: 0 4px; border: 3px dashed #2b2250; border-radius: 12px; background: #fff3c4; gap: 2px; }
   .cd button.cd-swap { width: 52px; height: 52px; flex: none; padding: 8px; border: 3px solid #2b2250; border-radius: 14px; background: #fff; }
   .cd-said { display: flex; align-items: center; gap: 2px; padding: 0 6px; border: 3px solid #2b2250; border-radius: 14px; background: #e8f4ff; flex: none; }
@@ -82,7 +86,7 @@
   .cd-tale > * { position: absolute; transition: left 1s ease-in-out, top 1s ease-in-out, opacity .6s; }
   .cd-tale svg { width: 100%; height: 100%; overflow: visible; }
   .cd-post { background: #a9682f; border: 2px solid #2b2250; border-radius: 4px; box-sizing: border-box; }
-  @media (prefers-reduced-motion: reduce) { .cd-item, .cd-board.is-right .cd-item { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .cd-item, .cd-board.is-right .cd-item, .cd-ask.is-pop { animation: none !important; } }
 </style>
 </head>
 <body>

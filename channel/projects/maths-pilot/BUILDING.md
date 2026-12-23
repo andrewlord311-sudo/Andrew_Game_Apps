@@ -33,3 +33,24 @@ Play every stage of every stop by script, right and wrong, in WebKit and Chrome.
 **The ghost hand** shows how to move, never what to answer. At the start of a stage it may show one true first step (for "smallest first", the smallest one). After that it only points at where to begin: the queue, the gap, the tin. It never points at something wrong, never undoes a right answer, and it goes to the bell only on a stage's first question, when the answer is right (play.js sees to that). Copying the hand from start to end must not win a question.
 
 Mending is different: the child has just been shown the answer and is putting it right, so after eight quiet seconds the hand may point at the right place. That go doesn't count towards the stage.
+
+## Watch me, your turn (23 December 2026): replaces the story intros
+Andrew: the games look beautiful, but it isn't obvious what to do. So the first time a child meets each kind of task, play.js runs **Watch me** (the hand does one whole turn on the real screen), then **Your turn** (the same turn, the hand showing each next move), then the round. The shared part is done. Copy how `all-aboard/game.js` does it: search it for `sample`, `task`, `goal:`, `match:`, `tally:`, `step:` and `ctx.watching`.
+
+Each game gives play.js, on its `game` object:
+- `task(q)`: a name for each kind of turn that **looks or works differently** (default `q.kind`). If the child would have to work out something new, it is a new task. The same task made harder is not.
+- `sample(q, stop, stage)`: the one question to show for that task, hand-picked: small, true, quick (at most about 8 moves, under 25 seconds), and showing the point of the task (never "how many more" with an answer of nothing).
+
+and on every view returned by `show`:
+- `goal()`: the element(s) that say what is wanted. Ringed first. Pick the thing itself (the flag, the card, the gap), as tight as you can.
+- `step()`: the next single move from **any** half-done state, as in the comment at the top of play.js. It presses the real controls. It must undo a wrong move too, because it also guides the child's own practice turn. `false` while something is flying.
+- `match()`: what the child has made, ringed beside the goal just before the bell, so that "finished" is seen: these two agree.
+- `tally()` where there is counting: the running number. Leave it out where a number would mean nothing. `tallyAt()` if the bubble lands on something.
+
+Where the picture alone can't say what is wanted (a sum, "yesterday", "10 less"), make the show do the **thinking** as well as the tap: `step()` may include moves that only point or light something up (count along, hop back one day) through `act`. The question to ask of every show: *could a five-year-old who can't read now do the next one?* If the screen needs a small wordless clue of its own to pass that, add it.
+
+Delete the game's `story` and any code only it used. Keep cover, between and finish.
+
+Check: `node tools/film.mjs <slug> 1:1 5:2 1:1@390x844 ...` films the shows, plays the practice turn and prints FAIL for anything stuck. Look at the sheets it names. Then `node tools/replay.mjs`.
+
+Found by the first blind test: a five-year-old needs to see *how many* and *when to stop*, so a symbol alone (12, a foghorn) needs its count shown as it grows. Two hands on screen at once confuse. More than about ten slow taps is boring: use `act` to do a run of them in one go. Words on buttons ("Keep it") mean nothing: use a picture or a number. `ctx.watching` (the show) and `ctx.helping` (the practice turn) let a view give extra help only then.

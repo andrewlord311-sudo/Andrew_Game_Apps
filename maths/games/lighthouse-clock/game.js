@@ -68,11 +68,25 @@
     function p(a) { return (cx + r * Math.sin(a * Math.PI / 180)) + ',' + (cy - r * Math.cos(a * Math.PI / 180)); }
     return '<path d="M' + cx + ',' + cy + ' L' + p(from) + ' A' + r + ',' + r + ' 0 ' + (to - from > 180 ? 1 : 0) + ' 1 ' + p(to) + ' Z" fill="' + fill + '"/>';
   }
-  // A length of time: the minutes filled in, and written underneath.
-  function lengthArt(m) {
-    return svg(circle(50, 48, 43, '#fffdf4', 3) + wedge(50, 48, 41, 0, m * 6, '#ff9a8f') + faceMarks(50, 48, 41) + circle(50, 48, 3.5, INK, 0) +
+  // A count round a face: 5, 10, 15... (or hours), the last one the biggest.
+  function countMarks(cx, cy, r, n, each, size) {
+    var s = '';
+    for (var i = 1; i <= n; i++) {
+      var b = i * each * Math.PI / 6 / (each === 1 ? 1 : 5), x = cx + r * Math.sin(b), y = cy - r * Math.cos(b);
+      s += circle(x, y, size * (i === n ? 1.1 : 1), i === n ? '#ffd02e' : '#fff', i === n ? 2 : 1) + '<text x="' + x + '" y="' + (y + size * .48) + '" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="' + size * 1.35 + '" fill="' + INK + '">' + i * each + '</text>';
+    }
+    return s;
+  }
+  // A length of time: the minutes filled in, and written underneath. counted: fives counted so far (undefined: filled, no count).
+  function lengthArt(m, counted) {
+    var shown = counted === undefined ? m : counted * 5;
+    return svg(circle(50, 48, 43, '#fffdf4', 3) + wedge(50, 48, 41, 0, shown * 6, '#ff9a8f') + faceMarks(50, 48, 41) + circle(50, 48, 3.5, INK, 0) + countMarks(50, 48, 27, counted || 0, 5, 6.6) +
       '<text x="50" y="112" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="19" fill="' + INK + '">' + m + ' minutes</text>', '0 0 100 118');
   }
+
+  var WEEK = [['#8fb8ff', moon(50, 50)], ['#ffa08f', path('M22,50 q18,-24 42,0 q-24,24 -42,0 Z M64,50 L82,36 V64 Z', '#fff', 4)], ['#8fdc8a', path('M24,72 Q22,28 76,26 Q76,74 24,72 Z M24,72 L58,42', '#fff', 4)],
+    ['#c9a5f0', path('M50,18 L59,40 L82,42 L64,57 L70,80 L50,67 L30,80 L36,57 L18,42 L41,40 Z', '#fff', 4)], ['#ffc46b', path('M50,78 C10,52 24,18 50,38 C76,18 90,52 50,78 Z', '#fff', 4)], ['#7fdcd8', circle(50, 50, 24, '#fff', 4) + circle(50, 50, 8, '#7fdcd8', 4)], ['#ffe45c', circle(50, 50, 20, '#fff', 4) + path('M50,14 V22 M50,78 V86 M14,50 H22 M78,50 H86 M25,25 L31,31 M69,69 L75,75 M75,25 L69,31 M31,69 L25,75', 'none', 5)]];
+  function dayArt(i) { return '<rect x="4" y="4" width="92" height="92" rx="20" fill="' + WEEK[i][0] + '"' + st(6) + '/>' + WEEK[i][1]; }
 
   function sayTick(n) { for (var i = 0; i < n; i++) setTimeout(function () { H.noise('tick'); }, 350 + i * 260); }
   var taught = {}, lastSaid = '';
@@ -82,6 +96,8 @@
     var root = make('div', 'lc'), dead = false, locked = false, mending = null, chosen = null, items = [], slots = [], L = {}, timers = [];
     var clockQ = q.kind === 'time' || q.kind === 'hands', ordering = q.kind === 'order' || q.kind === 'sort';
     var scn = ctx.scene, answer = Q.answer(q);
+    // coach: the show and the first go, when the thinking is drawn on the screen too.
+    var coach = ctx.watching || ctx.helping, phase = 0, busy = false, hop = ctx.helping ? 2 : 0;
     el.append(root);
     function later(f, ms) { timers.push(setTimeout(function () { if (!dead) f(); }, ms)); }
     function add(tag, cls, html) { var e = make(tag, cls, html); root.append(e); return e; }
@@ -92,10 +108,11 @@
 
     // ---- the clock ----
     var clock, noted = false, card, port, back, fwd, pick = {}, beam, snick;
-    var stepSize = ctx.stop === 21 ? 15 : 5, t = 0, short = 0, long = 0, which = 'long', moved = false, drag = null, lastLight = '', lastLife = '', cuckooAt = null;
+    var guide, marks = [], stepSize = ctx.stop === 21 ? 15 : 5, t = 0, short = 0, long = 0, which = 'long', moved = false, drag = null, lastLight = '', lastLife = '', cuckooAt = null;
     var pictureCard = !(q.to || q.kind === 'hands');       // words alone once it is the last step
     function start() {
       if (q.kind === 'time') { t = dayMinutes(q.start.h, q.start.m); }
+      else if (q.from) { short = q.from.short; long = q.from.long; }
       else {      // both hands somewhere clearly wrong
         short = Math.round((answer.short + 135 + (q.h % 3) * 30) / 15) * 15 % 360;
         long = (answer.long + 90 + (q.h % 2) * 180) % 360;
@@ -108,12 +125,15 @@
       clock.setAttribute('aria-valuetext', say());
     }
     function say() { return q.kind === 'time' ? words(hourOf(t), mod(Math.round(t), 60)) : 'short hand ' + Math.round(mod(short, 360) / 30 * 10) / 10 + ', long hand ' + (mod(Math.round(long / 6), 60)); }
+    // Guarded: play.js clears its tap ripples by class (.hb-tap), which the room's own tap spots share,
+    // so after a show the room can throw while changing its light. The turn must still count.
+    function sky(time) { try { scn.set({ time: time }); } catch (e) {} }
     function outside() {
       if (q.kind !== 'time') return;
       var light = lightAt(t), life = lifeAt(t);
       if (light !== lastLight) {
         lastLight = light;
-        if (scn) { scn.set({ time: light }); if (light === 'night') { scn.still(false); scn.surprise('lamp'); } }
+        if (scn) { sky(light); if (light === 'night') { scn.still(false); scn.surprise('lamp'); } }
       }
       if (life + light !== lastLife) { lastLife = life + light; port.innerHTML = scene(life); port.setAttribute('aria-label', NAMES[life]); }
     }
@@ -121,7 +141,82 @@
       if (q.kind === 'time') return { h: hourOf(t), m: mod(Math.round(t), 60) };
       return { short: mod(short, 360), long: mod(long, 360) };
     }
-    function update() { drawHands(); outside(); }
+    function update() { drawHands(); outside(); drawGuide(); }
+
+    // ---- the clock, shown and helped: short hand to its number, then the long hand, counting in fives ----
+    var back12 = q.to || q.m === 45;          // "to" times: the next hour first, then back from 12
+    var hourNo = back12 ? q.h % 12 + 1 : q.h, longNo = q.m / 5 || 12;
+    var rung = { short: ctx.helping, long: ctx.helping }, hourDone = false;
+    function spot(n, r) { var b = n * Math.PI / 6; return { x: 150 + r * Math.sin(b), y: 150 - r * Math.cos(b) }; }
+    function ringAt(n, colour, dash) { var p = spot(n, 88.5); return '<circle cx="' + p.x + '" cy="' + p.y + '" r="20" fill="none" stroke="' + colour + '" stroke-width="7"' + (dash ? ' stroke-dasharray="9 5"' : '') + '/>'; }
+    function drawGuide() {
+      if (!guide || !coach) return;
+      var a = mod(q.kind === 'time' ? t * 6 : long, 360), s = '';
+      // The first go counts only once the short hand is at its number, as the show did.
+      if (q.kind === 'time' && gapTo(hourNo % 12 * 60) === 0) hourDone = true;
+      var counting = phase >= 3 || ctx.helping && (q.kind === 'time' ? hourDone : Math.abs(mod(answer.short - short + 180, 360) - 180) <= 7);
+      if (counting && q.m && a) {
+        var n = Math.round((back12 ? 360 - a : a) / 30);
+        s += wedge(150, 150, 84, back12 ? a : 0, back12 ? 360 : a, 'rgba(236,75,66,.32)');
+        for (var i = 1; i <= n; i++) {
+          var p = spot(back12 ? 12 - i : i, 55);
+          s += circle(p.x, p.y, i === n ? 15 : 12, i === n ? '#ffd02e' : '#fff', 2) + '<text x="' + p.x + '" y="' + (p.y + 5) + '" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="' + (i === n ? 16 : 13) + '" fill="' + INK + '">' + i * 5 + '</text>';
+        }
+      }
+      if (rung.short) {
+        if (q.kind === 'hands' && q.m === 30) s += wedge(150, 150, 110, q.h % 12 * 30, q.h % 12 * 30 + 30, 'rgba(47,111,208,.28)') + ringAt(q.h, '#2f6fd0') + ringAt(q.h % 12 + 1, '#2f6fd0');
+        else s += ringAt(hourNo, '#2f6fd0');
+      }
+      if (rung.long) s += ringAt(longNo, '#ec4b42', true);
+      guide.innerHTML = svg(s, '0 0 300 300');
+    }
+    function gapTo(want) { var d = mod(want - t, 720); return d > 360 ? d - 720 : d; }
+    // Several small moves as one, slow enough to see; count: say each five.
+    function run(n, each, ms, count, done) {
+      var i = 0;
+      busy = true; clock.classList.add('is-drag');
+      (function next() {
+        if (dead) return;
+        each(++i); H.noise('tick'); update();
+        if (count) { var c = count(); if (c) H.sayNumber(c); }
+        if (i < n) later(next, ms); else { busy = false; clock.classList.remove('is-drag'); if (done) done(); }
+      })();
+    }
+    function demoDone() { moved = true; if (q.kind === 'time' && q.m === 0) cuckoo(hourOf(t)); }
+    function clockStep() {
+      if (busy) return false;
+      var hourT = hourNo % 12 * 60, goalT = q.h % 12 * 60 + q.m, side = function (d) { return d > 0 ? fwd : back; };
+      if (q.kind === 'time') {
+        if (ctx.watching) {
+          if (phase === 0) return { el: marks[hourNo % 12], act: function () { rung.short = true; phase = 1; drawGuide(); H.sayNumber(hourNo); }, ms: 800 };
+          if (phase === 1) {
+            var d = gapTo(hourT), n = Math.abs(d) / 5;
+            return { el: side(d), ms: n * 180 + 600, act: function () { phase = 2; if (n) run(n, function () { t += d > 0 ? 5 : -5; }, 180); } };
+          }
+          if (phase === 2) return { el: marks[longNo % 12], ms: 800, act: function () { rung.long = true; phase = 3; drawGuide(); H.sayNumber(q.m || 12); if (!q.m) demoDone(); } };
+          var e = gapTo(goalT), k = Math.abs(e) / 5;
+          if (!k) return null;
+          return { el: side(e), ms: k * 550 + 600, act: function () { run(k, function () { t += e > 0 ? 5 : -5; }, 550, function () { return back12 ? mod(-t, 60) : mod(t, 60); }, demoDone); } };
+        }
+        if (gapTo(hourT) === 0 || gapTo(goalT) === 0) hourDone = true;
+        var g = gapTo(hourDone ? goalT : hourT);
+        return g ? side(g) : null;
+      }
+      // The shorter way round; exactly half way goes forwards, so the count goes up.
+      var near = function (d) { d = mod(d, 360); return d > 180 ? d - 360 : d; };
+      var off = { short: near(answer.short - short), long: near(answer.long - long) };
+      var w = Math.abs(off.short) > 7 ? 'short' : Math.abs(off.long) > 7 ? 'long' : null;
+      if (!w) return null;
+      var size = w === 'short' ? 15 : 30, turns = Math.round(Math.abs(off[w]) / size), way = off[w] > 0 ? 1 : -1;
+      if (ctx.watching) {
+        if (which !== w || !rung[w]) return { el: pick[w], ms: 700, act: function () { choose(w); rung[w] = true; if (w === 'long') phase = 3; drawGuide(); H.sayNumber(w === 'short' ? q.h : q.m || 12); } };
+        return { el: side(way), ms: turns * 500 + 600, act: function () {
+          run(turns, function () { if (w === 'short') short += way * size; else long += way * size; }, 500,
+            w === 'long' && q.m ? function () { return Math.round(mod(long, 360) / 6); } : null, function () { if (w === 'long') demoDone(); });
+        } };
+      }
+      return which !== w ? pick[w] : side(way);
+    }
     function clearBeam() { if (beam) beam.innerHTML = ''; }
     function settled() {       // the child has let go, or tapped
       if (dead || locked) return;
@@ -168,6 +263,8 @@
       clock = add('div', 'lc-clock', H.props.clock({ h: 12, m: 0, minutes: ctx.stop === 31 }));
       clock.tabIndex = 0; clock.setAttribute('role', 'slider'); clock.setAttribute('aria-label', 'Clock. Arrow keys turn the long hand.');
       beam = add('div', 'lc-beam');
+      guide = add('div', 'lc-beam');
+      for (var n = 0; n < 12; n++) { marks.push(add('div', '')); marks[n].style.cssText = 'width:2px;height:2px;pointer-events:none'; }
       snick = add('div', 'lc-snick'); snick.style.opacity = 0;
       if (q.kind === 'time') { port = add('div', 'lc-port'); port.setAttribute('role', 'img'); }
       else {
@@ -224,16 +321,51 @@
       var big = '<b>' + wordsFor(q) + '</b>';
       card.innerHTML = pictureCard ? ferryCard() + big : big;
     }
-    // Stop 21: the ferry's clock is the only clue for a child who can't read yet, so it is shown big, the ferry small.
+    // The ferry's clock is the only clue for a child who can't read yet, so it is shown big, the ferry small.
     function ferryCard() {
       var art = H.props.ferry({ h: q.h, m: q.m });
-      if (ctx.stop !== 21) return '<div class="lc-art">' + art + '</div>';
       return '<div class="lc-art lc-two"><span class="lc-face">' + art.replace('viewBox="0 0 360 240"', 'viewBox="147 35 98 98"') + '</span><span class="lc-boat">' + H.props.ferry({}) + '</span></div>';
     }
 
     // ---- pictures to put in order ----
     var names = q.cards || q.lengths;
-    function itemArt(v) { return q.kind === 'order' ? scene(v) : lengthArt(v); }
+    function itemArt(v) { return q.kind === 'order' ? scene(v) : lengthArt(v, ctx.helping ? v / 5 : undefined); }
+    // What the places are for: the sun going across the day; or a slice that grows.
+    function slotArt(i, n) {
+      var f = i / (n - 1);
+      return q.kind === 'order' ?
+        svg('<path d="M10,70 Q50,4 90,70" fill="none"' + st(3) + ' stroke-dasharray="5 6"/><path d="M6,72 H94"' + st(3) + '/>' + sun(10 + 80 * f, 70 - 132 * f * (1 - f) - 2, 12) + '<text x="50" y="97" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="26" fill="' + INK + '">' + (i + 1) + '</text>') :
+        svg(circle(50, 44, 30, '#fff', 3) + wedge(50, 44, 28, 0, 60 + 210 * f, '#ff9a8f') + '<text x="50" y="97" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="24" fill="' + INK + '">' + (i + 1) + '</text>');
+    }
+    var counted = [], passed = false;
+    function light(k) { slots.forEach(function (s, i) { s.classList.toggle('is-next', i === k); }); }
+    function lightNext() { if (coach) light(values().indexOf(null)); }
+    // The red part of one length grows, counted in fives.
+    function countUp(m, draw) {
+      var i = 0, n = m / 5;
+      busy = true;
+      (function next() {
+        if (dead) return;
+        draw(++i); H.noise('tick'); H.sayNumber(i * 5);
+        if (i < n) later(next, 420); else busy = false;
+      })();
+      return n * 420 + 300;
+    }
+    function orderStep() {
+      if (busy) return false;
+      if (ctx.watching && q.kind === 'order' && !passed) return { el: slots[0], to: slots[slots.length - 1], ms: 1500, act: function () { passed = true; slots.forEach(function (_, i) { later(function () { light(i); H.noise('tick'); }, i * 550); }); later(lightNext, slots.length * 550); } };
+      if (ctx.watching && q.kind === 'sort') {
+        var un = items.filter(function (it) { return !counted[it.home]; })[0];
+        if (un) {
+          var ms = un.v / 5 * 420 + 300;
+          return { el: un.el, ms: ms, act: function () { counted[un.home] = true; countUp(un.v, function (i) { un.el.innerHTML = lengthArt(un.v, i); }); } };
+        }
+      }
+      var wrong = items.filter(function (it) { return it.slot >= 0 && it.v !== answer[it.slot]; })[0];
+      if (wrong) return wrong.el;
+      var k = values().indexOf(null);
+      return k < 0 ? null : items.filter(function (it) { return it.v === answer[k] && it.slot < 0; })[0].el;
+    }
     function itemName(v) { return q.kind === 'order' ? NAMES[v] : v + ' minutes'; }
     function place() {
       items.forEach(function (it) {
@@ -245,7 +377,8 @@
     function values() { return slots.map(function (_, i) { var it = inSlot(i); return it ? it.v : null; }); }
     function put(it, slot) {
       if (slot >= 0) { var other = inSlot(slot); if (other && other !== it) other.slot = it.slot; }
-      it.slot = slot; H.noise('tick'); place(); hideWhy();
+      it.slot = slot; H.noise('tick'); place(); hideWhy(); lightNext();
+      if (ctx.watching && q.kind === 'order' && slot >= 0) H.sayNumber(slot + 1);
       if (mending) {
         var v = values();
         if (v.every(function (x) { return x !== null; })) {
@@ -259,7 +392,7 @@
     function firstFree() { var v = values(); return v.indexOf(null); }
     function buildOrder() {
       names.forEach(function (v, i) {
-        slots.push(add('div', 'lc-slot', '<span>' + (i + 1) + '</span>'));
+        slots.push(add('div', 'lc-slot', slotArt(i, names.length)));
       });
       names.forEach(function (v, i) {
         var it = { v: v, home: i, slot: -1, el: btn('lc-item', itemName(v), itemArt(v)) };
@@ -297,10 +430,7 @@
       var hour = /trip/.test(q.ask), end = q.ask === 'half-turn' ? 180 : 360, r = 41;
       var s = circle(50, 50, 46, '#fffdf4', 3) + wedge(50, 50, r, 0, end * Math.min(1, turn), hour ? '#a9ccff' : '#ff9a8f') + faceMarks(50, 50, r);
       s += '<g class="lc-sweep" style="transform-origin:50px 50px;transform:rotate(' + end * turn + 'deg)">' + (hour ? path('M46,52 L46,32 H40 L50,19 L60,32 H54 L54,52 Z', '#2f6fd0') : path('M48,54 L48.5,22 H45 L50,11 L55,22 H51.5 L52,54 Z', '#ec4b42')) + '</g>' + circle(50, 50, 4, '#ffc737');
-      for (var i = 1; i <= (count || 0); i++) {
-        var b = i * Math.PI / 6, x = 50 + 28 * Math.sin(b), y = 50 - 28 * Math.cos(b);
-        s += circle(x, y, i === count ? 7.2 : 6.6, i === count ? '#ffd02e' : '#fff', i === count ? 2 : 1) + '<text x="' + x + '" y="' + (y + 3.2) + '" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="9" fill="' + INK + '">' + i * 5 + '</text>';
-      }
+      s += countMarks(50, 50, 28, count || 0, hour ? 1 : 5, 6.6);
       if (q.ask === 'two-trips') s += sun(10, 11, 8) + moon(90, 14);
       return svg(s);
     }
@@ -308,27 +438,64 @@
       var sym = { '<': 'M62,14 L28,35 L62,56', '>': 'M38,14 L72,35 L38,56', '=': 'M28,25 H72 M28,45 H72' }[c];
       return svg('<path d="' + sym + '" fill="none"' + st(9) + '/><text x="50" y="' + (innerHeight <= 500 ? 90 : 84) + '" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="' + (innerHeight <= 500 ? 21 : 17) + '" fill="' + INK + '">' + { '<': 'less than', '>': 'more than', '=': 'equals' }[c] + '</text>', '0 0 100 90');
     }
+    var gapDay = -1;
+    function weekArt() {
+      var today = DAYS.indexOf(q.today), to = (today + (q.ask === 'tomorrow' ? 1 : 6)) % 7, s = '';
+      for (var i = 0; i < 7; i++) {
+        var x = 1 + i * 32, on = i === today, next = hop === 2 && i === to;
+        s += '<g class="lc-d' + i + '">' + (on && hop || next ? '<rect x="' + (x - 1) + '" y="7" width="32" height="32" rx="9" fill="#e4572e"/>' : '') + nest(svg(dayArt(i)), x + (on && hop || next ? 2 : 0), on && hop || next ? 10 : 8, on && hop || next ? 26 : 30, on && hop || next ? 26 : 30) + '</g>';
+        if (on) s += sun(x + 15, 4, 4);
+      }
+      if (hop === 2) { var a = 16 + today * 32, b = 16 + to * 32; if (Math.abs(a - b) < 40) s += path('M' + a + ',40 Q' + (a + b) / 2 + ',54 ' + b + ',40', 'none', 3); }
+      [0, 1, 2].forEach(function (i) {
+        var x = 26 + i * 62, want = (q.ask === 'tomorrow' ? 2 : 0) === i, fill = i === 1 ? today : want ? gapDay : -1;
+        s += '<g' + (want ? ' class="lc-gap"' : i === 1 ? ' class="lc-today"' : '') + '><rect x="' + x + '" y="55" width="48" height="44" rx="8" fill="' + (i === 1 ? '#ffe08a' : want ? '#fff' : '#e6dfd0') + '"' + st(want ? 3.5 : 2) + (want && fill < 0 ? ' stroke-dasharray="7 5"' : '') + '/>' +
+          (fill >= 0 ? nest(svg(dayArt(fill)), x + 6, 59, 36, 36) : want ? '<text x="' + (x + 24) + '" y="88" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="30" fill="' + INK + '">?</text>' : '') + (i === 1 ? sun(x + 42, 58, 7) : '') + '</g>';
+      });
+      return svg(s + path(q.ask === 'tomorrow' ? 'M82,108 H146 M139,103 l8,5 l-8,5' : 'M144,108 H80 M87,103 l-8,5 l8,5', 'none', 3), '0 0 224 116');
+    }
+    function drawWeek() { banner.querySelector('.lc-art').innerHTML = weekArt(); }
+    var fives = [ctx.helping ? 9 : undefined, ctx.helping ? 9 : undefined], sign = null;
+    function compareArt() {
+      var one = function (i) { return lengthArt(q.lengths[i], fives[i] === 9 ? q.lengths[i] / 5 : fives[i]); };
+      return svg(nest(one(0), 0, 0, 100, 118) + nest(one(1), 160, 0, 100, 118) + '<g class="lc-gap"><rect x="108" y="28" width="44" height="44" rx="9" fill="#fff" stroke="' + INK + '" stroke-width="3"' + (sign ? '' : ' stroke-dasharray="7 6"') + '/>' +
+        (sign ? '<path d="' + { '<': 'M141,37 L119,50 L141,63', '>': 'M119,37 L141,50 L119,63', '=': 'M118,43 H142 M118,57 H142' }[sign] + '" fill="none"' + st(6) + '/>' : '') + '</g>', '0 0 260 118');
+    }
+    var tallied = ctx.helping;
+    function choiceStep() {
+      if (busy) return false;
+      if (ctx.watching && q.kind === 'day') {
+        var today = DAYS.indexOf(q.today), to = (today + (q.ask === 'tomorrow' ? 1 : 6)) % 7, tile = function (i) { return banner.querySelector('.lc-d' + i); };
+        if (hop === 0) return { el: tile(today), ms: 900, act: function () { hop = 1; drawWeek(); H.say(q.today.toLowerCase()); } };
+        if (hop === 1) { var from = tile(today), on = tile(to); return { el: from, to: on, ms: 1100, act: function () { hop = 2; later(function () { drawWeek(); H.noise('tick'); }, 600); busy = true; later(function () { busy = false; }, 700); } }; }
+      }
+      if (ctx.watching && q.kind === 'compare') {
+        var k = fives[0] === undefined ? 0 : fives[1] === undefined ? 1 : -1;
+        if (k >= 0) return { el: banner.querySelectorAll('.lc-art > svg > svg')[k], ms: q.lengths[k] / 5 * 420 + 300, act: function () { countUp(q.lengths[k], function (i) { fives[k] = i; banner.querySelector('.lc-art').innerHTML = compareArt(); }); } };
+      }
+      if (ctx.watching && q.kind === 'fact' && !tallied) return { el: banner.querySelector('.lc-art'), ms: steps() * pace() + 500, act: function () { tallied = true; sweep(true); } };
+      return chosen === answer ? null : choices.filter(function (c) { return c.v === answer; })[0].el;
+    }
+    function steps() { return q.unit === 'minutes' ? answer / 5 : answer; }
+    function pace() { return q.unit === 'minutes' ? 450 : 320; }
+
     function buildChoices() {
       var list, label, html;
       if (q.kind === 'day') {
-        list = DAYS; label = function (d) { return d; }; html = function (d) { return '<span>' + d + '</span>'; };
-        banner = add('div', 'lc-card', '<b>Today is ' + q.today + '.</b><b>' + (q.ask === 'tomorrow' ? 'Tomorrow is &hellip;' : 'Yesterday was &hellip;') + '</b><div class="lc-art">' +
-          svg([0, 1, 2].map(function (i) {
-            var x = 10 + i * 62, want = (q.ask === 'tomorrow' ? 2 : 0) === i;
-            return '<rect x="' + x + '" y="6" width="56" height="44" rx="8" fill="' + (i === 1 ? '#ffe08a' : want ? '#fff' : '#e6dfd0') + '"' + st(want ? 4 : 2) + (want ? ' stroke-dasharray="7 6"' : '') + '/>' + (i === 1 ? sun(x + 28, 28, 11) : want ? '<text x="' + (x + 28) + '" y="39" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="32" fill="' + INK + '">?</text>' : '');
-          }).join('') + path(q.ask === 'tomorrow' ? 'M70,60 H146 M138,54 l9,6 l-9,6' : 'M128,60 H52 M60,54 l-9,6 l9,6', 'none', 3.4), '0 0 200 70') + '</div>');
+        list = DAYS; label = function (d) { return d; }; html = function (d) { return svg(dayArt(DAYS.indexOf(d))) + '<span>' + d + '</span>'; };
+        banner = add('div', 'lc-card', '<b>Today is ' + q.today + '.</b><b>' + (q.ask === 'tomorrow' ? 'Tomorrow is &hellip;' : 'Yesterday was &hellip;') + '</b><div class="lc-art">' + weekArt() + '</div>');
         banner.setAttribute('role', 'img'); banner.setAttribute('aria-label', 'Today is ' + q.today + '. What ' + (q.ask === 'tomorrow' ? 'is tomorrow?' : 'was yesterday?'));
       } else if (q.kind === 'compare') {
         list = ['<', '=', '>']; label = function (c) { return { '<': 'less than', '>': 'more than', '=': 'equals' }[c]; }; html = lengthChoice;
-        banner = add('div', 'lc-card', '<div class="lc-art">' + svg(nest(lengthArt(q.lengths[0]), 0, 0, 100, 118) + nest(lengthArt(q.lengths[1]), 160, 0, 100, 118) + '<rect class="lc-gap" x="108" y="28" width="44" height="44" rx="9" fill="#fff" stroke="' + INK + '" stroke-width="3" stroke-dasharray="7 6"/>', '0 0 260 118') + '</div>');
+        banner = add('div', 'lc-card', '<div class="lc-art">' + compareArt() + '</div>');
         banner.setAttribute('role', 'img'); banner.setAttribute('aria-label', q.lengths[0] + ' minutes and ' + q.lengths[1] + ' minutes');
       } else {
         list = [6, 12, 24, 30, 60]; label = function (n) { return n + ' ' + q.unit; }; html = function (n) { return '<span style="font-size:1.5em">' + n + '</span>'; };
-        banner = add('div', 'lc-card', '<b>' + FACT[q.ask] + '</b><div class="lc-art">' + factArt(1) + '</div><b>= ? ' + q.unit + '</b>');
+        banner = add('div', 'lc-card', '<b>' + FACT[q.ask] + '</b><div class="lc-art">' + factArt(1, ctx.helping ? steps() : 0) + '</div><b>= ? ' + q.unit + '</b>');
         banner.setAttribute('role', 'img'); banner.setAttribute('aria-label', FACT[q.ask] + '. How many ' + q.unit + '?');
       }
       list.forEach(function (c) {
-        var b = btn('lc-btn lc-choice', label(c), html(c));
+        var b = btn('lc-btn lc-choice' + (q.kind === 'day' ? ' lc-day' : ''), label(c), html(c));
         b.dataset.v = c; choices.push({ v: c, el: b });
         b.addEventListener('click', function () {
           if (q.kind === 'day') { var said = list[choices.findIndex(function (c) { return c.el === b; })]; if (said) H.say(said.toLowerCase()); }
@@ -341,7 +508,11 @@
         });
       });
     }
-    function mark(c) { chosen = c; choices.forEach(function (o) { o.el.classList.toggle('is-on', o.v === c); o.el.setAttribute('aria-pressed', o.v === c); }); }
+    function mark(c) {
+      chosen = c; choices.forEach(function (o) { o.el.classList.toggle('is-on', o.v === c); o.el.setAttribute('aria-pressed', o.v === c); });
+      if (q.kind === 'day') { gapDay = c === null ? -1 : DAYS.indexOf(c); drawWeek(); }
+      if (q.kind === 'compare') { sign = c; banner.querySelector('.lc-art').innerHTML = compareArt(); }
+    }
 
     // ---- where everything goes ----
     function fitText() {
@@ -397,6 +568,8 @@
       if (clockQ) {
         var d = clock.offsetWidth;
         at(beam, clock.offsetLeft, clock.offsetTop, d, d);
+        at(guide, clock.offsetLeft, clock.offsetTop, d, d);
+        marks.forEach(function (m, i) { var p = spot(i, 88.5); at(m, clock.offsetLeft + d * p.x / 300 - 1, clock.offsetTop + d * p.y / 300 - 1, 2, 2); });
         var ss = d * .3; at(snick, Math.min(W - ss, clock.offsetLeft + d * .8), clock.offsetTop + d * .06, ss, ss);
       }
       if (ordering) layoutOrder(W, Hh, a, land);
@@ -427,7 +600,7 @@
       }
       L.slots.concat(L.tray).forEach(function (b) { b.x += side; });
       W = full;
-      slots.forEach(function (s, i) { var b = L.slots[i]; at(s, b.x, b.y, b.w, b.h); s.style.fontSize = b.h * .35 + 'px'; });
+      slots.forEach(function (s, i) { var b = L.slots[i]; at(s, b.x, b.y, b.w, b.h); });
       place();
       var foot = innerHeight - a.bottom, th = Math.min(Math.max(foot, 76), 170);
       if (land) { var tw = Math.min(side - 4, 120); if (tw > 40) at(twill, 2, Hh - tw / .63, tw, tw / .63); else at(twill, 2, innerHeight - a.top - 70, 44, 70); }
@@ -440,9 +613,9 @@
       else per = n === 3 ? 3 : (land || W > 600 ? 5 : 3);
       var rows = Math.ceil(n / per);
       bw = Math.min((W - g * (per + 1)) / per, 220);
-      bh = q.kind === 'compare' ? Math.min(bw * .9, Hh * .3) : q.kind === 'day' ? Math.min(96, (Hh * (land ? .4 : .55) - g * rows) / rows) : Math.min(120, bw, Hh * .2);
+      bh = q.kind === 'compare' ? Math.min(bw * .9, Hh * .3) : q.kind === 'day' ? Math.min(96, (Hh * (land ? .4 : .5) - g * rows) / rows) : Math.min(120, bw, Hh * .2);
       bh = Math.max(52, bh);
-      var ctl = rows * bh + (rows - 1) * g, ch = Math.min(Hh - ctl - g * 3, land ? Hh * .72 : q.kind === 'compare' ? W * .62 : q.kind === 'day' ? Hh * .36 : W * 1.05);
+      var ctl = rows * bh + (rows - 1) * g, ch = Math.min(Hh - ctl - g * 3, land ? Hh * .72 : q.kind === 'compare' ? W * .62 : q.kind === 'day' ? Hh * .42 : W * 1.05);
       var cw = Math.min(W - g * 2, q.kind === 'compare' ? ch * 2.1 : q.kind === 'day' ? Math.max(ch * 1.7, 320) : ch * 1.25);
       var y0 = Math.max(0, (Hh - ch - ctl - g * 2) / 2);
       at(banner, (W - cw) / 2, y0, cw, ch);
@@ -459,7 +632,7 @@
     function hostW_(Hh) { return Math.min(130, Hh * .2); }
 
     if (clockQ) buildClock(); else if (ordering) buildOrder(); else buildChoices();
-    layout();
+    layout(); drawGuide(); if (ordering && ctx.helping) light(0);
     function relayout() { layout(); later(layout, 60); }
     window.addEventListener('resize', relayout);
     later(layout, 60);
@@ -543,7 +716,7 @@
       if (q.kind === 'day') {
         var i = DAYS.indexOf(q.today);
         choices[i].el.style.background = '#ffe08a';
-        choices[i].el.innerHTML = '<span>' + q.today + '</span><small>today</small>';
+        choices[i].el.innerHTML = svg(dayArt(i)) + '<span>' + q.today + '</span><small>today</small>';
         wob(choices[i].el);
         note = add('div', 'lc-card lc-why', '<b>' + DAYS[(i + 6) % 7] + ' &rarr; ' + q.today + ' &rarr; ' + DAYS[(i + 1) % 7] + '</b>');
         at(note, banner.offsetLeft, banner.offsetTop + banner.offsetHeight * .7, banner.offsetWidth, banner.offsetHeight * .3); note.style.zIndex = 3;
@@ -556,13 +729,14 @@
     // The hand goes round again, slowly, and the colour follows it.
     function sweep(counting) {
       var art = banner.querySelector('.lc-art'), n = 0, turns = q.ask === 'two-trips' ? 2 : 1;
-      var fives = counting && q.unit === 'minutes' ? answer / 5 : 0, steps = fives || 16;
+      var counts = counting ? steps() : 0, n2 = counts || 16;
       return new Promise(function (ok) {
         (function next() {
           if (dead) return ok();
-          n++; art.innerHTML = factArt(n / steps * turns, fives ? n : 0);
-          if (fives || n % 4 === 0) H.noise('tick');
-          if (n < steps) later(next, fives ? 600 : 180); else ok();
+          n++; art.innerHTML = factArt(n / n2 * turns, counts ? n : 0);
+          if (counts || n % 4 === 0) H.noise('tick');
+          if (counts && ctx.watching) H.sayNumber(q.unit === 'minutes' ? n * 5 : n);
+          if (n < n2) later(next, counts ? pace() : 180); else ok();
         })();
       });
     }
@@ -596,13 +770,24 @@
     function bellEl() { return document.querySelector('.hb-bell'); }
 
     return {
+      goal: function () {
+        if (clockQ) return card.querySelector('.lc-face') || card.querySelector('.lc-art') || card;
+        if (ordering) return slots;
+        return q.kind === 'fact' ? banner.querySelector('.lc-art') : banner.querySelector('.lc-gap');
+      },
+      match: function () {
+        if (clockQ) return clock;
+        if (ordering) return items.filter(function (it) { return it.slot >= 0; }).map(function (it) { return it.el; });
+        return choices.filter(function (c) { return c.v === chosen; }).map(function (c) { return c.el; });
+      },
+      step: function () { return clockQ ? clockStep() : ordering ? orderStep() : choiceStep(); },
       answer: function () {
-        if (clockQ) return moved ? value() : null;
+        if (clockQ) return moved && !busy ? value() : null;
         if (ordering) { var v = values(); return v.some(function (x) { return x === null; }) ? null : v; }
         return chosen;
       },
       right: function () {
-        locked = true; hideWhy(); pose('happy'); if (scn) scn.still(false);
+        locked = true; hideWhy(); pose('happy'); if (scn) scn.still(false); if (ordering) light(-1);
         if (clockQ) {
           clearBeam(); ferryIn();
           H.say(['yes'].concat(voiceFor(q)));
@@ -683,7 +868,7 @@
       destroy: function () {
         dead = true; mending = null; timers.forEach(clearTimeout);
         window.removeEventListener('resize', relayout);
-        if (scn && lastLight && lastLight !== 'day') scn.set({ time: 'day' });
+        if (scn && lastLight && lastLight !== 'day') sky('day');
       },
       test: {       // press the real controls
         right: function () { load(answer); },
@@ -738,36 +923,6 @@
     return { at: at };
   }
   function pier(s) { s.at(svg('<path d="M4,6 H396 V30 H4 Z" fill="#c98d4e"' + st(4) + '/><path d="M40,30 V60 M140,30 V60 M260,30 V60 M360,30 V60"' + st(14, '#a9682f') + '/>', '0 0 400 60'), 0, 252, 400, 48); }
-  function bubble(inner) { return svg('<path d="M8,8 H112 Q118,8 118,16 V66 Q118,74 110,74 H44 L20,94 L26,74 H12 Q4,74 4,66 V16 Q4,8 8,8 Z" fill="#fff"' + st(3) + '/>' + inner, '0 0 122 98'); }
-  function number(n) { return '<text x="61" y="58" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="48" fill="' + INK + '">' + n + '</text>'; }
-  function nightcap() { return svg(path('M8,52 Q22,6 66,14 Q86,20 90,52 Q70,30 64,52 Z', '#4f86e6', 3) + path('M6,50 H66 V62 H6 Z', '#fff', 3) + circle(89, 56, 9, '#fff', 3), '0 0 100 68'); }
-  // Twill's head is at about a third across and near the top of his drawing.
-  function story() {
-    return [
-      { ms: 5000, draw: function (el) {
-        var s = tale(el); pier(s);
-        s.at(H.props.clock({ h: 12, m: 15 }), 180, 20, 220, 220);
-        s.at(H.who.twill({ pose: 'point', look: 'right' }), 40, 78, 124, 196);
-        var b = s.at(bubble(number(3)), 90, 8, 100, 80);
-        move(b, [{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], { duration: 2400, fill: 'backwards' });
-      }, noise: 'twill' },
-      { ms: 4600, draw: function (el) {
-        var s = tale(el, true); pier(s);
-        for (var i = 0; i < 9; i++) { var e = s.at(svg(path('M10,1 L12,8 L19,10 L12,12 L10,19 L8,12 L1,10 L8,8 Z', '#fff4bd', 1), '0 0 20 20'), 20 + (i * 137) % 360, 4 + (i * 53) % 90, 20, 20); move(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 200 + i * 250, fill: 'backwards' }); }
-        s.at(H.who.twill({ pose: 'oops', look: 'left' }), 150, 62, 134, 212);
-      } },
-      { ms: 5200, draw: function (el) {
-        var s = tale(el, true); pier(s);
-        s.at(H.props.clock({ h: 12, m: 0 }), 150, 26, 200, 200);
-        var m = window.MASCOTS ? s.at(window.MASCOTS.melody({ pose: 'point' }), 310, 150, 90, 110) : null;
-        if (m) { m.querySelector('svg').style.transform = 'scaleX(-1)'; move(m, [{ transform: 'translate(20%,10%)' }, { transform: 'translate(-35%,-22%)', offset: .5 }, { transform: 'translate(-10%,-4%)' }], { duration: 1800, delay: 500, fill: 'both' }); }
-        s.at(H.who.twill({ pose: 'happy', look: 'ahead' }), 10, 80, 124, 196);
-        s.at(nightcap(), 44, 62, 66, 45);
-        setTimeout(function () { if (el.isConnected) H.noise('twill'); }, 1800);
-      } }
-    ];
-  }
-
   function prompt(q) {
     var ids = q.kind === 'time' || q.kind === 'hands' ? ['turn'].concat(voiceFor(q)) :
       q.kind === 'day' ? [q.today.toLowerCase(), q.ask] :
@@ -779,13 +934,39 @@
     return first ? ['lets-try'].concat(ids) : ids;
   }
 
+  // A turn that looks or works differently has its own name, and its own show.
+  function task(q) {
+    if (q.kind === 'day') return q.ask;
+    if (q.kind === 'fact') return q.unit;
+    if (q.kind !== 'time') return q.kind;
+    return q.to ? 'to' : q.m === 45 ? 'quarter-to' : q.m === 15 ? 'quarter' : played === 31 ? 'fives' : q.m ? 'half' : 'oclock';
+  }
+  function sample(q) {
+    var name = task(q);
+    function time(h, m, sh, sm) { return { kind: 'time', h: h, m: m, start: { h: sh, m: sm } }; }
+    if (name === 'order') return { kind: 'order', cards: ['bed', 'wake', 'lunch'] };
+    if (name === 'yesterday') return { kind: 'day', today: 'Thursday', ask: name };
+    if (name === 'tomorrow') return { kind: 'day', today: 'Tuesday', ask: name };
+    if (name === 'oclock') return time(3, 0, 1, 30);
+    if (name === 'half') return time(2, 30, 1, 0);
+    if (name === 'fives') return time(3, 20, 2, 30);
+    if (name === 'quarter') return time(4, 15, 3, 30);
+    if (name === 'quarter-to') return time(3, 45, 3, 30);
+    // Not 10 to: the hand would stop on the 10, and a child would learn to point at the number said.
+    if (name === 'to') { var x = time(3, 40, 3, 30); x.to = 20; x.toHour = 4; return x; }
+    if (name === 'hands') return { kind: 'hands', h: 3, m: 30, from: { short: 45, long: 0 } };
+    if (name === 'compare') return { kind: 'compare', lengths: [10, 25] };
+    if (name === 'sort') return { kind: 'sort', lengths: [20, 5, 10] };
+    return name === 'minutes' ? { kind: 'fact', ask: 'half-turn', unit: name } : { kind: 'fact', ask: 'one-trip', unit: name };
+  }
+
   var played = +new URLSearchParams(location.search).get('stop');
   H.play({
     mount: mount,
     questions: Q,
     game: {
       id: 'lighthouse-clock', title: 'Lighthouse Clock', who: 'twill', nextUrl: '/maths/harbour/', place: 'lamproom',
-      story: story, prompt: prompt, show: show,
+      task: task, sample: sample, prompt: prompt, show: show,
       cover: function (el) {
         var s = tale(el);
         s.at(H.props.clock({ h: 3, m: 0, minutes: played === 31 }), 100, 0, 300, 300);

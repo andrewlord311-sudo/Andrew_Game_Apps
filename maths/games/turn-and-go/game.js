@@ -74,8 +74,9 @@
     var home = kind === 'move' || kind === 'route' ? { x: q.boat.x, y: q.boat.y, deg: q.boat.face * 90 } : mid ? { x: 1, y: 1, deg: q.face * 90 } : null;
     var deck = kind === 'route' ? q.deck : kind === 'move' ? ['F', 'B'] : kind === 'turn' ? ['L', 'R'] : [];
     var max = kind === 'route' ? q.max : kind === 'move' ? 4 : 5;
+    var demo = !!(ctx.watching || ctx.helping);       // Watch me, or Your turn
     var stageKey = ctx.stop + ':' + ctx.stage, firstLook = !shown[stageKey];
-    shown[stageKey] = 1;
+    if (!demo) shown[stageKey] = 1;
     el.append(root);
     function add(tag, cls, html, into) { var e = make(tag, cls, html); (into || root).append(e); return e; }
     function btn(cls, label, html, into) { var b = add('button', cls, html, into); b.type = 'button'; b.setAttribute('aria-label', label); return b; }
@@ -187,8 +188,8 @@
     function placeTrack() { track.forEach(function (b, i) { if (L.slots) { var s = L.slots[i]; at(b, s.x, s.y, s.w, s.h); } }); }
     function changed() {
       if (boat && !locked) place(home, 0);
-      marks.corners = ''; if (!mending) { marks.taken = ''; marks.need = ''; } draw();
-      drawTrack();
+      marks.corners = ''; if (!mending) { marks.taken = ''; marks.need = ''; }
+      drawTrack(); preview(); draw();
       if (mending && Q.isRight(q, cards)) return mended();
       ctx.changed();
     }
@@ -370,11 +371,99 @@
       draw();
     }
 
+    // ---- watch me, your turn ----
+    var next = null, pointed = false, demos = 0;
+    // Each card shows where it will take the boat: the path lit, and a faint boat waiting at the end of it.
+    function preview() {
+      if (next) { next.remove(); next = null; }
+      if (!demo || !hasCards || !cards.length) return;
+      var t = trail(cards);
+      if (t.pts.length > 1) marks.taken = path(t.pts, '#ffe27a', 0);
+      if (kind === 'turn' && cards.every(function (c) { return c === cards[0]; }))
+        for (var i = 0; i < Math.min(4, cards.length); i++) marks.corners += corner(i, cards[0] === 'R' ? 1 : -1, false);
+      next = add('div', 'tg-thing tg-was tg-next', '<div>' + H.props.rowboat({ turn: t.end.deg }) + '</div><div>' + NOSE + '</div>', board);
+      next.querySelector('.tg-nose').style.cssText = 'transform-origin:90px 90px;transform:rotate(' + t.end.deg + 'deg)';
+      cellBox(next, t.end.x, t.end.y, kind === 'turn' ? 1.75 : 1.2);
+    }
+    // Forwards is the way the nose points; backwards is behind it. The squares are numbered along that way.
+    function noseArrow() {
+      var f = (q.boat.face + (q.way === 'forwards' ? 0 : 2)) % 4, pts = [{ x: home.x, y: home.y }], s = '';
+      for (var k = 1; k <= q.steps; k++) {
+        var x = home.x + STEP[f][0] * k, y = home.y + STEP[f][1] * k;
+        pts.push({ x: x, y: y });
+        s += '<circle cx="' + (x + .5) + '" cy="' + (y + .5) + '" r=".24" fill="#fff8ea"' + st(.04) + '/><text x="' + (x + .5) + '" y="' + (y + .62) + '" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size=".34" fill="' + INK + '">' + k + '</text>';
+      }
+      marks.help = path(pts, '#fff', 0, '.14 .2') + s;
+      draw();
+    }
+    // The square that is so and nearest the (first) rock: between two rocks, the middle.
+    function nearest() {
+      var best = null, far = 99;
+      for (var i = 0; i < size * size; i++) {
+        var x = i % size, y = Math.floor(i / size);
+        if (!Q.isRight(q, [x, y])) continue;
+        var d = q.rocks.reduce(function (t, r) { return t + Math.abs(x - r[0]) + Math.abs(y - r[1]); }, 0);
+        if (d < far) { far = d; best = [x, y]; }
+      }
+      return best;
+    }
+    // One example turn: the picture on the sign, the boat going round, its number lit.
+    function example(n) {
+      var art = sign.querySelector('.tg-art'), w = q.way === 'clockwise' ? 1 : -1;
+      art.innerHTML = pie(n, q.way); sign.querySelector('b').textContent = TURNS[n - 1] + ' turn';
+      H.say([TURNS[n - 1], 'turn']);
+      count(n, w);
+      setTimeout(function () { if (!dead) nums[n - 1].el.classList.add('is-on'); }, 250 + n * 950);
+    }
+    function sameAgain() {
+      sign.querySelector('.tg-art').innerHTML = pie(quartersOf(), q.way); sign.querySelector('b').textContent = words;
+      nums.forEach(function (o) { o.el.classList.remove('is-on'); }); marks.corners = ''; place(home, 0); draw();
+    }
+    function think(el, fn, ms) { return { el: el, act: fn, ms: ms }; }
+    function step() {
+      if (locked) return false;
+      if (kind === 'buoy') {
+        if (ctx.watching && !pointed) return think(board.querySelector('.tg-thing'), function () { pointed = true; lightRight(); H.say(q.where); }, 1400);
+        if (spot && Q.isRight(q, spot)) return null;
+        var a = nearest();
+        return cells[a[1] * size + a[0]];
+      }
+      if (kind === 'angles') {
+        // a quarter and a whole turn first, then back to the one asked
+        if (ctx.watching && demos < 3) {
+          var k = demos++, n = [1, 4][k];
+          if (k < 2) return think(sign.querySelector('.tg-art'), function () { nums.forEach(function (o) { o.el.classList.remove('is-on'); }); example(n); }, 250 + n * 950 + 500);
+          return think(sign.querySelector('.tg-art'), sameAgain, 500);
+        }
+        return chosen === quartersOf() ? null : nums[quartersOf() - 1].el;
+      }
+      if (ctx.watching && kind === 'move' && !pointed) return think(boat, function () { pointed = true; noseArrow(); H.say(q.way === 'forwards' ? 'forward' : 'backwards'); }, 1300);
+      if (cards.length && Q.isRight(q, cards)) return null;
+      var good = fix(q, cards), i = 0;
+      while (i < cards.length && cards[i] === good[i]) i++;
+      if (i < cards.length) return track[i];
+      return deckBtns.filter(function (o) { return o.c === good[i]; })[0].el;
+    }
+    // In Your turn the same wordless help is there from the start.
+    if (ctx.helping) {
+      if (kind === 'buoy') lightRight();
+      if (kind === 'move') noseArrow();
+    }
+
     return {
+      step: step,
+      goal: function () { return kind === 'route' ? chest : sign.querySelector('.tg-art'); },
+      match: function () {
+        if (kind === 'buoy') return buoy ? [].slice.call(board.querySelectorAll('.tg-thing')) : null;
+        if (kind === 'angles') return chosen ? nums[chosen - 1].el : null;
+        return kind === 'move' ? (track.length ? track.slice() : null) : next;
+      },
+      tally: function () { return kind === 'move' && cards.length ? cards.length : null; },
       answer: function () { return kind === 'buoy' ? spot : kind === 'angles' ? chosen : cards.length ? cards.slice() : null; },
       right: function () {
         locked = true;
         var p;
+        if (next) { next.remove(); next = null; }
         if (kind === 'buoy') { H.noise('splash'); buoy.classList.add('tg-wob'); p = wait(900); }
         else if (kind === 'angles') p = count(chosen, q.way === 'clockwise' ? 1 : -1);
         else p = row(cards);
@@ -501,41 +590,6 @@
   }
   function still() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
   function anim(e, frames, opt) { if (!still() && e && e.animate) e.animate(frames, opt); }
-  function map(upsideDown) {
-    return svg('<g transform="rotate(' + (upsideDown ? 180 : 0) + ' 60 45)"><path d="M6,8 L42,16 L78,6 L114,14 V82 L78,74 L42,84 L6,76 Z" fill="#fff3dc"' + st(3) + '/><path d="M42,16 V84 M78,6 V74" fill="none"' + st(1.5) + '/><path d="M20,66 C30,30 60,70 92,30" fill="none"' + st(3) + ' stroke-dasharray="6 7"/><path d="M86,22 l14,14 M100,22 l-14,14" fill="none"' + st(6, '#ec4b42') + '/><path d="M16,30 l9,-16 l9,16 Z" fill="#7dcb7a"' + st(2.5) + '/></g>', '0 0 120 90');
-  }
-  var WHOLE = 'M200,60 A90,90 0 1 1 199,60';
-  function ring(dash) { return svg('<path d="' + WHOLE + '" fill="none"' + st(9, '#fff') + ' stroke-dasharray="14 14" opacity="' + dash + '"/>', '0 0 400 300'); }
-  function story() {
-    return [
-      { ms: 5000, noise: 'fettle', draw: function (el) {
-        var s = tale(el);
-        var b = s.at(H.props.rowboat({ turn: 90 }), 30, 90, 190, 190);
-        anim(b, [{ transform: 'translateX(-40%)' }, { transform: 'translateX(30%)' }], { duration: 4600, fill: 'both' });
-        s.at(map(true), 220, 30, 170, 128);
-        s.at(H.props.chest(), 300, 190, 100, 87);
-      } },
-      { ms: 5000, draw: function (el) {
-        var s = tale(el);
-        s.at(ring(1), 0, 0, 400, 300);
-        var b = s.at(H.props.rowboat({ turn: 90 }), 135, 0, 130, 130);
-        anim(b, Array.from({ length: 9 }, function (_, i) { var a = i * Math.PI / 4; return { transform: 'translate(' + (Math.sin(a) * 69) + '%,' + ((1 - Math.cos(a)) * 69) + '%) rotate(' + i * 45 + 'deg)' }; }), { duration: 4400, fill: 'both' });
-      } },
-      { ms: 5000, noise: 'cheer', draw: function (el) {
-        var s = tale(el);
-        s.at(ring(.9), 0, 0, 400, 300);
-        s.at(H.props.rowboat({ turn: 90 }), 110, 0, 140, 140);
-        var f = s.at(H.props.flag(), 240, 10, 70, 98);
-        anim(f, [{ transform: 'translateY(-60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, delay: 500, fill: 'both' });
-        s.at(H.props.chest(), 30, 190, 120, 104);
-        if (window.MASCOTS) {
-          var m = s.at(window.MASCOTS.barnaby({ pose: 'cheer' }), 270, 150, 110, 140);
-          anim(m, [{ transform: 'none' }, { transform: 'translateY(-8%)' }, { transform: 'none' }], { duration: 600, delay: 1200, iterations: 4 });
-        }
-      } }
-    ];
-  }
-
   function prompt(q) {
     if (q.kind === 'buoy') return ['where-does-it-go', q.where];
     if (q.kind === 'move') return [q.way === 'forwards' ? 'forward' : 'backwards'].concat(H.numberIds(q.steps));
@@ -549,7 +603,20 @@
     questions: Q,
     game: {
       id: 'turn-and-go', title: 'Turn and Go', who: 'fettle', nextUrl: '/maths/harbour/', place: 'cove',
-      story: story, prompt: prompt, show: show,
+      prompt: prompt, show: show,
+      // Turns that work differently have their own show: two rocks, and going backwards.
+      task: function (q) { return q.kind === 'buoy' && q.where === 'between' ? 'between' : q.kind === 'move' && q.way === 'backwards' ? 'backwards' : q.kind; },
+      // One small turn for each. The half turns show what part of a whole the picture means.
+      sample: function (q) {
+        if (q.kind === 'buoy') {
+          var rocks = { above: [[2, 3]], below: [[2, 1]], left: [[3, 2]], right: [[1, 2]], between: [[1, 2], [3, 2]] }[q.where];
+          return { kind: 'buoy', size: 5, where: q.where, rocks: rocks };
+        }
+        if (q.kind === 'move') return { kind: 'move', size: 5, boat: { x: q.way === 'forwards' ? 1 : 3, y: 2, face: 1 }, way: q.way, steps: 2 };
+        if (q.kind === 'turn') return { kind: 'turn', turn: 'half', quarters: 2, face: 0 };
+        if (q.kind === 'angles') return { kind: 'angles', turn: 'half', way: 'clockwise', face: 0 };
+        return { kind: 'route', size: 4, boat: { x: 0, y: 3, face: 0 }, chest: [2, 1], rocks: [], deck: ['F1', 'F2', 'F3', 'L', 'R'], max: 3 };
+      },
       cover: function (el) {
         var s = tale(el);
         s.at(H.props.rowboat({ turn: 45 }), 40, 30, 250, 250);

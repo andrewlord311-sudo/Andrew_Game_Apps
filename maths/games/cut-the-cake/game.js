@@ -289,6 +289,49 @@
       groups: function () { return groups; },
       taken: function () { return polys.filter(function (p) { return taken.some(function (t) { return inside(t, p); }); }).length; },
       toggle: toggle,
+      isTaken: function (i) { return !!polys[i] && taken.some(function (t) { return inside(t, polys[i]); }); },
+      armed: function () { return armed === null ? null : pegs[armed]; },
+      // The middle of a piece, on the screen.
+      at: function (i) {
+        var p = centroid(polys[i]), m = root.getScreenCTM(), x = p[0] * w, y = p[1] * 100;
+        return { x: m.a * x + m.e, y: m.d * y + m.f };
+      },
+      // For the shows: the string is stretched from one dot to the other.
+      stretch: function (s, ms) {
+        var a = [s[0], s[1]], line = null, n = 0, of = 16;
+        var from = api.peg(s[0], s[1]); from.classList.add('is-on');
+        (function grow() {
+          if (!root.isConnected) return;
+          if (line) line.forEach(function (l) { l.remove(); });
+          if (++n > of) { from.classList.remove('is-on'); disarm(); add(s); return; }
+          line = string([a[0], a[1], a[0] + (s[2] - a[0]) * n / of, a[1] + (s[3] - a[1]) * n / of], pegG);
+          line.forEach(function (l) { l.setAttribute('pointer-events', 'none'); });
+          setTimeout(grow, ms / of);
+        })();
+      },
+      // Every piece laid on the first, turned or flipped to fit, a little step up each so all can be counted.
+      stack: function () {
+        function px(p) { return p.map(function (q) { return [q[0] * w, q[1] * 100]; }); }
+        // the lowest piece is the base, so the pile has room to grow
+        var base = polys.length - 1, P = px(polys[base]), cp = centroid(P), up = 0;
+        strings.style.display = pegG.style.display = 'none'; crumbs.innerHTML = '';
+        polys.forEach(function (poly, k) {
+          if (k === base) return;
+          up++;
+          var S = px(poly), cs = centroid(S), best = null;
+          [[1, 0, 0, 1], [-1, 0, 0, 1], [1, 0, 0, -1], [0, 1, -1, 0], [0, -1, 1, 0], [-1, 0, 0, -1], [0, 1, 1, 0], [0, -1, -1, 0]].forEach(function (m) {
+            var T = S.map(function (p) { var x = p[0] - cs[0], y = p[1] - cs[1]; return [m[0] * x + m[2] * y + cp[0], m[1] * x + m[3] * y + cp[1]]; });
+            var hit = 0;
+            for (var i = 0; i < 400; i++) { var pt = [(i % 20 + .5) * w / 20, (Math.floor(i / 20) + .5) * 5]; if (inside(pt, T) !== inside(pt, P)) hit--; }
+            if (!best || hit > best.hit) best = { hit: hit, m: m };
+          });
+          var m = best.m, e = cp[0] - (m[0] * cs[0] + m[2] * cs[1]) + up * 3, f = cp[1] - (m[1] * cs[0] + m[3] * cs[1]) - up * 7;
+          groups[base].parentNode.appendChild(groups[k]);
+          groups[k].style.transform = 'matrix(' + m.join(',') + ',' + e + ',' + f + ')';
+        });
+        groups[base].style.transform = '';
+        groups[base].parentNode.insertBefore(groups[base], groups[base].parentNode.firstChild);
+      },
       set: function (list, marks) { cuts = list.map(function (c) { return c.slice(); }); taken = []; crumbs.innerHTML = ''; labels.innerHTML = ''; apart = 0; disarm(); draw(); if (marks) { for (var i = 0; i < marks; i++) taken.push(centroid(polys[i])); draw(); } },
       undo: function () { if (locked || !cuts.length) return; cuts.pop(); crumbs.innerHTML = ''; H.tick(); changed(); },
       lock: function (v) { locked = v; if (v) disarm(); },
@@ -382,6 +425,35 @@
     if (ctx.scene) ctx.scene.still(true);
     function bell() { return document.querySelector('.hb-bell'); }
 
+    // In the show and the first go the counting is done out loud, where a child can see it.
+    var showing = !!(ctx.watching || ctx.helping), demoing = showing, busy = false;
+    function demo(run) { busy = true; run().then(function () { if (alive()) { busy = false; ctx.changed(); } }); return false; }
+    function hurry() { demoing = busy = false; }     // the test hooks do not wait for the counting
+    function tap(e) { return { el: e, act: function () { e.dispatchEvent(new MouseEvent('click')); } }; }
+    function mid(e) { var r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+    // Count 1, 2, 3 on the things themselves; then the last number goes into its place in the fraction.
+    function counting(points, into) {
+      var tags = [], n = points.length;
+      return points.reduce(function (chain, p, i) {
+        return chain.then(function () {
+          if (!alive()) return;
+          var t = make('b', 'ct-num', String(i + 1)); t.style.left = p.x + 'px'; t.style.top = p.y + 'px';
+          document.body.append(t); tags.push(t); H.say(num(i + 1)); H.tick();
+          return wait(380);
+        });
+      }, Promise.resolve()).then(function () {
+        if (!alive() || !n) return;
+        var z = mid(into), t = tags[n - 1]; t.style.left = z.x + 'px'; t.style.top = z.y + 'px';
+        return wait(700).then(function () {
+          if (!alive()) return;
+          into.textContent = n; into.classList.add('ct-lit'); H.noise('bob');
+          tags.forEach(function (e) { e.remove(); });
+          return wait(200);
+        });
+      });
+    }
+    function half(i) { return card.querySelectorAll('.ct-order .ct-f b')[i]; }     // 0 top, 1 bottom
+
     function set(e, x, y, w, h) { e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.width = Math.max(0, w) + 'px'; e.style.height = Math.max(0, h) + 'px'; }
     // Order at the top (or left), the cake as big as it will go, keys below (or right), Snick in the corner.
     function arrange() {
@@ -434,6 +506,8 @@
 
     function finishView(v) {
       view = v;
+      var t = v.test;
+      v.test = { right: function () { hurry(); t.right(); }, wrong: function () { hurry(); t.wrong(); }, mend: function () { hurry(); t.mend.call(t); } };
       var right = v.right, slip = v.slip, reveal = v.reveal, ghost = v.ghost;
       v.ghost = function () { document.body.classList.remove('ct-hover'); return ghost(); };
       v.right = function () { lock(true); pose('happy'); return right(); };
@@ -446,7 +520,7 @@
       v.destroy = function () {
         turns++; shares.forEach(function (s) { s.destroy(); });
         document.body.classList.remove('ct-hover');
-        document.querySelectorAll('.ct-fly').forEach(function (f) { f.remove(); });
+        document.querySelectorAll('.ct-fly, .ct-num').forEach(function (f) { f.remove(); });
         document.removeEventListener('harbour:place', arrange); window.removeEventListener('resize', arrange);
       };
       arrange();
@@ -469,11 +543,43 @@
         set(target, W - tw - (beside ? 0 : (W - tw) / 2), beside ? (Ht - th) / 2 : Ht - th, tw, th);
       };
       after.push(fit);
-      var c = cake(box, { shape: q.shape, ratio: q.ratio, pegs: pegsFor(q.shape, q.parts), pick: taking, parts: q.parts, flavour: flavour + q.parts, onChange: function () { kept = false; undo.disabled = !c.cuts().length; changed(); } });
+      var c = cake(box, { shape: q.shape, ratio: q.ratio, pegs: pegsFor(q.shape, q.parts), pick: taking, parts: q.parts, flavour: flavour + q.parts, onChange: function () { kept = false; undo.disabled = !c.cuts().length; if (demoing && taking) tally_(); changed(); } });
+      var evenCut = function () {
+        var sizes = c.polys().map(area);
+        return sizes.length === q.parts && Math.max.apply(null, sizes) - Math.min.apply(null, sizes) < .02 * (q.shape === 'circle' ? .8 : 1);
+      };
+      // Taking: first the equal parts are counted (the bottom number), then the ones taken (the top).
+      var counted = false, topped = false, noted = false;
+      var tally_ = function () {
+        if (busy || !evenCut()) return;
+        var all = c.polys().map(function (p, i) { return i; });
+        if (!counted) { counted = true; demo(function () { return wait(300).then(function () { return counting(all.map(c.at), half(1)); }); }); return; }
+        if (c.taken() !== q.take) { topped = false; return; }
+        if (!topped) { topped = true; demo(function () { return wait(300).then(function () { return counting(all.filter(c.isTaken).map(c.at), half(0)); }); }); }
+      };
+      // The next string towards a fair cut, from however the cake is now.
+      var cutStep = function () {
+        var key_ = function (s) { return [s.slice(0, 2), s.slice(2)].map(String).sort().join(); };
+        var want = cutsOf(), have = c.cuts().map(key_), good = want.map(key_);
+        if (have.some(function (h) { return good.indexOf(h) < 0; })) return undo;
+        var s = want.filter(function (w) { return have.indexOf(key_(w)) < 0; })[0];
+        if (!s) return undo;
+        var a = c.peg(s[0], s[1]), b = c.peg(s[2], s[3]), held = c.armed();
+        if (held === a) return tap(b);
+        if (held === b) return tap(a);
+        if (held) return tap(held);
+        return { el: a, to: b, act: function () { c.stretch(s, 700); }, ms: 950 };
+      };
       if (taking) order(frac(q.take, q.parts) + '<span>of the cake</span>', q.take + ' out of ' + q.parts + ' of the cake');
       else {
         var name = q.parts === 2 ? 'halves' : 'quarters';
-        var o = order(friends(q.parts) + '<span>' + name + '</span>' + (q.done ? mini(q.shape, q.ratio, q.done) + '<span class="ct-new">a new way</span>' : ''), q.parts + ' equal parts' + (q.done ? ', cut a new way' : ''));
+        // The way already used, with a "not this" sign; then the same cake whole again, with a question mark.
+        var newWay = function () {
+          var w = W100(q.ratio), blank = mini(q.shape, q.ratio, []).replace('ct-old', 'ct-blank').replace('Already cut like this', 'Another way?');
+          var no = '<g transform="translate(' + (w - 2) + ' 6) scale(.72)"><circle r="42" fill="#fff"/><circle r="33" fill="none" stroke="' + INK + '" stroke-width="13"/><path d="M-23,-23 L23,23" stroke="' + INK + '" stroke-width="13"/></g>';      // the same "not this way" sign as in Build a Boat
+          return '<span class="ct-ways">' + mini(q.shape, q.ratio, q.done).replace('</svg>', no + '</svg>') + '<b>&rarr;</b>' + blank.replace('</svg>', '<text x="' + w / 2 + '" y="76" text-anchor="middle" font-family="Fredoka One,Quicksand" font-size="76" fill="' + INK + '">?</text></svg>') + '</span>';
+        };
+        var o = order(friends(q.parts) + '<span>' + name + '</span>' + (q.done ? newWay() + '<span class="ct-new">a new way</span>' : ''), q.parts + ' equal parts' + (q.done ? ', cut a new way' : ''));
       }
       var undo = key('Lift the last string', '<svg viewBox="0 0 40 40" width="36" height="36"><path d="M9,18 Q20,6 31,16 Q38,27 24,32" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/><path d="M4,8 L8,23 L22,18 Z" fill="' + INK + '"/></svg>', function () { c.undo(); });
       undo.disabled = true;
@@ -498,8 +604,32 @@
         })(0);
       };
       return finishView({
+        goal: function () { return card.firstChild; },
+        match: function () { return c.groups(); },
+        step: function () {
+          if (busy) return false;
+          if (q.done && !noted) {          // not the way on the card: it fades
+            noted = true;
+            var old = card.querySelector('.ct-old');
+            return demo(function () {
+              var box_ = make('span', 'ct-not'); old.replaceWith(box_); box_.append(old);
+              move(box_, [{ transform: 'scale(1)' }, { transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 900, iterations: 2 });
+              return wait(1800);
+            });
+          }
+          if (!taking) return Q.isRight(q, c.cuts()) ? null : cutStep();
+          if (!evenCut()) return cutStep();
+          tally_();
+          if (busy) return false;
+          var g = c.groups(), n = c.taken();
+          for (var i = 0; i < g.length; i++) {
+            if (n < q.take && !c.isTaken(i)) return tap(g[i]);
+            if (n > q.take && c.isTaken(i)) return tap(g[i]);
+          }
+          return null;
+        },
         answer: function () {
-          if (!c.cuts().length) return null;
+          if (busy || !c.cuts().length) return null;
           if (!taking) return c.cuts();
           return c.taken() ? { cuts: c.cuts(), take: c.taken() } : null;
         },
@@ -509,7 +639,14 @@
           if (target) { c.redraw(); kept = true; undo.disabled = !c.cuts().length; return; }
           c.set([]); c.pegs(true); undo.disabled = true;
         },
-        right: function () { H.say(praise(taking ? fracIds(q.take, q.parts) : ['equal-parts'])); return surprise(); },
+        right: function () {
+          H.say(praise(taking ? fracIds(q.take, q.parts) : ['equal-parts']));
+          if (!showing || taking) return surprise();
+          // The pieces laid on each other: all the same size.
+          H.noise('snick'); parted(.24);
+          return wait(700).then(function () { if (!alive()) return; c.stack(); H.noise('bob'); return wait(2000); })
+            .then(function () { if (alive()) return surprise(); });
+        },
         slip: function (a) {
           if (taking && ctx.stop === 30 && ctx.stage === 1 && !target) {
             target = make('div', 'ct-target'); target.setAttribute('role', 'img'); target.setAttribute('aria-label', 'Finished like this: ' + q.take + ' out of ' + q.parts);
@@ -590,7 +727,7 @@
         var b = make('button', 'ct-pick'); b.type = 'button'; b.setAttribute('aria-label', id === 'left' ? 'The first piece' : 'The second piece');
         var s = svg('svg', { viewBox: -6 + ' ' + -6 + ' ' + (w + 12) + ' ' + (112 + DEEP), preserveAspectRatio: 'xMidYMid meet' });
         svg('rect', { x: 0, y: 0, width: w, height: 100, fill: 'none' }, s);      // unseen: the whole cake's box, to measure by
-        svg('rect', { x: -5, y: -5, width: w + 10, height: 110 + DEEP, rx: 7, fill: '#fffdf7' }, s);      // a plate, so the pale cake shows
+        svg('rect', { 'class': 'ct-plate', x: -5, y: -5, width: w + 10, height: 110 + DEEP, rx: 7, fill: '#fffdf7' }, s);      // a plate, so the pale cake shows
         pieceArt(svg('g', { opacity: .38 }, s), [[0, 0], [1, 0], [1, 1], [0, 1]], w, FLAVOURS[flavour % FLAVOURS.length]);
         pieceArt(svg('g', { 'class': 'ct-part' }, s), poly, w, FLAVOURS[flavour % FLAVOURS.length]);
         b.append(s); b.addEventListener('click', function () { choose(id); });
@@ -632,7 +769,8 @@
         l.sort(function (a, b) { return b.hit - a.hit || a.n - b.n; });
         return l.slice(0, Math.round(Math.abs(area(poly)) * nx * ny)).sort(function (a, b) { return a.n - b.n; }).map(function (c) { return c.at; });
       };
-      var rearrange = function () {
+      var rearrange = function (keep) {
+        document.querySelectorAll('.ct-fly').forEach(function (f) { f.remove(); });
         var from = cells(q.left), to = cells(q.right), a = whereIn('left'), b = whereIn('right'), flies = [];
         from.forEach(function (c) {
           var f = make('i', 'ct-fly'), p = a([c[0], c[1]]), z = a([c[0] + c[2], c[1] + c[3]]);
@@ -648,14 +786,22 @@
             f.style.transitionDelay = (i % 12) * 40 + 'ms'; f.style.left = p[0] + 'px'; f.style.top = p[1] + 'px';
           });
           return wait(2800);
-        }).then(function () { flies.forEach(function (f) { f.remove(); }); if (alive()) buttons.left.querySelector('.ct-part').style.opacity = 1; });
+        }).then(function () { if (keep) return; flies.forEach(function (f) { f.remove(); }); if (alive()) buttons.left.querySelector('.ct-part').style.opacity = 1; });
       };
-      var truth = Q.answer(q);
+      var truth = Q.answer(q), moved = false;
       return finishView({
-        answer: function () { return picked; },
+        goal: function () { return [buttons.left.querySelector('.ct-part'), buttons.right.querySelector('.ct-part')]; },
+        match: function () { return picked ? buttons[picked].querySelector('.ct-plate') || buttons[picked] : null; },
+        step: function () {
+          if (busy) return false;
+          // One piece is moved on to the other first, and stays there: any over, or any gap?
+          if (!moved) { moved = true; return demo(function () { return rearrange(true); }); }
+          return picked === truth ? null : buttons[truth];
+        },
+        answer: function () { return busy ? null : picked; },
         lock: function () {},
         again: function () { picked = null; Object.keys(buttons).forEach(function (k) { buttons[k].classList.remove('is-on'); }); },
-        right: function () { H.say(praise(truth === 'same' ? ['the-same'] : [])); return truth === 'same' ? rearrange() : wait(1200); },
+        right: function () { H.say(praise(truth === 'same' ? ['the-same'] : [])); return truth === 'same' && !showing ? rearrange() : wait(1200); },
         slip: function () { H.say(truth === 'same' ? 'the-same' : 'lets-look'); return rearrange(); },
         help: function () {
           Object.keys(buttons).forEach(function (k) {
@@ -693,8 +839,17 @@
       };
       var plain = function () { share.places.forEach(function (p, i) { mark(i, false); }); };
       share.places.forEach(function (p, i) {
-        p.addEventListener('click', function () { if (writing || share.left() || p.dataset.locked) return; mark(i, !taken[i]); H.say(num(share.counts()[i])); ctx.changed(); });
+        p.addEventListener('click', function () { if (writing || share.left() || p.dataset.locked) return; mark(i, !taken[i]); H.say(num(share.counts()[i])); if (demoing) topUp(); ctx.changed(); });
       });
+      // The plates are counted for the bottom number, the taken plates for the top.
+      var counted = false, topped = false;
+      var takenList = function () { return share.places.filter(function (p, i) { return taken[i]; }); };
+      var over = function (p) { var r = p.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + Math.min(30, r.height / 3) }; };
+      var topUp = function () {
+        if (takenList().length !== q.take) { topped = false; return; }
+        if (!topped && !busy) { topped = true; demo(function () { return counting(takenList().map(over), half(0)); }); }
+      };
+      var taken_ = function () { return takenList().reduce(function (t, p) { return t + share.counts()[share.places.indexOf(p)]; }, 0); };
       var tiles = make('div', 'ct-row'), fracs = make('div', 'ct-row'), slotF, slotN;
       var nums = choices(result, [per, per * 2, per * 3, q.total - result, result - 1, result + 1, result + 2, q.total]);
       nums.forEach(function (n) {
@@ -711,6 +866,7 @@
         });
         var o2 = order('<span class="ct-slot">?</span><span>of ' + q.total + ' =</span><span class="ct-slot">?</span>', 'Write it: which part of ' + q.total + ' is taken, and how many', 'your-turn');
         slotF = o2.firstChild; slotN = o2.lastChild;
+        if (demoing) slotF.innerHTML = frac('?', '?');
         for (var i = 0; i < q.take; i++) mark(i, true);
         ctl.append(fracs, tiles);
       } else {
@@ -737,11 +893,41 @@
         })(0);
       };
       return finishView({
+        goal: function () { return card.firstChild; },
+        match: function () { return takenList(); },
+        // How many cherries are on the taken plates.
+        tally: function () { return demoing && (!writing || chosen) ? taken_() : 0; },
+        tallyAt: function () { var l = takenList(); return l[l.length - 1]; },
+        step: function () {
+          if (busy) return false;
+          if (!counted) {
+            counted = true;
+            return demo(function () {
+              return counting(share.places.map(over), half(1)).then(function () {
+                if (writing && alive()) { topped = true; return counting(takenList().map(over), half(0)); }
+              });
+            });
+          }
+          if (!writing) {
+            if (share.left()) {
+              // One at a time, to see that it is fair; in the show the rest then run on by themselves.
+              if (ctx.watching && share.counts()[0]) return { el: share.tin, act: function () { (function on_() { if (alive() && share.left()) { share.tin.click(); setTimeout(on_, 180); } })(); }, ms: 1500 };
+              return share.tin;
+            }
+            var n = share.counts();
+            if (!level()) return { el: share.places[n.indexOf(Math.max.apply(null, n))], to: share.places[n.indexOf(Math.min.apply(null, n))], act: function () { share.set(n.map(function () { return per; })); refresh(); } };
+            var up = takenList().length;
+            var next = share.places.filter(function (p, i) { return up < q.take ? !taken[i] : taken[i]; })[0];
+            if (ctx.watching && up && up < q.take) return { el: next, act: function () { for (var i = up; i < q.take; i++) share.places[i].click(); }, ms: 200 };
+            if (up !== q.take) return next;
+          } else if (!chosen || chosen[0] * q.parts !== q.take * chosen[1]) return card_(function (a, b) { return a * q.parts === q.take * b; });
+          return value === result ? null : tile(result);
+        },
         side: writing ? (innerHeight < 500 ? 130 : 180) : 0,
         tall: writing ? (innerHeight < 700 ? 150 : 172) : 0,
         lock: function (v) { share.places.forEach(function (p) { p.dataset.locked = v ? '1' : ''; }); tiles.style.pointerEvents = fracs.style.pointerEvents = v ? 'none' : ''; },
         answer: function () {
-          if (value === null) return null;
+          if (busy || value === null) return null;
           if (writing) return chosen ? { take: chosen[0], parts: chosen[1], result: value } : null;
           return level() && !share.left() ? value : -1;
         },
@@ -823,7 +1009,7 @@
         var cuts_ = show && show.cut != null ? show.cut : at;
         R(0, cm, 0, th, '#ff7fa8', {});
         if (covering) {
-          R(0, cm / 2, 0, th, '#ffd3e2', {}); L('1/2', cm / 4, 0, 26);
+          R(0, cm / 2, 0, th, '#ffd3e2', { 'class': 'ct-halfway' }); L('1/2', cm / 4, 0, 26);
           quarters.forEach(function (on, i) {
             var g = R(i * cm / 4, (i + 1) * cm / 4, th * 1.25, th, on ? '#ffc737' : 'rgba(255,253,247,.8)', on ? {} : { 'stroke-dasharray': '7 7' });
             g.setAttribute('class', 'ct-q');
@@ -851,8 +1037,13 @@
             }
             for (i = 0; i < q.parts; i++) {
               R(i * cm / q.parts, (i + 1) * cm / q.parts, off, wide, i < show.folds ? '#ffc737' : '#fffdf7', { 'class': 'ct-fold' });
-              L(cm / q.parts + '', (i + .5) * cm / q.parts, off, 22);
+              if (!show.bare) L(cm / q.parts + '', (i + .5) * cm / q.parts, off, 22);
             }
+          }
+          // In the show: the place to snip, where the taken parts end.
+          if (show && show.spot) {
+            var at2 = 28 + Q.answer(q) / cm * len;
+            svg('circle', { 'class': 'ct-spot', cx: up ? box2.mid : at2, cy: up ? at2 : box2.mid, r: 17, fill: '#fff27a', stroke: '#e4572e', 'stroke-width': 5 }, s);
           }
         }
       };
@@ -894,8 +1085,31 @@
       var goal = covering ? 2 : Q.answer(q);
       var tapUntil = function (v) { if (at === null) plus.click(); while (at !== v) (at < v ? plus : minus).click(); };
       var layUntil = function (n) { while (quarters.filter(Boolean).length) minus.click(); for (var i = 0; i < n; i++) plus.click(); };
+      var counted = false;
+      var folds = function (n) { return [].slice.call(s.querySelectorAll('.ct-fold'), 0, n).map(mid); };
       return finishView({
-        answer: function () { return covering ? covered() : at; },
+        goal: function () { return covering ? s.querySelector('.ct-halfway') : card.firstChild; },
+        match: function () { return covering ? [].slice.call(s.querySelectorAll('.ct-q'), 0, 2) : s.querySelectorAll('rect')[1]; },
+        tally: covering ? function () { return demoing ? quarters.filter(Boolean).length : 0; } : null,
+        step: function () {
+          if (busy) return false;
+          if (covering) {
+            var i = quarters[2] ? 2 : quarters[3] ? 3 : !quarters[0] ? 0 : !quarters[1] ? 1 : -1;
+            return i < 0 ? null : { el: s.querySelectorAll('.ct-q')[i], act: function () { layQ(i); } };
+          }
+          // Fold it: count the equal parts (bottom), count the ones taken (top), then snip where they end.
+          if (!counted) {
+            counted = true;
+            return demo(function () {
+              shown = { folds: 0, bare: true }; ribbonDraw(shown);
+              return wait(500).then(function () { if (alive()) return counting(folds(q.parts), half(1)); })
+                .then(function () { if (!alive()) return; shown = { folds: q.take, bare: true }; ribbonDraw(shown); return counting(folds(q.take), half(0)); })
+                .then(function () { if (!alive()) return; shown = { folds: q.take, spot: true }; ribbonDraw(shown); });
+            });
+          }
+          return at === goal ? null : { el: s.querySelector('.ct-spot') || along(goal / cm), act: function () { snipAt(goal); } };
+        },
+        answer: function () { return busy ? null : covering ? covered() : at; },
         lock: function (v) { lockedR = v; minus.disabled = plus.disabled = v; },
         again: function () { at = null; shown = helped ? (covering ? { help: true } : { folds: 0 }) : null; quarters = [false, false, false, false]; ribbonDraw(shown); },
         right: function () {
@@ -941,7 +1155,7 @@
     var coverDraw = function () {
       sv.innerHTML = ''; slotG = [];
       pieceArt(svg('g', {}, sv), outline(q.on), qw, ['#fff3dc', '#e9ab59']);
-      pieceArt(svg('g', {}, sv), halfShape, qw, ['#ffd3e2', '#ff5d8f']);
+      pieceArt(svg('g', { 'class': 'ct-halfway' }, sv), halfShape, qw, ['#ffd3e2', '#ff5d8f']);
       var half = svg('text', { x: qw * .25, y: 56, 'text-anchor': 'middle', 'font-family': 'Fredoka One,sans-serif', 'font-size': 17, fill: INK }, sv); half.textContent = '1/2';
       slots.forEach(function (p, i) {
         var g = svg('g', { 'class': 'ct-piece ct-hit', tabindex: 0, role: 'button', 'aria-label': 'Quarter place ' + (i + 1) }, sv), c = centroid(p);
@@ -961,6 +1175,13 @@
     coverDraw();
     var layN = function (n) { while (count4()) less.click(); for (var i = 0; i < n; i++) more.click(); };
     return finishView({
+      goal: function () { return sv.querySelector('.ct-halfway'); },
+      match: function () { return slotG.filter(function (g, i) { return on[i]; }); },
+      tally: function () { return demoing ? count4() : 0; },
+      step: function () {
+        var i = on[2] ? 2 : on[3] ? 3 : !on[0] ? 0 : !on[1] ? 1 : -1;
+        return i < 0 ? null : tap(slotG[i]);
+      },
       answer: function () { var n = count4(); if (!n) return null; return n === 2 && !(on[0] && on[1]) ? -1 : n; },
       lock: function (v) { lockedC = v; less.disabled = more.disabled = v; },
       again: function () { on = [false, false, false, false]; coverDraw(); },
@@ -1011,26 +1232,7 @@
     window.addEventListener('resize', arrange); arrange(); requestAnimationFrame(arrange); setTimeout(arrange, 0);
     return { t: t, cake: c, box: box, snick: sn, dollop: dl };
   }
-  var SLIVER = [[0.14, 0, 0.14, 1]], HALF = [[0.5, 0, 0.5, 1]];
-  var story = [
-    { noise: 'snick', ms: 4800, draw: function (el) {
-      var s = scene(el, { snick: 'happy' });
-      setTimeout(function () { if (s.t.isConnected) { s.cake.add(SLIVER[0]); s.cake.part(.3); } }, 900);
-    } },
-    { noise: 'dollop', ms: 4800, draw: function (el) {
-      var s = scene(el, { dollop: 'oops', cuts: SLIVER });
-      s.cake.part(.3);
-      var g = s.cake.groups(), a = g[0], p = s.cake.polys();
-      p.forEach(function (poly, i) { if (area(poly) < .3) a = g[i]; });
-      a.style.transform = 'translate(48px,6px)';
-    } },
-    { ms: 5200, draw: function (el) {
-      var s = scene(el, { snick: 'oops', dollop: 'idle', cuts: SLIVER });
-      s.cake.part(.3);
-      setTimeout(function () { if (s.t.isConnected) { s.cake.lay(); H.noise('snick'); } }, 800);
-      setTimeout(function () { if (!s.t.isConnected) return; s.cake.set([]); s.snick.innerHTML = H.who.snick({ pose: 'point' }); }, 3600);
-    } }
-  ];
+  var HALF = [[0.5, 0, 0.5, 1]], CROSS = HALF.concat([[0, 0.5, 1, 0.5]]);
 
   function prompt(q) {
     switch (q.kind) {
@@ -1041,15 +1243,38 @@
       case 'cover': return words('how-many', 'quarters');
     }
   }
-  var tried = '';
+  // One name for each kind of turn that looks or works differently.
+  function task(q) {
+    if (q.kind === 'cut') return 'cut-' + q.parts + (q.done ? '-new' : '');
+    if (q.kind === 'shape') return 'take';
+    if (q.kind === 'compare') return Q.answer(q) === 'same' ? 'compare-same' : 'compare';
+    if (q.kind === 'set') return q.take > 1 ? 'set-some' : 'set';
+    if (q.kind === 'cover') return q.on === 'ribbon' ? 'cover-ribbon' : 'cover';
+    return q.kind;
+  }
+  function sample(q) {
+    function cut(shape, parts, done) { return { kind: 'cut', shape: shape, ratio: 1, parts: parts, done: done }; }
+    return {
+      'cut-2': cut('circle', 2, null), 'cut-2-new': cut('square', 2, HALF), 'cut-4': cut('square', 4, null), 'cut-4-new': cut('square', 4, CROSS),
+      take: { kind: 'shape', shape: 'square', ratio: 1, take: 3, parts: 4 },
+      // Two shapes that do not look alike but are the same size: the one a child would not guess.
+      compare: { kind: 'compare', ratio: 1.6, left: [[0, 0], [0.25, 0], [0.25, 1], [0, 1]], right: [[0, 0], [0.5, 0], [0.5, 1], [0, 1]] },
+      'compare-same': { kind: 'compare', ratio: 1.6, left: [[0, 0], [0.5, 0], [0.5, 0.5], [0, 0.5]], right: [[0, 0], [0.25, 0], [0.25, 1], [0, 1]] },
+      set: { kind: 'set', take: 1, parts: 4, total: 8 }, 'set-some': { kind: 'set', take: 3, parts: 4, total: 8 },
+      ribbon: { kind: 'ribbon', cm: 12, take: 3, parts: 4 }, write: { kind: 'write', take: 3, parts: 4, total: 8 },
+      cover: { kind: 'cover', on: 'circle', ratio: 1 }, 'cover-ribbon': { kind: 'cover', on: 'ribbon', cm: 12 }
+    }[task(q)];
+  }
 
   H.play({
     mount: mount,
     questions: Q,
     game: {
       id: 'cut-the-cake', title: 'Cut the Cake', who: 'snick', place: 'bakery',
-      story: story,
-      prompt: function (q) { var first = tried !== q.kind; tried = q.kind; return (first ? ['lets-try'] : []).concat(prompt(q)); },
+      task: task,
+      after: { 'cut-2-new': 'cut-2', 'cut-4-new': 'cut-4' },
+      sample: sample,
+      prompt: prompt,
       show: show,
       cover: function (el) { var s = scene(el, { snick: 'happy', dollop: 'happy', top: .46, foot: .76 }); s.cake.set(HALF); },
       between: function (el, stop, sg) {
