@@ -195,7 +195,8 @@
 
     var boats = [10];
     if (q.kind === 'word' || q.boats === 2) boats = [10, 10];
-    var f = H.frame(sea, quay, { boats: boats, pieces: pieces, colour: colour, onChange: function (n) {
+    if (boats.length === 2 && !pieces) root.classList.add('aa-two');
+    var f = H.frame(sea, quay, { boats: boats, wholeBoat: true, pieces: pieces, colour: colour, onChange: function (n) {
       if (demo) return;
       ctx.changed();
       clearTimeout(nudge);
@@ -218,7 +219,7 @@
     function load2() { var c = f.counts(); return { tens: c.tens, ones: c.ones }; }
     function loaded() { return f.count() === q.n && (!two || load2().ones <= 19); }
     function mendedNow() { return loaded() && (!sameWay || load2().tens !== kept.tens); }
-    function showWay(el, w) { el.className = 'aa-way aa-full'; el.innerHTML = unrolled(w.tens, w.ones, colour); el.setAttribute('aria-label', w.tens + ' tens ' + w.ones + ' ones'); }
+    function showWay(el, w) { el.classList.add('aa-full'); el.innerHTML = unrolled(w.tens, w.ones, colour); el.setAttribute('aria-label', w.tens + ' tens ' + w.ones + ' ones'); }
     function keep() {
       if (kept) return ctx.changed();
       if (!f.count()) return;

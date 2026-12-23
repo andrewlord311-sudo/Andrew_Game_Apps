@@ -17,12 +17,12 @@
 ## Where things stand (23 Dec 2026, 00:35, fresh limit, resets 05:30). Queue: check Build a Boat + Turn and Go; child's-eye, two games each; then map, grown-ups page, printables; whole-site check; switch-on rehearsal; DONE.md
 | Piece | State | Next |
 |---|---|---|
-| All Aboard | Fixes part done when the limit hit; `builder-fix-3` finishing | Child's-eye |
+| All Aboard | Checked and fixed 23 Dec; `eye-2` looking as a child | Small fixes, then open its stops |
 | Mend the Jetty | PASSED both reviewers; stops open | Whole-site check |
 | Who's Hiding | PASSED both reviewers; stops open | Whole-site check |
-| Fair Shares | Checker's faults fixed 22 Dec | Child's-eye, then open its stops |
-| Two Ropes | Checker's faults fixed 22 Dec | Child's-eye, then open its stops |
-| Fill and Sail | Fixes part done when the limit hit; `builder-fix-3` finishing | Child's-eye |
+| Fair Shares | Checked and fixed 23 Dec; `eye-2` looking as a child | Small fixes, then open its stops |
+| Two Ropes | Checked and fixed 23 Dec; `eye-2` looking as a child | Small fixes, then open its stops |
+| Fill and Sail | Checked and fixed 23 Dec; `eye-2` looking as a child | Small fixes, then open its stops |
 | Cut the Cake | `builder-fix-5` on both | Child's-eye |
 | Catch of the Day | `builder-fix-5` on both | Child's-eye |
 | Shell Shop | All faults fixed 23 Dec, replayed | Child's-eye, then open stops 17, 28 |

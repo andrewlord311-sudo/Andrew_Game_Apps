@@ -2,6 +2,8 @@
    f = HARBOUR.frame(seaEl, quayEl, options)   seaEl takes the boats, quayEl what is waiting.
      boats: [10, 10, 1]  seats per boat (default [10]).   fill: how many start aboard.
      colour: hull colour.   onChange(count, 'in'|'out').
+     wholeBoat: true  where seats are under 44px, a tap anywhere on a boat takes its last Bob out
+               (or, if it is empty, puts one in).
      pieces: true  no seats: whole full boats (ten) and dinghies (one) are moored where the child drops them.
    Both kinds:
      f.count()            Bobs aboard            f.counts()  per boat, or {tens, ones} with pieces
@@ -144,6 +146,7 @@
         wire(b, seats.length - 1);
       }
       fleet.append(box); boats.push({ box: box, size: size, n: n });
+      if (opt.wholeBoat) box.addEventListener('click', function (e) { if (!e.target.closest('.hf-seat') && small(box.querySelector('.hf-seat'))) tapBoat(box); });
     });
     sea.append(fleet);
 
@@ -152,8 +155,16 @@
     queue.addEventListener('click', function () { if (!drag.dragged) add(); });
     queue.addEventListener('pointerdown', function (e) { if (!locked && count() < seats.length) drag.start(e, -1); });
 
+    // Seats too small to pick one by finger: the boat is the button. (A keyboard still picks a seat.)
+    function small(b) { return b.getBoundingClientRect().width < 44; }
+    function tapBoat(box) {
+      if (drag.dragged || (box === last.seat && Date.now() - last.at < 400)) return;
+      var mine = seats.map(function (b, i) { return i; }).filter(function (i) { return full[i] && seats[i].parentNode === box; });
+      if (mine.length ? remove(mine[mine.length - 1]) : add()) last = { seat: box, at: Date.now() };
+    }
     function wire(b, i) {
-      b.addEventListener('click', function () {
+      b.addEventListener('click', function (e) {
+        if (opt.wholeBoat && e.detail && small(b)) return tapBoat(b.parentNode);
         // A double tap on an empty seat loads one Bob, and doesn't lift it straight out again.
         if (drag.dragged || (b === last.seat && Date.now() - last.at < 500)) return;
         if (full[i]) remove(i); else if (add()) last = { seat: b, at: Date.now() };

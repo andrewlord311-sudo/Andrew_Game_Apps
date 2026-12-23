@@ -64,11 +64,16 @@
     for (i = 0; i <= end; i += 10) out += '<text x="' + x(i) + '" y="148" text-anchor="middle" font-size="20" fill="#2b2250" font-family="Fredoka One,sans-serif">' + i + '</text>';
     return '<svg class="fs-ruler" viewBox="0 0 440 160" role="img" aria-label="ruler">' + out + '</svg>';
   }
-  function purse(n, gone) {
-    var tens = '', ones = '';
-    for (var i = 0; i < (n / 10 | 0); i++) tens += H.props.coin({ value: '10p', fit: true });
-    for (i = 0; i < n % 10; i++) ones += H.props.coin({ value: '1p', fit: true });
-    return '<span class="fs-purse' + (gone ? ' fs-gone' : '') + '">' + (tens ? '<span>' + tens + '</span>' : '') + (ones ? '<span>' + ones + '</span>' : '') + '</span>';
+  // One purse. `out` is what is spent from it: those coins are marked as leaving. When there are not
+  // enough pennies to give, one 10p is shown changed into ten of them.
+  function purse(n, out) {
+    var t = n / 10 | 0, o = n % 10, tens = '', ones = '';
+    out = out || 0;
+    if (out % 10 > o) { t--; o += 10; }
+    function coin(v, gone) { var c = H.props.coin({ value: v, fit: true }); return gone ? '<span class="fs-gone">' + c + '</span>' : c; }
+    for (var i = 0; i < t; i++) tens += coin('10p', i >= t - (out / 10 | 0));
+    for (i = 0; i < o; i++) ones += coin('1p', i >= o - out % 10);
+    return '<span class="fs-purse">' + (tens ? '<span>' + tens + '</span>' : '') + (ones ? '<span>' + ones + '</span>' : '') + '</span>';
   }
   function sumHtml(q, shown) {
     var u = q.unit || '', ans = (shown == null ? '?' : shown) + u, text;
@@ -79,7 +84,7 @@
   }
   function moneyOrLength(q) {
     if (q.unit === 'cm') return ruler(q);
-    return '<span class="fs-coins">' + purse(q.a) + '<b>' + (q.kind === 'add' ? '+' : '&minus;') + '</b>' + purse(q.b, q.kind === 'take') + '</span>';
+    return '<span class="fs-coins">' + (q.kind === 'add' ? purse(q.a) + '<b>+</b>' + purse(q.b) : purse(q.a, q.b) + '<b>&minus;' + q.b + 'p</b>') + '</span>';
   }
 
   var turn = 0;
@@ -126,17 +131,32 @@
         if (bob && i < ones && i >= ones - bags && !bob.dataset.bag) { bob.innerHTML = H.bob({ suitcase: true }); bob.dataset.bag = '1'; }
       });
     }
+    // On a moored boat the number sits under the two rows of faces, never over one.
+    function placeMarks() {
+      [].forEach.call(dock.querySelectorAll('.fs-moored>.fs-label'), function (m) {
+        var b = m.parentNode, tall = Math.min(b.clientHeight, b.clientWidth * 78 / 120);
+        m.style.top = (b.clientHeight - tall) / 2 + tall * .67 + 'px';
+        m.style.fontSize = Math.max(11, Math.min(15, tall * .27)) + 'px';
+      });
+    }
     function label() {
       root.querySelectorAll('.fs-label').forEach(function (n) { n.remove(); });
       if (!numbers) return;
       [].forEach.call(dock.querySelectorAll('.fs-moored'), function (b, i) { b.append(make('span', 'fs-label', String((i + 1) * 10))); });
-      for (var i = 0; i < ones; i++) f.seats[i].append(make('span', 'fs-label', String(tens * 10 + i + 1)));
+      // Above the top row of Bobs, below the bottom row.
+      for (var i = 0; i < ones; i++) f.seats[i].append(make('span', 'fs-label ' + (i < 5 ? 'fs-above' : 'fs-below'), String(tens * 10 + i + 1)));
+      placeMarks();
     }
 
     /* ---- the full boats, moored in the bay: ten spots ---- */
     var NEXT = HULLS[(ctx.stage) % HULLS.length];
     function spot(i) {
       var m = ctx.place.moorings.at(Math.max(0, Math.min(9, i)));
+      // Low and wide, two rows of moorings leave no room for the sum above the sign: one row of ten.
+      if (innerWidth > innerHeight && innerHeight <= 500 && Math.abs(ctx.place.moorings.at(0).y - ctx.place.moorings.at(9).y) > 1) {
+        var k = Math.max(0, Math.min(9, i)), one = (innerWidth - 16 - 8 * 3 - 8) / 10;
+        return { left: 8 + k * (one + 3) + (k > 4 ? 5 : 0), top: 68, width: one, height: 44 };
+      }
       var w = m.w * innerWidth / 100, h = m.h * innerHeight / 100, tall = Math.max(44, h);
       return { left: m.x * innerWidth / 100, top: m.y * innerHeight / 100 - (tall - h) / 2, width: w, height: tall };
     }
@@ -409,6 +429,9 @@
       box(captain, hx, hy, dw, dh);
       sum.style.width = sum.style.height = '';
       sum.style.left = '0px';
+      // Low and wide, a long sum is set a little smaller so that it stays over the sign, off the boats.
+      sum.style.fontSize = '';
+      if (W > Ht && Ht <= 500 && sum.offsetWidth > 244) sum.style.fontSize = parseFloat(getComputedStyle(sum).fontSize) * 208 / (sum.offsetWidth - 36) + 'px';
       var sumH = sum.hidden ? 0 : sum.offsetHeight, sumW = sum.hidden ? 0 : sum.offsetWidth;
       var sw, sh, x, y, cw, bw, bh;
       if (two) {
@@ -446,12 +469,23 @@
         // A tenth of the boat's box is sky, which may lie over the moorings.
         box(water, (W - bw) / 2, y - sumH - 4 - bh - Math.max(0, space - bh * .92) / 2, bw, bh);
       }
+      if (three) {
+        // Two pontoons: side by side or one above the other, whichever draws bigger Bobs.
+        var pw = parseFloat(slot.style.width), ph = parseFloat(slot.style.height);
+        var side2 = Math.min((pw - 8) / 2, 2.23 * ph), over = Math.min(pw, 2.23 * (ph - 8) / 2);
+        slot.classList.toggle('fs-over', over > side2 * 1.1);
+        slot.classList.toggle('fs-big', Math.max(side2, over) < 220);
+      }
       if (card) {
-        var ct = Math.max(72, Ht * .1), cb = Ht - (Ht <= 500 ? 8 : 112), cwide = Math.min(W - 16, 760), cl = (W - cwide) / 2;
+        var low_ = Ht <= 500, ct = low_ ? 68 : Math.max(72, Ht * .1), cb = Ht - (Ht <= 500 ? 8 : 112), cwide = Math.min(W - 16, 760), cl = (W - cwide) / 2;
         if (Ht <= 500) { cwide = W - 104; cl = 8; }
         box(card, cl, ct, cwide, cb - ct);
-        var side = Math.min((cwide - 70) / 10.8, (cb - ct - 170) / 4.6), stack = Math.min((cwide - 40) / 5.4, (cb - ct - 210) / 9);
-        card.style.setProperty('--ruler', Math.max(120, cb - ct - 170) * 440 / 160 + 'px');
+        var used = low_ ? 130 : 170, rows = 0;
+        [].forEach.call(card.querySelectorAll('.fs-purse>span'), function (r) { rows += Math.ceil(r.children.length / 5); });
+        var side = Math.min((cwide - 70) / 10.8, (cb - ct - used) / 4.6), stack = Math.min((cwide - 40) / 5.4, (cb - ct - 210) / 9);
+        var single = q.unit === 'p' && q.kind === 'take';
+        if (single) { side = Math.min((cwide - 190) / 5.4, (cb - ct - used) / (rows / 2 * 2.3)); stack = Math.min((cwide - 40) / 5.4, (cb - ct - used - 50) / (rows / 2 * 2.3)); }
+        card.style.setProperty('--ruler', Math.max(100, cb - ct - used) * 440 / 160 + 'px');
         card.style.setProperty('--coin', Math.min(68, Math.max(side, stack)) + 'px');
         card.classList.toggle('is-stack', stack > side);
         // Only as tall as what is in it.
@@ -460,6 +494,7 @@
       }
       [].forEach.call(dock.querySelectorAll('.fs-moored'), function (b, i) { put(b, spot(i)); });
       [].forEach.call(dock.querySelectorAll('.fs-coming'), function (b, k) { put(b, spot(comingSpot(k))); });
+      placeMarks();
     }
 
     /* ---- the picture ---- */
@@ -566,11 +601,12 @@
         });
       }).then(function () {
         dock.append(dockBoat(t));
-        glow = 1; setWheels(wheels[0], t + 1, o); H.tick();
+        var hundreds = wheels[0] + (t === 9 ? 1 : 0), now = (t + 1) % 10;
+        glow = t === 9 ? 0 : 1; setWheels(hundreds, now, o); H.tick();
         move(art, [{ scale: 1 }, { scale: 1.12 }, { scale: 1 }], { duration: 500 });
         return wait(900);
       }).then(function () {
-        setWheels(wheels[0], t + 1, o - 10); H.tick();
+        setWheels(wheels[0], wheels[1], o - 10); H.tick();
         return wait(1600);
       }).then(function () { glow = null; paintSign(); busy = false; });
     }
@@ -636,7 +672,10 @@
           for (var i = 0; i < 3; i++) if (wheels[i] !== digits[i]) return [turns[i * 2]];
           return [];
         }
-        return touched ? [bell] : [turns[4], bell];
+        if (touched) return [bell];
+        // The first wheel that has to move, ones first; if none has to, only the bell.
+        for (var j = 2; j >= 0; j--) if (wheels[j] !== digits[j]) return [turns[j * 2], bell];
+        return [bell];
       },
       destroy: function () {
         gone = true; turn++; clearTimers(); clearFlying();

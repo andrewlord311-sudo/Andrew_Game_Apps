@@ -506,7 +506,10 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Finish fixes: Fill and Sail, All Aboard",
-   "start": "2026-12-23T00:33:44"
+   "start": "2026-12-23T00:33:44",
+   "tokens": 145627,
+   "result": "ok",
+   "end": "2026-12-23T01:11:00"
   },
   {
    "agent": "maths-builder",
@@ -537,6 +540,12 @@
    "model": "Sonnet",
    "job": "Fixes: Cut the Cake, Catch of the Day",
    "start": "2026-12-23T01:04:26"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Child's eye: Two Ropes, Fair Shares, Fill and Sail, All Aboard",
+   "start": "2026-12-23T01:11:40"
   }
  ]
 }
