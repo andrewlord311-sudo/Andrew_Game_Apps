@@ -15,9 +15,9 @@ for (var i = 0; i < 10; i++) S.circle(45 + (i % 5) * 30, 94 + Math.floor(i / 5) 
 S.path('M10,145 q10,-6 20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0', .8);
 S.text(105, 155, 'How many in the boat? How many seats are empty?', 5.4, 'middle');
 for (var i = 0; i < 10; i++) {
-  var x = 16 + (i % 5) * 36, y = 163 + Math.floor(i / 5) * 50;
-  S.rect(x, y, 34, 46, .5, { 'stroke-dasharray': '2.5 2' });
-  var c = x + 17, m = y + 20;
+  var x = 17 + (i % 5) * 37, y = 166 + Math.floor(i / 5) * 46;   // cards narrower than the seats are apart, so ten fit
+  S.rect(x, y, 28, 35, .5, { 'stroke-dasharray': '2.5 2' });
+  var c = x + 14, m = y + 14;
   [-1, 1].forEach(function (s) { S.path('M' + (c + s * 3) + ',' + (m + 9.5) + 'h' + s * 6 + 'v4q' + s * 4 + ',1 ' + s * 3 + ',5h' + (-s * 10) + 'z', .8, { fill: '#fff' }); });
   S.circle(c, m, 11.5, 1.1, { fill: '#fff' });
   [-5, 5].forEach(function (e) { S.el('ellipse', { cx: c + e, cy: m - 2, rx: 2, ry: 2.4, fill: '#000' }); S.el('circle', { cx: c + e + .7, cy: m - 3, r: .7, fill: '#fff' }); });
