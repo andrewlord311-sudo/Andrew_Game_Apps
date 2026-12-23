@@ -86,7 +86,8 @@
       "video": 20,
       "videoId": "-oQdh9H5xV0",
       "publishAfter": "2026-12-23T15:00:00Z",
-      "done": false
+      "done": true,
+      "wiredAt": "2026-12-23T17:10:36Z"
     },
     {
       "game": "draw_the_tune.html",
