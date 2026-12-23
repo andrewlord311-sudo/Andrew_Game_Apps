@@ -5,6 +5,7 @@
   if (!/[?&]stop=/.test(location.search)) history.replaceState(null, '', location.search ? location.search + '&stop=2' : '?stop=2');
 
   var INK = '#2b2250', turns = 0;
+  var shown = {};   // the hand carries a piece once, on each stage's first question
   var COLOUR = { square: '#5aa9f0', rect: '#ffd34d', tri: '#ff8a5c', bigtri: '#ff8fc0', ell: '#6fd06a' };
   var TINTS = ['#ff8fc0', '#ffd34d', '#5aa9f0', '#6fd06a', '#ff8a5c', '#b99bf0'];
   var SOLID = { cube: 'cube', cuboid: 'cuboid', sphere: 'sphere', pyramid: 'pyramid', 'square pyramid': 'pyramid', cylinder: 'cylinder' };
@@ -88,7 +89,9 @@
 
   function show(el, q, ctx) {
     var root = make('div', 'bb'), who = make('div', 'bb-who'), board = make('div', 'bb-board'), bench = make('div', 'bb-bench');
-    var serial = ++turns, mended = null, locked = false, view, parts = [], notes = [];
+    var serial = ++turns, mended = null, locked = false, view, parts = [], notes = [], refit = null;
+    var stageKey = ctx.stop + ':' + ctx.stage, firstLook = !shown[stageKey];
+    shown[stageKey] = 1;
     function alive() { return serial === turns; }
     function pose(p) { who.innerHTML = H.who.fettle({ pose: p }); }
     pose('idle');
@@ -97,6 +100,7 @@
     function bell() { return document.querySelector('.hb-bell'); }
     function changed() {
       if (!alive()) return;
+      if (refit) refit();
       ctx.changed();
       var a = view && view.answer();
       if (mended && a != null && Q.isRight(q, a)) { var done = mended; mended = null; lock(true); pose('happy'); done(); }
@@ -231,13 +235,22 @@
       var geo = { ox: 0, oy: 0, u: 80 }, slots = [];
       var holeSvg = make('div', 'bb-thing'), old = another ? make('div', 'bb-thing') : null, helpOn = false;
       root.insertBefore(holeSvg, bench); if (old) root.append(old);
-      // The first stage starts the right way up; then one needs a turn, then any.
+      // At first one piece needs a turn; then one that isn't square; then any.
       var turnsAt = q.tray.map(function (name, i) {
         if (another) return q.done[i].turn;
         var want = q.solution.filter(function (p) { return p.piece === name; })[q.tray.slice(0, i).filter(function (n) { return n === name; }).length];
         if (ctx.stage >= 3) return Math.floor(Math.random() * 4);
         return want.turn;
       });
+      if (ctx.stage === 1 && !another) {
+        var looks = function (i, t) { return S.keys(S.cells(q.shapes[q.tray[i]], t)).sort().join(); };
+        var wrong = [];
+        q.tray.forEach(function (n, i) {
+          var ways = [1, 2, 3].map(function (d) { return (turnsAt[i] + d) % 4; }).filter(function (t) { return looks(i, t) !== looks(i, turnsAt[i]); });
+          if (ways.length) wrong.push({ i: i, ways: ways });
+        });
+        if (wrong.length) { var w = wrong[Math.floor(Math.random() * wrong.length)]; turnsAt[w.i] = w.ways[Math.floor(Math.random() * w.ways.length)]; }
+      }
       if (ctx.stage === 2) {
         var odd = q.tray.map(function (n, i) { return i; }).filter(function (i) { return q.tray[i] !== 'square'; });
         if (odd.length) { var one = odd[Math.floor(Math.random() * odd.length)]; turnsAt[one] = (turnsAt[one] + 1) % 4; }
@@ -263,34 +276,93 @@
       }
       var pieces = S.pieces({
         root: root, shapes: q.shapes, names: q.tray, turns: turnsAt, outline: q.outline, colour: COLOUR,
-        reach: 1.6, board: function () { return geo; }, slot: function (i) { return slots[i] || { x: -200, y: -200, u: 44 }; },
+        reach: ctx.stage === 1 ? .8 : 1.6, board: function () { return geo; }, slot: function (i) { return slots[i] || { x: -200, y: -200, u: 44 }; },
         changed: changed
       });
 
       // Pieces on the bench, as near their true size as the bench allows, never under a finger's width.
-      function pack(box, min, max) {
-        var sizes = pieces.list.map(function (p) { return S.size(S.cells(q.shapes[p.name], turnsAt[p.i])); });
-        // min is for a piece's shorter side, so a two-square piece may be drawn at a smaller scale than a one-square one.
-        for (var square = 1; square >= 0; square--) for (var u = Math.max(min, max); u >= min / 2; u -= 2) {
-          var rows = [], row = null, gap = u > min + 6 ? 18 : 4;
-          sizes.forEach(function (s, i) {
-            var own = Math.max(u, min / Math.min(s.w, s.h));
-            var w = (square ? Math.max(s.w, s.h) : s.w) * own, h = (square ? Math.max(s.w, s.h) : s.h) * own;
-            if (!row || row.w + gap + w > box.w - 8) rows.push(row = { w: -gap, h: 0, l: [] });
-            row.l.push({ i: i, w: w, u: own }); row.w += gap + w; row.h = Math.max(row.h, h);
-          });
-          var tall = rows.reduce(function (t, r) { return t + r.h + gap; }, -gap);
-          var fits = tall <= box.h - 8 && rows.every(function (r) { return r.w <= box.w - 8; });
-          if (!fits && (square || u - 2 >= min / 2)) continue;
-          var y = box.y + (box.h - tall) / 2;
-          rows.forEach(function (r) {
-            var x = box.x + (box.w - r.w) / 2;
-            r.l.forEach(function (c) { slots[c.i] = { x: x + c.w / 2, y: y + r.h / 2, u: c.u }; x += c.w + gap; });
-            y += r.h + gap;
-          });
-          return;
-        }
+      // Usually each gets a square place, so turning moves nothing. On a small bench they share it as they are now,
+      // and it is packed again when a turned piece would hang off or lie on another.
+      var bench_ = null;
+      function sized(u, min, square) {
+        return pieces.list.map(function (p) {
+          var s = S.size(S.cells(q.shapes[p.name], p.turn)), own = Math.max(u, min / Math.min(s.w, s.h));
+          return { w: (square ? Math.max(s.w, s.h) : s.w) * own, h: (square ? Math.max(s.w, s.h) : s.h) * own, u: own };
+        });
       }
+      function rowsOf(list, W, H, gap) {
+        var rows = [], row = null, at = [];
+        list.forEach(function (s, i) {
+          if (!row || row.w + gap + s.w > W) rows.push(row = { w: -gap, h: 0, l: [] });
+          row.l.push(i); row.w += gap + s.w; row.h = Math.max(row.h, s.h);
+        });
+        var tall = rows.reduce(function (t, r) { return t + r.h + gap; }, -gap), y = 0;
+        if (tall > H || rows.some(function (r) { return r.w > W; })) return null;
+        rows.forEach(function (r) {
+          var x = (W - r.w) / 2;
+          r.l.forEach(function (i) { at[i] = { x: x, y: y + (r.h - list[i].h) / 2 }; x += list[i].w + gap; });
+          y += r.h + gap;
+        });
+        return { at: at, w: W, h: tall };
+      }
+      // When rows won't go: try every corner for each piece, biggest first.
+      function tuck(list, W, H, gap) {
+        var order = list.map(function (_, i) { return i; }).sort(function (a, b) { return list[b].w * list[b].h - list[a].w * list[a].h; });
+        var done = [], at = [], tries = 0;
+        function go(k) {
+          if (k === order.length) return true;
+          var i = order[k], w = list[i].w, h = list[i].h;
+          var xs = [0].concat(done.map(function (d) { return d.x + d.w + gap; })), ys = [0].concat(done.map(function (d) { return d.y + d.h + gap; }));
+          for (var b = 0; b < ys.length; b++) for (var a = 0; a < xs.length; a++) {
+            var x = xs[a], y = ys[b];
+            if (++tries > 20000 || x + w > W || y + h > H) continue;
+            if (done.some(function (d) { return x < d.x + d.w + gap && d.x < x + w + gap && y < d.y + d.h + gap && d.y < y + h + gap; })) continue;
+            done.push(at[i] = { x: x, y: y, w: w, h: h });
+            if (go(k + 1)) return true;
+            done.pop();
+          }
+          return false;
+        }
+        if (!go(0)) return null;
+        return { at: at, w: Math.max.apply(null, done.map(function (d) { return d.x + d.w; })), h: Math.max.apply(null, done.map(function (d) { return d.y + d.h; })) };
+      }
+      function pack(box, min, max) {
+        var W = box.w - 8, H = box.h - 8;
+        bench_ = { box: box, min: min, max: max, shared: false };
+        function lay(list, got) {
+          var x = box.x + (box.w - got.w) / 2, y = box.y + (box.h - got.h) / 2;
+          list.forEach(function (s, i) { slots[i] = { x: x + got.at[i].x + s.w / 2, y: y + got.at[i].y + s.h / 2, u: s.u }; });
+        }
+        for (var square = 1; square >= 0; square--) for (var u = Math.max(min, max); u >= min / 2; u -= 2) {
+          var list = sized(u, min, square), got = rowsOf(list, W, H, u > min + 6 ? 18 : 4);
+          if (got) { bench_.shared = !square; return lay(list, got); }
+        }
+        bench_.shared = true;
+        for (var v = Math.max(min, max); v >= min / 2; v -= 2) for (var gap = 4; gap >= 2; gap -= 2) {
+          var l = sized(v, min, 0), t = tuck(l, W, H, gap);
+          if (t) return lay(l, t);
+        }
+        var last = sized(min / 2, min, 0);
+        lay(last, rowsOf(last, W, 1e4, 2));
+      }
+      // Does every home still hold its piece, the way it is turned now?
+      function sits() {
+        var b = bench_.box;
+        var r = pieces.list.map(function (p, i) {
+          var s = S.size(S.cells(q.shapes[p.name], p.turn)), c = slots[i];
+          return { x: c.x - s.w * c.u / 2, y: c.y - s.h * c.u / 2, w: s.w * c.u, h: s.h * c.u };
+        });
+        return r.every(function (a, i) {
+          return a.x >= b.x + 3 && a.y >= b.y + 3 && a.x + a.w <= b.x + b.w - 3 && a.y + a.h <= b.y + b.h - 3 && r.every(function (c, k) {
+            return k <= i || a.x + a.w <= c.x + 1 || c.x + c.w <= a.x + 1 || a.y + a.h <= c.y + 1 || c.y + c.h <= a.y + 1;
+          });
+        });
+      }
+      refit = function () {
+        if (!bench_ || !bench_.shared || sits()) return;
+        pack(bench_.box, bench_.min, bench_.max);
+        pieces.arrange();
+      };
       parts.push(function (r) {
         var b = r.board, big = Math.min(r.W, r.H) >= 600;
         paintHull(b, false); put(bench, r.tray.x, r.tray.y, r.tray.w, r.tray.h);
@@ -368,6 +440,15 @@
           root.querySelectorAll('.bb-mark').forEach(function (m) { m.remove(); });
           var placed = pieces.placements();
           if (full() && Q.isRight(q, placed)) return [bell()];
+          // It shows how to move, not where: one piece towards the hole, once; after that, just the bench.
+          // Only a child putting a slip right is shown the place.
+          if (!mended) {
+            var first = firstLook && pieces.list.filter(function (p) { return !p.at; })[0];
+            if (!first) return [bench];
+            firstLook = false;
+            var from = first.el.getBoundingClientRect();
+            return [first.el, mark((from.left + from.width / 2 + geo.ox + z.w * geo.u / 2) / 2, (from.top + from.height / 2 + geo.oy + z.h * geo.u / 2) / 2)];
+          }
           var sol = S.solve(q.outline, q.shapes, q.tray, placed, accept);
           var loose = pieces.list.filter(function (p) { return !p.at; });
           if (sol && loose.length) {

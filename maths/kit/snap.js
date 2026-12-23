@@ -174,7 +174,7 @@
       if (at || key) {
         var now = S.size(cellsOf(p)), from = at || key, x = from.x + (z.w - now.w) / 2, y = from.y + (z.h - now.h) / 2;
         if (key) p.key = { x: Math.round(x), y: Math.round(y) };
-        else p.at = S.fit(api.open(p), o.shapes[p.name], p.turn, x, y, 1.1);
+        else p.at = S.fit(api.open(p), o.shapes[p.name], p.turn, x, y, Math.min(1.1, o.reach));
       }
       show(p);
       var svg = p.el.firstChild;

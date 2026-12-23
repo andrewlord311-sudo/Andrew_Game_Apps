@@ -27,8 +27,8 @@
 | Catch of the Day | `builder-fix-5` on both | Child's-eye |
 | Shell Shop | DONE: checker, child's-eye, fixes; stops open | Nothing |
 | Lighthouse Clock | DONE: checker, child's-eye, fixes; stops open | Nothing |
-| Build a Boat | Checker's faults: questions fixed; `builder-fix-6` on the rest of both | Child's-eye |
-| Turn and Go | Checker's faults: questions fixed; `builder-fix-6` on the rest of both | Child's-eye |
+| Build a Boat | Faults fixed and replayed; `eye-4` looking as a child | Small fixes, then open its stops (2, 15, 32; 20, 33) |
+| Turn and Go | Faults fixed and replayed; `eye-4` looking as a child | Small fixes, then open its stops (2, 15, 32; 20, 33) |
 | Grown-ups page, printables, map | Built; page check passes | Checker and child's-eye at stage 6; grown-ups page advice needs checking against the games |
 
 Never more than three agents at once: count the running ones before starting or resuming any.

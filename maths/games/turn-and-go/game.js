@@ -197,6 +197,12 @@
       if (mending && Q.isRight(q, spot)) return mended();
       ctx.changed();
     }
+    function overRow() {      // a spot in the middle of the row of cards, for the hand
+      var e = root.querySelector('.tg-over-row') || add('div', 'tg-over-row'), x = 0, y = 0;
+      deckBtns.forEach(function (d) { x += (d.el.offsetLeft + d.el.offsetWidth / 2) / deckBtns.length; y += (d.el.offsetTop + d.el.offsetHeight / 2) / deckBtns.length; });
+      e.style.left = x + 'px'; e.style.top = y + 'px';
+      return e;
+    }
     function mended() { var done = mending; mending = null; locked = true; if (done) done(); }
 
     // ---- everything to scale ----
@@ -253,6 +259,14 @@
         var trackH = trackRows * (Math.min(sw * 1.3, cw * 1.3) + 8);
         var deckRows = deck.length > 4 ? 2 : n ? 1 : 0, deckH = deckRows * (Math.max(58, cw * 1.15) + 8) + (nums.length ? 8 : 0);
         side = Math.min(W - 28, Hh - signH - trackH - deckH - 3 * m);
+        // A short screen: the water comes first, 36px a square. The card places make one short row and the rest closes up.
+        if (side < size * 36) {
+          m = 14;
+          if (signH) signH = 58;
+          if (hasCards) { trackRows = 1; trackH = 48; }
+          if (deck.length) deckH = deckRows * 60;
+          side = Math.min(W - 28, Hh - signH - trackH - deckH - 3 * m + 6);
+        }
         var total = signH + side + trackH + deckH + 3 * m, y = Math.max(0, (Hh - total) / 2);
         signAt(Math.max(8, (W - 360) / 2), y + 2, Math.min(360, W - 16), signH);
         y += signH + m;
@@ -422,6 +436,8 @@
         while (i < cards.length && cards[i] === good[i]) i++;
         if (!mending && !first) return [sign || chest, slots[Math.min(cards.length, max - 1)]];
         if (i < cards.length && (i >= good.length || cards[i] !== good[i])) return [track[i]];
+        // When one card is the whole answer, the hand stays over the row and leaves the choosing to the child.
+        if (!mending && good.length === 1) return [overRow(), slots[Math.min(cards.length, max - 1)]];
         var d = deckBtns.filter(function (o) { return o.c === good[i]; })[0];
         return d ? [d.el, slots[Math.min(cards.length, max - 1)]] : [];
       },
