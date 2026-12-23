@@ -84,7 +84,7 @@
     if (c.ask === 'most' || c.ask === 'fewest') return (v + 1) % q.counts.length;
     if (c.ask === 'order') return v.slice().reverse();
     if (c.ask === 'more') return q.counts[c.of[0]];                    // gives the bigger number
-    if (c.ask === 'howmany' && q.worth) return q.counts[c.of[0]] / q.worth === v ? v + 1 : q.counts[c.of[0]] / q.worth;  // counts pictures
+    if (c.ask === 'howmany' && q.worth) { var pics = Math.ceil(q.counts[c.of[0]] / q.worth); return pics === v ? v + 1 : pics; }  // counts pictures, a half as one
     return v + 1;
   }
   function answer(q) { return q.kind === 'cards' ? { card: 0, value: value(q, q.cards[0]) } : value(q, q); }

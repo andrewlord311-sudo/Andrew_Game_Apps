@@ -108,11 +108,15 @@
   }
   var FRACTIONS = [[1, 3], [1, 4], [2, 4], [3, 4]];
   var STAGES = {
-    19: [function () { return SHAPES.map(function (s) { return cutQ(s, 2, null); }); },
+    19: [function () {      // half of them show the string down the middle already done: find a different fair cut
+           return [{ w: 1, list: SHAPES.map(function (s) { return cutQ(s, 2, null); }) },
+                   { w: 1, list: SHAPES.map(function (s) { return cutQ(s, 2, ways(s[0], 2)[0]); }) }];
+         },
          function () {
-           var fresh = SHAPES.map(function (s) { return cutQ(s, 4, null); }), again = [];
-           SHAPES.forEach(function (s) { ways(s[0], 4).forEach(function (w) { again.push(cutQ(s, 4, w)); }); });
-           return [{ w: 1, list: fresh }, { w: 1, list: again }];
+           // Half the questions show the plain cross already done, so always cutting a cross wins only half.
+           var fresh = SHAPES.map(function (s) { return cutQ(s, 4, null); }), crossed = [], again = [];
+           SHAPES.forEach(function (s) { ways(s[0], 4).forEach(function (w, i) { (i ? again : crossed).push(cutQ(s, 4, w)); }); });
+           return [{ w: 1, list: fresh }, { w: 2, list: crossed }, { w: 1, list: again }];
          },
          compares,
          function () { return [{ w: 2, list: sets('set', 1, 2, 2, 20) }, { w: 1, list: sets('set', 1, 4, 4, 20) }]; }],

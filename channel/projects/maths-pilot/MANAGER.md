@@ -23,12 +23,12 @@
 | Fair Shares | Checker's faults fixed 22 Dec | Child's-eye, then open its stops |
 | Two Ropes | Checker's faults fixed 22 Dec | Child's-eye, then open its stops |
 | Fill and Sail | Fixes part done when the limit hit; `builder-fix-3` finishing | Child's-eye |
-| Cut the Cake | `checker-7` checking | Fixes, then child's-eye |
-| Catch of the Day | `checker-7` checking | Fixes, then child's-eye |
+| Cut the Cake | Checker's faults in REVIEW file (questions already fixed) | Fresh builder for both, then child's-eye |
+| Catch of the Day | Checker's faults in REVIEW file (questions already fixed) | Fresh builder for both, then child's-eye |
 | Shell Shop | `builder-fix-4` on the 7 faults | Child's-eye |
 | Lighthouse Clock | All four faults fixed by manager 22 Dec, replayed | Child's-eye, then open stops 21, 31 |
-| Build a Boat | Built, all three stops; snap.js | Fresh checker (with Turn and Go), then child's-eye |
-| Turn and Go | Built; cut-off words on the turn card fixed by manager (check at 4 sizes) | Fresh checker (with Build a Boat), then child's-eye |
+| Build a Boat | `checker-8` checking | Fixes, then child's-eye |
+| Turn and Go | `checker-8` checking | Fixes, then child's-eye |
 | Grown-ups page, printables, map | Built; page check passes | Checker and child's-eye at stage 6; grown-ups page advice needs checking against the games |
 
 Never more than three agents at once: count the running ones before starting or resuming any.
