@@ -42,8 +42,15 @@ Finished 23 December 2026. The section is **live but hidden**: no page links to 
 | 9 | Live, unlinked, noindex, with a tested switch | All twenty pages looked up on the live site; switch rehearsed on a copy | 214 links, no faults |
 | 10 | This file | | Here |
 
+## Clarity round (23 December, after Andrew played it)
+Andrew: "It looks beautiful. It is not obvious what you have to do for each game. The intro section to each game isn't really helping."
+- **The cause was shared by all twelve:** the intro told a story, nobody showed the move, and nothing showed what "finished" looks like.
+- **Now:** the stories are gone. The first time a child meets each kind of turn, the game plays one itself ("Watch me"), then the child does the same turn with a hand to help ("Your turn"), then the round starts. It can be skipped, and the eye button beside Home shows it again at any time.
+- **Blind check of all twelve** by reviewers who hadn't seen them: 125 of 127 new questions answered rightly from pictures alone (`REVIEW-clarity.md`).
+- **Still hardest without words:** the < and > signs, telling the time from words ("25 to 5"), and half crates in a picture chart. A short list of spoken lines that would help is in `voice/WISHLIST.md` (11 lines, 344 characters), for Andrew to agree. Nothing is recorded before 6 January.
+
 ## What to know
-- **After the reviewers' fault lists, the fixes were checked by the builder and the manager** (scripts, replays in both browsers, pictures). The reviewers did not look a second time at most games.
+- **After the reviewers' fault lists, the fixes were checked by the builder and the manager** (scripts, replays in both browsers, pictures). In the clarity round, new reviewers looked at every game again.
 - **The reviewers are AI.** No real child has played it. That is the best next test.
 - **Never tried on a real iPad.** Safari's engine on the Mac was used instead.
 - **Nobody has listened to the voices.** They were checked by transcript only.

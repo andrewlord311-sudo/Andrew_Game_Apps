@@ -222,7 +222,7 @@
         if (marks) return null;
         marks = pips();
         return { el: row()[0], to: marks[marks.length - 1], ms: 600 + marks.length * 420, act: function () {
-          marks.forEach(function (d, i) { soon(200 + i * 420, function () { d.style.visibility = ''; bob(d); H.sayNumber(q.lo + i + 1); }); });
+          marks.forEach(function (d, i) { soon(200 + i * 420, function () { d.style.visibility = ''; bob(d); H.sayNumber(+d.textContent); }); });      // what the mark says
         } };
       }
       if (q.kind === 'near') {

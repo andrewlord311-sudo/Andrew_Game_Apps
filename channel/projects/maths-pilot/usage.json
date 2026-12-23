@@ -798,6 +798,24 @@
    "tokens": 113449,
    "result": "ok",
    "end": "2026-12-23T08:58:53"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 8",
+   "start": "2026-12-23T12:40:20",
+   "tokens": 49357,
+   "result": "ok",
+   "end": "2026-12-23T12:41:22"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check the fixes after the pause",
+   "start": "2026-12-23T12:40:20",
+   "tokens": 175826,
+   "result": "ok",
+   "end": "2026-12-23T12:42:46"
   }
  ]
 }

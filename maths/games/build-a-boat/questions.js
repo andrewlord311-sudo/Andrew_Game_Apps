@@ -151,7 +151,7 @@
       case 'fetch': return range(0, q.tray.length - 1).filter(function (i) { return fits(q, i); })[0];
       case 'sides': return q.sides;
       case 'mirror': return q.cells.map(function (c) { return [5 - c[0], c[1]]; });
-      case 'print': return q.solid ? PRINTS[q.solid][0] : q.choices.filter(function (s) { return PRINTS[s].indexOf(q.print) >= 0; })[0];
+      case 'print': return q.solid ? PRINTS[q.solid].filter(function (p) { return q.choices.indexOf(p) >= 0; })[0] : q.choices.filter(function (s) { return PRINTS[s].indexOf(q.print) >= 0; })[0];
       case 'count': return COUNTS[q.solid][q.of];
       case 'sort': return range(0, q.items.length - 1).filter(function (i) { return RULES[q.rule](q.items[i].sides); });
     }

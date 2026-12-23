@@ -54,3 +54,5 @@ Delete the game's `story` and any code only it used. Keep cover, between and fin
 Check: `node tools/film.mjs <slug> 1:1 5:2 1:1@390x844 ...` films the shows, plays the practice turn and prints FAIL for anything stuck. Look at the sheets it names. Then `node tools/replay.mjs`.
 
 Found by the first blind test: a five-year-old needs to see *how many* and *when to stop*, so a symbol alone (12, a foghorn) needs its count shown as it grows. Two hands on screen at once confuse. More than about ten slow taps is boring: use `act` to do a run of them in one go. Words on buttons ("Keep it") mean nothing: use a picture or a number. `ctx.watching` (the show) and `ctx.helping` (the practice turn) let a view give extra help only then.
+
+**Tests are silent and light.** Andrew could hear them through the Mac (23 Dec 2026). Every browser script uses `tools/silent.mjs` before its first page (`await silent(context)`); Chrome also gets `--mute-audio`. One browser at a time, and don't keep launching new ones.

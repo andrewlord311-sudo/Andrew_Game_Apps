@@ -32,3 +32,4 @@ Status: `todo` · `doing` · `checking` · `done` · `blocked` · `dropped`. Onl
 | 14 | 6 | Whole-site check from a clean start | maths-checker, maths-child-eye | No open faults | done |
 | 15 | 6 | Prepare and test the switch-on | Manager | Tested on a branch, not live | done |
 | 16 | 7 | `DONE.md`, final Telegram | Manager | Sent with the link | done |
+| 17 | 8 | Clarity round: "Watch me, Your turn" in all twelve games | Manager, maths-builder | Blind check by new reviewers, maths-checker on what changed | done |

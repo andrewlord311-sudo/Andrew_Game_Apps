@@ -66,3 +66,22 @@ Early tasks were read at once. Three causes behind most of the doubts, all fixed
 - **The first question alone was often the odd one out** (0 + 10, one biscuit for two, nothing hidden). It now looks like the turn just shown, with another answer.
 - **The hint hand came at once and hovered over a wrong answer.** It now stays away until the child has had time to think.
 - **Single faults:** a yellow block over the cake comparison; the dial counting down 9, 8, 7; cm and pence shown with a different kind of sum from the ones that follow; tiny two-ways cards; crosses in five places (our rule is none), two of them red.
+
+## Final check: all twelve games, reviewers who had not seen them (23 Dec 2026)
+Pictures only, no sound, no names. Each reviewer watched a turn, then said what they would do on a new question alone. I compared that with the real answer.
+
+| Game | Right alone | What still made them unsure |
+|---|---|---|
+| All Aboard, Mend the Jetty, Who's Hiding, Shell Shop | 29 of 30 | the word "six" (reading it is the task); two ways |
+| Turn and Go, Fill and Sail, Fair Shares | 32 of 32 | < and > signs; choosing × or ÷ |
+| Two Ropes | 14 of 14 | < and > signs |
+| Build a Boat | 14 of 14 | naming a shape needs the voice |
+| Lighthouse Clock | 14 of 14 (11 at first) | "25 to 5" is words only |
+| Cut the Cake | 13 of 13 (11 at first) | fractions of a ribbon |
+| Catch of the Day | 9 of 10 (7 at first) | half crates in a picture chart |
+| **All** | **125 of 127** | |
+
+- Where a task was changed after a wrong answer, a new reviewer tried it again and the later answer is counted.
+- **Be careful with this number.** The reviewers are helpers pretending to be children, looking at still pictures. They were often "guessing" even when right, and most still gave an overall "fail" for a child with no sound. No real child has played it.
+- Changed after this check began: clock to copy much bigger; "not this way" sign on the old cake; smooth bars for "how many more"; only three fish to sort after the first question; fog shows that count in tens or on from 20.
+- maths-checker: every sum and answer in the 127 shows was right. It found that touching the screen hid the hand during "Watch me"; fixed.

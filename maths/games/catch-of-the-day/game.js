@@ -761,7 +761,7 @@
         var counts = pictures ? [1, 3, 2].map(function (x) { return x * w; }) : [2, 4, 3];
         if (q.chart === 'tallies') counts = [3, 7, 2];   // past five, so that a gate is read
         // Pictures of ten: the three together must stay at 50 or under.
-        if (w === 10) counts = [10, 20, 10];
+        if (w === 10 && (q.ask === 'altogether' || q.kind === 'cards')) counts = [10, 20, 10];
         var s = { kind: q.kind, chart: q.chart, kinds: ['herring', 'crab', 'starfish'], counts: counts };
         if (pictures) { s.worth = w; s.pictures = counts.map(function (c) { return c / w; }); }
         if (q.kind === 'cards') s.cards = [{ ask: 'howmany', of: [1], dollop: counts[1] + 1 }, { ask: 'most', dollop: 0 }, { ask: 'altogether', dollop: sum(counts) + 1 }];
