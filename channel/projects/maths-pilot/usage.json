@@ -512,7 +512,10 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Fixes: Shell Shop",
-   "start": "2026-12-23T00:33:44"
+   "start": "2026-12-23T00:33:44",
+   "tokens": 99964,
+   "result": "ok",
+   "end": "2026-12-23T01:04:26"
   },
   {
    "agent": "maths-checker",
@@ -528,6 +531,12 @@
    "model": "Opus",
    "job": "Check Build a Boat, Turn and Go",
    "start": "2026-12-23T00:50:48"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fixes: Cut the Cake, Catch of the Day",
+   "start": "2026-12-23T01:04:26"
   }
  ]
 }

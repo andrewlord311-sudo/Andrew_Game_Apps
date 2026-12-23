@@ -19,3 +19,14 @@
 
 ## Not checked
 A real touch screen; sound by ear; the hand after two slips.
+
+## Fixes, 23 Dec 2026 (checked by script, WebKit and Chrome)
+1. **Fixed.** Pence against £1 is in pennies: £1 is ten full trays of ten, the other side the same ten trays part filled.
+2. **Fixed.** Paying: one true coin on the stage's first question only (never the whole answer), then the hand only hovers over the purse.
+3. **Fixed.** A right first answer: the hand goes to the bell. Later questions: no bell.
+4. **Fixed.** 320x568 in pounds: smaller sign and purse; seats 10px or more, nothing behind sign or coins.
+5. **Fixed.** Both sides of "which has more" use one seat size.
+6. **Fixed.** Sign coins in true proportion; notes wider than any coin (coins are drawn 80% where notes are in the purse).
+7. **Fixed.** When choosing, the hand hovers over the coins without tapping. Smallest seats on 320x568 now 8px.
+
+All ten stages replayed (no errors), check_page clean. Not checked: real touch screen, sound by ear.

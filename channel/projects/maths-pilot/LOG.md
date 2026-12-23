@@ -51,3 +51,4 @@ Add to the end; never rewrite.
 - **23 Dec 2026, 00:33** Limit reset, work resumed. Two Ropes and Fair Shares fixes were finished before the pause; Fill and Sail and All Aboard were part done. Two builders and a checker started.
 - **23 Dec 2026, 00:39** Grown-ups page checked by the manager against DESIGN section 5: all 16 kitchen-table activities, all 34 stops and all six printables are there; year-by-year content fits; no claim to match or be approved by a curriculum.
 - **23 Dec 2026, 00:52** Checker failed Cut the Cake and Catch of the Day. Sums right; faults are in pictures (equal pieces shown unequal, wrong difference glowing), small phones and the hand. Manager fixed the two question faults; a builder does the rest when one is free.
+- **23 Dec 2026, 01:06** Shell Shop's seven faults fixed and replayed; manager also centred each side's trays under its coin. One builder now on Cut the Cake and Catch of the Day.

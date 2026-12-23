@@ -12,7 +12,6 @@
   function name(v) { return v < 100 ? v + 'p' : '£' + v / 100; }
   function art(v, fit) { return v <= 200 ? H.props.coin({ value: name(v), fit: !!fit }) : H.props.note({ value: name(v) }); }
   function sum(a) { return a.reduce(function (t, c) { return t + c; }, 0); }
-  function same(a, b) { var s = function (x) { return x.slice().sort(function (p, r) { return p - r; }).join(); }; return s(a) === s(b); }
   function said(v) { return v < 100 ? H.numberIds(v).concat('pence') : H.numberIds(v / 100).concat(v === 100 ? 'pound' : 'pounds'); }
   function due(q) { return q.kind === 'two' ? q.items[0] + q.items[1] : q.kind === 'change' ? q.paid - q.price : q.price; }
   // The kit's hat, cropped to the hat itself so it is big.
@@ -21,7 +20,7 @@
   function bobs(n) { return H.bob(n); }
   function unitOf(q) {
     if (q.kind === 'match') return q.price >= 100 ? 100 : 1;
-    if (q.kind === 'more') return Math.max(q.coins[0], q.coins[1]) >= 100 ? 100 : 1;
+    if (q.kind === 'more') return Math.min(q.coins[0], q.coins[1]) >= 100 ? 100 : 1;   // pence against £1: both in pennies
     return q.kind !== 'two' && q.kind !== 'change' && q.price >= 100 ? 100 : 1;
   }
   // A right set of coins that the purse can make. (Q.answer's "another way" for pounds uses pennies.)
@@ -55,6 +54,9 @@
   function show(el, q, ctx) {
     var unit = unitOf(q), need = q.kind === 'more' ? 0 : due(q), choosing = q.kind === 'match' || q.kind === 'more';
     var purseCoins = q.kind === 'match' ? q.choices : q.kind === 'more' ? [] : PURSE[unit];
+    // Where coins and notes are seen together, the coins are drawn a bit smaller, so a note is wider than any coin.
+    var small = (q.kind === 'more' ? q.coins : purseCoins).some(function (v) { return v > 200; }) ? .8 : 1;
+    var first = !document.querySelector('.hb-dot.on');        // the stage's first question
     var mat = [], sel = null, gone = false, timers = [], mended = null, shown = null, locked = false;
     var live = ctx.stop === 28 && ctx.stage === 1 && q.kind === 'make', tipped = false, helped = false, lack = false;
     var root = make('div', 'sh'), sign = button('sh-sign', 'Hear the price again'), trays = make('div', 'sh-trays');
@@ -79,11 +81,14 @@
       else if (W - 2 * side >= n * 62) { px = side; pw = W - 2 * side; bottom = Hh - foot - 2; }
       else { px = 4; pw = W - 8; bottom = Math.min(host.y - 4, Hh - foot - 2); }
       var rows = !low && W < 600 && purseCoins.some(function (v) { return v > 200; }) ? 2 : 1, cols = Math.ceil(n / rows);
-      cw = Math.max(52, Math.min(100, Math.floor((pw - 10) / cols)));
+      // A small phone with notes in the purse, or over fifty seats: the seats get the room first.
+      var full = q.kind === 'more' ? unit === 1 && Math.max(q.coins[0], q.coins[1]) === 100 : need / unit > 50;
+      var tight = !low && Hh < 600 && W < 600 && (full || (rows === 2 && !choosing));
+      cw = Math.max(52, Math.min(tight ? 64 : 100, Math.floor((pw - 10) / cols)));
       var ph = purseCoins.length ? rows * Math.max(64, cw) + 8 : 0;
       var realW = Math.min(pw, cw * cols + 14);
       l.purse = { x: px + (pw - realW) / 2, y: bottom - ph, w: realW, h: ph, cw: cw, cols: cols };
-      var matH = choosing ? 0 : Math.round(Math.min(cw * 1.5, Math.max(62, Hh * .16)));
+      var matH = choosing ? 0 : tight ? 62 : Math.round(Math.min(cw * 1.5, Math.max(62, Hh * .16)));
       var matY = (purseCoins.length ? l.purse.y : bottom) - matH - 4;
       l.mat = { x: l.purse.x, y: matY, w: l.purse.w, h: matH };
       if (q.kind === 'more') { matY = low ? host.y - 6 : Math.min(host.y, Hh - foot) - 6; l.mat = { x: 6, y: matY, w: W - 12, h: 0 }; }
@@ -94,9 +99,9 @@
         l.trays = { x: sw + 14, y: top, w: W - sw - 20, h: matY - top - 4 };
         if (q.kind === 'another') l.sign.h = matY - top - 4;
       } else {
-        var many = need / unit > 20 || q.kind === 'more', sh = q.kind === 'another' ? Math.max(130, Math.min((matY - top) * .36, 200)) : Math.max(96, Math.min((matY - top) * (many ? .22 : .3), many ? 130 : 180)), wide = Math.min(W - 2 * 8, q.kind === 'two' || q.kind === 'another' ? 660 : 500);
+        var many = need / unit > 20 || q.kind === 'more', sh = tight ? (q.kind === 'another' ? 100 : 80) : q.kind === 'another' ? Math.max(130, Math.min((matY - top) * .36, 200)) : Math.max(96, Math.min((matY - top) * (many ? .22 : .3), many ? 130 : 180)), wide = Math.min(W - 2 * 8, q.kind === 'two' || q.kind === 'another' ? 660 : 500);
         l.sign = { x: (W - wide) / 2, y: top, w: wide, h: sh };
-        l.trays = { x: margin, y: top + sh + 14, w: W - 2 * margin, h: matY - top - sh - 22 };
+        l.trays = { x: margin, y: top + sh + (tight ? 8 : 14), w: W - 2 * margin, h: matY - top - sh - (tight ? 14 : 22) };
       }
       return l;
     }
@@ -116,14 +121,16 @@
         html = forSale(kind, hh) + price(name(q.items[0]), f) + price('+', f) + forSale(k2, hh) + price(name(q.items[1]), f);
       } else if (q.kind === 'change') {
         var cs = Math.min(h * .78, inner * .22); f = Math.min(h * .5, inner * .13);
-        html = buyer + '<span style="width:' + cs + 'px;height:' + cs + 'px">' + art(q.paid, true) + '</span>' + price('&#10140;', f * .8) + forSale(kind, Math.min(h * .9, inner * .2)) + price(name(q.price), f);
+        html = buyer + '<span style="width:' + cs + 'px;height:' + cs + 'px">' + art(q.paid) + '</span>' + price('&#10140;', f * .8) + forSale(kind, Math.min(h * .9, inner * .2)) + price(name(q.price), f);
       } else if (q.kind === 'another') {
         // the hat and price on top, the coins the other Bob used underneath, big
         var n = q.used.length, per = Math.min(n, 6), lines = Math.ceil(n / per);
-        var c = Math.floor(Math.min(inner / per - 3, h * .54 / lines, 80));
+        var wide = function (v) { return v > 200 ? 1.25 : 1; }, row = 0;
+        for (var j = 0; j < n; j += per) row = Math.max(row, sum(q.used.slice(j, j + per).map(wide)));
+        var c = Math.floor(Math.min((inner - 3 * per) / row, h * .54 / lines, 80));
         f = Math.min(h * .34, inner * .16);
-        html = '<span class="sh-row">' + forSale(kind, Math.min(h * .44, inner * .3)) + price(name(q.price), f) + '</span><span class="sh-old" style="width:' + (per * (c + 2)) + 'px">' +
-          q.used.map(function (v) { var w = v > 200 && n < 4 ? c * 1.7 : c; return '<span style="width:' + w + 'px;height:' + c + 'px">' + art(v, true) + '</span>'; }).join('') + '</span>';
+        html = '<span class="sh-row">' + forSale(kind, Math.min(h * .44, inner * .3)) + price(name(q.price), f) + '</span><span class="sh-old" style="width:' + (row * c + 2 * per) + 'px">' +
+          q.used.map(function (v) { return '<span style="width:' + c * wide(v) + 'px;height:' + c + 'px">' + art(v) + '</span>'; }).join('') + '</span>';
       } else {
         html = buyer + forSale(kind, Math.min(h, inner * .3)) + price(name(q.price), f * 1.2);
       }
@@ -135,18 +142,23 @@
 
     /* ---- seats in tens ---- */
     // groups: [{ seats: [class...], fill: how many pennies in, coin: value of the little coin }]
-    function drawTens(into, area, g, fresh) {
-      var count = Math.max(1, Math.ceil(g.seats.length / 10)), best = null, per = g.seats.length <= 5 ? 5 : 10, ratio = per === 5 ? 4.6 : 2.4;
+    // like: seats to size for, so two sides match. frame: draw that many, empty ones too.
+    function drawTens(into, area, g, fresh, like, frame) {
+      var most = like || g.seats.length, count = Math.max(1, Math.ceil(most / 10)), best = null, per = most <= 5 ? 5 : 10, ratio = per === 5 ? 4.6 : 2.4;
+      var gap = frame && innerWidth < 360 ? 4 : 8;   // ten trays on a small phone: closer together
       for (var cols = 1; cols <= count; cols++) {
-        var rows = Math.ceil(count / cols), w = Math.min((area.w - 8 * (cols - 1)) / cols, ((area.h - 8 * (rows - 1)) / rows) * ratio, per === 5 ? 560 : 600);
+        var rows = Math.ceil(count / cols), w = Math.min((area.w - gap * (cols - 1)) / cols, ((area.h - gap * (rows - 1)) / rows) * ratio, per === 5 ? 560 : 600);
         if (!best || w > best.w) best = { w: w, cols: cols, rows: rows };
       }
-      var w = Math.max(40, best.w), h = w / ratio, x0 = area.x + (area.w - best.cols * w - (best.cols - 1) * 8) / 2, y0 = area.y + (area.h - best.rows * h - (best.rows - 1) * 8) / 2;
+      var w = Math.max(like ? 32 : 40, best.w), h = w / ratio, x0 = area.x + (area.w - best.cols * w - (best.cols - 1) * gap) / 2, y0 = area.y + (area.h - best.rows * h - (best.rows - 1) * gap) / 2;
       var tiny = w / per < 30, coin = tiny ? '' : art(unit, true), k = 0;
-      for (var t = 0; t < count; t++) {
-        var tray = make('div', 'sh-tray' + (t * 10 >= g.due ? ' over' : '') + (tiny ? ' tiny' : '') + (unit === 100 ? ' gold' : ''));
+      var trayCount = frame ? count : Math.max(1, Math.ceil(g.seats.length / 10));
+      // Side by side: trays sit centred under their own coin. One above the other: both start at the left, to compare.
+      if (like && L.W >= L.H) x0 = area.x + (area.w - Math.min(trayCount, best.cols) * (w + gap) + gap) / 2;
+      for (var t = 0; t < trayCount; t++) {
+        var tray = make('div', 'sh-tray' + (!frame && t * 10 >= g.due ? ' over' : '') + (tiny ? ' tiny' : '') + (unit === 100 ? ' gold' : ''));
         if (per === 5) tray.style.gridTemplateRows = '1fr';
-        box(tray, x0 + (t % best.cols) * (w + 8), y0 + Math.floor(t / best.cols) * (h + 8), w, h);
+        box(tray, x0 + (t % best.cols) * (w + gap), y0 + Math.floor(t / best.cols) * (h + gap), w, h);
         for (var i = 0; i < per; i++, k++) {
           // rows of five, filled along the top first
           var seat = make('span', 'sh-seat ' + (g.seats[k] || ''));
@@ -170,8 +182,9 @@
       var t = L.trays, pour = live || tipped || helped || !!mended;
       if (q.kind === 'more') {
         if (!pour) return;
+        var most = Math.max(q.coins[0], q.coins[1]) / unit, pound = unit === 1 && most === 100;   // £1 is ten trays of ten
         q.coins.forEach(function (v, i) {
-          drawTens(trays, pairSpot(i).seats, group(v, v, 0), animate ? 0 : null);
+          drawTens(trays, pairSpot(i).seats, group(v, v, 0), animate ? 0 : null, most, pound);
         });
         return;
       }
@@ -188,7 +201,7 @@
     /* ---- coins: the purse, the piles on the counter, the two to choose between ---- */
     function coinSpan(v, px, x, y) {
       var s = make('span', '', art(v));
-      if (v > 200) box(s, x, y + px * .22, px, px * .55); else box(s, x, y, px, px);
+      if (v > 200) box(s, x, y + px * .22, px, px * .55); else box(s, x + px * (1 - small) / 2, y + px * (1 - small) / 2, px * small, px * small);
       return s;
     }
     function paintPurse() {
@@ -229,13 +242,13 @@
     var pair = [];
     // Where each of the two coins goes, and (once tipped out) its seats: side by side when wide, else one above the other.
     function pairSpot(i) {
-      var t = L.trays, pour = tipped || helped || !!mended, tall = L.H > L.W, half = (t.w - 16) / 2;
+      var t = L.trays, pour = tipped || helped || !!mended, tall = L.H > L.W, half = (t.w - 32) / 2;
       if (tall) {
         var row = (t.h - 16) / 2, y = t.y + i * (row + 16), px = Math.max(64, Math.min(pour ? t.w * .26 : t.w * .6, row * .9, 220));
         var w = pour ? px * 1.2 : t.w, x = pour ? t.x : t.x;
         return { coin: { x: x, y: y + (row - px) / 2, w: w, h: px }, seats: { x: t.x + w + 8, y: y, w: t.w - w - 8, h: row } };
       }
-      var size = Math.max(64, Math.min(half * .8, pour ? t.h * .42 : t.h * .8, 260)), left = t.x + i * (half + 16);
+      var size = Math.max(64, Math.min(half * .8, pour ? t.h * .42 : t.h * .8, 260)), left = t.x + i * (half + 32);
       return { coin: { x: left, y: pour ? t.y : t.y + (t.h - size) / 2, w: half, h: size }, seats: { x: left, y: t.y + size + 10, w: half, h: t.h - size - 10 } };
     }
     function paintPair() {
@@ -244,7 +257,8 @@
         var b = button('sh-coin sh-choice' + (sel === i ? ' on' : ''), name(v)), c = pairSpot(i).coin, px = c.h, w = Math.min(c.w, v > 200 ? px * 1.4 : px);
         b.setAttribute('aria-pressed', sel === i);
         box(b, c.x + (c.w - w) / 2, c.y, w, px);
-        var s = make('span', '', art(v)); box(s, 0, v > 200 ? (px - w * .55) / 2 : 0, w, v > 200 ? w * .55 : px);
+        var s = make('span', '', art(v)), d = px * small;
+        if (v > 200) box(s, 0, (px - w * .55) / 2, w, w * .55); else box(s, (w - d) / 2, (px - d) / 2, d, d);
         b.append(s);
         b.addEventListener('click', function () { choosePair(i); });
         matEl.append(b); return b;
@@ -304,7 +318,8 @@
         function mv(ev) {
           if (!drag && Math.hypot(ev.clientX - x, ev.clientY - y) < 14) return;
           if (!drag) { drag = make('div', 'sh-drag', art(v)); document.body.append(drag); moved = true; }
-          box(drag, ev.clientX - size / 2, ev.clientY - size / 2, size, v > 200 ? size * .55 : size);
+          var d = v > 200 ? size : size * small;
+          box(drag, ev.clientX - d / 2, ev.clientY - d / 2, d, v > 200 ? d * .55 : d);
         }
         function up(ev) {
           end();
@@ -350,6 +365,19 @@
       left.forEach(press);
     }
 
+    // The hand may show one coin that belongs in the answer, never the whole of it.
+    function firstCoin() {
+      var a = target(q), v = a.length > 1 ? a[0] : greedy(a[0] - unit, PURSE[unit])[0];
+      return v ? purse.querySelector('[data-v="' + v + '"]') : null;
+    }
+    // A place above the purse for the hand to pass over: end 0 is the left, 1 the right.
+    function over(end) {
+      return { getBoundingClientRect: function () {
+        var r = purse.getBoundingClientRect(), half = L.purse.cw / 2;
+        return { left: end ? r.right - half : r.left + half, top: r.top, width: 0, height: 0 };
+      } };
+    }
+
     return {
       answer: function () { return choosing ? sel : mat.length ? mat.slice() : null; },
       right: function () {
@@ -384,21 +412,21 @@
         want.forEach(function (v) { chain = chain.then(function () { mat.push(v); H.tick(); redraw(); return wait(gap); }); });
         return chain.then(function () { bought = true; paintSign(); return wait(1800); });
       },
-      // The first move, and never a wrong one.
+      // One true first coin at most, then only where to begin. The bell goes last: play.js decides.
       ghost: function () {
-        if (choosing) {
-          if (!mended) return [sign];
-          return q.kind === 'more' ? [pair[Q.answer(q)]] : [purse.querySelector('[data-v="' + q.price + '"]')];
-        }
-        var t = sum(mat), small = purseCoins[0], big = mat.length ? piles[Math.max.apply(null, mat)] : null;
-        if (t > need) return [big];
-        if (t < need) return q.kind === 'another' && same(mat.concat(small), q.used) ? [big] : [purse.querySelector('[data-v="' + small + '"]')];
-        return q.kind === 'another' && same(mat, q.used) ? [big] : [];
+        var bell = document.querySelector('.hb-bell'), a = choosing ? sel : mat.length ? mat.slice() : null;
+        var done = !mended && first && a != null && Q.isRight(q, a);
+        var coin = !done && !choosing && !mended && first && !mat.length ? firstCoin() : null;
+        document.body.classList.toggle('sh-hover', !done && !coin);
+        if (done) return [bell];
+        var to = coin ? [coin] : q.kind === 'more' ? pair.slice() : [over(0), over(1)];
+        return mended ? to : to.concat(bell);
       },
       destroy: function () {
         gone = true; timers.forEach(clearTimeout);
         window.removeEventListener('resize', onSize);
         document.removeEventListener('harbour:place', onSize);
+        document.body.classList.remove('sh-hover');
         document.querySelectorAll('.sh-drag').forEach(function (n) { n.remove(); });
       },
       test: {

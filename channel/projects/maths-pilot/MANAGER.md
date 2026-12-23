@@ -23,9 +23,9 @@
 | Fair Shares | Checker's faults fixed 22 Dec | Child's-eye, then open its stops |
 | Two Ropes | Checker's faults fixed 22 Dec | Child's-eye, then open its stops |
 | Fill and Sail | Fixes part done when the limit hit; `builder-fix-3` finishing | Child's-eye |
-| Cut the Cake | Checker's faults in REVIEW file (questions already fixed) | Fresh builder for both, then child's-eye |
-| Catch of the Day | Checker's faults in REVIEW file (questions already fixed) | Fresh builder for both, then child's-eye |
-| Shell Shop | `builder-fix-4` on the 7 faults | Child's-eye |
+| Cut the Cake | `builder-fix-5` on both | Child's-eye |
+| Catch of the Day | `builder-fix-5` on both | Child's-eye |
+| Shell Shop | All faults fixed 23 Dec, replayed | Child's-eye, then open stops 17, 28 |
 | Lighthouse Clock | All four faults fixed by manager 22 Dec, replayed | Child's-eye, then open stops 21, 31 |
 | Build a Boat | `checker-8` checking | Fixes, then child's-eye |
 | Turn and Go | `checker-8` checking | Fixes, then child's-eye |
