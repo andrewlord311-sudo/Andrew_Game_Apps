@@ -18,3 +18,13 @@ Old fault, tower of 81 on a tablet: the loose Bob is now in front and can be cou
 
 Accepted before: picking the biggest of three towers wins half (stop 14 stage 3). No other habit passes the limit.
 Not checked: sound and voice, a real iPad, reduced motion, keyboard.
+
+## Fixes, 22 Dec 2026 (checked by script, WebKit and Chrome)
+1. FIXED. The hand gives one true first step at most (the smallest tower, on a stage's first question). Otherwise it passes over the choices without tapping, and goes to the bell only once something is chosen.
+2. FIXED. One more / one less: hovers over both keys, never taps; bell only after a press.
+3. FIXED. Numbers sit above the bell at 320x568.
+4. FIXED. Keys hold their own contents and clear the labels (also "same" on low screens).
+5. FIXED. Twill moves to a clear spot (between towers, or down on the deck).
+6. FIXED. Same rule, applied after every slip.
+7. FIXED. "litres".
+Old fault (81 on a tablet, head over the sign's edge): NOT looked at.

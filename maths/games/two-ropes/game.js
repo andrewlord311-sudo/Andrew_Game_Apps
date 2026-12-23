@@ -2,7 +2,7 @@
 (function () {
   var H = window.HARBOUR, Q = window.TWO_ROPES_QUESTIONS;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var levels = 0, turn = 0, wrongs = 0, learnt = false;
+  var levels = 0, turn = 0, wrongs = 0, learnt = false, hinted = null;
   var GLYPH = { '<': '<', '=': '=', '>': '>' };
   function arrow(up) {
     return '<svg viewBox="0 0 40 44" aria-hidden="true"><path ' + (up ? '' : 'transform="rotate(180 20 22)" ') + 'd="M20 3 L37 22 H27 V41 H13 V22 H3 Z" fill="#ffc737" stroke="#2b2250" stroke-width="3.5" stroke-linejoin="round"/></svg>';
@@ -50,7 +50,7 @@
     }
     pose('idle');
     return {
-      el: el, resize: resize, pose: pose, place: place, go: go, get at() { return at; },
+      el: el, resize: resize, pose: pose, place: place, go: go, get at() { return at; }, get size() { return size; },
       toe: function () { move(who, [{ transform: 'none' }, { transform: 'translate(12%,5%) rotate(9deg)' }, { transform: 'none' }], { duration: 650, delay: 250 }); }
     };
   }
@@ -121,7 +121,7 @@
     if (q.kind === 'three') return p(q.towers.map(function (v) { return [v]; }), q.towers.map(String));
     if (q.kind === 'order') return p(q.numbers.map(function (v) { return [v]; }), q.numbers.map(String));
     if (q.kind === 'compare' || q.kind === 'measure') {
-      var unit = q.kind === 'measure' ? (q.unit === 'litres' ? ' l' : ' ' + q.unit) : '';
+      var unit = q.kind === 'measure' ? ' ' + q.unit : '';
       return p([[q.a], [q.b]], [q.a + unit, q.b + unit]);
     }
     if (q.op === '+') return p([[q.a, q.b], [q.b, q.a]], [q.a + ' + ' + q.b, q.b + ' + ' + q.a]);
@@ -137,6 +137,8 @@
     root.append(say, stage, foot); el.append(root);
     if (building) mine = q.kind === 'gap' ? 0 : q.kind === 'one' ? q.n : q.have;
     var start = mine, joined = false;
+    // The hand may show one true first step, once, at the start of a stage.
+    var stageKey = ctx.stop + ':' + ctx.stage, first = hinted !== stageKey; hinted = stageKey;
 
     function built(v) { return v + (q.kind === 'gap' ? q.c : 0); }
     function measure() {
@@ -149,7 +151,9 @@
       root.style.setProperty('--say', (low ? 72 : bar) + 'px');
       W = w; Ht = Math.round(h * (low ? .85 : .832));
       // Sign cards along the bottom must not cover the numbers.
-      if (signs && !low && !narrow) Ht = Math.min(Ht, h - 138);
+      if (signs && !low && !narrow) Ht = Math.min(Ht, h - 144);
+      // On a short phone the numbers sit clear above the bell and the keys.
+      if (!low && narrow) Ht = Math.min(Ht, h - 126);
       // The tallest tower fills from the deck to the sign; where Twill waits on the rope, he has the room above it.
       sky = narrow && signs;
       ceil = low ? bar : bar + say.offsetHeight + (sky ? 116 : 4);
@@ -188,7 +192,43 @@
     }
     // As big as the room above the taller tower allows.
     function onTop() { var high = Math.max.apply(null, towers.map(function (t) { return t.value * unit; })); return Math.max(innerHeight < 500 ? 72 : 100, Math.min(Tmax, Ht - high - 6 - (innerHeight > innerWidth && innerWidth < 600 ? ceil : 0))); }
-    function rest() { twill.resize(n > 2 ? Math.min(Thost, 150) : Thost); twill.pose('idle'); twill.place(host.x, host.y); }
+    function rest() { twill.resize(n > 2 ? Math.min(Thost, 150) : Thost); twill.pose('idle'); twill.place(host.x, host.y); keepClear(); }
+    // Twill never stands in front of anything to be counted or tapped: if he would, he finds another spot.
+    function keepClear(ms) {
+      var boxes = [].map.call(stage.querySelectorAll('.tr-bob,.tr-label'), function (e) {
+        var w = e.offsetWidth, hh = e.offsetHeight, l = e.offsetLeft;
+        if (e.classList.contains('tr-label')) return { l: l - w / 2, r: l + w / 2, t: e.offsetTop, b: e.offsetTop + hh };
+        return { l: l + w * .1, r: l + w * .9, t: e.offsetTop + hh * .08, b: e.offsetTop + hh * .97 };
+      });
+      [say].concat([].slice.call(foot.children), [].slice.call(document.querySelectorAll('.hb-bell'))).forEach(function (e) {
+        var r = e.getBoundingClientRect(); if (r.width) boxes.push({ l: r.left, r: r.right, t: r.top, b: r.bottom });
+      });
+      function free(at, T) {
+        // Him and his cup, then his feet.
+        var parts = [[at.x - T * .27, at.x + T * .43, at.y - T * .93, at.y - T * .2], [at.x - T * .13, at.x + T * .15, at.y - T * .2, at.y]];
+        return at.x - T * .26 >= -T * .05 && parts.every(function (p) {
+          return boxes.every(function (o) { return Math.min(p[1], o.r) - Math.max(p[0], o.l) <= 3 || Math.min(p[3], o.b) - Math.max(p[2], o.t) <= 4; });
+        });
+      }
+      twill.el.style.visibility = '';
+      var T = twill.size;
+      if (free(twill.at, T)) return Promise.resolve();
+      var spots = [function (T) { return { x: T * .28 + 4, y: host.y }; }, function (T) { return { x: W / 2 - T * .08, y: host.y }; }];
+      // Between the two towers, on the rope.
+      if (n === 2 && ropes[0]) spots.unshift(function (T) {
+        var s = seg(0), x = (s.x0 + s.x1) / 2 - T * .08;
+        return ropeAt(s, (x - s.x0) / (s.x1 - s.x0));
+      });
+      for (; T >= 48; T *= .92) for (var i = 0; i < spots.length; i++) {
+        var at = spots[i](T);
+        if (!free(at, T)) continue;
+        twill.resize(T);
+        if (ms) return twill.go([at], ms);
+        twill.place(at.x, at.y); return Promise.resolve();
+      }
+      twill.el.style.visibility = 'hidden';   // no room anywhere
+      return Promise.resolve();
+    }
     function parts(i) {
       if (building && i === 1) return q.kind === 'gap' ? [q.c, mine] : [mine];
       if (i === 0 && q.kind === 'sums' && q.op === '+') return p.towers[0];
@@ -247,7 +287,7 @@
       }
     }
     // He waits at the higher end, so that he is above the Bobs and never in front of them.
-    function waiting() { var s = seg(0), at = ropeAt(s, s.y1 < s.y0 - .5 ? .96 : .04); twill.resize(onTop()); twill.pose('idle'); twill.place(at.x, at.y); }
+    function waiting() { var s = seg(0), at = ropeAt(s, s.y1 < s.y0 - .5 ? .96 : .04); twill.resize(onTop()); twill.pose('idle'); twill.place(at.x, at.y); keepClear(); }
     function ropesUp() {
       var flat = [];
       for (var i = 0; i < n - 1; i++) {
@@ -439,9 +479,10 @@
       return wait(800);
     }
     function onRope(i, near) {
+      twill.el.style.visibility = '';
       twill.resize(n > 2 ? Math.min(onTop(), 130) : onTop());
       if (sky) foot.style.opacity = 0;
-      return cross(stage, twill, seg(i), near).then(function () { foot.style.opacity = ''; });
+      return cross(stage, twill, seg(i), near).then(function () { foot.style.opacity = ''; if (!dead) return keepClear(300); });
     }
 
     // Everything is right: show it, the ropes, and the sign where signs have started.
@@ -557,19 +598,31 @@
         else { chosen = Q.answer(q); paint(); }
         return wait(500).then(function () { if (dead) return; if (q.kind === 'pick') return closeUp().then(pairUp).then(celebrate); return celebrate(); });
       },
+      // Shows how to move, never what to answer. Where it only passes over the choices, it does not tap.
       ghost: function () {
-        var bell = document.querySelector('.hb-bell'), a = Q.answer(q);
-        if (building) {
-          var want = mine === start && !mended ? (a > mine ? 1 : -1) : 0;
-          if (mended) return [foot.children[a > mine ? 1 : 0]];
-          return mine === start ? [foot.children[want > 0 ? 1 : 0], bell] : [bell];
-        }
-        if (mended) return [];
-        if (answer() != null) return [bell];
-        // Shows what can be tapped, never which is right.
-        if (q.kind === 'order') return [onTower(order.length ? picks.findIndex(function (_, i) { return order.indexOf(i) < 0; }) : 0)];
-        if (picks.length) return [onTower(0), onTower(n - 1), bell];
-        return [foot.firstChild, foot.lastChild, bell];
+        var bell = document.querySelector('.hb-bell'), a = Q.answer(q), hint = first, hover = false;
+        first = false;
+        function over(list) { hover = true; return list; }
+        function sweep(list) { return over(list.concat(say)); }
+        var to = (function () {
+          if (building) {
+            var key = function () { return foot.children[a > mine ? 1 : 0]; };
+            if (q.kind === 'one') return mine !== start && !mended ? [bell] : over([foot.children[0], foot.children[1]]);
+            if (mended) return [key()];
+            if (mine === a) return [bell];
+            return hint && mine === start ? [key()] : [onTower(1)];
+          }
+          if (mended) return [];
+          if (q.kind === 'order') {
+            if (order.length === n) return [bell];
+            if (order.length) return over([say]);
+            return hint ? [onTower(q.numbers.indexOf(a[0]))] : sweep(towers.map(function (_, i) { return onTower(i); }));
+          }
+          if (answer() != null) return [bell];
+          return sweep(picks.length ? towers.map(function (_, i) { return onTower(i); }) : [].slice.call(foot.children));
+        })();
+        document.documentElement.classList.toggle('tr-hover', hover);
+        return to;
       },
       key: function (e) {
         if (building && (e.key === '+' || e.key === '=')) change(1);

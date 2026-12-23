@@ -16,3 +16,11 @@ To fix, worst first:
 5. Minor. Low screens (844x390, 568x320): the "Double 5" and "How many each?" buttons are 40px high.
 
 Not checked: sound and voice, a real iPad, reduced motion, keyboard, feeding Snick the last biscuit.
+
+## Fixes, 22 Dec 2026 (checked by script, WebKit and Chrome)
+1. FIXED. The hand never points at a wrong number or at one biscuit too many, and goes to the bell only when finished. Part way, it points at the order card.
+2. FIXED. Number tiles sit side by side on low screens; bell and mute clear at 568x320.
+3. FIXED. Every sharing question now needs "how many each?" (three number tiles). questions.js unchanged.
+4. FIXED. Where rows are too close, only the newest running total shows, large; it goes above the tray if there is no room beside it.
+5. FIXED. Both buttons are 52px or more.
+Seen, not changed: stop 29 number pad at 390x844, the bell's box overlaps the "8" and rub-out keys by a few px.

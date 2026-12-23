@@ -64,7 +64,7 @@
         set(snick, host.x, host.y + host.h - sw * .72, sw, sw * .72);
         snick.style.display = kind === 'pad' ? 'none' : '';
       } else {
-        var low = Ht < 500, cw = kind === 'pad' ? (low ? 278 : 136) : 140;
+        var low = Ht < 500, cw = kind === 'pad' ? (low ? 278 : 136) : low && q.kind === 'share' ? 208 : 140;
         var y = low ? 96 : S.y, h = low ? Ht - 96 - 10 : S.h, x = low ? Math.max(8, S.x - 40) : S.x;
         var cx = Math.max(x + 200, Math.min(W - cw - 6, S.x + S.w + 6));
         m = { x: x, y: y, w: Math.min(S.x + S.w - x, cx - 8 - x), h: h };
@@ -145,33 +145,32 @@
     // ---- dealing: share, double, groups, rows ----
     if (q.kind === 'share') {
       var two = q.plates === 2 && ctx.stop === 8;
-      var s = engine(box(main), { places: q.plates, total: q.total, tin: ctl, per: q.total > 10 ? 'round' : 'one', onChange: function () { cardsShow(); changed(); },
+      var s = engine(box(main), { places: q.plates, total: q.total, tin: ctl, per: q.total > 10 ? 'round' : 'one', onChange: function () { unpick(); cardsShow(); changed(); },
         sitter: function (i) { return two && i === 1 ? H.who.snick({ pose: 'idle' }) : bob(); } });
       var touched = false;
       s.tin.addEventListener('click', function () { touched = true; });
       var all = function (k) { return fill(q.plates, k); };
-      // Stop 18, more than ten: dealing by rounds comes out fair by itself, so the question is "how many each?"
-      var ask = ctx.stop === 18 && q.total > 10, each = q.total / q.plates, card_ = 0, cards = null;
-      if (ask) {
-        var rank = Math.floor(Math.random() * 3);             // smallest, middle or biggest, equally often
-        var picks = [0, 1, 2].map(function (i) { return each + i - rank; });
-        cards = make('div', 'fs-cards');
-        picks.forEach(function (v) {
-          var b = key('fs-plate', v + ' each', plateArt(v), function () {
-            if (s.left()) return;
-            card_ = v; [].forEach.call(cards.children, function (o) { o.classList.toggle('is-on', o === b); });
-            H.say(num(v)); changed();
-          });
-          b.dataset.v = v; cards.append(b);
+      // Emptying the tin is not enough: the child also says how many each got.
+      var each = Math.floor(q.total / q.plates), card_ = null;
+      var rank = Math.floor(Math.random() * Math.min(3, each + 1));   // smallest, middle or biggest, and never below nought
+      var cards = make('div', 'fs-cards');
+      [0, 1, 2].forEach(function (i) {
+        var v = each + i - rank;
+        var b = key('fs-num', v + ' each', String(v), function () {
+          if (s.left() >= q.plates) return;
+          card_ = v; [].forEach.call(cards.children, function (o) { o.classList.toggle('is-on', o === b); });
+          H.say(num(v)); changed();
         });
-        ctl.append(cards);
-        order('<span>How many each?</span>', 'How many each?', 'how-many');
-      }
+        b.dataset.v = v; cards.append(b);
+      });
+      ctl.append(cards);
+      order('<span>How many each?</span>', 'How many each?', 'how-many');
+      var ordered = card.lastChild;
+      var unpick = function () { card_ = null; [].forEach.call(cards.children, function (o) { o.classList.remove('is-on'); }); };
+      // The numbers come once there is not enough left for another one each.
       var cardsShow = function () {
-        if (!ask) return;
-        var done = !s.left();
-        cards.style.display = done ? '' : 'none'; s.tin.style.display = done ? 'none' : ''; card.style.visibility = done ? '' : 'hidden';
-        if (!done) { card_ = 0; [].forEach.call(cards.children, function (o) { o.classList.remove('is-on'); }); }
+        var done = s.left() < q.plates;
+        cards.style.display = done ? '' : 'none'; s.tin.style.display = s.left() ? '' : 'none'; card.style.visibility = done ? '' : 'hidden';
       };
       var pickCard = function (v) { [].filter.call(cards.children, function (b) { return +b.dataset.v === v; })[0].click(); };
       var wrongCard = function () { return +[].filter.call(cards.children, function (b) { return +b.dataset.v !== each; })[0].dataset.v; };
@@ -179,15 +178,15 @@
       return finishView({
         answer: function () {
           var c = s.counts();
-          if (ask) {
-            if (!card_) return null;
+          if (s.left() < q.plates) {
+            if (card_ === null) return null;
             var level = c.every(function (v) { return v === c[0]; });
             return { plates: level && card_ !== c[0] ? all(card_) : c, left: s.left() };
           }
-          if (!touched && s.left() === q.total && q.total >= q.plates) return null;
+          if (!touched && s.left() === q.total) return null;
           return { plates: c, left: s.left() };
         },
-        again: function () { if (ask) { card_ = 0; [].forEach.call(cards.children, function (o) { o.classList.remove('is-on'); }); } },
+        again: unpick,
         right: function () {
           var over = s.left();
           if (over) { leftover = true; s.tin.classList.add('is-extra'); }
@@ -196,7 +195,7 @@
         },
         slip: function () {
           var c = s.counts(), level = c.every(function (v) { return v === c[0]; });
-          if (ask && level) {                               // that card's biscuits, laid beside one real share
+          if (level && s.left() < q.plates && card_ !== c[0]) {                               // that card's biscuits, laid beside one real share
             s.set([c[0], card_]); s.line(true); H.say(num(card_));
             return wait(2800).then(function () { if (alive()) { s.line(false); s.set(c); } });
           }
@@ -209,26 +208,28 @@
           s.set(all(0)); cardsShow();
           return steps(k, 8000, function (i) { s.set(all(i + 1)); H.noise('bob'); }).then(function () {
             cardsShow();
-            if (ask) [].forEach.call(cards.children, function (o) { o.classList.toggle('is-on', +o.dataset.v === k); });
+            [].forEach.call(cards.children, function (o) { o.classList.toggle('is-on', +o.dataset.v === k); });
             if (s.left()) s.tin.classList.add('is-extra');
             H.say(s.left() === 1 ? 'one-left-over' : num(k));
             return wait(1500);
           });
         },
+        // Never points at a wrong number or at one biscuit too many.
         ghost: function () {
-          if (mended && ask && !s.left()) return [cards];
-          if (mended) return [s.left() >= q.plates ? s.tin : s.places[s.counts().indexOf(Math.max.apply(null, s.counts()))]];
-          if (ask && !s.left()) return card_ ? [bell()] : [cards];
-          return s.left() === q.total ? [s.tin] : [s.tin, bell()];
+          var c = s.counts(), most = Math.max.apply(null, c), level = c.every(function (v) { return v === c[0]; });
+          var to = s.left() >= q.plates ? (most > each ? [s.places[c.indexOf(most)]] : [s.tin])
+            : !level ? [s.places[c.indexOf(most)]]
+            : card_ !== null && !mended ? [bell()] : [].slice.call(cards.children).concat(ordered);
+          hovering(to.length > 1);
+          return to;
         },
         key: dealKeys(s),
         test: {
           deal: function () { empty(s); var k = Math.floor(q.total / q.plates) * q.plates; while (q.total - s.left() < k) s.tin.click(); },
-          right: function () { this.deal(); if (ask) pickCard(each); },
+          right: function () { this.deal(); pickCard(each); },
           wrong: function () {
             this.deal();
-            if (ask) return pickCard(wrongCard());
-            if (s.counts()[1]) s.places[1].click(); else s.tin.click();
+            pickCard(wrongCard());
           },
           mend: function () { this.right(); changed(); }
         }
@@ -236,6 +237,8 @@
     }
     function empty(s) { s.counts().forEach(function (c, i) { while (s.counts()[i] && s.places[i]) { var before = s.counts()[i]; s.places[i].click(); if (s.counts()[i] === before) break; } }); }
     function bell() { return document.querySelector('.hb-bell'); }
+    // Where the hand only passes over the choices, it does not tap.
+    function hovering(on) { document.documentElement.classList.toggle('fs-hover', on); }
     function dealKeys(s) {
       return function (e) {
         var i = +e.key - 1;
@@ -260,7 +263,10 @@
           d.set([q.n, 0]);
           return steps(q.n, 6000, function (i) { d.set([q.n, i + 1]); H.noise('bob'); }).then(function () { H.say(words('double', q.n, 2 * q.n)); return wait(2000); });
         },
-        ghost: function () { return mended && d.counts()[1] > q.n ? [d.places[1]] : d.counts()[1] ? [d.tin, bell()] : [d.tin]; },
+        ghost: function () {
+          var have = d.counts()[1];
+          return !have ? [d.tin] : have === q.n ? [bell()] : have > q.n ? [d.places[1]] : [card.firstChild];
+        },
         key: dealKeys(d),
         test: {
           right: function () { empty(d); for (var i = 0; i < q.n; i++) d.tin.click(); },
@@ -315,8 +321,10 @@
         },
         help: function () { g.ghosts(fill(12, q.size)); },
         ghost: function () {
-          if (mended && g.counts()[0] !== q.size) return [g.counts()[0] > q.size ? g.places[0] : g.tin];
-          return !g.counts()[0] ? [g.tin] : copy.disabled ? [bell()] : [copy];
+          var c = g.counts()[0];
+          if (!c) return [g.tin];
+          if (c !== q.size) return [c > q.size ? g.places[0] : card.firstChild];
+          return Q.isRight(q, view.answer()) ? [bell()] : [copy];
         },
         key: function (e) {
           if (e.key === '+') g.put(0, 1); else if (e.key === 'c') copy.click(); else if (e.key === 'Backspace' || e.key === '-') g.tapPlace(g.counts().length - 1); else return;
@@ -355,7 +363,10 @@
             .then(function () { if (alive()) return t.count('total', H.sayNumber, 4000); });
         },
         help: function () { t.ghosts(fill(q.rows, q.cols)); },
-        ghost: function () { return mended || t.counts()[0] ? [t.places[0], bell()] : [hole(0, 0)]; },
+        ghost: function () {
+          if (!t.counts().some(Boolean)) return [hole(0, 0)];
+          return view.answer() && Q.isRight(q, view.answer()) ? [bell()] : [card.firstChild];
+        },
         key: function (e) { var r = +e.key - 1; if (r >= 0 && r < 5) { t.put(r, 1); e.preventDefault(); } else if (e.key === 'Backspace') { var c = t.counts(); for (var i = 4; i >= 0; i--) if (c[i]) { t.back(i, 1); break; } e.preventDefault(); } },
         test: { right: function () { lay(q.rows, q.cols); }, wrong: function () { if (q.rows < 5) lay(q.rows + 1, q.cols); else lay(q.rows - 1 || 1, q.cols); }, mend: function () { lay(q.rows, q.cols); } }
       });

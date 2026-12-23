@@ -169,6 +169,7 @@
       var W = (f.cols * 76 + 44) * u, Ht = (f.rows * 76 + 44) * u;
       board.style.width = W + 'px'; board.style.height = Ht + 'px';
       if (shape !== f.cols + 'x' + f.rows) { shape = f.cols + 'x' + f.rows; art.innerHTML = T({ rows: f.rows, cols: f.cols }); }
+      var latest = numbers.reduce(function (m, v, k) { return v ? k : m; }, -1);
       places.forEach(function (p, i) {
         p.style.display = growing && i >= f.rows ? 'none' : '';
         var a = stood ? T.at(0, i) : T.at(i, 0), z = stood ? T.at(f.rows - 1, i) : T.at(i, f.cols - 1), x0 = a.x - 38, y0 = a.y - 38;
@@ -190,9 +191,16 @@
         var head = p.querySelector('.sh-head');
         if (head) { if (!head.firstChild) head.innerHTML = '<span class="sh-sit">' + (heads ? heads[i] || '' : opt.sitter(i)) + '</span>'; at(head, -(f.side + 16) * u, 2 * u, 72 * u, 72 * u); }
         var num = p.querySelector('.sh-num'), size = Math.max(11, Math.min(34, 46 * u));
-        num.textContent = numbers[i] || '';
+        // Rows too close for a total each: only the newest shows, large enough to read.
+        var crowd = !stood && f.rows > 1 && size * 1.4 + 4 > 76 * u;
+        if (crowd) size = 20;
+        num.textContent = !crowd || i === latest ? numbers[i] || '' : '';
         num.style.fontSize = size + 'px'; num.style.padding = (size * .1) + 'px 3px';
         num.style.left = stood ? '0' : 'calc(100% + ' + 24 * u + 'px)'; num.style.top = stood ? -(size + 10) + 'px' : (38 * u - size * .65) + 'px';
+        // No room beside the tray: it goes above instead.
+        if (num.textContent && !stood && num.getBoundingClientRect().right > (crowd ? el.getBoundingClientRect().right + 2 : innerWidth - 2)) {
+          num.style.left = (W / 2 - x0 * u - num.offsetWidth / 2) + 'px'; num.style.top = (-y0 * u - num.offsetHeight - 2) + 'px';
+        }
       });
     }
     function hole(i, j) {

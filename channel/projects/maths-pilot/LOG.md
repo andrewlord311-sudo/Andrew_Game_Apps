@@ -48,3 +48,4 @@ Add to the end; never rewrite.
 - **22 Dec 2026, 22:20** Checker failed Fill and Sail and All Aboard: play and sums right, but on small phones things are covered or too small to count. One fresh builder fixes both. Rule for size: on phones anything counted is at least 24px (44px where it is tapped, or the whole boat takes the tap).
 - **22 Dec 2026, 22:21** The hand now goes to the bell only on a stage's first question, so waiting for it can't tell a child whether they are right.
 - **22 Dec 2026, 22:28** Checker failed Shell Shop (7 faults) and the Lighthouse Clock (one main fault, three small). Hands, sums and change all correct. Shell Shop waits for a fresh builder after the limit resets at 00:30.
+- **23 Dec 2026, 00:33** Limit reset, work resumed. Two Ropes and Fair Shares fixes were finished before the pause; Fill and Sail and All Aboard were part done. Two builders and a checker started.

@@ -470,7 +470,10 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Fixes: Two Ropes and Fair Shares",
-   "start": "2026-12-22T21:31:45"
+   "start": "2026-12-22T21:31:45",
+   "tokens": 177862,
+   "result": "ok",
+   "end": "2026-12-23T00:33:38"
   },
   {
    "agent": "maths-checker",
@@ -494,7 +497,28 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Fixes: Fill and Sail, All Aboard",
-   "start": "2026-12-22T22:20:29"
+   "start": "2026-12-22T22:20:29",
+   "tokens": 163419,
+   "result": "ok",
+   "end": "2026-12-23T00:33:39"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Finish fixes: Fill and Sail, All Aboard",
+   "start": "2026-12-23T00:33:44"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fixes: Shell Shop",
+   "start": "2026-12-23T00:33:44"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check Cut the Cake, Catch of the Day",
+   "start": "2026-12-23T00:33:44"
   }
  ]
 }
