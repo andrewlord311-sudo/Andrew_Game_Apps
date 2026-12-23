@@ -89,3 +89,4 @@ button.mp-it, a.mp-it { pointer-events: auto; border: 0; padding: 0; background:
 @media (max-width: 420px) { .mp-links a { padding: 0 9px; } .mp-year { width: 58px; height: 66px; margin: 0 2px; } }
 @media (prefers-reduced-motion: reduce) { #map .mp-sail { animation: none !important; left: 50%; transform: translateX(-50%); } #map .mp-work { opacity: .9; } .mp-stop.is-next { transform: none; } }
 .mp-flip > svg { transform: scaleX(-1); }
+@media (max-height: 420px) { .mp-links { margin-left: auto; margin-right: 10px; } }   /* clear of the harbour sign on a sideways phone */
