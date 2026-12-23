@@ -1,8 +1,8 @@
-# Voice wish list (for Andrew to agree; nothing recorded)
+# Voice wish list (agreed by Andrew 23 Dec 2026: "Record all 11"; not recorded yet)
 
 Short "what to do" lines where the blind reviewers were unsure from pictures alone, most useful first. Everything else read well without words, so it is left out.
 
-**11 lines, 344 characters.** The voice cap has 6 characters left, so nothing is recorded until Andrew agrees this list, and not before the new credits on 6 January 2027. Nugget 35 uses the same credits from 8 January. The first four lines (152 characters) do most of the good.
+**11 lines, 344 characters.** Andrew agreed all 11 on 23 Dec 2026, to be recorded on or after 6 January 2027, when the new credits arrive. The cap is raised from 1,000 to 1,344 for exactly these lines; any retake needs his yes. Nugget 35 uses the same credits from 8 January. The first four lines (152 characters) do most of the good.
 
 | # | Line | Characters | Game | Stop | Used for |
 |---|---|---|---|---|---|
@@ -19,3 +19,5 @@ Short "what to do" lines where the blind reviewers were unsure from pictures alo
 | 11 | Take this much of the ribbon. | 29 | Cut the Cake | 30 | a fraction of a length |
 
 **To add one:** put the clip in `maths/kit/voice/` and name it in `H.howClips` in `maths/kit/voice.js`. "Watch me" waits for it to finish, and no game needs changing.
+
+**Ready to record:** `python3 tools/voice_batch.py tools/voice/how.json` counts the characters; `--send` records them.

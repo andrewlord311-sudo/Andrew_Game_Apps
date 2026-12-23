@@ -41,7 +41,7 @@ Each line is checked against the real page, not a report.
 ## Limits
 | Limit | Rule |
 |---|---|
-| ElevenLabs | 1,060 characters left on 22 Dec. Stop at **1,000 spent**, counting every character sent. Only the manager may voice. When it runs out, voicing pauses until the refresh and the silent work carries on. |
+| ElevenLabs | 1,060 characters left on 22 Dec. Stop at **1,000 spent** (raised to 1,344 on 23 Dec for the 11 agreed lines in `voice/WISHLIST.md`, not before 6 January), counting every character sent. Only the manager may voice. When it runs out, voicing pauses until the refresh and the silent work carries on. |
 | Claude plan | Andrew is on Pro, which has a 5-hour limit. **Work right up to 100%** (Andrew, 22 Dec 2026; replaces the 80% and 90% rules). Keep the job board current, commit after each finished piece, and always have a wake-up set for just after the reset. After a cut-off, look at what an interrupted agent left on disk before starting it again. Never turn on paid extra usage. |
 | Agents at once | 3 at most |
 | Fix rounds | 3 per job, then the manager re-scopes it or drops it and says so in `DONE.md` |
