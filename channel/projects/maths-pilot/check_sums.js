@@ -42,7 +42,7 @@ const DAY = { name: 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.s
 const SCENE = { wake: 1, breakfast: 2, school: 3, lunch: 4, tea: 5, bath: 6, bed: 7 };
 const SOLID = { cube: [6, 12, 8], cuboid: [6, 12, 8], 'square pyramid': [5, 8, 5] };
 // Stop 15 teaches that a square is a rectangle, so any solid that prints a square prints a rectangle too.
-const FACES = { cube: ['square', 'rectangle'], cuboid: ['rectangle'], 'square pyramid': ['square', 'triangle', 'rectangle'], cylinder: ['circle'] };
+const FACES = { cube: ['square'], cuboid: ['rectangle'], 'square pyramid': ['square', 'triangle'], cylinder: ['circle'] };   // the rectangle print is oblong
 const MONEY = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
 
 function waysToPay(v) {          // several quite different ways, never using anything but real coins and notes

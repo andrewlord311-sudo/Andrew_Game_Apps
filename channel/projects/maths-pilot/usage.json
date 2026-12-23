@@ -533,7 +533,10 @@
    "agent": "maths-checker",
    "model": "Opus",
    "job": "Check Build a Boat, Turn and Go",
-   "start": "2026-12-23T00:50:48"
+   "start": "2026-12-23T00:50:48",
+   "tokens": 144601,
+   "result": "ok",
+   "end": "2026-12-23T01:14:17"
   },
   {
    "agent": "maths-builder",
@@ -546,6 +549,12 @@
    "model": "Sonnet",
    "job": "Child's eye: Two Ropes, Fair Shares, Fill and Sail, All Aboard",
    "start": "2026-12-23T01:11:40"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fixes: Build a Boat, Turn and Go",
+   "start": "2026-12-23T01:14:17"
   }
  ]
 }

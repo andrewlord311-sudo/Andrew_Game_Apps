@@ -79,14 +79,17 @@
       return names.map(function (name, n) {
         return { w: 1, list: range(1, 12).map(function (i) {
           var r = rng((n + 1) * 1000 + i);
-          return { kind: 'fetch', name: name, tray: shuffled(names, n * 50 + i).map(function (s) {
+          // A square is a rectangle and a cube is a cuboid: true, but only offered now and then, or always picking the square would pay.
+          var twin = { rectangle: 'square', cuboid: 'cube' }[name], bag = twin && i % 4 ? names.map(function (s) { return s === twin ? names[i % 2 ? 0 : names === FLAT ? 1 : 3] : s; }) : names;
+          return { kind: 'fetch', name: name, tray: shuffled(bag, n * 50 + i).map(function (s) {
             return { shape: s, size: [0.5, 0.65, 0.8, 1][Math.floor(r() * 4)], tilt: names === FLAT ? Math.floor(r() * 12) * 15 + 10 : 0 };
           }) };
         }) };
       });
     };
   }
-  var PRINTS = { cube: ['square', 'rectangle'], cuboid: ['rectangle'], 'square pyramid': ['square', 'rectangle', 'triangle'], cylinder: ['circle'] };
+  // Prints are left by flat faces only (a cylinder leaves a circle). The rectangle print is drawn oblong, so a cube can't leave it.
+  var PRINTS = { cube: ['square'], cuboid: ['rectangle'], 'square pyramid': ['square', 'triangle'], cylinder: ['circle'] };
   var COUNTS = { cube: { faces: 6, edges: 12, corners: 8 }, cuboid: { faces: 6, edges: 12, corners: 8 }, 'square pyramid': { faces: 5, edges: 8, corners: 5 } };
   var THINGS = [['triangle', 3], ['square', 4], ['rectangle', 4], ['pentagon', 5], ['hexagon', 6], ['circle', 0],
     ['sail', 3], ['pennant', 3], ['window', 4], ['door', 4], ['crate lid', 4], ['porthole', 0], ['lifebuoy', 0], ['wheel', 0], ['hatch', 6], ['lamp glass', 5]];
@@ -121,9 +124,10 @@
            return out;
          },
          function () {
-           var solids = Object.keys(PRINTS);
-           return [{ w: 1, list: ['square', 'rectangle', 'triangle', 'circle'].map(function (p) { return { kind: 'print', print: p, choices: solids }; }) },
-                   { w: 1, list: solids.map(function (s) { return { kind: 'print', solid: s, choices: ['square', 'rectangle', 'triangle', 'circle'] }; }) }];
+           // The pyramid could answer two of the four, so it is left out of one, and the square out of its own question.
+           var solids = Object.keys(PRINTS), flats = ['square', 'rectangle', 'triangle', 'circle'];
+           return [{ w: 1, list: flats.map(function (p) { return { kind: 'print', print: p, choices: solids.filter(function (s) { return p !== 'square' || s !== 'square pyramid'; }) }; }) },
+                   { w: 1, list: solids.map(function (s) { return { kind: 'print', solid: s, choices: flats.filter(function (p) { return s !== 'square pyramid' || p !== 'square'; }) }; }) }];
          },
          function () {
            var l = [];

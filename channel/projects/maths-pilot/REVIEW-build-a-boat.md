@@ -1,14 +1,18 @@
-# Build a Boat: build notes
+# Build a Boat: independent check, 23 Dec 2026
 
-Files: `maths/games/build-a-boat/` (index.html, game.js; questions.js unchanged), `maths/kit/snap.js` (new engine, also meant for Turn and Go).
+**FAIL.** Files: `maths/games/build-a-boat/` (game.js, questions.js), `maths/kit/snap.js`.
 
-**Done:** stops 2, 15, 32, all stages; drag, tap to turn, keyboard (Enter picks up, arrows, R turns); water in the shape of the gap; snail and flags; mirror fold; prints; numbered counting; sorting; story, cover, finish with the spare piece as the flag.
+## Wrong now, worst first
+1. FIXED by manager 23 Dec (flat faces only: cylinder leaves a circle; questions, picture and check all agree). **Prints teach something false (32:3).** The game's own picture shows a pressed cylinder leaving a circle *and* a rectangle, yet "rectangle" for a cylinder, and "cylinder" for a rectangle print, are marked wrong. A cube and a square pyramid are marked right for a clearly oblong print, then the picture shows them leaving a square. See: `?stop=32&stage=3`, cylinder, choose rectangle. (`PRINTS` in questions.js disagrees with `P.print` in props.js.)
+2. **The ghost hand gives the answer (2:1 to 2:5).** It shows the exact piece, turns and place at every step, on every question. Copying it won 60 of 60 questions, 42 of them after a stage's first. Ringing the empty bell calls it at once. (`ghost()` in `fit()`.)
+3. **Habits that win too often** (limit 45%; 20,000 questions each)
+   - FIXED by manager 23 Dec: 32:3: always "rectangle" and "square pyramid": 75%. Square and square pyramid: 63%.
+   - FIXED by manager 23 Dec: 15:1 always the square: 50%. 15:2 always the cube: 50%.
+   - 2:1: drop both pieces mid-hole, never turning: 28 of 30 by real mouse. Pieces start the right way up and snap from 1.6 squares away.
+4. **Pieces spill off the bench at 568x320.** 2:3: 5 of 40 questions, up to 34px, one reaching towards the bell; 2:2: 1 of 40, 10px. After turning, pieces can lie over each other (up to 44px).
 
-**Tested:** by script in WebKit and Chrome; check_page.mjs clean; every stop-2 bench fits at seven sizes; screenshots at 1024x768, 390x844, 568x320.
+## Sound
+All 12 stages by real taps and drags in WebKit and Chrome: right, slip and mend, four slips and reveal, no freeze or error. Layout script at five sizes found nothing else covered, cut off or under 44px. Every stop 2 solution fills its hole exactly; polygons are convex; mirror answers and face, edge and corner counts are right.
 
-**Weak or to watch**
-- Stop 32 prints: choosing at random wins about 44% (several solids make a square or rectangle print; comes from questions.js).
-- On choosing questions the ghost hand taps the order card, not an answer.
-- A short sideways phone shows a two-square piece slightly smaller on the bench than in the hole.
-- With sound off, stop 15 needs the child (or a grown-up) to read the word on the card.
-- Not tried on a real iPad or with a real child.
+## Not tested
+Real iPad or finger, sound by ear, keyboard, reduced motion.
