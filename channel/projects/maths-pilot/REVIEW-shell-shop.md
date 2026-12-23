@@ -30,3 +30,8 @@ A real touch screen; sound by ear; the hand after two slips.
 7. **Fixed.** When choosing, the hand hovers over the coins without tapping. Smallest seats on 320x568 now 8px.
 
 All ten stages replayed (no errors), check_page clean. Not checked: real touch screen, sound by ear.
+
+## Seven small changes, 23 Dec 2026 (Shell Shop: 1-3)
+1. "Another way" (28:4): a hand-drawn line through the used coins, then an empty "?" coin.
+2. Big pence sums (five trays or more) once pennies are in: each full ten is one tray marked "10"; only unfinished trays show large seats.
+3. Pounds on a narrow phone: the counter is two rows of three, like the purse, so notes are wide.

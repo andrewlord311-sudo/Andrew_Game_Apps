@@ -18,3 +18,9 @@
 
 ## Not checked
 A real touch screen; sound by ear; children reading the day names.
+
+## Seven small changes, 23 Dec 2026 (Lighthouse Clock: 4-7)
+4. Stop 21, stages 4-5 (and the slip note): the ferry's clock is big on the card, the ferry small. Stage 6 stays words only (no picture there until help), as before. Stop 31 unchanged.
+5. Slips at 21:4 and 31:1: faint ghost hands at the right time; the child's hands swing to them and back, so the mend starts from the child's own position.
+6. Breakfast is a morning (low sun at the window, cereal, juice); tea an evening (moon, plate, lamp). The help tag under tea is now a moon.
+7. Stop 31 stage 5, half turn and whole turn: the slip and reveal count round in fives, one number lighting at a time. The hour questions (12, 24) sweep as before: fives do not count hours.

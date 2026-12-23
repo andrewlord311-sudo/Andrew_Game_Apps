@@ -58,3 +58,4 @@ Add to the end; never rewrite.
 - **23 Dec 2026, 01:18** Six printables made into PDFs and looked at: one A4 page each, nothing cut off, number lines, clock and wheels right. Cut-out Bobs made small enough for all ten to sit in the boat. Not printed on real paper.
 - **23 Dec 2026, 01:29** Child's-eye: All Aboard passed. Fill and Sail now shows two number wheels (not three) for first sums, with real up and down buttons; Fair Shares' rows card shows one row of biscuits; Two Ropes' hand shows where when mending. Twelve more stops open: 22 of 34.
 - **23 Dec 2026, 01:32** Child's-eye on Shell Shop and the Clock: seven small changes asked for, all accepted; one builder on them.
+- **23 Dec 2026, 02:06** Shell Shop and Lighthouse Clock finished: seven child's-eye changes made and replayed. 26 of 34 stops open. Left: Cut the Cake, Catch of the Day, Build a Boat, Turn and Go.

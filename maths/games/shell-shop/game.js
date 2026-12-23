@@ -58,7 +58,7 @@
     var small = (q.kind === 'more' ? q.coins : purseCoins).some(function (v) { return v > 200; }) ? .8 : 1;
     var first = !document.querySelector('.hb-dot.on');        // the stage's first question
     var mat = [], sel = null, gone = false, timers = [], mended = null, shown = null, locked = false;
-    var live = ctx.stop === 28 && ctx.stage === 1 && q.kind === 'make', tipped = false, helped = false, lack = false;
+    var live = ctx.stop === 28 && ctx.stage === 1 && q.kind === 'make', tipped = false, helped = false, lack = false, bundle = false;
     var root = make('div', 'sh'), sign = button('sh-sign', 'Hear the price again'), trays = make('div', 'sh-trays');
     var matEl = make('div', 'sh-mat'), purse = make('div', 'sh-purse'), host = make('div', 'sh-host');
     var bought = false, L = null;
@@ -89,6 +89,9 @@
       var realW = Math.min(pw, cw * cols + 14);
       l.purse = { x: px + (pw - realW) / 2, y: bottom - ph, w: realW, h: ph, cw: cw, cols: cols };
       var matH = choosing ? 0 : tight ? 62 : Math.round(Math.min(cw * 1.5, Math.max(62, Hh * .16)));
+      // A narrow phone with notes: the counter in two rows of three, like the purse, so each note is wide.
+      l.matRows = !low && !choosing && rows === 2 ? 2 : 1;
+      if (l.matRows === 2) matH = Math.max(matH, 96);
       var matY = (purseCoins.length ? l.purse.y : bottom) - matH - 4;
       l.mat = { x: l.purse.x, y: matY, w: l.purse.w, h: matH };
       if (q.kind === 'more') { matY = low ? host.y - 6 : Math.min(host.y, Hh - foot) - 6; l.mat = { x: 6, y: matY, w: W - 12, h: 0 }; }
@@ -124,13 +127,21 @@
         html = buyer + '<span style="width:' + cs + 'px;height:' + cs + 'px">' + art(q.paid) + '</span>' + price('&#10140;', f * .8) + forSale(kind, Math.min(h * .9, inner * .2)) + price(name(q.price), f);
       } else if (q.kind === 'another') {
         // the hat and price on top, the coins the other Bob used underneath, big
-        var n = q.used.length, per = Math.min(n, 6), lines = Math.ceil(n / per);
+        var n = q.used.length + 1, per = Math.min(n, 7), lines = Math.ceil(n / per);
         var wide = function (v) { return v > 200 ? 1.25 : 1; }, row = 0;
-        for (var j = 0; j < n; j += per) row = Math.max(row, sum(q.used.slice(j, j + per).map(wide)));
+        var all = q.used.concat(0);                  // 0: the empty coin, for the child's own way
+        for (var j = 0; j < n; j += per) row = Math.max(row, all.slice(j, j + per).reduce(function (t, v) { return t + wide(v); }, 0));
         var c = Math.floor(Math.min((inner - 3 * per) / row, h * .54 / lines, 80));
         f = Math.min(h * .34, inner * .16);
-        html = '<span class="sh-row">' + forSale(kind, Math.min(h * .44, inner * .3)) + price(name(q.price), f) + '</span><span class="sh-old" style="width:' + (row * c + 2 * per) + 'px">' +
-          q.used.map(function (v) { return '<span style="width:' + c * wide(v) + 'px;height:' + c + 'px">' + art(v) + '</span>'; }).join('') + '</span>';
+        var rowsHtml = '';
+        for (j = 0; j < n; j += per) {
+          var part = all.slice(j, j + per), used = part.filter(Boolean);
+          rowsHtml += '<span class="sh-line">' + (used.length ? '<span class="sh-struck">' +
+            used.map(function (v) { return '<span style="width:' + c * wide(v) + 'px;height:' + c + 'px">' + art(v) + '</span>'; }).join('') +
+            '<svg class="sh-strike" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1,77 C17,70 31,80 52,74 S83,69 99,72"/></svg></span>' : '') +
+            (part.length > used.length ? '<span class="sh-mine" style="width:' + c + 'px;height:' + c + 'px;font-size:' + c * .6 + 'px">?</span>' : '') + '</span>';
+        }
+        html = '<span class="sh-row">' + forSale(kind, Math.min(h * .44, inner * .3)) + price(name(q.price), f) + '</span><span class="sh-old">' + rowsHtml + '</span>';
       } else {
         html = buyer + forSale(kind, Math.min(h, inner * .3)) + price(name(q.price), f * 1.2);
       }
@@ -151,6 +162,8 @@
         if (!best || w > best.w) best = { w: w, cols: cols, rows: rows };
       }
       var w = Math.max(like ? 32 : 40, best.w), h = w / ratio, x0 = area.x + (area.w - best.cols * w - (best.cols - 1) * gap) / 2, y0 = area.y + (area.h - best.rows * h - (best.rows - 1) * gap) / 2;
+      // A big pence sum, once the pennies are in: each full ten is one tray with "10" on it.
+      if (bundle && !like && count >= 5) return drawBundled(into, area, g, fresh);
       var tiny = w / per < 30, coin = tiny ? '' : art(unit, true), k = 0;
       var trayCount = frame ? count : Math.max(1, Math.ceil(g.seats.length / 10));
       // Side by side: trays sit centred under their own coin. One above the other: both start at the left, to compare.
@@ -159,17 +172,59 @@
         var tray = make('div', 'sh-tray' + (!frame && t * 10 >= g.due ? ' over' : '') + (tiny ? ' tiny' : '') + (unit === 100 ? ' gold' : ''));
         if (per === 5) tray.style.gridTemplateRows = '1fr';
         box(tray, x0 + (t % best.cols) * (w + gap), y0 + Math.floor(t / best.cols) * (h + gap), w, h);
-        for (var i = 0; i < per; i++, k++) {
-          // rows of five, filled along the top first
-          var seat = make('span', 'sh-seat ' + (g.seats[k] || ''));
-          if (k >= g.from && k < g.from + g.fill) {
-            var p = make('span', 'sh-in', coin); seat.append(p);
-            if (fresh != null && k >= g.from + fresh) move(p, [{ transform: 'translateY(-260%) rotate(-160deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, delay: Math.min(110, 1600 / g.fill) * (k - g.from - fresh), fill: 'backwards', easing: 'ease-in' });
-          } else if (lack && k < g.due && g.fill && /need/.test(g.seats[k])) seat.classList.add('lack');
-          tray.append(seat);
-        }
+        for (var i = 0; i < per; i++, k++) tray.append(seatAt(g, k, coin, fresh));
         into.append(tray);
       }
+    }
+    // rows of five, filled along the top first
+    function seatAt(g, k, coin, fresh) {
+      var seat = make('span', 'sh-seat ' + (g.seats[k] || ''));
+      if (k >= g.from && k < g.from + g.fill) {
+        var p = make('span', 'sh-in', coin); seat.append(p);
+        if (fresh != null && k >= g.from + fresh) move(p, [{ transform: 'translateY(-260%) rotate(-160deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, delay: Math.min(110, 1600 / g.fill) * (k - g.from - fresh), fill: 'backwards', easing: 'ease-in' });
+      } else if (lack && k < g.due && g.fill && /need/.test(g.seats[k])) seat.classList.add('lack');
+      return seat;
+    }
+    // Full tens (all alike) are small closed trays; only a tray still being filled shows its seats, and large.
+    function drawBundled(into, area, g, fresh) {
+      var whole = [], open = [], gap = 8;
+      for (var t = 0; t * 10 < g.seats.length; t++) {
+        var kinds = [];
+        for (var k = t * 10; k < t * 10 + 10; k++) {
+          var c = (g.seats[k] || '').split(' ')[0];
+          kinds.push(k >= g.from && k < g.from + g.fill ? (c === 'spill' ? 'spill' : 'in') : c);
+        }
+        if (kinds[0] && kinds.every(function (x) { return x === kinds[0]; })) whole.push({ t: t, kind: kinds[0] }); else open.push(t);
+      }
+      var big = { w: 0, h: 0, cols: 1 };
+      for (var bc = 1; bc <= open.length; bc++) {
+        var br = Math.ceil(open.length / bc), bw = Math.min(420, (area.w - gap * (bc - 1)) / bc, (area.h * (whole.length ? .66 : 1) - gap * (br - 1)) / br * 2.4);
+        if (bw > big.w) big = { w: bw, h: bw / 2.4, cols: bc };
+      }
+      var bigH = open.length ? Math.ceil(open.length / big.cols) * (big.h + gap) - gap : 0;
+      var room = area.h - bigH - (open.length ? gap : 0), small = { w: 0, cols: 1 };
+      for (var sc = 1; sc <= whole.length; sc++) {
+        var sr = Math.ceil(whole.length / sc), sw = Math.min(110, (area.w - gap * (sc - 1)) / sc, (room - gap * (sr - 1)) / sr * 1.6);
+        if (sw > small.w) small = { w: sw, cols: sc };
+      }
+      var sh = small.w / 1.6, smallH = whole.length ? Math.ceil(whole.length / small.cols) * (sh + gap) - gap : 0;
+      var y0 = area.y + Math.max(0, (area.h - smallH - bigH - (whole.length && open.length ? gap : 0)) / 2);
+      whole.forEach(function (o, i) {
+        var row = Math.floor(i / small.cols), inRow = Math.min(small.cols, whole.length - row * small.cols);
+        var empty = o.kind === 'need', tray = make('div', 'sh-tray sh-ten ' + o.kind + (o.t * 10 >= g.due ? ' over' : ''), '<b style="font-size:' + sh * .52 + 'px">10</b>');
+        if (empty && lack && g.fill) tray.classList.add('lack');
+        box(tray, area.x + (area.w - inRow * (small.w + gap) + gap) / 2 + (i % small.cols) * (small.w + gap), y0 + row * (sh + gap), small.w, sh);
+        into.append(tray);
+        if (fresh != null && (o.kind === 'in' || o.kind === 'spill') && (o.t + 1) * 10 > g.from + fresh) move(tray, [{ transform: 'translateY(-60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, delay: 110 * i, fill: 'backwards', easing: 'ease-in' });
+      });
+      var top = y0 + (whole.length ? smallH + gap : 0), coin = art(unit, true);
+      open.forEach(function (t, i) {
+        var row = Math.floor(i / big.cols), inRow = Math.min(big.cols, open.length - row * big.cols);
+        var tray = make('div', 'sh-tray' + (t * 10 >= g.due ? ' over' : ''));
+        box(tray, area.x + (area.w - inRow * (big.w + gap) + gap) / 2 + (i % big.cols) * (big.w + gap), top + row * (big.h + gap), big.w, big.h);
+        for (var k = t * 10; k < t * 10 + 10; k++) tray.append(seatAt(g, k, coin, fresh));
+        into.append(tray);
+      });
     }
     function group(total, price, from, two) {
       var want = price / unit, have = total / unit, seats = [], n = Math.min(150, from + Math.max(want, have));
@@ -180,6 +235,7 @@
       trays.innerHTML = '';
       if (!L) return;
       var t = L.trays, pour = live || tipped || helped || !!mended;
+      bundle = unit === 1 && pour && !live;
       if (q.kind === 'more') {
         if (!pour) return;
         var most = Math.max(q.coins[0], q.coins[1]) / unit, pound = unit === 1 && most === 100;   // £1 is ten trays of ten
@@ -225,14 +281,20 @@
       if (q.kind === 'more') { paintPair(); return; }
       box(matEl, m.x, m.y, m.w, m.h);
       if (choosing) return;
-      var w = (m.w - 8) / purseCoins.length, cw = Math.max(52, Math.min(L.purse.cw, w));
+      var two = L.matRows === 2, cols = two ? L.purse.cols : purseCoins.length, mh = m.h / L.matRows;
+      var w = (m.w - 8) / cols, cw = two ? w - 4 : Math.max(52, Math.min(L.purse.cw, w));
       purseCoins.forEach(function (v, i) {
-        var n = mat.filter(function (c) { return c === v; }).length, x = 4 + i * w + (w - cw) / 2;
-        if (!n) { var slot = make('span', 'sh-slot'); box(slot, x + cw * .15, m.h - cw * .85, cw * .7, cw * .7); matEl.append(slot); return; }
+        var n = mat.filter(function (c) { return c === v; }).length, x = 4 + (i % cols) * w + (w - cw) / 2, y = Math.floor(i / cols) * mh;
+        var size = two ? Math.min(cw, mh, L.purse.cw) : Math.min(cw, m.h);
+        if (!n) { var slot = make('span', 'sh-slot'), d = two ? size * .7 : cw * .7; box(slot, x + (cw - d) / 2, y + mh - (two ? d * 1.2 : cw * .85), d, d); matEl.append(slot); return; }
         var b = button('sh-coin sh-pile', n + ' of ' + name(v) + ': take one back');
-        b.dataset.v = v; box(b, x, 0, cw, m.h);
-        var up = Math.min(n, 8), size = Math.min(cw, m.h), rise = up > 1 ? Math.min(size * .2, (m.h - size) / (up - 1)) : 0;
-        for (var k = 0; k < up; k++) b.append(coinSpan(v, size, (cw - size) / 2, m.h - size - k * rise));
+        b.dataset.v = v; box(b, x, y, cw, mh);
+        var up = Math.min(n, two ? 4 : 8), rise = up > 1 ? Math.min(size * .2, (mh - size) / (up - 1)) : 0;
+        if (two && v > 200) {
+          var nw = Math.min(cw - 2, mh * 1.6, L.purse.cw);
+          rise = up > 1 ? Math.min(6, (mh - nw * .55) / (up - 1)) : 0;
+          for (var k = 0; k < up; k++) b.append(coinSpan(v, nw, (cw - nw) / 2, mh - nw * .77 - k * rise));
+        } else for (var j = 0; j < up; j++) b.append(coinSpan(v, size, (cw - size) / 2, mh - size - j * rise));
         if (n > 1) b.append(make('span', 'sh-n', '&times;' + n));
         matEl.append(b); piles[v] = b; tapAndDrag(b, v, true);
         if (focus === v) b.focus({ preventScroll: true });

@@ -27,10 +27,10 @@
   var table = path('M8,66 H92 V74 H8 Z', '#c98d4e') + path('M18,74 V94 M82,74 V94', 'none', 5);
   var SCENE = {
     wake: function () { return room(SKY.dawn, '#d9a86a', sun(78, 62, 17) + path('M78,36 V28 M58,44 L52,38 M96,44 L100,40', 'none', 3)) + bed('#4f86e6') + bob('wow', 14, 24, 42) + path('M8,28 q6,-8 12,-1 M5,40 h9', 'none', 2.6); },
-    breakfast: function () { return room('#ffe2b8', '#d9a86a', sun(17, 34, 11)) + bob('happy', 24, 18, 50) + table + path('M52,52 h36 q-2,15 -18,15 q-16,0 -18,-15 Z', '#ec4b42') + path('M56,52 q14,-9 28,0 Z', '#ffd27a') + path('M80,50 L92,32', 'none', 4); },
+    breakfast: function () { return room('#fff0c4', '#d9a86a', path('M4,10 H36 V46 H4 Z', '#bfe8ff', 3) + path('M9,42 a11,11 0 0 1 22,0 Z', '#ffd02e') + path('M20,26 V20 M10,31 L6,27 M30,31 L34,27', 'none', 2.4) + path('M4,42 H36 V46 H4 Z', '#7dcb7a')) + bob('happy', 36, 17, 46) + table + path('M43,59 h30 q-2,11 -15,11 q-13,0 -15,-11 Z', '#4f86e6') + [[48, 58], [54, 57], [62, 57], [68, 58], [58, 59]].map(function (c) { return circle(c[0], c[1], 3, '#ffb52e', 1.6); }).join('') + path('M69,57 L78,44', 'none', 3.4) + path('M78,45 H92 L89,66 H81 Z', '#fff') + path('M79.5,50 H90.5 L88.6,64 H81.4 Z', '#ff9a1f', 1.4); },
     school: function () { return room(SKY.day, '#7dcb7a', sun(84, 16, 9)) + path('M46,34 L70,16 L94,34 Z', '#ec4b42') + path('M50,34 H90 V76 H50 Z', '#fff3dc') + path('M63,76 V58 q7,-8 14,0 V76 Z', '#a9682f') + path('M55,40 h9 v9 h-9 Z M76,40 h9 v9 h-9 Z', '#8fd6f5') + circle(70, 27, 4, '#fff') + bob('right', 6, 40, 36) + path('M5,62 h11 v13 h-11 Z', '#8a63d2'); },
     lunch: function () { return room(SKY.day, '#7dcb7a', sun(50, 13, 11) + path('M33,13 h-7 M67,13 h7', 'none', 3)) + bob('happy', 6, 24, 46) + table + path('M50,65 L70,34 L92,65 Z', '#ffe0a3') + path('M55,60 H87', 'none', 4.4) + path('M58,56 q4,-5 8,0 t8,0 t8,0', 'none', 2); },
-    tea: function () { return room(SKY.dusk, '#c98d4e', sun(84, 38, 12)) + bob('happy', 4, 20, 46) + table + path('M52,62 q-6,-24 18,-24 q24,0 18,24 Z', '#2f9e8f') + path('M86,50 q12,-4 8,8 l-9,2 M54,52 L44,40', 'none', 4.4) + circle(70, 36, 3.5, '#ffd02e') + path('M46,30 q-4,-6 2,-10', 'none', 2); },
+    tea: function () { return room('#6a5598', '#a9682f', path('M43,8 H67 V38 H43 Z', '#27306b', 3) + moon(54, 22) + circle(62, 14, 1.4, '#fff', 0) + '<path d="M82,22 L60,68 H100 V60 Z" fill="rgba(255,214,60,.35)"/>' + path('M82,0 V12', 'none', 2.4) + path('M73,12 H91 L97,26 H67 Z', '#ffd02e')) + bob('happy', 3, 24, 46) + table + '<ellipse cx="66" cy="62" rx="24" ry="8" fill="#fff"' + st(2.4) + '/>' + path('M50,58 L66,55 L68,60 L52,63 Z M54,64 L70,61 L72,65 L57,68 Z', '#e8902e', 1.8) + [[74, 58], [80, 61], [76, 64], [82, 65]].map(function (c) { return circle(c[0], c[1], 2.6, '#5cb85c', 1.4); }).join(''); },
     bath: function () { return room('#cdeefc', '#b7a7d8', path('M74,8 h18 v22 h-18 Z', '#5b4b9a') + moon(83, 18)) + bob('happy', 30, 22, 40) + path('M10,56 H90 L84,82 Q82,88 74,88 H26 Q18,88 16,82 Z', '#fff') + path('M8,54 H92', 'none', 6) + [[24, 52, 8], [36, 56, 6], [68, 54, 8], [80, 50, 5], [16, 36, 4], [78, 34, 3]].map(function (c) { return circle(c[0], c[1], c[2], '#e8f8ff', 2); }).join('') + path('M24,88 v6 M76,88 v6', 'none', 5); },
     bed: function () { return room(SKY.night, '#4a3f78', moon(76, 20) + [[20, 14], [44, 24], [58, 9], [92, 46], [10, 34]].map(function (p) { return circle(p[0], p[1], 1.6, '#fff', 0); }).join('')) + bed('#8a63d2') + bob('asleep', 12, 36, 40, 'bobble') + '<g fill="none"' + st(2.6, '#fff') + '><path d="M54,44 h8 l-8,9 h8 M68,30 h6 l-6,7 h6"/></g>'; }
   };
@@ -222,7 +222,13 @@
     }
     function drawCard() {
       var big = '<b>' + wordsFor(q) + '</b>';
-      card.innerHTML = pictureCard ? '<div class="lc-art">' + H.props.ferry({ h: q.h, m: q.m }) + '</div>' + big : big;
+      card.innerHTML = pictureCard ? ferryCard() + big : big;
+    }
+    // Stop 21: the ferry's clock is the only clue for a child who can't read yet, so it is shown big, the ferry small.
+    function ferryCard() {
+      var art = H.props.ferry({ h: q.h, m: q.m });
+      if (ctx.stop !== 21) return '<div class="lc-art">' + art + '</div>';
+      return '<div class="lc-art lc-two"><span class="lc-face">' + art.replace('viewBox="0 0 360 240"', 'viewBox="147 35 98 98"') + '</span><span class="lc-boat">' + H.props.ferry({}) + '</span></div>';
     }
 
     // ---- pictures to put in order ----
@@ -287,10 +293,14 @@
     // ---- choices ----
     var banner, DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], choices = [];
     var FACT = { 'half-turn': 'Long hand: half way round', turn: 'Long hand: once round', 'one-trip': 'Short hand: once round', 'two-trips': 'Short hand: twice round (a whole day)' };
-    function factArt(turn) {      // turn: how much of the face has been swept, 0 to 1
+    function factArt(turn, count) {      // turn: how much of the face has been swept, 0 to 1; count: fives counted so far
       var hour = /trip/.test(q.ask), end = q.ask === 'half-turn' ? 180 : 360, r = 41;
       var s = circle(50, 50, 46, '#fffdf4', 3) + wedge(50, 50, r, 0, end * Math.min(1, turn), hour ? '#a9ccff' : '#ff9a8f') + faceMarks(50, 50, r);
       s += '<g class="lc-sweep" style="transform-origin:50px 50px;transform:rotate(' + end * turn + 'deg)">' + (hour ? path('M46,52 L46,32 H40 L50,19 L60,32 H54 L54,52 Z', '#2f6fd0') : path('M48,54 L48.5,22 H45 L50,11 L55,22 H51.5 L52,54 Z', '#ec4b42')) + '</g>' + circle(50, 50, 4, '#ffc737');
+      for (var i = 1; i <= (count || 0); i++) {
+        var b = i * Math.PI / 6, x = 50 + 28 * Math.sin(b), y = 50 - 28 * Math.cos(b);
+        s += circle(x, y, i === count ? 7.2 : 6.6, i === count ? '#ffd02e' : '#fff', i === count ? 2 : 1) + '<text x="' + x + '" y="' + (y + 3.2) + '" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="9" fill="' + INK + '">' + i * 5 + '</text>';
+      }
       if (q.ask === 'two-trips') s += sun(10, 11, 8) + moon(90, 14);
       return svg(s);
     }
@@ -475,19 +485,31 @@
       // one drawing, so both rings sit on the face
       var all = beam.querySelectorAll('svg'); if (all.length > 1) { all[0].innerHTML += all[1].innerHTML; all[1].remove(); }
     }
+    // Faint hands where they should be; the child's own swing over to them and come back, ready to be moved.
+    function ghostHands() {
+      var art = beam.querySelector('svg'), g = document.createElementNS(art.namespaceURI, 'g');
+      g.setAttribute('class', 'lc-ghost'); g.setAttribute('opacity', '.38'); art.append(g);
+      [['.hb-hand-h', t / 2, q.h % 12 * 30 + q.m / 2], ['.hb-hand-m', t * 6, q.m * 6]].forEach(function (x) {
+        var real = clock.querySelector(x[0]), faint = real.cloneNode(true), from = x[1], to = from + mod(x[2] - from + 180, 360) - 180;
+        faint.style.transform = 'rotate(' + x[2] + 'deg)'; g.append(faint);
+        var at = function (a, o) { return { transform: 'rotate(' + a + 'deg)', offset: o }; };
+        move(real, [at(from, 0), at(to, .4), at(to, .7), at(from, 1)], { duration: 2400, delay: 1000, easing: 'ease-in-out' });
+      });
+    }
     function cardNote(one, two) {
-      card.innerHTML = '<div class="lc-art">' + H.props.ferry({ h: q.h, m: q.m }) + '</div><b class="lc-said">' + one + '</b><b class="lc-said">' + two + '</b>';
+      card.innerHTML = ferryCard() + '<b class="lc-said">' + one + '</b><b class="lc-said">' + two + '</b>';
       noted = true; fitText();
     }
     function when(i) {     // the sun or moon for a picture in the day
       var k = ['wake', 'breakfast', 'school', 'lunch', 'tea', 'bath', 'bed'].indexOf(i), x = 8 + k * 14;
-      return svg('<rect width="100" height="34" rx="8" fill="#fff8ea"' + st(2) + '/><path d="M8,28 Q50,-12 92,28" fill="none"' + st(1.6) + ' stroke-dasharray="3 4"/>' + (k > 4 ? moon(x, 28 - Math.sin(Math.PI * k / 6) * 18).replace('Z', 'Z') : sun(x, 28 - Math.sin(Math.PI * k / 6) * 19, 6)), '0 0 100 34');
+      return svg('<rect width="100" height="34" rx="8" fill="#fff8ea"' + st(2) + '/><path d="M8,28 Q50,-12 92,28" fill="none"' + st(1.6) + ' stroke-dasharray="3 4"/>' + (k > 3 ? moon(x, 28 - Math.sin(Math.PI * k / 6) * 18).replace('Z', 'Z') : sun(x, 28 - Math.sin(Math.PI * k / 6) * 19, 6)), '0 0 100 34');
     }
     function why() {
       if (clockQ) {
         pose('point'); shine();
         if (q.kind === 'time') {
           longRing(q.m * 6, '#ec4b42');
+          if (ctx.stop === 21 && ctx.stage === 4 || ctx.stop === 31 && ctx.stage === 1) ghostHands();
           var mine = words(hourOf(t), mod(t, 60));
           cardNote('You: ' + mine, 'Ferry: ' + wordsFor(q));
           wob(port);
@@ -529,17 +551,18 @@
         note.firstChild.style.fontSize = Math.max(14, Math.min(28, banner.offsetWidth * .048)) + 'px';
         return wait(3600);
       }
-      return sweep().then(function () { return wait(800); });
+      return sweep(true).then(function () { return wait(800); });
     }
     // The hand goes round again, slowly, and the colour follows it.
-    function sweep() {
+    function sweep(counting) {
       var art = banner.querySelector('.lc-art'), n = 0, turns = q.ask === 'two-trips' ? 2 : 1;
+      var fives = counting && q.unit === 'minutes' ? answer / 5 : 0, steps = fives || 16;
       return new Promise(function (ok) {
         (function next() {
           if (dead) return ok();
-          n++; art.innerHTML = factArt(n / 16 * turns);
-          if (n % 4 === 0) H.noise('tick');
-          if (n < 16) later(next, 180); else ok();
+          n++; art.innerHTML = factArt(n / steps * turns, fives ? n : 0);
+          if (fives || n % 4 === 0) H.noise('tick');
+          if (n < steps) later(next, fives ? 600 : 180); else ok();
         })();
       });
     }
@@ -602,6 +625,7 @@
           mark(null);
         }
         pose('idle');
+        root.querySelectorAll('.lc-ghost').forEach(function (e) { e.remove(); });
         return new Promise(function (ok) { mending = ok; });
       },
       help: function () {
@@ -622,7 +646,7 @@
           return chain.then(function () { return wait(1400); });
         }
         mark(answer);
-        if (q.kind === 'fact') return sweep().then(function () { if (dead) return; banner.lastChild.textContent = '= ' + answer + ' ' + q.unit; fitText(); return wait(2500); });
+        if (q.kind === 'fact') return sweep(true).then(function () { if (dead) return; banner.lastChild.textContent = '= ' + answer + ' ' + q.unit; fitText(); return wait(2500); });
         return why().then(function () { return wait(800); });
       },
       ghost: function () {

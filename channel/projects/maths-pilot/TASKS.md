@@ -25,8 +25,8 @@ Status: `todo` · `doing` · `checking` · `done` · `blocked` · `dropped`. Onl
 | 12g | 4 | Cut the Cake: stops 19, 30 | maths-builder | Sums script, page check, checker and child's-eye all pass | checking |
 | 12h | 4 | Build a Boat and the SNAP engine: stops 2, 15, 32 | maths-builder | Sums script, page check, checker and child's-eye all pass | checking |
 | 12i | 4 | Turn and Go: stops 20, 33 | maths-builder | Sums script, page check, checker and child's-eye all pass | checking |
-| 12j | 4 | Shell Shop: stops 17, 28 | maths-builder | Sums script, page check, checker and child's-eye all pass | checking |
-| 12k | 4 | Lighthouse Clock: stops 21, 31 | maths-builder | Sums script, page check, checker and child's-eye all pass | checking |
+| 12j | 4 | Shell Shop: stops 17, 28 | maths-builder | Sums script, page check, checker and child's-eye all pass | done |
+| 12k | 4 | Lighthouse Clock: stops 21, 31 | maths-builder | Sums script, page check, checker and child's-eye all pass | done |
 | 12l | 4 | Catch of the Day: stop 34 | maths-builder | Sums script, page check, checker and child's-eye all pass | checking |
 | 13 | 5 | Harbour map (artist); grown-ups page and printables (built) | maths-artist, maths-builder | Each passes the page check | doing |
 | 14 | 6 | Whole-site check from a clean start | maths-checker, maths-child-eye | No open faults | todo |

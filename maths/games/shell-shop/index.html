@@ -18,8 +18,13 @@
   .sh-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
   .sh-price { font: 400 var(--f)/1 "Fredoka One", sans-serif; white-space: nowrap; }
   .sh-bob { position: relative; }
-  .sh-old { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 2px; }
-  .sh-old > span { display: block; }
+  .sh-old { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .sh-line, .sh-struck { display: flex; align-items: center; gap: 2px; }
+  .sh-struck { position: relative; }
+  .sh-struck > span { display: block; }
+  .sh svg.sh-strike { position: absolute; left: -5px; top: 0; width: calc(100% + 10px); height: 100%; }
+  .sh-strike path { fill: none; stroke: #2b2250; stroke-width: 4px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .sh-mine { display: flex; align-items: center; justify-content: center; box-sizing: border-box; margin-left: 4px; border: 3px dashed #2b2250; border-radius: 50%; font-family: "Fredoka One", sans-serif; line-height: 1; }
   .sh-tray { position: absolute; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); background: #a9682f; border: 3px solid #2b2250; border-radius: 14px; box-sizing: border-box; padding: 3px; }
   .sh-seat { position: relative; justify-self: center; align-self: center; height: 88%; max-width: 92%; aspect-ratio: 1; border-radius: 50%; min-width: 0; min-height: 0; background: rgba(43,34,80,.22); }
   .sh-seat.need { background: #fff3dc; border: 2px dashed #2b2250; }
@@ -32,7 +37,13 @@
   .sh-tray.tiny .sh-in { inset: 0; border-radius: 50%; background: #e08a4f; box-shadow: inset 0 0 0 1.5px #2b2250; }
   .sh-tray.tiny.gold .sh-in { background: #ffcb45; }
   .sh-tray.over { rotate: 5deg; background: #f08a24; border-style: dashed; }
-  .sh-seat.lack { animation: sh-lack .6s ease-in-out 4 alternate; }
+  .sh-tray.sh-ten { display: flex; align-items: center; justify-content: center; font-family: "Fredoka One", sans-serif; line-height: 1; background: #e08a4f; }
+  .sh-ten b { font-weight: 400; background: #fffdf4; border-radius: 40%; padding: .05em .25em; }
+  .sh-ten.paid { background: #ff8fb4; }
+  .sh-ten.spill { background: #ffe27a; }
+  .sh-ten.need { background: #fff3dc; border-style: dashed; }
+  .sh-ten.need b { opacity: .55; }
+  .sh-seat.lack, .sh-ten.lack { animation: sh-lack .6s ease-in-out 4 alternate; }
   @keyframes sh-lack { to { scale: 1.2; background: #ffd02e; } }
   .sh button.sh-coin { position: absolute; border-radius: 16px; }
   .sh button.sh-coin > span { position: absolute; }
