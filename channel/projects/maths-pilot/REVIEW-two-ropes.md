@@ -28,3 +28,6 @@ Not checked: sound and voice, a real iPad, reduced motion, keyboard.
 6. FIXED. Same rule, applied after every slip.
 7. FIXED. "litres".
 Old fault (81 on a tablet, head over the sign's edge): NOT looked at.
+
+## Tall towers, 23 Dec 2026 (manager)
+The "81 on a tablet" fault was wider than one number: loose Bobs on top of any tower (42, 61, 81, 92) could cover the question by up to 28px on tablets. The scale now leaves room for them. 378 random questions looked at, six sizes: clear everywhere except 568x320, where a head can brush the edge of the sign without hiding the words. Replays of 24:1 and 24:4 clean in both browsers.

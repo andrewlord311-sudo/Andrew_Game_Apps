@@ -30,5 +30,5 @@ Status: `todo` · `doing` · `checking` · `done` · `blocked` · `dropped`. Onl
 | 12l | 4 | Catch of the Day: stop 34 | maths-builder | Sums script, page check, checker and child's-eye all pass | done |
 | 13 | 5 | Harbour map (artist); grown-ups page and printables (built) | maths-artist, maths-builder | Each passes the page check | done |
 | 14 | 6 | Whole-site check from a clean start | maths-checker, maths-child-eye | No open faults | done |
-| 15 | 6 | Prepare and test the switch-on | Manager | Tested on a branch, not live | doing |
-| 16 | 7 | `DONE.md`, final Telegram | Manager | Sent with the link | todo |
+| 15 | 6 | Prepare and test the switch-on | Manager | Tested on a branch, not live | done |
+| 16 | 7 | `DONE.md`, final Telegram | Manager | Sent with the link | done |

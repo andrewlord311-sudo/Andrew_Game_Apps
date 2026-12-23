@@ -175,7 +175,7 @@
       var hats = q.kind === 'gap' || (q.kind === 'sums' && q.op === '+');
       // Room to be left for a row that is stretched out (one Bob cannot be).
       var high = q.kind === 'pick' && q.spread && p.towers[q.spread === 'left' ? 0 : 1][0] > 1 ? tall * .7 : tall;
-      var deep = mode === 'column' ? most : mode === 'rows' ? Math.ceil(most / 5) : most / 10;
+      var deep = mode === 'column' ? most : mode === 'rows' ? Math.ceil(most / 5) : Math.floor(most / 10) + (most % 10 ? .87 : 0);   // loose ones stand nearly a boat high
       // A boat no taller than its ten can fill.
       u = mode === 'boats' ? Math.min(high / deep, (cap - 14) / (5 * 47 / 56.5) / .39) : Math.min(high / deep, cap / H.towerWidth(mode, 1, hats));
       unit = u / (mode === 'boats' ? 10 : mode === 'rows' ? 5 : 1);

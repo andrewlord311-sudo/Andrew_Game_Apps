@@ -14,7 +14,7 @@
 - Telegram about every hour, and at stage ends, pauses and the finish.
 - Still to do after the games: party check, whole-site check from a clean start, home-page switch script (door on `/maths/`, noindex off, sitemap) tested on a branch, `DONE.md`, the maths line in `PLAN.md`, the vault note.
 
-## Where things stand (23 Dec 2026, 02:52). All twelve games done, all 34 stops open. `checker-9` is on the whole-site check (REVIEW-whole-site.md, job 14). Then `python3 tools/switch_on.py --try` once more (job 15), then job 16: DONE.md, PLAN.md maths line, vault note, final Telegram with links, delete cron 007c71f6
+## Where things stand (23 Dec 2026, 03:40). FINISHED: see DONE.md. Nothing running. Only Andrew's yes is left, then `python3 tools/switch_on.py --for-real`
 | Piece | State | Next |
 |---|---|---|
 | All Aboard | DONE: checker, child's-eye, fixes; stops open | Nothing |

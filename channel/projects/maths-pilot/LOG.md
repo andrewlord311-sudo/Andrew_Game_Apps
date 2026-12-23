@@ -66,3 +66,4 @@ Add to the end; never rewrite.
 - **23 Dec 2026, 02:31** Last child's-eye look back: five changes, one builder on them. Whole-site check started on the other ten games, the map, grown-ups page and printables.
 - **23 Dec 2026, 02:50** Cut the Cake and Catch of the Day finished. All twelve games done and all 34 stops open (section still unlinked and noindex).
 - **23 Dec 2026, 03:25** Whole-site check: first FAIL, six faults where pages join; all fixed by the manager and re-tested (84 bottles, 120 covers and stories, 12 finishes, 20 pages through the page checker). Decision: Next always goes by way of the map.
+- **23 Dec 2026, 03:34** Tall towers in Two Ropes fixed (they could cover the question). Last switch-on rehearsal: 214 links, 0 faults. All twenty pages live and noindex. `DONE.md` written. Finished; the switch waits for Andrew.
