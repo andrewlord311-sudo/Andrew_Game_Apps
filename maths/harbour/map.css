@@ -46,7 +46,8 @@ button.mp-it, a.mp-it { pointer-events: auto; border: 0; padding: 0; background:
 @keyframes mp-open { 0%, 97%, 100% { opacity: 1; } 94% { opacity: 0; } }
 @keyframes mp-sway { from { transform: rotate(-2deg); } to { transform: rotate(2.4deg); } }
 
-.mp-bottle.is-near { animation: mp-floatin 2.6s ease-out 1, mp-bob 2.2s 2.6s ease-in-out infinite alternate; }
+/* On the picture, not the link: the map watches where the link is, and moving that would hide it again. */
+.mp-bottle.is-near > svg { animation: mp-floatin 2.6s ease-out 1, mp-bob 2.2s 2.6s ease-in-out infinite alternate; }
 @keyframes mp-floatin { from { transform: translateX(60vw) rotate(24deg); } 60% { transform: translateX(8vw) rotate(-14deg); } to { transform: translateY(-5px) rotate(-1.4deg); } }
 .mp-spin.is-near .mp-sails { animation: mp-turn 16s linear infinite; } .mp-spin.is-on .mp-sails { animation-duration: 2s; }
 @keyframes mp-turn { to { transform: rotate(360deg); } }

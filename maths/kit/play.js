@@ -94,6 +94,8 @@
     ':where(.hb-over){position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fdf3dc;padding:12px;text-align:center}' +
     '.hb-over>:not(.hb-scene){position:relative;z-index:1}.hb-over>.hb-frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}' +
     '.hb-over.has-art{justify-content:space-between}.hb-over .hb-title{text-shadow:0 0 8px #fff,0 0 3px #fff}' +
+    '.hb-over>.hb-top{position:absolute;z-index:3;top:0;left:0;right:0;justify-content:space-between;pointer-events:none}.hb-top>*{pointer-events:auto}' +
+    '.hb-over.has-art .hb-title{padding:0 70px}' +
     '.hb-over.hb-story{justify-content:flex-end;align-items:flex-end}' +
     '@media (max-width:360px){.hb-stage .hb-bar{gap:6px;padding:6px}.hb-stage .hb-dots{gap:4px}.hb-stage .hb-dot{width:9px;height:9px}}' +
     '@media (max-height:600px),(max-width:360px){.hb-stage .hb-bar{padding:6px}.hb-stage .hb-bar .hb-btn{width:56px;height:56px;min-width:56px;min-height:56px;padding:0}.hb-stage .hb-foot{min-height:0}.hb-stage .hb-bell{width:76px;height:80px;min-width:76px;min-height:80px;padding:2px}}' +
@@ -169,9 +171,11 @@
     var replay = button('hb-btn--round hb-replay', 'Watch the story again', SHELL, function () { if (state === 'ask' || state === 'mend') story(resume); });
     var mute = button('hb-btn--round hb-mute', 'Sound', '', function () { H.mute(!H.muted()); showMute(); });
     function showMute() {
-      mute.innerHTML = speaker(H.muted());
-      mute.setAttribute('aria-pressed', String(H.muted()));
-      mute.setAttribute('aria-label', H.muted() ? 'Sound is off' : 'Sound is on');
+      [mute].concat([].slice.call(wrap.querySelectorAll('.hb-over .hb-mute'))).forEach(function (m) {
+        m.innerHTML = speaker(H.muted());
+        m.setAttribute('aria-pressed', String(H.muted()));
+        m.setAttribute('aria-label', H.muted() ? 'Sound is off' : 'Sound is on');
+      });
     }
     showMute();
     var bell = button('', 'Ring the bell', H.bell ? H.bell() : '&#128276;', ring);
@@ -264,6 +268,12 @@
     function overlay(cls, name) {
       var o = el('div', 'hb-over ' + cls); wrap.append(o);
       backdrop(o, name);
+      // The way back and the sound button stay in reach on covers, stories and finishes.
+      if (cls !== 'hb-between') {
+        var top = el('div', 'hb-bar hb-top');
+        top.append(home.cloneNode(true), button('hb-btn--round hb-mute', 'Sound', '', function () { H.mute(!H.muted()); showMute(); }));
+        o.append(top); showMute();
+      }
       return o;
     }
     function focusIn(b) { b.focus({ preventScroll: true }); }
@@ -426,8 +436,8 @@
       clear(); noHand(); if (scene) scene.still(false); q = null; state = 'finished'; serial++;
       var o = overlay('hb-finish' + (game.finish ? ' has-art' : '')), h = el('h1', 'hb-title', 'Well done!'), pic = el('div', 'hb-frame');
       var row = el('div', 'hb-row');
-            var after_ = stops.filter(function (s) { return s.stop === stop + 1; })[0];
-      var url = game.nextUrl || (after_ ? '/maths/games/' + after_.slug + '/?stop=' + after_.stop : '/maths/harbour/');
+      // Always by way of the map: the boat is marked done there, and a bottle may be waiting.
+      var url = game.nextUrl || '/maths/harbour/';
       var redo = button('hb-btn--sun hb-again', 'Play again', '&#8634; Again', function () {
         if (state !== 'finished') return;
         o.remove(); startStage(1);

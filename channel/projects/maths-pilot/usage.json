@@ -623,7 +623,10 @@
    "agent": "maths-checker",
    "model": "Opus",
    "job": "Whole-site check",
-   "start": "2026-12-23T02:31:55"
+   "start": "2026-12-23T02:31:55",
+   "tokens": 115443,
+   "result": "ok",
+   "end": "2026-12-23T02:57:21"
   }
  ]
 }
