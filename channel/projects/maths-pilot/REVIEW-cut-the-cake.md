@@ -25,3 +25,7 @@ Checked 23 Dec 2026 by a fresh reviewer. Fixes by the builder, 23 Dec, are marke
 
 ## Not checked
 A real iPad, the spoken clips by ear, keyboard-only play, reduced motion.
+
+## Changes, 23 Dec
+- 19 stage 3: each piece now sits in place on a pale picture of the whole cake (both the same size, to scale); no dashed boxes.
+- 30 stage 1: after a slip on a cake, the child's cake comes back as they left it, with a small finished target beside or under it. Mending is lifting and re-stretching strings, or picking pieces. Any slip there gets the target. After a wrong cut the hand points first at "lift the string".

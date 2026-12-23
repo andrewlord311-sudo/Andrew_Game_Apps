@@ -57,6 +57,8 @@
   function show(el, q, ctx) {
     var kinds = looks(q.kinds), n = q.kinds.length, type = q.chart, worth = q.worth || 0;
     var again = lastQ === q; lastQ = q;
+    var bigMore = q.ask === 'more', miss = null;          // miss: {col: wrongly picked, right}
+    function columnAsk(a) { return !!a && /most|fewest|order/.test(a.ask); }
     var root = make('div', 'cd'), askBox = make('div', 'cd-ask'), board = make('div', 'cd-board is-' + type), ctl = make('div', 'cd-ctl'), host = make('div', 'cd-fettle');
     root.append(host, board, askBox, ctl); el.append(root);
     if (ctx.scene) ctx.scene.still(true);
@@ -201,7 +203,7 @@
       var tallest = Math.max.apply(null, items), unit, gateH;
       if (asTallies) gateH = Math.min(plot / Math.max(2, Math.ceil(tallest / 5)), (cw - 14) * .68, 90);
       else unit = Math.min(plot / Math.max(worth ? 3 : 5, tallest), (cw - 10) * (worth ? .8 : .72));
-      var base = h - labelH - (tight ? 4 : 10);
+      var base = h - labelH - (tight ? 4 : 10), tops = [];
       kinds.forEach(function (kind, i) {
         var col = button('cd-col', 'col' + i, CALLED[kind] + ' column', '');
         col.dataset.i = i;
@@ -239,8 +241,23 @@
           }
         }
         decorate(col, i, inW, inH, floor - tall);
+        tops[i] = keyH + 3 + floor - tall;
         board.append(col);
       });
+      if (miss) showMiss(tops, x0, cw, worth && !asTallies ? unit : 0, keyH || 2);
+    }
+    // A cross on the column picked, and its top carried across to the right one.
+    function showMiss(tops, x0, cw, unit, keyed) {
+      var i = miss.col, j = miss.right, y = tops[i];
+      // Half a crate stands as high as a whole one: then the line goes at the true amount.
+      if (unit && Math.abs(y - tops[j]) < 1) y += (Math.ceil(q.pictures[i]) - q.pictures[i]) * unit;
+      var line = make('div', 'cd-line');
+      board.append(put(line, x0 + Math.min(i, j) * cw + 6, y - 2, Math.abs(i - j) * cw + cw - 12, 0));
+      var s = tight ? 18 : 26, cross = make('div', 'cd-cross', '<svg viewBox="0 0 20 20"><path d="M5,5 L15,15 M15,5 L5,15" stroke="' + INK + '" stroke-width="3.500" stroke-linecap="round"/></svg>');
+      cross.setAttribute('aria-label', 'not this one');
+      // Above the pile, or beside its top where the key leaves no room.
+      var cx = x0 + i * cw + cw / 2, over = tops[i] - s - 3 >= keyed;
+      board.append(put(cross, over ? cx + Math.min(cw / 2 - s - 2, 16) : x0 + i * cw + cw - s - 2, over ? tops[i] - s - 3 : tops[i] + 2, s, s));
     }
     var placedByChild = items.map(function () { return 0; });
     function numAt(v, x, y) { var t = make('div', 'cd-num', String(v)); t.style.left = x + 'px'; t.style.top = y + 'px'; return t; }
@@ -327,7 +344,11 @@
       var ic = function (svg, w) { return '<span class="cd-ic" style="width:' + w + 'px;height:' + s * 1.15 + 'px">' + svg + '</span>'; };
       if (a.ask === 'howmany') return mini(a.of[0], s);
       if (a.ask === 'most' || a.ask === 'fewest' || a.ask === 'order') return ic(bars(a.ask), s * 1.3);
-      if (a.ask === 'more') return ic(moreIcon(kinds[a.of[0]], kinds[a.of[1]]), s * 2.1);
+      if (a.ask === 'more') {
+        var icon = moreIcon(kinds[a.of[0]], kinds[a.of[1]]), tall = askAt.h - 16;
+        if (bigMore && askAt.h >= 90) return '<span class="cd-ic" style="width:' + tall * 1.94 + 'px;height:' + tall + 'px">' + icon + '</span>';
+        return ic(icon, s * 2.1);
+      }
       return '<span style="display:flex;align-items:center;gap:1px;font-size:' + s * .5 + 'px">' + kinds.map(function (k, i) { return mini(i, s * .6); }).join('+') + '</span>';
     }
     function said(a, v, s) {
@@ -392,10 +413,8 @@
         });
         return;
       }
-      if (/most|fewest|order/.test(a.ask)) {
-        var hint = make('div', 'cd-hint', '<span class="cd-ic" style="width:44px;height:50px"><svg viewBox="0 0 40 46"><path d="M16,44 V22 q0,-5 4,-5 t4,5 V8 h0 M16,30 L9,26 q-6,-2 -4,4 L16,44 H32 L35,28 q0,-6 -10,-6" fill="#ffd9b0" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="cd-ic" style="width:58px;height:50px">' + bars(a.ask) + '</span>');
-        grid(1, Math.min(180, w), Math.min(76, h, tight && upright ? 52 : 76));
-        ctl.append(hint); return;
+      if (columnAsk(a)) {
+        return;   // the chart itself is tapped: the hand floats over its columns
       }
       // A small upright phone: two rows of six, and the bell is the twelfth.
       if (tight && upright) { grid(6, 52, 52); numberKeys(); return; }
@@ -438,18 +457,19 @@
       ctl.style.gap = tight ? (upright ? '1px' : '4px') : ''; ctl.style.justifyContent = tight && upright && sortingOrKeys() ? 'end' : '';
       host.style.display = tight && upright && keysShown() ? 'none' : '';
       var bar = document.querySelector('.hb-bar'), bell = document.querySelector('.hb-bell');
+      var tallCard = bigMore && !sorting;
       var top = (bar ? bar.getBoundingClientRect().bottom : 70) + 2, br = bell && bell.getBoundingClientRect(), bellH = br && br.height ? br.height : 96;
       var hx, hy, hw, hh, boardW;
       if (tight && upright) {
         // Two rows of controls at the foot; the bell is in the bottom right corner.
-        var cards = !sorting && !ask(), askH0 = cards ? 44 : 52;
+        var cards = !sorting && !ask(), askH0 = tallCard ? 100 : cards ? 44 : 52;
         hh = 52; hw = 40; hx = 6; hy = Ht - 54;
         boardW = W - 16;
         askAt = { x: 8, y: top, w: boardW, h: askH0 };
         ctlAt = cards ? { x: 8, y: Ht - 158, w: W - 16, h: 102 } : { x: 1, y: Ht - 107, w: W - 2, h: keysShown() ? 106 : 52 };
         boardAt = { x: 8, y: top + askH0 + 4, w: boardW, h: ctlAt.y - top - askH0 - 8 };
       } else if (upright) {
-        var strip = Math.max(92, Math.min(170, Ht * .13)), askH = Math.min(80, Math.max(56, Ht * .085)), ctlH = Math.max(W < 360 ? 178 : 128, Math.min(190, Ht * .17));   // very narrow: the keys need three rows
+        var strip = Math.max(92, Math.min(170, Ht * .13)), askH = tallCard ? 126 : Math.min(80, Math.max(56, Ht * .085)), ctlH = Math.max(W < 360 ? 178 : 128, Math.min(190, Ht * .17));   // very narrow: the keys need three rows
         hh = strip; hw = hh * .77; hx = 6; hy = Ht - strip - 4;
         boardW = Math.min(W - 16, 860);
         askAt = { x: (W - boardW) / 2, y: top, w: boardW, h: askH };
@@ -458,7 +478,7 @@
       } else {
         var side = Math.max(226, Math.min(290, W * .27)), leftW = W >= 900 ? Math.min(150, W * .13) : Math.max(62, W * .11);
         hw = leftW - 6; hh = hw / .77; hx = 8; hy = Ht - hh - 4;
-        var askH2 = Math.min(84, Math.max(54, Ht * .11));
+        var askH2 = tallCard && Ht >= 420 ? 126 : Math.min(84, Math.max(54, Ht * .11));
         var bx = leftW + 8; boardW = Math.min(W - side - bx - 10, 900);
         askAt = { x: bx, y: top, w: boardW, h: askH2 };
         boardAt = { x: bx, y: top + askH2 + 8, w: boardW, h: Ht - top - askH2 - 16 };
@@ -511,7 +531,12 @@
     var view = {
       answer: answer,
       right: function () { pose('happy'); board.classList.add('is-right'); return wait(500); },
-      slip: function () {
+      slip: function (v) {
+        if (!q.cards && columnAsk(ask())) {
+          var right = Q.answer(q);
+          if (q.ask === 'order') { var k = 0; while (v[k] === right[k]) k++; miss = { col: v[k], right: right[k] }; }
+          else miss = { col: v, right: right };
+        }
         pose('oops'); why(ask());
         return wait(2600);
       },
@@ -524,10 +549,11 @@
       reveal: function () {
         finishSort();
         if (q.kind === 'cards' && card < 0) pick(0);
-        pose('point'); pairs = null; why(ask());
+        pose('point'); pairs = null; miss = null; why(ask());
         return wait(3500).then(function () { if (dead) return; pairs = null; badges = ask().ask !== 'order'; marks(); paint(); pose('happy'); return wait(2500); });
       },
       ghost: function () {
+        document.body.classList.remove('cd-hover');
         if (sorting) {
           var k = 0; while (pile[k] && pile[k].gone) k++;
           return [root.querySelector('[data-k="fish' + k + '"]'), pile[k] && board.querySelector('[data-k="col' + pile[k].col + '"]')];
@@ -536,13 +562,26 @@
         if (!a) return [root.querySelector('[data-k="card0"]')];
         if (answer() !== null && !mended) return [bell];
         if (a.ask === 'howmany') return [board.querySelector('[data-k="col' + a.of[0] + '"]')];
+        function at(i) { return board.querySelector('[data-k="col' + i + '"]'); }
+        if (columnAsk(a)) {
+          // Mending: the answer has been shown, so point at what to tap.
+          if (mended && miss) {
+            var right = Q.answer(q), k = 0;
+            if (a.ask !== 'order') return [at(right)];
+            while (k < order.length && order[k] === right[k]) k++;
+            return [at(k < order.length ? order[k] : right[k])];
+          }
+          // Otherwise it floats over every column, never pressing: that is where to tap, not which.
+          document.body.classList.add('cd-hover');
+          return kinds.map(function (x, i) { return at(i); });
+        }
         return [];   // any column or number it pointed at would be an answer
       },
       key: function (e) {
         if (/^[0-9]$/.test(e.key)) type_(e.key);
         else if (e.key === 'Backspace') { e.preventDefault(); type_('x'); }
       },
-      destroy: function () { dead = true; document.body.classList.remove('cd-tight', 'cd-small'); window.removeEventListener('resize', resized); },
+      destroy: function () { dead = true; document.body.classList.remove('cd-tight', 'cd-small', 'cd-hover'); window.removeEventListener('resize', resized); },
       test: {
         right: function () { enter(Q.answer(q)); },
         wrong: function () { enter(Q.slip(q)); },

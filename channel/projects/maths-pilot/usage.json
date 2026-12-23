@@ -605,7 +605,25 @@
    "agent": "maths-child-eye",
    "model": "Sonnet",
    "job": "Child's eye: Cut the Cake, Catch of the Day",
-   "start": "2026-12-23T02:25:46"
+   "start": "2026-12-23T02:25:46",
+   "tokens": 49751,
+   "result": "ok",
+   "end": "2026-12-23T02:31:55"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Child's-eye fixes: Cut the Cake, Catch of the Day",
+   "start": "2026-12-23T02:31:55",
+   "tokens": 137836,
+   "result": "ok",
+   "end": "2026-12-23T02:48:07"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Whole-site check",
+   "start": "2026-12-23T02:31:55"
   }
  ]
 }

@@ -14,7 +14,7 @@
 - Telegram about every hour, and at stage ends, pauses and the finish.
 - Still to do after the games: party check, whole-site check from a clean start, home-page switch script (door on `/maths/`, noindex off, sitemap) tested on a branch, `DONE.md`, the maths line in `PLAN.md`, the vault note.
 
-## Where things stand (23 Dec 2026, 00:35, fresh limit, resets 05:30). Queue: check Build a Boat + Turn and Go; child's-eye, two games each; then map, grown-ups page, printables; whole-site check; switch-on rehearsal; DONE.md
+## Where things stand (23 Dec 2026, 02:52). All twelve games done, all 34 stops open. `checker-9` is on the whole-site check (REVIEW-whole-site.md, job 14). Then `python3 tools/switch_on.py --try` once more (job 15), then job 16: DONE.md, PLAN.md maths line, vault note, final Telegram with links, delete cron 007c71f6
 | Piece | State | Next |
 |---|---|---|
 | All Aboard | DONE: checker, child's-eye, fixes; stops open | Nothing |
@@ -23,8 +23,8 @@
 | Fair Shares | DONE: checker, child's-eye, fixes; stops open | Nothing |
 | Two Ropes | DONE: checker, child's-eye, fixes; stops open | Nothing |
 | Fill and Sail | DONE: checker, child's-eye, fixes; stops open | Nothing |
-| Cut the Cake | Faults fixed and replayed; `eye-5` looking as a child | Small fixes, then open its stops (19, 30; 34) |
-| Catch of the Day | Faults fixed and replayed; `eye-5` looking as a child | Small fixes, then open its stops (19, 30; 34) |
+| Cut the Cake | DONE: checker, child's-eye, fixes; stops open | Nothing |
+| Catch of the Day | DONE: checker, child's-eye, fixes; stops open | Nothing |
 | Shell Shop | DONE: checker, child's-eye, fixes; stops open | Nothing |
 | Lighthouse Clock | DONE: checker, child's-eye, fixes; stops open | Nothing |
 | Build a Boat | DONE: checker, child's-eye, fixes; stops open | Nothing |

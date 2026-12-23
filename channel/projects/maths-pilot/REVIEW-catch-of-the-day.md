@@ -23,3 +23,11 @@ Checked 23 Dec 2026 by a fresh reviewer. Fixes by the builder, 23 Dec, are marke
 
 ## Not checked
 A real iPad, the spoken clips by ear, keyboard-only play, reduced motion.
+
+## Changes, 23 Dec
+- Stages 1, 3, 5: the "hand and bars" box is gone; the hand floats over all the columns. Stages 2, 4 and the cards still have the box (not asked for).
+- Stages 1, 3, 5, after a wrong pick: small cross on the picked column and a dashed line from its top across to the right one (order: the first column out of place).
+- Stages 1, 3, 5, mending: the hand points at what to tap (straight away, then every 8 quiet seconds).
+- Stage 2 "how many more": the picture on the question card is about 2.1 times bigger and the card taller (not on short sideways screens, e.g. 568x320). Stages 1, 3, 4, 5 keep the small one.
+- Known limit: on tallies, two totals in the same gate row (e.g. 11 and 13) stand equally high, so the dashed line shows no gap; the numbers do.
+- Later the same day (manager): the false button is gone and the bigger picture and cross are now on every stage that asks for a column or 'how many more'.

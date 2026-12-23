@@ -63,3 +63,5 @@ Add to the end; never rewrite.
 - **23 Dec 2026, 02:19** Child's-eye on Build a Boat and Turn and Go: four small changes asked for, all accepted; one builder on them.
 - **23 Dec 2026, 02:26** Cut the Cake and Catch of the Day: every checker fault fixed and replayed. Last child's-eye look started.
 - **23 Dec 2026, 02:27** Build a Boat and Turn and Go finished: four child's-eye changes made and replayed. 31 of 34 stops open. Left: child's-eye on Cut the Cake and Catch of the Day.
+- **23 Dec 2026, 02:31** Last child's-eye look back: five changes, one builder on them. Whole-site check started on the other ten games, the map, grown-ups page and printables.
+- **23 Dec 2026, 02:50** Cut the Cake and Catch of the Day finished. All twelve games done and all 34 stops open (section still unlinked and noindex).

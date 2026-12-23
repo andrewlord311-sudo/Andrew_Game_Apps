@@ -305,6 +305,8 @@
         if (k) board.style.opacity = .85; else board.style.opacity = 1;
       },
       face: function (on) { body.querySelectorAll('.ct-face').forEach(function (f) { f.style.transition = 'opacity .5s'; f.setAttribute('opacity', on ? 1 : 0); }); },
+      // back together after a slip, the child's strings and cherries as they were
+      redraw: function () { crumbs.innerHTML = ''; labels.innerHTML = ''; apart = 0; strings.style.display = pegG.style.display = ''; board.style.opacity = 1; draw(); },
       number: function (i) {
         var c = centroid(polys[i]), x = (c[0] + (c[0] - .5) * apart) * w, y = (c[1] + (c[1] - .5) * apart) * 100;
         var g = svg('g', { transform: 'translate(' + x + ' ' + y + ')' }, labels);
@@ -350,6 +352,15 @@
     s += shape === 'circle' ? '<circle cx="50" cy="50" r="50" fill="#ffd3e2" stroke="' + INK + '" stroke-width="5"/>' : '<rect width="' + w + '" height="100" fill="#ffd3e2" stroke="' + INK + '" stroke-width="5"/>';
     cuts.forEach(function (c) { s += '<path d="M' + c[0] * w + ',' + c[1] * 100 + 'L' + c[2] * w + ',' + c[3] * 100 + '" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/>'; });
     return s + '</svg>';
+  }
+  // The cake as it should be: equal pieces a little apart, the right number cherried.
+  function finished(shape, ratio, cuts, take, fl) {
+    var w = W100(ratio), s = svg('svg', { viewBox: -M + ' ' + -M + ' ' + (w + 2 * M) + ' ' + (100 + 2 * M + DEEP), preserveAspectRatio: 'xMidYMid meet' });
+    faces(shape, cuts).forEach(function (p, i) {
+      var c = centroid(p), g = svg('g', { transform: 'translate(' + (c[0] - .5) * w * .16 + ' ' + (c[1] - .5) * 16 + ')' }, s);
+      pieceArt(g, p, w, FLAVOURS[fl % FLAVOURS.length], i < take);
+    });
+    return s;
   }
   function cherry() {
     return '<svg viewBox="0 0 40 40"><path d="M20,15 Q22,4 33,3" fill="none" stroke="#3c8a4a" stroke-width="3.4" stroke-linecap="round"/><circle cx="19" cy="24" r="13.5" fill="#ec3f4e" stroke="' + INK + '" stroke-width="3"/><circle cx="14" cy="19" r="4" fill="#fff" opacity=".85"/></svg>';
@@ -446,7 +457,19 @@
     if (q.kind === 'cut' || q.kind === 'shape') {
       var taking = q.kind === 'shape';
       var box = make('div', 'ct-box'); main.append(box);
-      var c = cake(box, { shape: q.shape, ratio: q.ratio, pegs: pegsFor(q.shape, q.parts), pick: taking, parts: q.parts, flavour: flavour + q.parts, onChange: function () { undo.disabled = !c.cuts().length; changed(); } });
+      var target = null, kept = false;     // kept: the child's wrong cake is still just as they left it
+      // The cake keeps as big as it can, with the target beside it or under it.
+      var fit = function () {
+        if (!target) return;
+        var W = main.clientWidth, Ht = main.clientHeight, pw = W100(q.ratio) + 2 * M, ph = 100 + 2 * M + DEEP;
+        var tw = Math.max(76, Math.min(230, W * .26)), th = Math.max(70, Math.min(200, Ht * .26));
+        var beside = Math.min((W - tw - 8) / pw, Ht / ph) >= Math.min(W / pw, (Ht - th - 8) / ph);
+        box.style.right = beside ? tw + 8 + 'px' : '0'; box.style.bottom = beside ? '0' : th + 8 + 'px';
+        if (beside) th = Math.min(Ht, tw * ph / pw + 6); else tw = Math.min(W, th * pw / ph + 6);
+        set(target, W - tw - (beside ? 0 : (W - tw) / 2), beside ? (Ht - th) / 2 : Ht - th, tw, th);
+      };
+      after.push(fit);
+      var c = cake(box, { shape: q.shape, ratio: q.ratio, pegs: pegsFor(q.shape, q.parts), pick: taking, parts: q.parts, flavour: flavour + q.parts, onChange: function () { kept = false; undo.disabled = !c.cuts().length; changed(); } });
       if (taking) order(frac(q.take, q.parts) + '<span>of the cake</span>', q.take + ' out of ' + q.parts + ' of the cake');
       else {
         var name = q.parts === 2 ? 'halves' : 'quarters';
@@ -481,9 +504,17 @@
           return c.taken() ? { cuts: c.cuts(), take: c.taken() } : null;
         },
         lock: function (v) { c.lock(v); undo.style.visibility = v ? 'hidden' : ''; },
-        again: function () { c.set([]); c.pegs(true); box.style.opacity = 1; undo.disabled = true; },
+        again: function () {
+          box.style.opacity = 1;
+          if (target) { c.redraw(); kept = true; undo.disabled = !c.cuts().length; return; }
+          c.set([]); c.pegs(true); undo.disabled = true;
+        },
         right: function () { H.say(praise(taking ? fracIds(q.take, q.parts) : ['equal-parts'])); return surprise(); },
         slip: function (a) {
+          if (taking && ctx.stop === 30 && ctx.stage === 1 && !target) {
+            target = make('div', 'ct-target'); target.setAttribute('role', 'img'); target.setAttribute('aria-label', 'Finished like this: ' + q.take + ' out of ' + q.parts);
+            target.append(finished(q.shape, q.ratio, cutsOf(), q.take, flavour + q.parts)); main.append(target); fit();
+          }
           var p = c.polys(), sizes = p.map(area), even = p.length > 1 && Math.max.apply(null, sizes) - Math.min.apply(null, sizes) < .02 * (q.shape === 'circle' ? .8 : 1);
           if (p.length < 2) {                                  // nothing comes apart
             move(c.el, [{ transform: 'translateX(0)' }, { transform: 'translateX(-3%)' }, { transform: 'translateX(3%)' }, { transform: 'translateX(0)' }], { duration: 700, iterations: 2 });
@@ -524,6 +555,10 @@
         ghost: function () {
           var sizes = c.polys().map(area), n = sizes.length, even = Math.max.apply(null, sizes) - Math.min.apply(null, sizes) < .02 * (q.shape === 'circle' ? .8 : 1);
           if (c.cuts().length) {
+            // Just after a slip, with strings that don't belong: lift one first.
+            var at = function (s) { return [s.slice(0, 2), s.slice(2)].map(String).sort().join(); };
+            var good = cutsOf().map(at), stray = c.cuts().some(function (s) { return good.indexOf(at(s)) < 0; });
+            if (mended && kept && n < q.parts && stray) return [undo];
             if (n > q.parts || (n === q.parts && !even)) return mended ? [undo] : [];
             if (taking && n === q.parts && !c.taken()) return hover(c.groups());
             return mended ? [] : [bell()];
@@ -554,8 +589,10 @@
       var pickBtn = function (id, poly) {
         var b = make('button', 'ct-pick'); b.type = 'button'; b.setAttribute('aria-label', id === 'left' ? 'The first piece' : 'The second piece');
         var s = svg('svg', { viewBox: -6 + ' ' + -6 + ' ' + (w + 12) + ' ' + (112 + DEEP), preserveAspectRatio: 'xMidYMid meet' });
-        svg('rect', { x: 0, y: 0, width: w, height: 100, fill: 'none', stroke: INK, 'stroke-width': 1, 'stroke-dasharray': '4 5', opacity: .45 }, s);
-        pieceArt(svg('g', {}, s), poly, w, FLAVOURS[flavour % FLAVOURS.length]);
+        svg('rect', { x: 0, y: 0, width: w, height: 100, fill: 'none' }, s);      // unseen: the whole cake's box, to measure by
+        svg('rect', { x: -5, y: -5, width: w + 10, height: 110 + DEEP, rx: 7, fill: '#fffdf7' }, s);      // a plate, so the pale cake shows
+        pieceArt(svg('g', { opacity: .38 }, s), [[0, 0], [1, 0], [1, 1], [0, 1]], w, FLAVOURS[flavour % FLAVOURS.length]);
+        pieceArt(svg('g', { 'class': 'ct-part' }, s), poly, w, FLAVOURS[flavour % FLAVOURS.length]);
         b.append(s); b.addEventListener('click', function () { choose(id); });
         buttons[id] = b; return b;
       };
@@ -602,7 +639,7 @@
           f.style.left = p[0] + 'px'; f.style.top = p[1] + 'px'; f.style.width = z[0] - p[0] + 'px'; f.style.height = z[1] - p[1] + 'px'; f.style.background = '#fff27a';
           document.body.append(f); flies.push(f);
         });
-        buttons.left.querySelector('svg g').style.opacity = .25;
+        buttons.left.querySelector('.ct-part').style.opacity = .25;
         return wait(700).then(function () {
           if (!alive()) return;
           H.noise('snick');
@@ -611,7 +648,7 @@
             f.style.transitionDelay = (i % 12) * 40 + 'ms'; f.style.left = p[0] + 'px'; f.style.top = p[1] + 'px';
           });
           return wait(2800);
-        }).then(function () { flies.forEach(function (f) { f.remove(); }); if (alive()) buttons.left.querySelector('svg g').style.opacity = 1; });
+        }).then(function () { flies.forEach(function (f) { f.remove(); }); if (alive()) buttons.left.querySelector('.ct-part').style.opacity = 1; });
       };
       var truth = Q.answer(q);
       return finishView({

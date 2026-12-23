@@ -14,6 +14,8 @@
   .ct-card, .ct-main, .ct-ctl, .ct-snick { position: fixed; box-sizing: border-box; min-width: 0; min-height: 0; }
   .ct-card, .ct-ctl { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 8px; }
   .ct-box { position: absolute; inset: 0; }
+  .ct-target { position: absolute; box-sizing: border-box; border: 3px solid #2b2250; border-radius: 16px; background: #fffdf7; }
+  .ct-target svg { display: block; width: 100%; height: 100%; }
   .ct-order { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; max-width: 100%; margin: 0; padding: 4px 14px; background: #fffdf7; border: 4px solid #2b2250; border-radius: 22px; box-sizing: border-box; font: 400 1.7rem/1.1 "Fredoka One", sans-serif; color: #2b2250; }
   button.ct-order { cursor: pointer; min-height: 56px; }
   .ct-friends { display: flex; gap: 2px; }
@@ -46,7 +48,7 @@
   /* Two pieces to compare. */
   .ct-two { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; }
   .ct-two.is-tall { grid-template: minmax(0, 1fr) auto minmax(0, 1fr) / minmax(0, 1fr); }
-  .ct-pick { position: relative; margin: 0; padding: 4px; border: 4px dashed rgba(43,34,80,.35); border-radius: 22px; background: rgba(255,253,247,.7); cursor: pointer; min-width: 0; min-height: 0; }
+  .ct-pick { position: relative; margin: 0; padding: 4px; border: 4px solid transparent; border-radius: 22px; background: none; cursor: pointer; min-width: 0; min-height: 0; }
   .ct-pick.is-on { border: 6px solid #2b2250; background: #fff27a; }
   .ct-pick svg { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); overflow: visible; }
   .ct-same { align-self: center; justify-self: center; }
