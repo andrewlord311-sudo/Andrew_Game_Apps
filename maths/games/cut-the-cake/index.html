@@ -61,6 +61,7 @@
   @media (orientation: landscape) { .ct-ctl:not(.is-wide):has(.ct-row + .ct-row) { flex-wrap: nowrap; align-items: center; } .ct-ctl:not(.is-wide):has(.ct-row + .ct-row) .ct-row { flex-direction: column; flex-wrap: nowrap; } }
   .ct-slot { display: inline-flex; align-items: center; justify-content: center; min-width: 1.4em; min-height: 1.3em; padding: 0 .1em; border: 3px dashed #2b2250; border-radius: 12px; background: #fff3c4; }
 
+  .ct-hover .hb-hand.tap { transform: none; }
   .ct-stick { fill: none; stroke: #e4572e; stroke-width: 4; stroke-linejoin: round; }
 
   /* Snick only ever goes sideways. */
@@ -89,7 +90,8 @@
     .hb-btn.ct-key .ct-f { font-size: 2.1rem; }
     .ct-same { width: 96px; }
   }
-  @media (max-width: 360px) { .ct-order { font-size: 1.35rem; } .hb-btn.ct-key { min-width: 56px; min-height: 56px; } }
+  @media (max-width: 360px) { .ct-order { font-size: 1.2rem; gap: 2px 6px; padding: 3px 8px; } .hb-btn.ct-key { min-width: 56px; min-height: 56px; }
+    .ct-friends { gap: 0; } .ct-friends svg { width: 21px; height: 23px; } .ct-old { width: 42px; height: 36px; } .ct-new { font-size: .85rem; padding: 2px 6px; } }
 </style>
 </head>
 <body>

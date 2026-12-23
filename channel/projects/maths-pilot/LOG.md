@@ -60,3 +60,5 @@ Add to the end; never rewrite.
 - **23 Dec 2026, 01:32** Child's-eye on Shell Shop and the Clock: seven small changes asked for, all accepted; one builder on them.
 - **23 Dec 2026, 02:06** Shell Shop and Lighthouse Clock finished: seven child's-eye changes made and replayed. 26 of 34 stops open. Left: Cut the Cake, Catch of the Day, Build a Boat, Turn and Go.
 - **23 Dec 2026, 02:15** Build a Boat and Turn and Go: every checker fault fixed and replayed. Child's-eye look started.
+- **23 Dec 2026, 02:19** Child's-eye on Build a Boat and Turn and Go: four small changes asked for, all accepted; one builder on them.
+- **23 Dec 2026, 02:26** Cut the Cake and Catch of the Day: every checker fault fixed and replayed. Last child's-eye look started.

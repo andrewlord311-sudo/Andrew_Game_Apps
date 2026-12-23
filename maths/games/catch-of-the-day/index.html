@@ -42,6 +42,14 @@
   .cd-rule { position: absolute; left: 4px; right: 4px; height: 0; border-top: 3px dashed #8595b3; pointer-events: none; }
   .cd-key { display: flex; align-items: center; justify-content: center; gap: 6px; font: 400 1.7rem/1 "Fredoka One", sans-serif; color: #2b2250; background: #fff27a; border: 3px solid #2b2250; border-radius: 14px; box-sizing: border-box; }
   .cd-key span { display: block; height: 90%; aspect-ratio: 16 / 13; }
+  .cd-key.is-side { flex-direction: column; gap: 2px; font-size: 1.15rem; }
+  .cd-key.is-side span { height: 36px; }
+  .cd-item.is-block > .cd-whole { position: absolute; left: 1px; top: 1px; }
+  .cd-item.is-block:has(.cd-whole) { overflow: hidden; }
+  /* A small phone: tighter pictures, and the bell shrinks into the corner beside the keys. */
+  .cd-small .cd-item.is-block { border-width: 1.5px; padding: 0; border-radius: 5px; }
+  .cd-tight .hb-stage .hb-foot { position: absolute; right: 1px; bottom: 1px; min-height: 0; padding: 0; z-index: 5; }
+  .cd-tight .hb-stage .hb-bell { width: 52px; height: 52px; min-width: 52px; min-height: 52px; padding: 0; }
   .cd-num-big { display: flex; align-items: center; justify-content: center; font: 400 3rem/1 "Fredoka One", sans-serif; color: #2b2250; }
 
   /* The question, in pictures. */

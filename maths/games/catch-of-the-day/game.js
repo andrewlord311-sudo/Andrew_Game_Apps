@@ -69,12 +69,12 @@
     // The child sorts the first few; the rest of the catch follows them in.
     var all = [];
     items.forEach(function (c, i) { for (var k = 0; k < c; k++) all.push(i); });
-    var most = again ? 3 : innerHeight < 400 ? 6 : 8, picks = kinds.map(function (k, i) { return i; }).slice(0, most), left = items.map(function (c) { return c - 1; });
+    var most = again ? 3 : innerHeight < 400 || (innerHeight >= innerWidth && innerHeight < 700) ? 6 : 8, picks = kinds.map(function (k, i) { return i; }).slice(0, most), left = items.map(function (c) { return c - 1; });
     mix(all, sum(q.counts) * 7 + n).forEach(function (i) { if (picks.length < most && left[i] > 0) { picks.push(i); left[i]--; } });
     var pile = mix(picks, sum(q.counts) + q.counts[0] * 31 + 5).map(function (i) { return { col: i, gone: false }; });
 
     var sorting = true, card = q.kind === 'cards' ? -1 : null, typed = '', chosen = null, order = [];
-    var badges = false, lit = null, pairs = null, mended = null, help = false, flying = false, since = 0, dead = false, lastTap = ['', 0], boardAt = null, askAt = null, ctlAt = null;
+    var badges = false, lit = null, pairs = null, mended = null, help = false, flying = false, since = 0, dead = false, lastTap = ['', 0], tight = false, upright = false, boardAt = null, askAt = null, ctlAt = null;
     function ask() { return q.kind === 'cards' ? (card < 0 ? null : q.cards[card]) : q; }
     function value() {
       var a = ask(); if (!a) return null;
@@ -165,10 +165,12 @@
       var w = boardAt.w - 12, h = boardAt.h - 12;
       board.innerHTML = '';
       var keyH = 0, a = ask();
-      if (worth) {
+      // On a short sideways screen the key stands beside the columns, so it takes none of their height.
+      var keyW = 0;
+      if (worth && tight && !upright && type !== 'table') { keyW = 64; board.append(put(keyBox('is-side'), 2, 4, 60, 70)); }
+      else if (worth) {
         keyH = Math.min(52, Math.max(30, h * .13));
-        var key = make('div', 'cd-key', '<span>' + crate('') + '</span>= ' + worth);
-        key.setAttribute('aria-label', 'each crate is ' + worth);
+        var key = keyBox('');
         key.style.fontSize = keyH * .62 + 'px';
         board.append(put(key, w / 2 - keyH * 1.9, 4, keyH * 3.8, keyH)); keyH += 4;
       }
@@ -194,12 +196,12 @@
         });
         return;
       }
-      var cw = Math.min((w - 4) / n, 190), x0 = (w - cw * n) / 2, labelH = Math.min(cw * .72, h * .17, 74), topPad = Math.min(26, h * .07);
-      var plot = h - keyH - labelH - topPad - 14, asTallies = type === 'tallies' && !help;
+      var cw = Math.min((w - 4 - keyW) / n, 190), x0 = keyW + (w - keyW - cw * n) / 2, labelH = tight ? (upright ? 30 : 20) : Math.min(cw * .72, h * .17, 74), topPad = tight ? 0 : Math.min(26, h * .07);
+      var plot = h - keyH - labelH - topPad - (tight ? 8 : 14), asTallies = type === 'tallies' && !help;
       var tallest = Math.max.apply(null, items), unit, gateH;
       if (asTallies) gateH = Math.min(plot / Math.max(2, Math.ceil(tallest / 5)), (cw - 14) * .68, 90);
       else unit = Math.min(plot / Math.max(worth ? 3 : 5, tallest), (cw - 10) * (worth ? .8 : .72));
-      var base = h - labelH - 10;
+      var base = h - labelH - (tight ? 4 : 10);
       kinds.forEach(function (kind, i) {
         var col = button('cd-col', 'col' + i, CALLED[kind] + ' column', '');
         col.dataset.i = i;
@@ -218,14 +220,14 @@
             if (badges && lit.indexOf(i) >= 0) col.append(numAt(total(i, Math.min(shown[i], k * 5 + 5)), Math.max(0, (inW - iw) / 2 - 8), y));
           }
         } else {
-          iw = Math.min(inW - 2, unit * (worth ? 16 / 13 : 2.1));
+          iw = Math.min(inW - 2, tight && worth ? Math.max(33, unit * 16 / 13) : unit * (worth ? 16 / 13 : 2.1));
           var size = Math.max(11, Math.min(20, unit * .7));
           for (k = 0; k < shown[i]; k++) {
             var half = worth && k === shown[i] - 1 && q.pictures[i] % 1 !== 0 && shown[i] === items[i];
             y = floor - (k + 1) * unit;
             it = make('div', 'cd-item' + (worth ? '' : ' is-block') + (flying && k >= placedByChild[i] ? ' is-new' : ''), worth ? crate(kind, half) : fish(kind));
             it.style.animationDelay = Math.min(k * .07, 1) + 's';
-            col.append(put(it, (inW - iw) / 2, y + 1, half ? iw / 2 : iw, unit - 2)); tall += unit;
+            col.append(put(it, (inW - iw) / 2, y + (tight ? .5 : 1), half ? iw / 2 : iw, unit - (tight ? 1 : 2))); tall += unit;
             var counting = badges && lit && lit.indexOf(i) >= 0;
             if (worth && (counting || help)) {
               var t = numAt(counting ? (half ? q.counts[i] : total(i, k + 1)) : (half ? worth / 2 : worth), Math.min(inW - size * 2, (inW + iw) / 2 - size), y + (unit - size * 1.6) / 2);
@@ -255,37 +257,68 @@
       if (!tag) return;
       tag.style.fontSize = '20px';
       if (type === 'table') { tag.style.right = '6px'; tag.style.top = y + 'px'; }
+      // No spare height above a short chart: the mark sits on the corner of the column's fish, not on the pile.
+      else if (tight && at >= 0 || tight && mine) { tag.style.right = '0'; tag.style.top = h - 20 + 'px'; tag.style.fontSize = '14px'; }
       else { tag.style.left = '50%'; tag.style.transform = 'translateX(-50%)'; tag.style.top = y + 'px'; }
       col.append(tag);
     }
     // How many more: the two lined up one above the other, tied in pairs; only the extras glow.
+    function keyBox(cls) {
+      var key = make('div', 'cd-key ' + cls, '<span>' + crate('') + '</span>= ' + worth);
+      key.setAttribute('aria-label', 'each crate is ' + worth); return key;
+    }
+    // Where there are halves the two rows are cut where the shorter one ends, so exactly the difference glows.
     function paintPairs() {
       var w = boardAt.w - 12, h = boardAt.h - 12, i = pairs[0], j = pairs[1];
       board.innerHTML = '';
-      var len = Math.max(items[i], items[j]), upright = h > w * .8;
-      var long = (upright ? h - 70 : w - 80) / len, across = upright ? Math.min(w * .3, long * 2) : Math.min(h * .28, long * 1.6);
+      var size = [i, j].map(function (c) { return worth ? q.pictures[c] : q.counts[c]; });
+      var common = Math.min(size[0], size[1]), len = Math.ceil(Math.max(size[0], size[1])), halves = size[0] % 1 || size[1] % 1;
+      var up = h > w * .8, keyH = worth ? 44 : 0, H2 = h - keyH;
+      var lead = !up && tight ? 52 : 74, room = up ? H2 - 64 : w - lead - 6;
+      // Too long for one line of pictures you can count: two side by side.
+      var lanes = Math.ceil(len / Math.max(1, Math.floor(room / (halves ? 36 : 25)))), long = room / Math.ceil(len / lanes);
+      var across = up ? Math.min(w * (lanes > 1 ? Math.min(.17, .38 / lanes) : .3), long * 2) : Math.min(H2 * (lanes > 1 ? Math.min(.19, .4 / lanes) : .28), long * 1.6);
       long = Math.min(long, across * 1.2);
+      var mid = [.28, .72].map(function (f) { return up ? w * f : keyH + H2 * f; }), half_ = across * lanes / 2, tied = {};
       [i, j].forEach(function (col, r) {
-        var lane = upright ? w * (r ? .72 : .28) : h * (r ? .72 : .28);
-        var label = make('div', 'cd-label', fish(kinds[col]));
-        if (upright) put(label, lane - 38, h - 56, 76, 52); else put(label, 4, lane - 26, 64, 52);
+        var lane = mid[r], label = make('div', 'cd-label', fish(kinds[col]));
+        if (up) put(label, lane - 38, h - 56, 76, 52); else put(label, 4, lane - 26, lead - 10, 52);
         board.append(label);
-        for (var k = 0; k < items[col]; k++) {
-          var half = worth && k === items[col] - 1 && q.pictures[col] % 1 !== 0, extra = k >= items[i === col ? j : i];
-          var it = make('div', 'cd-item is-block', worth ? crate(kinds[col], half) : fish(kinds[col]));
+        var cuts = [];
+        for (var k = 0; k < size[r]; k++) cuts.push(k);
+        cuts.push(size[r]);
+        if (common < size[r] && cuts.indexOf(common) < 0) cuts.push(common);
+        cuts.sort(function (a, b) { return a - b; });
+        cuts.slice(1).forEach(function (end, c) {
+          var from = cuts[c], part = end - from, unit = Math.floor(from), row = Math.floor(unit / lanes), sub = unit % lanes, extra = from >= common;
+          var it = make('div', 'cd-item is-block' + (extra ? ' is-extra' : ''), worth ? '' : fish(kinds[col]));
           if (extra) { it.style.background = '#ffd23a'; it.style.borderColor = '#e4572e'; it.style.boxShadow = '0 0 12px 3px #ffc737'; }
-          if (upright) put(it, lane - across / 2, h - 62 - (k + 1) * long, across, long - 2);
-          else put(it, 74 + k * long, lane - across / 2, long - 2, across);
-          board.append(it);
-          if (!r && k < items[j]) {
-            var tie = make('div', 'cd-base');
-            if (upright) put(tie, w * .28 + across / 2, h - 62 - (k + .5) * long - 3, w * .44 - across, 5);
-            else put(tie, 74 + (k + .5) * long - 3, h * .28 + across / 2, 5, h * .44 - across);
-            board.append(tie);
+          it.dataset.v = part * (worth || 1);
+          var along = (row + from - unit) * long, deep = part * long - 2;
+          if (up) put(it, lane - half_ + sub * across, h - 62 - along - part * long, across - (lanes > 1 ? 2 : 0), deep);
+          else put(it, lead + along, lane - half_ + sub * across, deep, across - (lanes > 1 ? 2 : 0));
+          if (worth) {
+            // A half crate is half of a whole one at the same size, cut across the way the row runs.
+            var whole = make('div', 'cd-whole', crate(kinds[col]));
+            if (part < 1) whole.firstChild.setAttribute('preserveAspectRatio', up ? 'xMidYMin meet' : 'xMinYMid meet');
+            whole.style.width = Math.max(0, (up ? across - (lanes > 1 ? 2 : 0) : long - 2) - 7) + 'px';
+            whole.style.height = Math.max(0, (up ? long - 2 : across - (lanes > 1 ? 2 : 0)) - 7) + 'px';
+            it.append(whole);
           }
-        }
+          board.append(it);
+          var key = row + (from - unit) * 1;
+          if (from < common && !tied[key + ':' + r]) {
+            tied[key + ':' + r] = 1;
+            if (tied[key + ':' + (1 - r)]) {
+              var tie = make('div', 'cd-base'), m = along + part * long / 2;
+              if (up) put(tie, mid[0] + half_, h - 62 - m - 3, mid[1] - mid[0] - half_ * 2, 5);
+              else put(tie, lead + m - 3, mid[0] + half_, 5, mid[1] - mid[0] - half_ * 2);
+              board.append(tie);
+            }
+          }
+        });
       });
-      if (worth) board.append(put(make('div', 'cd-key', '<span>' + crate('') + '</span>= ' + worth), w - 130, 4, 126, 40));
+      if (worth) board.append(put(keyBox(''), w / 2 - 63, 2, 126, 40));
     }
 
     // ---- the question card and the controls ----
@@ -304,7 +337,13 @@
     }
     function dollop(s) { return '<span class="cd-ic" style="width:' + s + 'px;height:' + s * 1.2 + 'px">' + H.who.dollop({ pose: 'idle' }) + '</span>'; }
     function paintAsk() {
-      var a = ask(), s = Math.min(48, askAt.h - 16);
+      // Smaller pictures until the card's contents fit.
+      var s = Math.min(48, askAt.h - 16);
+      fillAsk(s);
+      while (askBox.scrollWidth > askBox.clientWidth && s > 24) fillAsk(s -= 3);
+    }
+    function fillAsk(s) {
+      var a = ask();
       askBox.innerHTML = '';
       askBox.hidden = false;
       if (sorting) {
@@ -325,22 +364,24 @@
       var slot = make('span', 'cd-slot', v); slot.style.fontSize = small * .82 + 'px';
       askBox.append(slot);
     }
+    function fishButton(p, k) {
+      var b = button('cd-fish' + (p.gone ? ' is-gone' : ''), 'fish' + k, 'Sort a ' + CALLED[kinds[p.col]], worth ? crate(kinds[p.col]) : fish(kinds[p.col]));
+      b.disabled = p.gone; dragFish(b, p); ctl.append(b);
+    }
     function paintCtl() {
       var w = ctlAt.w, h = ctlAt.h, a = ask();
       ctl.innerHTML = ''; ctl.style.gridTemplateColumns = ''; ctl.style.gridAutoRows = '';
       function grid(cols, cw, ch) { ctl.style.gridTemplateColumns = 'repeat(' + cols + ',' + Math.floor(cw) + 'px)'; ctl.style.gridAutoRows = Math.floor(ch) + 'px'; }
       if (sorting) {
+        if (tight && upright) { grid(6, 52, 52); pile.forEach(fishButton); return; }
         var cols = h > w * 1.2 ? 2 : w >= 8 * 64 + 42 ? pile.length : Math.max(3, Math.min(4, Math.ceil(pile.length / 2))), rows = Math.ceil(pile.length / cols);
         var size = Math.max(54, Math.min(100, (w - (cols - 1) * 6) / cols, (h - rows * 6 - 4) / rows));
         grid(cols, size, size);
-        pile.forEach(function (p, k) {
-          var b = button('cd-fish' + (p.gone ? ' is-gone' : ''), 'fish' + k, 'Sort a ' + CALLED[kinds[p.col]], worth ? crate(kinds[p.col]) : fish(kinds[p.col]));
-          b.disabled = p.gone; dragFish(b, p); ctl.append(b);
-        });
+        pile.forEach(fishButton);
         return;
       }
       if (!a) {
-        var up = w > h * 1.5, cw = up ? Math.min(230, (w - 16) / 3) : Math.min(340, w - 4), ch = up ? Math.min(190, h - 8) : Math.min(100, Math.max(52, (h - 12) / 3));
+        var up = w > h * 1.5 || (tight && upright), cw = up ? Math.min(230, (w - 16) / 3) : Math.min(340, w - 4), ch = up ? Math.min(190, h - 8) : Math.min(100, Math.max(52, (h - 12) / 3));
         grid(up ? 3 : 1, cw, ch);
         q.cards.forEach(function (c, k) {
           var s = up ? Math.min(46, (cw - 14) / 2.4) : Math.min(46, ch - 20);
@@ -353,9 +394,11 @@
       }
       if (/most|fewest|order/.test(a.ask)) {
         var hint = make('div', 'cd-hint', '<span class="cd-ic" style="width:44px;height:50px"><svg viewBox="0 0 40 46"><path d="M16,44 V22 q0,-5 4,-5 t4,5 V8 h0 M16,30 L9,26 q-6,-2 -4,4 L16,44 H32 L35,28 q0,-6 -10,-6" fill="#ffd9b0" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="cd-ic" style="width:58px;height:50px">' + bars(a.ask) + '</span>');
-        grid(1, Math.min(180, w), Math.min(76, h));
+        grid(1, Math.min(180, w), Math.min(76, h, tight && upright ? 52 : 76));
         ctl.append(hint); return;
       }
+      // A small upright phone: two rows of six, and the bell is the twelfth.
+      if (tight && upright) { grid(6, 52, 52); numberKeys(); return; }
       // Number keys: as big as the room allows.
       var shapes = [[11, 1], [6, 2], [4, 3], [3, 4]], best = null;
       shapes.forEach(function (sh) {
@@ -364,6 +407,9 @@
       });
       var key = Math.max(52, best.s);
       grid(best.c, key, key);
+      numberKeys();
+    }
+    function numberKeys() {
       ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'x'].forEach(function (d) {
         var b = button('cd-num-key', 'n' + d, d === 'x' ? 'Rub out' : d, d === 'x' ? RUB : d);
         tapped(b, function () { type_(d); }); ctl.append(b);
@@ -371,7 +417,8 @@
     }
 
     function paint() {
-      if (dead || !boardAt) return;
+      if (dead) return;
+      place();
       var had = root.contains(document.activeElement) ? document.activeElement.dataset.k : null;
       if (flying) placedByChild = shown.slice();
       shown = placed.slice();
@@ -382,12 +429,26 @@
     }
 
     // ---- where everything goes ----
-    function arrange() {
-      if (dead) return;
-      var W = innerWidth, Ht = innerHeight, bar = document.querySelector('.hb-bar'), bell = document.querySelector('.hb-bell');
+    // On a small phone the chart comes first: at least half the height, so the rest shrinks.
+    function place() {
+      var W = innerWidth, Ht = innerHeight;
+      upright = Ht >= W; tight = upright ? Ht < 700 : Ht < 420;
+      document.body.classList.toggle('cd-small', tight);
+      document.body.classList.toggle('cd-tight', tight && upright);
+      ctl.style.gap = tight ? (upright ? '1px' : '4px') : ''; ctl.style.justifyContent = tight && upright && sortingOrKeys() ? 'end' : '';
+      host.style.display = tight && upright && keysShown() ? 'none' : '';
+      var bar = document.querySelector('.hb-bar'), bell = document.querySelector('.hb-bell');
       var top = (bar ? bar.getBoundingClientRect().bottom : 70) + 2, br = bell && bell.getBoundingClientRect(), bellH = br && br.height ? br.height : 96;
       var hx, hy, hw, hh, boardW;
-      if (Ht >= W) {
+      if (tight && upright) {
+        // Two rows of controls at the foot; the bell is in the bottom right corner.
+        var cards = !sorting && !ask(), askH0 = cards ? 44 : 52;
+        hh = 52; hw = 40; hx = 6; hy = Ht - 54;
+        boardW = W - 16;
+        askAt = { x: 8, y: top, w: boardW, h: askH0 };
+        ctlAt = cards ? { x: 8, y: Ht - 158, w: W - 16, h: 102 } : { x: 1, y: Ht - 107, w: W - 2, h: keysShown() ? 106 : 52 };
+        boardAt = { x: 8, y: top + askH0 + 4, w: boardW, h: ctlAt.y - top - askH0 - 8 };
+      } else if (upright) {
         var strip = Math.max(92, Math.min(170, Ht * .13)), askH = Math.min(80, Math.max(56, Ht * .085)), ctlH = Math.max(W < 360 ? 178 : 128, Math.min(190, Ht * .17));   // very narrow: the keys need three rows
         hh = strip; hw = hh * .77; hx = 6; hy = Ht - strip - 4;
         boardW = Math.min(W - 16, 860);
@@ -405,7 +466,7 @@
         if (Ht < 420) {
           var r = document.querySelector('.hb-replay').getBoundingClientRect(), m = document.querySelector('.hb-mute').getBoundingClientRect();
           askAt = { x: r.right + 8, y: 6, w: m.left - r.right - 16, h: r.height };
-          boardAt = { x: bx, y: top + 4, w: boardW, h: Ht - top - 12 };
+          boardAt = { x: bx, y: top, w: boardW, h: Ht - top - 4 };
         }
         ctlAt = { x: bx + boardW + 6, y: top, w: W - bx - boardW - 12, h: Ht - top - bellH - 2 };
       }
@@ -413,11 +474,12 @@
       put(askBox, askAt.x, askAt.y, askAt.w, askAt.h);
       put(board, boardAt.x, boardAt.y, boardAt.w, boardAt.h);
       put(ctl, ctlAt.x, ctlAt.y, ctlAt.w, ctlAt.h);
-      paint();
     }
-    function resized() { arrange(); }
+    function keysShown() { var a = !sorting && ask(); return !!a && !/most|fewest|order/.test(a.ask); }
+    function sortingOrKeys() { return sorting || keysShown(); }
+    function resized() { paint(); }
     window.addEventListener('resize', resized);
-    arrange();
+    paint();
 
     // ---- showing why ----
     function why(a) {
@@ -443,7 +505,7 @@
       function press(k) { var b = root.querySelector('[data-k="' + k + '"]'); if (b) b.click(); }
       if (a.ask === 'most' || a.ask === 'fewest') press('col' + a.v);
       else if (a.ask === 'order') { order.slice().forEach(function (i) { press('col' + i); }); a.v.forEach(function (i) { press('col' + i); }); }
-      else { while (typed) press('nx'); String(a.v).split('').forEach(function (d) { press('n' + d); }); }
+      else { if (a.v % 1) a.v = Math.ceil(a.v) + 10; while (typed) press('nx'); String(a.v).split('').forEach(function (d) { press('n' + d); }); }
     }
 
     var view = {
@@ -480,7 +542,7 @@
         if (/^[0-9]$/.test(e.key)) type_(e.key);
         else if (e.key === 'Backspace') { e.preventDefault(); type_('x'); }
       },
-      destroy: function () { dead = true; window.removeEventListener('resize', resized); },
+      destroy: function () { dead = true; document.body.classList.remove('cd-tight', 'cd-small'); window.removeEventListener('resize', resized); },
       test: {
         right: function () { enter(Q.answer(q)); },
         wrong: function () { enter(Q.slip(q)); },

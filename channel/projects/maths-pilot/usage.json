@@ -542,7 +542,10 @@
    "agent": "maths-builder",
    "model": "Sonnet",
    "job": "Fixes: Cut the Cake, Catch of the Day",
-   "start": "2026-12-23T01:04:26"
+   "start": "2026-12-23T01:04:26",
+   "tokens": 195268,
+   "result": "ok",
+   "end": "2026-12-23T02:25:46"
   },
   {
    "agent": "maths-child-eye",
@@ -584,7 +587,22 @@
    "agent": "maths-child-eye",
    "model": "Sonnet",
    "job": "Child's eye: Build a Boat, Turn and Go",
-   "start": "2026-12-23T02:15:26"
+   "start": "2026-12-23T02:15:26",
+   "tokens": 42648,
+   "result": "ok",
+   "end": "2026-12-23T02:19:23"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Child's-eye fixes: Build a Boat, Turn and Go",
+   "start": "2026-12-23T02:19:23"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Child's eye: Cut the Cake, Catch of the Day",
+   "start": "2026-12-23T02:25:46"
   }
  ]
 }

@@ -173,7 +173,11 @@
       });
       strings.innerHTML = '';
       cuts.forEach(function (c) { string(c, strings); });
+      pegG.style.pointerEvents = picking() ? 'none' : '';
+      pegs.forEach(function (g) { g.setAttribute('tabindex', picking() ? -1 : 0); });
     }
+    // All the pieces asked for are cut: now the child picks them, and the pegs take nothing.
+    function picking() { return !!opt.pick && polys.length >= opt.parts; }
     function string(c, into) {
       var a = { x1: c[0] * w, y1: c[1] * 100, x2: c[2] * w, y2: c[3] * 100, 'stroke-linecap': 'round' };
       a.stroke = INK; a['stroke-width'] = 2.8; var u = svg('line', a, into);
@@ -219,7 +223,7 @@
     // ---- pegs: tap two, or drag from one to another ----
     function pegAt(x, y) { return [x * w, y * 100]; }
     function choose(i) {
-      if (locked) return;
+      if (locked || picking()) return;
       if (armed === null) { armed = i; pegs[i].classList.add('is-on'); H.tick(); return; }
       var a = armed; disarm();
       if (a !== i) add([opt.pegs[a][0], opt.pegs[a][1], opt.pegs[i][0], opt.pegs[i][1]]);
@@ -245,7 +249,7 @@
       root.addEventListener('pointerdown', function (e) {
         if (locked || down) return;
         var pt = point(e); if (!pt) return;
-        var i = nearest(pt, opt.pick ? 30 : 64);
+        var i = picking() ? null : nearest(pt, opt.pick ? 30 : 64);
         if (i === null) {
           var g = opt.pick && e.target.closest ? e.target.closest('.ct-piece') : null;
           if (g) toggle(+g.dataset.i);
@@ -357,6 +361,10 @@
     var writing = q.kind === 'write';
     var snick = make('div', 'ct-snick'), serial = ++turns, mended = null, view, after = [], shares = [], flavour = ctx.stage - 1 + (ctx.stop === 30 ? 2 : 0);
     function alive() { return serial === turns; }
+    // Only the first question of a stage may be shown a first step, and only the first time.
+    var lesson = ctx.stop + ':' + ctx.stage, opening = !taught[lesson]; taught[lesson] = true;
+    // Where there is a choice the hand floats over it and never presses.
+    function hover(list) { document.body.classList.add('ct-hover'); return [].slice.call(list); }
     function pose(p) { snick.innerHTML = H.who.snick({ pose: p }); }
     pose('idle');
     root.append(card, main, ctl, snick); el.append(root);
@@ -415,7 +423,8 @@
 
     function finishView(v) {
       view = v;
-      var right = v.right, slip = v.slip, reveal = v.reveal;
+      var right = v.right, slip = v.slip, reveal = v.reveal, ghost = v.ghost;
+      v.ghost = function () { document.body.classList.remove('ct-hover'); return ghost(); };
       v.right = function () { lock(true); pose('happy'); return right(); };
       v.slip = function (a) { lock(true); pose('oops'); return wait(500).then(function () { if (alive()) return slip(a); }); };
       v.mend = function () { pose('point'); if (v.again) v.again(); lock(false); return new Promise(function (ok) { mended = ok; }); };
@@ -425,6 +434,7 @@
       };
       v.destroy = function () {
         turns++; shares.forEach(function (s) { s.destroy(); });
+        document.body.classList.remove('ct-hover');
         document.querySelectorAll('.ct-fly').forEach(function (f) { f.remove(); });
         document.removeEventListener('harbour:place', arrange); window.removeEventListener('resize', arrange);
       };
@@ -436,7 +446,7 @@
     if (q.kind === 'cut' || q.kind === 'shape') {
       var taking = q.kind === 'shape';
       var box = make('div', 'ct-box'); main.append(box);
-      var c = cake(box, { shape: q.shape, ratio: q.ratio, pegs: pegsFor(q.shape, q.parts), pick: taking, flavour: flavour + q.parts, onChange: function () { undo.disabled = !c.cuts().length; changed(); } });
+      var c = cake(box, { shape: q.shape, ratio: q.ratio, pegs: pegsFor(q.shape, q.parts), pick: taking, parts: q.parts, flavour: flavour + q.parts, onChange: function () { undo.disabled = !c.cuts().length; changed(); } });
       if (taking) order(frac(q.take, q.parts) + '<span>of the cake</span>', q.take + ' out of ' + q.parts + ' of the cake');
       else {
         var name = q.parts === 2 ? 'halves' : 'quarters';
@@ -512,12 +522,15 @@
           });
         },
         ghost: function () {
-          if (taking && c.polys().length === q.parts && (!mended || c.cuts().length)) return c.taken() ? [bell()] : [c.groups()[0]];
-          if (c.cuts().length && !mended) return [bell()];
-          if (mended && c.cuts().length) return [undo];
-          var s = cutsOf()[0];
-          var k = ctx.stop + ':' + ctx.stage, first = !taught[k]; taught[k] = true;   // show a whole string once a stage, then only where one can start
-          return first || mended ? [c.peg(s[0], s[1]), c.peg(s[2], s[3])] : [c.peg(s[0], s[1])];
+          var sizes = c.polys().map(area), n = sizes.length, even = Math.max.apply(null, sizes) - Math.min.apply(null, sizes) < .02 * (q.shape === 'circle' ? .8 : 1);
+          if (c.cuts().length) {
+            if (n > q.parts || (n === q.parts && !even)) return mended ? [undo] : [];
+            if (taking && n === q.parts && !c.taken()) return hover(c.groups());
+            return mended ? [] : [bell()];
+          }
+          // Where to begin; a whole string only once, and never when one string is the whole answer.
+          var list = cutsOf(), s = list[0], whole = opening && !mended && list.length > 1; opening = false;
+          return whole ? [c.peg(s[0], s[1]), c.peg(s[2], s[3])] : [c.peg(s[0], s[1])];
         },
         key: function (e) { if (e.key === 'Backspace') { c.undo(); e.preventDefault(); } },
         test: {
@@ -561,10 +574,26 @@
         return function (p) { return [r.left + p[0] * r.width, r.top + p[1] * r.height]; };
       };
       // Snip the first piece into squares and fit them into the second: any left over, or any gap, shows.
+      // The squares are worked out from the two pieces, so each is a whole number of them and equal pieces
+      // hold exactly as many. A slanting edge takes the squares that lie most inside it.
+      var gcd = function (a, b) { return b ? gcd(b, a % b) : a; };
+      var squares = function (k, want) {
+        var step = 1;
+        q.left.concat(q.right).forEach(function (p) {
+          for (var d = 1; Math.abs(p[k] * d - Math.round(p[k] * d)) > 1e-9; d++);
+          step = step / gcd(step, d) * d;
+        });
+        return step > 12 ? Math.round(want) : step * Math.max(1, Math.round(want / step));
+      };
+      var nx = squares(0, 8 * q.ratio), ny = squares(1, 8);
       var cells = function (poly) {
-        var nx = Math.round(8 * q.ratio), l = [];
-        for (var y = 0; y < 8; y++) for (var x = 0; x < nx; x++) if (inside([(x + .5) / nx, (y + .52) / 8], poly)) l.push([x / nx, y / 8, 1 / nx, 1 / 8]);
-        return l;
+        var l = [];
+        for (var y = 0; y < ny; y++) for (var x = 0; x < nx; x++) {
+          for (var i = 0, hit = 0; i < 36; i++) if (inside([(x + (i % 6 + .5) / 6) / nx, (y + (Math.floor(i / 6) + .52) / 6) / ny], poly)) hit++;
+          l.push({ hit: hit, n: l.length, at: [x / nx, y / ny, 1 / nx, 1 / ny] });
+        }
+        l.sort(function (a, b) { return b.hit - a.hit || a.n - b.n; });
+        return l.slice(0, Math.round(Math.abs(area(poly)) * nx * ny)).sort(function (a, b) { return a.n - b.n; }).map(function (c) { return c.at; });
       };
       var rearrange = function () {
         var from = cells(q.left), to = cells(q.right), a = whereIn('left'), b = whereIn('right'), flies = [];
@@ -594,14 +623,14 @@
         help: function () {
           Object.keys(buttons).forEach(function (k) {
             if (k === 'same') return;
-            var s = buttons[k].querySelector('svg'), nx = Math.round(8 * q.ratio), d = '';
+            var s = buttons[k].querySelector('svg'), d = '';
             for (var i = 0; i <= nx; i++) d += 'M' + i * w / nx + ',0V100';
-            for (i = 0; i <= 8; i++) d += 'M0,' + i * 12.5 + 'H' + w;
+            for (i = 0; i <= ny; i++) d += 'M0,' + i * 100 / ny + 'H' + w;
             svg('path', { d: d, stroke: INK, 'stroke-width': .5, fill: 'none', opacity: .55, 'pointer-events': 'none' }, s);
           });
         },
         reveal: function () { return rearrange().then(function () { if (alive()) { choose(truth); return wait(600); } }); },
-        ghost: function () { return picked && !mended ? [bell()] : mended ? [buttons[truth]] : []; },
+        ghost: function () { return picked && !mended ? [bell()] : hover([buttons.left, buttons.same, buttons.right]); },
         test: {
           right: function () { buttons[truth].click(); },
           wrong: function () { buttons[Q.slip(q)].click(); },
@@ -704,9 +733,13 @@
           });
         },
         ghost: function () {
-          if (writing) return chosen && value !== null ? [bell()] : [];
-          if (share.left()) return [share.tin];
-          return value === null ? [share.places[0]] : [bell()];
+          if (writing && !chosen) return hover(fracs.children);
+          if (!writing) {
+            if (share.left()) return [share.tin];
+            if (value === null && !taken.some(Boolean)) return [share.places[0]];
+          }
+          if (value === null) return hover(tiles.children);
+          return mended ? [] : [bell()];
         },
         key: function (e) {
           if (writing) return;
@@ -757,6 +790,7 @@
           quarters.forEach(function (on, i) {
             var g = R(i * cm / 4, (i + 1) * cm / 4, th * 1.25, th, on ? '#ffc737' : 'rgba(255,253,247,.8)', on ? {} : { 'stroke-dasharray': '7 7' });
             g.setAttribute('class', 'ct-q');
+            if (show && show.help && i < 2) { g.setAttribute('stroke', '#e4572e'); g.setAttribute('stroke-width', 6); }
             if (on) L('1/4', (i + .5) * cm / 4, th * 1.25, 20);
           });
         } else {
@@ -772,19 +806,33 @@
             svg('path', { d: up ? 'M' + (m - th * .8) + ',' + x + 'H' + (m + th * .8) : 'M' + x + ',' + (m - th * .8) + 'V' + (m + th * .8), stroke: INK, 'stroke-width': 7, 'stroke-linecap': 'round' }, s);
             L(cuts_ + ' cm', cuts_, -th / 2 - 34, 30);
           }
-          if (show && show.folds) for (i = 0; i < q.parts; i++) {
-            R(i * cm / q.parts, (i + 1) * cm / q.parts, -(th * .85 + 58), th * .7, i < show.folds ? '#ffc737' : '#fffdf7', {});
-            L(cm / q.parts + '', (i + .5) * cm / q.parts, -(th * .85 + 58), 22);
+          if (show && show.folds != null) {
+            var off = -(th * .85 + 58), wide = th * .7;
+            if (up) {                              // upright, the cm number sits beside the ribbon: the folds go beyond it
+              wide = Math.max(34, Math.min(wide, box2.mid - th / 2 - 86));
+              off = -(th / 2 + 84 + wide / 2);
+            }
+            for (i = 0; i < q.parts; i++) {
+              R(i * cm / q.parts, (i + 1) * cm / q.parts, off, wide, i < show.folds ? '#ffc737' : '#fffdf7', { 'class': 'ct-fold' });
+              L(cm / q.parts + '', (i + .5) * cm / q.parts, off, 22);
+            }
           }
         }
       };
-      var snipAt = function (v) { at = Math.max(1, Math.min(cm - 1, v)); H.tick(); ribbonDraw(); changed(); };
-      var lockedR = false, shown = null;
+      var snipAt = function (v) { at = Math.max(1, Math.min(cm - 1, v)); H.tick(); ribbonDraw(shown); changed(); };
+      // A place along the ribbon for the hand to float over.
+      var along = function (t) {
+        return { getBoundingClientRect: function () {
+          var r = s.getBoundingClientRect(), p = 28 + t * box2.len;
+          return { left: r.left + (box2.up ? box2.mid : p), top: r.top + (box2.up ? p : box2.mid), width: 0, height: 0 };
+        } };
+      };
+      var lockedR = false, shown = null, helped = false;
       var pos = function (e) {
         var r = s.getBoundingClientRect(), p = box2.up ? e.clientY - r.top : e.clientX - r.left;
         return Math.round((p - 28) / box2.len * cm);
       };
-      var layQ = function (i) { if (lockedR) return; quarters[i] = !quarters[i]; H.noise('bob'); ribbonDraw(); changed(); };
+      var layQ = function (i) { if (lockedR) return; quarters[i] = !quarters[i]; H.noise('bob'); ribbonDraw(shown); changed(); };
       var nextQ = function (d) {
         if (lockedR) return;
         var i = d > 0 ? quarters.indexOf(false) : quarters.lastIndexOf(true);
@@ -812,7 +860,7 @@
       return finishView({
         answer: function () { return covering ? covered() : at; },
         lock: function (v) { lockedR = v; minus.disabled = plus.disabled = v; },
-        again: function () { at = null; shown = null; quarters = [false, false, false, false]; ribbonDraw(); },
+        again: function () { at = null; shown = helped ? (covering ? { help: true } : { folds: 0 }) : null; quarters = [false, false, false, false]; ribbonDraw(shown); },
         right: function () {
           H.say(praise(covering ? words(2, 'quarters') : words(goal)));
           if (!covering) { shown = { folds: q.take }; ribbonDraw(shown); }
@@ -824,15 +872,15 @@
           shown = { folds: q.take }; ribbonDraw(shown); H.say(fracIds(q.take, q.parts));
           return wait(3600);
         },
-        help: function () { if (!covering) { shown = { folds: 0 }; ribbonDraw(shown); } },
+        help: function () { helped = true; shown = covering ? { help: true } : { folds: 0 }; ribbonDraw(shown); },
         reveal: function () {
           if (covering) { quarters = [true, false, false, false]; ribbonDraw(); return wait(900).then(function () { if (!alive()) return; quarters[1] = true; ribbonDraw(); H.say(words(2, 'quarters')); return wait(1200); }); }
           at = null; shown = { folds: 0 }; ribbonDraw(shown);
           return wait(1100).then(function () { if (!alive()) return; at = goal; shown = { folds: q.take }; ribbonDraw(shown); H.say(num(goal)); return wait(2000); });
         },
         ghost: function () {
-          if (covering) return mended || !covered() ? [plus] : [bell()];
-          return mended || at === null ? [s, plus] : [bell()];
+          if (!mended && (covering ? covered() : at !== null)) return [bell()];
+          return hover([along(.1), along(.9)]);
         },
         key: function (e) { if (e.key === '+') plus.click(); else if (e.key === '-' || e.key === 'Backspace') minus.click(); else return; e.preventDefault(); },
         test: {
@@ -887,7 +935,7 @@
       },
       help: function () { [0, 1].forEach(function (i) { slotG[i].firstChild.setAttribute('stroke', '#e4572e'); slotG[i].firstChild.setAttribute('stroke-width', 3); }); },
       reveal: function () { on = [true, false, false, false]; coverDraw(); return wait(900).then(function () { if (!alive()) return; on[1] = true; coverDraw(); H.say(words(2, 'quarters')); return wait(1200); }); },
-      ghost: function () { return mended || !count4() ? [more] : [bell()]; },
+      ghost: function () { return !count4() ? [more] : mended ? [] : [bell()]; },
       key: function (e) { if (e.key === '+') next4(1); else if (e.key === '-' || e.key === 'Backspace') next4(-1); else return; e.preventDefault(); },
       test: { right: function () { layN(2); }, wrong: function () { layN(3); }, mend: function () { layN(2); } }
     });
