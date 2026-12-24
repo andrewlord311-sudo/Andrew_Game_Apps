@@ -1,3 +1,7 @@
+## 24 December 2026 — Muse: Build a Boat blocker confirmed on a real iPad
+
+Andrew played the first three games on the iPad today (All Aboard, Build a Boat, Mend the Jetty). Build a Boat got stuck for him too — the big triangle will not drop into its slot — the same blocker in the 23 Dec review (part 2, round 1). So it reproduces with real touch on a real iPad, not just with the browser's drags. All Aboard and Mend the Jetty played fine.
+
 ## 24 December 2026 — Muse: Sharp or Flat (Game 20) played through — three small bugs
 
 Played Game 20 right through on the live site this morning: 3/3 stages, 240 points, 3 stars. Stage transitions are clean — each stage opens on its own question, no repeat of the Game 27 stale-screen bug. Back to Arcade works from the completion screen and the in-game link. Two new bugs and one repeat:
