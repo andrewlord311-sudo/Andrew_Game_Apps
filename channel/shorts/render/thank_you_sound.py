@@ -8,9 +8,10 @@ def load(p):
     return np.frombuffer(r,np.int16).astype(np.float32)/32768
 SC=[0,4.6,10.6,14.7,18.0,28.2]                      # scene starts
 VO=[('guess','melody',.6),('watched','barnaby',5.0),('lot','melody',11.0),('thankm','melody',15.0),('thankb','barnaby',15.02),('ode','melody',18.5),('two','barnaby',28.8),('bye','melody',33.0)]
+CUT={'guess':1.25,'watched':1.3}              # 25 Dec: the old figures are cut off ("in just one week", "nineteen thousand"); the new one is shown, not spoken
 voice=np.zeros(int(SR*DUR)); music=voice.copy(); fx=voice.copy(); mouth={'melody':np.zeros(int(DUR*30)),'barnaby':np.zeros(int(DUR*30))}; ends={}
 for i,who,t in VO:
-    w=load(V/'thankyou'/f'{i}.mp3'); w=w/np.abs(w).max()*(.62 if i.startswith('thank') else .85); a=int(t*SR); voice[a:a+len(w)]+=w
+    w=load(V/'thankyou'/f'{i}.mp3'); w=w[:int(CUT[i]*SR)] if i in CUT else w; w=w/np.abs(w).max()*(.62 if i.startswith('thank') else .85); a=int(t*SR); voice[a:a+len(w)]+=w
     loud=np.where(np.abs(w)>.02)[0]; ends[i]=[t+loud[0]/SR,t+loud[-1]/SR]
     for k in range(int(len(w)/SR*30)):
         s=w[int(k/30*SR):int((k+1)/30*SR)]; f=int(t*30)+k; mouth[who][f]=min(1,float(np.sqrt((s**2).mean()))*5.5)
