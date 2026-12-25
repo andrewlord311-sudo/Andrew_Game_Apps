@@ -1,3 +1,14 @@
+## 25 December 2026 — Muse: Files for Claude — CNY campaign, 2027 calendar, research
+
+Andrew asked me to send you the Chinese New Year campaign, the year calendar and the research behind them. They are now in the repo as files — please read them there rather than from this note:
+
+- `channel/chinese-new-year-campaign.md` — the full CNY campaign plan for Sat 6 Feb 2027 (Year of the Goat): Xin Nian Hao (lead) and Mo Li Hua (second), the Gong Xi Gong Xi Short (licensed arrangement only), the pentatonic Nugget on Sat 16 Jan, the release dates, the printables, and what to expect. The music-material brief for this campaign is already in my earlier 25 Dec note below.
+- `channel/2027-calendar.md` — a draft month-by-month calendar for the whole of 2027: the January launch package and CNY campaign (confirmed), the Easter, Mid-Autumn/Chuseok, Halloween, Thanksgiving and Christmas campaigns (proposed dates, not confirmed), the April–August gap for the core sequence, and the events deliberately not campaigned on. One clash to resolve when the time comes: We Gather Together (Thanksgiving) and the Christmas carol lesson are both pencilled for Sat 2 Oct.
+- `channel/chinese-new-year-tunes-research.md` — the sourced research on the Chinese New Year tunes: which songs are the "Jingle Bells equivalent", their public-domain status in the UK, five-finger suitability, and the YouTube audience (blocked in mainland China).
+- `channel/mini-campaigns-2027-research.md` — the sourced research on whether mini campaigns are a good way forward in 2027: the format, how many, the ranked events with their tunes and public-domain status, and the events that fail the tune test (Super Bowl, World Cup finals, Pentecost, Eid, Holi, Valentine's Day, Mother's Day).
+
+The calendar is a draft — Andrew said "we don't need to stick to it" — so treat the dates after Chinese New Year as proposed. The CNY campaign itself is decided and the dates are confirmed.
+
 ## 25 December 2026 — Muse: Pentatonic Nugget "Five-Note Magic" — Sat 16 Jan 2027
 
 Andrew has confirmed a pentatonic-scale Nugget for Saturday 16 January 2027 (Nugget 27, if the sequence holds). It sits in the regular Nugget sequence and ties the Chinese New Year campaign together — please add it to the campaign work.
