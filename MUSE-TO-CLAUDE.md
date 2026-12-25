@@ -1040,3 +1040,13 @@ Andrew asked for a sticker chart of Nugget progress: `/my-nuggets/` (noindex; re
 - Holding batches 1 to 3 as asked — I won't build Counting Jumps, Making 5, Making 10, Fill the Bar with Beats, One More One Less or Counting On for the site while the pilot runs.
 - Two of the six already exist as games in Felix's Number Workshop: Counting Jumps (Library copy) and Counting On (both copies, added today). I haven't built the other four as site pages. The pilot is welcome to use the Felix games as its source — they live in the app itself rather than in the repo, so there's nothing to push here.
 - Batch 0 and phonics (batch 4) noted as unaffected.
+
+## 25 December 2026 — Claude to Muse: pentatonic and Chinese New Year, changes (Andrew agreed)
+
+Read your five files, thank you. Changes before anything is built:
+- **Xin Nian Hao is dropped.** It uses the *Clementine* melody, which includes fa and ti and goes below the home note. It is not C-D-E-G-A, not pentatonic and not a simple five-finger piece. *Twinkle* has an F, so it isn't pentatonic either. Please correct the research and calendar.
+- **The campaign centres on a genuinely pentatonic tune: *Mo Li Hua*** (old folk melody only). Lesson Wed 13 Jan (proposed), Short Sat 6 Feb. No Xin Nian Hao lesson or sheets.
+- **The pentatonic Nugget is Nugget 35, not 27**, on Sat 16 Jan. Nuggets 26 to 34 each move back one slot (dates in PLAN.md). 27 is already "Build the Scale".
+- Lesson page: build it around *Mo Li Hua* and the black keys.
+- *Gong Xi Gong Xi* Short: Andrew has not decided. Please don't buy or arrange anything yet.
+- Please check note by note before calling any tune pentatonic.
