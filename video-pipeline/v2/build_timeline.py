@@ -19,9 +19,9 @@ for c in script['shared']: clips[c['id']] = {**c, 'path': HERE / 'audio' / 'shar
 # a clip with "src" reuses another clip's recording (e.g. the same spoken letter in the ride up, the ride down and the quiz)
 for c in script['clips']: clips[c['id']] = {**c, 'path': HERE / 'audio' / name / f"{c.get('src', c['id'])}.mp3"}
 missing = [k for k, c in clips.items() if not c['path'].exists()]
-if missing and not DRY: sys.exit('no audio yet for: ' + ', '.join(missing) + '\n(run gen_audio.py when the script is final, or use --dry for a free silent preview)')
+if missing and not DRY and '--silent' not in sys.argv: sys.exit('no audio yet for: ' + ', '.join(missing) + '\n(run gen_audio.py when the script is final, or use --dry for a free silent preview)')
 for c in clips.values():
-    if c['path'].exists(): c['wave'] = load(c['path']); c['dur'] = len(c['wave']) / SR; c['est'] = False
+    if c['path'].exists() and '--silent' not in sys.argv: c['wave'] = load(c['path']); c['dur'] = len(c['wave']) / SR; c['est'] = False
     else:   # --dry: no audio spent yet, so estimate how long the line will take
         c['dur'] = 0.45 + 0.062 * len(c.get('show', c['text'])); c['wave'] = np.zeros(int(c['dur'] * SR), dtype=np.float32); c['est'] = True
 
@@ -190,7 +190,7 @@ for r in script.get('events', []):
     c = clips[r['clip']]
     base = W(r['clip'], r['word'], r.get('nth', 0)) if 'word' in r else (c['end'] if r.get('from') == 'end' else c['start'])
     extra = {k: v for k, v in r.items() if k in ('f', 'dur', 'note', 'vol', 'sc', 'ci', 'inst', 'rr', 'band', 'slow')}
-    tag = {k: r[k] for k in ('sc', 'syl', 'fing', 'ln', 'ix', 'len', 'beat', 'inst', 'lh') if k in r}   # song notes carry their word and finger for the page
+    tag = {k: r[k] for k in ('sc', 'syl', 'fing', 'ln', 'ix', 'lan', 'len', 'beat', 'inst', 'lh') if k in r}   # song notes carry their word and finger for the page
     if r['kind'] == 'run':    # a run of single piano notes, one every `step` seconds, e.g. a finger running up the keys
         for i, nt in enumerate(r['notes']): ev('pno', base + r.get('off', 0) + i * r['step'], note=nt, vol=r.get('vol', 0.5), dur=r.get('dur', 1.2), **tag)
     else: ev(r['kind'], base + r.get('off', 0), **extra)

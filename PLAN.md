@@ -109,6 +109,7 @@ Andrew: the pentatonic idea is important, so it gets its own slot and the other 
 - **Xin Nian Hao is dropped:** it is the *Clementine* tune, which has fa and ti, so it is not pentatonic. *Twinkle* isn't either.
 - **No *Gong Xi Gong Xi* Short** (Andrew, 25 Dec: we buy no copyright licences).
 - 🔨 25 Dec: *Jasmine Flower* drafts (black keys and two hands), an original black-key tune and the Nugget 35 script are written, for Andrew to check (vault: Music outreach / Chinese New Year 2027).
+- 🎬 25 Dec (night): **silent review drafts built, no ElevenLabs used**: Nugget 35 video (2 min 41 s), Jasmine Flower lesson (3 min 10 s), Jasmine Short (30 s), and game `music/five_or_seven.html` (on the Mac only, not published or in the arcade). Andrew to watch and play. Voice timings are estimates and will change when recorded.
 
 ## Standing jobs (no single launch date)
 

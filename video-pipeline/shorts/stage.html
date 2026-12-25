@@ -43,7 +43,7 @@ function kb(sc,t){
   const cls=m=>on[m]?(on[m].h||"R"):"";
   const tag=m=>on[m]&&on[m].f?`<em>${on[m].f}</em>`:"";
   return `<div class="kb">`+white.map((m,i)=>`<div class="k ${cls(m)}" style="left:${i*w}px;width:${w}px">${tag(m)}${m===60?"<i>Middle C</i>":""}<span style="background:${COL[nm(m)]}">${nm(m)}</span></div>`).join("")+
-    black.map(m=>`<div class="k b ${cls(m)}" style="left:${(white.filter(x=>x<m).length-.31)*w}px;width:${w*.62}px"></div>`).join("")+`</div>`;
+    black.map(m=>`<div class="k b ${cls(m)}" style="left:${(white.filter(x=>x<m).length-.31)*w}px;width:${w*.62}px;justify-content:flex-end">${tag(m)}</div>`).join("")+`</div>`;
 }
 function draw(sc,t){
   if(sc.type==="piano"){const b=inWin(sc.board,t), sub=inWin(sc.subs,t);

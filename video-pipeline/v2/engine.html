@@ -2955,6 +2955,92 @@ S.oj3b=xsong({chip:()=>'🎹  PLAY WITH ME! · LINE 3',col:'#c8102e'});
 S.oj4=xsong({chip:()=>'🎹  LINE 4: THE SAME TUNE AS LINE 2!',col:'#c8102e'});
 S.ojall=xsong({chip:(t,cur)=>'🎄  THE WHOLE SONG'+(cur?' · LINE '+cur.ln:''),col:'#1f7a4d'});
 
+
+// ======================================================================== PENTATONIC (Nugget 35 and the Jasmine Flower lesson): one two-octave keyboard, lit from the timeline's own piano events
+const PW=62,PX=206,PWH=['c4','d4','e4','f4','g4','a4','b4','c5','d5','e5','f5','g5','a5','b5'],PBK={cs4:0,ds4:1,fs4:3,gs4:4,as4:5,cs5:7,ds5:8,fs5:10,gs5:11,as5:12};
+const PCOL={c4:'#ef4444',d4:'#f97316',e4:'#eab308',f4:'#22c55e',g4:'#14b8a6',a4:'#3b82f6',b4:'#a855f7'};
+function pkeys(r,y,h){const s=document.createElement('div');s.className='abs';s.style.cssText=`left:${PX}px;top:${y}px;width:${14*PW}px;height:${h}px`;
+  s.innerHTML=`<svg width="${14*PW}" height="${h+10}">${PWH.map((n,i)=>`<rect data-n="${n}" x="${i*PW+1}" y="0" width="${PW-2}" height="${h}" rx="9" fill="#fff" stroke="#241f3d" stroke-width="3"/>`).join('')}${Object.entries(PBK).map(([n,i])=>`<rect data-n="${n}" x="${(i+1)*PW-19}" y="0" width="38" height="${h*0.62}" rx="7" fill="#241f3d"/>`).join('')}<g class="lab"></g></svg>`;r.appendChild(s);
+  const k={};s.querySelectorAll('rect').forEach(e=>k[e.dataset.n]=e);
+  const xy=n=>n in PBK?[(PBK[n]+1)*PW,h*0.45]:[PWH.indexOf(n)*PW+PW/2,h-30];
+  return {el:s,k,xy,lab:s.querySelector('.lab')}}
+const liveAt=t=>TL.events.filter(e=>e.kind==='pno'&&t>=e.at&&t<e.at+Math.max(0.3,(e.len||0.5)));
+function pbig(r,txt,y,size,col){const d=document.createElement('div');d.className='big abs';d.style.cssText=`left:0;right:0;top:${y}px;font-size:${size}px;color:${col||'#241f3d'};opacity:0`;d.textContent=txt;r.appendChild(d);return d}
+// o: {chip:[text,colour], hold:[notes], glow:[notes], dim:[notes, clip, word], count:[[note,label]], from:clip the count starts on, big:[text,y,size], lanterns:true}
+function pk(o){return {ui:{ribbon:1,hosts:'side',bubble:true},build(r){
+   if(o.lanterns){this.ln=[...Array(10)].map((_,i)=>{const d=document.createElement('div');d.className='abs';d.style.cssText=`left:${215+i*86}px;top:218px;width:52px;height:66px;border-radius:24px;background:#dc2626;border-top:7px solid #f59e0b;border-bottom:7px solid #f59e0b;opacity:.22`;r.appendChild(d);return d})}
+   this.kb=pkeys(r,310,230);
+   if(o.chip)this.ch=chip(r,o.chip[0],o.chip[1],640,232,'c');
+   if(o.big)this.bg=pbig(r,o.big[0],o.big[1],o.big[2],o.big[3]);
+   this.nums=(o.count||[]).map(([n,l])=>{const [x,y]=this.kb.xy(n);const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<circle cx="${x}" cy="${y}" r="19" fill="#ea580c" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+8}" text-anchor="middle" font-family="Fredoka One" font-size="22" fill="#fff">${l}</text>`;this.kb.lab.appendChild(g);return g});
+  },update(t,L,c){
+   if(this.ch)pop(this.ch,L,0.2,0.4);if(this.bg)pop(this.bg,L,0.4,0.5);
+   const live=liveAt(t).map(e=>e.note);let nl=0;
+   for(const n in this.kb.k){const blk=n in PBK;let f=blk?'#241f3d':'#fff';
+     if((o.glow||[]).includes(n))f='#8b5cf6';
+     if((o.hold||[]).includes(n)&&L>0.6)f='#f59e0b';
+     if(live.includes(n)){f=o.rainbow&&PCOL[n]?PCOL[n]:'#2dd4bf';nl++}
+     let op=1;if(o.dim&&o.dim[0].includes(n)){const td=(o.dim[2]?wt(o.dim[1],o.dim[2]):CL[o.dim[1]].start)+0.2;op=1-0.82*prog(t,td,0.8)}
+     this.kb.k[n].setAttribute('fill',f);this.kb.k[n].style.opacity=op}
+   this.nums.forEach((g,i)=>g.style.opacity=prog(t,(o.from?CL[o.from].start:0)+0.4+i*(o.every||0.5),0.25));
+   if(this.ln){const done=TL.events.filter(e=>e.kind==='pno'&&e.lan!==undefined&&t>=e.at).map(e=>e.lan%10);this.ln.forEach((d,i)=>{const on=done.includes(i);d.style.opacity=on?1:0.22;d.style.boxShadow=on?'0 0 28px 8px rgba(245,158,11,.75)':'none'})}
+  }}}
+// shapes: each row is a key, a longer shape is a longer note; a shape lights while its own note (ix) sounds
+const ROWS={fs4:5,gs4:4,as4:3,cs5:2,ds5:1,fs5:0},FING={fs4:1,gs4:2,as4:3,cs5:5,ds5:3,fs5:5};
+function pshapes(o){return {ui:{ribbon:1,hosts:'side',bubble:true},build(r){
+   const notes=o.notes;const tot=notes.reduce((a,n)=>a+n[1],0),W=860,u=W/tot;let s='',x=0;
+   for(let i=0;i<6;i++)s+=`<path d="M14,${22+i*46}H${W-14}" stroke="rgba(255,255,255,.75)" stroke-width="36" stroke-linecap="round"/>`;
+   notes.forEach(([n,d,ix,f])=>{const y=22+ROWS[n]*46;s+=`<g data-ix="${ix}"><rect x="${x+3}" y="${y-20}" width="${d*u-6}" height="40" rx="20" fill="#dc2626"/><text x="${x+Math.min(d*u/2,34)}" y="${y+9}" text-anchor="middle" font-family="Fredoka One" font-size="25" fill="#fff">${f}</text></g>`;x+=d*u});
+   const d=document.createElement('div');d.className='abs';d.style.cssText=`left:210px;top:262px;width:${W}px;height:275px`;d.innerHTML=`<svg width="${W}" height="275">${s}</svg>`;r.appendChild(d);this.g=[...d.querySelectorAll('g')];
+   if(o.chip)this.ch=chip(r,o.chip[0],o.chip[1],640,206,'c');
+   this.kb=pkeys(r,552,118);this.kb.el.style.transformOrigin='50% 0';this.kb.el.style.scale='0.86';
+  },update(t,L){if(this.ch)pop(this.ch,L,0.2,0.4);
+   const live=liveAt(t);const ix=live.map(e=>e.ix),nn=live.map(e=>e.note);
+   this.g.forEach(g=>{const on=ix.includes(+g.dataset.ix);g.firstChild.setAttribute('fill',on?'#0d9488':'#dc2626');g.style.filter=on?'drop-shadow(0 0 9px #2dd4bf)':'none'});
+   for(const n in this.kb.k)this.kb.k[n].setAttribute('fill',nn.includes(n)?'#2dd4bf':(n in PBK?'#241f3d':'#fff'))}}}
+// cards that arrive one by one with the words
+function pcards(o){return {ui:{ribbon:1,hosts:'side',bubble:true},build(r){
+   const n=o.cards.length,w=o.w||220,gap=26,x0=640-(n*w+(n-1)*gap)/2;
+   this.c=o.cards.map(([a,b,col],i)=>{const d=document.createElement('div');d.className='card';d.style.cssText+=`;left:${x0+i*(w+gap)}px;top:${o.y||300}px;width:${w}px;height:200px;justify-content:center;gap:12px;border:6px solid ${col}`;d.innerHTML=`<div class="lab" style="font-size:${o.size||64}px;color:${col}">${a}</div><div style="font-weight:700;font-size:28px;text-align:center">${b}</div>`;r.appendChild(d);return d});
+   if(o.chip)this.ch=chip(r,o.chip[0],o.chip[1],640,224,'c');
+  },update(t,L,c){if(this.ch)pop(this.ch,L,0.2,0.4);this.c.forEach((d,i)=>pop(d,L,0.35+i*(o.every||0.5),0.45))}}}
+const BK=['cs4','ds4','fs4','gs4','as4','cs5','ds5','fs5','gs5','as5'],C7=['c4','d4','e4','f4','g4','a4','b4'],C5N=['c4','d4','e4','g4','a4'];
+S.today35=Object.assign({},S.today,{build(r){S.today.build.call(this,r);this.chip.textContent='Season 2 · Nugget 35';this.chip.style.left=(640-this.chip.offsetWidth/2)+'px'}});
+S.p_seven=pk({rainbow:true,chip:['SEVEN NOTES','#475569'],count:C7.map((n,i)=>[n,i+1]),from:'most',every:0.62});
+S.p_miss=pk({rainbow:true,chip:['MISS TWO OUT','#dc2626'],dim:[['f4','b4'],'miss','miss'],count:C5N.map((n,i)=>[n,i+1]),from:'miss',every:0.7});
+S.p_five=pk({rainbow:true,dim:[['f4','b4'],'five'],count:C5N.map((n,i)=>[n,i+1]),big:['5 NOTES!',196,84,'#ea580c']});
+S.p_name=pcards({w:330,y:300,size:74,every:1.1,cards:[['PENTA','means five','#ea580c'],['TONIC','means notes','#6366f1']]});
+S.p_black=pk({glow:BK,chip:['THE BLACK KEYS','#7c3aed']});
+S.p_count=pk({glow:['cs4','ds4','fs4','gs4','as4'],chip:['TWO + THREE = FIVE','#7c3aed'],count:['cs4','ds4','fs4','gs4','as4'].map((n,i)=>[n,i+1]),from:'count',every:0.7});
+S.p_tune=pk({lanterns:true});
+S.p_drone=pk({lanterns:true,hold:['cs4','gs4'],chip:['FRIENDLY TOGETHER','#0d9488']});
+S.p_where=pcards({w:240,y:310,size:44,every:0.85,chip:['FIVE NOTES, ALL OVER THE WORLD','#2563eb'],cards:[['中国','China','#dc2626'],['日本','Japan','#db2777'],['Alba','Scotland','#2563eb'],['♫','West Africa','#ea580c']]});
+S.p_turn=pcards({w:250,y:300,size:110,every:0.5,chip:['FIVE OR SEVEN?','#0d9488'],cards:[['5','pentatonic','#ea580c'],['7','a full scale','#475569']]});
+function pans(n,clipId){const b=pcards({w:250,y:300,size:110,every:0.1,chip:['FIVE OR SEVEN?','#0d9488'],cards:[['5','pentatonic','#ea580c'],['7','a full scale','#475569']]});const up=b.update;
+  return Object.assign(b,{update(t,L,c){up.call(this,t,L,c);const on=t>=CL[clipId].start-0.1;this.c.forEach((d,i)=>{const me=(n===5)===(i===0);if(on){d.style.opacity=me?1:0.25;d.style.scale=me?String(1+0.12*easeOut(prog(t,CL[clipId].start,0.3))):'1'}})}})}
+S.p_q5=pans(5,'a5');S.p_q7=pans(7,'a7');
+S.p_yours=pk({glow:BK,chip:['MAKE UP YOUR OWN TUNE','#ea580c']});
+S.p_game=pcards({w:600,y:300,size:44,cards:[['Five Notes or Seven?','Play it at melodyandbarnaby.com','#0d9488']]});
+
+const JZ=[[['as4',1,1],['as4',.5,1],['cs5',.5,2],['ds5',.5,3],['fs5',.5,5],['fs5',.5,5],['ds5',.5,3]],[['cs5',1,2],['cs5',.5,2],['ds5',.5,3],['cs5',2,2]],
+ [['as4',1,1],['as4',.5,1],['cs5',.5,2],['ds5',.5,3],['fs5',.5,5],['fs5',.5,5],['ds5',.5,3]],[['cs5',1,2],['cs5',.5,2],['ds5',.5,3],['cs5',2,2]],
+ [['cs5',1,2],['cs5',1,2],['cs5',1,2],['as4',.5,1],['cs5',.5,2]],[['ds5',1,3],['ds5',1,3],['cs5',2,2]],
+ [['as4',1,3],['gs4',.5,2],['as4',.5,3],['cs5',1,5],['as4',.5,3],['gs4',.5,2]],[['fs4',1,1],['fs4',.5,1],['gs4',.5,2],['fs4',2,1]]];
+function jzNotes(a,b){let ix=0;const out=[];JZ.forEach((bar,i)=>bar.forEach(([n,d,f])=>{if(i>=a&&i<b)out.push([n,d,ix,f]);ix++}));return out}
+S.p_remember=pshapes({notes:jzNotes(0,2),chip:['JASMINE FLOWER · 茉莉花','#dc2626']});
+S.j_line1=pshapes({notes:jzNotes(0,2),chip:['LINE 1','#dc2626']});S.j_line2=pshapes({notes:jzNotes(2,4),chip:['LINE 2: THE SAME AGAIN','#dc2626']});
+S.j_line3=pshapes({notes:jzNotes(4,6),chip:['LINE 3','#dc2626']});S.j_line4=pshapes({notes:jzNotes(6,8),chip:['LINE 4: THUMB MOVES DOWN','#dc2626']});
+S.j_all1=pshapes({notes:jzNotes(0,2),chip:['ALL TOGETHER','#0d9488']});S.j_all2=pshapes({notes:jzNotes(2,4),chip:['ALL TOGETHER','#0d9488']});
+S.j_all3=pshapes({notes:jzNotes(4,6),chip:['ALL TOGETHER','#0d9488']});S.j_all4=pshapes({notes:jzNotes(6,8),chip:['ALL TOGETHER','#0d9488']});
+for(let i=1;i<=4;i++)S['j_all'+i+'b']=pshapes({notes:jzNotes(2*i-2,2*i),chip:['ALL TOGETHER','#0d9488']});
+S.j_title={ui:{ribbon:1,hosts:'side',bubble:true},build(r){this.a=pbig(r,'Jasmine Flower',250,112,'#dc2626');this.b=pbig(r,'茉莉花 · Mo Li Hua',400,58);this.f=pbig(r,'❀  ❀  ❀',490,64,'#db2777')},update(t,L){pop(this.a,L,0.5,0.5);fade(this.b,L,1.2,0.5);fade(this.f,L,1.6,0.5)}};
+S.j_where=pcards({w:460,y:290,size:90,cards:[['中国','A folk song from China','#dc2626']]});
+S.j_well=pcards({w:460,y:290,size:90,cards:[['中国','You played a song from China!','#dc2626']]});
+S.j_keys=pk({glow:BK,chip:['ONLY BLACK KEYS','#7c3aed']});
+S.j_hand=pk({glow:['as4','cs5','ds5','fs5'],chip:['RIGHT HAND: THUMB ON A SHARP','#0d9488'],count:[['as4',1],['cs5',2],['ds5',3],['fs5',5]],from:'hand',every:0.8});
+S.j_move=pk({glow:['fs4','gs4','as4','cs5'],chip:['THUMB MOVES DOWN','#ea580c'],count:[['fs4',1],['gs4',2],['as4',3],['cs5',5]],from:'move',every:0.6});
+S.j_five=pk({glow:['fs4','gs4','as4','cs5','ds5'],chip:['ONLY FIVE DIFFERENT NOTES','#7c3aed'],count:['fs4','gs4','as4','cs5','ds5'].map((n,i)=>[n,i+1]),from:'fivej',every:0.6});
+
 const ctxHelpers={caption(text,color,t0,side){C.text=text;C.color=color;C.t0=t0;C.side=side||''}};
 const C={text:'',color:'#241f3d',t0:0,last:'',side:''};
 let prevLayout=HOSTS.open,curLayout=HOSTS.open,layoutT0=0,curScene=null;
