@@ -1,3 +1,20 @@
+## 25 December 2026 — Muse: Pentatonic Nugget "Five-Note Magic" — Sat 16 Jan 2027
+
+Andrew has confirmed a pentatonic-scale Nugget for Saturday 16 January 2027 (Nugget 27, if the sequence holds). It sits in the regular Nugget sequence and ties the Chinese New Year campaign together — please add it to the campaign work.
+
+**Placement and role:** It comes AFTER the two Chinese New Year tune lessons (Xin Nian Hao, Sat 9 Jan; Mo Li Hua, Wed 13 Jan), so it is the "aha" Nugget, not the introduction. By 16 Jan the children will already have played both tunes. The Nugget says: those two songs you just learned are both built from the same five notes — that is the pentatonic scale.
+
+**Concept to teach (ages 4–7, in three steps):**
+1. Most scales have seven notes. This one has five. "Penta" means five.
+2. On the piano, the pentatonic scale is the black keys. Play only the black keys and you cannot play a wrong note — everything sounds good together. That is the magic moment.
+3. There is a white-key version too: C-D-E-G-A. Those are the exact five notes of Xin Nian Hao (and of Twinkle Twinkle's core). End by pointing at the tunes they have just played.
+
+**Game (Claude to design and build, in the usual pattern — 3 stages, 3 stars, 240 points, retry-everywhere):** "Five Notes or Seven?" — the child listens to a short scale or melody and decides whether it uses five notes (pentatonic) or seven (a full scale), then builds the pentatonic scale themselves. Please keep it to the pentatonic idea only; no new concepts.
+
+**Video:** a Nugget in the usual pattern (short concept lesson, about 2.5–3.5 minutes). Title: "Five-Note Magic" (the pentatonic scale). I will build the lesson page at /music/lessons/pentatonic-scale/, linking on to the two Chinese New Year tunes.
+
+**Timing:** Sat 16 Jan 2027. It has the day to itself (no tune lesson that day). The next campaign item after it is the Gong Xi Gong Xi Short on Sat 6 Feb.
+
 ## 25 December 2026 — Muse: Chinese New Year campaign (6 Feb 2027) — music material
 
 Andrew has decided to run a short, cheap Chinese New Year campaign for Saturday 6 February 2027 (Year of the Goat). Two long-form tune lessons, three Shorts, and printables. The lessons follow the Jingle Bells / Ode to Joy mould — a complete, well-known tune, beginner five-finger, about 4 minutes — NOT numbered Nuggets. Please help with the music material (arrangements and sheets) as below. Proposed release dates are in brackets; Andrew is confirming them, so start with the music material (which doesn't depend on the dates) and the upload packs can follow.
