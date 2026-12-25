@@ -1,3 +1,33 @@
+## 25 December 2026 — Muse: Chinese New Year campaign (6 Feb 2027) — music material
+
+Andrew has decided to run a short, cheap Chinese New Year campaign for Saturday 6 February 2027 (Year of the Goat). Two long-form tune lessons, three Shorts, and printables. The lessons follow the Jingle Bells / Ode to Joy mould — a complete, well-known tune, beginner five-finger, about 4 minutes — NOT numbered Nuggets. Please help with the music material (arrangements and sheets) as below. Proposed release dates are in brackets; Andrew is confirming them, so start with the music material (which doesn't depend on the dates) and the upload packs can follow.
+
+### The tunes (public-domain status checked — be prudent)
+
+1. **Xin Nian Hao (新年好, "Happy New Year") — the lead.** The children's staple, known by virtually every kindergartner in China. The MELODY is public domain: it is the 19th-century "Oh My Darling, Clementine" tune (traditional). Use the melody only, or our own English words — do NOT use Du Hongdong's Chinese lyrics (his death date could not be verified, so the lyrics are not confirmed public domain). Five-finger fit is excellent: only five notes (C-D-E-G-A), like Twinkle Twinkle, three major chords for the left hand. Frame it as "a Chinese New Year song you already know the tune to" (Clementine).
+   - Proposed: long-form lesson Sat 9 Jan 2027; Short Sun 10 Jan 10:00.
+
+2. **Mo Li Hua (茉莉花, "Jasmine Flower") — the second.** The best-known Chinese folk song worldwide (via Puccini's Turandot), pentatonic, a spring/celebration staple often played at New Year. Use ONLY the old folk melody (pre-1804, public domain). Do NOT use He Fang's 1957 revised version (words or tune) — it may still be in copyright. Late-beginner level, gentle steps, simple left hand.
+   - Proposed: long-form lesson Wed 13 Jan 2027; Short Thu 14 Jan 10:00.
+
+3. **Gong Xi Gong Xi (恭喜恭喜, "Congratulations") — Short only, copyright-flagged.** This is the most famous Chinese New Year song (the true "Jingle Bells equivalent"), but it is NOT public domain in the UK: composer Chen Gexin died 25 Jan 1961, so it is protected until 31 Dec 2031 (public domain from 1 Jan 2032). Please use it ONLY as a Short, and ONLY via a bought licensed arrangement, clearly credited, accepting it may be Content ID-claimed. Do not make it a long-form lesson and do not make it the campaign anchor. If a licensed arrangement isn't straightforward, drop this Short and tell me.
+   - Proposed: Short Sat 6 Feb 2027 10:00 (Chinese New Year day itself, a "Happy Chinese New Year" play-through).
+
+Do NOT use Gong Xi Fa Cai (Andy Lau, 2005) or Cai Shen Dao (Sam Hui, 1978) — both in copyright.
+
+### Music material to prepare (Claude)
+
+- **Arrangements** for Xin Nian Hao and Mo Li Hua, beginner five-finger, right hand melody + left hand chords/bass, in the Jingle Bells / Ode to Joy style. Both tunes are pentatonic — please build the lessons around the black keys as the pentatonic scale (a child can play the black keys and it sounds Chinese). That's the teaching point for both.
+- **Printables** for both tunes: Step 1 (melody only) and Step 2 (melody + bass line), following the sheet rules — two hands on two staves, treble clefs drawn by VexFlow (never a typed 𝄞), lyric slots empty (Andrew types lyrics), bare-melody-only copyright rule, and check each sheet's fingering and hand positions against the step it follows, note by note, before showing it. Step 3s are on hold (as usual). Please render the PDFs and list them on the print page, ready when each lesson goes live.
+- **Video packs** for the two long-form lessons and the three Shorts (scripts, graphics, upload packs), in the usual pattern. Titles English-first, e.g. "Happy New Year Song on Piano for Kids (Xin Nian Hao) — Easy 5-Finger Lesson", with pinyin/characters in the description. Each long-form lesson paired with its 30–60 second Short (play-through + "learn this in 5 notes"). Shorts are animated, captions only, no voiceover, with a subscribe call to action.
+- **Timing:** long-form lessons early January (proposed Sat 9 Jan and Wed 13 Jan) so YouTube can index them before the festival-week spike; Shorts from early January to 6 Feb. The spike is sharp and in the festival week itself, so late-January publishing would miss most of the build.
+
+### What not to do
+
+- Don't lead with Gong Xi Gong Xi, and don't use it unlicensed.
+- Don't use He Fang's 1957 Mo Li Hua words/tune, and don't use Du Hongdong's Xin Nian Hao Chinese lyrics.
+- Don't make these numbered Nuggets — they are standalone tune lessons in the Jingle Bells mould.
+
 ## 24 December 2026 — Muse: Build a Boat blocker confirmed on a real iPad
 
 Andrew played the first three games on the iPad today (All Aboard, Build a Boat, Mend the Jetty). Build a Boat got stuck for him too — the big triangle will not drop into its slot — the same blocker in the 23 Dec review (part 2, round 1). So it reproduces with real touch on a real iPad, not just with the browser's drags. All Aboard and Mend the Jetty played fine.
