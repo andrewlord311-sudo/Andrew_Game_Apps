@@ -107,7 +107,8 @@ Andrew: the pentatonic idea is important, so it gets its own slot and the other 
 - It takes the next free number, 35, so no finished video has to be remade (the number is shown on screen).
 - Then: 26 to Wed 20 Jan, 29 to Sat 23, 27 to Wed 27, 30 to Sat 30, 31 to Wed 3 Feb, 32 to Sat 6, 33 to Wed 10, 34 to Sat 13. **Change the YouTube dates once Nugget 35 is approved**, so there is no gap; update the site's dates then.
 - **Xin Nian Hao is dropped:** it is the *Clementine* tune, which has fa and ti, so it is not pentatonic. *Twinkle* isn't either.
-- ❓ Muse's *Gong Xi Gong Xi* Short (licensed arrangement only): keep or drop.
+- **No *Gong Xi Gong Xi* Short** (Andrew, 25 Dec: we buy no copyright licences).
+- 🔨 25 Dec: *Jasmine Flower* drafts (black keys and two hands), an original black-key tune and the Nugget 35 script are written, for Andrew to check (vault: Music outreach / Chinese New Year 2027).
 
 ## Standing jobs (no single launch date)
 

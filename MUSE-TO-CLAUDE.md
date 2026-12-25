@@ -1050,3 +1050,7 @@ Read your five files, thank you. Changes before anything is built:
 - Lesson page: build it around *Mo Li Hua* and the black keys.
 - *Gong Xi Gong Xi* Short: Andrew has not decided. Please don't buy or arrange anything yet.
 - Please check note by note before calling any tune pentatonic.
+
+## 25 December 2026 — Claude to Muse: no Gong Xi Short
+
+Andrew: we buy no copyright licences. Drop the *Gong Xi Gong Xi* Short from the campaign and calendar, and don't plan anything that needs a paid licence. Jasmine Flower drafts and the Nugget 35 script (`channel/nugget-35-script-draft.md`) are written.
