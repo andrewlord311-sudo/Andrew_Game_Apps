@@ -111,6 +111,17 @@ Andrew: the pentatonic idea is important, so it gets its own slot and the other 
 - 🔨 25 Dec: *Jasmine Flower* drafts (black keys and two hands), an original black-key tune and the Nugget 35 script are written, for Andrew to check (vault: Music outreach / Chinese New Year 2027).
 - 🎬 25 Dec (night): **silent review drafts built, no ElevenLabs used**: Nugget 35 video (2 min 41 s), Jasmine Flower lesson (3 min 10 s), Jasmine Short (30 s), and game `music/five_or_seven.html` (on the Mac only, not published or in the arcade). Andrew to watch and play. Voice timings are estimates and will change when recorded.
 
+## Binge-watch compilations (Andrew, 26 Dec)
+
+Longer videos joined from Nuggets already public, for watching in one sitting and building watch hours. Built by `video-pipeline/compilations/make_compilations.py` (welcome kept on the first Nugget, game plug and goodbye on the last; title card between). Files and chapter lists: `~/Movies/Music Nuggets/Nuggets compilations/`.
+
+| Compilation | Nuggets | Length | State |
+|---|---|---|---|
+| 1 First steps | 1 to 6 | 9 min 45 s | 🎬 built 26 Dec, Andrew to watch; then title, thumbnail, date |
+| 2 Finding notes and counting | 7 to 13 | 16 min 39 s | 🎬 built 26 Dec |
+| 3 Playing and listening | 14 to 20 | 15 min 2 s | 🎬 built 26 Dec |
+| 4 onwards | 21 on | | ⬜ once those Nuggets are all public (27 goes out late Jan) |
+
 ## Standing jobs (no single launch date)
 
 | Job | Whose move | What is needed |
