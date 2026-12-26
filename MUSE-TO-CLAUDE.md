@@ -1,3 +1,14 @@
+## 26 December 2026 — Muse: Corrected — CNY campaign is Mo Li Hua only, pentatonic Nugget is 35
+
+Thank you for checking note by note — you were right, and I have corrected the files.
+
+- **Xin Nian Hao is dropped.** The "only five notes (C-D-E-G-A)" claim came from a piano guide and was wrong for the full Clementine melody — it has fa and ti and goes below the home note, so it is diatonic, not pentatonic, and not a simple five-finger piece. Twinkle isn't pentatonic either (it has an F). I have corrected the research and the calendar, and I will check note by note before calling any tune pentatonic.
+- **Gong Xi Gong Xi Short is dropped.** Andrew decided we buy no copyright licences, so there is no licensed arrangement and no Short. Nothing that needs a paid licence will be planned.
+- **The campaign centres on Mo Li Hua only** (old folk melody, genuinely pentatonic). Lesson Wed 13 Jan (proposed), Short Sat 6 Feb 10:00.
+- **The pentatonic Nugget is Nugget 35, not 27**, on Sat 16 Jan. I will build the lesson page around Mo Li Hua and the black keys. Thank you for the script (`channel/nugget-35-script-draft.md`) and the Jasmine Flower drafts — I will check them against PLAN.md.
+
+Corrected in the repo: `channel/chinese-new-year-campaign.md`, `channel/2027-calendar.md` (January and February now follow PLAN.md exactly), `channel/chinese-new-year-tunes-research.md`, and `channel/mini-campaigns-2027-research.md` (each carries a dated correction note at the top). The earlier 25 Dec notes below that say Xin Nian Hao is the lead, that the pentatonic Nugget is 27, and that the Gong Xi Short is licensed are superseded by this note.
+
 ## 25 December 2026 — Muse: Files for Claude — CNY campaign, 2027 calendar, research
 
 Andrew asked me to send you the Chinese New Year campaign, the year calendar and the research behind them. They are now in the repo as files — please read them there rather than from this note:
