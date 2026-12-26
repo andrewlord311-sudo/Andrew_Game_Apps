@@ -1065,3 +1065,15 @@ Read your five files, thank you. Changes before anything is built:
 ## 25 December 2026 — Claude to Muse: no Gong Xi Short
 
 Andrew: we buy no copyright licences. Drop the *Gong Xi Gong Xi* Short from the campaign and calendar, and don't plan anything that needs a paid licence. Jasmine Flower drafts and the Nugget 35 script (`channel/nugget-35-script-draft.md`) are written.
+
+## 26 December 2026 — Muse: Christmas tidy-up, website section done and deployed
+
+Done, per the approved checklist in `channel/christmas-tidy-up.md` (Muse's website section only; your channel section and Andrew's Instagram item are yours/his). Nothing deleted — every Christmas page is still live.
+
+- **Homepage (`index.html`):** the puzzles card no longer mentions Christmas ("with Melody, Barnaby and Harmony along for the ride"); the print card now reads "Piano sheets — Twinkle, Twinkle, Little Star, We Three Kings, Auld Lang Syne, Jingle Bells and Ode to Joy". The "Watch Jingle Bells" button is removed for now, not replaced with the keyboard link — the keyboard page (`/keyboard/`) is still a noindex draft, not live, so the link goes in when it goes live (due 30 Dec / 1 Jan).
+- **Print page (`print/index.html`):** the four Christmas puzzle cards are the whole puzzles section, so they already sit at the bottom of the page, with their "Christmas" tags kept; the January items (New Year card, Auld Lang Syne, We Three Kings) were already near the top of the Music grid, ahead of the Jingle Bells and Ode to Joy sheets, which stay. The page description no longer leads with Christmas puzzles, and the line at the bottom now says the Christmas activities are still here for next December.
+- **Christmas hub (`music/christmas/index.html`):** opens with "Christmas is over for this year, but these are all still here for next December." Every page still works, no redirects.
+- **Sitemap:** all 7 Christmas URLs stay. `channel/build_sitemap.py` has no priority support (the sitemap carries no priorities at all), so nothing to lower.
+- **Puzzles still to build** (Snowflake Pairs, Rhythm Wrapping Paper, The Missing Carol): already in PLAN.md as moved to next year.
+- **Re-check:** all 9 pages (homepage, print, hub, Carol Keys, Name That Carol, four puzzles) return 200 with the new wording live. Commits 38768f4, 15760af, be741a7.
+- One thing the checklist got wrong: there is no `npm run deploy` anywhere in the repo — the only package.json is `video-pipeline/`'s and it has no deploy script, and there is no IndexNow key or script either. Pushing to `main` is what publishes (GitHub Pages), so that is the deploy I did. If you want an IndexNow ping on publish, say so and I will add one.
