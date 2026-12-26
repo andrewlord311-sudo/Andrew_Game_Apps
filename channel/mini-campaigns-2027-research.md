@@ -1,5 +1,9 @@
 # Mini campaigns in 2027 — are they viable for a small children's piano channel?
 
+## Correction — 26 December 2026
+
+Claude checked the tunes note by note on 25 Dec and found an error in this report: **Xin Nian Hao is NOT pentatonic** (its Clementine melody includes fa and ti), so it is dropped from the Chinese New Year campaign. The campaign is Mo Li Hua only, and the Gong Xi Gong Xi Short is dropped (Andrew decided no copyright licences are bought). The CNY rows below that list Xin Nian Hao are superseded by this note; the corrected campaign plan is in `channel/chinese-new-year-campaign.md`.
+
 ## Summary
 
 **Verdict: Yes — but only as a small, disciplined programme, not as the channel's main engine. Recommend 6 campaign slots in 2027 (5 full + 1 light), built around the tunes that actually pass the test.**
@@ -10,7 +14,7 @@ The evidence supports the format. Seasonal YouTube topics are sharp — the medi
 
 | # | Campaign | Event date 2027 | Lead tune(s) | Size |
 |---|---|---|---|---|
-| 1 | Chinese New Year / Tet / Seollal | 6 Feb (Seollal 7 Feb) | Xin Nian Hao; Mo Li Hua | Full — already planned |
+| 1 | Chinese New Year / Tet / Seollal | 6 Feb (Seollal 7 Feb) | Mo Li Hua (Xin Nian Hao dropped — not pentatonic; see correction note) | Full — already planned |
 | 2 | Easter | 28 Mar | Hot Cross Buns; Christ the Lord Is Risen Today | Full |
 | 3 | Mid-Autumn / Chuseok | 15 Sep | Arirang; Mo Li Hua (reprise) | Full |
 | 4 | Halloween | 31 Oct | In the Hall of the Mountain King | Full / flagship autumn |
@@ -78,7 +82,7 @@ Arithmetic: at 2 long-form lessons + 3 Shorts per full campaign, 5 full campaign
 
 **4. Mid-Autumn Festival / Chuseok — 15 Sep 2027 (Wed; Chuseok 14–16 Sep). Tune: "Arirang".** Traditional Korean folk song, unknown author, on UNESCO's Intangible Cultural Heritage list — public domain. *Playability:* **yes.** "The melody is built on a pentatonic or 5 note scale, consisting of the pitches G A B D E", in 3/4, beginner-level easy-piano arrangements exist. Second lesson: "Mo Li Hua" (Jasmine Flower) — traditional Jiangsu folk song, Qing dynasty, "uses the five-note pentatonic scale", first notated in the West in 1804; the familiar version was collected/revised by He Fang (heard 1942, revised 1957), so use the traditional melody only, not a modern arrangement. Mo Li Hua is not specifically a Mid-Autumn song, but it is the best-known Chinese folk tune and pairs naturally as the "Chinese" half of a Mid-Autumn/Chuseok double. This is the approved September lean-in, and it is the strongest non-Western candidate after CNY.
 
-**5. Chinese New Year / Tet / Seollal — 6 Feb 2027 (Sat; Seollal 7 Feb; Lantern Festival 20 Feb). Tunes: "Xin Nian Hao" and "Mo Li Hua".** Already planned. "Xin Nian Hao": traditional melody (the same tune as "Oh My Darling, Clementine"), Chinese words by Du Hongdong — "Traditional Melody. Chinese lyrics by Du Hongdong", described as a traditional melody predating the Clementine words. "Mo Li Hua": as above, pentatonic. Both are simple, stepwise and pentatonic-friendly. Keep the planned format (2 long + 3 Shorts + printables, early January publish) — it matches the sharp-spike tier.
+**5. Chinese New Year / Tet / Seollal — 6 Feb 2027 (Sat; Seollal 7 Feb; Lantern Festival 20 Feb). Tune: "Mo Li Hua" only (CORRECTED 26 Dec).** "Xin Nian Hao" was listed here but is dropped — its Clementine melody includes fa and ti, so it is not pentatonic. "Mo Li Hua": traditional Jiangsu folk song, pentatonic, public domain (old melody only, not He Fang's 1957 revision). Keep the planned format (1 long + Shorts + printables, early January publish) — it matches the sharp-spike tier. The Gong Xi Gong Xi Short is also dropped (no copyright licences bought).
 
 **6. Thanksgiving (US) — 25 Nov 2027 (Thu, fourth Thursday in November). Tune: "Over the River and Through the Wood".** Poem by Lydia Maria Child, published 1844 in *Flowers for Children*, "in the public domain" (Child died 1880); "set to a tune by an unknown composer" — traditional/anonymous, public domain. *Playability:* yes, stepwise folk tune in C major, though the full song is long — teach verse 1 + chorus. Second lesson: "We Gather Together" — Dutch hymn written 1597 by Adrianus Valerius, first printed 1626, set to a Dutch folk tune (Kremser); English text Theodore Baker 1894 (died 1934) — "The source text, Baker's 1894 English version, the traditional melody, and Kremser's nineteenth-century arrangement are public-domain works". *Playability:* qualified — melody range D4–E5 (14 semitones) exceeds one five-finger position, and it is hymn-like rather than childlike, so teach a simplified first phrase only. Thanksgiving is US-centric (Canada's is 11 Oct) and its spike is shorter than Christmas's, so this is a medium campaign (2 long + 2 Shorts), published late September/early October per the Q4 calendar, not a flagship.
 
