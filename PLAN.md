@@ -117,9 +117,9 @@ Longer videos joined from Nuggets already public, for watching in one sitting an
 
 | Compilation | Nuggets | Length | State |
 |---|---|---|---|
-| 1 First steps | 1 to 6 | 9 min 45 s | 🎬 built 26 Dec, Andrew to watch; then title, thumbnail, date |
-| 2 Finding notes and counting | 7 to 13 | 16 min 39 s | 🎬 built 26 Dec |
-| 3 Playing and listening | 14 to 20 | 15 min 2 s | 🎬 built 26 Dec |
+| 1 First steps | 1 to 6 | 9 min 45 s | 🎬 built, titles and thumbnail ready 26 Dec; Andrew to watch and pick a date |
+| 2 Finding notes and counting | 7 to 13 | 16 min 39 s | 🎬 built, titles and thumbnail ready 26 Dec |
+| 3 Playing and listening | 14 to 20 | 15 min 2 s | 🎬 built, titles and thumbnail ready 26 Dec |
 | 4 onwards | 21 on | | ⬜ once those Nuggets are all public (27 goes out late Jan) |
 
 ## Standing jobs (no single launch date)
