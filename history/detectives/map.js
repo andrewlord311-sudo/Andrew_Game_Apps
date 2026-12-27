@@ -83,7 +83,7 @@
 
     HD.hint(function () { if (busy || want !== null) return null; var n = PL.filter(function (p) { return done.indexOf(p.slug) < 0 && Math.abs(p.x - cam.x - 800) < 640; }).sort(function (a, b) { return Math.abs(a.x - cam.x - 800) - Math.abs(b.x - cam.x - 800); })[0]; return n ? { tap: [n.x, G - 60] } : null; });
     var n = PL.filter(function (p) { return done.indexOf(p.slug) >= 0; }).length;
-    if (back && done.indexOf(back.slug) >= 0) { HD.cheer(start); maya.cheer(); theo.cheer(); HD.say(n >= PL.length ? 'You found every picture on the Big Timeline! You are a master history detective!' : 'Another picture for the Big Timeline! Where shall we go next?'); }
+    if (back && done.indexOf(back.slug) >= 0) { if (!q.get('quiet')) { HD.cheer(start); maya.cheer(); theo.cheer(); } HD.say(n >= PL.length ? 'You found every picture on the Big Timeline! You are a master history detective!' : 'Another picture for the Big Timeline! Where shall we go next?'); }
     else HD.say(seen ? 'Where shall we go today? Pick any door!' : 'This is our Big Timeline. Walk this way to go back in time. Pick any door!');
     if (!seen && !back) { maya.pose({ lh: [-130, -240], mouth: 'grin' }); HD.wait(5000).then(function () { maya.pose({ lh: null, mouth: 'smile' }); }); }
     if (!seen) { HD.store.set(function (d) { d.met = true; }); }

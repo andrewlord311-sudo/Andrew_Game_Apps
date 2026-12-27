@@ -85,6 +85,7 @@
       var front = 0, turns = 0, won = false, lost = false;
       while (!won && !lost) {
         var ups = plots.filter(function (p) { return p.s === 'up'; }), cut = plots.filter(function (p) { return p.s === 'gone'; });
+        if (!ups.length) { lost = true; break; }
         // the best move, for the helping hand: finish a double gap well ahead of the fire
         var best = cut.length ? plots[cut[0].i + 1] && plots[cut[0].i + 1].s === 'up' ? plots[cut[0].i + 1] : plots[cut[0].i - 1] : plots[3];
         if (!best || best.s !== 'up') best = ups[ups.length - 1];

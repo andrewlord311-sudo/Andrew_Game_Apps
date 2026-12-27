@@ -65,7 +65,7 @@
     bounce: function (u) { var c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); } };
   HD.move = function (a, to, ms, ease) {
     var from = {}, u = 0, e = EASE[ease || 'ease']; for (var k in to) from[k] = a[k];
-    return new Promise(function (ok) { job(function (dt) { u = Math.min(1, u + dt / Math.max(1, ms)); for (var k in to) a[k] = from[k] + (to[k] - from[k]) * e(u); if (u >= 1) { ok(a); return true; } }); });
+    return new Promise(function (ok) { job(function (dt) { if (a.held && 'x' in to) { ok(a); return true; } u = Math.min(1, u + dt / Math.max(1, ms)); for (var k in to) a[k] = from[k] + (to[k] - from[k]) * e(u); if (u >= 1) { ok(a); return true; } }); });
   };
   HD.pop = function (a, ms) { var x = a.sx, y = a.sy; a.sx = x * .01; a.sy = y * .01; HD.sound('pop'); return HD.move(a, { sx: x, sy: y }, ms || 380, 'bounce'); };
   HD.jump = function (a, h) { var y = a.y, u = 0; h = h || 40; return new Promise(function (ok) { job(function (dt) { u = Math.min(1, u + dt / 420); a.y = y - Math.sin(u * Math.PI) * h; if (u >= 1) { a.y = y; ok(); return true; } }); }); };

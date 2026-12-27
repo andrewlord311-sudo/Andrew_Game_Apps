@@ -1,1 +1,10 @@
-/* The travel sticker for the Big Timeline. Not drawn yet. */
+/* The travel sticker: a steam engine. */
+HD.sticker('travel', function () {
+  P(poly([-92, 30], [96, 30], [96, 54], [-92, 54]), { f: C.ink, w: 6 });
+  P(poly([-30, -30], [86, -30], [86, 34], [-30, 34]), { f: C.dkgreen, w: 8 });
+  P(poly([50, -84], [76, -84], [74, -30], [52, -30]), { f: C.ink, w: 6 });
+  P(poly([-90, -66], [-30, -66], [-30, 34], [-90, 34]), { f: C.dkgreen, w: 8 }); P(poly([-100, -84], [-22, -84], [-22, -66], [-100, -66]), { f: C.ink, w: 6 });
+  P(poly([-76, -48], [-46, -48], [-46, -20], [-76, -20]), { f: '#e4f3fa', w: 5 });
+  P(bumpy(36, -96, 26, 16, .14, 5), { f: '#f3f6f8', s: C.grey, w: 5 });
+  [-58, 6, 62].forEach(function (x) { HD.wheel(x, 58, 28, C.red); }); P(ln([-58, 58], [62, 58]), { s: C.tin, w: 8 });
+});

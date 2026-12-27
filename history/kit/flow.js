@@ -10,7 +10,7 @@
      ctx.next(soft) waits for the big green arrow
      ctx.good(x,y) a small well done
    clues: { say:'line id', cards:[{art, label, say:'line id', real:true|false, why:'line id if not real'}] } three real, one that could not exist yet
-   stick: { say:'line id' (the answer to Theo's guess), end:'line id' }
+   stick: { say:'line id' (the answer to Theo's guess), end:'line id', quiet:true for a gentle ending with no confetti, guessPic only if there is no ask }
    ?step=3 starts at a step (0 ask, 1 door, 2 ride, 3 your first), ?fast=8 speeds everything up silently for tests. */
 (function () {
   var HD = window.HD, NOW = new Date().getFullYear(), q = new URLSearchParams(location.search), def, idx = 0, nextBtn, bar;
@@ -125,12 +125,12 @@
   function stick() {
     var s = def.stick, me = HD.placeOf(def.slug), k = ctx.scene({ den: 1, maya: [150, 850, .72], theo: [1450, 850, .72] });
     if (!me || !me.year) return finish(k);
-    var guess = k.theo.bubble(def.ask.guessPic, 0, { think: true, side: 'left', key: def.slug + '-guess', sc: .8 });
+    var pic = (def.ask && def.ask.guessPic) || s.guessPic, guess = pic && k.theo.bubble(pic, 0, { think: true, side: 'left', key: def.slug + '-guess', sc: .8 });
     return ctx.say(s.say).then(function () {
       HD.remove(guess); k.theo.pose({ mouth: 'grin' });
       var all = HD.PLACES.filter(function (p) { return p.slug !== me.slug && Math.abs(p.year - me.year) > 8; }), before = all.filter(function (p) { return p.year < me.year; }), after = all.filter(function (p) { return p.year > me.year; });
       var pick = [], b = before.slice(-6), a = after.slice(0, 7); function some(l, n) { if (l.length <= n) return l; var o = []; for (var i = 0; i < n; i++) o.push(l[Math.round(i * (l.length - 1) / Math.max(1, n - 1))]); return o; }
-      pick = some(b, Math.min(2, b.length)); pick = pick.concat(some(a, Math.max(1, 4 - pick.length - (a.length ? 0 : 1))));
+      pick = some(b, Math.min(2, b.length)); pick = pick.concat(some(a, 4 - pick.length)); if (pick.length < 4) pick = some(b, 4 - a.length).concat(a);
       if (pick.filter(function (p) { return p.year === 2026; }).length === 0) pick = pick.slice(0, 4);
       var n = pick.length, X0 = 190, step = 1220 / n;
       HD.add({ x: 0, y: 0, z: 14, art: HD.art('strip-' + me.slug, [40, 60, 1560, 560], function () { P(poly([70, 90], [1530, 90], [1530, 520], [70, 520]), { f: '#ffffff', w: 9, flat: true }); P(ln([110, 440], [1480, 440]), { s: C.blue, w: 11 }); P(ln([1440, 412], [1486, 440], [1440, 468]), { s: C.blue, w: 11 }); [95, 800, 1505].forEach(function (x) { dot(x, 96, 13, C.red); }); TX('LONG AGO', 120, 150, { size: 42, c: C.red, anchor: 'start' }); TX('NOW', 1490, 150, { size: 46, c: C.dkgreen, anchor: 'end' }); }, { frames: 1 }) });
@@ -141,13 +141,13 @@
       ctx.say('_where'); var saidMiss = 0;
       return HD.drag({ items: [it], labels: [me.name + ', ' + me.when], targets: gaps, targetLabels: gaps.map(function (g, i) { return i === 0 ? 'Before ' + pick[0].when : i === n ? 'After ' + pick[n - 1].when : 'Between ' + pick[i - 1].when + ' and ' + pick[i].when; }), near: 170, accept: function (x, g) { return g.i === right; }, at: function (x, g) { return [g.x, 330]; },
         onMiss: function (x, g) { k.theo.pose({ mouth: 'oh' }); ctx.say(g.i < right ? '_later' : '_earlier'); },
-        onDrop: function () { HD.move(it, { sx: .72, sy: .72 }, 200); gaps.forEach(function (g) { if (g.i !== right) g.alpha = 0; }); ctx.good(it.x, 330); HD.store.set(function (d) { if (d.done.indexOf(me.slug) < 0) d.done.push(me.slug); }); } });
+        onDrop: function () { HD.move(it, { sx: .72, sy: .72 }, 200); k.theo.pose({ mouth: 'smile' }); gaps.forEach(function (g) { if (g.i !== right) g.alpha = 0; }); ctx.good(it.x, 330); HD.store.set(function (d) { if (d.done.indexOf(me.slug) < 0) d.done.push(me.slug); }); } });
     }).then(function () { return finish(k); });
     function label(t, x, y, size, z, c) { return HD.add({ x: x, y: y, z: z || 17, art: HD.art('lab-' + t + (size || 0), [-170, -60, 170, 26], function () { TX(t, 0, 0, { size: size || 42, c: c || C.ink, edge: '#ffffff' }); }) }); }
   }
   function finish(k) {
     HD.store.set(function (d) { if (d.done.indexOf(def.slug) < 0) d.done.push(def.slug); d.at = def.slug; });
-    HD.cheer(); if (k.maya) k.maya.cheer(); if (k.theo) k.theo.cheer(); return ctx.say(def.stick.end).then(function () { return HD.next(); }).then(function () { HD.done = true; if (!HD.fast) location.href = '../../detectives/?at=' + def.slug; });
+    if (!def.stick.quiet) { HD.cheer(); if (k.maya) k.maya.cheer(); if (k.theo) k.theo.cheer(); } return ctx.say(def.stick.end).then(function () { return HD.next(); }).then(function () { HD.done = true; if (!HD.fast) location.href = '../../detectives/?at=' + def.slug + (def.stick.quiet ? '&quiet=1' : ''); });
   }
   HD.finish = finish;
 

@@ -32,3 +32,4 @@ You make `history/places/<slug>/place.js` and `history/kit/stickers/<slug>.js`. 
 2. **Look at the sheet**, then at single pictures of anything busy. Fix cut-off, floating, overlapping, tiny or muddled things. Improve the weakest scene at least once.
 3. Read your own lines against the fact file once more.
 Don't run git. Don't start other agents. One test at a time. Don't repeat a test that nothing has changed. Report in under 150 words per place: what the child does, what you tested and saw, anything unsure or not from the fact file, kit faults.
+4. `--wild` once: random taps and drags mixed in, as a small child would. It must still finish. (It found a real way to get stuck in the Great Fire.)

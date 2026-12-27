@@ -1,1 +1,8 @@
-/* The painters sticker for the Big Timeline. Not drawn yet. */
+HD.sticker('painters', function () {
+  P(poly([-96, -82], [88, -82], [88, 72], [-96, 72]), { f: C.gold, s: '#8a6a10', w: 8 });
+  P(poly([-76, -62], [68, -62], [68, 52], [-76, 52]), { f: '#cfe3ea', w: 5 });
+  P(cr([[-76, 14], [-30, 4], [20, 12], [68, 2], [68, 52], [-76, 52], [-76, 14]]), { f: '#ffffff', s: C.grey, w: 4, flat: true });
+  P(poly([-60, 18], [-60, -14], [-4, -14], [-4, 18]), { f: C.plaster, w: 5 }); P(poly([-72, -10], [-32, -50], [8, -10]), { f: C.straw, s: C.timber, w: 6 }); P(ln([-32, 18], [-32, -2]), { s: C.timber, w: 13 });
+  P(ell(38, 24, 12), { f: C.skin, w: 5 }); P(poly([30, 36], [46, 36], [52, 56], [24, 56]), { f: C.red, w: 5 });
+  P(ln([102, 104], [44, 20]), { s: C.ink, w: 21 }); P(ln([102, 104], [52, 32]), { s: C.blue, w: 13 }); P(ln([54, 35], [46, 23]), { s: C.tin, w: 15 }); P(ell(35, 7, 13, 16), { f: C.red, w: 5 });
+});
