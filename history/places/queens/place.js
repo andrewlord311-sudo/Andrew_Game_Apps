@@ -72,7 +72,7 @@
     var q = HD.person(eliza('gold', { gown: 1, gold: 1, loose: 1 }), { x: 800, y: 780, sc: .98, z: 20 });
     HD.add({ x: 500, y: 720, z: 14, art: A('cushion', [-120, -130, 120, 90], function () { P(ln([-50, -20], [-60, 80]), { s: C.timber, w: 13 }); P(ln([50, -20], [60, 80]), { s: C.timber, w: 13 }); P(cr([[-96, -58], [-104, -24], [0, -10], [104, -24], [96, -58], [0, -66], [-96, -58]]), { f: C.purple, w: 7 }); }) });
     var cr0 = HD.add({ art: crownArt, x: 500, y: 658, z: 30, sx: 1.05 }), head = HD.add({ x: 720, y: 330, w: 160, h: 160, z: 1 });
-    ctx.say('abbey'); await HD.drag({ items: [cr0], labels: ['The crown'], targets: [head], targetLabels: ['On her head'], at: function () { return [800, 412]; } });
+    sign('1559', 230, 150); ctx.say('abbey'); await HD.drag({ items: [cr0], labels: ['The crown'], targets: [head], targetLabels: ['On her head'], at: function () { return [800, 412]; } });
     HD.remove(cr0); q.wear(eliza('gold2', { gown: 1, gold: 1, loose: 1, crown: 1 })); HD.sound('fanfare'); HD.cheer(800, 260); q.cheer(); k.maya.cheer(); k.theo.cheer(); await ctx.say('long'); await HD.next();
   }
 
@@ -145,7 +145,7 @@
   // ---- 4. Two muddled wardrobes
   async function dress(ctx) {
     var k = ctx.scene({ key: 'dress', sky: '#f3dcc0', ground: '#b98a5a', groundLine: C.brown, y: 690, maya: [560, 866, .6], theo: [1040, 866, .6], far: function () { P(poly([-720, -500], [800, -500], [800, 690], [-720, 690]), { f: '#c99c6b', s: C.timber, w: 8 }); for (var i = 0; i < 13; i++) P(ln([-640 + i * 118, -480], [-640 + i * 118, 690]), { s: '#a97d4e', w: 6 }); P(poly([800, -500], [2320, -500], [2320, 690], [800, 690]), { f: '#a9c4b4', s: C.timber, w: 8 }); for (var r = 0; r < 5; r++) for (var j = 0; j < 9; j++) dot(860 + j * 110 + (r % 2) * 55, 120 + r * 120, 9, '#8aab98'); } });
-    sign('1558', 330, 150); sign('1837', 1270, 150, true).x = 1270;
+    sign('1558', 330, 150); sign('1861', 1270, 150, true).x = 1270;
     var ew = {}, vw = {}, n = 0, e = HD.person(eliza('d0', ew), { x: 330, y: 800, sc: 1.02, z: 20 }), v = HD.person(vic('d0', vw), { x: 1270, y: 800, sc: .92, z: 20 }); v.sx = 1.02;
     HD.add({ x: 800, y: 420, z: 5, art: A('rail', [-290, -200, 290, 350], function () { P(ln([-262, -170], [262, -170]), { s: C.timber, w: 17 }); P(ln([-250, -170], [-256, 330]), { s: C.timber, w: 15 }); P(ln([250, -170], [256, 330]), { s: C.timber, w: 15 }); P(ln([-262, 176], [262, 176]), { s: C.timber, w: 13 }); }) });
     var hang = function () { P(cr([[0, -96], [10, -112], [-4, -118]]), { w: 6 }); };
@@ -157,12 +157,13 @@
       pearls: HD.add({ x: 965, y: 530, z: 30, ringR: 78, art: A('pearls', [-75, -45, 75, 75], function () { pearls(0, -28, 110, 80); }) })
     }, key = Object.keys(it), name = { gown: 'A grand gown', black: 'A plain black dress', ruff: 'A giant ruff', veil: 'A white veil', pearls: 'Pearls' };
     var te = HD.add({ x: 200, y: 380, w: 260, h: 420, z: 1 }), tv = HD.add({ x: 1150, y: 420, w: 240, h: 380, z: 1 });
+    function vicPearls() { pearls(0, -262, 60, 60); }
     ctx.say('dress'); var isE = { gown: 1, ruff: 1, pearls: 1 }, of = function (x) { return key.filter(function (q) { return it[q] === x; })[0]; }, tell = Promise.resolve();
-    await HD.drag({ items: key.map(function (q) { return it[q]; }), labels: key.map(function (q) { return name[q]; }), targets: [te, tv], targetLabels: ['Elizabeth', 'Victoria'], near: 110, accept: function (x, t) { return !!isE[of(x)] === (t === te); },
-      onDrop: function (x, t) { var q = of(x), her = t === te ? e : v; HD.remove(x); (t === te ? ew : vw)[q] = 1; her.wear(t === te ? eliza('d' + (++n), ew) : vic('d' + (++n), vw)); HD.puff('star', her.x, 560, { n: 6 }); her.pose({ mouth: 'grin' }); HD.jump(her, 22); if (q === 'black') tell = ctx.say('black'); else if (q === 'ruff') tell = ctx.say('ruff'); },
+    await HD.drag({ items: key.map(function (q) { return it[q]; }), labels: key.map(function (q) { return name[q]; }), targets: [te, tv], targetLabels: ['Elizabeth', 'Victoria'], near: 110, accept: function (x, t) { return of(x) === 'pearls' || !!isE[of(x)] === (t === te); },
+      onDrop: function (x, t) { var q = of(x), her = t === te ? e : v; HD.remove(x); (t === te ? ew : vw)[q] = 1; her.wear(t === te ? eliza('d' + (++n), ew) : vic('d' + (++n), vw)); HD.puff('star', her.x, 560, { n: 6 }); her.pose({ mouth: 'grin' }); HD.jump(her, 22); if (q === 'black') tell = ctx.say('black'); else if (q === 'ruff') tell = ctx.say('ruff'); else if (q === 'pearls') tell = ctx.say('bothpearls'); if (vw.pearls && t === tv) her.wear({ badge: vicPearls }); },
       onMiss: function (x, t) { var q = of(x), her = t === te ? e : v, was = her.look, mine = t === te ? ew : vw, w = Object.assign({}, mine); ctx.say(t === te ? 'plain' : 'noruff'); // for a moment she really wears it
         if (t === te) { if (q === 'veil') her.wear({ hat: 'veil', do: 'short' }); else her.wear({ wear: 'dress', c: BLACK, c2: null, sleeve: BLACK }); } else her.wear({ badge: function () { if (q === 'gown') grandSleeves(); if (q === 'pearls') pearls(0, -262, 60, 60); if (q === 'ruff') ruff(0, -284, 1.1); } });
-        her.pose({ mouth: 'oh' }); HD.wobble(her); HD.wait(1500).then(function () { her.wear(t === te ? eliza('d' + (++n), ew) : Object.assign(vic('d' + (++n), vw), { badge: null })); her.wear(t === te ? { hat: null } : {}); her.pose({ mouth: 'smile' }); }); } });
+        her.pose({ mouth: 'oh' }); HD.wobble(her); HD.wait(1500).then(function () { her.wear(t === te ? eliza('d' + (++n), ew) : Object.assign(vic('d' + (++n), vw), { badge: vw.pearls ? vicPearls : null })); her.wear(t === te ? { hat: null } : {}); her.pose({ mouth: 'smile' }); }); } });
     await tell; HD.sound('fanfare'); e.pose({ lh: [-120, -215], rh: [120, -215] }); v.pose({ mouth: 'smile' }); k.maya.cheer(); k.theo.cheer(); await ctx.say('both'); await HD.next();
   }
 
@@ -198,7 +199,7 @@
   // ---- 6. Hands up! What was the same, and what was different?
   async function same(ctx) {
     ctx.scene({ key: 'same', sky: '#cfe6f5', y: 660, maya: [680, 866, .62], theo: [920, 866, .62], far: function () { for (var i = 0; i < 5; i++) at(-560 + i * 200, 664, 1.05, function () { HD.draw.wood(0, 0, 112, 176); }); for (var j = 0; j < 6; j++) at(1130 + j * 190, 664, 1.05, function () { HD.draw.brick(0, 0, 120, 190); }); } });
-    sign('1558', 300, 150); sign('1837', 1300, 150, true);
+    sign('1558', 300, 150); sign('1861', 1300, 150, true);
     var e = HD.person(eliza('last', { gown: 1, ruff: 1, pearls: 1, crown: 1 }), { x: 300, y: 800, sc: 1, z: 20 }), v = HD.person(vic('last', { black: 1, veil: 1 }), { x: 1300, y: 800, sc: .88, z: 20 }); v.sx = .98;
     function up(a, yes) { if (yes) { a.pose({ rh: [100, -430], mouth: 'grin' }); HD.jump(a, 26); } else { a.pose({ mouth: 'oh' }); } } function rest() { [e, v].forEach(function (a) { a.pose({ rh: null, mouth: 'smile' }); }); }
     function card(n, x, y, fn) { var a = HD.add({ x: x, y: y, z: 25, ringR: 100, art: A('c-' + n, [-100, -90, 100, 90], function () { HD.draw.paperCard(170, 150); fn(); }) }); HD.pop(a); return a; }
@@ -214,11 +215,11 @@
     slug: 'queens',
     L: {
       q: 'Two ladies in gold frames. Who can they be?', guess: 'Easy! It’s the same lady in fancy dress!',
-      eliza: '1558. This is Elizabeth. She is twenty-five, and now she is queen!', mules: 'Two mules carry her along, and everybody waves.', abbey: 'This is Westminster Abbey. Put the crown on her head!', long: 'Long live Queen Elizabeth! She was queen for more than forty years.',
-      fly: 'Now we’ll fly on to another queen. Press and hold on tight!', later: 'More than two hundred years later! It’s 1837, and six o’clock in the morning.', curtains: 'Open the curtains!', wake: 'Her mother has big news. Wake up, Victoria!', eighteen: 'You are the new queen! And Victoria was only eighteen.', too: 'She was crowned in Westminster Abbey too, just like Elizabeth.',
+      eliza: '1558. This is Elizabeth. She is twenty-five, and now she is queen!', mules: 'Two mules carry her through London. Tomorrow, she will be crowned!', abbey: 'This is Westminster Abbey. Put the crown on her head!', long: 'Long live Queen Elizabeth! She was queen for more than forty years.',
+      fly: 'Now we’ll fly on to another queen. Press and hold on tight!', later: 'More than two hundred years later! It’s 1837, and six o’clock in the morning.', curtains: 'Open the curtains!', wake: 'Wake up, Victoria! Two men are here, with very big news.', eighteen: 'You are the new queen! And Victoria was only eighteen.', too: 'She was crowned in Westminster Abbey too, just like Elizabeth.',
       horse: 'Elizabeth has a letter to send. Rub the road to make the horse gallop!', phew: 'Phew! That was slow, hard work.', train: 'In Victoria’s time there were steam trains. Tap to blow the whistle!', faster: 'Whoosh! So much faster!', phone: 'When she was older, Victoria even tried a telephone. Tap it!', hello: 'Hello! No waiting at all.',
-      dress: 'Oh dear, the queens’ clothes are all mixed up! Who wears what?', noruff: 'Not in Victoria’s time! That is Elizabeth’s.', plain: 'Too plain for Elizabeth! She liked to look grand.', ruff: 'That’s a ruff, a big stiff collar.', black: 'Victoria’s husband, Albert, died. She was so sad that she always wore black after that.', both: 'Two queens, and two very different looks!',
-      paint: 'Elizabeth wants her picture painted. Rub to paint it!', grand: 'Hmm. She wants to look grander than that! Tap things to put in.', pearls: 'Pearls! They say: I am very rich.', ships: 'Ships! They say: we beat the big Spanish fleet.', globe: 'A globe! It says: I am powerful.', wanted: 'So the painting shows what the queen wanted us to see.', camera: 'In Victoria’s time there were cameras too. Tap to take her photograph!', photo: 'Click! A camera shows what is really there.',
+      dress: 'Oh dear, the queens’ clothes are all mixed up! Who wears what?', bothpearls: 'Pearls! Both queens wore those.', noruff: 'Not in Victoria’s time! That is Elizabeth’s.', plain: 'Too plain for Elizabeth! She liked to look grand.', ruff: 'That’s a ruff, a big stiff collar.', black: 'Victoria’s husband, Albert, died. She was so sad that she always wore black after that.', both: 'Two queens, and two very different looks!',
+      paint: 'Elizabeth is having her picture painted. Rub to paint it!', grand: 'Hmm. She wants to look grander than that! Tap things to put in.', pearls: 'Pearls! They say: I am good and pure, like the Moon.', ships: 'Ships! They say: we beat the big Spanish fleet.', globe: 'A globe! It says: I am powerful.', wanted: 'So the painting shows what the queen wanted us to see.', camera: 'In Victoria’s time there were cameras too. Tap to take her photograph!', photo: 'Click! Photographs are clues too. But people could pose, and change them.',
       hands: 'Tap a picture. Which queen puts her hand up?', s1: 'Both! They were both queen, and they both started young.', s2: 'Both! They both wrote with pen and ink.', s3: 'Only Victoria! There were no trains in Elizabeth’s time.', s4: 'Victoria had nine children. Elizabeth had none.', s5: 'Only Elizabeth!',
       clue: 'Which of these could be real clues about our two queens?', c1: 'A painting of Elizabeth, with pearls and ships.', c2: 'A photograph of Elizabeth.', c2no: 'It can’t be! In her time, nobody had invented cameras.', c3: 'A photograph of Victoria.', c4: 'Victoria’s journal. She wrote about the day she became queen.',
       answer: 'So it isn’t fancy dress, Theo! They are two real queens!', end: 'Elizabeth became queen in 1558, and Victoria in 1837. Well done!'

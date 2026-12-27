@@ -194,7 +194,7 @@
     });
   };
   HD.drag = function (o) {
-    var items = o.items.slice(), left = items.slice(), targets = o.targets.slice(), accept = o.accept || function () { return true; }, sel = null, ths = [];
+    var items = o.items.slice(), left = items.slice(), targets = o.targets.slice(), accept = o.accept || function () { return true; }, sel = null, ths = [], busy = 0;
     var near = o.near || 150;
     function goal(it) { return targets.filter(function (x) { return !x.full && accept(it, x); })[0]; }
     return new Promise(function (ok) {
@@ -203,7 +203,7 @@
         if (tg && !tg.full && accept(it, tg)) {
           left = left.filter(function (k) { return k !== it; }); unhot(h); if (o.once) tg.full = true; HD.sound('snap');
           var c = pt(tg), to = o.at ? o.at(it, tg) : c; HD.move(it, { x: to[0], y: to[1] }, 180, 'out');
-          Promise.resolve(o.onDrop && o.onDrop(it, tg, left.length)).then(function () { if (!left.length) { ths.forEach(unhot); hintFn = null; ok(); } });
+          busy++; Promise.resolve(o.onDrop && o.onDrop(it, tg, left.length)).then(function () { busy--; if (!left.length && !busy) { ths.forEach(unhot); hintFn = null; ok(); } });
         } else { HD.sound('nope'); HD.move(it, { x: it.home[0], y: it.home[1] }, 320, 'out'); if (tg && o.onMiss) o.onMiss(it, tg); }
       }
       function choose(it, h) { if (sel) { sel.it.sx /= 1.12; sel.it.sy /= 1.12; } if (sel && sel.it === it) { sel = null; return; } sel = { it: it, h: h }; it.sx *= 1.12; it.sy *= 1.12; HD.sound('pop'); }

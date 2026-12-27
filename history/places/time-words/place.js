@@ -94,7 +94,7 @@
     await HD.drag({ items: ph, labels: ph.map(function (p) { return pics[p.d][0]; }), targets: slots, targetLabels: ['First', 'Second', 'Third', 'Last'], near: 60, accept: function (p, s) { return p.d === s.i; }, at: function (p, s) { return [s.x, 268]; }, onMiss: function (p, s) { ctx.say(s.i > p.d ? 'albumlate' : 'albumearly'); }, onDrop: function (p) { p.rot = 0; HD.puff('star', p.x, 260, { n: 5 }); } });
     gran.pose({ rh: null, mouth: 'grin' }); ph.sort(function (a, b) { return a.d - b.d; }); await ctx.say('oldest');
     for (;;) { var p = await HD.tap(ph, ph.map(function (q) { return pics[q.d][0]; }), { right: ph[0], ring: false }); if (p === ph[0]) break; HD.wobble(p); await ctx.say(p.d === 3 ? 'oldno' : 'oldmid'); }
-    ph[0].z = 50; await HD.move(ph[0], { sx: 1.25, sy: 1.25 }, 300, 'bounce'); ctx.good(420, 250); label('LONG AGO', 440, 520, { c: C.red, size: 52 }); label('NOW', 1230, 520, { c: C.dkgreen, size: 52 }); HD.jump(gran, 26); await ctx.say('oldyes'); await ctx.next();
+    ph[0].z = 50; await HD.move(ph[0], { sx: 1.25, sy: 1.25 }, 300, 'bounce'); ctx.good(420, 250); label('THEN', 440, 520, { c: C.red, size: 52 }); label('NOW', 1230, 520, { c: C.dkgreen, size: 52 }); HD.jump(gran, 26); await ctx.say('oldyes'); await ctx.next();
   }
 
   // ---- 4. Who can remember? Living memory runs out.
@@ -177,7 +177,7 @@
       puddle: 'Splat! Which picture is from before the puddle?', puddleno: 'Look at all that mud! That one is after.', puddleyes: 'Clean before the puddle. Muddy after it!',
       day: 'This is Maya’s day, all muddled up. Can you put it in order?', dayearly: 'It happens earlier than that. Before then!', daylate: 'Not yet! It happens later than that.', dayyes: 'Morning, daytime, evening, night. One whole day!',
       album: 'Every photograph here is Granny! Put them in order, starting with the baby.', albumlate: 'She was younger than that. Try nearer the start.', albumearly: 'She was older than that. Try further along.',
-      oldest: 'Here’s a tricky one. Which photograph is the oldest?', oldno: 'Granny looks oldest there, but that is the newest photograph!', oldmid: 'That one is old. But is there one from even before it?', oldyes: 'Yes! Granny was a baby long ago, so the baby photograph is the oldest one.',
+      oldest: 'Here’s a tricky one. Which photograph is the oldest?', oldno: 'Granny looks oldest there, but that is the newest photograph!', oldmid: 'That one is old. But is there one from even before it?', oldyes: 'Yes! Granny was a baby first, so the baby photograph is the oldest one.',
       moon: 'Who can remember the first people walking on the Moon? Ask them!', notborn: 'Not born yet! Ask somebody else.', moonyes: 'Granny remembers, and so does Great-Granny!',
       crown: 'Now something from even before that. Who remembers Queen Elizabeth the Second being crowned?', crownyes: 'Only Great-Granny! She was a girl then.', living: 'If somebody alive can still remember it, we say it is in living memory.',
       fire: 'And who can remember the Great Fire of London?', fireno: 'Nobody can! It was long before anyone alive was born. So we need clues instead.',
