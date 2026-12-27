@@ -1,10 +1,10 @@
 # Every line to record
 
-**883 lines, 47405 characters in all.**
+**899 lines, 47811 characters in all.**
 
 Who speaks is decided in each place. Ids are the file names the site looks for.
 
-## common (7 lines, 373 characters)
+## common (9 lines, 467 characters)
 
 | Id | Words |
 |---|---|
@@ -12,7 +12,9 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | near | Back to when some grandparents and great-grandparents were young! |
 | far | Back, back, back! Every post we pass is a hundred years. |
 | couldbe | Hmm. I think people did have those then. It could be a real clue! |
-| where | Where does our picture go on the Big Timeline? |
+| sort | Real clue? Yellow box. Not from back then? Pink box. Drag it! |
+| where | Drag our picture to its place on the Big Timeline. |
+| badge | You’ve won a detective badge! |
 | later | Not that far back! It happened later than that. |
 | earlier | It was longer ago than that! Try nearer to long ago. |
 
@@ -25,14 +27,14 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | m3 | Another picture for the Big Timeline! Where shall we go next? |
 | m4 | You found every picture on the Big Timeline! You are a master history detective! |
 
-## castle (35 lines, 2019 characters)
+## castle (35 lines, 2048 characters)
 
 | Id | Words |
 |---|---|
 | q | This castle has thin red bricks in its walls. Where did they come from? |
 | guess | I know! They ordered them online, with next-day delivery! |
 | king | This is King William. He came from Normandy, in France, and took over England by fighting. |
-| spot | Now he wants a huge stone castle. Where shall we put it? |
+| spot | Now he wants a huge stone castle. Drag it to the strongest ground. |
 | soft | Uh-oh! The ground is too soft. The castle is much too heavy! |
 | firm | That’s strong! It’s the stone base of an old Roman temple. |
 | ruins | There isn’t much good stone near here. But what’s under this earth? Rub it! |
@@ -58,25 +60,27 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | spotted | You found them! Roman bricks, in a Norman castle. |
 | clue | How do we know who built the castle? Which could be real clues? |
 | c1 | The castle walls, with Roman bricks in them. |
-| c2 | A video of the builders, on a phone. |
-| c2no | There were no phones or videos then! |
+| c2 | A big yellow digger that dug the ground. |
+| c2no | There were no diggers then! People dug with spades. |
 | c3 | The Roman temple’s stone base, still hiding under the castle. |
 | c4 | A very old book. It says the castle was started in about 1076. |
 | answer | Nobody ordered them online, Theo. The builders used the Romans’ bricks all over again! |
 | end | Case solved! Great work, detective. |
 
-## cavell (32 lines, 1826 characters)
+## cavell (34 lines, 1858 characters)
 
 | Id | Words |
 |---|---|
 | q | This old bag feels heavy! What could be inside it? |
 | guess | It’s a picnic! I bet it’s full of sandwiches! |
 | edith | This is Edith Cavell. She runs a school for nurses in Brussels, a city in Belgium. |
-| war | There is a big war, and the German army has taken over the city. His arm hurts. Wrap it up gently. |
+| war | A war has begun. The German army has taken over the city. |
+| bag | This soldier’s arm hurts. Open Edith’s bag! |
+| wrap | A bandage! Wrap his arm up gently. |
 | other | This is a German soldier. He is hurt too. Can you give him some water? |
 | hand | He is frightened, and a long way from home. Hold his hand. |
 | all | Edith helped everybody who was hurt, whichever side they were on. |
-| danger | Soldiers from the other side were in danger here. So Edith and her friends hid them. |
+| danger | British and French soldiers were in danger. Edith and her friends hid them. |
 | dress | Now he must get away in secret. What can he wear, so nobody knows he’s a soldier? |
 | spot | Oh! Now everybody can tell he’s a soldier. |
 | ready | He looks just like anybody else! Now we wait for the night. |
@@ -95,14 +99,14 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | caring | Caring. |
 | clue | How do we know about Edith? Which of these could be real clues? |
 | c1 | A photograph of Edith with her two dogs. |
-| c2 | A map on a tablet. |
-| c2no | It can’t be! There were no tablets in 1915. People had to show the way. |
+| c2 | A sticking plaster with dinosaurs on it. |
+| c2no | It can’t be! Nurses used long cotton bandages in 1915. |
 | c3 | Letters that Edith wrote in prison. |
 | c4 | Her memorial in London, with her own words on it. |
 | answer | It wasn’t a picnic, Theo. It’s a nurse’s bag, for helping people who are hurt. |
 | end | Edith Cavell was brave, and she was kind to everybody. We remember her. |
 
-## clue-lab (31 lines, 1714 characters)
+## clue-lab (35 lines, 1823 characters)
 
 | Id | Words |
 |---|---|
@@ -136,6 +140,10 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | pull | Pull down the fence, and watch it all! |
 | both | It was the same dog! They both told the truth, but each saw only one part. |
 | more | So detectives ask more than one person. |
+| recall | What do good detectives do? Tap each picture! |
+| r1 | Look closely for clues. |
+| r2 | Look for a date. |
+| r3 | Ask more than one person. |
 | end | Look closely, ask questions, and find more than one clue. You’re a history detective! |
 
 ## explorers (42 lines, 2349 characters)
@@ -185,13 +193,13 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | answer | So it wasn’t a giant, Theo! It was an astronaut, walking on the Moon. |
 | end | Columbus sailed in 1492. Armstrong walked on the Moon in 1969. Well done! |
 
-## fairness (38 lines, 2377 characters)
+## fairness (38 lines, 2331 characters)
 
 | Id | Words |
 |---|---|
 | q | Purple, white and green! Who do you think wore this? |
 | guess | I know! It’s a football scarf! Come on, you Purples! |
-| vote | Long ago in Britain, it is voting day! People choose who makes the rules. Post the voting papers. |
+| vote | It’s voting day, long ago in Britain. Drag each paper into the box. |
 | no1 | Oh! Her paper is not allowed. Women could not vote for Parliament. Many poorer men could not, either. |
 | no2 | She is not allowed, either! |
 | fair | That’s not fair! |
@@ -212,7 +220,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | seat | Help Rosa find a seat on the bus. |
 | front | A rule kept the front seats for white people. That was wrong. Try the middle. |
 | rule | Drivers made Black people give up their seats to white people. That was wrong. |
-| still | Three other people have already moved. Help Rosa stay. Press and hold! |
+| still | The others have moved. Help Rosa stay. Press and hold! |
 | arrest | Rosa said no. She was arrested. She was very brave. |
 | others | She wasn’t the first person to say no, and she wasn’t alone. |
 | walk | Black people in the city stopped using the buses. Ask everybody to walk instead! |
@@ -228,7 +236,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | answer | So it isn’t a football scarf, Theo! It’s a suffragette’s sash, from the march for votes. |
 | end | And Rosa’s bus goes here, at 1955. When lots of people work together, unfair rules can change. |
 
-## fire (39 lines, 2295 characters)
+## fire (39 lines, 2247 characters)
 
 | Id | Words |
 |---|---|
@@ -259,8 +267,8 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | hide | In go the cheese and the wine. |
 | cover | Now cover them up! |
 | diary | He really did this! We know, because he wrote it in his diary. |
-| homes | Most people got away, but many lost their homes. |
-| king | More than thirteen thousand houses had burned. King Charles made a rule: new houses must be brick or stone. Can you build them? |
+| homes | Most people got away. But more than thirteen thousand houses had burned. |
+| king | The King said: build with brick or stone! Can you help? |
 | notwood | Not wood! That’s what burned so fast. |
 | monument | And they built the Monument, a tall tower with golden flames on top, so nobody would forget. |
 | clue | How do we know all this really happened? Which of these could be real clues from 1666? |
@@ -272,7 +280,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | answer | So it isn’t a birthday candle, Theo! It’s the Monument, and it helps us remember the Great Fire. |
 | end | Never play with fire. If there is a fire, get out and call 999! |
 
-## flight (41 lines, 2112 characters)
+## flight (41 lines, 2098 characters)
 
 | Id | Words |
 |---|---|
@@ -311,11 +319,11 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | now | Today, planes carry hundreds of people, for hours and hours. |
 | clue | Which of these could be real clues from 1903? |
 | c1 | The real Flyer. You can see it in a museum in America. |
-| c2 | A film of the flight, on somebody’s phone. |
-| c2no | It can’t be! Nobody had a phone like that in 1903. |
+| c2 | A photograph of a jumbo jet, taken in 1903. |
+| c2no | It can’t be! Big jets like that came much, much later. |
 | c3 | John Daniels’ photograph of the first flight. |
 | c4 | The message the brothers sent to tell their father. |
-| answer | So it isn’t a bunk bed, Theo! But the pilot really did lie down on the bottom one. |
+| answer | It’s an aeroplane, Theo! The pilot lay down on the bottom wing. |
 | end | It broke, they mended it, and they tried again. That’s how they flew! |
 
 ## gunpowder (42 lines, 2440 characters)
@@ -365,7 +373,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | answer | It isn’t for mice, Theo! People say it’s the lantern Guy Fawkes carried, the night he was caught. |
 | end | Remember, remember! Brilliant work, detective. |
 
-## homes (38 lines, 1944 characters)
+## homes (39 lines, 1993 characters)
 
 | Id | Words |
 |---|---|
@@ -394,7 +402,8 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | match | Fire can burn, so only grown-ups light it. Tap Dad to ask him! |
 | warm | Lovely and warm! The fireguard keeps us safe. |
 | smog | Smoke from lots of coal fires, mixed with fog, made some people very poorly. |
-| two | A kitchen from then, and one from now. Tap the things on the NOW side. |
+| two | Drag each old thing to the new one that does its job. |
+| notjob | Hmm, that does a different job. Try another! |
 | fridge | A fridge keeps food cold. Many homes used a cool cupboard, a larder. |
 | washer | A washing machine. No tub and mangle now! |
 | radiator | A radiator. It warms the room with no coal to carry. |
@@ -403,16 +412,16 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | c1 | A toy mangle from the 1950s, kept in a museum. |
 | c2 | An old twin tub, with its two lids. |
 | c3 | Someone who was little then, and remembers washday. |
-| c4 | A phone video of washday in 1955. |
-| c4no | It can’t be! Nobody had phones like that in 1955. |
+| c4 | A squashy washing pod, from washday in 1955. |
+| c4no | It can’t be! People washed with soap flakes and powder then. |
 | answer | No pancakes, Theo! It’s a mangle. It squeezed water out of the washing. |
 | end | You are a real history detective! |
 
-## my-street (47 lines, 2281 characters)
+## my-street (47 lines, 2308 characters)
 
 | Id | Words |
 |---|---|
-| q | What happened in our street before we came along? |
+| q | What can this old post box tell us about our street? |
 | guess | I know! The post box is a robot’s mouth! |
 | nodoor | Our street is here right now, so we need no magic door. Tap the post box! |
 | clue0 | It has letters and a crown on it. Those are clues! |
@@ -422,7 +431,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | brick | A window filled with bricks! Why? We don’t know yet. |
 | sign | Old painted letters. This shop may have sold something else. |
 | memorial | Names of people who died in war. We read them quietly, and remember them. |
-| think | A good detective says: I think so, because. Or: I don’t know yet. |
+| think | Good detectives say what they think, and why. Or, I don’t know yet! |
 | post | Letters on a post box tell who was king or queen when it was put there. |
 | match | Drag each box to its king or queen. Look at the first letter! |
 | is0 | V for Victoria. She was queen a very long time ago. |
@@ -455,12 +464,12 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | c1 | An old map, showing where the houses and fields were. |
 | c2 | An old family photograph. |
 | c3 | A grandparent telling what they remember. |
-| c4 | A phone video made in 1850. |
-| c4no | No! Nobody had phones with cameras in 1850. |
+| c4 | A picture of a car in our street in 1850. |
+| c4no | No! There were no cars in 1850. People used horses. |
 | answer | So it isn’t a robot’s mouth, Theo! It’s a post box, and its letters are a clue. |
 | end | Now go on a real walk with a grown-up. Happy hunting, detective! |
 
-## nurses (35 lines, 2206 characters)
+## nurses (35 lines, 2178 characters)
 
 | Id | Words |
 |---|---|
@@ -470,12 +479,12 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | flo | This is Florence Nightingale, with her nurses. The hospital is so dirty! Scrub the floor! |
 | air | Phew, what a smell! Open the windows. |
 | better | That’s a bit better. But lots of the soldiers are still very ill. Why? |
-| why | Look, there’s something under the floor! What will help the most? |
+| why | The smell comes from under the floor! Drag what will help the most. |
 | kind | That’s kind, and it helps a bit. But something dirty is still making him ill. |
 | dig2 | A spade! Where is the dirty mess? |
 | team | It’s the dirty drain! A team came to clean it. Help them scrub! |
 | fewer | Clean water and clean air! Now far fewer soldiers died. |
-| chart | Florence counted everything. Later, she drew a chart. Blue is illness, red is wounds. Tap the slices! |
+| chart | Florence drew a chart. Blue means ill. Red means hurt. Tap every slice! |
 | ask | So what harmed more soldiers, wounds or illness? |
 | look | Look again. Is there more red, or more blue? |
 | yes | Illness! Her chart helped to show people that hospitals must be clean. |
@@ -500,7 +509,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | answer | So it isn’t a concertina, Theo! It’s a folding lantern, with a candle inside. |
 | end | Florence and Mary. Two brave nurses, and we remember them both. |
 
-## painters (39 lines, 1988 characters)
+## painters (39 lines, 1970 characters)
 
 | Id | Words |
 |---|---|
@@ -527,7 +536,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | gates | Work is over. Open the mill gate! |
 | crowd | Out they come! Flat caps, shawls and long coats, all going home. |
 | smoky | A mill is a factory. Life near the mills could be smoky and hard. |
-| same | What is only in one picture, and what is in both? Put them where they go. |
+| same | Is it in one picture, or in both? Drag each card there. |
 | nomill | No, the village had no mill. Look for tall, smoking chimneys! |
 | nostraw | Which picture has roofs made of straw? |
 | inboth | Look again. Can you spot that in the other picture too? |
@@ -544,7 +553,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | answer | It isn’t a wellies game, Theo! It shows us how people lived. |
 | end | You looked closely, and you painted a clue of your own. Well done, detective! |
 
-## phones (38 lines, 2008 characters)
+## phones (38 lines, 1979 characters)
 
 | Id | Words |
 |---|---|
@@ -555,7 +564,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | turn | Our turn! Open the red door. |
 | inside | Here is the telephone. Pick it up to call Gran. |
 | pay | In a phone box, you paid first. Put in three pennies. |
-| dial | Gran’s number starts with three. Put your finger in the three and turn it round. |
+| dial | Let’s ring Gran! Put your finger in the three. Turn it round. |
 | spin | Let go, and the dial spins back. |
 | six | Now the six! |
 | far | Six goes further round, so it takes longer to come back. |
@@ -564,7 +573,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | write | Write a letter. Scribble all over the paper! |
 | post | Now post it in the red pillar box. |
 | slow | The postman will take it. A letter has to travel, so Gran must wait. |
-| fast | For news that could not wait, there was the telegram. Pedal it there! |
+| fast | A telegram was faster than a letter. Rub the bike to pedal! |
 | boy | A messenger brought it to the door. It held important news, happy or sad. |
 | june | It is the second of June, 1953. Today the new Queen gets her crown. |
 | daddy | Her daddy, the King, had died, so Elizabeth became Queen. |
@@ -587,7 +596,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | answer | So it isn’t a muddled clock, Theo! It’s a telephone, and you turned the dial to call. |
 | end | Now phones fit in a pocket. Ask a grown-up what their first phone was like! |
 
-## queens (47 lines, 2380 characters)
+## queens (50 lines, 2478 characters)
 
 | Id | Words |
 |---|---|
@@ -609,7 +618,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | faster | Whoosh! So much faster! |
 | phone | When she was older, Victoria even tried a telephone. Tap it! |
 | hello | Hello! No waiting at all. |
-| dress | Oh dear, the queens’ clothes are all mixed up! Who wears what? |
+| dress | All mixed up! Drag each thing to the queen who wore it. |
 | bothpearls | Pearls! Both queens wore those. |
 | noruff | Not in Victoria’s time! That is Elizabeth’s. |
 | plain | Too plain for Elizabeth! She liked to look grand. |
@@ -624,9 +633,12 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | wanted | So the painting shows what the queen wanted us to see. |
 | camera | In Victoria’s time there were cameras too. Tap to take her photograph! |
 | photo | Click! Photographs are clues too. But people could pose, and change them. |
-| hands | Tap a picture. Which queen puts her hand up? |
+| h1 | Who had steam trains? Tap Elizabeth, or Victoria! |
+| h2 | Who wore this giant ruff? |
+| h3 | And who had nine children? |
+| h4 | And who became queen when she was young? |
+| notq | Not her! Try the other queen. |
 | s1 | Both! They were both queen, and they both started young. |
-| s2 | Both! They both wrote with pen and ink. |
 | s3 | Only Victoria! There were no trains in Elizabeth’s time. |
 | s4 | Victoria had nine children. Elizabeth had none. |
 | s5 | Only Elizabeth! |
@@ -636,10 +648,10 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | c2no | It can’t be! In her time, nobody had invented cameras. |
 | c3 | A photograph of Victoria. |
 | c4 | Victoria’s journal. She wrote about the day she became queen. |
-| answer | So it isn’t fancy dress, Theo! They are two real queens! |
+| answer | They’re two real queens, Theo! They lived nearly three hundred years apart. |
 | end | Elizabeth became queen in 1558, and Victoria in 1837. Well done! |
 
-## remembrance (37 lines, 2148 characters)
+## remembrance (37 lines, 2164 characters)
 
 | Id | Words |
 |---|---|
@@ -675,13 +687,13 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | clue | How do we know? Which of these could be from about a hundred years ago? |
 | c1 | The Cenotaph, made of stone. It is still in London today. |
 | c2 | A poem about poppies, from the time of the war. |
-| c3 | A video message on a phone. |
-| c3no | Not from then. People sent letters, because nobody had phones like this. |
+| c3 | A letter that a soldier typed on a computer. |
+| c3no | Not from then. There were no computers. Soldiers often wrote in pencil. |
 | c4 | A stone with names, and the dates of the war. |
 | answer | So it isn’t a button, Theo. It’s a poppy, and people wear it to remember. |
 | end | Thank you for remembering so gently. |
 
-## roman-town (40 lines, 2320 characters)
+## roman-town (40 lines, 2302 characters)
 
 | Id | Words |
 |---|---|
@@ -699,7 +711,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | coming | Boudica’s army is coming! Help this Roman family hide their gold under the floor. |
 | cover | Now cover it up. Rub the earth over! |
 | safe | There. Nobody will find it now. |
-| burned | Boudica’s army burned the whole town. Many people died, and families too. |
+| burned | Boudica’s army burned the whole town. Many people died. |
 | still | Let’s be quiet for a moment. Press, and hold. |
 | after | Later, the Roman army beat Boudica’s army. Many Britons died too. |
 | again | The Romans built their town again. This time, they want a wall! |
@@ -726,7 +738,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | answer | It wasn’t a barbecue, Theo. It was a whole town burning, and the ground still remembers. |
 | end | Brilliant digging, detective! |
 
-## school (42 lines, 1849 characters)
+## school (42 lines, 1847 characters)
 
 | Id | Words |
 |---|---|
@@ -750,7 +762,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | t4 | Four twos are eight. |
 | t5 | Five twos are ten! |
 | chant | You know it by heart! |
-| milk | Brr! In the icy winter of 1963, school milk froze! Drag it to the radiator. |
+| milk | One icy winter, the school milk froze! Drag it to the radiator. |
 | thaw | Drip, drip. It’s thawing. |
 | monitor | You are the milk monitor. Give a bottle to each child. |
 | slurp | Slurp! Children got a little bottle of milk at school. |
@@ -768,12 +780,12 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | c1 | An old school photo, with the desks in rows. |
 | c2 | An old pen and inkwell, kept for us to look at. |
 | c3 | Someone who went to school then. Ask what they remember! |
-| c4 | A school message sent to a tablet in 1955. |
-| c4no | It can’t be! Nobody had tablets in 1955. |
+| c4 | A computer mouse, from a classroom in 1955. |
+| c4no | It can’t be! Classrooms had no computers in 1955. |
 | answer | It isn’t a mouse’s cup, Theo! It’s an inkwell. It held ink for writing. |
 | end | You are a real history detective! |
 
-## time-words (41 lines, 2198 characters)
+## time-words (45 lines, 2370 characters)
 
 | Id | Words |
 |---|---|
@@ -817,9 +829,13 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | firstcastle | The castle came before the fire. But something came before the castle! |
 | firstfire | That came last! Which one was longest ago? |
 | firstyes | First the Romans, then the castle, and after that, the Great Fire! |
+| recall | What did we find out today? Tap each picture! |
+| r1 | First, next, last. Things happen in order. |
+| r2 | A hundred years is a century. |
+| r3 | Some things happened long before anybody alive was born. |
 | end | Before, after, long ago. Now you know the time detective’s words! |
 
-## titanic (47 lines, 2302 characters)
+## titanic (47 lines, 2293 characters)
 
 | Id | Words |
 |---|---|
@@ -852,8 +868,8 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | dots2 | Three more short ones. |
 | help | In tapping code, that means: please help us! |
 | carp | A ship called Carpathia is on her way. |
-| boats | People needed to get into the lifeboats. Tap each boat to fill it. |
-| full | Some boats left half empty. Even full, there were not enough places for everyone. |
+| boats | Let’s use counters. Tap each boat. Is there room for everyone? |
+| full | No! There weren’t enough places. And some of the real boats left half empty. |
 | sad | Titanic sank. Many people died, and their families were very sad. |
 | dawn | Early next morning, Carpathia came. Guide her to the lifeboats. |
 | saved | About seven hundred people were rescued. |
@@ -924,7 +940,7 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | answer | So it isn’t a flying saucer, Theo! It’s a spinning top, a toy you set spinning. |
 | end | You are a real history detective! |
 
-## travel (33 lines, 1774 characters)
+## travel (33 lines, 1766 characters)
 
 | Id | Words |
 |---|---|
@@ -957,8 +973,8 @@ Who speaks is decided in each place. Ids are the file names the site looks for.
 | c1 | An old bus ticket, with the price on it. |
 | c2 | A fireman’s shovel, with a wide blade for coal. |
 | c3 | A real steam engine that has been looked after. |
-| c4 | A bus ticket on a mobile phone. |
-| c4no | No! People did not have phones in their pockets then. |
+| c4 | A sat nav, to show the driver the way. |
+| c4no | No! Drivers looked at paper maps then. |
 | answer | Nearly right, Theo! The coal was the engine’s food. It burned it to make steam. |
 | end | Some steam trains still run today. Ask a grown-up if they have seen one! |
 

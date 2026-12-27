@@ -184,9 +184,13 @@
       cake: 'One candle for every birthday! Press and hold.', six: 'Six candles, for six years.', keep: 'Now keep holding, all the way to a hundred!', century: 'Phew! A hundred candles. A hundred years is called a century.', blow: 'Now blow them all out!',
       back: 'Let’s walk back in time! Every cake is a hundred years.', back1: 'One cake back, and nearly everybody alive today wasn’t born yet.', bfire: 'The Great Fire of London! That’s more than three cakes ago.', run: 'Now run! Press and hold.', bcastle: 'A castle being new! More than nine cakes ago. Keep going!', bromans: 'The Romans! More than nineteen cakes ago. That really is long ago.',
       first: 'The castle, the Romans and the Great Fire. Which came first?', firstcastle: 'The castle came before the fire. But something came before the castle!', firstfire: 'That came last! Which one was longest ago?', firstyes: 'First the Romans, then the castle, and after that, the Great Fire!',
-      end: 'Before, after, long ago. Now you know the time detective’s words!'
+      recall: 'What did we find out today? Tap each picture!', r1: 'First, next, last. Things happen in order.', r2: 'A hundred years is a century.', r3: 'Some things happened long before anybody alive was born.', end: 'Before, after, long ago. Now you know the time detective’s words!'
     },
     steps: [boots, day, album, memory, cake, back, first],
-    stick: { end: 'end' }
+    stick: { end: 'end', recall: { say: 'recall', cards: [
+      { label: 'A day in order', say: 'r1', pic: function () { [[-84, C.yellow], [0, C.orange], [84, '#2b3a78']].forEach(function (d, i) { P(poly([d[0] - 36, -44], [d[0] + 36, -44], [d[0] + 36, 44], [d[0] - 36, 44]), { f: i === 2 ? d[1] : C.sky, w: 6 }); if (i === 2) { P(ell(d[0], 0, 17), { f: '#fff6b8', w: 4 }); } else P(ell(d[0], i ? 20 : -8, 18), { f: d[1], w: 4 }); }); } },
+      { label: 'The birthday cake', say: 'r2', pic: function () { P(poly([-90, 74], [-90, 0], [90, 0], [90, 74]), { f: C.pink, w: 8 }); P(cr([[-90, 6], [-60, 30], [-30, 8], [0, 32], [30, 8], [60, 30], [90, 6], [90, -8], [-90, -8]]) + 'Z', { f: '#ffffff', w: 5 }); [-66, -33, 0, 33, 66].forEach(function (x, i) { P(ln([x, -12], [x, -52]), { s: i % 2 ? C.blue : C.red, w: 11 }); P(ell(x, -70, 8, 14), { f: C.yellow, s: C.orange, w: 5 }); }); TX('100', 0, 66, { size: 40, c: C.red }); } },
+      { label: 'The Romans', say: 'r3', pic: function () { at(0, 0, 1.05, function () { HD.stickerArt('roman-town').fn(); }); } }
+    ] } }
   });
 })();

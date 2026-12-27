@@ -138,11 +138,18 @@
 
   // ---- touch: an invisible button over each thing, so keyboards and screen readers work too
   var hn = 0;
+  // On a small screen the touch areas are made bigger and can overlap: the thing really under (or nearest) the finger wins.
+  function nearest(h, e, kind) {
+    if (!e || !e.isTrusted && !e.clientX || kind === 'tap' && !e.detail) return h; // a key press
+    function far(q) { var c = centre(q), r = q.b.getBoundingClientRect(); return Math.hypot(Math.max(0, Math.abs(e.clientX - r.left - r.width / 2) - c.w * V.s / 2), Math.max(0, Math.abs(e.clientY - r.top - r.height / 2) - c.h * V.s / 2)); }
+    var best = h, d = far(h); if (!d) return h;
+    hots.forEach(function (q) { if (q === h || !q.o[kind] || q.b.disabled) return; var r = q.b.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return; var f = far(q); if (f < d) { d = f; best = q; } }); return best;
+  }
   function hot(a, label, o) {
     var b = document.createElement('button'), h = { a: a, b: b, n: hn++, ring: o.ring !== false, o: o };
     b.type = 'button'; b.setAttribute('aria-label', label); b.className = 'hd-hot'; root.querySelector('.hd-hots').appendChild(b); hots.push(h);
-    if (o.tap) b.addEventListener('click', function (e) { poke(); o.tap(a, e); });
-    if (o.down) b.addEventListener('pointerdown', function (e) { poke(); try { b.setPointerCapture(e.pointerId); } catch (x) {} o.down(e, h); e.preventDefault(); });
+    if (o.tap) b.addEventListener('click', function (e) { poke(); var q = nearest(h, e, 'tap'); q.o.tap(q.a, e); });
+    if (o.down) b.addEventListener('pointerdown', function (e) { poke(); var q = nearest(h, e, 'down'); try { q.b.setPointerCapture(e.pointerId); } catch (x) {} q.o.down(e, q); e.preventDefault(); });
     return h;
   }
   function unhot(h) { h.b.remove(); hots = hots.filter(function (k) { return k !== h; }); }

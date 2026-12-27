@@ -109,9 +109,9 @@
   HD.place({
     slug: 'my-street',
     L: {
-      q: 'What happened in our street before we came along?', guess: 'I know! The post box is a robot’s mouth!',
+      q: 'What can this old post box tell us about our street?', guess: 'I know! The post box is a robot’s mouth!',
       nodoor: 'Our street is here right now, so we need no magic door. Tap the post box!', clue0: 'It has letters and a crown on it. Those are clues!',
-      walk: 'Detectives look up! Drag the magnifying glass to a clue.', date: 'A date on a stone! It’s a good clue, but not proof.', pots: 'Lots of chimney pots. There may have been lots of fires to keep warm.', brick: 'A window filled with bricks! Why? We don’t know yet.', sign: 'Old painted letters. This shop may have sold something else.', memorial: 'Names of people who died in war. We read them quietly, and remember them.', think: 'A good detective says: I think so, because. Or: I don’t know yet.',
+      walk: 'Detectives look up! Drag the magnifying glass to a clue.', date: 'A date on a stone! It’s a good clue, but not proof.', pots: 'Lots of chimney pots. There may have been lots of fires to keep warm.', brick: 'A window filled with bricks! Why? We don’t know yet.', sign: 'Old painted letters. This shop may have sold something else.', memorial: 'Names of people who died in war. We read them quietly, and remember them.', think: 'Good detectives say what they think, and why. Or, I don’t know yet!',
       post: 'Letters on a post box tell who was king or queen when it was put there.', match: 'Drag each box to its king or queen. Look at the first letter!',
       is0: 'V for Victoria. She was queen a very long time ago.', is1: 'G for George. This one was George the Fifth.', is2: 'E for Elizabeth. She was queen for seventy years.', is3: 'C for Charles. He is the king now.',
       look0: 'Look for a name that starts with V.', look1: 'Look for a name that starts with G.', look2: 'Look for a name that starts with E.', look3: 'Look for a name that starts with C.',
@@ -120,14 +120,14 @@
       list: 'Now get ready for a real walk. Detectives make a list.', pick: 'Drag three things to look for onto your list.',
       pick_date: 'A date on a wall.', pick_box: 'Letters on a post box.', pick_pots: 'Chimney pots.', pick_name: 'A street name. Who was it named after?', pick_stone: 'A war memorial, with names.', pick_ask: 'Ask a grown-up what was here when they were young.',
       safe: 'Go with a grown-up, stay on the pavement, and look without touching.', safe2: 'No photos of people, and no peeping into homes.',
-      clue: 'Which of these could help us find out about a street long ago?', c1: 'An old map, showing where the houses and fields were.', c2: 'An old family photograph.', c3: 'A grandparent telling what they remember.', c4: 'A phone video made in 1850.', c4no: 'No! Nobody had phones with cameras in 1850.', _couldbe: 'Hmm, I think that one could really help us!',
+      clue: 'Which of these could help us find out about a street long ago?', c1: 'An old map, showing where the houses and fields were.', c2: 'An old family photograph.', c3: 'A grandparent telling what they remember.', c4: 'A picture of a car in our street in 1850.', c4no: 'No! There were no cars in 1850. People used horses.', _couldbe: 'Hmm, I think that one could really help us!',
       answer: 'So it isn’t a robot’s mouth, Theo! It’s a post box, and its letters are a clue.', end: 'Now go on a real walk with a grown-up. Happy hunting, detective!'
     },
     steps: [den, walk, letters, slider, list],
     clues: { say: 'clue', cards: [
       { label: 'An old map', say: 'c1', real: true, pic: function () { P(rect(-140, -105, 140, 105), { f: '#f1e2bb', s: C.brown, w: 7 }); P(ln([-130, 20], [130, -30]), { w: 8 }); P(ln([-20, -95], [30, 95]), { w: 8 }); [[-110, -60], [-72, -68], [-34, -76], [55, 30], [92, 22], [-100, 55]].forEach(function (p) { P(rect(p[0], p[1], p[0] + 26, p[1] + 22), { f: C.brick, w: 4 }); }); } },
       { label: 'An old photograph', say: 'c2', real: true, pic: function () { HD.draw.photo(260, 220, function () { at(-45, 62, .34, function () { HD.figure({ c: C.grey, wear: 'dress', do: 'bun', skin: '#dddddd', hair: '#555555' }, {}); }); at(40, 62, .34, function () { HD.figure({ c: C.dkgrey, hat: 'soft', skin: '#dddddd', legs: C.ink }, {}); }); }); } },
-      { label: 'A phone video from 1850', say: 'c4', real: false, why: 'c4no', pic: function () { at(0, 0, 1.6, function () { HD.draw.phone(1); }); TX('1850', 0, 138, { size: 40, c: C.red }); } },
+      { label: 'A car in 1850', say: 'c4', real: false, why: 'c4no', pic: function () { P(cr([[-70, -6], [-46, -58], [40, -58], [72, -6]]) + 'Z', { f: C.sky, w: 8 }); P(cr([[-128, 34], [-126, -2], [-70, -12], [74, -12], [124, 4], [128, 34]]) + 'Z', { f: C.red, w: 9 }); P(ln([-2, -56], [-2, 30]), { w: 6 }); [-70, 72].forEach(function (x) { P(ell(x, 38, 28), { f: C.dkgrey, w: 8 }); dot(x, 38, 9, '#ffffff'); }); TX('1850', 0, 138, { size: 40, c: C.red }); } },
       { label: 'A grandparent remembering', say: 'c3', real: true, pic: function () { at(0, 118, .62, function () { HD.figure({ c: C.dkgreen, hair: '#d6d6d6', glasses: true, tache: '#d6d6d6', legs: C.brown, skin: HD.SKIN[3] }, { mouth: 'grin' }); }); } }
     ] },
     stick: { say: 'answer', end: 'end', guessPic: robot }

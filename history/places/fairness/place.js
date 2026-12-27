@@ -137,7 +137,7 @@
       onMiss: function (it, t) { if (t === front) { k.driver.pose({ lh: [-130, -260], mouth: 'flat' }); k.maya.pose({ mouth: 'oh' }); ctx.say('front').then(function () { k.driver.pose({ lh: null }); }); } }, onDrop: function () { rosa.z = 12; rosa.pose({ lh: [-60, -190], rh: [50, -190] }); return HD.wait(250); } });
     rosa.tapBox = [-90, -410, 90, -140]; rosa.ringR = 104; w2 = k.sit(FRONT[1], 4); var man = HD.person(FRONT[2], { x: 1500, y: STAND, sc: .8, z: 13 }); HD.sound('bell'); await man.walk(892, 1300); man.face(-1).pose({ mouth: 'flat' });
     k.driver.y = STAND; HD.sound('step'); await k.driver.walk(1078, 700); k.driver.pose({ rh: [150, -250], mouth: 'oh' });
-    [w1, w2].forEach(function (p) { p.pose({ mouth: 'flat' }); }); await ctx.say('rule'); k.maya.pose({ mouth: 'sad' }); k.theo.pose({ mouth: 'sad' });
+    [w1, w2].concat(back).forEach(function (p) { p.pose({ mouth: 'flat' }); }); await ctx.say('rule'); k.maya.pose({ mouth: 'sad' }); k.theo.pose({ mouth: 'sad' });
     ctx.say('still'); var glow = HD.add({ x: rosa.x, y: 430, z: 11, alpha: 0, paint: function (g) { var q = g.createRadialGradient(0, 0, 20, 0, 0, 150); q.addColorStop(0, 'rgba(255,214,70,1)'); q.addColorStop(1, 'rgba(255,214,70,0)'); g.fillStyle = q; g.fillRect(-150, -150, 300, 300); } }), said = false;
     await HD.hold({ actor: rosa, ms: 2800, ring: true, label: 'Stay sitting with Rosa', onHold: function (u) { glow.alpha = u; if (u > .3 && !said) { said = true; rosa.pose({ mouth: 'flat' }); rosa.bubble('No.', 0, { c: C.red, side: 'left' }); HD.sound('drum'); } } });
     back.forEach(function (p) { p.pose({ mouth: 'grin' }); }); k.maya.pose({ mouth: 'wow' }); k.theo.pose({ mouth: 'wow' }); await ctx.say('arrest'); await ctx.say('others'); await HD.next();
@@ -179,19 +179,19 @@
   HD.cheer = function (x, y) {
     cheer(x, y); if (HD.stepNow !== HD.stepCount - 1) return;
     var later = marks.filter(function (m) { return m.year > 1955; })[0], before = marks.filter(function (m) { return m.year <= 1955; }).pop(); if (!later || !before) return; var gx = (later.x + before.x) / 2;
-    HD.pop(add({ x: gx, y: 330, z: 18, sx: .29, art: littleBus })); HD.pop(add({ x: gx, y: 498, z: 19, art: HD.art('fair-1955', [-90, -60, 90, 26], function () { TX('1955', 0, 0, { size: 50, c: C.red, edge: '#ffffff' }); }) }));
+    HD.pop(add({ x: gx + 48, y: 330, z: 18, sx: .29, art: littleBus })); HD.pop(add({ x: gx + 48, y: 498, z: 19, art: HD.art('fair-1955', [-90, -60, 90, 26], function () { TX('1955', 0, 0, { size: 50, c: C.red, edge: '#ffffff' }); }) }));
   };
 
   HD.place({
-    slug: 'fairness',
+    slug: 'fairness', sad: ['fair'],
     L: {
       q: 'Purple, white and green! Who do you think wore this?', guess: 'I know! It’s a football scarf! Come on, you Purples!',
-      vote: 'Long ago in Britain, it is voting day! People choose who makes the rules. Post the voting papers.', no1: 'Oh! Her paper is not allowed. Women could not vote for Parliament. Many poorer men could not, either.', no2: 'She is not allowed, either!', fair: 'That’s not fair!',
+      vote: 'It’s voting day, long ago in Britain. Drag each paper into the box.', no1: 'Oh! Her paper is not allowed. Women could not vote for Parliament. Many poorer men could not, either.', no2: 'She is not allowed, either!', fair: 'That’s not fair!',
       banner: 'Lots of women said, “We want to vote too!” Colour in their banner. Rub all over it!', join: 'Some of them were called suffragettes. Who will join the march?', march: 'Off to Parliament, where the big rules are made!',
       emily: 'This is Emily Davison. One night in 1911, everybody in Britain was going to be counted.', where: 'Emily wanted to be counted inside Parliament! Where can she hide?', seen: 'We can still see her! Try another place.', shh: 'In the cupboard! Shh! Hold the door shut.', counted: 'She really did hide there! She wanted the list to say a woman was in Parliament.',
       died: 'Two years later, Emily went onto the track at a horse race. She was badly hurt, and she died.',
       v1918: 'Other women kept on asking. In 1918 the rule began to change. Try the papers again!', young: 'Only some women over thirty could vote. She is still too young.', v1928: 'So they still kept on asking. Now it is 1928!', all: 'At last! Women could vote at twenty-one, just the same as men.',
-      rosa: 'A later time, a different country. America, 1955! This is Rosa Parks. Her job is sewing.', seat: 'Help Rosa find a seat on the bus.', front: 'A rule kept the front seats for white people. That was wrong. Try the middle.', rule: 'Drivers made Black people give up their seats to white people. That was wrong.', still: 'Three other people have already moved. Help Rosa stay. Press and hold!',
+      rosa: 'A later time, a different country. America, 1955! This is Rosa Parks. Her job is sewing.', seat: 'Help Rosa find a seat on the bus.', front: 'A rule kept the front seats for white people. That was wrong. Try the middle.', rule: 'Drivers made Black people give up their seats to white people. That was wrong.', still: 'The others have moved. Help Rosa stay. Press and hold!',
       arrest: 'Rosa said no. She was arrested. She was very brave.', others: 'She wasn’t the first person to say no, and she wasn’t alone.',
       walk: 'Black people in the city stopped using the buses. Ask everybody to walk instead!', days: 'They walked, and they shared cars, day after day. Keep them going!', won: 'Three hundred and eighty-one days! And the top judges said the bus rule was against the law.', any: 'Now, where would Rosa like to sit? She can choose!',
       clue: 'How do we know? Which of these could be real clues?', c1: 'The real bus that Rosa sat on. It is in a museum in America.', c2: 'A text message from Rosa.', c2no: 'It can’t be! There were no mobile phones in 1955.', c3: 'A book Rosa wrote about her life.', c4: 'A sash in purple, white and green.',

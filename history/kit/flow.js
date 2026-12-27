@@ -26,19 +26,21 @@
     m.onclick = function () { HD.mute(!HD.muted()); show(); }; show();
     nextBtn = document.createElement('button'); nextBtn.type = 'button'; nextBtn.className = 'hd-next'; nextBtn.hidden = true; nextBtn.setAttribute('aria-label', 'Go on'); nextBtn.innerHTML = svg('M6 20h26M21 8l12 12-12 12'); app.appendChild(nextBtn);
     if (o.turn !== false) { var tn = document.createElement('div'); tn.className = 'hd-turn'; tn.innerHTML = '<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="13" width="32" height="17" rx="4" fill="#8fd0fa" stroke="#2b2b2b" stroke-width="3"/><path d="M10 8q10-7 20 0M26 3l5 6-7 1" fill="none" stroke="#e8392c" stroke-width="3" stroke-linecap="round"/></svg>Bigger if you turn me'; app.appendChild(tn); }
-    return HD.start(st).then(function () { HD.setFace('maya', HD.artCanvas(HD.art('face-m', [-105, -350, 105, -190], function () { HD.figure(HD.MAYA, { mouth: 'grin' }); }), 90)); HD.setFace('theo', HD.artCanvas(HD.art('face-t', [-105, -365, 105, -205], function () { HD.figure(HD.THEO, { mouth: 'grin' }); }), 90)); });
+    return HD.start(st).then(function () { HD.setFace('maya', HD.artCanvas(HD.art('face-m', [-105, -350, 105, -190], function () { HD.figure(HD.MAYA, { mouth: 'grin' }); }), 90)); HD.setFace('theo', HD.artCanvas(HD.art('face-t', [-105, -365, 105, -205], function () { HD.figure(HD.THEO, { mouth: 'grin' }); }), 90)); [['maya', HD.MAYA, -350], ['theo', HD.THEO, -365]].forEach(function (f) { HD.setFace(f[0] + '.sad', HD.artCanvas(HD.art('sad-' + f[0], [-105, f[2], 105, f[2] + 160], function () { HD.figure(f[1], { mouth: 'sad' }); }), 90)); }); });
   };
+  var lastTheo = null;
   HD.next = function (soft) {
+    var th = lastTheo; if (th && th.on && th.x > 1340 && th.x < 1640 && th.y > 700) HD.move(th, { x: 1290 }, 420); // out from behind the button
     var alive = HD.alive(); nextBtn.hidden = false; nextBtn.classList.toggle('soft', !!soft);
     return new Promise(function (ok) { nextBtn.onclick = function () { HD.poke(); nextBtn.hidden = true; nextBtn.onclick = null; HD.sound('snap'); if (alive()) ok(); }; });
   };
   HD.noNext = function () { nextBtn.hidden = true; nextBtn.onclick = null; };
 
   var ctx = Object.create(HD);
-  ctx.say = function (id) { var m = /^(maya|theo):(.*)$/.exec(id), key = m ? m[2] : id, words = def.L[key]; if (!words) { console.error('no line called ' + key); words = ''; } return HD.say(words, { who: m && m[1] }); };
+  ctx.say = function (id) { var m = /^(maya|theo):(.*)$/.exec(id), key = m ? m[2] : id, words = def.L[key]; if (!words) { console.error('no line called ' + key); words = ''; } return HD.say(words, { who: m && m[1] + ((def.sad || []).indexOf(key) >= 0 ? ' sad' : '') }); };
   ctx.scene = function (o) {
     HD.clear(); HD.noNext(); if (o.den) HD.den(); else HD.backdrop(def.slug + '-' + o.key, o);
-    var r = {}; if (o.maya) r.maya = HD.maya({ x: o.maya[0], y: o.maya[1], sc: o.maya[2] || .75, z: o.maya[3] || 40 }); if (o.theo) r.theo = HD.theo({ x: o.theo[0], y: o.theo[1], sc: o.theo[2] || .75, z: o.theo[3] || 40, face: -1 }); return r;
+    var r = {}; if (o.maya) r.maya = HD.maya({ x: o.maya[0], y: o.maya[1], sc: o.maya[2] || .75, z: o.maya[3] || 40 }); if (o.theo) r.theo = HD.theo({ x: o.theo[0], y: o.theo[1], sc: o.theo[2] || .75, z: o.theo[3] || 40, face: -1 }); lastTheo = r.theo; return r;
   };
   ctx.good = function (x, y) { HD.sound('ding'); HD.puff('star', x === undefined ? 800 : x, y === undefined ? 400 : y, { n: 9, spread: 90, push: 380, up: 200, fall: 260, life: 900, z: 90 }); };
   ctx.look = function (finds, o) {
@@ -111,7 +113,7 @@
     var box = HD.add({ x: 480, y: 800, z: 12, art: HD.art('clue-box', [-190, -190, 190, 20], function () { P(poly([-165, 0], [-180, -130], [180, -130], [165, 0]), { f: C.straw, s: C.brown, w: 10 }); at(-20, -78, .62, function () { HD.drawMagnifier(1); }); P(ln([70, -80], [90, -55], [130, -105]), { s: C.dkgreen, w: 13 }); }) });
     var bin = HD.add({ x: 1120, y: 800, z: 12, art: HD.art('clue-bin', [-190, -190, 190, 20], function () { P(poly([-150, 0], [-175, -130], [175, -130], [150, 0]), { f: C.pink, s: C.red, w: 10 }); P(ell(0, -66, 46), { f: C.white, w: 6, flat: true }); P(ln([0, -66], [0, -96]), { w: 7 }); P(ln([0, -66], [22, -58]), { w: 7 }); P(ln([-100, -90], [-64, -46]), { s: C.red, w: 12 }); P(ln([-64, -90], [-100, -46]), { s: C.red, w: 12 }); P(ln([64, -90], [100, -46]), { s: C.red, w: 12 }); P(ln([100, -90], [64, -46]), { s: C.red, w: 12 }); }) });
     k.maya.pose({ mouth: 'grin' }); k.theo.pose({ mouth: 'grin' }); var i = 0;
-    return ctx.say(c.say).then(function one() {
+    return ctx.say(c.say).then(function () { HD.wait(500).then(function () { HD.wobble(box); }); HD.wait(2600).then(function () { HD.wobble(bin); }); return ctx.say('_sort'); }).then(function one() {
       if (i >= c.cards.length) return HD.wait(300); var card = c.cards[i++];
       var a = HD.add({ x: 800, y: 330, z: 30, sx: 1, art: HD.art('card-' + def.slug + i, [-190, -165, 190, 165], function () { HD.draw.paperCard(350, 300); card.pic(); }) }); a.sx = a.sy = 1.05; HD.pop(a);
       var said = ctx.say(card.say), tries = 0;
@@ -132,26 +134,38 @@
       var pick = [], b = before.slice(-6), a = after.slice(0, 7); function some(l, n) { if (l.length <= n) return l; var o = []; for (var i = 0; i < n; i++) o.push(l[Math.round(i * (l.length - 1) / Math.max(1, n - 1))]); return o; }
       pick = some(b, Math.min(2, b.length)); pick = pick.concat(some(a, 4 - pick.length)); if (pick.length < 4) pick = some(b, 4 - a.length).concat(a);
       if (pick.filter(function (p) { return p.year === 2026; }).length === 0) pick = pick.slice(0, 4);
-      var n = pick.length, X0 = 190, step = 1220 / n;
+      var n = pick.length, X0 = 190, step = 1220 / n, cards = [];
       HD.add({ x: 0, y: 0, z: 14, art: HD.art('strip-' + me.slug, [40, 60, 1560, 560], function () { P(poly([70, 90], [1530, 90], [1530, 520], [70, 520]), { f: '#ffffff', w: 9, flat: true }); P(ln([110, 440], [1480, 440]), { s: C.blue, w: 11 }); P(ln([1440, 412], [1486, 440], [1440, 468]), { s: C.blue, w: 11 }); [95, 800, 1505].forEach(function (x) { dot(x, 96, 13, C.red); }); TX('LONG AGO', 120, 150, { size: 42, c: C.red, anchor: 'start' }); TX('NOW', 1490, 150, { size: 46, c: C.dkgreen, anchor: 'end' }); }, { frames: 1 }) });
-      pick.forEach(function (p, i) { var x = X0 + step * (i + .5); HD.add({ x: x, y: 330, z: 16, sx: .72, art: HD.stickerArt(p.slug) }); label(p.when, x, 498); });
+      pick.forEach(function (p, i) { var x = X0 + step * (i + .5); cards.push([HD.add({ x: x, y: 330, z: 16, sx: .72, art: HD.stickerArt(p.slug) }), label(p.when, x, 498)]); if (i && p.year - pick[i - 1].year > 500) skip(X0 + step * i); });
       var gaps = [], right = pick.filter(function (p) { return p.year < me.year; }).length;
       for (var i = 0; i <= n; i++) { var gx = X0 + step * i; gaps.push(HD.add({ x: gx, y: 330, z: 15, i: i, art: HD.art('gap', [-48, -100, 48, 120], function () { for (var q = 0; q < 6; q++) { P(ln([-34, -84 + q * 32], [-34, -66 + q * 32]), { s: C.grey, w: 6 }); P(ln([34, -84 + q * 32], [34, -66 + q * 32]), { s: C.grey, w: 6 }); } }, { frames: 1 }) })); }
-      var it = HD.add({ x: 800, y: 690, z: 40, sx: .95, art: HD.stickerArt(me.slug) }), tag = label(me.when, 800, 838, 58, 41, C.red); HD.pop(it); tag.idle = function () { tag.x = it.x; tag.y = it.y + 148 * it.sy / .95; };
+      var it = HD.add({ x: 800, y: 655, z: 40, sx: .85, art: HD.stickerArt(me.slug) }), tag = label(me.when, 800, 790, 58, 41, C.red); HD.pop(it); tag.idle = function () { tag.x = it.x; tag.y = it.y + 148 * it.sy / .95; };
       ctx.say('_where'); var saidMiss = 0;
       return HD.drag({ items: [it], labels: [me.name + ', ' + me.when], targets: gaps, targetLabels: gaps.map(function (g, i) { return i === 0 ? 'Before ' + pick[0].when : i === n ? 'After ' + pick[n - 1].when : 'Between ' + pick[i - 1].when + ' and ' + pick[i].when; }), near: 170, accept: function (x, g) { return g.i === right; }, at: function (x, g) { return [g.x, 330]; },
         onMiss: function (x, g) { k.theo.pose({ mouth: 'oh' }); ctx.say(g.i < right ? '_later' : '_earlier'); },
-        onDrop: function () { HD.move(it, { sx: .72, sy: .72 }, 200); k.theo.pose({ mouth: 'smile' }); gaps.forEach(function (g) { if (g.i !== right) g.alpha = 0; }); ctx.good(it.x, 330); HD.store.set(function (d) { if (d.done.indexOf(me.slug) < 0) d.done.push(me.slug); }); } });
+        onDrop: function () { HD.move(it, { sx: .72, sy: .72 }, 200); cards.forEach(function (c, i) { var d = i < right ? -46 : 46; HD.move(c[0], { x: c[0].x + d, sx: .56, sy: .56 }, 300); HD.move(c[1], { x: c[1].x + d }, 300); }); k.theo.pose({ mouth: 'smile' }); gaps.forEach(function (g) { if (g.i !== right) g.alpha = 0; }); ctx.good(it.x, 330); HD.store.set(function (d) { if (d.done.indexOf(me.slug) < 0) d.done.push(me.slug); }); } });
     }).then(function () { return finish(k); });
+    // a wavy break in the line: more than five hundred years are left out here
+    function skip(x) { HD.add({ x: x, y: 440, z: 15, art: HD.art('skip', [-50, -40, 50, 40], function () { P(poly([-30, -16], [30, -16], [30, 16], [-30, 16]), { f: '#ffffff', s: '#ffffff', w: 4, flat: true }); [-12, 12].forEach(function (d) { P(cr([[d - 8, 30], [d + 8, 10], [d - 8, -10], [d + 8, -30]]), { s: C.blue, w: 8 }); }); }, { frames: 1 }) }); }
     function label(t, x, y, size, z, c) { return HD.add({ x: x, y: y, z: z || 17, art: HD.art('lab-' + t + (size || 0), [-170, -60, 170, 26], function () { TX(t, 0, 0, { size: size || 42, c: c || C.ink, edge: '#ffffff' }); }) }); }
   }
-  function finish(k) {
+  // The two labs have no year: three pictures to remember them by, then a badge
+  function recall(k) {
+    var r = def.stick.recall; if (!r) return Promise.resolve(k);
+    var cs = r.cards.map(function (c, i) { var a = HD.add({ x: 440 + i * 360, y: 420, z: 30, ringR: 150, art: HD.art('recall-' + def.slug + i, [-150, -150, 150, 150], function () { HD.draw.paperCard(270, 270); c.pic(); }) }); HD.pop(a); return { a: a, label: c.label, say: c.say, act: function (x) { HD.sound('ding'); return HD.wobble(x); } }; });
+    return ctx.say(r.say).then(function () { return ctx.look(cs, { min: 3 }); }).then(function () {
+      k = ctx.scene({ den: 1, maya: [150, 850, .72], theo: [1290, 850, .72] }); var b = HD.add({ x: 800, y: 420, z: 30, sx: 1.25, art: HD.art('badge', [-150, -150, 150, 210], function () { [-1, 1].forEach(function (s) { P(poly([s * 20, 80], [s * 80, 60], [s * 100, 196], [s * 62, 168], [s * 30, 200]), { f: C.red, w: 8 }); }); P(bumpy(0, 0, 128, 128, .07, 14), { f: C.yellow, s: C.orange, w: 10 }); P(ell(0, 0, 92), { f: '#ffffff', w: 7 }); at(-14, -14, .7, function () { HD.drawMagnifier(1); }); }) });
+      HD.sound('fanfare'); HD.pop(b); ctx.good(800, 420); return ctx.say('_badge').then(function () { return k; });
+    });
+  }
+  function finish(k) { return recall(k).then(done); }
+  function done(k) {
     HD.store.set(function (d) { if (d.done.indexOf(def.slug) < 0) d.done.push(def.slug); d.at = def.slug; });
     if (!def.stick.quiet) { HD.cheer(); if (k.maya) k.maya.cheer(); if (k.theo) k.theo.cheer(); } return ctx.say(def.stick.end).then(function () { return HD.next(); }).then(function () { HD.done = true; if (!HD.fast) location.href = '../../detectives/?at=' + def.slug + (def.stick.quiet ? '&quiet=1' : ''); });
   }
   HD.finish = finish;
 
-  var COMMON = { _door: 'Let’s find out! Help me draw a magic door.', _near: 'Back to when some grandparents and great-grandparents were young!', _far: 'Back, back, back! Every post we pass is a hundred years.', _couldbe: 'Hmm. I think people did have those then. It could be a real clue!', _where: 'Where does our picture go on the Big Timeline?', _later: 'Not that far back! It happened later than that.', _earlier: 'It was longer ago than that! Try nearer to long ago.' };
+  var COMMON = { _door: 'Let’s find out! Help me draw a magic door.', _near: 'Back to when some grandparents and great-grandparents were young!', _far: 'Back, back, back! Every post we pass is a hundred years.', _couldbe: 'Hmm. I think people did have those then. It could be a real clue!', _sort: 'Real clue? Yellow box. Not from back then? Pink box. Drag it!', _where: 'Drag our picture to its place on the Big Timeline.', _badge: 'You’ve won a detective badge!', _later: 'Not that far back! It happened later than that.', _earlier: 'It was longer ago than that! Try nearer to long ago.' };
   HD.COMMON = COMMON;
   HD.place = function (d) {
     def = HD.def = d; for (var k in COMMON) if (!d.L[k]) d.L[k] = COMMON[k]; var me = HD.placeOf(d.slug); HD.idOf = function (text) { for (var k in d.L) if (d.L[k] === text) return (COMMON[k] === text ? 'common/' : d.slug + '/') + k.replace(/^_/, ''); };

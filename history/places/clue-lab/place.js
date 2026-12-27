@@ -143,9 +143,14 @@
       shiny: 'One is shiny and one is dirty. Which do you think is older?', rub: 'Let’s find out! Rub off the mud.', phone: 'It’s a mobile phone! It’s dirty, but it isn’t old at all.', turn: 'Now turn over the shiny coin.', coin: 'It has a date! 1890. That’s more than a hundred years ago!', rule: 'Shiny doesn’t always mean new. Dirty doesn’t always mean old. Look for better clues!',
       sides: 'Something happened in the garden today. Ask Theo what he saw!', naughty: 'A naughty dog stole our sausages!', askmaya: 'Maya was on the other side of the fence. Ask her!', kind: 'A kind dog gave a hungry puppy his dinner!',
       who2: 'Was the dog naughty, or kind? Is somebody telling fibs?', pull: 'Pull down the fence, and watch it all!', both: 'It was the same dog! They both told the truth, but each saw only one part.', more: 'So detectives ask more than one person.',
+      recall: 'What do good detectives do? Tap each picture!', r1: 'Look closely for clues.', r2: 'Look for a date.', r3: 'Ask more than one person.',
       end: 'Look closely, ask questions, and find more than one clue. You’re a history detective!'
     },
     steps: [trunk, search, answers, shiny, sides],
-    stick: { end: 'end' }
+    stick: { end: 'end', recall: { say: 'recall', cards: [
+      { label: 'The bear', say: 'r1', pic: function () { at(0, 112, .56, bearFn); } },
+      { label: 'The old coin', say: 'r2', pic: function () { at(0, 0, .85, function () { coinArt(true).fn(); }); } },
+      { label: 'The dog', say: 'r3', pic: function () { at(-28, 70, .72, function () { dogArt(false, false, 0).fn(); }); } }
+    ] } }
   });
 })();

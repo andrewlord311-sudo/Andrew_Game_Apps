@@ -161,11 +161,11 @@
       bell: 'It’s a school morning in the 1950s. Shake the bell from side to side!', line: 'Ding! Tap each child to line up.', lined: 'What a neat line. In we go!', rows: 'Desks in rows! Many classes then had more than forty children.',
       dip: 'Older children used a pen with a nib. Dip it in the ink.', drip: 'What a big drip! Wipe it on the pot, or start writing?', blot: 'Splot! Too much ink makes a blot. Dip again.', write: 'Just enough ink. Now write the letter a. Take it slowly.', neat: 'Lovely! Children practised to make their writing neat.',
       times: 'Times tables! Children said them over and over, to learn them.', turns: 'Say the two times table. Tap along the row, one by one.', order: 'Not yet! Go along the row, from this end.', t1: 'One two is two.', t2: 'Two twos are four.', t3: 'Three twos are six.', t4: 'Four twos are eight.', t5: 'Five twos are ten!', chant: 'You know it by heart!',
-      milk: 'Brr! In the icy winter of 1963, school milk froze! Drag it to the radiator.', thaw: 'Drip, drip. It’s thawing.', monitor: 'You are the milk monitor. Give a bottle to each child.', slurp: 'Slurp! Children got a little bottle of milk at school.',
+      milk: 'One icy winter, the school milk froze! Drag it to the radiator.', thaw: 'Drip, drip. It’s thawing.', monitor: 'You are the milk monitor. Give a bottle to each child.', slurp: 'Slurp! Children got a little bottle of milk at school.',
       play: 'Playtime! Turn the rope for Maya. Rub up and down.', skipped: 'Skipping is still a playtime game today.',
       sort: 'What would you still find at school today? Drag each picture.', nomatch: 'Hmm. Think about your own classroom.', sBook: 'Yes, we still read.', sInk: 'No more inkwells. Now it’s mostly pencils and pens.', sSing: 'We still sing together.', sBoard: 'Now many classrooms have screens.',
       strict: 'Some teachers were very strict, and some children were hit. That’s not allowed now.', asking: 'Ask a grown-up what their school was like.',
-      clue: 'How do we know about school then? Which of these are real clues?', c1: 'An old school photo, with the desks in rows.', c2: 'An old pen and inkwell, kept for us to look at.', c3: 'Someone who went to school then. Ask what they remember!', c4: 'A school message sent to a tablet in 1955.', c4no: 'It can’t be! Nobody had tablets in 1955.',
+      clue: 'How do we know about school then? Which of these are real clues?', c1: 'An old school photo, with the desks in rows.', c2: 'An old pen and inkwell, kept for us to look at.', c3: 'Someone who went to school then. Ask what they remember!', c4: 'A computer mouse, from a classroom in 1955.', c4no: 'It can’t be! Classrooms had no computers in 1955.',
       answer: 'It isn’t a mouse’s cup, Theo! It’s an inkwell. It held ink for writing.', end: 'You are a real history detective!'
     },
     ask: { thing: A('ask', [-80, -115, 80, 60], inkpot), y: 560, sc: 2.1, q: 'q', guess: 'guess', guessPic: mouse },
@@ -174,7 +174,7 @@
       { label: 'A school photo', say: 'c1', real: true, pic: function () { HD.draw.photo(280, 230, function () { for (var r = 0; r < 2; r++) for (var i = 0; i < 3; i++) { var x = -76 + i * 76, y = -36 + r * 66; P(ell(x, y - 22, 15), { f: C.cream, w: 4 }); P(poly([x - 30, y], [x + 30, y], [x + 30, y + 18], [x - 30, y + 18]), { f: C.grey, w: 4 }); } }); } },
       { label: 'A pen and inkwell', say: 'c2', real: true, pic: function () { at(-6, 30, 1.35, inkpot); } },
       { label: 'Someone who remembers', say: 'c3', real: true, pic: function () { at(0, 290, .85, function () { HD.figure({ wear: 'tunic', c: C.pink, hair: C.tin, do: 'bob', glasses: true, skin: HD.SKIN[4] }, { mouth: 'grin' }); }); } },
-      { label: 'A tablet message', say: 'c4', real: false, why: 'c4no', pic: function () { P(poly([-130, -90], [130, -90], [130, 90], [-130, 90]), { f: C.dkgrey, w: 8 }); P(poly([-108, -70], [108, -70], [108, 70], [-108, 70]), { f: C.sky, w: 4 }); P(poly([-56, -26], [56, -26], [56, 36], [-56, 36]), { f: C.white, w: 5 }); P(ln([-56, -26], [0, 10], [56, -26]), { w: 5 }); } }
+      { label: 'A computer mouse', say: 'c4', real: false, why: 'c4no', pic: function () { P(cr([[0, -70], [10, -104], [-24, -116], [-60, -104]]), { s: C.dkgrey, w: 9 }); P(cr([[-62, 0], [-54, -56], [0, -76], [54, -56], [62, 0], [58, 66], [0, 96], [-58, 66]]) + 'Z', { f: C.tin, w: 9 }); P(ln([-60, -8], [60, -8]), { w: 6 }); P(ln([0, -74], [0, -8]), { w: 6 }); P(ell(0, -42, 10, 18), { f: C.blue, w: 5 }); } }
     ] },
     stick: { say: 'answer', end: 'end' }
   });

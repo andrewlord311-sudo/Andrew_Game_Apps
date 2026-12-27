@@ -159,20 +159,17 @@
     put(A('sink', [-130, -260, 130, 14], sinkArt), 680, 730, 6);
     var kettle = A('kettle', [-70, -110, 80, 8], function () { P(cr([[-40, -70], [0, -106], [40, -70]]), { s: C.ink, w: 9 }); P(cr([[-52, 0], [-50, -52], [0, -76], [50, -52], [52, 0], [-52, 0]]), { f: C.tin, w: 7 }); P(ln([44, -30], [74, -60]), { s: C.iron, w: 14 }); });
     var cooker = put(A('cooker', [-90, -200, 90, 14], function () { [-58, 58].forEach(function (x) { P(ln([x, -50], [x, 0]), { s: C.ink, w: 14 }); }); P(poly([-76, -180], [76, -180], [76, -46], [-76, -46]), { f: C.cream, w: 8 }); P(poly([-50, -140], [50, -140], [50, -70], [-50, -70]), { s: C.dkgrey, w: 6 }); [-40, 0, 40].forEach(function (x) { dot(x, -162, 7); }); }), 305, 790, 9);
-    put(kettle, 305, 610, 11);
+    var kettle1 = put(kettle, 305, 610, 11);
     var fridge = put(A('fridge', [-100, -430, 100, 14], function () { P(poly([-82, 0], [-82, -410], [82, -410], [82, 0]), { f: '#ffffff', w: 9 }); P(ln([-82, -270], [82, -270]), { w: 6 }); P(ln([54, -370], [54, -300]), { s: C.iron, w: 11 }); P(ln([54, -240], [54, -150]), { s: C.iron, w: 11 }); P(poly([-54, -370], [-4, -370], [-4, -320], [-54, -320]), { f: C.yellow, w: 4 }); }), 920, 770);
     var washer = put(A('washer-s', [-100, -240, 100, 14], function () { P(poly([-88, 0], [-88, -220], [88, -220], [88, 0]), { f: '#ffffff', w: 9 }); P(ln([-88, -172], [88, -172]), { w: 5 }); P(ell(0, -86, 62), { f: C.tin, w: 8 }); P(ell(0, -86, 42), { f: C.sky, w: 6 }); dot(56, -196, 10, C.green); }), 1110, 790);
     var rad = put(A('radiator', [-110, -190, 110, 14], function () { for (var i = 0; i < 6; i++) P(poly([-96 + i * 33, -170], [-72 + i * 33, -170], [-72 + i * 33, -20], [-96 + i * 33, -20]), { f: '#ffffff', w: 6 }); P(ln([-96, -150], [93, -150]), { w: 6 }); P(ln([-96, -40], [93, -40]), { w: 6 }); P(ln([-80, -20], [-80, 0]), { s: C.iron, w: 10 }); P(ln([78, -20], [78, 0]), { s: C.iron, w: 10 }); }), 1290, 790);
     put(A('counter', [-150, -20, 150, 20], function () { P(poly([-140, -12], [140, -12], [140, 12], [-140, 12]), { f: C.brown, s: C.timber, w: 6 }); }), 1180, 440, 6);
     var kettle2 = put(A('kettle-now', [-70, -130, 80, 8], function () { P(cr([[-46, -30], [-78, -60], [-42, -96]]), { s: C.ink, w: 10 }); P(poly([-44, 0], [-36, -110], [36, -110], [44, 0]), { f: C.red, w: 7 }); P(ln([38, -96], [66, -110]), { s: C.red, w: 14 }); P(ln([-18, -116], [18, -116]), { s: C.ink, w: 12 }); }), 1180, 428, 11);
-    var both = function (now, then) { return function () { HD.sound('ding'); HD.wobble(now); return HD.wobble(then); }; };
-    await ctx.say('two');
-    await ctx.look([
-      { a: fridge, label: 'The fridge', say: 'fridge', act: both(fridge, larder) },
-      { a: washer, label: 'The washing machine', say: 'washer', act: both(washer, tubm) },
-      { a: rad, label: 'The radiator', say: 'radiator', act: both(rad, coal) },
-      { a: kettle2, label: 'The kettle', say: 'kettle', act: function () { HD.sound('bell'); HD.puff('steam', 1246, 300, { n: 5 }); return both(kettle2, cooker)(); } }
-    ], { min: 4 });
+    var old = [larder, tubm, coal, kettle1], now = [fridge, washer, rad, kettle2], line = ['fridge', 'washer', 'radiator', 'kettle'], homes = old.map(function (o) { return [o.x, o.y, o.sx]; });
+    ctx.say('two');
+    await HD.drag({ items: old, labels: ['The larder', 'The tub and mangle', 'The coal scuttle', 'The old kettle'], targets: now, targetLabels: ['The fridge', 'The washing machine', 'The radiator', 'The new kettle'], near: 130, accept: function (o, n) { return old.indexOf(o) === now.indexOf(n); }, onMiss: function () { ctx.say('notjob'); },
+      onDrop: function (o, n) { var i = old.indexOf(o); HD.sound(i === 3 ? 'bell' : 'ding'); if (i === 3) HD.puff('steam', 1246, 300, { n: 5 }); HD.wobble(n); HD.move(o, { x: homes[i][0], y: homes[i][1] }, 600); return ctx.say(line[i]); } });
+    await HD.next();
   }
 
   function mangleSmall() { [-72, 72].forEach(function (x) { P(ln([x, -76], [x, 52], [x * 1.25, 92]), { s: C.iron, w: 17 }); }); P(ln([-72, -74], [72, -74]), { s: C.iron, w: 12 }); [-48, -8].forEach(function (y) { P(poly([-78, y], [74, y], [74, y + 36], [-78, y + 36]), { f: '#d29b5f', s: C.timber, w: 6 }); }); P(ell(98, -12, 32), { s: C.iron, w: 10 }); P(ln([98, -44], [98, 20]), { s: C.iron, w: 5 }); P(ln([66, -12], [130, -12]), { s: C.iron, w: 5 }); P(ell(98, -44, 10), { f: C.red, w: 5 }); }
@@ -189,8 +186,8 @@
       now: 'Today, one machine washes and spins. Press the button!', time: 'And while it works, there’s time to play!',
       cold: 'Brr! In the 1950s, many homes had a coal fire to keep one room warm.', lay: 'Lay the fire. Paper first, then sticks, then coal.', paper: 'Paper goes first. It catches easily.', sticks: 'Next come the sticks, on top of the paper.', coalno: 'Now the coal goes on top.',
       match: 'Fire can burn, so only grown-ups light it. Tap Dad to ask him!', warm: 'Lovely and warm! The fireguard keeps us safe.', smog: 'Smoke from lots of coal fires, mixed with fog, made some people very poorly.',
-      two: 'A kitchen from then, and one from now. Tap the things on the NOW side.', fridge: 'A fridge keeps food cold. Many homes used a cool cupboard, a larder.', washer: 'A washing machine. No tub and mangle now!', radiator: 'A radiator. It warms the room with no coal to carry.', kettle: 'A kettle! We still boil water in one. Some things stay.',
-      clue: 'How do we know about washday? Which of these are real clues?', c1: 'A toy mangle from the 1950s, kept in a museum.', c2: 'An old twin tub, with its two lids.', c3: 'Someone who was little then, and remembers washday.', c4: 'A phone video of washday in 1955.', c4no: 'It can’t be! Nobody had phones like that in 1955.',
+      two: 'Drag each old thing to the new one that does its job.', notjob: 'Hmm, that does a different job. Try another!', fridge: 'A fridge keeps food cold. Many homes used a cool cupboard, a larder.', washer: 'A washing machine. No tub and mangle now!', radiator: 'A radiator. It warms the room with no coal to carry.', kettle: 'A kettle! We still boil water in one. Some things stay.',
+      clue: 'How do we know about washday? Which of these are real clues?', c1: 'A toy mangle from the 1950s, kept in a museum.', c2: 'An old twin tub, with its two lids.', c3: 'Someone who was little then, and remembers washday.', c4: 'A squashy washing pod, from washday in 1955.', c4no: 'It can’t be! People washed with soap flakes and powder then.',
       answer: 'No pancakes, Theo! It’s a mangle. It squeezed water out of the washing.', end: 'You are a real history detective!'
     },
     ask: { thing: A('ask', [-150, -110, 150, 110], mangleSmall), y: 560, sc: 2, q: 'q', guess: 'guess', guessPic: pancakes },
@@ -199,7 +196,7 @@
       { label: 'A toy mangle', say: 'c1', real: true, pic: function () { at(-18, 4, 1.1, mangleSmall); } },
       { label: 'A twin tub', say: 'c2', real: true, pic: function () { P(poly([-120, 110], [-120, -50], [120, -50], [120, 110]), { f: '#f4efe2', w: 8 }); P(ln([0, -46], [0, 106]), { w: 5 }); [-60, 60].forEach(function (x) { P(ell(x, -56, 50, 16), { f: C.tin, w: 6 }); P(ell(x, -66, 16, 7), { f: C.dkgrey, w: 4 }); }); P(ell(-90, 80, 11), { f: C.red, w: 4 }); P(ell(90, 80, 11), { f: C.blue, w: 4 }); } },
       { label: 'Someone who remembers', say: 'c3', real: true, pic: function () { at(0, 290, .85, function () { HD.figure({ wear: 'tunic', c: C.blue, hair: C.tin, do: 'bald', beard: C.tin, glasses: true, skin: HD.SKIN[1] }, { mouth: 'grin' }); }); } },
-      { label: 'A phone video', say: 'c4', real: false, why: 'c4no', pic: function () { HD.draw.phone(1.5); P(poly([-14, -28], [26, -4], [-14, 20]), { f: C.white, w: 5 }); } }
+      { label: 'A washing pod', say: 'c4', real: false, why: 'c4no', pic: function () { P(bumpy(0, 4, 118, 82, .05, 10), { f: '#dff1fb', w: 8 }); P(cr([[-92, 0], [-60, -52], [0, -60], [4, 0], [0, 60], [-60, 58]]) + 'Z', { f: C.blue, w: 5 }); P(cr([[92, 0], [60, -52], [10, -58], [12, 0], [10, 60], [60, 58]]) + 'Z', { f: C.green, w: 5 }); P(cr([[-66, -26], [-44, -40], [-22, -42]]), { s: '#ffffff', w: 9 }); } }
     ] },
     stick: { say: 'answer', end: 'end' }
   });
