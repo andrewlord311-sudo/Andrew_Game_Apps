@@ -104,10 +104,10 @@
     var looks = [{ id: 'p1', c: C.blue, wear: 'coat', hat: 'bowler', skin: HD.SKIN[1] }, { id: 'p2', c: C.dkgreen, wear: 'dress', do: 'bun', hat: 'bonnet', hatc: C.pink, skin: HD.SKIN[3] }, { id: 'p3', c: C.bronze, hat: 'soft', hatc: C.brown, beard: C.grey, hair: C.grey, legs: C.dkgrey }];
     var seat = HD.art('travel-seat', [-130, -220, 130, 10], function () { P(cr([[-110, 0], [-112, -170], [0, -196], [112, -170], [110, 0]]), { f: C.dkgreen, w: 9 }); P(ln([-95, -150], [95, -150]), { s: C.gold, w: 7 }); });
     var folk = looks.map(function (l, i) { var x = 460 + i * 310, p = HD.person(l, { x: x, y: 760, sc: .78, z: 12 }); HD.add({ art: seat, x: x, y: 790, z: 16, sx: 1, sy: .66 }); p.pose({ rh: [96, -215] }); return p; });
-    var coin = HD.art('travel-coin', [-46, -46, 46, 46], function () { P(ell(0, 0, 38), { f: C.copper, s: C.timber, w: 7 }); TX('2d', 0, 14, { size: 38, c: C.white, still: true }); });
+    var coin = HD.art('travel-coin', [-46, -46, 46, 46], function () { P(poly.apply(null, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { return [Math.cos((i + .5) * Math.PI / 6) * 40, Math.sin((i + .5) * Math.PI / 6) * 40]; })), { f: C.gold, s: C.timber, w: 7 }); TX('3d', 0, 14, { size: 38, c: C.white, still: true }); });
     var coins = folk.map(function (p) { return HD.add({ art: coin, x: p.x + 80, y: 565, z: 22 }); });
     var mach = HD.add({ x: 170, y: 660, z: 20, art: HD.art('travel-machine', [-110, -260, 110, 90], function () { P(cr([[-60, -60], [-40, -240], [40, -240], [60, -60]]), { s: C.timber, w: 12 }); P(rect(-90, -70, 90, 70), { f: C.tin, s: C.iron, w: 9 }); P(rect(-60, -52, 60, -24), { f: C.ink, w: 5 }); P(ell(0, 30, 28), { f: C.red, w: 7 }); }) });
-    var ticket = HD.art('travel-ticket', [-70, -90, 70, 90], function () { P(rect(-48, -75, 48, 75), { f: '#f7e7b0', s: C.brown, w: 7, flat: true }); TX('200', 0, -24, { size: 36, c: C.red }); TX('2d', 0, 36, { size: 52 }); });
+    var ticket = HD.art('travel-ticket', [-70, -90, 70, 90], function () { P(rect(-48, -75, 48, 75), { f: '#f7e7b0', s: C.brown, w: 7, flat: true }); TX('200', 0, -24, { size: 36, c: C.red }); TX('3d', 0, 36, { size: 52 }); });
     await ctx.say('bus');
     for (var n = 0; n < 3; n++) {
       await HD.tap(mach, 'Print a ticket'); HD.sound('tick'); HD.wobble(mach); var tk = HD.add({ art: ticket, x: 170, y: 520, z: 50 }); HD.pop(tk); if (n === 0) ctx.say('print');
@@ -126,8 +126,9 @@
     ctx.scene({ key: 'cars', sky: '#a9dcf7', ground: '#b9b4ac', groundLine: C.dkgrey, y: 540, maya: [110, 868, .55], theo: [1390, 868, .55], more: function () { P(rect(-720, 590, 2320, 730), { f: C.dkgrey, w: 6 }); for (var i = 0; i < 20; i++) P(ln([-600 + i * 160, 604], [-520 + i * 160, 604]), { s: C.white, w: 7 }); [0, 1, 2, 3].forEach(function (j) { P(rect(640 + j * 62, 826, 696 + j * 62, 866), { s: C.white, w: 7 }); }); } });
     for (var i = 0; i < 10; i++) HD.add({ art: HD.art('travel-home' + i, [-90, -300, 90, 14], (function (i) { return function () { HD.draw.brick(0, 0, 108, 170, { wall: ['#c4543a', '#d99a6c', '#b9745a'][i % 3], door: [C.blue, C.dkgreen, C.red][i % 3] }); }; })(i)), x: 140 + i * 146, y: 545, z: 6 });
     var car = function (c) { return HD.art('travel-car' + c, [-84, -100, 84, 14], function () { P(cr([[-70, -16], [-70, -46], [-42, -52], [-28, -84], [24, -86], [44, -52], [70, -40], [72, -16], [-70, -16]]), { f: c, w: 7 }); P(rect(-22, -74, 20, -56), { f: '#e4f3fa', w: 5 }); HD.wheel(-42, -12, 17); HD.wheel(44, -12, 17); }); };
+    var newCar = function (c) { return HD.art('travel-newcar' + c, [-84, -110, 84, 14], function () { P(cr([[-72, -16], [-74, -50], [-60, -90], [-20, -98], [16, -92], [46, -58], [72, -46], [74, -16], [-72, -16]]), { f: c, w: 7 }); P(poly([-52, -82], [-8, -86], [-8, -58], [-58, -58]), { f: '#e4f3fa', w: 5 }); P(poly([2, -86], [14, -82], [36, -58], [2, -58]), { f: '#e4f3fa', w: 5 }); HD.wheel(-42, -12, 18); HD.wheel(44, -12, 18); }); }, newc = ['#d8dde3', C.red, C.blue, '#ffffff', C.ink, '#d8dde3', C.red, C.blue];
     var order = [6, 2, 8, 0, 4, 9, 1, 5], cols = [C.ink, C.dkgreen, C.navy, C.iron, '#7c3040', C.ink, C.dkgreen, C.navy], shown = [];
-    function fill(n) { while (shown.length < n) { var i = shown.length, a = HD.add({ art: car(cols[i]), x: 140 + order[i] * 146, y: 650, z: 10 }); HD.pop(a, 250); shown.push(a); } while (shown.length > n) HD.remove(shown.pop()); }
+    function fill(n) { while (shown.length < n) { var i = shown.length, a = HD.add({ art: car(cols[i]), x: 140 + order[i] * 146, y: 650, z: 10 }); HD.pop(a, 250); shown.push(a); } while (shown.length > n) HD.remove(shown.pop()); shown.forEach(function (a, i) { a.art = n > 5 ? newCar(newc[i]) : car(cols[i]); }); }
     fill(1);
     HD.add({ z: 4, x: 800, y: 710, art: HD.art('travel-bar', [-640, -80, 640, 90], function () { P(ln([-430, 60], [430, 60]), { s: C.ink, w: 14 }); [-430, 430].forEach(function (x) { P(ell(x, 60, 20), { f: C.white, w: 7 }); }); }) });
     var lab = function (t, x, c) { HD.add({ x: x, y: 872, z: 12, art: HD.art('travel-lab' + t, [-110, -50, 110, 20], function () { TX(t, 0, 0, { size: 44, c: c, edge: '#ffffff' }); }) }); };
@@ -144,21 +145,21 @@
   HD.place({
     slug: 'travel',
     L: {
-      q: 'What is that big black heap on the back of the train?', guess: 'I know! It’s the engine’s packed lunch!',
+      q: 'What is that big black heap behind the engine?', guess: 'I know! It’s the engine’s packed lunch!',
       cab: 'This is the cab of a steam engine. Push the big lever to make it go!', nosteam: 'Nothing! The train won’t move, because there is no steam yet.',
       shovel: 'You are the fireman now. Shovel the coal into the fire!', heat1: 'The coal burns. The fire heats a big tank of water, called the boiler.', heat2: 'The water boils and makes steam. Watch the needle go up!',
       green: 'The needle is in the green. That’s lots of steam!', whistle: 'Pull the whistle! Pull it up and down.', hot: 'Phew! Shovelling coal all day was hot, heavy work.',
       drive: 'Off to the seaside! Hold the lever down to make the train go.', low: 'Slower and slower. The steam is running out! Feed the fire again.', again: 'Plenty of steam. Hold the lever!', seaside: 'The seaside! The steam pushed rods, and the rods turned the wheels.',
-      bus: 'Now you are a bus conductor. The driver drives, and you sell the tickets.', print: 'Your machine prints a ticket. Give it to the man.', fare: 'It costs two old pennies. People wrote that as two d.',
+      bus: 'Now you are a bus conductor. The driver drives, and you sell the tickets.', print: 'Your machine prints a ticket. Give it to the man.', fare: 'It costs three old pennies. People wrote that as three d.',
       bell: 'Everyone has a ticket. Ring the bell to tell the driver!', one: 'One ding! On London buses, one ding meant stop.', two: 'Two dings meant go. Off we go!', safe: 'Remember: never jump on or off a moving bus.',
-      street51: 'Here is a street in 1951. Only one or two homes in every ten had a car.', slide: 'Drag the yellow button, all the way to today.', now: 'Now about eight homes in every ten have a car or van!', thennow: 'Lots more cars, and not so much room to play in the street.',
+      street51: 'Here is a street in 1951. Only one or two homes in every ten had a car.', slide: 'Drag the yellow button, all the way to today.', now: 'In England now, about three in every four homes have a car.', thennow: 'Lots more cars, and not so much room to play in the street.',
       clue: 'Which of these could be real clues from the days of steam?', c1: 'An old bus ticket, with the price on it.', c2: 'A fireman’s shovel, with a wide blade for coal.', c3: 'A real steam engine that has been looked after.', c4: 'A bus ticket on a mobile phone.', c4no: 'No! People did not have phones in their pockets then.',
       answer: 'Nearly right, Theo! The coal was the engine’s food. It burned it to make steam.', end: 'Some steam trains still run today. Ask a grown-up if they have seen one!'
     },
     ask: { thing: HD.art('travel-ask', [-330, -240, 330, 90], function () { coalLumps(0, -90, 380, 26); coalLumps(0, -140, 260, 12); P(rect(-250, -90, 250, 40), { f: C.dkgreen, w: 10 }); P(ln([-210, -25], [210, -25]), { s: C.gold, w: 7 }); HD.wheel(-160, 45, 38, C.red); HD.wheel(0, 45, 38, C.red); HD.wheel(160, 45, 38, C.red); }), y: 560, q: 'q', guess: 'guess', guessPic: lunch },
     steps: [cab, drive, bus, street],
     clues: { say: 'clue', cards: [
-      { label: 'A bus ticket', say: 'c1', real: true, pic: function () { P(rect(-60, -105, 60, 105), { f: '#f7e7b0', s: C.brown, w: 8, flat: true }); TX('200', 0, -30, { size: 48, c: C.red }); TX('2d', 0, 55, { size: 70 }); } },
+      { label: 'A bus ticket', say: 'c1', real: true, pic: function () { P(rect(-60, -105, 60, 105), { f: '#f7e7b0', s: C.brown, w: 8, flat: true }); TX('200', 0, -30, { size: 48, c: C.red }); TX('3d', 0, 55, { size: 70 }); } },
       { label: 'A fireman’s shovel', say: 'c2', real: true, pic: function () { P(ln([-130, -90], [10, 10]), { s: C.brown, w: 20 }); P(poly([0, -22], [120, 30], [80, 108], [-30, 40]), { f: C.tin, s: C.iron, w: 8 }); } },
       { label: 'A ticket on a phone', say: 'c4', real: false, why: 'c4no', pic: function () { at(0, 0, 1.6, function () { HD.draw.phone(1); }); } },
       { label: 'A steam engine', say: 'c3', real: true, pic: function () { at(20, 90, .52, function () { P(rect(-200, -90, 220, -45), { f: C.ink, w: 9 }); P(rect(-60, -205, 210, -90), { f: C.dkgreen, w: 12 }); P(rect(140, -290, 190, -205), { f: C.ink, w: 9 }); P(rect(-200, -300, -60, -90), { f: C.dkgreen, w: 12 }); [-130, 20, 150].forEach(function (x) { HD.wheel(x, -45, 55, C.red); }); }); } }

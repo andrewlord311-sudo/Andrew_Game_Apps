@@ -58,8 +58,8 @@
     var hand = HD.add({ x: 150, y: 480, z: 20, art: HD.art('phones-handset', [-110, -190, 60, 190], handset) });
     var slot = HD.add({ x: 1060, y: 300, z: 12, art: HD.art('phones-slot', [-100, -130, 100, 120], function () { P(rect(-90, -120, 90, 110), { f: C.iron, w: 9 }); P(rect(-14, -80, 14, 20), { f: C.ink, w: 6 }); TX('PENNIES', 0, 76, { size: 34, c: C.white }); }) });
     await ctx.say('inside'); await HD.tap(hand, 'Pick up the telephone'); HD.sound('clunk'); await HD.move(hand, { rot: -.3, y: 440 }, 300); k.theo.pose({ mouth: 'oh' }); await ctx.say('pay');
-    var coins = [870, 1010].map(function (x) { var a = HD.add({ art: penny, x: x, y: 780, z: 40 }); HD.pop(a); return a; });
-    await HD.drag({ items: coins, labels: ['A penny', 'Another penny'], targets: [slot], targetLabels: ['The slot for pennies'], showTargets: true, at: function () { return [1060, 270]; }, onDrop: function (it) { HD.sound('ding'); return HD.move(it, { sy: .05, alpha: 0, y: 330 }, 300); } });
+    var coins = [800, 935, 1070].map(function (x) { var a = HD.add({ art: penny, x: x, y: 780, z: 40 }); HD.pop(a); return a; });
+    await HD.drag({ items: coins, labels: ['A penny', 'Another penny', 'The last penny'], targets: [slot], targetLabels: ['The slot for pennies'], showTargets: true, at: function () { return [1060, 270]; }, onDrop: function (it) { HD.sound('ding'); return HD.move(it, { sy: .05, alpha: 0, y: 330 }, 300); } });
     k.theo.pose({ mouth: 'grin' });
     async function dialIt(d, label) {
       var a0 = start(d), travel = 30 - a0, pts = []; for (var i = 0; i <= 24; i++) { var a = rad(a0 + travel * i / 24); pts.push([CX + Math.cos(a) * RH, CY + Math.sin(a) * RH]); }
@@ -138,14 +138,14 @@
     L: {
       q: 'What is this heavy thing with little holes going round?', guess: 'I know! It’s a clock that has gone all wrong!',
       queue: 'It is the 1950s. Many homes had no telephone, so people used a phone box.', wait: 'Wait your turn. Tap the lady to let her go first.', turn: 'Our turn! Open the red door.',
-      inside: 'Here is the telephone. Pick it up to call Gran.', pay: 'Nothing happens! In a phone box, you had to pay. Put your pennies in.',
+      inside: 'Here is the telephone. Pick it up to call Gran.', pay: 'In a phone box, you paid first. Put in three pennies.',
       dial: 'Gran’s number starts with three. Put your finger in the three and turn it round.', spin: 'Let go, and the dial spins back.', six: 'Now the six!', far: 'Six goes further round, so it takes longer to come back.', gran: 'Hello, hello! It’s Gran. How lovely to hear you!',
       news: 'Not everyone could ring. How else could you send your news?', write: 'Write a letter. Scribble all over the paper!', post: 'Now post it in the red pillar box.', slow: 'The postman will take it. A letter has to travel, so Gran must wait.',
       fast: 'For news that could not wait, there was the telegram. Pedal it there!', boy: 'A messenger brought it to the door. It held important news, happy or sad.',
       june: 'It is the second of June, 1953. Today the new Queen gets her crown.', daddy: 'Her daddy, the King, had died, so Elizabeth became Queen.', aerial: 'The telly is all fuzzy! Turn the aerial until the picture comes clear.', fuzzy: 'Still fuzzy. Try another way.',
       clear: 'There she is! A golden coach, pulled by eight grey horses.', knock: 'Knock, knock! Lots of homes had no telly. Let the neighbours in.', squeeze: 'Everyone squeezes in to watch one small screen.',
       bw: 'On the telly, it was all black and white. But what was it like in London?', colourit: 'Rub the picture to colour it in!', colour: 'A golden coach, a white dress, bright flags and lots of rain!', two: 'One day, seen two ways: at home on the telly, or out in the wet street.', count: 'About twenty seven million people in this country watched it on television.',
-      clue: 'Which of these could be real clues from the 1950s?', c1: 'A telephone with a dial.', c2: 'A film of the golden coach.', c3: 'A telegram on a piece of paper.', c4: 'A photo you took on a phone.', c4no: 'No! Phones had no cameras then. They stayed at home on a wire.',
+      clue: 'Which of these could be real clues from the 1950s?', c1: 'A telephone with a dial.', c2: 'A film of the golden coach.', c3: 'A telegram on a piece of paper.', c4: 'A photo you took on a phone.', c4no: 'No! Phones had no cameras then. They were joined to a wire.',
       answer: 'So it isn’t a muddled clock, Theo! It’s a telephone, and you turned the dial to call.', end: 'Now phones fit in a pocket. Ask a grown-up what their first phone was like!'
     },
     ask: { thing: HD.art('phones-ask', [-210, -190, 210, 110], oldPhone), y: 540, q: 'q', guess: 'guess', guessPic: clock },

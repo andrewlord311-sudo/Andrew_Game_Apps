@@ -137,11 +137,12 @@
       accept: function (it) { return it === want[placed]; }, onMiss: function () { HD.wobble(dad); ctx.say(placed ? (placed === 1 ? 'sticks' : 'coalno') : 'paper'); },
       at: function () { return [800, high[placed] + 20]; },
       onDrop: function (it) { it.z = 10 + placed; placed++; HD.sound('clunk'); HD.puff('dust', 800, 670, { n: 4 }); } });
-    var match = HD.add({ x: 1080, y: 560, z: 40, ringR: 70, art: A('match', [-50, -90, 50, 50], function () { P(ln([22, 36], [-14, -34]), { s: C.straw, w: 12 }); P(tear(-18, -36, 18, 48), { f: C.orange, s: C.yellow, w: 5 }); }) });
-    HD.pop(match); ctx.say('match'); await HD.tap(match, 'Ask Dad to light the fire');
-    dad.pose({ lh: [-130, -200] }); await dad.walk(1050, 500); await HD.move(match, { x: 860, y: 660 }, 500); HD.remove(match); HD.sound('whoosh');
+    var match = HD.add({ x: 1078, y: 615, z: 40, art: A('match', [-50, -90, 50, 50], function () { P(ln([22, 36], [-14, -34]), { s: C.straw, w: 12 }); P(tear(-18, -36, 18, 48), { f: C.orange, s: C.yellow, w: 5 }); }) });
+    dad.pose({ lh: [-130, -200] }); HD.pop(match); ctx.say('match'); await HD.tap(dad, 'Ask Dad to light the fire');
+    await Promise.all([dad.walk(1050, 500), HD.move(match, { x: 948 }, 500, 'line')]); await HD.move(match, { x: 860, y: 660 }, 500); HD.remove(match); HD.sound('whoosh');
     var f = HD.fire(800, 686, .1, 16); await HD.move(f, { base: .9 }, 900, 'out'); HD.sound('crackle'); var stop = HD.loop('crackle', 700);
     HD.add({ z: 2, paint: function (g) { var r = g.createRadialGradient(800, 620, 40, 800, 620, 900); r.addColorStop(0, 'rgba(255,170,60,.6)'); r.addColorStop(1, 'rgba(255,170,60,0)'); g.fillStyle = r; g.fillRect(-700, -400, 3000, 1800); } });
+    HD.pop(HD.add({ x: 800, y: 742, z: 19, art: A('guard', [-230, -270, 230, 14], function () { for (var i = 0; i < 13; i++) P(ln([-186 + i * 31, -216], [-186 + i * 31, -8]), { s: C.dkgrey, w: 4 }); [-150, -80].forEach(function (y) { P(ln([-200, y], [200, y]), { s: C.dkgrey, w: 4 }); }); P(poly([-205, 0], [-205, -225], [205, -225], [205, 0]), { s: C.gold, w: 11 }); }) }));
     dad.walk(1180, 500).then(function () { dad.face(-1).pose({ lh: null, mouth: 'grin' }); });
     k.maya.pose({ mouth: 'grin', lh: null, rh: [120, -200] }); k.theo.pose({ mouth: 'grin', lh: null, rh: [120, -200] }); await Promise.all([k.maya.walk(430, 500), k.theo.walk(1020 - 0, 700)]); k.maya.face(1); k.theo.face(-1);
     await ctx.say('warm'); await ctx.say('smog'); stop(); await HD.next();
@@ -181,13 +182,13 @@
     slug: 'homes',
     L: {
       q: 'What is this thing with two rollers and a big wheel?', guess: 'I know! It’s a machine for making flat pancakes!',
-      wash: 'It’s washday in the 1950s. Press and hold the tap to fill the tub.', soap: 'A muddy shirt! Scrub it up and down on the washboard.', clean: 'All clean! Washing by hand was long, tiring work.',
-      mangle: 'Now it’s soaking wet. This is a mangle. Turn the wheel round and round.', squeeze: 'Look! The rollers squeeze the water out.', squeezed: 'Out it comes, flat and much drier.',
+      wash: 'It’s washday in the 1950s. Press and hold the tap to fill the tub.', soap: 'A muddy shirt! Scrub it up and down on the washboard.', clean: 'All clean! It was hard work, and mostly mums did it then.',
+      mangle: 'Now it’s soaking wet. This is a mangle. Turn the wheel, and keep fingers away!', squeeze: 'Look! The rollers squeeze the water out.', squeezed: 'Out it comes, flat and much drier.',
       peg: 'Peg out both shirts. The pink one missed the mangle!', sun: 'Now tap the cloud, and let the sun come out.', dry: 'The yellow shirt is flapping. The pink one is still dripping!',
-      twin: 'In the 1950s, many families got a twin tub. It had two tubs.', lift: 'One tub washes, one spins. Lift the wet shirts across!', lid: 'Now tap the lid to spin them.', spun: 'Whirr! Less hard work, but someone still had to lift.',
+      twin: 'From the 1950s, twin tubs became popular. They had two tubs.', lift: 'One tub washes, one spins. Lift the wet shirts across!', lid: 'Now tap the lid to spin them.', spun: 'Whirr! Less hard work, but someone still had to lift.',
       now: 'Today, one machine washes and spins. Press the button!', time: 'And while it works, there’s time to play!',
       cold: 'Brr! In the 1950s, many homes had a coal fire to keep one room warm.', lay: 'Lay the fire. Paper first, then sticks, then coal.', paper: 'Paper goes first. It catches easily.', sticks: 'Next come the sticks, on top of the paper.', coalno: 'Now the coal goes on top.',
-      match: 'Fire can burn, so only grown-ups light it. Tap the match for Dad.', warm: 'Lovely and warm! But someone had to clean out the ash.', smog: 'Smoke from lots of coal fires, mixed with fog, made some people very poorly.',
+      match: 'Fire can burn, so only grown-ups light it. Tap Dad to ask him!', warm: 'Lovely and warm! The fireguard keeps us safe.', smog: 'Smoke from lots of coal fires, mixed with fog, made some people very poorly.',
       two: 'A kitchen from then, and one from now. Tap the things on the NOW side.', fridge: 'A fridge keeps food cold. Many homes used a cool cupboard, a larder.', washer: 'A washing machine. No tub and mangle now!', radiator: 'A radiator. It warms the room with no coal to carry.', kettle: 'A kettle! We still boil water in one. Some things stay.',
       clue: 'How do we know about washday? Which of these are real clues?', c1: 'A toy mangle from the 1950s, kept in a museum.', c2: 'An old twin tub, with its two lids.', c3: 'Someone who was little then, and remembers washday.', c4: 'A phone video of washday in 1955.', c4no: 'It can’t be! Nobody had phones like that in 1955.',
       answer: 'No pancakes, Theo! It’s a mangle. It squeezed water out of the washing.', end: 'You are a real history detective!'

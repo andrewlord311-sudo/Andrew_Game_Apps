@@ -42,18 +42,18 @@
   };
   ctx.good = function (x, y) { HD.sound('ding'); HD.puff('star', x === undefined ? 800 : x, y === undefined ? 400 : y, { n: 9, spread: 90, push: 380, up: 200, fall: 260, life: 900, z: 90 }); };
   ctx.look = function (finds, o) {
-    o = o || {}; var left = finds.slice(), got = 0, busy = false, kids = o.kids || {}, y = o.y, alive = HD.alive(), min = o.min === undefined ? Math.max(1, finds.length - 1) : o.min;
+    o = o || {}; var left = finds.slice(), got = 0, busy = false, gone = false, kids = o.kids || {}, y = o.y, alive = HD.alive(), min = o.min === undefined ? Math.max(1, finds.length - 1) : o.min;
     return new Promise(function (ok) {
       var hs = [];
       function hint() { HD.hint(function () { return !busy && left.length ? { tap: left[0].a } : null; }); }
       finds.forEach(function (f) {
         var h = HD.hot(f.a, f.label, { tap: function () {
-          if (busy) return; busy = true; HD.sound('pop'); var c = HD.centre(f.a), run = [], want = f.stand || c.x;
+          if (busy || gone) return; busy = true; HD.sound('pop'); var c = HD.centre(f.a), run = [], want = f.stand || c.x;
           if (kids.maya) { run.push(kids.maya.walk(want - 105 < 70 ? want + 105 : want - 105)); } if (kids.theo) run.push(kids.theo.walk(want + 105 > 1530 + (HD.cam.x || 0) ? want - 215 : want + 105));
           Promise.all(run).then(function () { if (kids.maya) kids.maya.face(c.x < kids.maya.x ? -1 : 1).pose({ mouth: 'wow' }); if (kids.theo) kids.theo.face(c.x < kids.theo.x ? -1 : 1).pose({ mouth: 'wow' }); return Promise.all([f.act && f.act(f.a), ctx.say(f.say)]); }).then(function () {
-            if (!alive()) return; if (kids.maya) kids.maya.pose({ mouth: 'smile' }); if (kids.theo) kids.theo.pose({ mouth: 'smile' }); busy = false;
+            if (!alive() || gone) return; if (kids.maya) kids.maya.pose({ mouth: 'smile' }); if (kids.theo) kids.theo.pose({ mouth: 'smile' }); busy = false;
             if (left.indexOf(f) >= 0) { left = left.filter(function (k) { return k !== f; }); got++; h.ring = false; ctx.good(c.x, c.y); if (!f.noTick) HD.pop(HD.add({ art: HD.pics.tick, x: c.x + Math.min(c.w * .4, 120), y: c.y - Math.min(c.h * .4, 130), z: 65, sx: .9 }), 250); }
-            if (got >= min && nextBtn.hidden || !left.length) HD.next(left.length > 0).then(function () { hs.forEach(HD.unhot); ok(); });
+            if (got >= min && nextBtn.hidden || !left.length) HD.next(left.length > 0).then(function () { gone = true; HD.hint(null); hs.forEach(HD.unhot); ok(); });
           });
         } }); hs.push(h);
       });
@@ -151,7 +151,7 @@
   }
   HD.finish = finish;
 
-  var COMMON = { _door: 'Let’s find out! Help me draw a magic door.', _near: 'Back we go, to when some of our grandparents were young!', _far: 'Back, back, back! Every post we pass is a hundred years.', _couldbe: 'Hmm. I think people did have those then. It could be a real clue!', _where: 'Where does our picture go on the Big Timeline?', _later: 'Not that far back! It happened later than that.', _earlier: 'It was longer ago than that! Try nearer to long ago.' };
+  var COMMON = { _door: 'Let’s find out! Help me draw a magic door.', _near: 'Back to when some grandparents and great-grandparents were young!', _far: 'Back, back, back! Every post we pass is a hundred years.', _couldbe: 'Hmm. I think people did have those then. It could be a real clue!', _where: 'Where does our picture go on the Big Timeline?', _later: 'Not that far back! It happened later than that.', _earlier: 'It was longer ago than that! Try nearer to long ago.' };
   HD.COMMON = COMMON;
   HD.place = function (d) {
     def = HD.def = d; for (var k in COMMON) if (!d.L[k]) d.L[k] = COMMON[k]; var me = HD.placeOf(d.slug); HD.idOf = function (text) { for (var k in d.L) if (d.L[k] === text) return (COMMON[k] === text ? 'common/' : d.slug + '/') + k.replace(/^_/, ''); };

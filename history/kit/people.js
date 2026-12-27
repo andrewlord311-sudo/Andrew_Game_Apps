@@ -120,7 +120,7 @@
     };
     a.pose = function (p) { a.p = Object.assign({}, a.p, p); if ('lh' in p && !p.lh) a.p.lh = undefined; if ('rh' in p && !p.rh) a.p.rh = undefined; return a; };
     a.hold = function (fn, key) { look = a.look = Object.assign({}, look, { hold: fn, holdKey: key || 'h' + (made++) }); return a; };
-    a.wear = function (o) { look = a.look = Object.assign({}, look, o, { v: made++ }); return a; };
+    a.wear = function (o) { look = a.look = Object.assign({}, look, o, { v: ++made }); return a; };
     a.face = function (d) { a.sx = Math.abs(a.sx) * (d < 0 ? -1 : 1); return a; };
     a.walk = function (x, ms, y) {
       var d = Math.abs(x - a.x); if (d > 6) a.face(x < a.x ? -1 : 1); var on = true, c = 0; ms = ms || Math.max(280, d * 2.1);

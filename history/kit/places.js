@@ -4,7 +4,7 @@
   var HD = window.HD;
   HD.PLACES = [
     { slug: 'roman-town',  year: 60,   when: 'AD 60',  name: 'The town that burned',       about: 'Roman Colchester and Boudica' },
-    { slug: 'castle',      year: 1076, when: '1076',   name: 'The biggest castle keep',        about: 'Colchester Castle and the Normans' },
+    { slug: 'castle',      year: 1076, when: '1076',   name: 'The giant castle keep',        about: 'Colchester Castle and the Normans' },
     { slug: 'words',       year: 1476, when: '1476',   name: 'Spreading the word',         about: 'William Caxton and Tim Berners-Lee', year2: 1989 },
     { slug: 'explorers',   year: 1492, when: '1492',   name: 'Over the sea, up to the Moon', about: 'Christopher Columbus and Neil Armstrong', year2: 1969 },
     { slug: 'queens',      year: 1558, when: '1558',   name: 'Two queens',                 about: 'Elizabeth I and Victoria', year2: 1837 },
