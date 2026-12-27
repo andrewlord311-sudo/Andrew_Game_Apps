@@ -1,0 +1,1 @@
+/* The cavell sticker for the Big Timeline. Not drawn yet. */

@@ -1,0 +1,1 @@
+/* The nurses sticker for the Big Timeline. Not drawn yet. */

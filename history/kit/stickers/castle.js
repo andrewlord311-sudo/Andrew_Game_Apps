@@ -1,0 +1,1 @@
+/* The castle sticker for the Big Timeline. Not drawn yet. */

@@ -1,0 +1,1 @@
+/* The fairness sticker for the Big Timeline. Not drawn yet. */

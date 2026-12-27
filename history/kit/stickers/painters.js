@@ -1,0 +1,1 @@
+/* The painters sticker for the Big Timeline. Not drawn yet. */

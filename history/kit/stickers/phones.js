@@ -1,0 +1,1 @@
+/* The phones sticker for the Big Timeline. Not drawn yet. */
