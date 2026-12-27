@@ -18,7 +18,7 @@
     { slug: 'cavell',      year: 1915, when: '1915',   name: 'The secret helpers',         about: 'Edith Cavell' },
     { slug: 'remembrance', year: 1918, when: '1918',   name: 'Why we wear poppies',        about: 'The end of the First World War' },
     { slug: 'phones',      year: 1953, when: '1953',   name: 'The day the street watched telly', about: 'Phones, television and a Coronation' },
-    { slug: 'homes',       year: 1955, when: '1955',   name: 'Washday!',                   about: 'Homes when great-grandparents were small' },
+    { slug: 'homes',       year: 1955, when: '1955',   name: 'Washday!',                   about: 'Homes in the 1950s' },
     { slug: 'school',      year: 1958, when: '1958',   name: 'Inkwells and milk',          about: 'A day at school long ago' },
     { slug: 'travel',      year: 1960, when: '1960',   name: 'All aboard the steam train', about: 'Getting about' },
     { slug: 'toys',        year: 1965, when: '1965',   name: 'The toy cupboard',           about: 'Toys then and now' },

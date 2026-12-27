@@ -6,14 +6,14 @@
   var DEN = x + 330, W = DEN + 1250, G = 700;
   var ERAS = [ // name, from this place, ground, line, hills
     ['Romans', 'roman-town', '#b9c46a', '#7f8a35', '#d9dc9a'], ['Castles', 'castle', '#7fbf6a', '#3f7a3a', '#a9d59a'], ['Tudors and Stuarts', 'words', '#a9c667', '#6d8a34', '#cfdf9d'], ['Victorians', 'nurses', '#9fb48a', '#5f7a4c', '#c3d0b4'],
-    ['Early 1900s', 'flight', '#d8c27a', '#9a8338', '#ead9a4'], ['Great-grandparents', 'phones', '#9ccf8c', '#4c8a4a', '#c3e6b4'], ['Now', 'my-street', '#6cc878', '#2a7f33', '#aee0b2']];
+    ['Early 1900s', 'flight', '#d8c27a', '#9a8338', '#ead9a4'], ['1950s and 1960s', 'phones', '#9ccf8c', '#4c8a4a', '#c3e6b4'], ['Now', 'my-street', '#6cc878', '#2a7f33', '#aee0b2']];
   function scenery(e) {                            // the ground under one stretch of time, with hills behind
     var x0 = e.x0, w = e.x1 - e.x0;
     for (var a = 0; a < w; a += 1500) (function (a) {
       var len = Math.min(1500, w - a), last = a + len >= w;
-      HD.add({ x: x0 + a, y: 0, z: 2, art: HD.art('land-' + e.x0 + '-' + a, [-6, 470, len + 6, 1400], function () {
+      HD.add({ x: x0 + a, y: 0, z: 2, art: HD.art('land-' + e.x0 + '-' + a, [-6, 470, len + 6, 1900], function () {
         var h = [[-40, 1000]]; for (var i = 0; i <= 8; i++) h.push([-20 + (len + 40) * i / 8, 600 + (i === 0 || i === 8 ? 0 : J(46))]); h.push([len + 40, 1000]); P(ln.apply(null, h), { f: e.hill, s: e.hill, w: 6 });
-        P(poly([-60, G + 20], [len + 60, G + 20], [len + 60, 1440], [-60, 1440]), { f: e.ground, s: e.line, w: 9 });
+        P(poly([-60, G + 20], [len + 60, G + 20], [len + 60, 1940], [-60, 1940]), { f: e.ground, s: e.line, w: 9 });
         P(cr([[-60, G + 96], [len * .25, G + 88 + J(8)], [len * .6, G + 104 + J(8)], [len + 60, G + 96]]), { s: '#f3e3b8', w: 74 });
         for (var n = 0; n < len / 110; n++) { var gx = R(20, len - 20), gy = R(G + 34, G + 50) + (n % 2 ? 130 : 0); P(ln([gx - 9, gy - 15], [gx, gy], [gx + 7, gy - 18]), { s: e.line, w: 5 }); }
       }, { frames: 1 }) });
@@ -21,7 +21,7 @@
   }
   HD.shell({ title: 'History Detectives with Maya and Theo', home: '/', homeLabel: 'Home', turn: true }).then(function () {
     HD.scene = { top: '#a9dcf7', bottom: '#7cbf74' }; var done = HD.store.get().done, cam = HD.cam, seen = HD.store.get().met;
-    HD.add({ par: 0, z: 0, art: HD.art('map-sky', [-700, -500, 2300, 760], function () { P(poly([-740, -540], [2340, -540], [2340, 800], [-740, 800]), { f: C.sky, w: 0 }); }, { frames: 1 }) });
+    HD.add({ par: 0, z: 0, art: HD.art('map-sky', [-700, -1000, 2300, 760], function () { P(poly([-740, -1040], [2340, -1040], [2340, 800], [-740, 800]), { f: C.sky, w: 0 }); }, { frames: 1 }) });
     HD.add({ art: HD.pics.sun, par: 0, x: 1180, y: 150, z: 1, sx: .8 });
     for (var c = 0; c < 26; c++) HD.add({ art: HD.pics.cloud, par: .5, x: c * 330 - 300, y: 110 + (c * 83) % 190, z: 1, sx: .7 + (c % 4) * .17 });
     ERAS.forEach(function (e, i) { var o = { x0: i ? pos[e[1]] - 330 : -760, x1: i < ERAS.length - 1 ? pos[ERAS[i + 1][1]] - 330 : W + 760, ground: e[2], line: e[3], hill: e[4] }; e.x0 = o.x0; scenery(o); });

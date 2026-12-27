@@ -151,7 +151,7 @@
   }
   HD.finish = finish;
 
-  var COMMON = { _door: 'Let’s find out! Help me draw a magic door.', _near: 'Back we go, to when great-grandparents were young!', _far: 'Back, back, back! Every post we pass is a hundred years.', _couldbe: 'Hmm. I think people did have those then. It could be a real clue!', _where: 'Where does our picture go on the Big Timeline?', _later: 'Not that far back! It happened later than that.', _earlier: 'It was longer ago than that! Try nearer to long ago.' };
+  var COMMON = { _door: 'Let’s find out! Help me draw a magic door.', _near: 'Back we go, to when some of our grandparents were young!', _far: 'Back, back, back! Every post we pass is a hundred years.', _couldbe: 'Hmm. I think people did have those then. It could be a real clue!', _where: 'Where does our picture go on the Big Timeline?', _later: 'Not that far back! It happened later than that.', _earlier: 'It was longer ago than that! Try nearer to long ago.' };
   HD.COMMON = COMMON;
   HD.place = function (d) {
     def = HD.def = d; for (var k in COMMON) if (!d.L[k]) d.L[k] = COMMON[k]; var me = HD.placeOf(d.slug); HD.idOf = function (text) { for (var k in d.L) if (d.L[k] === text) return (COMMON[k] === text ? 'common/' : d.slug + '/') + k.replace(/^_/, ''); };
