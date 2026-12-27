@@ -26,3 +26,9 @@
 @media (max-height: 480px) { .hd-cap { min-height: 62px; padding-top: 4px; } .hd-cap p { font-size: 17px; } .hd-who { width: 50px; height: 50px; } .hd-again { width: 52px; height: 52px; } .hd-round { width: 52px; height: 52px; } .hd-next { bottom: 74px; width: 84px; height: 84px; } .hd-next.soft { width: 60px; height: 60px; } }
 @media (prefers-reduced-motion: reduce) { .hd-next { animation: none; } }
 .hd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* the Big Timeline */
+.map-bar { position: relative; flex: 0 1 620px; height: 52px; margin: 4px 10px 0; background: #fff; border: 4px solid #2b2b2b; border-radius: 26px; overflow: hidden; }
+.map-bar canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .map-bar input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .map-bar:focus-within { outline: 5px solid #2f7de1; }
+.map-go { position: fixed; top: 50%; width: 76px; height: 76px; margin-top: -60px; background: #ffe27a; z-index: 5; } .map-go.left { left: max(12px, env(safe-area-inset-left)); } .map-go.right { right: max(12px, env(safe-area-inset-right)); }
+.map-grown { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: calc(100px + env(safe-area-inset-bottom)); z-index: 5; background: #fff; border: 3px solid #2b2b2b; border-radius: 22px; padding: 10px 16px; font-size: 16px; line-height: 24px; color: #2b2250; text-decoration: none; }
+@media (max-height: 480px) { .map-grown { bottom: 72px; padding: 6px 12px; font-size: 14px; } .map-go { width: 60px; height: 60px; margin-top: -40px; } .map-bar { height: 46px; } }
