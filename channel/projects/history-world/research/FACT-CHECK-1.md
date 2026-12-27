@@ -1,6 +1,6 @@
 # Fact check 1: fire, toys, homes, school, travel, phones, my-street (27 December 2026)
 
-Independent checker, report only. NOTHING HERE IS FIXED YET. Many sources were read only as search summaries, and the check was cut short.
+Independent checker, report only. Update, 27 December 2026: every must-fix and should-fix point has since been put right; what was left on purpose is in FACT-CHECK-2.md. Many sources were read only as search summaries, and the check was cut short.
 
 ## Must fix
 - travel `fare`, lines 107 and 110: 2d in 1960 is wrong for London (3d from early 1957). Draw one brass twelve-sided 3d coin. "It costs three old pennies. People wrote that as three d."

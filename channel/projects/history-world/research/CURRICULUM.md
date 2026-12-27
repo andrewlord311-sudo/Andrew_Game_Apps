@@ -233,7 +233,7 @@ The topics' own historical facts were **not** checked in this research.
 
 | Gap | Fix |
 |---|---|
-| H15 is met for Colchester children only by the Colchester topics | Make "your own street" work anywhere, with adult help, and never ask for an address |
+| H15 is met for children living near them only by the Colchester topics | Make "your own street" work anywhere, with adult help, and never ask for an address |
 | H9 is easy to miss | In several topics, compare two pictures or tellings and ask why they differ |
 | H3 fails if topics are separate islands | One shared timeline |
 | H5 has no home | A picture glossary that recurs |

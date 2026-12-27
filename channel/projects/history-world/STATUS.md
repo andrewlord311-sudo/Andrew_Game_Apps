@@ -1,19 +1,25 @@
 # Where History Detectives stands (27 December 2026)
 
-Nothing is live, linked or pushed. All work is on the branch `history-world`.
+**All 22 places, the Big Timeline and the grown-ups page are built.** Everything is on the branch `history-world`. Nothing is live or linked, and every page is marked noindex. Going live is the owner's decision.
 
-**Built and passed the play test and the wild-child test (Safari's engine, 1024x768):** fire, toys, homes, school, travel, phones, my-street, queens, explorers, words. Also built: the Big Timeline (`history/detectives/`) and the grown-ups page.
+**Look at it:** `python3 -m http.server 8123 --bind 127.0.0.1` in the repo folder, then http://localhost:8123/history/detectives/
 
-**Still with builders when work paused (files may be part-finished):** flight, titanic, remembrance, roman-town, castle, gunpowder, fairness, nurses, cavell, painters, time-words, clue-lab. Run `tools/play.mjs <slug>` and again with `--wild` before trusting or committing any of them.
+**Checked**
+- Every place played to the end by the test robot: tablet, small upright phone and laptop sizes, in Safari's engine, including with random taps. See the last lines of this file for the latest run.
+- Facts: three independent checks (`research/FACT-CHECK-1.md`, `FACT-CHECK-2.md`). What was left on purpose is written there.
+- Child's-eye review of every screen (27 December), then nearly all of its 25 points done.
+- The trip from the timeline into a place and home again, by mouse and by keyboard; the all-finished ending; two whole places (toys, castle) by keyboard alone with reduced motion (`tools/journey.mjs`).
 
-painters, time-words and clue-lab are now reported finished by their builder, but not checked by the lead.
+**Not checked**
+- A real iPad, and real children.
+- Sound effects and the device voice, by ear.
+- Not in the fact files: phone box call cost, school bell and lining up, tops and marbles about 1965, "ten pages to one" in words (only an illustration).
 
-**Still to do**
-1. Kit fault in `ctx.look` (kit/flow.js): pressing the early arrow while a find is still talking lets that find take over the arrow later, so a step that carries on in the same scene can jam. Worked round in explorers; check fire, toys, homes, castle, roman-town, remembrance, painters.
-2. `stick` can't show a pair's later date. queens, explorers and words use a getter on `stick.end`; better in the kit.
-3. Fact check of the first seven places is in research/FACT-CHECK-1.md: 4 must-fix faults, none fixed yet. The other places have had none. No child-eye review yet.
-4. Not covered by the fact files, so check: phone box pennies and call cost; school bell, lining up and skipping; tops and marbles about 1965; horse and cart in my-street; "the horse was slow" in queens; "ten pages to one" in words (illustrative).
-5. Great Fire gap puzzle: the losing path has not been deliberately tested.
-6. Not tested: a real iPad, keyboard only, reduced motion, sound and the device voice by ear.
-7. Run `tools/voice_list.mjs` when all places are in (lines and character counts for recording).
-8. Then: PLAN.md line, vault note, push the branch. Going live is Andrew's decision.
+**Next**
+1. The owner plays it and says what to change.
+2. Voices: 899 lines, 47,811 characters (`voice/LINES.md`). Until they are recorded, the device's own British voice reads the words. Ask before spending credits.
+3. Put it live and link it, only when the owner says yes.
+
+**Known and left alone**
+- `queens`, `explorers` and `words` show their second date with a getter on `stick.end`; tidier in the kit.
+- `HD.add` overwrites a property called `n`.
