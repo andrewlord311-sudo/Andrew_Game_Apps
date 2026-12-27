@@ -298,9 +298,12 @@
   getVoices(); if (window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', getVoices);
   function best() { var v = voices.filter(function (k) { return /^en[-_]GB/i.test(k.lang); }); var good = ['Serena', 'Kate', 'Stephanie', 'Martha', 'Google UK English Female', 'Daniel']; for (var i = 0; i < good.length; i++) for (var j = 0; j < v.length; j++) if (v[j].name.indexOf(good[i]) >= 0) return v[j]; return v[0] || null; }
   var player = null;
-  HD.hush = function () { sayN++; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} if (player) { player.pause(); player = null; } };
+  HD.hush = function (carryOn) { var n = ++sayN; if (!carryOn) waiting = []; else HD.wait(600).then(function () { if (n !== sayN) return; var w = waiting; waiting = []; w.forEach(function (d) { d(); }); }); // sound off in the middle of a line: the story still goes on
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} if (player) { player.pause(); player = null; } };
+  // If a new line cuts off an old one (or a child presses say it again), whatever was waiting for the old line waits for the new one: the story never freezes.
+  var waiting = [];
   function speak(text, done) {
-    var mine = ++sayN, over = false, fin = function () { if (over || mine !== sayN) return; over = true; done(); };
+    waiting.push(done); var mine = ++sayN, over = false, fin = function () { if (over || mine !== sayN) return; over = true; var w = waiting; waiting = []; w.forEach(function (d) { d(); }); };
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} if (player) { player.pause(); player = null; }
     var read = 900 + text.length * 58, id = HD.idOf && HD.idOf(text);
     if (HD.fast || HD.muted()) { HD.wait(HD.fast ? 200 : read).then(fin); return; }

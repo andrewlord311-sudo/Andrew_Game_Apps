@@ -8,7 +8,7 @@
   };
   var off = HD.store.get().mute;
   HD.muted = function () { return off; };
-  HD.mute = function (v) { off = !!v; HD.store.set(function (d) { d.mute = off; }); if (out) out.gain.value = off ? 0 : .5; if (off) HD.hush(); };
+  HD.mute = function (v) { off = !!v; HD.store.set(function (d) { d.mute = off; }); if (out) out.gain.value = off ? 0 : .5; if (off) HD.hush(true); };
   function unlock() {
     HD.unlocked = true; var A = window.AudioContext || window.webkitAudioContext; if (!A || HD.fast) return;
     if (!ac) { ac = new A(); out = ac.createGain(); out.gain.value = off ? 0 : .5; out.connect(ac.destination); noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }

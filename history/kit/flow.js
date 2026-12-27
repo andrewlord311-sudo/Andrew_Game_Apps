@@ -52,7 +52,7 @@
         var h = HD.hot(f.a, f.label, { tap: function () {
           if (busy || gone) return; busy = true; HD.sound('pop'); var c = HD.centre(f.a), run = [], want = f.stand || c.x;
           if (kids.maya) { run.push(kids.maya.walk(want - 105 < 70 ? want + 105 : want - 105)); } if (kids.theo) run.push(kids.theo.walk(want + 105 > 1530 + (HD.cam.x || 0) ? want - 215 : want + 105));
-          Promise.all(run).then(function () { if (kids.maya) kids.maya.face(c.x < kids.maya.x ? -1 : 1).pose({ mouth: 'wow' }); if (kids.theo) kids.theo.face(c.x < kids.theo.x ? -1 : 1).pose({ mouth: 'wow' }); return Promise.all([f.act && f.act(f.a), ctx.say(f.say)]); }).then(function () {
+          Promise.all(run).then(function () { if (!alive() || gone) return; if (kids.maya) kids.maya.face(c.x < kids.maya.x ? -1 : 1).pose({ mouth: 'wow' }); if (kids.theo) kids.theo.face(c.x < kids.theo.x ? -1 : 1).pose({ mouth: 'wow' }); return Promise.all([f.act && f.act(f.a), ctx.say(f.say)]); }).then(function () {
             if (!alive() || gone) return; if (kids.maya) kids.maya.pose({ mouth: 'smile' }); if (kids.theo) kids.theo.pose({ mouth: 'smile' }); busy = false;
             if (left.indexOf(f) >= 0) { left = left.filter(function (k) { return k !== f; }); got++; h.ring = false; ctx.good(c.x, c.y); if (!f.noTick) HD.pop(HD.add({ art: HD.pics.tick, x: c.x + Math.min(c.w * .4, 120), y: c.y - Math.min(c.h * .4, 130), z: 65, sx: .9 }), 250); }
             if (got >= min && nextBtn.hidden || !left.length) HD.next(left.length > 0).then(function () { gone = true; HD.hint(null); hs.forEach(HD.unhot); ok(); });

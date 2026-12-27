@@ -32,6 +32,8 @@ while (Date.now() - quiet < 12000 && Date.now() - start < 50000) {
   if (wild) {
     const b = await page.evaluate(() => [...document.querySelectorAll('.hd-hot')].map(e => { const r = e.getBoundingClientRect(); return [r.x + r.width * Math.random(), r.y + r.height * Math.random()]; })).catch(() => []);
     for (let i = 0; i < 2; i++) { const p = b.length && Math.random() < .8 ? b[Math.floor(Math.random() * b.length)] : [Math.random() * w, 90 + Math.random() * (h - 200)]; if (p[0] < 0 || p[1] < 80 || p[0] > w || p[1] > h - 100) continue; await page.mouse.move(...p); await page.mouse.down(); if (Math.random() < .5) await page.mouse.move(Math.random() * w, 90 + Math.random() * (h - 200), { steps: 4 }); await page.mouse.up(); if (Math.random() < .4) await page.mouse.dblclick(...p); }
+    if (Math.random() < .3) await page.evaluate(() => document.querySelector('.hd-again').click()).catch(() => {}); // children love the say-it-again button
+    if (Math.random() < .06) await page.evaluate(() => document.querySelector('#hd-mute').click()).catch(() => {});
     const n = await page.evaluate(() => HD.nextMove && HD.nextMove()).catch(() => null); s.move = n;
   }
   if (s.move) {

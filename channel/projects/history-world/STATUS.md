@@ -23,3 +23,5 @@
 **Known and left alone**
 - `queens`, `explorers` and `words` show their second date with a getter on `stick.end`; tidier in the kit.
 - `HD.add` overwrites a property called `n`.
+
+**Latest run (27 December):** 44 of 44 passed: all 22 places at tablet and laptop size, with random taps, "say it again" and the sound button pressed at random. The phone size passed 22 of 22 just before the last fix (a line cut off by "say it again" or by turning the sound off could freeze the story; now it carries on).
