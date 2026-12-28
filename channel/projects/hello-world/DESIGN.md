@@ -1,13 +1,13 @@
 # Hello, World!: the design
 
-**One line:** a paper globe you can spin. Melody and Barnaby fly you by balloon to two places on every continent, and in each place you make something happen and see why.
+**One line:** a paper globe you can spin. Melody and Barnaby fly you by balloon to thirty-four places, on every continent, and in each place you make something happen and see why.
 
 For ages 4 to 8. Lives at `/geography/hello-world/`. Unlinked and noindex until Andrew says yes.
 
 ## Decisions made on 28 December 2026
 1. **Melody and Barnaby host it**, not Maya and Theo. A bird and a bear in a balloon suit the globe, and it ties geography to the channel.
 2. **The globe is the menu.** Real coastlines, so exploring the front page already teaches where things are.
-3. **Two places per continent, each with one big idea.** Usually one about nature or farming, and one about daily life.
+3. **Two to six places per continent, each with one big idea.** The first fourteen are one about nature or farming and one about daily life. The next twenty (28 December 2026, at Andrew's request) are landmarks, each still built round one idea the child makes happen.
 4. **The child causes the thing.** Rain brings the herd; opening the top gate floods the field; turning the Earth makes morning. No story first (the lesson from Tenpenny Harbour): the first line says what to do and a hand shows it.
 5. **No lives, timers, scores or sad noises.** A wrong try says something true, then lets them try again.
 6. **For the older ones:** a picture question in each place, three optional fact stars after each stamp, the oceans round, and the UK capitals and seas.
@@ -47,3 +47,10 @@ Not covered yet: a proper comparison of a UK place with one elsewhere; fieldwork
 3. "A day with a child" in several countries: breakfast, going to school, playing.
 4. Hello in many languages and music from each place. Needs native speakers; do not fake it with a computer voice.
 5. Printables: passport, colour-in globe, continent jigsaw.
+
+## The zoom (28 December 2026)
+Andrew: "the Tower Bridge obliterates the UK". So:
+- Pictures stand on a leaning pole, to one side of the place, and are smaller. When two would overlap, one becomes a dot until you come closer.
+- Come closer by pinching, with plus and minus, with the wheel, or by tapping land. Close up, the coast is drawn in detail and the UK shows its four countries by name.
+- The game cards slide away when you are close. The passport turns pages, six stamps to a page.
+- A new place needs `lean` if its picture or name tag covers something. Check with `tools/zoom.mjs`, which also proves every place can be tapped.

@@ -1,10 +1,14 @@
-# Where Hello, World! stands (28 December 2026, second batch)
+# Where Hello, World! stands (28 December 2026, third batch)
 
-**Built:** the globe, fourteen places, seven games, the passport, the house pin and a grown-ups page. On the branch `hello-world`. Not merged, not live, not linked, noindex.
+**Built:** the globe with a zoom, thirty-four places, seven games, a passport with pages, the house pin and a grown-ups page. In main and online at `/geography/hello-world/`, but not linked and noindex.
 
 **Look at it:** in this folder's repo, `python3 -m http.server 8124 --bind 127.0.0.1`, then http://localhost:8124/geography/hello-world/
 
 **Checked**
+- Zoom: buttons, a real two-finger pinch in Chrome, the wheel, tapping land, every place tappable, 61 pictures a second close up (`tools/zoom.mjs`).
+- The twenty new places: facts from Wikipedia, except how much the Eiffel Tower grows (general knowledge; the page gives the sideways lean, 18 cm). The ropes at Rapa Nui are told as an idea scientists tested, not as certain.
+- Not checked: a real iPad, and people from the places shown.
+- The print pack still covers only the first fourteen places.
 - Every place and game played to the end by a robot in Safari's engine (tablet size, with wrong moves) and in Chrome (small phone size, with random taps).
 - Real trips at normal speed: fly, arrive, stamp, home, house pin, keyboard (`tools/journey.mjs`).
 - Contact sheets of every place and game looked at, and the faults found were fixed.

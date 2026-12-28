@@ -48,7 +48,7 @@
   }
   var kite = HD.art('q-kite', [-110, -110, 110, 110], function () { P(poly([0, -90], [56, -20], [0, 60], [-56, -20]), { f: C.purple }); P(poly([0, -90], [56, -20], [0, -20]), { f: C.yellow, flat: 1 }); P(cr([[0, 60], [20, 76], [-10, 88], [10, 104]]), { s: C.red, w: 6 }); }), shipQ = HD.art('q-ship', [-110, -120, 110, 100], function () { at(0, 70, .42, ship.fn); }), yawn = HD.art('q-moon', [-110, -110, 110, 110], function () { P(blob([[20, -84], [-40, -60], [-66, 0], [-40, 60], [30, 84], [-6, 40], [-14, 0], [-4, -40]]), { f: C.yellow }); TX('z', 40, 0, { size: 60, c: C.white, still: 1 }); TX('z', 74, -40, { size: 40, c: C.white, still: 1 }); });
   HD.place({
-    id: 'london', name: 'London', where: [-0.1, 51.5], cont: 'eu', stamp: stamp, steps: [lift, plan], idea: 'idea', more: ['m1', 'm2', 'm3'],
+    id: 'london', name: 'London', where: [-0.1, 51.5], lean: [.93, -.37], cont: 'eu', stamp: stamp, steps: [lift, plan], idea: 'idea', more: ['m1', 'm2', 'm3'],
     L: {
       ship: 'A tall ship is coming! Tap the light to stop the bus.', stop: 'Red means stop.', up: 'Now turn the wheel to open Tower Bridge.', through: 'Up it goes! Through sails the ship.', down: 'Turn the wheel again to close it.', green: 'All safe. Make the light green.', still: 'The real Tower Bridge still opens for tall ships.',
       above: 'Now we are up in the balloon, looking straight down. Match the pictures.', 'is-bus': 'From above, you see the roof of the bus.', 'is-house': 'From above, a house is all roof.', 'is-tree': 'From above, a tree looks round.', 'is-boat': 'From above, you see inside the boat.', not: 'Not that one. What shape would you see from above?', notree: 'Look for something round and leafy.', map: 'You just made a map! A map shows a place from above.',

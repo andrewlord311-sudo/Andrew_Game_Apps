@@ -151,7 +151,7 @@
     if (!e || !e.isTrusted && !e.clientX || kind === 'tap' && !e.detail) return h; // a key press
     function far(q) { var c = centre(q), r = q.b.getBoundingClientRect(); return Math.hypot(Math.max(0, Math.abs(e.clientX - r.left - r.width / 2) - c.w * V.s / 2), Math.max(0, Math.abs(e.clientY - r.top - r.height / 2) - c.h * V.s / 2)); }
     var best = h, d = far(h); if (!d) return h;
-    hots.forEach(function (q) { if (q === h || !q.o[kind] || q.b.disabled) return; var r = q.b.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return; var f = far(q); if (f < d) { d = f; best = q; } }); return best;
+    hots.forEach(function (q) { if (q === h || !q.o[kind] || q.b.disabled || q.off) return; var r = q.b.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return; var f = far(q); if (f < d) { d = f; best = q; } }); return best;
   }
   function hot(a, label, o) {
     var b = document.createElement('button'), h = { a: a, b: b, n: hn++, ring: o.ring !== false, o: o };
