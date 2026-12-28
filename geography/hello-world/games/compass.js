@@ -1,0 +1,58 @@
+/* Compass: north, east, south and west; what map symbols mean; then a treasure hunt that uses both. */
+(function () {
+  var HD = window.HD, DIR = { n: [0, -1, 0, 'N', 'North'], e: [1, 0, 90, 'E', 'East'], s: [0, 1, 180, 'S', 'South'], w: [-1, 0, 270, 'W', 'West'] };
+  var icon = HD.art('ic-cp', [-100, -100, 100, 100], function () { P(ell(0, -8, 78), { f: C.gold }); P(ell(0, -8, 62), { f: C.white, flat: 1 }); turn(35, 0, -8, function () { P(poly([-15, -8], [0, -60], [15, -8]), { f: C.red, lift: 3 }); P(poly([-15, -8], [0, 44], [15, -8]), { f: C.blue, lift: 3 }); }); });
+  function arrow(k) { var d = DIR[k]; return HD.art('cp-' + k, [-84, -84, 84, 84], function () { P(ell(0, 0, 72), { f: k === 'n' ? C.red : C.blue, lift: 9 }); turn(d[2], 0, 0, function () { P(poly([-26, -34], [0, -62], [26, -34]), { f: C.white, lift: 2 }); }); TX(d[3], 0, 24, { size: 58, c: C.white, still: 1 }); }); }
+  var face = HD.art('cp-face', [-130, -130, 130, 130], function () { P(ell(0, 0, 84), { f: C.gold, lift: 10 }); P(ell(0, 0, 68), { f: C.white, flat: 1 }); P(poly([-17, 0], [0, -56], [17, 0]), { f: C.red, lift: 3 }); P(poly([-17, 0], [0, 56], [17, 0]), { f: C.grey, lift: 3 }); });
+  function rose(x, y) { HD.add({ art: face, x: x, y: y, z: 20 }); return ['n', 'e', 's', 'w'].map(function (k) { return HD.add({ art: arrow(k), x: x + DIR[k][0] * 168, y: y + DIR[k][1] * 168, z: 21, id: k }); }); }
+  async function press(ctx, A, k, help) { var right = A.filter(function (a) { return a.id === k; })[0]; while (true) { var a = await HD.tap(A, A.map(function (b) { return DIR[b.id][4]; }), { right: right, hint: help, ring: false }); HD.wobble(a); if (a === right) return; help = true; ctx.say('was-' + a.id); } }
+  var sea = HD.art('cp-sea', [-520, 0, 2120, 1060], function () { P(blob([[40, 40], [560, 26], [1060, 40], [1074, 440], [1060, 850], [560, 866], [40, 850], [24, 440]]), { f: '#4fb0de', lift: 14 }); for (var i = 0; i < 16; i++) { var x = R(80, 1000), y = R(80, 820); P(cr([[x - 26, y], [x - 12, y - 8], [x, y], [x + 12, y - 8], [x + 26, y]]), { s: 'rgba(255,255,255,.55)', w: 5 }); } });
+  function isle(k, f) { return HD.art('cp-isle-' + k, [-130, -130, 130, 70], function () { P(blob([[-110, 26], [-60, -4], [60, -4], [112, 26], [60, 54], [-60, 54]]), { f: C.sand }); f(); }); }
+  var IS = {
+    n: isle('n', function () { P(poly([-66, 14], [-6, -104], [58, 14]), { f: '#8fb3cf' }); P(poly([-32, -52], [-6, -104], [22, -52], [4, -42], [-10, -54]), { f: C.white, flat: 1 }); }),
+    e: isle('e', function () { P(cr([[-6, 16], [4, -40], [22, -84]]), { s: C.brown, w: 13 }); [-160, -110, -60, -10, 30].forEach(function (a) { turn(a, 22, -86, function () { P(blob([[22, -86], [54, -100], [92, -84], [54, -78]]), { f: C.green, lift: 3 }); }); }); }),
+    s: isle('s', function () { P(poly([-74, 16], [-24, -76], [24, -76], [74, 16]), { f: C.dkbrown }); P(blob([[-26, -78], [0, -108], [26, -78], [18, -40], [0, -56], [-14, -38]]), { f: C.red, lift: 3 }); }),
+    w: isle('w', function () { P(poly([-22, 16], [-14, -84], [14, -84], [22, 16]), { f: C.white }); P(poly([-19, -14], [-17, -40], [17, -40], [19, -14]), { f: C.red, flat: 1 }); P(poly([-20, -84], [0, -114], [20, -84]), { f: C.red }); })
+  };
+  var boat = HD.art('cp-boat', [-70, -110, 70, 30], function () { P(ln([0, -10], [0, -96]), { s: C.brown, w: 7 }); P(poly([6, -92], [50, -24], [6, -24]), { f: C.white }); P(poly([-6, -78], [-40, -24], [-6, -24]), { f: C.yellow }); P(blob([[-56, -14], [56, -14], [34, 18], [-34, 18]]), { f: C.red }); });
+  async function sail(ctx) {
+    ctx.scene({ sky: '#e7dcf6', back: sea }); var X = 550, Y = 440, at0 = { n: [X, 170], e: [900, Y + 20], s: [X, 760], w: [200, Y + 20] }; for (var k in at0) HD.add({ art: IS[k], x: at0[k][0], y: at0[k][1], z: 6 }); var A = rose(1330, 420), b = HD.add({ art: boat, x: X, y: Y, z: 30 }); b.idle = function (q, t) { q.rot = Math.sin(t / 500) * .05; };
+    var go = ['n', 's', 'e', 'w']; for (var i = 0; i < 4; i++) { k = go[i]; ctx.say('go-' + k); await press(ctx, A, k, i < 2); HD.sound('splash'); if (k === 'w') b.sx = -1; await HD.move(b, { x: X + DIR[k][0] * 230, y: Y + DIR[k][1] * 150 }, 1100); HD.good(at0[k][0], at0[k][1] - 60); await ctx.say('at-' + k); if (i < 3) await HD.move(b, { x: X, y: Y }, 800); }
+    HD.cheer(); await ctx.say('nsew'); await ctx.next();
+  }
+  // ---- what the little pictures mean
+  var SYM = {
+    wood: function () { [-36, 0, 36].forEach(function (x, i) { P(poly([x - 24, 30 - (i % 2) * 14], [x, -44 - (i % 2) * 14], [x + 24, 30 - (i % 2) * 14]), { f: C.dkgreen, lift: 3 }); }); },
+    lake: function () { P(blob([[-52, 4], [-20, -26], [34, -22], [54, 8], [14, 30], [-32, 26]]), { f: C.sea, lift: 3 }); },
+    house: function () { P(poly([-30, 32], [-30, -10], [30, -10], [30, 32]), { f: C.red, lift: 3 }); P(poly([-40, -8], [0, -44], [40, -8]), { f: C.ink, lift: 3 }); },
+    hill: function () { P(poly([-52, 30], [-10, -44], [32, 30]), { f: C.brown, lift: 3 }); P(poly([-4, 30], [26, -20], [56, 30]), { f: C.soil, lift: 3 }); }
+  };
+  var REAL = {
+    wood: function () { P(blob([[-104, 60], [0, 48], [104, 60], [100, 100], [-100, 100]]), { f: C.green, flat: 1 }); [[-56, 66], [54, 70], [0, 88]].forEach(function (p) { P(poly([p[0] - 9, p[1]], [p[0] - 9, p[1] - 50], [p[0] + 9, p[1] - 50], [p[0] + 9, p[1]]), { f: C.brown }); P(bumpy(p[0], p[1] - 84, 46, 50, .08, 9), { f: p[0] ? C.green : C.dkgreen }); }); },
+    lake: function () { P(poly([-110, -10], [-40, -80], [20, -10], [60, -60], [110, -10]), { f: '#8fa9b8' }); P(blob([[-110, 0], [0, -14], [110, 0], [104, 96], [0, 102], [-104, 96]]), { f: C.sea, lift: 3 }); at(10, 56, .5, boat.fn); },
+    house: function () { P(blob([[-104, 66], [104, 66], [100, 100], [-100, 100]]), { f: C.green, flat: 1 }); P(poly([-62, 76], [-62, -20], [62, -20], [62, 76]), { f: '#e9b48f' }); P(poly([-80, -14], [0, -88], [80, -14]), { f: C.red }); P(poly([-14, 76], [-14, 24], [14, 24], [14, 76]), { f: C.blue, lift: 2 }); [-40, 40].forEach(function (x) { P(poly([x - 14, 0], [x + 14, 0], [x + 14, 26], [x - 14, 26]), { f: C.sky, lift: 2 }); }); },
+    hill: function () { P(blob([[-108, 96], [-60, 0], [-10, -70], [40, -10], [108, 96]]), { f: '#8cb356' }); P(cr([[-30, 90], [10, 50], [-16, 10], [-8, -50]]), { s: C.sand, w: 9 }); P(poly([-10, -70], [-10, -104], [22, -94], [-8, -84]), { f: C.red, lift: 2 }); }
+  }, KEY = ['wood', 'lake', 'house', 'hill'], NM = { wood: 'A wood', lake: 'A lake', house: 'A house', hill: 'A hill' };
+  async function key(ctx) {
+    ctx.scene({ sky: '#e7dcf6', mel: { x: 120, y: 850, sc: .74 }, barn: { x: 1530, y: 700, sc: .6, flip: 1 } }); HD.add({ art: HD.art('cp-key', [150, 30, 1450, 400], function () { P(blob([[200, 70], [800, 58], [1400, 70], [1410, 215], [1400, 366], [800, 376], [200, 366], [190, 215]]), { f: C.cream, lift: 14 }); }), z: 3 });
+    var Z = KEY.map(function (k, i) { return HD.add({ art: HD.art('cp-sym-' + k, [-110, -110, 110, 110], function () { P(ell(0, 0, 92), { f: C.white, lift: 5 }); at(0, 6, 1.25, SYM[k]); }), x: 350 + i * 300, y: 215, z: 5, id: k }); }), I = ['house', 'wood', 'hill', 'lake'].map(function (k, i) { return HD.add({ art: HD.tile('cp' + k, '#cfeefa', { fn: REAL[k] }), x: 350 + i * 300, y: 640, z: 20, sx: .86, ringR: 150, id: k }); }); ctx.say('key');
+    await HD.drag({ items: I, targets: Z, near: 60, once: true, accept: function (a, b) { return a.id === b.id; }, labels: I.map(function (a) { return NM[a.id]; }), targetLabels: KEY.map(function (k, i) { return 'Map picture ' + (i + 1); }), at: function (it, t) { return [t.x, t.y + 215]; }, onDrop: function (it, t, n) { HD.move(it, { sx: .6, sy: .6 }, 250); HD.note(4 - n, .3); HD.good(t.x, t.y); ctx.say('k-' + it.id); }, onMiss: function () { ctx.say('k-no'); } });
+    HD.cheer(); await ctx.say('mel:keyed'); await ctx.next();
+  }
+  // ---- the hunt: one square for each tap
+  async function hunt(ctx) {
+    var X = 190, Y = 170, S = 184; function cell(c, r) { return [X + c * S, Y + r * S]; }
+    ctx.scene({ sky: '#4fb0de' }); HD.add({ art: HD.art('cp-map', [-10, 0, 1110, 900], function () { P(blob([[60, 60], [560, 40], [1040, 64], [1060, 440], [1030, 830], [540, 852], [66, 826], [44, 440]]), { f: C.sand, lift: 14 }); P(blob([[96, 96], [560, 80], [1000, 100], [1016, 440], [990, 640], [540, 660], [100, 640], [84, 440]]), { f: '#b9d98a', flat: 1 }); for (var c = 0; c <= 5; c++) P(ln([X - 92 + c * S, 90], [X - 92 + c * S, 806]), { s: 'rgba(43,34,80,.16)', w: 4 }); for (var r = 0; r <= 4; r++) P(ln([X - 92, 78 + r * S], [X - 92 + 5 * S, 78 + r * S]), { s: 'rgba(43,34,80,.16)', w: 4 }); }), z: 3 });
+    [['wood', 0, 1], ['lake', 3, 1], ['house', 3, 2], ['hill', 4, 2], ['wood', 2, 0], ['hill', 4, 0], ['house', 1, 2]].forEach(function (p) { var q = cell(p[1], p[2]); HD.add({ art: HD.art('cp-on-' + p[0], [-80, -80, 80, 60], function () { at(0, 0, 1.05, SYM[p[0]]); }), x: q[0], y: q[1], z: 5 }); });
+    var A = rose(1340, 420), p = [0, 3], q = cell(0, 3), me = HD.barn({ x: q[0], y: q[1] + 74, sc: .68, z: 30 }), way = [['n', 2], ['e', 3], ['s', 1], ['e', 1]];
+    for (var i = 0; i < way.length; i++) { ctx.say('c' + i); for (var n = 0; n < way[i][1]; n++) { await press(ctx, A, way[i][0], n === 0 && i < 2); p[0] += DIR[way[i][0]][0]; p[1] += DIR[way[i][0]][1]; q = cell(p[0], p[1]); HD.sound('step'); HD.note(n * 2, .3); await HD.move(me, { x: q[0], y: q[1] + 74 }, 420); } HD.good(q[0], q[1]); }
+    var cross = HD.add({ art: HD.art('cp-x', [-60, -60, 60, 60], function () { P(ln([-36, -36], [36, 36]), { s: C.red, w: 18 }); P(ln([36, -36], [-36, 36]), { s: C.red, w: 18 }); }), x: q[0], y: q[1] + 184, z: 31 }); HD.pop(cross); ctx.say('dig'); await HD.tap(cross, 'Dig here'); HD.sound('clunk'); HD.puff('dust', cross.x, cross.y, { n: 12, spread: 120 }); HD.remove(cross);
+    var ch = HD.add({ art: HD.art('cp-chest', [-120, -120, 120, 90], function () { P(ell(0, -30, 62, 30), { f: C.yellow }); [-44, -12, 26].forEach(function (x, j) { P(ell(x, -50 + j * 6, 17), { f: [C.red, C.teal, C.purple][j] }); }); P(poly([-84, -20], [84, -20], [78, 70], [-78, 70]), { f: C.brown }); P(ln([-80, 10], [80, 10]), { s: C.gold, w: 9 }); P(ell(0, 14, 15), { f: C.gold }); }), x: cross.x, y: cross.y - 20, z: 40, sx: 1.2 }); await HD.pop(ch); me.cheer(); HD.cheer(); await ctx.say('found'); await ctx.next();
+  }
+  HD.game({ id: 'compass', name: 'Compass', icon: icon, steps: [sail, key, hunt], L: {
+    'go-n': 'North is at the top of this map. Tap N to sail north.', 'go-s': 'South is at the bottom. Tap S to sail south.', 'go-e': 'East is on the right. Which letter is east?', 'go-w': 'West is on the left. Which letter is west?', 'at-n': 'North, to the snowy mountain!', 'at-s': 'South, to the volcano!', 'at-e': 'East, to the palm tree!', 'at-w': 'West, to the lighthouse!', nsew: 'North, east, south, west. You can find your way!',
+    'was-n': 'That is north, at the top.', 'was-s': 'That is south, at the bottom.', 'was-e': 'That is east, on the right.', 'was-w': 'That is west, on the left.',
+    key: 'Maps use little pictures. Drag each big picture to its little one.', 'k-wood': 'Little trees mean a wood.', 'k-lake': 'A blue patch means a lake.', 'k-house': 'A little house means a house.', 'k-hill': 'Little peaks mean hills.', 'k-no': 'Not that one. Look for the same kind of thing.', keyed: 'On a map, the list of little pictures is called the key.',
+    c0: 'A treasure hunt! Take Barnaby north two steps, to the wood.', c1: 'Now go east three steps, to the lake.', c2: 'Go south one step, to the house.', c3: 'Last one. Go east one step, to the hills.', dig: 'X marks the spot. Dig!', found: 'Treasure! You followed the map all the way.'
+  } });
+})();
