@@ -1,0 +1,34 @@
+/* History Detectives */
+@font-face { font-family: 'Fredoka One'; font-display: swap; src: url(/music/fonts/fredoka-one.woff2) format('woff2'); }
+@font-face { font-family: 'Quicksand'; font-weight: 500 700; font-display: swap; src: url(/music/fonts/quicksand.woff2) format('woff2'); }
+* { box-sizing: border-box; }
+.hd-page, .hd-page body { margin: 0; height: 100%; overflow: hidden; background: #fffdf6; color: #2b2250; font: 700 18px/1.3 'Quicksand', 'Trebuchet MS', sans-serif; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+.hd-stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.hd-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hd-hot { position: absolute; left: 0; top: 0; margin: 0; padding: 0; border: 0; background: none; border-radius: 24px; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.hd-hot:focus { outline: none; } .hd-hot:focus-visible { outline: 5px solid #2f7de1; outline-offset: 2px; }
+.hd-cap { position: absolute; left: 0; right: 0; bottom: 0; min-height: 92px; display: flex; align-items: center; gap: 14px; padding: 8px max(16px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: #fff; border-top: 5px solid #2b2b2b; justify-content: center; }
+.hd-cap p { margin: 0; max-width: 1000px; font-size: clamp(19px, 2.35vw, 30px); line-height: 1.24; }
+.hd-cap.maya p { color: #6a2fa5; } .hd-cap.theo p { color: #1f6b28; }
+.hd-who { flex: none; width: 74px; height: 74px; background: center / contain no-repeat; } .hd-cap.teller .hd-who { display: none; }
+.hd-again, .hd-round { flex: none; width: 60px; height: 60px; border: 4px solid #2b2b2b; border-radius: 50%; background: #ffe27a; padding: 8px; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+.hd-again svg, .hd-round svg { width: 100%; height: 100%; } .hd-cap:not(.show) .hd-again { visibility: hidden; }
+.hd-round:focus-visible, .hd-again:focus-visible, .hd-next:focus-visible { outline: 5px solid #2f7de1; outline-offset: 3px; }
+.hd-top { position: fixed; top: max(10px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 5; }
+.hd-top > * { pointer-events: auto; } .hd-round { background: #fff; text-decoration: none; }
+.hd-steps { display: flex; flex: 0 1 560px; min-width: 0; justify-content: center; gap: clamp(2px, .8vw, 8px); margin: 8px 10px 0; padding: 0; list-style: none; pointer-events: none; }
+.hd-steps li { flex: 0 1 34px; min-width: 0; height: 13px; border: 3px solid #2b2b2b; border-radius: 9px; background: #fff; } .hd-steps li.done { background: #43b04a; } .hd-steps li.now { background: #f7b500; }
+.hd-next { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: calc(118px + env(safe-area-inset-bottom)); width: 104px; height: 104px; border: 6px solid #2b2b2b; border-radius: 50%; background: #43b04a; cursor: pointer; z-index: 6; animation: hd-bounce 1.1s infinite ease-in-out; padding: 14px; }
+.hd-next[hidden] { display: none; } .hd-next.soft { background: #fff; animation: none; width: 70px; height: 70px; padding: 9px; border-width: 4px; } .hd-next.soft svg path { stroke: #2b2b2b; }
+@keyframes hd-bounce { 50% { transform: translateX(9px) scale(1.05); } }
+.hd-turn { display: none; }
+@media (max-width: 600px) and (orientation: portrait) { .hd-turn { display: flex; position: fixed; left: 50%; transform: translateX(-50%); top: 84px; gap: 10px; align-items: center; background: #fff; border: 4px solid #2b2b2b; border-radius: 18px; padding: 6px 14px; font-size: 16px; z-index: 5; white-space: nowrap; } }
+@media (max-height: 480px) { .hd-cap { min-height: 62px; padding-top: 4px; } .hd-cap p { font-size: 17px; } .hd-who { width: 50px; height: 50px; } .hd-again { width: 52px; height: 52px; } .hd-round { width: 52px; height: 52px; } .hd-next { bottom: 74px; width: 84px; height: 84px; } .hd-next.soft { width: 60px; height: 60px; } }
+@media (prefers-reduced-motion: reduce) { .hd-next { animation: none; } }
+.hd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* the Big Timeline */
+.map-bar { position: relative; flex: 0 1 620px; height: 52px; margin: 4px 10px 0; background: #fff; border: 4px solid #2b2b2b; border-radius: 26px; overflow: hidden; }
+.map-bar canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .map-bar input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .map-bar:focus-within { outline: 5px solid #2f7de1; }
+.map-go { position: fixed; top: 50%; width: 76px; height: 76px; margin-top: -60px; background: #ffe27a; z-index: 5; } .map-go.left { left: max(12px, env(safe-area-inset-left)); } .map-go.right { right: max(12px, env(safe-area-inset-right)); }
+.map-grown { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: calc(100px + env(safe-area-inset-bottom)); z-index: 5; background: #fff; border: 3px solid #2b2b2b; border-radius: 22px; padding: 10px 16px; font-size: 16px; line-height: 24px; color: #2b2250; text-decoration: none; }
+@media (max-height: 480px) { .map-grown { bottom: 72px; padding: 6px 12px; font-size: 14px; } .map-go { width: 60px; height: 60px; margin-top: -40px; } .map-bar { height: 46px; } }
