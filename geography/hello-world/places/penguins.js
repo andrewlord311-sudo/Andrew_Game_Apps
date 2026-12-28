@@ -32,13 +32,13 @@
   }
   var pb = HD.art('q-pb', [-120, -110, 120, 100], function () { at(-4, 66, .72, HD.an.polarbear.fn); }), pg = HD.art('q-pg', [-110, -110, 110, 100], function () { at(-26, 84, 1, HD.an.penguin.fn); at(50, 84, .9, HD.an.chick.fn); }), ln2 = HD.art('q-lion', [-130, -110, 110, 100], function () { at(6, 66, .78, HD.an.lion.fn); });
   HD.place({
-    id: 'penguins', name: 'Antarctica', where: [-27, -75], cont: 'an', stamp: stamp, steps: [huddle, egg, sun], idea: 'idea', more: ['m1', 'm2', 'm3'],
+    id: 'penguins', name: 'Antarctica', short: 'Penguins', where: [-27, -75], cont: 'an', stamp: stamp, steps: [huddle, egg, sun], idea: 'idea', more: ['m1', 'm2', 'm3'],
     L: {
       cold: 'Brrr! Tap a cold penguin to send it into the warm middle.', swap: 'And a warm one comes out. That is fair!', turns: 'Emperor penguins take turns, so everyone keeps warm.',
       egg: 'Mum has laid an egg. Put each egg on a dad’s feet.', feet: 'On his feet, the egg stays off the ice.', warm: 'Now press and hold to keep them warm.', chick: 'Hello, chicks! Their dads stood in the cold for about two months.',
       push: 'It is summer here now. Take the sun all the way round.', midnight: 'It is the middle of the night, and still sunny!', round: 'Near the South Pole, the summer sun does not set for weeks. In winter it does not rise.',
       q: 'Which animal lives in Antarctica?', a1: 'Yes! Penguins live in the far south.', a2: 'Polar bears live at the other end of the world, in the north! Try again.', a3: 'A lion would be much too cold. Try again.',
-      idea: 'Antarctica is the coldest place on Earth, and penguins share their warmth.', m1: 'No country owns Antarctica. Scientists from many countries go there to work.', m2: 'Nobody lives there for ever. People stay for a while, then go home.', m3: 'Nearly all of the land is covered in very thick ice.'
+      idea: 'Antarctica is the coldest place on Earth, and penguins share their warmth.', m1: 'Many countries have agreed to keep Antarctica for peace and science.', m2: 'Nobody lives there for ever. People stay for a while, then go home.', m3: 'Nearly all of the land is covered in very thick ice.'
     },
     quiz: { q: 'q', cards: [{ art: pb, label: 'A polar bear', say: 'a2', bg: '#7fb9dc' }, { art: pg, label: 'Penguins', say: 'a1', right: true, bg: '#bfe6f5' }, { art: ln2, label: 'A lion', say: 'a3', bg: '#fbe3b2' }] }
   });

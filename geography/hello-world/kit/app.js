@@ -7,12 +7,14 @@
   var HD = window.HD, q = new URLSearchParams(location.search), PL = HD.places = [], GA = HD.games = [], nextBtn, bar, homeBtn, houseBtn, run = 0, here = null;
   HD.place = function (d) { d.kind = 'place'; PL.push(d); }; HD.game = function (d) { d.kind = 'game'; GA.push(d); };
   HD.COMMON = {
-    hello: 'Hello! Spin the world. Then tap a picture to fly there.', again: 'Where shall we go next?', all: 'You have been to all seven continents. What an explorer!',
+    hello: 'Hello! Spin the world. Then tap a picture to fly there.', again: 'Where shall we go next?', all: 'You have been to all seven continents. What an explorer!', every: 'You have been to every single place. Your passport is full!',
     house: 'Spin the world and tap the place where you live. A grown-up can help.', housed: 'There is your house! Now every trip starts from home.', housewet: 'That is the sea! Tap some land.',
     passport: 'Your passport. Tap a stamp to remember what you found out.', empty: 'Fly somewhere to get your first stamp.', stamp: 'A stamp for your passport!', more: 'Tap a star to find out more.',
     af: 'This is Africa.', as: 'This is Asia, the biggest continent.', eu: 'This is Europe.', na: 'This is North America.', sa: 'This is South America.', oc: 'This is Oceania. Australia is here.', an: 'This is Antarctica, the coldest continent.',
     pacific: 'This is the Pacific Ocean, the biggest ocean.', atlantic: 'This is the Atlantic Ocean.', indian: 'This is the Indian Ocean.', southern: 'This is the Southern Ocean. It goes all round Antarctica.', arctic: 'This is the Arctic Ocean, the smallest ocean.', sea: 'This is a sea.'
   };
+  function conts(done) { var c = {}; PL.forEach(function (p) { if (done.indexOf(p.id) >= 0) c[p.cont] = 1; }); return Object.keys(c).length; }
+  function everywhere(done) { return PL.every(function (p) { return done.indexOf(p.id) >= 0; }); }
   function line(def, id) { return def && def.L[id] || HD.COMMON[id] || id; }
   function svg(d, w) { return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="' + d + '" fill="none" stroke="#2b2250" stroke-width="' + (w || 4) + '" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
   function btn(cls, label, html, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.innerHTML = html; b.onclick = fn; return b; }
@@ -33,19 +35,20 @@
   function sky() { HD.scene = { top: '#bfe6f5', bottom: '#bfe6f5' }; HD.clouds(6, 90, 780, 1); }
   function badge(p, done) { return HD.art('badge-' + p.id + done, [-74, -150, 90, 12], function () { P(poly([-7, 0], [-7, -40], [7, -40], [7, 0]), { f: C.dkbrown, lift: 3 }); P(ell(0, -80, 62), { f: C.white }); P(ell(0, -80, 53), { f: HD.LAND[p.cont].c === '#f4fbff' ? '#8fd0ea' : HD.pale(HD.LAND[p.cont].c, .45), flat: 1 }); at(0, -80, .5, p.stamp.fn); if (done) P(HD.starPath(46, -124, 25), { f: C.yellow, lift: 4 }); }, { res: 1.4 }); }
   var houseArt = HD.art('house-pin', [-40, -70, 40, 10], function () { P(poly([-22, 0], [-22, -30], [22, -30], [22, 0]), { f: C.white }); P(poly([-32, -26], [0, -58], [32, -26]), { f: C.red }); P(poly([-7, 0], [-7, -18], [7, -18], [7, 0]), { f: C.blue, flat: 1 }); });
-  function card(o) { var a = HD.add({ x: o.x, y: o.y, z: 20, tapBox: [-125, -105, 125, 105], ringR: 1, art: HD.art('card-' + o.id, [-150, -130, 150, 140], function () { P(blob([[-118, -96], [0, -102], [118, -96], [124, 0], [118, 98], [0, 103], [-118, 98], [-124, 0]]), { f: C.white, lift: 12 }); at(0, -16, .74, o.icon.fn); TX(o.name, 0, 84, { size: 31, still: 1 }); }) }); return a; }
+  function card(o) { var a = HD.add({ x: o.x, y: o.y, z: 20, sx: .84, tapBox: [-125, -105, 125, 105], ringR: 1, art: HD.art('card-' + o.id, [-150, -130, 150, 140], function () { P(blob([[-118, -96], [0, -102], [118, -96], [124, 0], [118, 98], [0, 103], [-118, 98], [-124, 0]]), { f: C.white, lift: 12 }); at(0, -16, .74, o.icon.fn); TX(o.name, 0, 84, { size: 31, still: 1 }); }) }); return a; }
   var last = null, met = false;
   async function home() {
     var me = ++run; here = null; wipe('home'); HD.def = { L: HD.COMMON }; HD.stepNow = 0; HD.done = false; history.replaceState(null, '', location.pathname + (HD.fast ? '?fast=' + HD.fast : '')); sky();
     var st = HD.store.get(), start = last || st.home || [-0.1, 30], G = HD.globe({ x: 800, y: 462, r: 366, lon: start[0], lat: Math.max(-50, Math.min(50, start[1] * .7)), onTap: tapped, label: 'The world. Drag or use the arrow keys to spin it. Press Enter to hear what is in the middle.' });
-    var pins = PL.map(function (p) { var a = G.pin({ art: badge(p, st.done.indexOf(p.id) >= 0), lon: p.where[0], lat: p.where[1], s: .92 }); a.def = p; return a; });
+    var pins = PL.map(function (p) { var a = G.pin({ art: badge(p, st.done.indexOf(p.id) >= 0), lon: p.where[0], lat: p.where[1], s: .8 }); a.def = p; return a; });
     if (st.home) G.pin({ art: houseArt, lon: st.home[0], lat: st.home[1], s: 1, z: 11 });
     var at0 = st.home || [-28, 28], bal = HD.balloon({ x: 0, y: 0, sx: .74, z: 40 }); bal.lon = at0[0]; bal.lat = at0[1];
     if (last) { bal.lon = last[0]; bal.lat = last[1]; }
     bal.idle = function (a) { if (a.fly) return; var p = G.at(a.lon, a.lat, .04), k = Math.max(0, p.z); a.alpha = p.z < 0 ? 0 : 1; a.x = p.x + (last || st.home ? -96 : 0); a.y = p.y - 26; a.sx = a.sy = .5 + .24 * k; };
-    var spots = [[205, 250], [205, 480], [205, 710], [1395, 250], [1395, 480]];
+    var spots = [[196, 190], [196, 378], [196, 566], [196, 754], [1404, 190], [1404, 378], [1404, 566]], order = ['find', 'compass', 'puzzle', 'uk', 'daynight', 'weather', 'hotcold'];
+    GA.sort(function (a, b) { return order.indexOf(a.id) - order.indexOf(b.id); });
     GA.forEach(function (d, i) { var c = card({ id: d.id, name: d.name, icon: d.icon, x: spots[i][0], y: spots[i][1] }); hotCard(c, d.name, function () { HD.sound('paper'); go(d); }); });
-    var pass = card({ id: 'pass', name: 'My passport', icon: passIcon, x: 1395, y: 710 }); hotCard(pass, 'My passport', function () { HD.sound('paper'); passport(); });
+    var pass = card({ id: 'pass', name: 'My passport', icon: passIcon, x: 1404, y: 754 }); hotCard(pass, 'My passport', function () { HD.sound('paper'); passport(); });
     pins.forEach(function (a) { var h = HD.hot(a, 'Fly to ' + a.def.name, { ring: false, tap: function () { fly(a); } }); h.b.addEventListener('focus', function () { if (h.b.matches(':focus-visible')) G.go(a.lon, a.lat * .7, 500); }); });
     var todo = pins.filter(function (a) { return st.done.indexOf(a.def.id) < 0; }), flying = false;
     HD.hint(function () { if (flying || !pins.length) return null; var list = todo.length ? todo : pins, f = list.filter(function (a) { return a.gz > .45; })[0]; return f ? { tap: [f.x, f.y - 74 * f.sy] } : { path: [[980, 470], [640, 470]] }; });
@@ -60,7 +63,7 @@
       });
     }
     if (HD.veil) HD.fog(0);
-    var fin = PL.length && st.done.length >= PL.length; HD.say(fin ? HD.COMMON.all : met || st.done.length ? HD.COMMON.again : HD.COMMON.hello); met = true;
+    HD.say(everywhere(st.done) ? HD.COMMON.every : conts(st.done) >= 7 ? HD.COMMON.all : met || st.done.length ? HD.COMMON.again : HD.COMMON.hello); met = true;
     homeGlobe = G;
   }
   var homeGlobe = null;
@@ -109,15 +112,17 @@
     await HD.next();
   }
   function page(o) { return HD.art('page', [0, 0, 1600, 900], function () { P(blob([[210, 110], [800, 92], [1390, 110], [1402, 450], [1390, 828], [800, 844], [210, 828], [198, 450]]), { f: C.blue, lift: 20 }); P(blob([[240, 136], [800, 126], [1360, 136], [1368, 450], [1360, 802], [800, 812], [240, 802], [232, 450]]), { f: C.cream, lift: 4 }); P(ln([800, 140], [800, 800]), { s: '#dcc9a4', w: 5 }); }); }
-  var slot = [[390, 285], [630, 285], [970, 285], [1210, 285], [450, 585], [800, 585], [1150, 585]];
-  function stampArt(p, got) { return HD.art('stamp-' + p.id + got, [-125, -125, 125, 160], function () { var c = HD.LAND[p.cont].c === '#f4fbff' ? '#8fd0ea' : HD.LAND[p.cont].c; if (got) { P(bumpy(0, 0, 104, 104, .035, 22), { f: C.white, lift: 6 }); P(ell(0, 0, 92), { f: HD.pale(c, .4), flat: 1 }); at(0, 0, .8, p.stamp.fn); TX(HD.LAND[p.cont].n, 0, 142, { size: 30, still: 1 }); } else { P(ell(0, 0, 92), { s: '#d8c49b', w: 6 }); TX('?', 0, 26, { size: 76, c: '#d8c49b', still: 1 }); } }, { res: 1.2 }); }
-  function album(skip) { var st = HD.store.get(); HD.add({ art: page(), x: 0, y: 0, z: 3 }); return PL.map(function (p, i) { var got = st.done.indexOf(p.id) >= 0 && p.id !== skip; return HD.add({ art: stampArt(p, got), x: slot[i][0], y: slot[i][1], z: 10, def: p, got: got, rot: got ? (i % 3 - 1) * .07 : 0 }); }); }
+  // two stops for each continent, side by side: seven pairs over the open book
+  var SX = { af: [400, 230], as: [1000, 230], eu: [400, 430], na: [1000, 430], sa: [330, 644], oc: [710, 644], an: [1090, 644] };
+  function slotOf(p) { var s = SX[p.cont], k = PL.filter(function (q) { return q.cont === p.cont; }).indexOf(p); return [s[0] + (k ? s[1] > 600 ? 180 : 200 : 0), s[1]]; }
+  function stampArt(p, got) { return HD.art('stamp-' + p.id + got, [-125, -125, 125, 160], function () { var c = HD.LAND[p.cont].c === '#f4fbff' ? '#8fd0ea' : HD.LAND[p.cont].c; if (got) { P(bumpy(0, 0, 104, 104, .035, 22), { f: C.white, lift: 6 }); P(ell(0, 0, 92), { f: HD.pale(c, .4), flat: 1 }); at(0, 0, .8, p.stamp.fn); TX(p.short || p.name, 0, 138, { size: 34, still: 1 }); } else { P(ell(0, 0, 92), { s: '#d8c49b', w: 6 }); TX('?', 0, 26, { size: 76, c: '#d8c49b', still: 1 }); } }, { res: 1.2 }); }
+  function album(skip) { var st = HD.store.get(); HD.add({ art: page(), x: 0, y: 0, z: 3 }); return PL.map(function (p, i) { var got = st.done.indexOf(p.id) >= 0 && p.id !== skip, sl = slotOf(p); return HD.add({ art: stampArt(p, got), x: sl[0], y: sl[1], z: 10, sx: .72, def: p, got: got, rot: got ? (i % 3 - 1) * .07 : 0 }); }); }
   async function stamp(ctx, def) {
-    ctx.scene({ sky: '#8fcbe8' }); var all = album(def.id), i = PL.indexOf(def), sp = slot[i]; ctx.say('stamp');
+    ctx.scene({ sky: '#8fcbe8' }); var all = album(def.id), i = PL.indexOf(def), sp = slotOf(def); ctx.say('stamp');
     var big = HD.add({ art: stampArt(def, true), x: 800, y: 420, z: 60, sx: 2.1 }); HD.pop(big);
-    await HD.tap(big, 'Put the stamp in your passport', { ring: false }); await HD.move(big, { x: sp[0], y: sp[1] - 60, sx: 1.4, sy: 1.4 }, 420); HD.remove(all[i]); await HD.move(big, { y: sp[1], sx: 1, sy: 1, rot: (i % 3 - 1) * .07 }, 150, 'in'); HD.sound('clunk'); HD.shake(9); HD.puff('dust', sp[0], sp[1] + 60, { n: 8, spread: 160 });
-    HD.store.set(function (d) { if (d.done.indexOf(def.id) < 0) d.done.push(def.id); }); var fin = HD.store.get().done.length >= PL.length; HD.cheer(sp[0]);
-    await ctx.say('mel:' + def.idea); if (fin) { HD.cheer(); await ctx.say('all'); }
+    await HD.tap(big, 'Put the stamp in your passport', { ring: false }); await HD.move(big, { x: sp[0], y: sp[1] - 60, sx: 1.1, sy: 1.1 }, 420); HD.remove(all[i]); await HD.move(big, { y: sp[1], sx: .72, sy: .72, rot: (i % 3 - 1) * .07 }, 150, 'in'); HD.sound('clunk'); HD.shake(9); HD.puff('dust', sp[0], sp[1] + 60, { n: 8, spread: 160 });
+    var was = HD.store.get().done; HD.store.set(function (d) { if (d.done.indexOf(def.id) < 0) d.done.push(def.id); }); var now = HD.store.get().done, fin = now.length > was.length && (everywhere(now) ? 'every' : conts(now) >= 7 && conts(was) < 7 ? 'all' : null); HD.cheer(sp[0]);
+    await ctx.say('mel:' + def.idea); if (fin) { HD.cheer(); await ctx.say(fin); }
     if (def.more) { // for bigger children: optional stars, never in the way
       var stars = def.more.map(function (id, k) { var a = HD.add({ art: moreStar, x: 1490, y: 250 + k * 150, z: 30, line: id }); HD.pop(a); HD.hot(a, 'Find out more', { ring: false, tap: function () { HD.sound('magic'); a.alpha = .55; HD.wobble(a); ctx.say(id); } }); return a; }); ctx.say('more');
     }
@@ -128,7 +133,7 @@
   async function passport() {
     ++run; wipe('home'); homeBtn.hidden = false; houseBtn.hidden = true; HD.def = { L: HD.COMMON }; HD.scene = { top: '#8fcbe8', bottom: '#8fcbe8' }; var got = album().filter(function (a) { return a.got; });
     HD.mel({ x: 110, y: 830, sc: .8 }); HD.barn({ x: 1490, y: 830, sc: .8, flip: 1 });
-    got.forEach(function (a) { HD.hot(a, 'Remember ' + a.def.name, { ring: false, tap: function () { HD.sound('pop'); HD.wobble(a); HD.say(a.def.L[a.def.idea]); } }); }); HD.say(got.length ? got.length >= PL.length ? HD.COMMON.all : HD.COMMON.passport : HD.COMMON.empty); if (got.length >= PL.length) HD.cheer();
+    got.forEach(function (a) { HD.hot(a, 'Remember ' + a.def.name, { ring: false, tap: function () { HD.sound('pop'); HD.wobble(a); HD.say(a.def.L[a.def.idea]); } }); }); var dn = HD.store.get().done; HD.say(everywhere(dn) ? HD.COMMON.every : conts(dn) >= 7 ? HD.COMMON.all : got.length ? HD.COMMON.passport : HD.COMMON.empty); if (conts(dn) >= 7) HD.cheer();
   }
   HD.boot = async function () {
     shell(); await HD.friendsReady(); await HD.start(document.getElementById('stage')); var g = document.querySelector('.hw-grown'); if (g) document.body.append(g);

@@ -33,7 +33,7 @@
   }
   var rockQ = HD.art('q-rock', [-110, -110, 110, 110], function () { P(blob([[-86, 66], [-70, -20], [-10, -66], [60, -40], [88, 66]]), { f: C.grey }); P(blob([[-30, -30], [-4, -54], [30, -40], [4, -20]]), { f: '#bfc6cf', flat: 1 }); }), polyp = HD.art('q-polyp', [-130, -130, 130, 130], function () { at(0, 100, .85, coral(0, 1).fn); }), flower = HD.art('q-flower', [-110, -110, 110, 110], function () { P(ln([0, 0], [0, 96]), { s: C.dkgreen, w: 12 }); for (var i = 0; i < 7; i++) turn(i * 51.4, 0, -20, function () { P(ell(0, -62, 20, 30), { f: C.pink, lift: 3 }); }); P(ell(0, -20, 24), { f: C.yellow }); });
   HD.place({
-    id: 'reef', name: 'the Great Barrier Reef', where: [146, -18.3], cont: 'oc', stamp: stamp, steps: [clean, sand, night], idea: 'idea', more: ['m1', 'm2', 'm3'],
+    id: 'reef', name: 'the Great Barrier Reef', short: 'Reef', where: [146, -18.3], cont: 'oc', stamp: stamp, steps: [clean, sand, night], idea: 'idea', more: ['m1', 'm2', 'm3'],
     L: {
       itch: 'This big fish is itchy! Tap the itchy bits.', eat: 'The little cleaner fish nibbles them off. That is its dinner!', thanks: 'The big fish feels better, and the little fish is full.',
       munch: 'A parrotfish! Tap the rock to give it something to crunch.', poo: 'Crunch! And out comes sand. Yes, it is fish poo!', beach: 'Parrotfish poo helps to make sandy islands!',

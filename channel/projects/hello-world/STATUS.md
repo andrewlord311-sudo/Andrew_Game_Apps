@@ -1,6 +1,6 @@
-# Where Hello, World! stands (28 December 2026)
+# Where Hello, World! stands (28 December 2026, second batch)
 
-**Built:** the globe, seven places, five games, the passport, the house pin and a grown-ups page. On the branch `hello-world`. Not merged, not live, not linked, noindex.
+**Built:** the globe, fourteen places, seven games, the passport, the house pin and a grown-ups page. On the branch `hello-world`. Not merged, not live, not linked, noindex.
 
 **Look at it:** in this folder's repo, `python3 -m http.server 8124 --bind 127.0.0.1`, then http://localhost:8124/geography/hello-world/
 
@@ -12,8 +12,8 @@
 
 **Not checked**
 - A real iPad, a real child, and the sound by ear.
-- These lines are from general knowledge, not looked up: number of African countries; more than a million wildebeest; 7,000 Philippine islands; how many people eat rice; both rhino horns; how the Antarctic ice and its ownership work; the Sun and Equator lines in Hot and cold.
-- No one from the places shown has looked at them. Worth doing for Kenya and the Ifugao terraces before going live.
+- Facts for the second seven places were checked, nearly all against Wikipedia. Not found there, so from general knowledge: how the sun behaves in Concordia's winter is worded loosely; the snow, seasons and conker lines in Weather; Ben Nevis comparison (1,345 m); the freezer figure; "some people still sail this way today".
+- No one from the places shown has looked at them. Worth doing before going live, most of all Kenya, the Ifugao terraces, Lagos, La Paz and Samoa.
 
 **Voice:** the device's own British voice for now. The full list and character count are in `LINES.md`. Ask Andrew before spending any credits.
 

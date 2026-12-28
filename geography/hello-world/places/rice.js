@@ -34,7 +34,7 @@
   function arrow(k, a) { return HD.art('q-arrow' + k, [-110, -110, 110, 110], function () { P(blob([[-96, 90], [-90, 40], [-30, 20], [30, -30], [96, -60], [96, 96]]), { f: C.green, lift: 5 }); turn(a, 0, -20, function () { P(poly([-14, -76], [14, -76], [14, 10], [38, 10], [0, 56], [-38, 10], [-14, 10]), { f: C.sea }); }); }); }
   var round = HD.art('q-stay', [-110, -110, 110, 110], function () { P(blob([[-96, 90], [-90, 40], [-30, 20], [30, -30], [96, -60], [96, 96]]), { f: C.green, lift: 5 }); P(blob([[30, -40], [60, -80], [96, -70], [96, -46], [60, -38]]), { f: C.sea }); P(ln([10, -92], [100, -10]), { s: C.red, w: 0.1 }); });
   HD.place({
-    id: 'rice', name: 'the Philippines', where: [121.1, 16.9], cont: 'as', stamp: stamp, steps: [water, grow], idea: 'idea', more: ['m1', 'm2', 'm3'],
+    id: 'rice', name: 'the Philippines', short: 'Philippines', where: [121.1, 16.9], cont: 'as', stamp: stamp, steps: [water, grow], idea: 'idea', more: ['m1', 'm2', 'm3'],
     L: {
       water: 'The rice fields are thirsty. Open the top gate.', top: 'No water here yet. Start with the highest dry field.', down: 'Down it runs! Now the next one.', built: 'People built these steps by hand, long ago. Farmers still use them today.',
       plant: 'Tap to plant baby rice in the water.', sun: 'Now hold the sun to help it grow.', cut: 'It is gold, so it is ready! Cut the rice.', yum: 'Rice! Billions of people eat it.',

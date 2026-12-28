@@ -27,7 +27,7 @@ async function one(id, step) {
       quiet = Date.now(); await page.waitForTimeout(60); }
     else if (s.next) { quiet = Date.now(); await snap(); await page.mouse.click(...s.next); await page.waitForTimeout(80); } else await page.waitForTimeout(70);
   }
-  if (!ok) { r.faults.add('stuck at step ' + step); await snap(); } (await page.evaluate(() => HD.said)).forEach(x => r.said.add(x)); await page.close();
+  if (!ok) { r.faults.add('stuck at step ' + step + ' after ' + Math.round((Date.now() - t0) / 1000) + ' s, waiting on ' + JSON.stringify(await page.evaluate(() => ({ move: HD.nextMove(), said: HD.said && [...HD.said].slice(-1) })))); await snap(); } (await page.evaluate(() => HD.said)).forEach(x => r.said.add(x)); await page.close();
 }
 await Promise.all([...Array(+opt('tabs', 5))].map(async () => { while (jobs.length) { const j = jobs.shift(); await one(...j).catch(e => res[j[0]].faults.add(`step ${j[1]}: the test broke: ` + e.message.slice(0, 140))); } })); await browser.close(); close();
 const py = `import sys\nfrom PIL import Image\nf=sys.argv[2:]\nims=[Image.open(x).convert('RGB') for x in f]\nw=380;h=int(w*ims[0].height/ims[0].width);c=5\ns=Image.new('RGB',(c*w,-(-len(ims)//c)*h),'white')\nfor i,m in enumerate(ims): s.paste(m.resize((w,h)),(i%c*w,i//c*h))\ns.save(sys.argv[1],quality=80)`;

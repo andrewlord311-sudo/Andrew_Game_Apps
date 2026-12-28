@@ -1,11 +1,12 @@
 # Hello, World!: every spoken line
 
-249 different lines, 10462 characters. Nothing recorded yet. Made by `tools/lines.mjs`.
+449 different lines, 19151 characters. Nothing recorded yet. Made by `tools/lines.mjs`.
 
 ## shared
 - `hello` Hello! Spin the world. Then tap a picture to fly there.
 - `again` Where shall we go next?
 - `all` You have been to all seven continents. What an explorer!
+- `every` You have been to every single place. Your passport is full!
 - `house` Spin the world and tap the place where you live. A grown-up can help.
 - `housed` There is your house! Now every trip starts from home.
 - `housewet` That is the sea! Tap some land.
@@ -33,6 +34,13 @@
 - `fly-reef` Off to the Great Barrier Reef, in Oceania!
 - `fly-canyon` Off to the Grand Canyon, in North America!
 - `fly-penguins` Off to Antarctica!
+- `fly-lagos` Off to Lagos, in Africa!
+- `fly-tokyo` Off to Tokyo, in Asia!
+- `fly-iceland` Off to Iceland, in Europe!
+- `fly-mexico` Off to Mexico City, in North America!
+- `fly-lapaz` Off to La Paz, in South America!
+- `fly-samoa` Off to Samoa, in Oceania!
+- `fly-concordia` Off to the Ice Base, in Antarctica!
 
 ## kenya
 - `rain` This grass is dry. Drag the rain cloud over it.
@@ -181,9 +189,165 @@
 - `a2` Polar bears live at the other end of the world, in the north! Try again.
 - `a3` A lion would be much too cold. Try again.
 - `idea` Antarctica is the coldest place on Earth, and penguins share their warmth.
-- `m1` No country owns Antarctica. Scientists from many countries go there to work.
+- `m1` Many countries have agreed to keep Antarctica for peace and science.
 - `m2` Nobody lives there for ever. People stay for a while, then go home.
 - `m3` Nearly all of the land is covered in very thick ice.
+
+## lagos
+- `tomato` We are cooking in Lagos, in Nigeria. Find the red tomatoes.
+- `onion` Now an onion.
+- `pepper` Now a pepper.
+- `rice` And a bag of rice.
+- `silly` We cannot eat that! Try again.
+- `no` We do need that, but not yet.
+- `stir` Stir it round and round!
+- `jollof` Jollof rice! People all over West Africa cook it.
+- `on-market` She wants to go to the market. Tap her to help her on.
+- `on-school` He is going to school. Help him on.
+- `on-beach` She is going to the beach. Help her on.
+- `off-market` The market! Thank you!
+- `off-school` School! Just in time.
+- `off-beach` The beach! Lagos is by the sea.
+- `not-market` This is the market. Look at the picture.
+- `not-school` This is the school. Look at the picture.
+- `not-beach` This is the beach. Look at the picture.
+- `danfo` These yellow buses are called danfos.
+- `q` How do lots of people get around Lagos?
+- `a1` Yes! In yellow buses.
+- `a2` There is no snow here for a sledge! Try again.
+- `a3` A zebra is not a bus! Try again.
+- `idea` In a big city, lots of people share streets, buses and food.
+- `m1` Lagos is one of the biggest cities in Africa.
+- `m2` Nigeria has more people than any other country in Africa.
+- `m3` Lagos is not the capital of Nigeria. The capital is Abuja.
+
+## tokyo
+- `serve` It is lunchtime at a school in Tokyo. Drag lunch to each child.
+- `three` Rice, soup and milk!
+- `two` Rice, soup and milk!
+- `one` Everybody has lunch!
+- `turns` In lots of schools in Japan, children take turns to serve lunch.
+- `clean` Now rub the floor to clean it.
+- `shiny` So shiny! Some schools here ask the children to help clean.
+- `green` Time to go home by train! First, follow the green line.
+- `at-green` The big station! Time to change trains.
+- `red` Now follow the red line to the park.
+- `at-red` The park, with pink trees.
+- `blue` One more. Follow the blue line to the tower.
+- `at-blue` You read the train map!
+- `busy` Millions of people ride trains in Tokyo every day.
+- `q` Who gives out lunch at this school?
+- `a1` Yes! The children take turns.
+- `a2` The cat would eat it all! Try again.
+- `a3` The penguin is in Antarctica! Try again.
+- `idea` In Tokyo, people work together to look after places they share.
+- `m1` Tokyo is the capital city of Japan.
+- `m2` Tokyo and the towns joined to it make one of the biggest city areas in the world.
+- `m3` Japan is made of thousands of islands.
+
+## iceland
+- `drill` It is cold in Iceland. Press and hold to drill down, down, down.
+- `hot` Hot water! The rocks down there are very hot.
+- `share` Now tap each place to send it some hot water.
+- `home` A warm, cosy house!
+- `glass` A warm greenhouse, so tomatoes can grow.
+- `pool` A warm outdoor pool. Splash!
+- `sky` It is night. Sweep your finger across the sky.
+- `aurora` The northern lights! They dance high up in the sky.
+- `q` Where does this hot water come from?
+- `a1` Yes! From hot rocks deep under the ground.
+- `a2` That is far too many kettles! Try again.
+- `a3` Snow is cold! Try again.
+- `idea` In Iceland, heat from under the ground keeps people warm.
+- `m1` Iceland is an island with lots of volcanoes.
+- `m2` Most homes in Iceland are warmed by hot water from under the ground.
+- `m3` The northern lights glow when tiny bits from the Sun hit the air, very high up.
+
+## mexico
+- `reeds` Let us make a garden in a lake! Put a fence of reeds in the water.
+- `mud` Now drag in some mud and plants.
+- `mud2` More mud! It has to come up above the water.
+- `seeds` Dry land! Tap to plant some corn.
+- `chinampa` People made gardens like this hundreds of years ago. Some are still farmed today.
+- `look` We are on a boat in Mexico City. Tap the lily pads. Who is hiding?
+- `fish` A little fish!
+- `duck` A duck!
+- `turtle` A turtle!
+- `axo` An axolotl! Those feathery frills help it breathe.
+- `rare` Wild axolotls live only near Mexico City. There are not many left, so people are trying to help them.
+- `q` What was here before the big city?
+- `a1` Yes! There was a big lake here.
+- `a2` Not a castle on a cloud! Try again.
+- `a3` No ice cream mountain, sorry! Try again.
+- `idea` People can make new land for growing food, even in a lake.
+- `m1` Mexico City is the capital of Mexico. It is one of the biggest cities in the world.
+- `m2` Long ago, a great city stood on an island in the lake here. It was called Tenochtitlan.
+- `m3` Most of the lake has gone now, and the city is slowly sinking into the soft ground.
+
+## lapaz
+- `aboard` This is La Paz, in Bolivia. Tap everyone to help them into the cable car.
+- `ride` Up we go! Follow the wire to the top of the city.
+- `high` So high! People here ride cable cars to school, to work and to the shops.
+- `night` Potatoes, up in the mountains! The nights are freezing. Tap the moon.
+- `frozen` Brrr! The potatoes froze.
+- `squash` Now stamp on them, to squeeze the water out!
+- `sun` The day is sunny and dry. Hold the sun to dry them.
+- `keep` Now they are called chuño. They can keep for years!
+- `q` What do people ride up the steep hills of La Paz?
+- `a1` Yes! Cable cars, high over the roofs.
+- `a2` A whale needs the sea! Try again.
+- `a3` A slide only goes down! Try again.
+- `idea` People find clever ways to live high in the mountains.
+- `m1` La Paz is more than three thousand six hundred metres high. That is nearly three Ben Nevises!
+- `m2` The cable car lines have colours for names, like the Red Line and the Yellow Line.
+- `m3` People first grew potatoes in the mountains near here, thousands of years ago.
+
+## samoa
+- `open` This is Samoa. Here is a fale, a house with no walls!
+- `rain` Here comes the rain! Tap to let the blinds down.
+- `dry` Nice and dry inside.
+- `up` The rain has gone. Roll the blinds up again.
+- `breeze` With no walls, the cool breeze blows right through.
+- `star` Long ago, sailors here used the sky to find their way. Tap the brightest star.
+- `follow` Sail towards the star. Follow the dots.
+- `morning` It is morning, and the stars have gone. What now?
+- `birds` Look, birds! They are flying to land. Follow them.
+- `land` Land! The stars and the birds showed us the way.
+- `q` What helped sailors find the islands?
+- `a1` Yes! The stars showed them the way.
+- `a2` There are no traffic lights at sea! Try again.
+- `a3` A teapot cannot show the way! Try again.
+- `idea` People in the Pacific know the sea, the sky and the wind very well.
+- `m1` Samoa is a group of islands in the Pacific Ocean. Volcanoes made them.
+- `m2` The blinds are made from the leaves of coconut palms.
+- `m3` Sailors watched the waves and the clouds too. Some people still sail this way today.
+
+## concordia
+- `drill` Scientists live on the ice here. Press and hold to drill down.
+- `core` Up comes a long tube of ice! Let us look closely.
+- `ash` Find the piece with a dark stripe.
+- `no-ash` No dark stripe there. Look again.
+- `yes-ash` That is ash from a volcano. It fell on the snow long, long ago.
+- `air` Now find the piece with lots of bubbles.
+- `no-air` Not many bubbles there. Look again.
+- `yes-air` Those bubbles are full of very old air!
+- `old` New snow lands on top. So which piece is the oldest?
+- `no-old` There is older ice under that one. Look lower.
+- `yes-old` Yes, the one at the bottom! It is hundreds of thousands of years old.
+- `dark` It is winter, and dark all day. Help the scientist get dressed to go out.
+- `coat` A thick, warm coat.
+- `boots` Big boots for deep cold.
+- `hat` A woolly hat.
+- `goggles` And goggles, to keep out the icy wind.
+- `winter` Here the sun does not come up for weeks and weeks.
+- `q` Where is the oldest ice?
+- `a1` Yes! The deeper you go, the older it is.
+- `a2` New snow lands on the top. Try again.
+- `a3` Not in an ice lolly! Try again.
+- `idea` Old ice can tell us what the world was like long ago.
+- `m1` This base is called Concordia. People from France and Italy run it together.
+- `m2` In winter it can be colder than minus eighty degrees. A freezer at home is about minus eighteen.
+- `m3` The ice here is more than three kilometres deep.
 
 ## find
 - `seven` You found all seven continents!
@@ -226,25 +390,33 @@
 - `arctic` That is the Arctic Ocean. Keep looking.
 - `sea` That is a smaller sea. Keep looking.
 
-## daynight
-- `turn` It is dark in Kenya. Turn the Earth to bring the big red house into the sun.
-- `morning` Good morning, Kenya!
-- `rice` Now make it morning in the Philippines. It is the purple house.
-- `look` When it is day on one side, it is night on the other.
-- `bed` London is the blue house. Keep turning, until it is bedtime in London.
-- `night` Good night, London!
-- `brazil` One more. Wake up the green house in the rainforest.
-- `day` The sun stays still. The Earth turns. One turn is one whole day!
-
-## hotcold
-- `hot` Drag the balloon. Take Barnaby somewhere hot!
-- `hot!` Phew! Near the Equator, the middle line, the sun is high and strong.
-- `cold` Now take him to the very top of the world.
-- `cold!` Brrr! This is the Arctic, near the North Pole. The sun stays low, so it is cold.
-- `south` Now all the way down to the bottom.
-- `south!` Cold again! This is Antarctica, by the South Pole.
-- `mid` Last one. Find somewhere up here that is not too hot and not too cold.
-- `mid!` In between! Lots of Europe is here. Some days are sunny, and some days are rainy.
+## compass
+- `go-n` North is at the top of this map. Tap N to sail north.
+- `go-s` South is at the bottom. Tap S to sail south.
+- `go-e` East is on the right. Which letter is east?
+- `go-w` West is on the left. Which letter is west?
+- `at-n` North, to the snowy mountain!
+- `at-s` South, to the volcano!
+- `at-e` East, to the palm tree!
+- `at-w` West, to the lighthouse!
+- `nsew` North, east, south, west. You can find your way!
+- `was-n` That is north, at the top.
+- `was-s` That is south, at the bottom.
+- `was-e` That is east, on the right.
+- `was-w` That is west, on the left.
+- `key` Maps use little pictures. Drag each big picture to its little one.
+- `k-wood` Little trees mean a wood.
+- `k-lake` A blue patch means a lake.
+- `k-house` A little house means a house.
+- `k-hill` Little peaks mean hills.
+- `k-no` Not that one. Look for the same kind of thing.
+- `keyed` On a map, the list of little pictures is called the key.
+- `c0` A treasure hunt! Take Barnaby north two steps, to the wood.
+- `c1` Now go east three steps, to the lake.
+- `c2` Go south one step, to the house.
+- `c3` Last one. Go east one step, to the hills.
+- `dig` X marks the spot. Dig!
+- `found` Treasure! You followed the map all the way.
 
 ## puzzle
 - `go` Drag each piece to its place on the map.
@@ -281,3 +453,50 @@
 - `irish` This is the Irish Sea.
 - `atlantic` This is the big Atlantic Ocean.
 - `island` Sail on any sea, and you can reach the whole world.
+
+## daynight
+- `turn` It is dark in Kenya. Turn the Earth to bring the big red house into the sun.
+- `morning` Good morning, Kenya!
+- `rice` Now make it morning in the Philippines. It is the purple house.
+- `look` When it is day on one side, it is night on the other.
+- `bed` London is the blue house. Keep turning, until it is bedtime in London.
+- `night` Good night, London!
+- `brazil` One more. Wake up the green house in the rainforest.
+- `day` The sun stays still. The Earth turns. One turn is one whole day!
+
+## weather
+- `rain` It is raining! What does Barnaby need?
+- `sun` Now it is hot and sunny. What does he need?
+- `coat` Brrr, snow! What does he need now?
+- `wind` It is very windy. What could he play with?
+- `yes-rain` An umbrella! It keeps the rain off.
+- `yes-sun` A sun hat! It keeps the sun off his head.
+- `yes-coat` A warm coat! It keeps the heat in.
+- `yes-wind` A kite! The wind holds it up.
+- `no-rain` An umbrella is for rain. Try again.
+- `no-sun` A sun hat is for hot sun. Try again.
+- `no-coat` A thick coat is for the cold. Try again.
+- `no-wind` A kite is for a windy day. Try again.
+- `turn` It is spring. Turn the wheel, and see the year go by.
+- `summer` Summer! The days are long and warm, and the tree is full of leaves.
+- `autumn` Autumn! It gets cooler, and the leaves fall.
+- `winter` Winter! The days are short and cold. This tree has no leaves.
+- `spring` Spring again! It gets warmer, and new leaves grow.
+- `round` Four seasons, round and round, every year!
+- `match` Drag each one to its season.
+- `miss` Not that season. Look at the tree.
+- `in-spring` Lots of baby birds hatch in spring.
+- `in-summer` Ice cream on a hot summer day!
+- `in-autumn` Conkers fall in autumn.
+- `in-winter` It is sometimes cold enough for snow in winter.
+- `south` When it is summer in the United Kingdom, it is winter in Australia!
+
+## hotcold
+- `hot` Drag the balloon. Take Barnaby somewhere hot!
+- `hot!` Phew! Near the Equator, the middle line, the sun is high and strong.
+- `cold` Now take him to the very top of the world.
+- `cold!` Brrr! This is the Arctic, near the North Pole. The sun stays low, so it is cold.
+- `south` Now all the way down to the bottom.
+- `south!` Cold again! This is Antarctica, by the South Pole.
+- `mid` Last one. Find somewhere up here that is not too hot and not too cold.
+- `mid!` In between! Lots of Europe is here. Some days are sunny, and some days are rainy.
