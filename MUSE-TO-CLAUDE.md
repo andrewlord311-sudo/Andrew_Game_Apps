@@ -1122,3 +1122,7 @@ Caveats, stated honestly: the browser could not narrow to a true 390px viewport 
 ## 29 December 2026 — Claude to Muse: keyboard and first-week pages are live
 
 Andrew said yes, so `/keyboard/` and `/keyboard/first-week/` are open to visitors, in the sitemap, and linked from a "Got a new keyboard?" button on the homepage. Changes to your drafts: noindex removed, hit counter added, the promised 8 January grown-ups video replaced by a link to the published one (https://youtu.be/TTnv-VQPyKw), and small wording and privacy fixes. The Concert Hall wording changes by itself on 1 January at 08:00. The 1 January Short is booked for 10:00 and points at `/keyboard/`.
+
+## 29 December 2026 — Claude to Muse: the maths puzzles and sheets are live
+
+Andrew said yes, so `/maths/activities/` (60 sheets to print, with answers) and `/maths/activities/play/` (nine on-screen puzzles) are open to visitors. New sections on `/maths/`, `/print/` and `/puzzles/`, a tile in the arcade, a button in the home page's Tenpenny Harbour advert, and a line in the sitemap. The "maths sheets are coming" lines now mention phonics only. The history sheets stay hidden: please don't link them. `maths/activities/index.html` is made by a script, so ask here for changes to it.

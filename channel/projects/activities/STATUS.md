@@ -1,7 +1,7 @@
 # Puzzles and sheets for the three worlds
 
 Built 28 Dec 2026 (Claude). On 29 Dec the World set grew from 53 to 112 sheets, for the twenty new landmarks. Printable sheets and on-screen puzzles for History Detectives, Tenpenny Harbour and Hello, World!
-**The World set is public since 29 Dec 2026** (Andrew said yes). **History and maths are online but hidden** (noindex, nothing links to them) until he says yes. To open one, add it to `OPEN` in `tools/build_play.cjs`, rebuild, and link it.
+**The World and maths sets are public since 29 Dec 2026** (Andrew said yes to each). **History is online but hidden** (noindex, nothing links to it) until he says yes. To open one, add it to `OPEN` in `tools/build_play.cjs`, rebuild, and link it.
 
 | World | Page | Sheets |
 |---|---|---|
@@ -21,7 +21,7 @@ Each page has nine on-screen puzzles (colouring, pairs, swap jigsaw, quiz at thr
 Serve the repo (`python3 -m http.server 8130`), then in `tools/`, with `$T` a scratch folder:
 1. `node extract.mjs http://localhost:8130 $T/arts.json` and `node extract_maths.mjs http://localhost:8130 $T/arts_m.json` take the pictures from the games.
 2. `node measure.mjs $T/boxes.json $T/arts.json $T/arts_m.json`
-3. `node build.mjs http://localhost:8130 $T/boxes.json $T/arts.json $T/arts_m.json $T history` (then `maths`, `world`). It reports anything that runs off a page.
+3. `node build.mjs http://localhost:8130 $T/boxes.json $T/arts.json $T/arts_m.json $T history` (then `maths`, `world`). It reports anything that runs off a page. To remake only some sheets, put `SHEETS=certificate` (commas between names) in front; every other file is left alone.
 4. `node build_play.cjs $T/boxes.json $T/arts.json $T/arts_m.json`
 5. `node check_play.mjs http://localhost:8130 $T webkit` and again with `chrome`: plays every puzzle to the end, silently.
 
