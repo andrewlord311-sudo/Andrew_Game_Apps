@@ -1,6 +1,6 @@
 # Where Hello, World! stands (28 December 2026, third batch)
 
-**Built:** the globe with a zoom, thirty-four places, seven games, a passport with pages, the house pin and a grown-ups page. In main and online at `/geography/hello-world/`, but not linked and noindex.
+**Built:** the globe with a zoom, thirty-four places, seven games, a passport with pages, the house pin and a grown-ups page. **Public since 29 December 2026** (Andrew said yes) at `/geography/hello-world/`, with a subject page at `/geography/`.
 
 **Look at it:** in this folder's repo, `python3 -m http.server 8124 --bind 127.0.0.1`, then http://localhost:8124/geography/hello-world/
 
@@ -17,9 +17,10 @@
 **Not checked**
 - A real iPad, a real child, and the sound by ear.
 - Facts for the second seven places were checked, nearly all against Wikipedia. Not found there, so from general knowledge: how the sun behaves in Concordia's winter is worded loosely; the snow, seasons and conker lines in Weather; Ben Nevis comparison (1,345 m); the freezer figure; "some people still sail this way today".
-- No one from the places shown has looked at them. Worth doing before going live, most of all Kenya, the Ifugao terraces, Lagos, La Paz and Samoa.
+- No one from the places shown has looked at them. Still worth doing, most of all Kenya, the Ifugao terraces, Lagos, La Paz and Samoa.
 
 **Voice:** the device's own British voice for now. The full list and character count are in `LINES.md`. Ask Andrew before spending any credits.
 
 **Tools:** `play.mjs` (robot), `journey.mjs`, `look.mjs` (one picture), `lines.mjs`, `make_map.py` (coastlines from Natural Earth).
+`adverts.mjs` (the pictures in `/geography/pictures/`), `check_site.mjs` (the site pages that advertise it: links, menus, sideways scrolling).
 **Kit:** adapted from History Detectives. Fixes made in one are not copied to the other.

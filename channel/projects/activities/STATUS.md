@@ -1,7 +1,7 @@
 # Puzzles and sheets for the three worlds
 
 Built 28 Dec 2026 (Claude). On 29 Dec the World set grew from 53 to 112 sheets, for the twenty new landmarks. Printable sheets and on-screen puzzles for History Detectives, Tenpenny Harbour and Hello, World!
-**Online but hidden** (noindex, nothing links to them) until Andrew says yes.
+**The World set is public since 29 Dec 2026** (Andrew said yes). **History and maths are online but hidden** (noindex, nothing links to them) until he says yes. To open one, add it to `OPEN` in `tools/build_play.cjs`, rebuild, and link it.
 
 | World | Page | Sheets |
 |---|---|---|

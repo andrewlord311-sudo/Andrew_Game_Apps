@@ -172,12 +172,12 @@
 <body>
 <div class="wrap">
   <div class="site-nav"><span class="site-logo">Melody &amp; Barnaby<small>Learning adventures</small></span>
-  <nav aria-label="Main"><a href="/">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav></div>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/geography/">Geography</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav></div>
 
   <header>
     <h1>🎪 Tiny Games Arcade</h1>
     <p>Pick a game below to play!</p>
-    <p>All our games in one place — music, phonics, maths and just-for-fun · <a href="/music/arcade.html">Lesson games</a></p>
+    <p>All our games in one place — music, phonics, maths, geography and just-for-fun · <a href="/music/arcade.html">Lesson games</a></p>
   </header>
 
   <div class="bunting">
@@ -189,6 +189,7 @@
     <button class="tab" data-tab="fun">🎲 Games</button>
     <button class="tab" data-tab="phonics">🔤 Phonics</button>
     <button class="tab" data-tab="tables">✖️ Maths</button>
+    <button class="tab" data-tab="world">🌍 World</button>
     <button class="tab" data-tab="colours">🎨 Colours</button>
   </nav>
 
@@ -212,6 +213,11 @@
     <div class="grid" id="grid-tables"></div>
   </section>
 
+  <section class="panel" data-panel="world">
+    <h2 class="section-heading">🌍 World</h2>
+    <div class="grid" id="grid-world"></div>
+  </section>
+
   <section class="panel" data-panel="colours">
     <h2 class="section-heading">🎨 Colours</h2>
     <div class="grid single" id="grid-colours"></div>
@@ -219,7 +225,7 @@
 
   <footer>Made with ❤️ — edit the MUSIC_GAMES / FUN_GAMES / PHONICS / MATHS / COLOURS lists in the page source to add your own games.
   <p class="site-foot">Melody &amp; Barnaby — free learning adventures for young children · melodyandbarnaby.com<br>
-  <a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a> · <a href="https://www.instagram.com/melodyandbarnaby">Instagram</a> · <a href="/music/arcade.html">Lesson games</a> · <a href="/arcade/">Arcade — all games</a> · <a href="/my-nuggets/">My stickers</a> · <a href="/#nuggets">Music</a> · <a href="/phonics/">Phonics</a> · <a href="/maths/">Maths</a> · <a href="/puzzles/">Puzzles</a> · <a href="/print/">Print</a> · <a href="/privacy/">Privacy and contact</a></p></footer>
+  <a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a> · <a href="https://www.instagram.com/melodyandbarnaby">Instagram</a> · <a href="/music/arcade.html">Lesson games</a> · <a href="/arcade/">Arcade — all games</a> · <a href="/my-nuggets/">My stickers</a> · <a href="/#nuggets">Music</a> · <a href="/phonics/">Phonics</a> · <a href="/maths/">Maths</a> · <a href="/geography/">Geography</a> · <a href="/puzzles/">Puzzles</a> · <a href="/print/">Print</a> · <a href="/privacy/">Privacy and contact</a></p></footer>
 </div>
 
 <script>
@@ -273,6 +279,11 @@
   // Pip's Paint Pots: its own repo and Pages site, one app with its own menu.
   const COLOURS = [
     { title: "Pip's Paint Pots", description: "Mix paint to colour the guinea pigs' hutch, bows and coats — then warm and cool colours, opposites, and mixing light. Earns stars for the garden.", emoji: "🎨", color: "#e0567c", file: "https://andrewlord311-sudo.github.io/PipsPaintPots/", comingSoon: false }
+  ];
+
+  const WORLD = [
+    { title: "Hello, World!", description: "Spin the globe and fly to thirty-four places with Melody and Barnaby. Seven map games too.", emoji: "🌍", color: "#3fa7d6", file: "/geography/hello-world/", comingSoon: false },
+    { title: "World puzzles", description: "Colouring, pairs, jigsaws, quizzes, mazes and more, all about places around the world.", emoji: "🧩", color: "#3fa860", file: "/geography/activities/play/", comingSoon: false }
   ];
 
   // Five separate games inside one app, reached by deep link (?game=...).
@@ -342,6 +353,7 @@
   renderGrid(FUN_GAMES, document.getElementById('grid-fun'));
   renderGrid(PHONICS, document.getElementById('grid-phonics'));
   renderGrid(MATHS, document.getElementById('grid-tables'));
+  renderGrid(WORLD, document.getElementById('grid-world'));
   renderGrid(COLOURS, document.getElementById('grid-colours'));
 
   // ---- Tabs ----

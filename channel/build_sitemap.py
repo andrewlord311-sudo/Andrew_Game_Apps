@@ -24,6 +24,7 @@ edited = {l[3:].strip('"') for l in git('status', '--porcelain').splitlines()}
 out = ROOT / 'sitemap.xml'
 old = dict(re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', out.read_text())) if out.exists() else {}
 
+PUBLIC.append('geography/*.html')
 rows = []
 for f in git('ls-files', '*.html').splitlines():
     if not any(fnmatch.fnmatch(f, p) for p in PUBLIC) or any(fnmatch.fnmatch(f, p) for p in SKIP) or (GAME_DIR.match(f) and f not in published | EXTRA) or not (ROOT / f).exists():

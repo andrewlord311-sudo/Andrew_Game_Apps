@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Melody &amp; Barnaby: free learning adventures for children</title>
-<meta name="description" content="Free learning adventures for children aged about 4 to 8 — music, phonics and maths with Melody the songbird and Barnaby the bear. No sign-up, no adverts.">
+<meta name="description" content="Free learning adventures for children aged about 4 to 8 — music, phonics, maths and geography with Melody the songbird and Barnaby the bear. No sign-up, no adverts.">
 <meta name="theme-color" content="#9fd6fb">
 <link rel="canonical" href="https://melodyandbarnaby.com/">
 <meta property="og:title" content="Melody &amp; Barnaby: free learning adventures for children">
-<meta property="og:description" content="Free learning adventures for children aged about 4 to 8 — music, phonics and maths with Melody the songbird and Barnaby the bear. No sign-up, no adverts.">
+<meta property="og:description" content="Free learning adventures for children aged about 4 to 8 — music, phonics, maths and geography with Melody the songbird and Barnaby the bear. No sign-up, no adverts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://melodyandbarnaby.com/">
 <meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
@@ -142,6 +142,13 @@ h1{font-size:clamp(40px,min(6vw,8.5vh),84px);line-height:1;max-width:11.5em;lett
 .card.c-phonics{--bg:#2dd4bf}
 .card.c-maths{--bg:#8c8ffb}
 .card.c-maths a{color:#fff}
+.card.c-world{--bg:#7cc8ee}
+@media(min-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1160px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* ---------- Hello, World! ---------- */
+.world{background:#d8f1fb;padding-block:clamp(52px,7vw,96px)}
+.world .screen img{display:block;width:100%;height:auto}
+@media(min-width:861px){.world .feature>:first-child{order:2}}
 
 /* ---------- puzzles ---------- */
 .puzzles{background:#fff7e6;padding-block:clamp(52px,7vw,96px)}
@@ -237,11 +244,11 @@ footer .logo span span{color:var(--bow)}
   </div>
   <header class="in">
     <a class="logo" href="/"><span class="faces" aria-hidden="true"></span><span>Melody &amp; Barnaby<span>Learning adventures</span></span></a>
-    <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav>
+    <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/geography/">Geography</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav>
   </header>
   <div class="in copy">
     <h1>Learn, play and explore, one little adventure at a time</h1>
-    <p>Free learning adventures for children aged about 4 to 8 — music, phonics and maths with Melody the songbird and Barnaby the bear. No sign-up, no adverts.</p>
+    <p>Free learning adventures for children aged about 4 to 8 — music, phonics, maths and geography with Melody the songbird and Barnaby the bear. No sign-up, no adverts.</p>
     <div class="acts">
       <a class="btn main" href="/#nuggets"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>Start with music</a>
       <a class="btn" href="#subjects">Explore the subjects</a>
@@ -264,14 +271,23 @@ footer .logo span span{color:var(--bow)}
     </div>
   </section>
 
+  <section class="world" id="world">
+    <div class="in feature">
+      <a class="screen" href="/geography/hello-world/"><img src="/geography/pictures/globe.jpg" width="1280" height="704" alt="A paper globe with pictures of places to visit, and Melody and Barnaby in a hot-air balloon" loading="lazy"></a>
+      <div><p class="when">New: geography, ages 4 to 8</p><h2>Hello, World!</h2><p>Spin the globe and fly off with Melody and Barnaby. Climb the Eiffel Tower, meet the polar bears and zoom in to find the UK. There are thirty-four places and seven map games, and 112 free sheets to print.</p>
+        <div class="acts"><a class="btn main" href="/geography/hello-world/">Spin the globe</a><a class="btn" href="/geography/activities/">Puzzles and sheets</a></div></div>
+    </div>
+  </section>
+
   <section class="subjects" id="subjects">
     <div class="in">
       <h2>Choose a subject</h2>
-      <p class="lead">Three subjects to explore, all free, all with Melody and Barnaby along for the ride.</p>
+      <p class="lead">Four subjects to explore, all free, all with Melody and Barnaby along for the ride.</p>
       <ul class="cards">
         <li class="card c-music"><span class="tag">Ages 4 to 7</span><h3>Music</h3><p>The Music Nuggets pathway: learn to read music, one little Nugget at a time. Watch the lesson, then play its game.</p><a href="/#nuggets">Start with music</a></li>
         <li class="card c-phonics"><span class="tag">Ages 4 to 5</span><h3>Phonics</h3><p>Letter sounds, blending and first reading, with games that build up step by step.</p><a href="/phonics/">Start with phonics</a></li>
         <li class="card c-maths"><span class="tag">Ages 7 to 8</span><h3>Maths</h3><p>Times tables and column sums, practised little and often until they stick.</p><a href="/maths/">Start with maths</a></li>
+        <li class="card c-world"><span class="tag">Ages 4 to 8</span><h3>Geography</h3><p>Spin a paper globe, fly to thirty-four places and find out how the world works. Then print the puzzles and sheets.</p><a href="/geography/">Start with geography</a></li>
       </ul>
     </div>
   </section>
@@ -314,7 +330,7 @@ footer .logo span span{color:var(--bow)}
     <div class="in two">
       <div><h2>For grown-ups</h2><p class="lead">A gentle first step into learning, for children at home, in a class or having piano lessons.</p></div>
       <dl>
-        <div><dt>What does it cost?</dt><dd>Nothing. The lessons are free on YouTube, and the games are free here, with no sign-up and no adverts in them. The same free, no-sign-up promise covers phonics and maths too. <a href="/privacy/" style="color:inherit">Read what we do and don't collect.</a></dd></div>
+        <div><dt>What does it cost?</dt><dd>Nothing. The lessons are free on YouTube, and the games are free here, with no sign-up and no adverts in them. The same free, no-sign-up promise covers phonics, maths and geography too. <a href="/privacy/" style="color:inherit">Read what we do and don't collect.</a></dd></div>
         <div><dt>Do we need a piano?</dt><dd>No. The games have a piano on the screen. If you have a real one, even better.</dd></div>
         <div><dt>Crotchet or quarter note?</dt><dd>Both. We use the British names and give the American ones too.</dd></div>
         <div><dt>When is the next one?</dt><dd>New Nuggets come out on Wednesdays and Saturdays.</dd></div>
@@ -330,7 +346,7 @@ footer .logo span span{color:var(--bow)}
 <footer>
   <div class="in">
     <p>Melody &amp; Barnaby — free learning adventures for young children &middot; melodyandbarnaby.com &middot; © Andrew Lord 2026</p>
-    <nav aria-label="More"><a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a><a href="https://www.instagram.com/melodyandbarnaby">Instagram</a><a href="/music/arcade.html">Lesson games</a><a href="/music/tests/">Music checks</a><a href="/arcade/">Arcade — all games</a><a href="/my-nuggets/">My stickers</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/privacy/">Privacy and contact</a></nav>
+    <nav aria-label="More"><a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a><a href="https://www.instagram.com/melodyandbarnaby">Instagram</a><a href="/music/arcade.html">Lesson games</a><a href="/music/tests/">Music checks</a><a href="/arcade/">Arcade — all games</a><a href="/my-nuggets/">My stickers</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/geography/">Geography</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/privacy/">Privacy and contact</a></nav>
   </div>
 </footer>
 

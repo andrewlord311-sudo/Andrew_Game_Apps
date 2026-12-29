@@ -24,6 +24,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:20px;pa
 nav{display:flex;flex-wrap:wrap;gap:4px clamp(14px,2.4vw,30px);font-weight:700}
 nav a{text-decoration:none;padding:10px 2px;border-bottom:3px solid transparent;white-space:nowrap;min-height:52px;display:inline-flex;align-items:center}
 nav a:hover,nav a[aria-current]{border-color:var(--ink)}
+@media(max-width:600px){header nav{gap:4px 12px;font-size:16px}}
 h1{font:400 clamp(40px,6vw,76px)/1.03 'Fredoka One',sans-serif;margin:clamp(24px,5vw,56px) 0 12px;text-wrap:balance}
 .lead{max-width:30em;font-size:1.12em}
 .grid{list-style:none;margin:clamp(30px,5vw,54px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,34px)}
@@ -51,7 +52,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 <body>
 <div class="in"><header>
  <a class="logo" href="/"><span class="faces" aria-hidden="true"></span><span>Melody &amp; Barnaby's<span>Learning adventures</span></span></a>
- <nav aria-label="Main"><a href="/">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav>
+ <nav aria-label="Main"><a href="/">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/geography/">Geography</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav>
 </header>
 <main id="top">
 <h1>Privacy and contact</h1>
@@ -65,7 +66,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 </ul>
 
 <h2>What the games remember on your device</h2>
-<p>The games save the stars a child earns in the browser on that device (this is called local storage). It never leaves the device, and clearing the browser's site data removes it. Stars are kept separately for each web address.</p>
+<p>The games save the stars a child earns in the browser on that device (this is called local storage). In Hello, World! it also remembers your passport stamps and where you put your house on the globe. It never leaves the device, and clearing the browser's site data removes it. Stars are kept separately for each web address.</p>
 
 <h2>Counting how many times a page is opened</h2>
 <p>Each page sends one small message to a counter, so we can see which games and pages are used. The message holds the page's name, a yes or no for whether it is the first page opened in this visit, and, for that first page only, one rough word for how you arrived: <em>search</em>, <em>YouTube</em>, <em>social</em>, <em>direct</em> or <em>other</em>. We never receive or keep the address of the page you came from. The music check pages (Nugget Check) also send a bare count, with no answers, scores or names, when a check is started, when it is finished and when it is passed. Nothing else is sent. It uses no cookies and no identifying number, and we do not keep IP addresses. <strong>No personal data is recorded.</strong> We never see who visited.</p>
@@ -78,10 +79,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 
 <h2>Contact</h2>
 <p>Questions? Message us on <a href="https://www.instagram.com/melodyandbarnaby">Instagram</a> or leave a comment on <a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a>. An email address is coming soon.</p>
-<p class="updated">Written by Andrew Lord. Last updated 12 December 2026.</p>
+<p class="updated">Written by Andrew Lord. Last updated 29 December 2026.</p>
 </div>
 </main></div>
-<footer><div class="in"><span>Melody &amp; Barnaby — free learning adventures for young children · melodyandbarnaby.com</span><span><a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a> · <a href="https://www.instagram.com/melodyandbarnaby">Instagram</a> · <a href="/music/arcade.html">Lesson games</a> · <a href="/arcade/">Arcade — all games</a> · <a href="/#nuggets">Music</a> · <a href="/phonics/">Phonics</a> · <a href="/maths/">Maths</a> · <a href="/puzzles/">Puzzles</a> · <a href="/print/">Print</a> · <a href="/privacy/">Privacy and contact</a> · Arrangements © Andrew Lord 2026</span></div></footer>
+<footer><div class="in"><span>Melody &amp; Barnaby — free learning adventures for young children · melodyandbarnaby.com</span><span><a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a> · <a href="https://www.instagram.com/melodyandbarnaby">Instagram</a> · <a href="/music/arcade.html">Lesson games</a> · <a href="/arcade/">Arcade — all games</a> · <a href="/#nuggets">Music</a> · <a href="/phonics/">Phonics</a> · <a href="/maths/">Maths</a> · <a href="/geography/">Geography</a> · <a href="/puzzles/">Puzzles</a> · <a href="/print/">Print</a> · <a href="/privacy/">Privacy and contact</a> · Arrangements © Andrew Lord 2026</span></div></footer>
 <script src="/music/mascots.js"></script>
 <script>document.querySelector(".faces").innerHTML=MASCOTS.html("melody")+MASCOTS.html("barnaby")</script>
 <script src="/music/hit-counter.js" defer></script>

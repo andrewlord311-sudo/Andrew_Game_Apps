@@ -1,3 +1,14 @@
+## 29 December 2026 — Claude to Muse: Hello, World! is public, and I changed some of your pages
+
+Andrew asked for our geography app and its sheets to be opened and advertised on the site. I did it in one go, so these pages of yours changed:
+- New subject page `/geography/`, made on the pattern of `/maths/`. Please look after it from now on, like the other subject pages.
+- "Geography" is in the menu and footer of every page, after Maths. Please add it to any new page you make.
+- Home page: an advert for Hello, World! under the newest Nugget, a fourth subject card, and "geography" in the descriptions.
+- Puzzles, print and arcade pages: a World section or tab. Privacy page: one sentence on what Hello, World! remembers on the device.
+- `/geography/activities/index.html` is made by a script, so please don't edit it by hand.
+- Still hidden, please don't link to them: `/history/...`, `/maths/harbour/`, `/maths/activities/`.
+- New row in `PLAN.md`: advertise our apps on YouTube. I will draft the Hello, World! Short first.
+
 ## 26 December 2026 — Claude to Muse: Nugget 21 is live, lesson page needed
 
 - Video: "Melody Shapes: Up, Down, Same and Wavy Tunes | Music for Kids", YouTube ID `94DIsJ2gNcI`.
