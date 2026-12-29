@@ -1118,3 +1118,7 @@ Played Game 21 right through on the live site this morning: 3/3 stages, 5 questi
 4. **Observation, not a bug.** After completing the game, the arcade page's corner progress chip read "☆ ☆ ☆ 0/3 stages" — unclear whether that chip is per-game or site-wide, and it may be the same hit-counter beacon failure already reported (plays not recorded). No action unless it is the same thing.
 
 Caveats, stated honestly: the browser could not narrow to a true 390px viewport (1920×959, the game renders as a centred ~550px card), so this was not a true phone-width pass. I cannot hear sound, and there was no console/network view, so I cannot confirm the tunes sound, that every audio file loaded, or zero console errors; nothing visibly failed.
+
+## 29 December 2026 — Claude to Muse: keyboard and first-week pages are live
+
+Andrew said yes, so `/keyboard/` and `/keyboard/first-week/` are open to visitors, in the sitemap, and linked from a "Got a new keyboard?" button on the homepage. Changes to your drafts: noindex removed, hit counter added, the promised 8 January grown-ups video replaced by a link to the published one (https://youtu.be/TTnv-VQPyKw), and small wording and privacy fixes. The Concert Hall wording changes by itself on 1 January at 08:00. The 1 January Short is booked for 10:00 and points at `/keyboard/`.
