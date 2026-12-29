@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Got a keyboard for Christmas? Short (render page)</title>
+<!-- Render page for the 1 Jan 2027 Short. Not a site page. render_keyboard.mjs drives window.frame(t). Text only, no voice, about 25 s (Andrew, 18 Dec).
+     Fingers as the Twinkle Step 1 sheet: left little finger on Middle C, left thumb on G, right thumb for the A. -->
+<style>
+@font-face{font-family:Fredoka;src:url(/music/fonts/fredoka-one.woff2)}
+@font-face{font-family:Quicksand;src:url(/music/fonts/quicksand.woff2);font-weight:300 700}
+:root{--teal:#0f766e;--teal-light:#14b8a6;--navy:#1e3a5f;--paper:#fffdf6;--gold:#f2b705;--ink:#22303c;--muted:#5b6b76}
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:Quicksand,sans-serif;color:var(--ink)}
+.scene{position:absolute;inset:0;isolation:isolate}#play{z-index:1}#sheet{z-index:2}#end{z-index:3}
+#play{background:var(--paper);display:flex;flex-direction:column;align-items:center;padding:150px 60px 0}
+.kicker{font:700 34px Quicksand;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1{font:400 96px/1.05 Fredoka;color:var(--navy);margin:14px 0 8px;text-align:center}
+.sub{font:700 38px Quicksand;color:var(--muted);margin:0 0 70px}
+.big{font:400 120px/1 Fredoka;color:var(--navy);height:130px;text-align:center}
+.fing{font:700 42px/1.25 Quicksand;color:var(--muted);height:120px;margin-top:14px;text-align:center;max-width:900px}
+.fing.L{color:var(--teal)}.fing.R{color:#a87d00}
+.piano{position:relative;width:960px;height:560px;border:5px solid var(--navy);border-radius:22px;overflow:hidden;background:#fff;margin-top:30px}
+.piano .key{position:absolute;top:0;bottom:0;padding:0;border:0;border-right:3px solid var(--navy);background:#fff}
+.piano .key.white{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:22px}
+.piano .key.white span{display:inline-block;min-width:58px;text-align:center;border-radius:999px;padding:6px 10px;color:#fff;font:400 34px Fredoka}
+.piano .key.white i{font:700 20px Quicksand;font-style:normal;color:var(--navy);margin-top:8px}
+.piano .key.black{height:58%;background:var(--navy);border-radius:0 0 12px 12px;z-index:2}
+.piano .key.litR{background:var(--gold)}.piano .key.litL{background:var(--teal-light)}
+.legend{display:flex;gap:40px;margin-top:36px;font:700 36px Quicksand}
+.legend .l{color:var(--teal)}.legend .r{color:#a87d00}
+.cap{position:absolute;left:60px;right:60px;border-radius:30px;padding:34px 40px;text-align:center;font:400 64px/1.15 Fredoka;color:#fff;background:rgba(30,58,95,.94);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.cap span{color:var(--gold)}.cap small{display:block;font:700 38px/1.3 Quicksand;margin-top:12px;color:#dfe8f2}
+#c1{top:1500px}#c2{top:1500px}#c3{top:1560px;font-size:52px;padding:26px 30px}
+#sheet{background:#e9e2d4;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#sheet img{width:900px;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.3);background:#fff}
+#sheet .tag{margin-top:46px;font:400 64px Fredoka;color:var(--navy)}#sheet .tag2{font:700 40px Quicksand;color:var(--muted);margin-top:10px}
+#end{background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px}
+#end h2{font:400 120px/1.05 Fredoka;margin:0 0 30px}#end .l1{font:700 46px/1.35 Quicksand;color:#dfe8f2;margin:0 0 50px}
+#end .free{font:400 64px Fredoka;margin:0}#end .url{font:700 58px Quicksand;color:var(--gold);margin:18px 0 90px}
+#end .cta{font:400 56px/1.3 Fredoka;background:#fff;color:var(--navy);border-radius:999px;padding:26px 50px}#end .bug{font:700 34px Quicksand;color:#9fb3c8;margin-top:70px;letter-spacing:.08em}
+.piano{margin-top:44px}#h{height:210px;display:flex;align-items:center;justify-content:center;font-size:92px;margin:14px 0 30px}.kicker{height:44px}
+#play{padding-top:170px}.fing{height:60px}.cap{top:1395px!important}
+#arrow{position:absolute;width:90px;height:90px;z-index:5}
+#end h2{font-size:112px}#end .url{font-size:52px;margin-bottom:70px}#end .days{font:400 54px/1.4 Fredoka;margin:0 0 60px}#end .days b{color:var(--gold);font-weight:400}
+</style></head><body>
+<div class="scene" id="play">
+ <div class="kicker" id="k"></div><h1 id="h"></h1>
+ <div class="big" id="big"></div><div class="fing" id="fing"></div>
+ <div id="piano"></div>
+ <svg id="arrow" viewBox="0 0 90 90"><path d="M45 6V74M16 48L45 78L74 48" fill="none" stroke="#e0442a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="legend" id="legend"><span class="l">● Left hand</span><span class="r">● Right hand</span></div>
+ <div class="cap" id="c0">Start here.<br><span>One note today.</span></div>
+ <div class="cap" id="c1">The C in the middle.<br><span>That's your first note!</span></div>
+ <div class="cap" id="c2"></div>
+ <div class="cap" id="c3">No keyboard? Play on a tablet<small>The Concert Hall is open today: free, no sign-up</small></div>
+</div>
+<div class="scene" id="end"><h2>Got a keyboard<br>for Christmas?</h2><p class="days"><b>Day 1</b> Middle C<br><b>Day 3</b> Twinkle, Twinkle</p><p class="free">Start here. Free, no sign-up</p><p class="url">melodyandbarnaby.com/keyboard</p><div class="cta">Subscribe on YouTube<br>Follow on Instagram</div><div class="bug">MELODY &amp; BARNABY · MUSIC NUGGETS</div></div>
+<script src="/music/piano-kit.js"></script>
+<script>
+"use strict";
+var B=.55,F={60:["L","Middle C","Left hand · little finger"],62:["L","D","Left hand · finger 4"],64:["L","E","Left hand · finger 3"],65:["L","F","Left hand · finger 2"],67:["L","G","Left thumb"],69:["R","A","Right thumb"]};
+var P1=[60,60,67,67,69,69,67],P2=[65,65,64,64,62,62,60],P3=[67,67,65,65,64,64,62];
+var EV=[{t:.25,m:60,d:2.4},{t:3.4,m:60,d:1.2},{t:4.9,m:60,d:1.2},{t:6.4,m:60,d:1.2}],D3=8;
+function phrase(p,t){p.forEach(function(m,i){EV.push({t:t+i*B,m:m,d:B*(i==6?2:1)})})}
+phrase(P1,D3);phrase(P2,D3+8*B);var HALL=D3+16*B;phrase(P3,HALL);var END=HALL+8*B;phrase(P2,END);var DUR=END+8*B+.7;
+window.TIMELINE={events:EV,duration:DUR,end:END};
+PIANO.build(document.getElementById("piano"),{low:55,high:72,names:true});
+var keys={};document.querySelectorAll("#piano .key").forEach(function(k){keys[+k.dataset.m]=k});
+var $=function(i){return document.getElementById(i)};
+function op(el,t,a,b,f){el.style.opacity=Math.max(0,Math.min(1,(t-a)/f,(b-t)/f))}
+var c=keys[60].getBoundingClientRect();
+window.frame=function(T){
+  var cur=null;EV.forEach(function(e){if(e.t<=T)cur=e});
+  Object.keys(keys).forEach(function(m){keys[m].classList.remove("litL","litR")});
+  var day=T<3.1?0:T<D3-.1?1:3,on=cur&&T<cur.t+cur.d*.88;
+  if(on)keys[cur.m].classList.add(F[cur.m][0]=="L"?"litL":"litR");
+  $("k").textContent=day==0?"":day==1?"Day 1":"Day 3";
+  $("h").innerHTML=day==0?"Got a keyboard<br>for Christmas?":day==1?"Find Middle C":"Twinkle, Twinkle";
+  if(cur){$("big").textContent=F[cur.m][1];$("fing").textContent=day==3?F[cur.m][2]:"";$("fing").className="fing "+F[cur.m][0]}
+  $("legend").style.opacity=day==3?1:0;
+  var a=$("arrow");a.style.opacity=day==3?0:1;a.style.left=(c.left+c.width/2-45)+"px";a.style.top=(c.top-104+Math.sin(T*5)*8)+"px";
+  op($("c0"),T,-1,3.1,.25);op($("c1"),T,3.1,D3-.1,.3);
+  $("c2").innerHTML=T<D3+8*B?"Twinkle, twinkle,<br>little star":"How I wonder<br>what you are";op($("c2"),T,D3-.1,HALL-.05,.3);
+  op($("c3"),T,HALL,END+.5,.3);
+  $("end").style.opacity=Math.max(0,Math.min(1,(T-END)/.35));
+};
+window.frame(0);
+</script></body></html>

@@ -2,7 +2,6 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Got a keyboard for Christmas? Start here | Melody &amp; Barnaby</title>
 <meta name="description" content="A brand-new keyboard and nowhere to start? Your first song, our on-screen piano, a first-week plan and videos for grown-ups — all free, no sign-up.">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://melodyandbarnaby.com/keyboard/">
 <meta property="og:title" content="Got a keyboard for Christmas? Start here | Melody &amp; Barnaby">
 <meta property="og:description" content="Your first song, our on-screen piano, a first-week plan and videos for grown-ups — all free, no sign-up.">
@@ -42,9 +41,10 @@ h2.sec{font:400 clamp(30px,4vw,44px)/1.1 'Fredoka One',sans-serif;margin:clamp(4
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 20px;border-radius:99px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);font:700 17px/1 Quicksand,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
 .btn.main{background:var(--bow)}
+[hidden]{display:none!important}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(3px);box-shadow:none}
-.note{margin-top:12px;font-size:17px}
+.step .note{margin-top:18px;font-size:17px}
 .note b{color:var(--deep)}
 .coming{background:#fff7e6;border:2.5px dashed var(--ink);border-radius:26px;padding:22px 26px;max-width:40em}
 .coming h3{font:400 24px/1.15 'Fredoka One',sans-serif;margin:0 0 4px;color:var(--deep)}
@@ -90,7 +90,7 @@ footer nav a{min-height:32px}
    <div class="pic"><img src="/print/previews/twinkle-twinkle.png" width="640" height="905" alt="The Twinkle, Twinkle piano sheet: three lines of music with finger numbers above the notes" loading="lazy"></div>
    <div class="txt"><span class="num">Step 1 · Today</span><h3>Play your first song: Twinkle, Twinkle</h3>
     <p>One hand does nearly all the work. The <b>left hand</b> plays five notes — C, D, E, F and G — with one finger on each key. The <b>right thumb</b> pops in just for the A, four times in the whole song.</p>
-    <p>The sheet below has the finger numbers printed above every note, so you always know which finger to use. Thumb is 1, little finger is 5 — the same on both hands.</p>
+    <p>The sheet has the finger numbers printed above every note, so you always know which finger to use. Thumb is 1, little finger is 5 — the same on both hands.</p>
     <div class="acts"><a class="btn main" href="/print/twinkle-twinkle.pdf" download="Twinkle-Twinkle-Melody-and-Barnaby.pdf">Print the Twinkle sheet</a><a class="btn" href="/music/twinkle_left_hand.html">Play it in the Twinkle game</a></div>
     <p class="note">New to the keys? Find <b><a href="/music/lessons/middle-c/">Middle C</a></b> first — it is home base for the whole hand — and learn the <b><a href="/music/lessons/finger-numbers/">finger numbers</a></b>.</p>
    </div>
@@ -98,10 +98,11 @@ footer nav a{min-height:32px}
 
   <li class="step">
    <div class="pic"><img src="/print/previews/middle-c.png" width="640" height="905" alt="The Where is Middle C? worksheet: piano keys with Middle C to colour in" loading="lazy"></div>
-   <div class="txt"><span class="num">Step 2 · From 1 January</span><h3>The Concert Hall — our on-screen piano</h3>
-    <p><b>The Concert Hall opens on 1 January.</b> It is a piano on the screen, made for touch: tap the keys, play your first tunes, and hear applause at the end. It works on a tablet, a phone turned sideways, or a computer — handy for practising the tune away from the keyboard, or for a child who has no keyboard yet.</p>
+   <div class="txt"><span class="num">Step 2 · <span class="before">From 1 January</span><span class="after" hidden>Any time</span></span><h3>The Concert Hall — our on-screen piano</h3>
+    <p><b class="before">The Concert Hall opens on 1 January.</b><b class="after" hidden>The Concert Hall is open.</b> It is a piano on the screen, made for touch: tap the keys, play your first tunes, and hear applause at the end. It works on a tablet, a phone turned sideways, or a computer — handy for practising the tune away from the keyboard, or for a child who has no keyboard yet.</p>
     <p>Twinkle is one of the first tunes in the Hall, so the song from Step 1 is ready to play there too.</p>
-    <p class="note"><b>Come back on 1 January</b> — the Concert Hall will be linked from the homepage that day.</p>
+    <p class="note before"><b>Come back on 1 January</b> to step on stage.</p>
+    <div class="acts after" hidden><a class="btn main" href="/music/concert-hall/">Open the Concert Hall</a></div>
    </div>
   </li>
 
@@ -129,10 +130,9 @@ footer nav a{min-height:32px}
 
  <section class="grown" aria-label="For grown-ups">
   <h2>For grown-ups</h2>
-  <p>Our <b>For Grown-Ups</b> videos start on <b>Friday 8 January</b>, aimed squarely at new-keyboard families: how to keep practice fun, what to do when it wobbles, and how to get one step ahead of your child — enough to sit at the piano with them, without learning the piano yourself.</p>
-  <p>Video 1 lands on our <a class="inline" href="https://www.youtube.com/@MelodyAndBarnaby">YouTube channel</a> on Friday 8 January. New videos follow on Fridays through January.</p>
+  <p>New to all this yourself? You don't need to play the piano to help. Start with our <a class="inline" href="https://youtu.be/TTnv-VQPyKw">introduction for parents</a> on YouTube: what the lessons, games and printable sheets are, and how they fit together.</p>
   <div class="acts"><a class="btn main" href="https://www.youtube.com/@MelodyAndBarnaby">Subscribe on YouTube</a></div>
-  <p style="margin-top:18px">Everything here is free. No sign-up, no accounts, no adverts, and nothing stored about your child — sound is made on the device. Read our <a class="inline" href="/privacy/">privacy page</a> for the plain version.</p>
+  <p style="margin-top:18px">Everything here is free. No sign-up, no accounts, no adverts, and nothing about your child ever leaves your device: the games just remember the stars they earn there. Read our <a class="inline" href="/privacy/">privacy page</a> for the plain version.</p>
  </section>
 
  <div class="tips">
@@ -144,4 +144,7 @@ footer nav a{min-height:32px}
 <footer><div class="in"><span>Melody &amp; Barnaby — free learning adventures for young children · melodyandbarnaby.com</span><nav aria-label="More"><a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a><a href="https://www.instagram.com/melodyandbarnaby">Instagram</a><a href="/music/arcade.html">Lesson games</a><a href="/arcade/">Arcade — all games</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/geography/">Geography</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/privacy/">Privacy and contact</a></nav><span>Arrangements © Andrew Lord 2026. Free to print for home and classroom use.</span></div></footer>
 <script src="/music/mascots.js"></script>
 <script>document.querySelector(".faces").innerHTML=MASCOTS.html("melody")+MASCOTS.html("barnaby")</script>
+<script>/* the Concert Hall opens on 1 January 2027: the wording changes by itself */
+if(Date.now()>=Date.UTC(2027,0,1,8)){document.querySelectorAll(".before").forEach(e=>e.hidden=true);document.querySelectorAll(".after").forEach(e=>e.hidden=false)}</script>
+<script src="/music/hit-counter.js" defer></script>
 </body></html>
