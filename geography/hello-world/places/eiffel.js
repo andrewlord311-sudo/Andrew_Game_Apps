@@ -22,7 +22,7 @@
   HD.place({
     id: 'eiffel', name: 'the Eiffel Tower', short: 'Eiffel', where: [2.29, 48.86], lean: [-.55, .84], cont: 'eu', stamp: stamp, steps: [build], idea: 'idea', more: ['m1', 'm2', 'm3'],
     L: {
-      start: 'Build the tower! Which part goes at the bottom?', low: 'Not that one yet. Start at the bottom and go up.', up: 'Good strong legs! What goes on top?', tall: 'The Eiffel Tower! It is made of iron.', sun: 'Watch the red line. Hold the sun to warm the tower.', grow: 'It grew! On a hot day it gets taller, by about as much as a pencil.',
+      start: 'Build the tower! Which part goes at the bottom?', low: 'Not that one yet. Start at the bottom and go up.', up: 'Good strong legs! What goes on top?', tall: 'The Eiffel Tower! It is made of iron.', sun: 'Watch the red line. Hold the sun to warm the tower.', grow: 'It grew! On a hot day the tower gets a tiny bit taller.',
       q: 'What happens to the iron tower on a hot day?', a1: 'Yes! It grows a tiny bit taller.', a2: 'It would have to be much, much hotter to melt. Try again.', a3: 'It cannot walk to the beach! Try again.',
       idea: 'Iron grows a tiny bit when it gets warm.', m1: 'The Eiffel Tower is in Paris, the capital city of France.', m2: 'It is made of more than eighteen thousand pieces of iron.', m3: 'It was only meant to stay for twenty years. People liked it so much that they kept it.'
     },

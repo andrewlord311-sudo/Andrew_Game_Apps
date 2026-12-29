@@ -6,7 +6,7 @@
 
 **Checked**
 - Zoom: buttons, a real two-finger pinch in Chrome, the wheel, tapping land, every place tappable, 61 pictures a second close up (`tools/zoom.mjs`).
-- The twenty new places: facts from Wikipedia, except how much the Eiffel Tower grows (general knowledge; the page gives the sideways lean, 18 cm). The ropes at Rapa Nui are told as an idea scientists tested, not as certain.
+- The twenty new places: facts from Wikipedia, and the Eiffel Tower’s own website for its growth in the heat. How much it grows is disputed (a few millimetres there, 12 to 15 cm elsewhere), so since 29 December the app gives no size. The ropes at Rapa Nui are told as an idea scientists tested, not as certain.
 - Not checked: a real iPad, and people from the places shown.
 - The sheets and on-screen puzzles cover all thirty-four places (29 December).
 - Every place and game played to the end by a robot in Safari's engine (tablet size, with wrong moves) and in Chrome (small phone size, with random taps).

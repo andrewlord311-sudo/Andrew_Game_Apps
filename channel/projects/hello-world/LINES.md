@@ -495,7 +495,7 @@
 - `up` Good strong legs! What goes on top?
 - `tall` The Eiffel Tower! It is made of iron.
 - `sun` Watch the red line. Hold the sun to warm the tower.
-- `grow` It grew! On a hot day it gets taller, by about as much as a pencil.
+- `grow` It grew! On a hot day the tower gets a tiny bit taller.
 - `q` What happens to the iron tower on a hot day?
 - `a1` Yes! It grows a tiny bit taller.
 - `a2` It would have to be much, much hotter to melt. Try again.
