@@ -1,18 +1,19 @@
 # Puzzles and sheets for the three worlds
 
-Built 28 Dec 2026 (Claude). Printable sheets and on-screen puzzles for History Detectives, Tenpenny Harbour and Hello, World!
+Built 28 Dec 2026 (Claude). On 29 Dec the World set grew from 53 to 112 sheets, for the twenty new landmarks. Printable sheets and on-screen puzzles for History Detectives, Tenpenny Harbour and Hello, World!
 **Online but hidden** (noindex, nothing links to them) until Andrew says yes.
 
 | World | Page | Sheets |
 |---|---|---|
 | History Detectives | `/history/activities/` | 47 |
 | Tenpenny Harbour | `/maths/activities/` | 60 |
-| Hello, World! | `/geography/activities/` | 53 |
+| Hello, World! | `/geography/activities/` | 112 |
 
 Each page has nine on-screen puzzles (colouring, pairs, swap jigsaw, quiz at three levels, word search, put in order, maze, dot to dot, picture sudoku), every sheet as its own PDF, five packs and an answers PDF.
 
 ## Where things are
 - `sheets/`: what is on the sheets. `quiz.cjs` holds every quiz question, for paper and screen. `lib.cjs` is the building blocks.
+- `sheets/landmarks.cjs`: the World sheets for the twenty landmarks, called from `world.cjs`.
 - `tools/`: the makers and the checker.
 - `/puzzles/kit/`: the on-screen engine shared by the three worlds.
 
@@ -25,4 +26,4 @@ Serve the repo (`python3 -m http.server 8130`), then in `tools/`, with `$T` a sc
 5. `node check_play.mjs http://localhost:8130 $T webkit` and again with `chrome`: plays every puzzle to the end, silently.
 
 ## Checked
-Every PDF is one A4 page; answers are worked out by the makers; every sudoku has one answer; 71 rounds played through in Safari's engine (iPad size) and Chrome (phone size). **Not checked:** real paper, a real iPad, the reading voice, a real child.
+Every PDF is one A4 page; answers are worked out by the makers; every sudoku has one answer; 104 rounds played through in Safari's engine (iPad size) and Chrome (phone size). **Not checked:** real paper, a real iPad, the reading voice, a real child.

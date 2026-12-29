@@ -76,6 +76,44 @@ exports.world = {
     { q: 'What does a map show?', a: ['A place from above', 'A place from underneath', 'What happened yesterday'], why: 'From above, a house is all roof.' }
   ]
 };
+exports.landmarks = {
+  easy: [
+    { q: 'Which one is the Eiffel Tower?', a: ['This one', 'This one', 'This one'], p: ['w:st-eiffel', 'w:st-pisa', 'w:sp-pole'], why: 'It is in Paris, in France.' },
+    { q: 'Which building was made for a pharaoh?', a: ['A pyramid', 'A windmill', 'An opera house'], p: ['w:st-pyramids', 'w:st-windmills', 'w:st-sydney'], why: 'Pharaohs were kings of Egypt.' },
+    { q: 'What turns the sails of a windmill?', a: ['The wind', 'A hamster', 'An engine'], p: ['w:q-wind', 'w:q-hamster', 'w:q-engine'], why: 'The wind pushes the sails round.' },
+    { q: 'Who has a stripy tail and lives in Madagascar?', a: ['A lemur', 'A polar bear', 'A tortoise'], p: ['w:ba-lemur', 'w:an-polarbear', 'w:ga-t1'], why: 'Lemurs love the morning sun.' },
+    { q: 'Which animal carries loads in Peru?', a: ['A llama', 'A penguin', 'A cow'], p: ['w:mp-llama', 'w:an-penguin', 'w:wm-cow'], why: 'Llamas nibble the grass too.' },
+    { q: 'Which beak is best for cracking hard seeds?', a: ['A strong beak', 'A thin beak', 'A long beak'], p: ['w:ga-f0', 'w:ga-f1', 'w:ga-f2'], why: 'A beak suits the food it eats.' },
+    { q: 'What do polar bears wait for at Churchill?', a: ['Ice on the sea', 'A bus', 'A coat'], p: ['w:q-ice', 'w:q-bus', 'w:q-coat'], why: 'They walk out on the ice to find food.' },
+    { q: 'Which shape has six sides?', a: ['This one', 'This one', 'This one'], p: ['w:q-hex', 'w:q-tri', 'w:q-round'], why: 'It is a hexagon.' },
+    { q: 'What makes a rainbow?', a: ['Sun and water drops', 'A tin of paint', 'The Moon and a sock'], p: ['w:q-sundrop', 'w:q-paint', 'w:q-moonsock'], why: 'You can see lots of rainbows at Victoria Falls.' },
+    { q: 'How did Great Wall guards send a message?', a: ['With fire', 'With a phone', 'With a penguin'], p: ['w:q-fire', 'w:q-phone', 'w:q-penguin'], why: 'The guards on the next tower saw the fire and the smoke.' }
+  ],
+  middle: [
+    { q: 'Which city has the Eiffel Tower?', a: ['Paris', 'London', 'Rome'], why: 'Paris is the capital city of France.' },
+    { q: 'Which country has the pyramids at Giza?', a: ['Egypt', 'China', 'Canada'], why: 'Egypt is in Africa.' },
+    { q: 'What is the highest mountain in the world?', a: ['Mount Everest', 'Ben Nevis', 'Uluru'], why: 'Ben Nevis is the highest in the UK.' },
+    { q: 'Which country gave the Statue of Liberty as a present?', a: ['France', 'Egypt', 'Australia'], why: 'She came by ship, in more than two hundred boxes.' },
+    { q: 'Why does the Tower of Pisa lean?', a: ['The ground was soft', 'It was very windy', 'It was tired'], why: 'The soft ground sank under one side.' },
+    { q: 'What is the Great Wall of China for?', a: ['Keeping enemies out', 'Keeping the sea out', 'Growing flowers'], why: 'Guards watched from its towers.' },
+    { q: 'What moves a ship up in a canal lock?', a: ['Water filling the lock', 'A lift', 'Lots of birds'], why: 'The ship floats up on the water.' },
+    { q: 'Where does a baobab tree keep its water?', a: ['In its trunk', 'In its flowers', 'In a bucket'], why: 'It saves water for the dry time.' },
+    { q: 'How did people make Petra?', a: ['They carved it out of rock', 'They built it with bricks', 'They made it from sand'], why: 'They began at the top.' },
+    { q: 'Which of these did nature make?', a: ['The Giant’s Causeway', 'The Taj Mahal', 'The Panama Canal'], why: 'Hot lava cooled and cracked into columns.' }
+  ],
+  tricky: [
+    { q: 'You are standing at the South Pole. Which way can you walk?', a: ['Only north', 'Only south', 'North, south, east or west'], why: 'You cannot go any further south.' },
+    { q: 'What does the Eiffel Tower do on a very hot day?', a: ['It grows a tiny bit', 'It melts', 'It turns green'], why: 'Iron gets a tiny bit bigger when it is warm.' },
+    { q: 'Why is the Statue of Liberty green?', a: ['Copper turns green in the air and rain', 'She was painted green', 'She is covered in grass'], why: 'She was shiny brown when she was new.' },
+    { q: 'How did Mount Everest get so high?', a: ['Two pieces of land pushed together', 'People piled up rocks', 'It fell from the sky'], why: 'It is still going up, very slowly.' },
+    { q: 'What do we call it when two sides match?', a: ['Symmetry', 'Geography', 'Gravity'], why: 'The Taj Mahal is a good example.' },
+    { q: 'Why does Uluru seem to change colour?', a: ['The light changes', 'People paint it', 'It gets cold'], why: 'It glows red when the sun goes down.' },
+    { q: 'Why do ships use the Panama Canal?', a: ['It is much shorter than going round South America', 'The water is warmer', 'To see the Pyramids'], why: 'It saves them a very long journey.' },
+    { q: 'How do scientists think the moai may have been moved?', a: ['Rocked along with ropes', 'Carried by birds', 'Pulled by a lorry'], why: 'They tested the idea with a big copy, and it worked.' },
+    { q: 'What shape did all the Sydney Opera House roofs come from?', a: ['One round ball', 'A box', 'A cone'], why: 'Each roof is like a piece of the same ball.' },
+    { q: 'Which people have looked after Uluru for thousands of years?', a: ['The Anangu', 'The Incas', 'The pharaohs'], why: 'It is a very special place to them.' }
+  ]
+};
 exports.maths = {
   easy: [
     { q: 'Which picture shows three?', a: ['Three', 'Two', 'Five'], n: [['m:shell-scallop', 3], ['m:shell-scallop', 2], ['m:shell-scallop', 5]], why: 'Count them: one, two, three.' },
