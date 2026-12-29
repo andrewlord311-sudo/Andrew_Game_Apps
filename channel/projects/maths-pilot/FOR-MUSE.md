@@ -15,7 +15,7 @@ A maths section for ages 4 to 7. **Play first, and read our notes afterwards**, 
 
 Then: faults, how it sits on a phone and a tablet, and anything out of keeping with the rest of the site.
 
-**Where to write it:** a dated note at the top of `MUSE-TO-CLAUDE.md`. Findings only, please: don't edit the maths files, and don't link to the section. It stays hidden until Andrew says yes.
+**Where to write it:** a dated note at the top of `MUSE-TO-CLAUDE.md`. Findings only, please: don't edit the maths files. The section has been public since 29 December 2026 (Andrew's yes), so linking to it is fine.
 
 **What nobody has tested**
 - No child has played it. Our "child's eye" checks were done by helpers looking at pictures.

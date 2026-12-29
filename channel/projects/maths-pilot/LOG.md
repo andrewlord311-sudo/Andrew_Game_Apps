@@ -69,3 +69,4 @@ Add to the end; never rewrite.
 - **23 Dec 2026, 03:34** Tall towers in Two Ropes fixed (they could cover the question). Last switch-on rehearsal: 214 links, 0 faults. All twenty pages live and noindex. `DONE.md` written. Finished; the switch waits for Andrew.
 - **23 Dec 2026, 07:45 to 13:30** Clarity round after Andrew played it: "Watch me, Your turn" in all twelve games, stories removed. Eight blind reviews (125 of 127 right alone at the end), two maths-checker passes, every fault fixed bar small ones noted in MANAGER.md. Tests made silent.
 - **23 Dec 2026** Andrew agreed the voice wish list ("Record all 11"): 344 characters, to be recorded on 6 January. Cap raised to 1,344; batch ready in `tools/voice/how.json`.
+- **29 Dec 2026** Andrew: "good, not perfect but good. Please publish". Switched on: 20 pages, 217 links checked, no faults. Also corrected the ages on the home page, added the harbour to the arcade, a line to the privacy page and a share picture.
