@@ -1,6 +1,6 @@
 # Hello, World!: every spoken line
 
-766 different lines, 34166 characters. Nothing recorded yet. Made by `tools/lines.mjs`.
+775 different lines, 34527 characters. Nothing recorded yet. Made by `tools/lines.mjs`.
 
 ## shared
 - `hello` Hello! Spin the world. Then tap a picture to fly there.
@@ -786,6 +786,22 @@
 - `oc` Oceania, the smallest one!
 - `an` Antarctica, along the bottom!
 - `true` You put the whole world together! This is how big the lands really are.
+
+## jigsaw
+- `go0` Put the land back on the world. Drag each piece to its gap.
+- `go1` Now five pieces. Drag each one to its gap.
+- `go2` All seven! Can you build the whole world?
+- `no` Not quite. Look for the flashing gap.
+- `af` Africa!
+- `sa` South America!
+- `oc` Oceania! Australia is here.
+- `na` North America!
+- `eu` Europe!
+- `as` Asia, the biggest one!
+- `an` Antarctica, at the bottom of the world!
+- `well0` Well done! Press the arrow for more pieces.
+- `well1` Brilliant! Press the arrow to build the whole world.
+- `whole` You put the whole world together!
 
 ## uk
 - `go` Four countries make the United Kingdom. Drag each one to its place.

@@ -219,18 +219,21 @@
           left = left.filter(function (k) { return k !== it; }); unhot(h); if (o.once) tg.full = true; HD.sound('snap');
           var c = pt(tg), to = o.at ? o.at(it, tg) : c; HD.move(it, { x: to[0], y: to[1] }, 180, 'out');
           busy++; Promise.resolve(o.onDrop && o.onDrop(it, tg, left.length)).then(function () { busy--; if (!left.length && !busy) { ths.forEach(unhot); hintFn = null; ok(); } });
-        } else { HD.sound('nope'); HD.move(it, { x: it.home[0], y: it.home[1] }, 320, 'out'); if (tg && o.onMiss) o.onMiss(it, tg); }
+        } else { HD.sound('nope'); HD.move(it, { x: it.home[0], y: it.home[1] }, 320, 'out'); if ((tg || o.find) && o.onMiss) o.onMiss(it, tg); }
       }
-      function choose(it, h) { if (sel) { sel.it.sx /= 1.12; sel.it.sy /= 1.12; } if (sel && sel.it === it) { sel = null; return; } sel = { it: it, h: h }; it.sx *= 1.12; it.sy *= 1.12; HD.sound('pop'); }
+      function choose(it, h) { if (sel) { sel.it.sx /= 1.12; sel.it.sy /= 1.12; } if (sel && sel.it === it) { sel = null; if (o.onPick) o.onPick(null); return; } sel = { it: it, h: h }; it.sx *= 1.12; it.sy *= 1.12; HD.sound('pop'); if (o.onPick) o.onPick(it); }
+      // For games whose places are not simple boxes: o.find(item, fingerPoint) says which target a drop belongs to (or none).
+      o.api = { targets: ths, selected: function () { return sel && sel.it; }, put: function (p) { if (!sel) return; var s = sel; choose(s.it, s.h); drop(s.it, o.find ? o.find(s.it, p) : null, s.h); } };
       items.forEach(function (it, i) {
         it.home = [it.x, it.y]; var z = it.z;
         hot(it, (o.labels && o.labels[i]) || 'Pick this up', { ring: o.ring, down: function (e, h) {
-          var s = fromEvent(e), dx = it.x - s[0], dy = it.y - s[1], moved = 0; it.held = true; it.z = 80;
+          var s = fromEvent(e), dx = it.x - s[0], dy = it.y - s[1], moved = 0; it.held = true; it.z = 80; if (o.onPick) o.onPick(it);
           function mv(ev) { var p = fromEvent(ev); it.x = p[0] + dx; it.y = p[1] + dy; moved = Math.max(moved, Math.hypot(p[0] - s[0], p[1] - s[1])); hintSince = t; if (o.onMove) o.onMove(it); }
-          function up() {
+          function up(ev) {
             h.b.removeEventListener('pointermove', mv); h.b.removeEventListener('pointerup', up); h.b.removeEventListener('pointercancel', up); it.held = false; it.z = z;
             if (moved * V.s < 9) { it.x = it.home[0]; it.y = it.home[1]; choose(it, h); return; }
             if (sel) choose(sel.it, sel.h);
+            if (o.find) return drop(it, o.find(it, fromEvent(ev)), h);
             var c = pt(it), best = null, bd = 1e9; targets.forEach(function (x) { if (x.full) return; var p = centre({ a: x }), d = Math.max(0, Math.abs(c[0] - p.x) - p.w / 2) + Math.max(0, Math.abs(c[1] - p.y) - p.h / 2); if (d < bd) { bd = d; best = x; } });
             drop(it, bd < near ? best : null, h);
           }

@@ -2,6 +2,8 @@
 
 **Built:** the globe with a zoom, thirty-four places, seven games, a passport with pages, the house pin and a grown-ups page. **Public since 29 December 2026** (Andrew said yes) at `/geography/hello-world/`, with a subject page at `/geography/`.
 
+**Globe puzzle (30 December, branch `globe-jigsaw`, NOT public):** curved continents dragged or tapped onto the ball, levels of 3, 5 and 7 (`games/jigsaw.js`). Waiting for Andrew to play it and say yes before it is merged into `main`. Checked silently in Safari's engine and Chrome at tablet (both ways up) and phone sizes; not on a real iPad, not by ear. Muse's idea; all seven was Andrew's wish.
+
 **Look at it:** in this folder's repo, `python3 -m http.server 8124 --bind 127.0.0.1`, then http://localhost:8124/geography/hello-world/
 
 **Checked**

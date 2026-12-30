@@ -2,6 +2,7 @@
      var G = HD.globe({x, y, r, lon, lat, spin:true, onTap(lon,lat,land,ocean)})
      G.at(lon,lat,lift) -> {x,y,z}  z > 0 is the side we can see      G.under(x,y) -> [lon,lat] or null
      G.go(lon,lat,ms) -> promise     G.pin({art,lon,lat,s}) -> actor that rides on the globe
+     G.gap = {af:1} shows Africa as a gap, G.want = 'af' flashes it, G.lock stops spinning, G.bare no rivers   HD.outline(k,lon,lat) a piece
      G.lit = 'af' lights one continent    G.night = true puts the sun on the right    G.dim fades the others
      {zoom: 7} lets it come closer: G.zoomTo(k, lon, lat, ms), G.zoomBy(k, x, y), G.big()   HD.ukAt(lon,lat) -> 'wales'.. or null
      HD.landAt(lon,lat) -> 'af'.. or null      HD.oceanAt(lon,lat) -> 'pacific'..                                  */
@@ -23,6 +24,15 @@
   var fine = null; function fineRings() { if (!fine && window.MAPFINE) { fine = {}; for (var k in window.MAPFINE) fine[k] = window.MAPFINE[k].map(function (r) { return cap(vecs(r, true)); }); } return fine || rings; }
   var UK = [['england', '#b48fe6', 'England', [-1.2, 52.75]], ['scotland', '#6f8fe0', 'Scotland', [-4.2, 56.75]], ['wales', '#e38fc0', 'Wales', [-3.85, 52.25]], ['ni', '#f0b05a', 'N. Ireland', [-6.75, 54.55]]].map(function (u) { return { id: u[0], c: u[1], n: u[2], at: u[3], rings: M.uk[u[0]].map(function (r) { return cap(vecs(r, true)); }) }; });
   HD.ukAt = function (lon, lat) { for (var i = 0; i < UK.length; i++) for (var j = 0; j < M.uk[UK[i].id].length; j++) if (inside(M.uk[UK[i].id][j], lon, lat)) return UK[i].id; return null; };
+  // One continent as it looks from (lon,lat), on a ball of radius 1 with y down: the same points the globe draws, for jigsaw pieces.
+  HD.outline = function (k, lon, lat) {
+    var a = lon * D, b = lat * D, sa = Math.sin(a), ca = Math.cos(a), sb = Math.sin(b), cb = Math.cos(b), out = [];
+    rings[k].forEach(function (r) {
+      var any = false, pts = r.map(function (v) { var p = v[0] * ca + v[1] * sa, x = v[1] * ca - v[0] * sa, y = v[2] * cb - p * sb; if (p * cb + v[2] * sb > 0) any = true; else { var h = Math.hypot(x, y) || 1; x /= h; y /= h; } return [x, -y]; });
+      if (any) out.push(pts);
+    });
+    return out;
+  };
   function inside(r, x, y) { var q = false; for (var i = 0, n = r.length, j = n - 2; i < n; j = i, i += 2) if (r[i + 1] > y !== r[j + 1] > y && x < (r[j] - r[i]) * (y - r[i + 1]) / (r[j + 1] - r[i + 1]) + r[i]) q = !q; return q; }
   HD.inRing = inside;
   // near: also counts a tap a few degrees out to sea, for small fingers and small places
@@ -70,14 +80,17 @@
       g.save(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.clip();
       var s = g.createRadialGradient(-r * .3, -r * .35, r * .1, 0, 0, r * 1.05); s.addColorStop(0, '#6cc6ec'); s.addColorStop(.7, '#3b9ed6'); s.addColorStop(1, '#2876b8'); g.fillStyle = s; g.fillRect(-r, -r, 2 * r, 2 * r);
       if (G.belt) { g.globalAlpha = .92; [[-23, 23, '#ffb765'], [66, 90, '#e8f6ff'], [-90, -66, '#e8f6ff']].forEach(function (b) { g.fillStyle = b[2]; g.beginPath(); var e = []; for (var q = 0; q <= 360; q += 6) e.push(f(vec(q, b[0]))); var e2 = []; for (q = 360; q >= 0; q -= 6) e2.push(f(vec(q, b[1]))); if (b[1] === 90 || b[0] === -90) { var c = b[1] === 90 ? e : e2; trail(g, function (v) { return v; }, c, true); } else trailBand(g, e, e2); g.fill(); }); g.globalAlpha = 1; }
-      for (k in set) {
+      var gap = G.gap || {};
+      for (k in set) if (gap[k]) { g.beginPath(); set[k].forEach(function (q) { if (seen(q)) trail(g, f, q, true); }); g.lineJoin = 'round'; g.strokeStyle = '#8cc3e2'; g.lineWidth = 6; g.stroke(); g.fillStyle = '#2a6c9f'; g.fill(); } // rim first, then the fill hides the borders between countries
+      for (k in set) if (!gap[k]) {
         g.beginPath(); set[k].forEach(function (q) { if (seen(q)) trail(g, f, q, true); });
         g.save(); g.lineJoin = 'round'; g.fillStyle = g.strokeStyle = HD.LAND[k].c;
         g.shadowColor = 'rgba(16,32,80,.45)'; g.shadowBlur = 9; g.shadowOffsetY = 5; g.lineWidth = G.lit === k ? 9 : 3; if (G.lit === k) g.strokeStyle = '#fffdf7'; g.stroke(); g.shadowColor = 'transparent'; g.fill(); g.restore();
         if (G.lit !== k) { g.lineWidth = 2; g.strokeStyle = HD.LAND[k].c; g.stroke(); }
       }
+      if (G.want && gap[G.want]) { var beat = HD.calm ? 1 : .5 + .5 * Math.sin(HD.now() / 190); g.beginPath(); set[G.want].forEach(function (q) { if (seen(q)) trail(g, f, q, true); }); g.lineJoin = g.lineCap = 'round'; g.setLineDash([14, 16]); g.strokeStyle = '#fffdf7'; g.lineWidth = 12 + 6 * beat; g.stroke(); g.setLineDash([]); g.fillStyle = 'rgb(' + [42 + 110 * beat, 108 + 70 * beat, 159 - 40 * beat].map(Math.round) + ')'; g.fill(); }
       var uk = Math.max(0, Math.min(1, (r - 1100) / 500)); if (uk && seen(UK[0].rings[0])) { g.globalAlpha = uk; UK.forEach(function (u) { g.beginPath(); u.rings.forEach(function (q) { trail(g, f, q, true); }); g.fillStyle = u.c; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#fffdf7'; g.stroke(); }); g.globalAlpha = 1; }
-      g.strokeStyle = g.fillStyle = '#4fb0e0'; g.lineWidth = Math.max(2, Math.min(6, r / 170)); g.lineCap = 'round'; g.beginPath(); rivers.forEach(function (q) { trail(g, f, q); }); g.stroke(); g.beginPath(); lakes.forEach(function (q) { trail(g, f, q, true); }); g.fill();
+      if (!G.bare) { g.strokeStyle = g.fillStyle = '#4fb0e0'; g.lineWidth = Math.max(2, Math.min(6, r / 170)); g.lineCap = 'round'; g.beginPath(); rivers.forEach(function (q) { trail(g, f, q); }); g.stroke(); g.beginPath(); lakes.forEach(function (q) { trail(g, f, q, true); }); g.fill(); }
       if (G.line) { g.setLineDash([14, 12]); g.lineWidth = 5; g.strokeStyle = '#fffdf7'; g.beginPath(); var e = []; for (var a = 0; a <= 360; a += 4) e.push(vec(a, 0)); trail(g, f, e); g.stroke(); g.setLineDash([]); }
       if (G.route) { g.setLineDash([3, 16]); g.lineCap = 'round'; g.lineWidth = 8; g.strokeStyle = '#fffdf7'; g.beginPath(); trail(g, f, G.route); g.stroke(); g.setLineDash([]); }
       if (G.scenery) STAND.forEach(function (s) { var p = f(vec(s.lon, s.lat)); if (p[2] < .12) return; if (near && (Math.abs(p[0] * r) > 1500 || Math.abs(p[1] * r) > 800)) return; var z = Math.min(1.7, r / 420) * (.45 + .55 * p[2]), b = s.art.box; g.drawImage(HD.sprite(s.art, 0), p[0] * r + b[0] * z, -p[1] * r + b[1] * z, (b[2] - b[0]) * z, (b[3] - b[1]) * z); });
@@ -97,12 +110,12 @@
       pad = HD.add({ x: G.x - G.r, y: G.y - G.r, w: 2 * G.r, h: 2 * G.r, z: 1 });
       var h = HD.hot(pad, o.label || 'The world. Drag to spin it.', { ring: false, down: function (e) {
         var s = HD.point(e), last = s, moved = 0, el = h.b; G.vx = 0; G.held = true;
-        function mv(ev) { if (G.pinching) { moved = 99; last = HD.point(ev); return; } var p = HD.point(ev), dx = p[0] - last[0], dy = p[1] - last[1]; last = p; moved = Math.max(moved, Math.hypot(p[0] - s[0], p[1] - s[1])); if (moved < 12) return; HD.poke(); var k = 57 / G.r; G.lon -= dx * k; if (!o.flat) G.lat = Math.max(-78, Math.min(78, G.lat + dy * k)); G.vx = Math.max(-2, Math.min(2, -dx * k)); /* a flick glides on, but never more than about 35 degrees */ if (G.onSpin) G.onSpin(); }
+        function mv(ev) { if (G.pinching) { moved = 99; last = HD.point(ev); return; } var p = HD.point(ev), dx = p[0] - last[0], dy = p[1] - last[1]; last = p; moved = Math.max(moved, Math.hypot(p[0] - s[0], p[1] - s[1])); if (moved < 12 || G.lock) return; HD.poke(); var k = 57 / G.r; G.lon -= dx * k; if (!o.flat) G.lat = Math.max(-78, Math.min(78, G.lat + dy * k)); G.vx = Math.max(-2, Math.min(2, -dx * k)); /* a flick glides on, but never more than about 35 degrees */ if (G.onSpin) G.onSpin(); }
         function up() { G.held = false; el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); if (moved < 12 && !G.pinching) { G.vx = 0; var q = G.under(s[0], s[1]); if (q && tapCb && free) tapCb(q[0], q[1]); } }
         el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
       } });
-      h.b.style.borderRadius = '50%'; h.b.style.zIndex = 0;
-      h.b.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 12], ArrowDown: [0, -12] }[e.key]; if (d) { e.preventDefault(); HD.poke(); G.vx = 0; G.lon += d[0]; if (!o.flat) G.lat = Math.max(-78, Math.min(78, G.lat + d[1])); if (G.onSpin) G.onSpin(); } else if ((e.key === 'Enter' || e.key === ' ') && tapCb) { e.preventDefault(); tapCb(((G.lon + 540) % 360 + 360) % 360 - 180, G.lat); } });
+      h.b.style.borderRadius = '50%'; h.b.style.zIndex = 0; if (o.follow) pad.idle = function () { pad.x = G.x - G.r; pad.y = G.y - G.r; pad.w = pad.h = 2 * G.r; }; // the game may move or resize the ball
+      h.b.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 12], ArrowDown: [0, -12] }[e.key]; if (d) { e.preventDefault(); if (G.lock) return; HD.poke(); G.vx = 0; G.lon += d[0]; if (!o.flat) G.lat = Math.max(-78, Math.min(78, G.lat + d[1])); if (G.onSpin) G.onSpin(); } else if ((e.key === 'Enter' || e.key === ' ') && tapCb) { e.preventDefault(); tapCb(((G.lon + 540) % 360 + 360) % 360 - 180, G.lat); } });
     }
     if (o.zoom) { // two fingers, a trackpad pinch or a mouse wheel. The place under the fingers stays under them.
       G.base = o.r; G.big = function () { return G.r / G.base; };

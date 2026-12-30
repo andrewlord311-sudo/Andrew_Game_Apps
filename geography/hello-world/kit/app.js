@@ -44,7 +44,7 @@
   }
   function zoomArt(up) { return HD.art('zoom' + up, [-62, -62, 62, 62], function () { P(ell(0, 0, 48), { f: C.white, lift: 9 }); P(ln([-23, 0], [23, 0]), { s: C.ink, w: 11 }); if (up) P(ln([0, -23], [0, 23]), { s: C.ink, w: 11 }); }); }
   var houseArt = HD.art('house-pin', [-40, -70, 40, 10], function () { P(poly([-22, 0], [-22, -30], [22, -30], [22, 0]), { f: C.white }); P(poly([-32, -26], [0, -58], [32, -26]), { f: C.red }); P(poly([-7, 0], [-7, -18], [7, -18], [7, 0]), { f: C.blue, flat: 1 }); });
-  function card(o) { var a = HD.add({ x: o.x, y: o.y, z: 20, sx: .84, tapBox: [-125, -105, 125, 105], ringR: 1, art: HD.art('card-' + o.id, [-150, -130, 150, 140], function () { P(blob([[-118, -96], [0, -102], [118, -96], [124, 0], [118, 98], [0, 103], [-118, 98], [-124, 0]]), { f: C.white, lift: 12 }); at(0, -16, .74, o.icon.fn); TX(o.name, 0, 84, { size: 31, still: 1 }); }) }); return a; }
+  function card(o) { var a = HD.add({ x: o.x, y: o.y, z: 20, sx: .72, tapBox: [-125, -105, 125, 105], ringR: 1, art: HD.art('card-' + o.id, [-150, -130, 150, 140], function () { P(blob([[-118, -96], [0, -102], [118, -96], [124, 0], [118, 98], [0, 103], [-118, 98], [-124, 0]]), { f: C.white, lift: 12 }); at(0, -16, .74, o.icon.fn); TX(o.name, 0, 84, { size: 31, still: 1 }); }) }); return a; }
   var last = null, met = false;
   async function home() {
     var me = ++run; here = null; wipe('home'); HD.def = { L: HD.COMMON }; HD.stepNow = 0; HD.done = false; history.replaceState(null, '', location.pathname + (HD.fast ? '?fast=' + HD.fast : '')); sky();
@@ -67,10 +67,10 @@
     var at0 = st.home || [-28, 28], bal = HD.balloon({ x: 0, y: 0, sx: .74, z: 40 }); bal.lon = at0[0]; bal.lat = at0[1];
     if (last) { bal.lon = last[0]; bal.lat = last[1]; }
     bal.idle = function (a) { if (a.fly) return; var p = G.at(a.lon, a.lat, .04), k = Math.max(0, p.z); a.alpha = p.z < 0 ? 0 : 1; a.x = p.x + (last || st.home ? -96 : 0); a.y = p.y - 26; a.sx = a.sy = .42 + .2 * k; };
-    var spots = [[196, 190], [196, 378], [196, 566], [196, 754], [1404, 190], [1404, 378], [1404, 566]], order = ['find', 'compass', 'puzzle', 'uk', 'daynight', 'weather', 'hotcold'];
+    var spots = [[196, 220], [196, 410], [196, 600], [196, 790], [1404, 196], [1404, 350], [1404, 504], [1404, 658]], order = ['find', 'compass', 'puzzle', 'jigsaw', 'uk', 'daynight', 'weather', 'hotcold'];
     GA.sort(function (a, b) { return order.indexOf(a.id) - order.indexOf(b.id); });
     GA.forEach(function (d, i) { var c = card({ id: d.id, name: d.name, icon: d.icon, x: spots[i][0], y: spots[i][1] }); c.home = c.x; cards.push(c); hotCard(c, d.name, function () { HD.sound('paper'); go(d); }); });
-    var pass = card({ id: 'pass', name: 'My passport', icon: passIcon, x: 1404, y: 754 }); pass.home = pass.x; cards.push(pass); hotCard(pass, 'My passport', function () { HD.sound('paper'); passport(); });
+    var pass = card({ id: 'pass', name: 'My passport', icon: passIcon, x: 1404, y: 812 }); pass.home = pass.x; cards.push(pass); hotCard(pass, 'My passport', function () { HD.sound('paper'); passport(); });
     pins.forEach(function (a) { var h = HD.hot(a, 'Fly to ' + a.def.name, { ring: false, tap: function () { fly(a); } }); a.hot = h; h.b.addEventListener('focus', function () { if (h.b.matches(':focus-visible')) { if (a.show) G.go(a.lon, a.lat * .8, 500); else G.zoomTo(4.5, a.lon, a.lat, 600); } }); });
     var todo = pins.filter(function (a) { return st.done.indexOf(a.def.id) < 0; }), flying = false;
     HD.hint(function () { if (flying || !pins.length) return null; var list = todo.length ? todo : pins, ok = function (a) { return a.gz > .45 && Math.abs(a.px - 800) < 620 && Math.abs(a.py - 440) < 330; }, f = list.filter(function (a) { return a.show && a.u > .8 && ok(a); })[0], d = !f && list.filter(function (a) { return !a.show && ok(a); })[0]; return f ? { tap: [f.x, f.y] } : d ? { tap: [d.px, d.py] } : { path: [[980, 470], [640, 470]] }; });
