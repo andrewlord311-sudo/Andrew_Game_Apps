@@ -3,37 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rook Apples: learn how the rook moves</title>
+<title>Rook Apples: a first chess game</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="A first chess game for ages 5 to 8: move the rook in straight lines and collect the apples.">
+<meta name="description" content="A first chess game for ages 5 to 8.">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<style>
-  :root{--sq:min(11.5vw,calc((100dvh - 300px)/8),84px);color-scheme:light}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:ui-rounded,"Quicksand","Avenir Next",system-ui,sans-serif;background:#eef6ff;color:#23304a;text-align:center;
-    padding:10px 10px calc(16px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none}
-  h1{font-size:28px;margin:4px 0}
-  #say{font-size:21px;min-height:2.6em;margin:6px auto;max-width:34em;display:flex;align-items:center;justify-content:center}
-  #info{font-size:18px;margin:4px 0 8px}
-  #board{position:relative;display:grid;grid-template-columns:repeat(8,var(--sq));grid-template-rows:repeat(8,var(--sq));
-    margin:0 auto;width:max-content;border:6px solid #6b4a2f;border-radius:10px;touch-action:manipulation}
-  .sq{border:0;padding:0;margin:0;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .light{background:#f7e3bd}.dark{background:#b98a5a}
-  .sq svg{position:absolute;inset:6%;width:88%;height:88%;pointer-events:none}
-  .can::after{content:"";position:absolute;inset:34%;border-radius:50%;background:rgba(30,120,220,.55);pointer-events:none}
-  .can.has::after{inset:4%;background:none;border:4px solid rgba(30,120,220,.85)}
-  #rook{position:absolute;left:0;top:0;width:var(--sq);height:var(--sq);pointer-events:none;transition:transform .35s ease-in-out}
-  #rook svg{width:100%;height:100%}
-  #rook.no svg{animation:no .45s}
-  @keyframes no{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-  .bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-  .btn{font:inherit;font-size:19px;font-weight:700;border:0;border-radius:999px;padding:12px 22px;background:#fff;color:#23304a;
-    box-shadow:0 3px 0 #b9c8e0;cursor:pointer}
-  .btn.go{background:#2f9e5b;color:#fff;box-shadow:0 3px 0 #1f6f3f}
-  [hidden]{display:none!important}
-  a{color:#3b5a99;font-size:14px}
-  @media (prefers-reduced-motion:reduce){#rook{transition:none}#rook.no svg{animation:none}}
-</style>
+<link rel="stylesheet" href="../kit/chess.css">
 </head>
 <body>
 <h1>Rook Apples</h1>
@@ -46,151 +20,11 @@
   <button class="btn" id="show">Show me</button>
   <button class="btn" id="sound" aria-pressed="true">Sound on</button>
 </div>
-<p><a href="/privacy/">Privacy</a></p>
-
+<p><a href="/chess/">All the pieces</a> · <a href="/privacy/">Privacy</a></p>
+<script src="../kit/common.js"></script>
+<script src="../kit/apples.js"></script>
 <script>
-// R = rook, A = apple, # = rock. An apple is captured like a chess piece: land on it, never jump past it.
-const LEVELS = [
-  {say:"This is a rook. It moves in straight lines. Tap a blue dot to reach the apple!", hints:true,
-   map:["........","........","........","........","........",".R....A.","........","........"]},
-  {say:"Rooks go up and down too. Get both apples.", hints:true,
-   map:["..A.....","........","........","........","........","........","..R...A.","........"]},
-  {say:"A rook cannot turn a corner in one go. Take two moves.", hints:true,
-   map:["........","......A.","........","........","........","........",".R......","........"]},
-  {say:"Rocks are in the way. A rook cannot jump!", hints:true,
-   map:["........","........","........",".R..#.A.","........","........","........","........"]},
-  {say:"One apple at a time. Which one first?", hints:true,
-   map:["A......A","........","........","........","........","........","........","R......."]},
-  {say:"Now try without the dots. Press Show me if you need them.", hints:false,
-   map:["........",".A...A..","........","........","........","........",".R...A..","........"]},
-  {say:"Find a way round the rocks.", hints:false,
-   map:["........","....#.A.","....#...","....#...",".R..#...","........","..A.....","........"]},
-  {say:"The big one! Five apples.", hints:false,
-   map:["A....#.A","........","...A....",".#......","......#.","...A...A","........","R.#....."]}
-];
-
-const ROOK = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 14h13v10h9V14h12v10h9V14h13v24l-9 8 4 32h7v12H20V78h7l4-32-9-8z" fill="#fff" stroke="#23304a" stroke-width="5" stroke-linejoin="round"/><circle cx="43" cy="56" r="4" fill="#23304a"/><circle cx="57" cy="56" r="4" fill="#23304a"/><path d="M41 66q9 8 18 0" fill="none" stroke="#23304a" stroke-width="4" stroke-linecap="round"/></svg>';
-const APPLE = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 30C30 16 10 32 16 56c5 22 20 36 34 28 14 8 29-6 34-28 6-24-14-40-34-26z" fill="#e23b3b" stroke="#7d1a1a" stroke-width="4"/><path d="M50 30q-2-14 8-20" fill="none" stroke="#5b3a1e" stroke-width="6" stroke-linecap="round"/><path d="M55 20q14-14 26-4-12 14-26 4z" fill="#3fa24a"/></svg>';
-const ROCK = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 82l8-34 22-24 28 4 20 24 4 30z" fill="#7f8794" stroke="#3f4550" stroke-width="5" stroke-linejoin="round"/><path d="M40 24l6 26-20 14M68 28l-4 30 18 12" fill="none" stroke="#3f4550" stroke-width="3"/></svg>';
-const PRAISE = ["Yum!","Crunch!","Lovely!","Got it!"];
-
-const $ = id => document.getElementById(id);
-const board = $('board'), say = $('say');
-const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
-const keep = (k,v) => { try { localStorage.setItem(k,v); } catch {} };
-let level = Math.min(Math.max(parseInt(load('rookApples.level'),10) || 0, 0), LEVELS.length-1);
-let rook, apples, rocks, moves, done, shown, soundOn = load('rookApples.sound') !== 'off', ctx;
-
-function parse(map){
-  const r = {apples:new Set(), rocks:new Set(), rook:0};
-  map.join('').split('').forEach((c,i) => { if(c==='R') r.rook=i; if(c==='A') r.apples.add(i); if(c==='#') r.rocks.add(i); });
-  return r;
-}
-// Squares a rook can reach: slide until the edge, stop before a rock, stop on an apple.
-function reach(from, apples, rocks){
-  const out = [];
-  for (const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]])
-    for (let r=(from>>3)+dr, c=(from&7)+dc; r>=0 && r<8 && c>=0 && c<8; r+=dr, c+=dc){
-      const i = r*8+c;
-      if (rocks.has(i)) break;
-      out.push(i);
-      if (apples.has(i)) break;
-    }
-  return out;
-}
-// Fewest moves that collect every apple (breadth-first search); Infinity if impossible.
-function fewest(map){
-  const s = parse(map), list = [...s.apples];
-  let queue = [[s.rook, 0]]; const seen = new Set([s.rook+':0']);
-  for (let n=0; queue.length; n++){
-    const next = [];
-    for (const [pos,mask] of queue){
-      if (mask === (1<<list.length)-1) return n;
-      const left = new Set(list.filter((_,k) => !(mask>>k&1)));
-      for (const to of reach(pos, left, s.rocks)){
-        const k = list.indexOf(to), m = k<0 ? mask : mask|1<<k, key = to+':'+m;
-        if (!seen.has(key)){ seen.add(key); next.push([to,m]); }
-      }
-    }
-    queue = next;
-  }
-  return Infinity;
-}
-
-function tone(freqs){
-  if (!soundOn) return;
-  try {
-    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    ctx.resume();
-    freqs.forEach((f,i) => {
-      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i*.11;
-      o.type = 'triangle'; o.frequency.value = f;
-      g.gain.setValueAtTime(.18,t); g.gain.exponentialRampToValueAtTime(.001,t+.25);
-      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+.26);
-    });
-  } catch {}
-}
-
-const name = i => 'abcdefgh'[i&7] + (8-(i>>3));
-const cells = Array.from({length:64}, (_,i) => {
-  const b = document.createElement('button');
-  b.type = 'button'; b.onclick = () => move(i);
-  board.appendChild(b); return b;
-});
-const piece = document.createElement('div');
-piece.id = 'rook'; piece.innerHTML = ROOK; board.appendChild(piece);
-
-function draw(){
-  const lit = !done && (LEVELS[level].hints || shown) ? new Set(reach(rook, apples, rocks)) : new Set();
-  cells.forEach((b,i) => {
-    const what = i===rook ? 'rook' : apples.has(i) ? 'apple' : rocks.has(i) ? 'rock' : '';
-    b.className = 'sq ' + (((i>>3)+(i&7))%2 ? 'dark' : 'light') + (lit.has(i) ? ' can' : '') + (apples.has(i) ? ' has' : '');
-    b.innerHTML = apples.has(i) ? APPLE : rocks.has(i) ? ROCK : '';
-    b.setAttribute('aria-label', name(i) + (what ? ', ' + what : '') + (lit.has(i) ? ', can move here' : ''));
-  });
-  piece.style.transform = `translate(${(rook&7)*100}%,${(rook>>3)*100}%)`;
-  $('info').textContent = `Level ${level+1} of ${LEVELS.length} · Apples left: ${apples.size} · Moves: ${moves}`;
-  $('next').hidden = !done;
-  $('show').hidden = done || LEVELS[level].hints;
-}
-
-function start(){
-  const s = parse(LEVELS[level].map);
-  ({rook, apples, rocks} = s); moves = 0; done = false; shown = false;
-  say.textContent = LEVELS[level].say;
-  $('next').textContent = level === LEVELS.length-1 ? 'Play from the start' : 'Next';
-  draw();
-}
-
-function move(to){
-  if (done || to === rook) return;
-  if (!reach(rook, apples, rocks).includes(to)){
-    // Never a telling-off: the rook wobbles and shows where it can go.
-    shown = true; draw();
-    piece.classList.remove('no'); void piece.offsetWidth; piece.classList.add('no');
-    say.textContent = "A rook goes straight: up, down or sideways. Here is where it can go.";
-    tone([220]); return;
-  }
-  rook = to; moves++; shown = false;
-  if (apples.delete(to)){ say.textContent = PRAISE[moves % PRAISE.length]; tone([660,880]); }
-  else tone([440]);
-  if (!apples.size){
-    done = true;
-    const best = fewest(LEVELS[level].map);
-    const star = moves <= best ? " A star: that was the fewest moves!" : ` Can you do it in ${best} moves?`;
-    if (level === LEVELS.length-1){ say.textContent = "You know how the rook moves! 🏆" + star; keep('rookApples.done','yes'); }
-    else { say.textContent = "All the apples!" + star; keep('rookApples.level', level+1); }
-    tone([523,659,784,1047]);
-  }
-  draw();
-}
-
-$('next').onclick = () => { level = (level+1) % LEVELS.length; keep('rookApples.level', level); start(); };
-$('again').onclick = start;
-$('show').onclick = () => { shown = true; draw(); };
-const soundLabel = () => { $('sound').textContent = soundOn ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', soundOn); };
-$('sound').onclick = () => { soundOn = !soundOn; keep('rookApples.sound', soundOn ? 'on' : 'off'); soundLabel(); };
-soundLabel(); start();
+appleGame({"piece": "R", "key": "rookApples", "wrong": "A rook goes straight: up, down or sideways. Here is where it can go.", "win": "You know how the rook moves!", "block": null, "levels": [{"say": "This is a rook. It moves in straight lines. Tap a blue dot to reach the apple!", "hints": true, "map": ["........", "........", "........", "........", "........", ".X....A.", "........", "........"]}, {"say": "Rooks go up and down too. Get both apples.", "hints": true, "map": ["..A.....", "........", "........", "........", "........", "........", "..X...A.", "........"]}, {"say": "A rook cannot turn a corner in one go. Take two moves.", "hints": true, "map": ["........", "......A.", "........", "........", "........", "........", ".X......", "........"]}, {"say": "Rocks are in the way. A rook cannot jump!", "hints": true, "map": ["........", "........", "........", ".X..#.A.", "........", "........", "........", "........"]}, {"say": "One apple at a time. Which one first?", "hints": true, "map": ["A......A", "........", "........", "........", "........", "........", "........", "X......."]}, {"say": "Now try without the dots. Press Show me if you need them.", "hints": false, "map": ["........", ".A...A..", "........", "........", "........", "........", ".X...A..", "........"]}, {"say": "Find a way round the rocks.", "hints": false, "map": ["........", "....#.A.", "....#...", "....#...", ".X..#...", "........", "..A.....", "........"]}, {"say": "The big one! Five apples.", "hints": false, "map": ["A....#.A", "........", "...A....", ".#......", "......#.", "...A...A", "........", "X.#....."]}]});
 </script>
 </body>
 </html>

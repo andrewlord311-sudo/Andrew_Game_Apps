@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess pieces: first games</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Six first chess games for ages 5 to 8.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="games/kit/chess.css">
+</head>
+<body>
+<h1>Meet the pieces</h1>
+<div class="cards">
+<a class="card" href="games/rook-apples/"><span id="artR"></span><br>Rook Apples</a>
+<a class="card" href="games/bishop-apples/"><span id="artB"></span><br>Bishop Apples</a>
+<a class="card" href="games/queen-apples/"><span id="artQ"></span><br>Queen Apples</a>
+<a class="card" href="games/king-crossing/"><span id="artK"></span><br>King Crossing</a>
+<a class="card" href="games/knight-hop/"><span id="artN"></span><br>Knight Puddle Hop</a>
+<a class="card" href="games/pawn-race/"><span id="artP"></span><br>Pawn Race</a>
+</div>
+<p><a href="/privacy/">Privacy</a></p>
+<script src="games/kit/common.js"></script>
+<script>for (const t of 'RBQKNP') $('art'+t).innerHTML = pieceSvg(t);</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bishop Apples: a first chess game</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A first chess game for ages 5 to 8.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="../kit/chess.css">
+</head>
+<body>
+<h1>Bishop Apples</h1>
+<div id="say" role="status" aria-live="polite"></div>
+<div id="info"></div>
+<div id="board" aria-label="Chess board"></div>
+<div class="bar">
+  <button class="btn go" id="next" hidden>Next</button>
+  <button class="btn" id="again">Start again</button>
+  <button class="btn" id="show">Show me</button>
+  <button class="btn" id="sound" aria-pressed="true">Sound on</button>
+</div>
+<p><a href="/chess/">All the pieces</a> · <a href="/privacy/">Privacy</a></p>
+<script src="../kit/common.js"></script>
+<script src="../kit/apples.js"></script>
+<script>
+appleGame({"piece": "B", "key": "bishopApples", "wrong": "A bishop goes slantwise, corner to corner. Here is where it can go.", "win": "You know how the bishop moves!", "block": null, "levels": [{"say": "This is a bishop. It moves slantwise, along the diagonals.", "hints": true, "map": ["........", "........", ".....A..", "........", "........", "..X.....", "........", "........"]}, {"say": "Get both apples. Watch the colour you stay on!", "hints": true, "map": ["........", "..A.....", "........", "........", "........", "......A.", "........", "..X....."]}, {"say": "Two moves this time. Zig, then zag.", "hints": true, "map": ["........", "........", "........", "........", "........", "........", "........", "..X...A."]}, {"say": "A bishop cannot jump over rocks.", "hints": true, "map": [".......A", "........", "........", "........", "...#....", "........", "........", "X......."]}, {"say": "Two bishops! Each one stays on its own colour. Tap a bishop to choose it.", "hints": true, "map": ["........", "..A..A..", "........", "........", "........", "........", "........", "..X..X.."]}, {"say": "Now try without the dots.", "hints": false, "map": [".A......", "........", ".......A", "........", "........", "........", "........", "..X....."]}, {"say": "Find a way round the rocks.", "hints": false, "map": ["........", "......A.", ".....#..", "........", "...#....", "..A.....", "........", "X......."]}, {"say": "The big one! Both bishops, four apples.", "hints": false, "map": [".A....A.", "........", "........", "...A....", "....A...", "........", "........", "..X..X.."]}]});
+</script>
+</body>
+</html>
