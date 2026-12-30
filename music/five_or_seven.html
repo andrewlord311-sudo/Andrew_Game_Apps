@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Five Notes or Seven? | Free music game for kids | Melody &amp; Barnaby</title>
+    <meta name="description" content="A free listening game for children: find the missing note, hear five notes or seven, then finish a tune on the black keys.">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://melodyandbarnaby.com/music/five_or_seven.html">
+    <meta property="og:title" content="Five Notes or Seven? | Free music game for kids | Melody &amp; Barnaby">
+    <meta property="og:description" content="A free listening game for children: find the missing note, hear five notes or seven, then finish a tune on the black keys.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://melodyandbarnaby.com/music/five_or_seven.html">
+    <meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="tailwind.css">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle, #fef3c7 0%, #bae6fd 100%);
+            min-height: 100vh;
+        }
+        .kids-title { font-family: 'Fredoka One', cursive; }
+
+        .mascot-bounce { animation: idle-bounce 2s ease-in-out infinite alternate; }
+        @keyframes idle-bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+        .mascot-spin { animation: happy-spin 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1; }
+        @keyframes happy-spin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.3); } 100% { transform: rotate(360deg) scale(1); } }
+        .mascot-sad { animation: sad-shake 0.5s ease-in-out 1; }
+        @keyframes sad-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-10px) rotate(-5deg); } 40%, 80% { transform: translateX(10px) rotate(5deg); } }
+
+        .confetti { position: absolute; pointer-events: none; width: 12px; height: 12px; border-radius: 50%; animation: blow-up 1s ease-out forwards; }
+        @keyframes blow-up { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+
+        button { touch-action: manipulation; }
+
+        /* the beat circles, like the video: 1 2 3 4 (blue for the first bar, orange for the next) */
+        .beat-dot { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #94a3b8; display: flex; align-items: center; justify-content: center;
+            font-family: 'Fredoka One', cursive; font-size: 24px; box-shadow: 0 4px 0 rgba(0,0,0,.14); transition: transform .12s, background .12s, color .12s; }
+        .beat-dot.lit { color: #fff; transform: scale(1.15); }
+        .note-pop { animation: pop .25s ease-out 1; transform-box: fill-box; transform-origin: center; }
+        @keyframes pop { 0% { transform: scale(.2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .big-btn { font-family: 'Fredoka One', cursive; }
+        /* short phones: the big line above the keyboard already says what to do, so the answers stay on screen */
+        @media (max-height: 720px) and (max-width: 600px) { #mascot-row { display: none !important; } }
+        .nudge { animation: nudge .7s ease-in-out infinite alternate; }
+        @keyframes nudge { from { transform: scale(1); } to { transform: scale(1.1); } }
+        .slot { width: 30px; height: 30px; border-radius: 50%; border: 3px dashed #a78bfa; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
+        .slot.b { border: 3px solid #ea580c; background: #fdba74; }
+        .slot.m { border: 3px solid #6d28d9; background: #c4b5fd; }
+        .slot.now { transform: scale(1.3); }
+    </style>
+</head>
+<body class="py-2 px-4 flex items-center justify-center">
+
+    <div id="game-card" class="max-w-xl w-full bg-white rounded-3xl shadow-2xl border-4 border-amber-400 p-3 relative overflow-hidden">
+        <div class="flex justify-between items-center mb-2">
+            <div class="flex gap-2">
+                <span class="bg-yellow-100 text-yellow-800 px-3 py-1.5 rounded-full font-bold text-sm shadow-sm flex items-center gap-1">⭐ Score: <span id="score">0</span></span>
+                <span class="bg-orange-100 text-orange-800 px-3 py-1.5 rounded-full font-bold text-sm shadow-sm flex items-center gap-1">🔥 Streak: <span id="streak">0</span></span>
+            </div>
+            <div class="flex items-center gap-1 text-2xl" id="hearts-container">❤️❤️❤️</div>
+        </div>
+
+        <h1 id="game-title" class="kids-title text-2xl text-amber-600 text-center mb-1">Find the Missing Note</h1>
+        <p id="game-sub" class="text-center text-sm font-bold text-teal-700 mb-1">from the PENTATONIC scale (five notes)</p>
+
+        <div class="grid grid-cols-3 gap-2 bg-amber-50 p-2 rounded-2xl mb-2 border border-amber-100">
+            <button id="btn-stage-1" onclick="setStage(1, true)">☀️ 1: Missing note</button>
+            <button id="btn-stage-2" onclick="setStage(2, true)">🌴 2: Five or seven?</button>
+            <button id="btn-stage-3" onclick="setStage(3, true)">🚀 3: Finish the tune</button>
+        </div>
+
+        <div id="mascot-row" class="flex items-center gap-3 bg-sky-50 p-2 rounded-2xl border border-sky-100 mb-2">
+            <div id="mascot-avatar" class="mascot-bounce shrink-0 transition-transform"></div>
+            <div class="relative bg-white border border-sky-100 p-2 rounded-xl shadow-sm w-full">
+                <div class="absolute top-1/2 -left-2 w-4 h-4 -translate-y-1/2 rotate-45 bg-white border-l border-b border-sky-50"></div>
+                <p id="mascot-dialog" class="relative text-slate-700 font-bold text-sm leading-snug"></p>
+            </div>
+        </div>
+
+        <div class="relative bg-slate-50 rounded-2xl p-2 border-2 border-slate-200 mb-2 flex flex-col items-center">
+            <div id="prompt" class="kids-title text-xl text-amber-600 min-h-[28px] text-center">&nbsp;</div>
+            <div id="slots" class="flex justify-center items-center gap-1 my-1 hidden"></div>
+            <div id="stave-holder" class="w-full"></div>
+            <button id="again" onclick="hearAgain()" class="big-btn px-5 py-2 rounded-full my-1" style="background:#0284c7;color:#fff;border-bottom:4px solid #075985">🔊 Hear it</button>
+            <div id="confetti-holder" class="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"></div>
+            <div id="overlay" class="absolute inset-0 bg-white/95 backdrop-blur-sm rounded-2xl flex flex-col justify-center items-center p-6 text-center hidden transition-opacity">
+                <div id="overlay-mascot" class="mb-3 mascot-bounce"></div>
+                <h3 id="overlay-title" class="kids-title text-3xl text-amber-600 mb-2">Stage Passed!</h3>
+                <p id="overlay-msg" class="text-slate-600 font-bold mb-4">Incredible job!</p>
+                <button id="overlay-btn" onclick="dismissOverlay()" class="bg-yellow-400 text-slate-800 font-extrabold px-8 py-3 rounded-full border-b-4 border-yellow-600 shadow-lg">Continue</button>
+            </div>
+        </div>
+
+        <div id="feedback" class="text-center text-base font-bold min-h-[24px] text-slate-700 mb-1">&nbsp;</div>
+        <div id="answers" class="grid gap-2 mb-2 grid-cols-4"></div>
+
+        <div class="flex justify-between items-center text-xs">
+            <button id="hint-btn" onclick="toggleHints()" class="bg-purple-100 text-purple-700 border-b-2 border-purple-300 font-bold px-4 py-2 rounded-xl hover:bg-purple-200">💡 <span id="hint-btn-text">Turn Hints On</span></button>
+            <button onclick="resetGame()" class="bg-rose-100 text-rose-700 border-b-2 border-rose-300 font-bold px-4 py-2 rounded-xl hover:bg-rose-200">🔄 Reset Score</button>
+        </div>
+    </div>
+
+    <script src="mascots.js"></script>
+    <script src="auth.js"></script>
+    <script src="back-link.js"></script>
+    <script src="reward-system.js"></script>
+    <script>window.GP_TOTAL_STAGES = 3;</script>
+    <script src="hit-counter.js"></script>
+    <script src="game-progress.js"></script>
+
+    <script>
+        // Nugget 35: stage 1 find the missing note, stage 2 five notes or seven, stage 3 finish Barnaby's tune (black keys).
+        let currentStage = 1, score = 0, streak = 0, lives = 3, hintsEnabled = false, locked = false, round = null;
+        let flow = [], sound = [];          // timers: what happens next, and notes still to sound
+        let solved = 0, asked = 0, lastN = [], lastGap = null;
+        const $ = id => document.getElementById(id);
+        const pick = a => a[Math.floor(Math.random() * a.length)];
+        const AV_M = MASCOTS.html('melody', 'w-12 h-12 drop-shadow-md'), SVG_M = MASCOTS.html('melody', 'w-20 h-20 drop-shadow-md');
+        const AV_B = MASCOTS.html('barnaby', 'w-12 h-12 drop-shadow-md'), SVG_B = MASCOTS.html('barnaby', 'w-16 h-16 drop-shadow-md');
+        const KEYS = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C'];
+        const FREQ = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
+        const BLACK = [277.18, 311.13, 369.99, 415.30, 466.16];   // C# D# F# G# A#
+        const FIVE = [0, 1, 2, 4, 5];                             // C D E G A
+        const STARTS = [[2, 3, 4, 3], [4, 3, 2, 1], [0, 2, 3, 2]];  // Barnaby's three beginnings (black keys)
+        const BEAT = 700, NEEDED = 8;
+        const DIALOG = { 1: 'Pentatonic means five notes. One is missing! Which?', 2: 'Listen! Five notes, or seven?', 3: 'I start the tune. You finish it!' };
+
+        let audioCtx = null;
+        function ac() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
+        function playTone(freq, type = 'triangle', dur = 0.6, vol = 0.3) {
+            try { const a = ac(), o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(freq, a.currentTime);
+                g.gain.setValueAtTime(0, a.currentTime); g.gain.linearRampToValueAtTime(vol, a.currentTime + 0.03); g.gain.exponentialRampToValueAtTime(0.01, a.currentTime + dur);
+                o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + dur); } catch (e) {}
+        }
+        function thump() { playTone(92.5, 'sine', 0.22, 0.5); }
+        function playSuccessArpeggio() { [261.63, 329.63, 392.00, 523.25].forEach((f, i) => setTimeout(() => playTone(f, 'sine', 0.25), i * 80)); }
+        function later(fn, ms) { flow.push(setTimeout(fn, ms)); }
+        function at(fn, ms) { sound.push(setTimeout(fn, ms)); }
+        function hush() { sound.forEach(clearTimeout); sound = []; }
+        function clearTimers() { hush(); flow.forEach(clearTimeout); flow = []; }
+
+        // ---- the keyboard
+        // stages 1 and 2: white keys C to C. Stage 3: C to B with big black keys to tap.
+        function kbSvg(lit, opt) {
+            const big = currentStage === 3, n = big ? 7 : 8, KW = 304 / n, X0 = 8;
+            let s = `<svg viewBox="0 -8 320 126" width="100%" style="max-height:200px;touch-action:manipulation" xmlns="http://www.w3.org/2000/svg">`;
+            for (let i = 0; i < n; i++) {
+                const off = opt.faded && (i === 3 || i === 6);
+                s += `<rect data-key="w${i}" x="${X0 + i * KW}" y="0" width="${KW - 2}" height="112" rx="5" fill="${lit['w' + i] || (off ? '#cbd5e1' : '#fff')}" opacity="${off ? 0.35 : 1}" stroke="#334155" stroke-width="2" style="cursor:pointer" onclick="tapKey(${i})"/>`;
+                if (!big) s += `<text x="${X0 + i * KW + (KW - 2) / 2}" y="104" text-anchor="middle" font-family="Fredoka One, sans-serif" font-size="13" fill="#64748b" opacity="${off ? 0.35 : 1}" pointer-events="none">${KEYS[i]}</text>`;
+                if (opt.mark === i) s += `<g pointer-events="none"><circle cx="${X0 + i * KW + (KW - 2) / 2}" cy="78" r="14" fill="#f59e0b"/><text x="${X0 + i * KW + (KW - 2) / 2}" y="85" text-anchor="middle" font-family="Fredoka One, sans-serif" font-size="20" fill="#fff">?</text></g>`;
+            }
+            [0, 1, 3, 4, 5].forEach((i, b) => {
+                const w = big ? 33 : KW * 0.64, x = X0 + (i + 1) * KW - w / 2 - 1;
+                s += `<rect data-key="b${b}" x="${x}" y="0" width="${w}" height="${big ? 80 : 68}" rx="${big ? 6 : 3}" fill="${lit['b' + b] || (big ? '#7c3aed' : '#1e293b')}" ${big ? `stroke="#3b0764" stroke-width="2" style="cursor:pointer" onclick="tapBlack(${b})"` : 'pointer-events="none"'}/>`;
+            });
+            return s + '</svg>';
+        }
+        function draw(lit = {}) {
+            const opt = {}, keep = {};
+            if (currentStage === 1 && round) {
+                opt.faded = round.level === 1;
+                if (round.showGap) opt.mark = round.gap;
+                round.trail.forEach(k => keep['w' + k] = '#99f6e4');
+            }
+            $('stave-holder').innerHTML = currentStage === 2 ? kbTwo(lit) : kbSvg(Object.assign(keep, lit), opt);
+        }
+        function say(t, cls = 'text-slate-700') { const f = $('feedback'); f.className = 'text-center text-base font-bold min-h-[24px] mb-1 ' + cls; f.innerText = t; }
+        function setAgain(label, pulse) { const b = $('again'); b.innerText = label; b.classList.toggle('nudge', !!pulse); b.classList.remove('hidden'); }
+        function avatarReact(cls) { const a = $('mascot-avatar'); a.className = cls + ' shrink-0'; setTimeout(() => a.className = 'mascot-bounce shrink-0', 600); }
+        function scoreUp() { score += 10; streak++; $('score').innerText = score; $('streak').innerText = streak; Tracking.logAnswer({ correct: true, stage: currentStage }); triggerConfetti(); avatarReact('mascot-spin'); RewardSystem.correct(); }
+        function missed() { streak = 0; lives--; $('streak').innerText = streak; updateHearts(); Tracking.logAnswer({ correct: false, stage: currentStage }); avatarReact('mascot-sad'); if (lives <= 0) { locked = true; later(triggerGameOver, 1400); } }
+
+        // ---- stage 1: C D E G A climb, one of them is silent
+        function playGapRun(after) {
+            hush(); round.playing = true; round.trail = []; draw();
+            FIVE.forEach((k, i) => at(() => {
+                if (k === round.gap) return;                 // the gap: nothing sounds, nothing lights
+                playTone(FREQ[k], 'triangle', 0.65);
+                if (round.level < 3) round.trail.push(k);    // early rounds: keys stay lit, so the hole can be seen
+                draw({ ['w' + k]: '#2dd4bf' });
+                if (round.level === 3) at(() => draw(), BEAT - 160);
+            }, 150 + i * BEAT));
+            at(() => { round.playing = false; round.heard = true; draw(); $('prompt').innerText = '👇 Tap the missing pentatonic note'; if (after) after(); }, 150 + FIVE.length * BEAT);
+        }
+        function playAllFive(done) {
+            hush(); round.trail = [];
+            FIVE.forEach((k, i) => at(() => { playTone(FREQ[k], 'triangle', 0.65); round.trail.push(k); draw({ ['w' + k]: '#2dd4bf' }); }, i * 420));
+            at(done, FIVE.length * 420 + 600);
+        }
+
+        // ---- stage 2: a whole scale at an even beat, no gaps. Five notes (pentatonic) or seven (major), from different starting notes.
+        const SCALES = { 5: { steps: [0, 2, 4, 7, 9, 12], roots: [0, 5, 7, 6] },        // from C, F, G, and F sharp (all black keys)
+                         7: { steps: [0, 2, 4, 5, 7, 9, 11, 12], roots: [0, 2, 5, 7] } };  // from C, D, F, G
+        const WHITE2 = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19];                       // C4 to G5, in semitones above middle C
+        let lastRoot = { 5: null, 7: null };
+        const semiFreq = k => 261.63 * Math.pow(2, k / 12);
+        function playScale(show) {
+            hush(); round.playing = true; draw();
+            const notes = SCALES[round.n].steps.map(k => round.root + k);
+            notes.forEach((k, i) => at(() => { playTone(semiFreq(k), 'triangle', 0.65); if (show) draw({ ['s' + k]: '#2dd4bf' }); }, 150 + i * BEAT));
+            at(() => { round.playing = false; round.heard = true; draw(); $('prompt').innerText = '👇 Five or seven?'; }, 150 + notes.length * BEAT);
+        }
+        function kbTwo(lit) {
+            const KW = 304 / WHITE2.length, X0 = 8, names = 'CDEFGAB';
+            let s = `<svg viewBox="0 -8 320 126" width="100%" style="max-height:200px;touch-action:manipulation" xmlns="http://www.w3.org/2000/svg">`;
+            WHITE2.forEach((k, i) => {
+                s += `<rect data-key="s${k}" x="${X0 + i * KW}" y="0" width="${KW - 2}" height="112" rx="4" fill="${lit['s' + k] || '#fff'}" stroke="#334155" stroke-width="2" style="cursor:pointer" onclick="playTone(semiFreq(${k}))"/>`;
+                s += `<text x="${X0 + i * KW + (KW - 2) / 2}" y="104" text-anchor="middle" font-family="Fredoka One, sans-serif" font-size="12" fill="#64748b" pointer-events="none">${names[i % 7]}</text>`;
+            });
+            WHITE2.slice(0, -1).forEach((k, i) => {
+                if (WHITE2[i + 1] - k !== 2) return;
+                const w = KW * 0.66, x = X0 + (i + 1) * KW - w / 2 - 1;
+                s += `<rect data-key="s${k + 1}" x="${x}" y="0" width="${w}" height="68" rx="3" fill="${lit['s' + (k + 1)] || '#1e293b'}" pointer-events="none"/>`;
+            });
+            return s + '</svg>';
+        }
+
+        // ---- stage 3: eight circles, Barnaby's four and then yours
+        function slots(now) {
+            const h = $('slots'); let s = '';
+            for (let i = 0; i < 8; i++) {
+                const mine = i >= 4, filled = !mine || round.mine.length > i - 4;
+                s += `<span class="slot ${mine ? (filled ? 'm' : '') : 'b'} ${now === i ? 'now' : ''}">${filled ? '♪' : ''}</span>`;
+                if (i === 3) s += '<span class="px-1 text-slate-400">|</span>';
+            }
+            h.innerHTML = s;
+        }
+        function blackNote(b, i) { playTone(BLACK[b], 'triangle', 0.7); thump(); draw({ ['b' + b]: '#2dd4bf' }); slots(i); }
+        function playStart() {
+            hush(); round.playing = true; $('prompt').innerText = '🐾 Barnaby starts…';
+            round.start.forEach((b, i) => at(() => blackNote(b, i), 200 + i * BEAT));
+            at(() => { round.playing = false; round.heard = true; draw(); slots(); $('prompt').innerText = '👇 Your turn: 4 purple keys'; }, 200 + 4 * BEAT);
+        }
+        function playWhole(done) {
+            hush(); round.playing = true; const step = 500, all = round.start.concat(round.mine);
+            all.forEach((b, i) => at(() => { blackNote(b, i); if (i % 4 === 0) playTone(185, 'sine', 1.6, 0.22); }, 200 + i * step));
+            all.forEach((b, i) => at(() => playTone(1400, 'square', 0.04, 0.03), 200 + i * step + step / 2));
+            at(() => { playTone(185, 'sine', 1.2, 0.3); playTone(369.99, 'triangle', 1.2, 0.15); thump(); draw(); slots(); round.playing = false; if (done) done(); }, 200 + 8 * step);
+        }
+        function tuneButtons() {
+            const last = solved >= STARTS.length;
+            $('answers').className = 'grid gap-2 mb-2 grid-cols-2';
+            $('answers').innerHTML = `<button onclick="changeEnding()" class="big-btn text-lg py-3 rounded-2xl" style="background:#7c3aed;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)">✏️ Change my ending</button>
+                <button onclick="nextTune()" class="big-btn text-lg py-3 rounded-2xl" style="background:#ea580c;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)">${last ? '⭐ Finished!' : '➡️ Next tune'}</button>`;
+        }
+        function hideAnswers() { $('answers').className = 'hidden'; $('answers').innerHTML = ''; }
+        function finishTune() {
+            locked = true; $('prompt').innerText = '🎵 Your tune!'; say('');
+            later(() => playWhole(() => {
+                locked = false; $('prompt').innerText = '⭐ You made a tune! ⭐';
+                if (!round.counted) { round.counted = true; solved++; scoreUp(); }
+                setAgain('🔊 Play it again'); tuneButtons();
+            }), 500);
+            $('again').classList.add('hidden');
+        }
+        function changeEnding() {
+            if (locked || currentStage !== 3) return;
+            hush(); round.playing = false; round.mine = []; hideAnswers(); setAgain('🔊 Hear the start'); say(''); draw(); slots(); $('prompt').innerText = '👇 Your turn: 4 purple keys';
+        }
+        function nextTune() {
+            if (locked || currentStage !== 3) return;
+            hush(); if (solved >= STARTS.length) { triggerStageComplete(); return; }
+            newRound(); playStart();
+        }
+
+        function hearAgain() {
+            if (!round || locked) return;
+            ac(); $('again').classList.remove('nudge');
+            if (currentStage === 1) { say(''); setAgain('🔊 Hear it again'); playGapRun(); }
+            else if (currentStage === 2) { say(''); setAgain('🔊 Hear it again'); playScale(round.show || hintsEnabled); }
+            else if (round.mine.length === 4) playWhole();
+            else { round.mine = []; slots(); playStart(); }
+        }
+        function newRound() {
+            locked = false; say(''); hush(); hideAnswers();
+            $('mascot-dialog').innerText = DIALOG[currentStage];
+            $('game-title').innerText = currentStage === 1 ? 'Find the Missing Note' : 'Five Notes or Seven?';
+            $('game-sub').classList.toggle('hidden', currentStage !== 1);
+            $('slots').classList.toggle('hidden', currentStage !== 3);
+            $('hint-btn').classList.toggle('invisible', currentStage === 3);
+            if (currentStage === 1) {
+                const level = solved < 3 ? 1 : solved < 6 ? 2 : 3;   // 1: F and B faded  2: F and B back  3: gap not marked
+                const gap = pick([1, 2, 4, 5].filter(k => k !== lastGap)); lastGap = gap;   // never C: a gap at the start can't be heard
+                round = { level, gap, trail: [], heard: false, playing: false, misses: 0, showGap: level < 3 || hintsEnabled };
+                $('prompt').innerText = '🔊 Press Hear it';
+            } else if (currentStage === 2) {
+                let n = pick([5, 7]); if (lastN.length > 1 && lastN.every(x => x === n)) n = 12 - n; lastN = [...lastN, n].slice(-2);
+                const root = pick(SCALES[n].roots.filter(k => k !== lastRoot[n])); lastRoot[n] = root;
+                round = { n, root, heard: false, playing: false, show: asked < 2 }; asked++;       // keys light up for the first two rounds
+                $('prompt').innerText = '🔊 Press Hear it';
+                $('answers').className = 'grid gap-2 mb-2 grid-cols-2';
+                $('answers').innerHTML = [[5, '#ea580c'], [7, '#475569']].map(([v, c]) => `<button onclick="answer(${v})" aria-label="${v} notes" class="big-btn py-2 rounded-2xl" style="background:${c};color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)"><span class="text-4xl block">${v}</span><span class="text-xs tracking-widest">${'●'.repeat(v)}</span></button>`).join('');
+            } else {
+                round = { start: STARTS[solved % STARTS.length], mine: [], heard: false, playing: false, counted: false };
+                slots();
+            }
+            setAgain(currentStage === 3 ? '🔊 Hear the start' : '🔊 Hear it', currentStage !== 3);
+            draw();
+        }
+        // a new round after a right answer: play it straight away, so there is nothing to read
+        function nextRound() {
+            if (solved >= NEEDED) { triggerStageComplete(); return; }
+            newRound(); hearAgain();
+        }
+        function answer(v) {
+            if (locked || currentStage !== 2) return;
+            if (!round.heard) { say('🔊 Listen first!', 'text-sky-600'); return; }
+            hush(); round.playing = false;
+            if (v === round.n) {
+                locked = true; solved++; say(v === 5 ? '⭐ Yes! Five notes! ⭐' : '⭐ Yes! Seven notes! ⭐', 'text-green-600');
+                scoreUp(); later(nextRound, 2000);
+            } else {
+                say('Listen again and watch.', 'text-rose-500'); playTone(110, 'sawtooth', 0.25, 0.15); missed();
+                if (lives > 0) { locked = true; later(() => { locked = false; round.show = true; playScale(true); }, 900); }
+            }
+        }
+        function tapKey(i) {
+            if (currentStage === 3) {   // no wrong answers: a white key just sounds, with a nudge to the purple ones
+                playTone(FREQ[i]); if (!locked && !round.playing && round.mine.length < 4) say('Try a purple key!', 'text-violet-600'); return;
+            }
+            if (currentStage === 2 || !round || !round.heard || round.playing) { if (round && !round.playing) playTone(FREQ[i]); return; }
+            if (locked) return;
+            if (round.level === 1 && (i === 3 || i === 6)) return;      // faded keys are asleep
+            const k = i === 7 ? 0 : i;
+            if (k === round.gap) {
+                locked = true; solved++; round.showGap = false; playTone(FREQ[k], 'triangle', 0.8); round.trail.push(k); draw({ ['w' + k]: '#fbbf24' });
+                say('⭐ You found it! ⭐', 'text-green-600'); $('prompt').innerText = '🎵 All five!'; scoreUp();
+                later(() => playAllFive(nextRound), 800);
+            } else {
+                playTone(FREQ[i], 'triangle', 0.8); draw({ ['w' + i]: '#fda4af' }); round.misses++;
+                say('Not that one. Try again!', 'text-rose-500'); if (round.misses > 1) round.showGap = true;   // help after two tries
+                missed(); if (lives > 0) { locked = true; later(() => { locked = false; draw(); }, 700); }
+            }
+        }
+        function tapBlack(b) {
+            if (currentStage !== 3 || locked) return;
+            if (round.playing || round.mine.length >= 4) { if (!round.playing) playTone(BLACK[b]); return; }
+            if (!round.heard) { playTone(BLACK[b]); return; }
+            playTone(BLACK[b], 'triangle', 0.8); round.mine.push(b); say(''); draw({ ['b' + b]: '#2dd4bf' }); slots(3 + round.mine.length);
+            at(() => draw(), 350);
+            if (round.mine.length === 4) finishTune();
+        }
+        function setStage(n, tapped) {
+            if (tapped) ac();
+            currentStage = n; locked = false; round = null; clearTimers(); lastN = []; lastGap = null; solved = 0; asked = 0; dismissOverlay();
+            for (let i = 1; i <= 3; i++) $('btn-stage-' + i).className = 'py-1.5 px-1 rounded-xl font-bold text-xs transition-all duration-200 ' + (i === n ? 'bg-amber-400 text-white border-b-2 border-amber-600 shadow' : 'bg-slate-100 text-slate-600 hover:bg-slate-200');
+            $('mascot-avatar').innerHTML = n === 3 ? AV_B : AV_M;
+            resetStats(); newRound();
+            if (tapped) later(() => { if (currentStage === 3) playStart(); else hearAgain(); }, 500);
+        }
+        // ---- common game furniture (same as the other nuggets)
+        function triggerConfetti() {
+            const holder = $('confetti-holder'), colors = ['#f43f5e', '#3b82f6', '#10b981', '#eab308', '#a855f7', '#ff7849'];
+            for (let i = 0; i < 40; i++) {
+                const p = document.createElement('div'); p.className = 'confetti';
+                const a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 120;
+                p.style.setProperty('--dx', `${Math.cos(a) * d}px`); p.style.setProperty('--dy', `${Math.sin(a) * d}px`);
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)]; p.style.left = '50%'; p.style.top = '50%';
+                holder.appendChild(p); setTimeout(() => p.remove(), 1000);
+            }
+        }
+        function updateHearts() { const c = $('hearts-container'); c.innerHTML = ''; for (let i = 0; i < 3; i++) c.innerHTML += i < lives ? '❤️' : '🖤'; }
+        function triggerStageComplete() {
+            locked = true; clearTimers(); GameProgress.stageCleared(currentStage, 3); playSuccessArpeggio();
+            $('overlay-mascot').innerHTML = SVG_M; $('overlay-title').innerText = '🌟 Sensational! 🌟';
+            const oMsg = $('overlay-msg'), oBtn = $('overlay-btn');
+            if (currentStage < 3) { oMsg.innerText = `Stage ${currentStage} done!`; oBtn.innerText = `▶ Stage ${currentStage + 1}`; oBtn.onclick = () => { dismissOverlay(); setStage(currentStage + 1, true); }; }
+            else { oMsg.innerText = 'You know your five-note magic!'; oBtn.innerText = 'Back to Arcade!'; oBtn.onclick = () => { dismissOverlay(); location.href = (window.ARCADE_URL || 'music_arcade.html'); }; }
+            $('overlay').classList.remove('hidden');
+        }
+        function triggerGameOver() {
+            locked = true; clearTimers(); $('overlay-mascot').innerHTML = SVG_B; $('overlay-title').innerText = 'No More Hearts!';
+            $('overlay-msg').innerText = "Let's try again together!";
+            const oBtn = $('overlay-btn'); oBtn.innerText = 'Restart Stage'; oBtn.onclick = () => { dismissOverlay(); setStage(currentStage, true); };
+            $('overlay').classList.remove('hidden');
+        }
+        function dismissOverlay() { $('overlay').classList.add('hidden'); }
+        function resetStats() { streak = 0; lives = 3; $('streak').innerText = streak; updateHearts(); }
+        function resetGame() { score = 0; $('score').innerText = score; setStage(1); }
+        function toggleHints() { hintsEnabled = !hintsEnabled; $('hint-btn-text').innerText = hintsEnabled ? 'Turn Hints Off' : 'Turn Hints On'; if (hintsEnabled && currentStage === 1 && round) { round.showGap = true; draw(); } }
+        document.addEventListener('DOMContentLoaded', () => {
+            if (VIDEO_URL) { const a = document.createElement('a'); a.href = VIDEO_URL; a.target = '_blank'; a.rel = 'noopener'; a.className = 'block text-center text-xs font-bold text-orange-600 underline mt-2'; a.innerText = '▶ Watch the video: Five-Note Magic'; $('game-card').appendChild(a); }
+            setStage(1);
+        });
+        // set to the video's address once it is published, and a "Watch the video" link appears
+        const VIDEO_URL = '';
+    </script>
+</body>
+</html>

@@ -107,7 +107,7 @@ Andrew: the pentatonic idea is important, so it gets its own slot and the other 
 | Date | What | Who |
 |---|---|---|
 | Wed 13 Jan (proposed) | *Mo Li Hua* (Jasmine Flower) tune lesson, old folk melody only (not the 1957 version) | 🤖 |
-| Sat 16 Jan | **Nugget 35: Five-Note Magic** (pentatonic), with game "Five Notes or Seven?". ✅ **29 Dec: Andrew passed the silent draft.** Voices to be recorded Wed 6 Jan, 15:30, once the new ElevenLabs credits show (scheduled task `nugget-35-voices`, 837 characters at most); then he watches the voiced version, and only after his yes do Nuggets 26 to 34 move **Thumbnail:** pink, `channel/thumbnails/thumbnail_video35.jpg`; all new videos follow the colours in `channel/thumbnails/README.md` (Andrew, 30 Dec). | 🤖 / 🎼 lesson page |
+| Sat 16 Jan | **Nugget 35: Five-Note Magic** (pentatonic), with game "Five Notes or Seven?". ✅ **29 Dec: Andrew passed the silent draft.** Voices to be recorded Wed 6 Jan, 15:30, once the new ElevenLabs credits show (scheduled task `nugget-35-voices`, 837 characters at most); then he watches the voiced version, and only after his yes do Nuggets 26 to 34 move **Thumbnail:** pink, `channel/thumbnails/thumbnail_video35.jpg`; all new videos follow the colours in `channel/thumbnails/README.md` (Andrew, 30 Dec). **Game:** passed and online but hidden since 30 Dec, `music/five_or_seven.html`; add it to the arcade when the video goes public. | 🤖 / 🎼 lesson page |
 | Sat 6 Feb, 10:00 | *Mo Li Hua* Short | 🤖 |
 
 - It takes the next free number, 35, so no finished video has to be remade (the number is shown on screen).
