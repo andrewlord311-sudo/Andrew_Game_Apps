@@ -224,9 +224,11 @@ The first-week pathway (`/keyboard/first-week/`, live 29 December) is not a sepa
 
 **Could NOT verify:** the interaction in a real browser (the worker had no live browser, so the drag, snap, chime, star burst and rendering have not been seen running — only the syntax and the maths were verified); how it looks (whether the globe reads as a ball, whether the pieces are recognisable at tray size, whether the gaps are clear on a small screen); the coastlines are simplified approximations, not the app's real Natural Earth data, so shapes are recognisable but not exact. The prototype needs opening in a browser (ideally on a tablet) before anyone calls it working.
 
-**Status:** exploration done, nothing changed in the app, nothing pushed, MUSE-TO-CLAUDE.md not touched.
+**Andrew's verdict:** Andrew has now tried the prototype and said, "Your 3d jigsaw is really really good. Not too hard." He tried it, liked it, and the difficulty is right.
 
-**Needs a decision:** whether to build it into Hello, World! — this is Claude's app, so the build would go to Claude (see Actions).
+**Status:** exploration done, with a working prototype that Andrew has tried and liked. Nothing changed in the app, nothing pushed, MUSE-TO-CLAUDE.md not touched.
+
+**Next step:** a decision on building it into Hello, World! — this is Claude's app, so the build would go to Claude (see Actions).
 
 ---
 
@@ -244,7 +246,7 @@ The first-week pathway (`/keyboard/first-week/`, live 29 December) is not a sepa
 
 1. **Apply the thumbnail colour system.** New videos from now on, then the Nuggets, then the back catalogue as time allows. (Already passed to Claude in MUSE-TO-CLAUDE.md on 30 December.)
 2. **World sites in Hello, World!** — once Andrew decides on the style question and whether to build, build the sites layer in the app.
-3. **3D globe jigsaw** — a candidate for Claude: the exploration is done and there is a working prototype to try (`~/workspace/work/globe-jigsaw/prototype.html`). Once Andrew decides whether to build it, build it in Hello, World!.
+3. **3D globe jigsaw** — a candidate for Claude: the exploration is done and Andrew has tried the prototype and liked it ("really really good, not too hard"). Once he decides to build it, build it in Hello, World!.
 
 ### For Muse
 
@@ -257,7 +259,7 @@ The first-week pathway (`/keyboard/first-week/`, live 29 December) is not a sepa
 1. **International history:** whether and how to localise History Detectives content for other countries, and what to do about the "History Detectives" name (a search returns only the PBS TV series, not the site).
 2. **History artifacts:** whether to build the turntable and the artifacts into History Detectives, and whether to go live with the History Detectives world (currently on the `history-world` branch, noindex, not live).
 3. **World sites:** the style question — painted images as a distinct layer, or redrawing the sites in the app's vector style — and whether to build at all.
-4. **3D globe jigsaw:** the exploration is done and the prototype is there to try — decide whether to build it into Hello, World!.
+4. **3D globe jigsaw:** Andrew has tried the prototype and liked it — decide whether to build it into Hello, World!.
 
 ---
 
