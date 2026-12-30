@@ -4,6 +4,51 @@
 (function () {
   var HD = window.HD, M = HD.make, PI = Math.PI, TAU = PI * 2;
 
+  // every spoken line. clips: the ids that have a recording in voice/<id>.mp3; the rest use the device's voice
+  var LINES = {
+    'jar-say': 'A cooking jar. Turn it round. What can you find?',
+    'jar-q1': 'What are these black marks?',
+    'jar-a1': 'Soot from a fire! This pot sat by the flames to cook someone’s dinner.',
+    'jar-q2': 'Who has been scratching on the pot?',
+    'jar-a2': 'It says SECVNDI: “this belongs to Secundus”. Romans wrote U like a V.',
+    'jar-q3': 'Why are there rings all the way round?',
+    'jar-a3': 'The potter spun wet clay round on a wheel, and drew a wavy line with a stick.',
+    'jar-q4': 'What happened to the top?',
+    'jar-a4': 'Bash! It was knocked, and a piece broke off. Look for the crack running down.',
+    'jar-q5': 'What made the swirls underneath?',
+    'jar-a5': 'The potter pulled a string under the wet pot, to cut it off the wheel.',
+    'lamp-say': 'An oil lamp. Turn it round. What can you find?',
+    'lamp-q1': 'What goes in this hole?',
+    'lamp-a1': 'Oil! Often olive oil, which came to Britain by ship.',
+    'lamp-q2': 'Why is this end black?',
+    'lamp-a2': 'A string called a wick sat here. It soaked up oil and burned, leaving soot.',
+    'lamp-q3': 'What is this loop for?',
+    'lamp-a3': 'It is a handle, so you can carry your light about without burning your fingers.',
+    'lamp-q4': 'What animal can you find?',
+    'lamp-a4': 'A dolphin, leaping over the waves! Romans liked pictures on their things.',
+    'lamp-q5': 'What is this line round the middle?',
+    'lamp-a5': 'The lamp was made in two halves, in a mould, and then stuck together.',
+    'coin-say': 'A silver coin. Turn it over. What can you find?',
+    'coin-q1': 'Whose face is this?',
+    'coin-a1': 'Claudius, the Roman emperor. He sent his army to take over Britain.',
+    'coin-q2': 'What is he wearing on his head?',
+    'coin-a2': 'A wreath of laurel leaves. It showed everyone that he was a winner.',
+    'coin-q3': 'What do the letters say?',
+    'coin-a3': 'His name and titles. TI CLAVD is short for Tiberius Claudius.',
+    'coin-q4': 'What is on the back?',
+    'coin-a4': 'A great arch with a horse on top, to show off winning. DE BRITANN means “over the Britons”.',
+    'coin-q5': 'Why isn’t it a perfect circle?',
+    'coin-a5': 'Every coin was bashed by hand with a hammer, so they came out a bit wonky.',
+    'all-found': 'You found them all, detective!'
+  };
+
+  // said aloud differently from how it is written, so no voice spells out the Latin
+  var SPOKEN = {
+    'jar-a2': 'It says Sekundi: this belongs to Sekundus. Romans wrote U like a V.',
+    'coin-a4': 'His name and titles. The first words are short for Tiberius Claudius.',
+    'coin-a5': 'A great arch with a horse on top, to show off winning. The words mean, over the Britons.'
+  };
+
   // ================= the cooking jar =================
   function jar() {
     var r = M.rnd(21), SOOT = 1.25, CHIP = .42;
@@ -67,11 +112,11 @@
       parts: [{ mesh: m, colour: col.canvas, data: dat.canvas, grain: 15, mottle: .3, speck: .85, bump: 1.5, noiseBump: .2, rough: .72 }],
       radius: 1.42,
       spots: [
-        { at: sootS.at, n: sootS.n, q: 'What are these black marks?', a: 'Soot from a fire! This pot sat by the flames to cook someone’s dinner.' },
-        { at: name.at, n: name.n, q: 'Who has been scratching on the pot?', a: 'It says SECVNDI: “this belongs to Secundus”. Romans wrote U like a V.' },
-        { at: rings.at, n: rings.n, q: 'Why are there rings all the way round?', a: 'The potter spun wet clay round on a wheel, and drew a wavy line with a stick.' },
-        { at: chip.at, n: [Math.sin(CHIP), .55, Math.cos(CHIP)], q: 'What happened to the top?', a: 'Bash! It was knocked, and a piece broke off. Look for the crack running down.' },
-        { at: base.at, n: base.n, q: 'What made the swirls underneath?', a: 'The potter pulled a string under the wet pot, to cut it off the wheel.' }
+        { at: sootS.at, n: sootS.n, q: 'jar-q1', a: 'jar-a1' },
+        { at: name.at, n: name.n, q: 'jar-q2', a: 'jar-a2' },
+        { at: rings.at, n: rings.n, q: 'jar-q3', a: 'jar-a3' },
+        { at: chip.at, n: [Math.sin(CHIP), .55, Math.cos(CHIP)], q: 'jar-q4', a: 'jar-a4' },
+        { at: base.at, n: base.n, q: 'jar-q5', a: 'jar-a5' }
       ]
     };
   }
@@ -153,11 +198,11 @@
       parts: [{ mesh: m, colour: col.canvas, data: dat.canvas, planar: P, grain: 19, mottle: .24, speck: .7, bump: .9, noiseBump: .17, rough: .5 }],
       radius: 1.75, middle: [0, .06, 0], sdf: sdf,
       spots: [
-        { at: [C - .4, .25, .36], n: [-.3, 1, .4], q: 'What goes in this hole?', a: 'Oil! Often olive oil, which came to Britain by ship.' },
-        { at: [1.58, .235, .1], n: [.4, 1, .1], q: 'Why is this end black?', a: 'A string called a wick sat here. It soaked up oil and burned, leaving soot.' },
-        { at: [C - 1.05, .46, 0], n: [-.6, .8, .2], q: 'What is this loop for?', a: 'It is a handle, so you can carry your light about without burning your fingers.' },
-        { at: [C + .02, .34, -.12], n: [0, 1, 0], q: 'What animal can you find?', a: 'A dolphin, leaping over the waves! Romans liked pictures on their things.' },
-        { at: [C + .1, .02, 1.0], n: [.1, .1, 1], q: 'What is this line round the middle?', a: 'The lamp was made in two halves, in a mould, and then stuck together.' }
+        { at: [C - .4, .25, .36], n: [-.3, 1, .4], q: 'lamp-q1', a: 'lamp-a1' },
+        { at: [1.58, .235, .1], n: [.4, 1, .1], q: 'lamp-q2', a: 'lamp-a2' },
+        { at: [C - 1.05, .46, 0], n: [-.6, .8, .2], q: 'lamp-q3', a: 'lamp-a3' },
+        { at: [C + .02, .34, -.12], n: [0, 1, 0], q: 'lamp-q4', a: 'lamp-a4' },
+        { at: [C + .1, .02, 1.0], n: [.1, .1, 1], q: 'lamp-q5', a: 'lamp-a5' }
       ]
     };
   }
@@ -270,22 +315,23 @@
       parts: [{ mesh: m, colour: col.canvas, data: dat.canvas, grain: 34, mottle: .12, speck: .25, bump: .55, noiseBump: .07, rough: .44, metal: .85 }],
       radius: 1.12,
       spots: [
-        spot(who, 'Whose face is this?', 'Claudius, the Roman emperor. He sent his army to take over Britain.'),
-        spot(wreath, 'What is he wearing on his head?', 'A wreath of laurel leaves. It showed everyone that he was a winner.'),
-        spot(words, 'What do the letters say?', 'His name and titles. TI CLAVD is short for Tiberius Claudius.'),
-        spot(arch, 'What is on the back?', 'A great arch with a horse on top, to show off winning. DE BRITANN means “over the Britons”.'),
-        { at: [Math.cos(2.55) * e * .97, Math.sin(2.55) * e * .97, .07], n: [-.6, .4, .7], q: 'Why isn’t it a perfect circle?', a: 'Every coin was bashed by hand with a hammer, so they came out a bit wonky.' }
+        spot(who, 'coin-q1', 'coin-a1'),
+        spot(wreath, 'coin-q2', 'coin-a2'),
+        spot(words, 'coin-q3', 'coin-a3'),
+        spot(arch, 'coin-q4', 'coin-a4'),
+        { at: [Math.cos(2.55) * e * .97, Math.sin(2.55) * e * .97, .07], n: [-.6, .4, .7], q: 'coin-q5', a: 'coin-a5' }
       ]
     };
   }
 
   HD.shelf = {
+    lines: LINES, spoken: SPOKEN, clips: [],
     door: 'The town that burned', back: '../', title: 'Old things from Roman times',
     note: 'For grown-ups: these are drawn models of kinds of thing found in Roman Britain, not copies of particular finds. The name on the jar is an example. The coin follows a silver coin of Claudius, made about AD 46.',
     objects: [
-      { id: 'jar', name: 'A cooking jar', say: 'A cooking jar. Turn it round. What can you find?', yaw: -.55, pitch: .34, make: jar },
-      { id: 'lamp', name: 'An oil lamp', say: 'An oil lamp. Turn it round. What can you find?', yaw: -.55, pitch: .72, make: lamp },
-      { id: 'coin', name: 'A silver coin', say: 'A silver coin. Turn it over. What can you find?', yaw: -.22, pitch: .1, make: coin }
+      { id: 'jar', name: 'A cooking jar', say: 'jar-say', yaw: -.55, pitch: .34, make: jar },
+      { id: 'lamp', name: 'An oil lamp', say: 'lamp-say', yaw: -.55, pitch: .72, make: lamp },
+      { id: 'coin', name: 'A silver coin', say: 'coin-say', yaw: -.22, pitch: .1, make: coin }
     ]
   };
 })();
