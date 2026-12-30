@@ -97,7 +97,7 @@
 | Sun 28 Feb (proposed) | **The Phonics section opens** | 🤖 / 🧑 | Andrew plays each game first | ⏳ |
 | Sun 14 Mar (proposed) | **Batch 5:** Coins, Then and Now, a page for the colour-mixing game | 🎼 | Drafts, noindex; Claude checks | ⏳ |
 | First week of Sep 2027 | **Rename the YouTube channel to "Melody & Barnaby"**, dropping "Music Nuggets" (Andrew agreed, 22 Dec) | 🧑 / 🤖 | Handle and web address stay the same. Not before September, and no name or design changes from November. Check at the end of August that two non-music subjects look finished | ⏳ |
-| Now | **Kids chess: sixteen games** (six piece games, then squares, free snack, safety, check, saving the king, checkmate, two rooks, queen and king, special moves, whole game) | 🧑 | 30 Dec: Andrew said the first six are all great and asked for ten more. All 16 online, hidden (noindex, unlinked from the site), from `/chess/`. Rules engine passes the standard move-count tests (`chess/games/test_rules.js`). Puzzle levels played through by script in Safari and Chrome engines; not tried on a real iPad or with a child. Design: vault note *Kids chess teacher - one-page design* | 🟡 Andrew |
+| Now | **Kids chess: the small-board ladder** (3×3 to 6×6, with a map) plus 16 earlier games | 🧑 | 30 Dec: Andrew asked for a slower path on small boards. Eight rungs behind locks at `/chess/ladder/`; the 16 earlier games stay at `/chess/`. All hidden (noindex, unlinked from the site). Every rung played by script in Safari and Chrome engines; not tried on a real iPad or with a child. The ladder order is Claude's proposal. Research: vault note *Kids chess teacher - how others teach it* | 🟡 Andrew |
 
 ## Pentatonic and Chinese New Year (Andrew, 25 Dec 2026)
 

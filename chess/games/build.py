@@ -130,3 +130,71 @@ more = cards([(m[0], m[1], m[3]) for m in MORE])
 <p><a href="/privacy/">Privacy</a></p>
 <script src="games/kit/common.js"></script>
 <script>document.querySelectorAll('[data-art]').forEach(e => e.innerHTML = pieceSvg(e.dataset.art));</script>""", 'games/'))
+
+# ---- the small-board ladder ----
+def rows(text): return text.split('/')
+def L(say, board, depth=1, slip=.6, first=None):
+    d = {'say': say, 'rows': rows(board), 'depth': depth, 'slip': slip}
+    if first: d['first'] = first
+    return d
+def strengths(board, say, first=None, deep=3, clever_say=None):
+    return [L(say, board, 1, .7, first), L('Black is thinking harder now.', board, 2, .25, first),
+            L(clever_say or 'The clever one. Look before you move!', board, deep, 0, first)]
+
+solo = json.loads((here/'kit'/'last_piece.json').read_text())
+LADDER = [
+ ('hexapawn', 'Hexapawn', '3×3', 'P', 'Three pawns each.', 'race',
+   strengths('ppp/.../PPP', 'Get a pawn to the far side, or leave Black with no move. Black starts.', 'b', 20,
+             'The clever one. You can still beat it every time!')),
+ ('octopawn', 'Four Pawns', '4×4', 'P', 'Four pawns each.', 'race',
+   strengths('pppp/..../..../PPPP', 'Four against four. Pawns take slantwise.', None, 20)),
+ ('last-piece', 'Last Piece Standing', '4×4', 'N', 'A puzzle: take until one is left.', 'solo',
+   [{'say': 'Every move must take a piece. Leave just one!' if i == 0 else 'Think which to take first. Leave just one.', 'rows': r, 'depth': 1, 'slip': 0} for i, r in enumerate(solo)]),
+ ('first-capture', 'First Capture Wins', '5×5', 'R', 'No pawns, no kings. Take first!', 'first',
+   [L('Your rooks against two bishops. The first to take a piece wins.', '.b.b./...../...../...../R...R', 1, .6),
+    L('Your queen against a rook and a bishop. Stay safe!', 'r...b/...../...../...../..Q..', 2, .35),
+    L('Your rook and bishop against two knights.', '.n.n./...../...../...../R...B', 2, .15),
+    L('Your two knights against a rook and a bishop. Tricky!', 'r...b/...../...../...../.N.N.', 3, .1)]),
+ ('piece-v-pawns', 'One Piece against Pawns', '5×5', 'B', 'Rook, bishop, knight, queen.', 'pawns',
+   [L('Rook against pawns. Take them all before one gets to your end!', '...../..ppp/...../...../...R.', 1, .5),
+    L('Bishop against two pawns.', '...../p.p../...../...../...B.', 2, .3),
+    L('Knight against two pawns. Hop to stop them.', '...../pp.../...../...../....N', 2, .3),
+    L('Queen against five pawns. Take them safely, one by one.', '...../ppppp/...../...../....Q', 2, .1)]),
+ ('capture-the-flag', 'Capture the Flag', '5×5', 'P', 'A pawn battle.', 'race',
+   [L('Get a pawn to the far side first. You have one more than Black.', '...../.p.p./...../...../.PPP.', 1, .6),
+    L('Four against three.', '...../.ppp./...../...../.PPPP', 2, .3),
+    L('Five against four.', '...../pp.pp/...../...../PPPPP', 3, .15),
+    L('Four each, and Black is clever.', '...../.pppp/...../...../PPP.P', 5, 0)]),
+ ('first-kings', 'First Kings', '5×6', 'K', 'Kings join in: checkmate wins.', 'king',
+   [L('Kings and pawns. A pawn that gets across becomes a queen. Checkmate wins!', '..k../.ppp./...../...../.PPP./..K..', 2, .5),
+    L('Now with a rook each.', 'r.k../.ppp./...../...../.PPP./..K.R', 2, .35),
+    L('A rook and a knight each.', 'rnk../ppp../...../...../..PPP/..KNR', 2, .25),
+    L('A full small army!', 'rnkbr/ppppp/...../...../PPPPP/RNKBR', 3, .1)]),
+ ('six-by-six', 'Almost Chess', '6×6', 'Q', 'Everything except bishops.', 'king',
+   [L('Nearly the whole game. There are no bishops yet.', 'rnqknr/pppppp/....../....../PPPPPP/RNQKNR', 1, .5),
+    L('Black is more careful now.', 'rnqknr/pppppp/....../....../PPPPPP/RNQKNR', 2, .2),
+    L('The clever one.', 'rnqknr/pppppp/....../....../PPPPPP/RNQKNR', 3, 0)]),
+]
+rungs = []
+for slug, title, size, piece, about, mode, levels in LADDER:
+    for lv_ in levels:
+        assert len({len(r) for r in lv_['rows']}) == 1, (slug, lv_)
+    (here/slug).mkdir(exist_ok=True)
+    body = game(title, ['common', 'mini', 'ladder'], f"ladderGame({json.dumps({'id': slug, 'mode': mode, 'levels': levels}, ensure_ascii=False)});")
+    body = body.replace('<div id="board"', '<div id="board" class="mini"').replace('<a href="/chess/">All the pieces</a>', '<a href="../../ladder/index.html">The ladder</a>')
+    (here/slug/'index.html').write_text(page(f'{title}: {size} chess for children', 'A small-board chess game for ages 5 to 8.', body))
+    rungs.append({'id': slug, 'title': title, 'size': size, 'piece': piece, 'about': about, 'href': f'../games/{slug}/index.html'})
+
+(here.parent/'ladder').mkdir(exist_ok=True)
+(here.parent/'ladder'/'index.html').write_text(page('The chess ladder: small boards first', 'Small-board chess games for children, one rung at a time.',
+    f"""<h1>The chess ladder</h1>
+<p>Start at the top. Win two levels to open the next rung.</p>
+<div class="rungs" id="rungs"></div>
+<div class="bar"><button class="btn" id="unlock"></button></div>
+<p><a href="/chess/">All the games</a> · <a href="/privacy/">Privacy</a></p>
+<script src="../games/kit/common.js"></script>
+<script src="../games/kit/ladder.js"></script>
+<script>const Mini = null; ladderMap({json.dumps(rungs, ensure_ascii=False)});</script>""", '../games/').replace('<script src="../games/kit/ladder.js"></script>', '<script>var Mini = null;</script>\n<script src="../games/kit/ladder.js"></script>').replace('const Mini = null; ', ''))
+
+hub = here.parent/'index.html'
+hub.write_text(hub.read_text().replace('<h1>Meet the pieces</h1>', '<p><a class="btn go" href="ladder/index.html" style="display:inline-block;text-decoration:none;font-size:19px;color:#fff">Start here: the chess ladder</a></p>\n<h1>Meet the pieces</h1>'))
