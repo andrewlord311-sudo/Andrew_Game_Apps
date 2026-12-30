@@ -1,0 +1,55 @@
+/* Artefact room: a museum case, dark so the old things stand out */
+[hidden] { display: none !important; }
+.ar { position: fixed; inset: 0; background: radial-gradient(ellipse 90% 70% at 50% 40%, #56403f 0%, #2c2134 55%, #17121f 100%); color: #fff7e8; }
+.ar-top { position: fixed; z-index: 8; top: max(10px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); display: flex; justify-content: space-between; pointer-events: none; }
+.ar-top > * { pointer-events: auto; }
+.ar-shelf { position: absolute; inset: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: 84px 12px 20px; }
+.ar-shelf h1 { font: 400 clamp(26px, 4.4vw, 44px)/1.15 'Fredoka One', sans-serif; margin: 0 0 14px; text-align: center; }
+.ar-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; margin: 0; padding: 0; list-style: none; width: 100%; max-width: 1100px; flex: none; }
+.ar-row li { flex: 1 1 0; min-width: 0; }
+.ar-item { display: flex; flex-direction: column; align-items: center; width: 100%; border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ar-item:disabled { cursor: default; }
+.ar-pic { display: grid; place-items: center; width: 100%; max-width: 360px; aspect-ratio: 1; margin-bottom: -5%; position: relative; z-index: 1; transition: transform .18s; filter: drop-shadow(0 14px 10px rgba(0,0,0,.55)); }
+.ar-item:not(:disabled):hover .ar-pic { transform: translateY(-8px) scale(1.03); }
+.ar-item:focus-visible { outline: 5px solid #7db8ff; border-radius: 20px; }
+.ar-pic img { width: 100%; height: 100%; }
+.ar-wait { font-size: 40px; opacity: .5; }
+.ar-plank { width: 100%; height: 26px; background: repeating-linear-gradient(92deg, rgba(60,30,10,.28) 0 2px, transparent 2px 23px, rgba(255,220,170,.1) 23px 25px, transparent 25px 57px), linear-gradient(#b98250 0 34%, #7b4c2a 34% 88%, #4a2b17); box-shadow: 0 14px 18px rgba(0,0,0,.5); }
+.ar-name { margin-top: 12px; padding: 4px 12px; background: #f4e6c4; color: #3a2a18; border-radius: 6px; font-size: clamp(15px, 2.1vw, 22px); text-align: center; }
+.ar-stars { display: flex; gap: 5px; margin-top: 10px; min-height: 14px; }
+.ar-stars i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #f4e6c4; } .ar-stars i.got { background: #ffd23f; border-color: #ffd23f; }
+.ar-note { max-width: 640px; margin: 28px 0 0; font-size: 14px; font-weight: 500; text-align: center; opacity: .75; }
+@media (max-width: 620px) and (orientation: portrait) { .ar-row { flex-direction: column; align-items: center; gap: 14px; } .ar-row li { flex: none; width: min(46vw, 250px); } .ar-shelf { justify-content: flex-start; } }
+@media (max-height: 480px) { .ar-shelf { padding-top: 12px; } .ar-pic { max-width: 190px; } .ar-shelf h1 { margin-bottom: 4px; font-size: 24px; } .ar-note { margin-top: 10px; } }
+
+.ar-view { position: absolute; inset: 0; overflow: hidden; }
+.ar-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: none; }
+.ar-view canvas:active { cursor: grabbing; }
+.ar-title { position: absolute; top: max(20px, env(safe-area-inset-top)); left: 84px; right: 84px; margin: 0; text-align: center; font: 400 clamp(20px, 3.4vw, 32px)/1.2 'Fredoka One', sans-serif; pointer-events: none; text-shadow: 0 2px 6px #000; }
+.ar-spots { position: absolute; inset: 0; pointer-events: none; }
+.ar-spot { position: absolute; left: 0; top: 0; width: 52px; height: 52px; margin: -26px 0 0 -26px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .2s; }
+.ar-spot span { display: grid; place-items: center; width: 34px; height: 34px; margin: 9px; border-radius: 50%; border: 3px solid #fff; background: rgba(247,181,0,.82); color: #2b2250; font: 400 19px/1 'Fredoka One', sans-serif; box-shadow: 0 0 0 2px rgba(0,0,0,.45), 0 3px 8px rgba(0,0,0,.5); animation: ar-pulse 1.8s infinite ease-in-out; }
+.ar-spot.got span { background: rgba(67,176,74,.85); animation: none; font-size: 0; } .ar-spot.got span::after { content: '✓'; font-size: 19px; color: #fff; }
+.ar-spot.on span { background: transparent; border-color: #ffe27a; border-width: 4px; width: 46px; height: 46px; margin: 3px; font-size: 0; animation: none; } .ar-spot.on span::after { content: ''; }
+.ar-spot.away { opacity: 0; pointer-events: none; }
+.ar-spot:focus-visible span { outline: 5px solid #7db8ff; outline-offset: 2px; }
+@keyframes ar-pulse { 50% { transform: scale(1.14); } }
+.ar-zoom { position: absolute; z-index: 6; right: max(12px, env(safe-area-inset-right)); top: 45%; display: flex; flex-direction: column; gap: 10px; }
+.ar-zoom .hd-round { width: 52px; height: 52px; }
+.ar-hint { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: 92%; margin: 0; padding: 8px 18px; border-radius: 22px; background: rgba(0,0,0,.45); font-size: clamp(15px, 2.2vw, 20px); text-align: center; pointer-events: none; transition: opacity .4s; }
+.ar-hint.gone { opacity: 0; }
+.ar-card { position: absolute; z-index: 7; left: 50%; transform: translateX(-50%); bottom: max(10px, env(safe-area-inset-bottom)); width: min(720px, calc(100% - 20px)); max-height: 60%; overflow-y: auto; padding: 14px 18px; background: #fffdf6; color: #2b2250; border: 5px solid #2b2b2b; border-radius: 24px; text-align: center; }
+.ar-card p { margin: 0 0 10px; line-height: 1.28; }
+.ar-q { font: 400 clamp(21px, 3vw, 30px)/1.2 'Fredoka One', sans-serif; color: #6a2fa5; }
+.ar-a { font-size: clamp(19px, 2.6vw, 26px); }
+.ar-btns { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.ar-btns button { font: 400 21px/1 'Fredoka One', sans-serif; border: 4px solid #2b2b2b; border-radius: 30px; padding: 12px 24px; cursor: pointer; background: #ffe27a; color: #2b2250; }
+.ar-btns .ar-tell { background: #43b04a; color: #fff; } .ar-btns .ar-say { width: 56px; height: 56px; padding: 8px; border-radius: 50%; }
+.ar-btns button:focus-visible { outline: 5px solid #2f7de1; outline-offset: 2px; }
+@media (max-height: 480px) { .ar-card { left: auto; right: 10px; transform: none; width: min(360px, 48%); max-height: calc(100% - 80px); } .ar-zoom { right: auto; left: max(12px, env(safe-area-inset-left)); } .ar-hint { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .ar-spot span { animation: none; } }
+/* the way in from the door */
+.ar-door { position: fixed; z-index: 6; left: max(12px, env(safe-area-inset-left)); top: calc(max(10px, env(safe-area-inset-top)) + 72px); display: flex; flex-direction: column; align-items: center; gap: 2px; width: 76px; padding: 6px 4px 5px; background: #ffe27a; border: 4px solid #2b2b2b; border-radius: 18px; color: #2b2250; font: 700 13px/1.1 'Quicksand', sans-serif; text-align: center; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.ar-door svg { width: 48px; height: 40px; }
+.ar-door:focus-visible { outline: 5px solid #2f7de1; outline-offset: 3px; }
+@media (max-height: 480px) { .ar-door { width: 60px; top: calc(max(10px, env(safe-area-inset-top)) + 62px); font-size: 11px; } .ar-door svg { width: 36px; height: 30px; } }
