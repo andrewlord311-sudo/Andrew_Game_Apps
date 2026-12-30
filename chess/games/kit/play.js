@@ -41,7 +41,6 @@ const MATES = {
           ['8/8/8/4k3/8/8/8/3QK3 w - -', "The whole job: queen and king against king."]]
 };
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -';
-const LEVEL_NAMES = ['Gentle', 'Careful', 'Clever'];
 
 // ---- the computer's moves ----
 const material = (s, side) => s.b.reduce((n,p) => !p || p.toLowerCase() === 'k' ? n : n + (R.colour(p) === side ? 1 : -1)*R.VALUE[p.toLowerCase()], 0);
@@ -51,37 +50,11 @@ function loneKing(s){
   const score = m => (s.b[m.to] ? 100 : 0) + centre(m.to)*3 + R.moves({...R.play(s,m), turn:s.turn}).length + Math.random();
   return R.moves(s).map(m => [score(m), m]).sort((a,b) => b[0]-a[0])[0][1];
 }
-function opponent(s, strength){
-  const all = R.moves(s), side = s.turn;
-  const mates = all.filter(m => R.isMate(R.play(s,m)));
-  if (mates.length && (strength || Math.random() < .3)) return pick(mates);
-  if (!strength){
-    const takes = all.filter(m => s.b[m.to]);
-    return takes.length && Math.random() < .5 ? pick(takes) : pick(all);
-  }
-  const score = m => {
-    const n = R.play(s,m), p = s.b[m.from].toLowerCase();
-    const nice = (m.castle ? .6 : 0) + (p === 'n' || p === 'b' || p === 'p' ? .04*(centre(m.to) - centre(m.from)) : 0)
-      + (R.inCheck(n) ? .1 : 0) + Math.random()*(strength === 1 ? .8 : .15);
-    if (R.isMate(n)) return 1000;
-    if (R.result(n) === 'stalemate') return material(s, side) > 0 ? -50 : 0;
-    if (strength === 1) return material(n, side) - R.freeGain(n) + nice;
-    let worst = Infinity;
-    for (const reply of R.moves(n)){
-      const n2 = R.play(n, reply);
-      const v = R.isMate(n2) ? -1000 : material(n2, side) + .8*R.freeGain(n2);
-      if (v < worst) worst = v;
-    }
-    return worst + nice;
-  };
-  return all.map(m => [score(m), m]).sort((a,b) => b[0]-a[0])[0][1];
-}
-
 // ---- the board ----
 function playGame(kind){
   const say = $('say'), key = 'chess.' + kind;
   const full = kind === 'full', endgame = kind === 'rooks' || kind === 'queen', find = kind === 'find';
-  const count = find ? 8 : full ? 3 : endgame ? MATES[kind].length : kind === 'special' ? SPECIAL.length : PUZZLES[kind].length;
+  const count = find ? 8 : full ? Engine.LEVELS.length : endgame ? MATES[kind].length : kind === 'special' ? SPECIAL.length : PUZZLES[kind].length;
   let level = savedLevel(key+'.level', count), s, sel, done, won, busy, hint, timer, last, history, moveNo;
   let target, asked, got;                       // only for Find the Square
   const cells = makeBoard(tap);
@@ -97,9 +70,9 @@ function playGame(kind){
       b.innerHTML = (p ? art(p) : '') + label + (find && asked?.star === i ? '<b class="star">★</b>' : '');
       b.setAttribute('aria-label', R.name(i) + (p ? `, ${R.colour(p) === 'w' ? 'white' : 'black'} ${NAMES[p.toUpperCase()]}` : '') + (dests.has(i) ? ', can move here' : ''));
     });
-    $('info').textContent = full ? `${LEVEL_NAMES[level]} opponent · You are White`
+    $('info').textContent = full ? `You are White · Level ${level+1} of ${count}`
       : `Level ${level+1} of ${count}` + (endgame ? ` · Moves: ${moveNo}` : find ? ` · Found: ${got} of 4` : '');
-    $('next').hidden = !(done && (won || full));
+    $('next').hidden = !(done && won && !(full && level === count-1));
     $('show').hidden = done || endgame;
     $('show').textContent = full ? 'Undo' : 'Show me';
   }
@@ -107,12 +80,12 @@ function playGame(kind){
   function start(fresh){
     clearTimeout(timer);
     sel = -1; done = won = busy = false; hint = last = null; history = []; moveNo = 0;
-    $('next').textContent = level === count-1 ? 'Play from the start' : full ? 'Next opponent' : 'Next';
+    $('next').textContent = full ? 'Try the next level' : level === count-1 ? 'Play from the start' : 'Next';
     if (find){ s = R.fen('8/8/8/8/8/8/8/8 w - -'); got = 0; ask(); }
     else if (full){
-      let saved; try { saved = !fresh && JSON.parse(load('chess.game')); } catch {}
-      if (saved && saved.level === level){ s = R.fen(saved.now); history = saved.history; }
-      else s = R.fen(START);
+      let saved; try { saved = !fresh && JSON.parse(load('chess.game.' + level)); } catch {}
+      if (saved){ s = R.fen(saved.now); history = saved.history; }
+      else { s = R.fen(START); keep('chess.game.' + level, ''); }
       say.textContent = history.length ? "Your game is still here. Your go." : "A whole game! Start with a middle pawn.";
     }
     else if (endgame){ s = R.fen(MATES[kind][level][0]); say.textContent = MATES[kind][level][1]; }
@@ -198,12 +171,12 @@ function playGame(kind){
     if (ended()) return;
     busy = true; say.textContent = full ? "Black is thinking…" : "Black's go…"; draw();
     timer = setTimeout(() => {
-      const reply = endgame ? loneKing(s) : opponent(s, level), lost = !!s.b[reply.to] || reply.ep;
+      const reply = endgame ? loneKing(s) : Engine.choose(s, level, history.map(R.fen)), lost = !!s.b[reply.to] || reply.ep;
       history.push(R.toFen(s)); s = R.play(s, reply); busy = false; last = [reply.from, reply.to];
       tone(lost ? [300,240] : [370]);
       if (ended()) return;
       say.textContent = R.inCheck(s) ? "Check! Save your king." : lost ? "Black took one. Your go." : tip();
-      if (full) keep('chess.game', JSON.stringify({level, now:R.toFen(s), history}));
+      if (full) keep('chess.game.' + level, JSON.stringify({now:R.toFen(s), history}));
       draw();
     }, 500);
   }
@@ -216,7 +189,7 @@ function playGame(kind){
   function ended(){
     const how = R.result(s, history.map(R.fen));
     if (!how) return false;
-    if (full) keep('chess.game', '');
+    if (full) keep('chess.game.' + level, '');
     const mine = s.turn === 'b';
     if (how === 'mate') finish(mine ? "Checkmate! You win! 🏆" : "Checkmate. Black wins this one. Have another go!", mine);
     else finish(how === 'stalemate' ? "Stalemate: no moves, but no check. That is a draw." : "It is a draw.", false);
@@ -233,11 +206,17 @@ function playGame(kind){
     if (!full){ hint = answer(); draw(); return; }
     if (busy || history.length < 2) return;
     history.pop(); s = R.fen(history.pop()); sel = -1; last = null;
-    keep('chess.game', JSON.stringify({level, now:R.toFen(s), history}));
+    keep('chess.game.' + level, JSON.stringify({now:R.toFen(s), history}));
     say.textContent = "Taken back. Your go."; draw();
   };
-  $('next').onclick = () => { level = (level+1) % count; keep(key+'.level', level); start(true); };
+  $('next').onclick = () => { level = (level+1) % count; keep(key+'.level', level); if (full) $('level').value = level; start(true); };
   $('again').onclick = () => start(true);
+  if (full){
+    const box = $('level');
+    box.innerHTML = Engine.LEVELS.map((l,i) => `<option value="${i}">${l.name}</option>`).join('');
+    box.value = level;
+    box.onchange = () => { level = +box.value; keep(key+'.level', level); start(false); };
+  }
   soundButton(); start(false);
   window.chessTest = () => ({done, won, busy, answer: full || endgame || done || busy ? null : answer(),
     moves: full || endgame ? (done || busy ? [] : R.moves(s).map(m => [m.from, m.to])) : []});

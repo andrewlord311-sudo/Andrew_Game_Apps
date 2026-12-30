@@ -110,8 +110,11 @@ MORE = [('find-the-square','Find the Square','find','K'), ('free-snack','Free Sn
 for slug, title, kind, _ in MORE:
     (here/slug).mkdir(exist_ok=True)
     scripts = ['common', 'rules'] + (['puzzles'] if kind in ('snack','safe','check','save','mate') else []) + ['play']
-    (here/slug/'index.html').write_text(page(f'{title}: a first chess game', 'A chess game for ages 5 to 8.',
-        game(title, scripts, f"playGame('{kind}');")))
+    body = game(title, scripts, f"playGame('{kind}');")
+    if kind == 'full':
+        body = body.replace('<div id="board"', '<p><label>Opponent <select id="level" class="btn"></select></label></p>\n<div id="board"')
+        body = body.replace('<script src="../kit/play.js">', '<script src="../kit/engine.js"></script>\n<script src="../kit/play.js">')
+    (here/slug/'index.html').write_text(page(f'{title}: a first chess game', 'A chess game for ages 5 to 8.', body))
 
 arts = []
 def cards(items):

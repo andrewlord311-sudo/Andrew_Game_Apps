@@ -13,6 +13,7 @@
 <h1>The Whole Game</h1>
 <div id="say" role="status" aria-live="polite"></div>
 <div id="info"></div>
+<p><label>Opponent <select id="level" class="btn"></select></label></p>
 <div id="board" aria-label="Chess board"></div>
 <div class="bar">
   <button class="btn go" id="next" hidden>Next</button>
@@ -23,6 +24,7 @@
 <p><a href="/chess/">All the pieces</a> · <a href="/privacy/">Privacy</a></p>
 <script src="../kit/common.js"></script>
 <script src="../kit/rules.js"></script>
+<script src="../kit/engine.js"></script>
 <script src="../kit/play.js"></script>
 <script>
 playGame('full');
