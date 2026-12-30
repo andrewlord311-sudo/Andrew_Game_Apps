@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Comments from parents and teachers | Melody &amp; Barnaby</title>
 <meta name="description" content="What parents and teachers say about the Melody and Barnaby games and lessons. Grown-ups only — every comment is read and approved before it appears. First name only, no personal details.">
 <link rel="canonical" href="https://melodyandbarnaby.com/comments/">
@@ -64,49 +65,12 @@ footer nav a{min-height:32px}
  <nav aria-label="Main"><a href="/">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/geography/">Geography</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav>
 </header>
 <main>
- <h1>What grown-ups say</h1>
- <p class="lead">Parents and teachers write in about the games and lessons. This page is for grown-ups only — children don't leave comments here. <b>Every comment is read and approved by Andrew before it appears.</b></p>
-
- <h2 class="sec">How it works</h2>
- <ul class="points">
-  <li><b>Grown-ups only:</b> this page is for parents and teachers.</li>
-  <li><b>Approved first:</b> nothing appears here until Andrew has read it and said yes.</li>
-  <li><b>First name only:</b> please don't put in surnames, ages, places or contact details — just your first name and what you thought.</li>
-  <li><b>Nothing stored:</b> we don't keep anything about any child, and your comment only appears here once it's approved.</li>
- </ul>
-
- <h2 class="sec">Comments</h2>
- <!-- Approved comments go here, newest first. Each one:
-      <li><blockquote>…</blockquote><p class="who">— First name</p></li>
-      Remove the "No comments yet" paragraph when the first one is added. -->
- <ul class="comments" id="comments-list"></ul>
- <p id="no-comments">No comments yet — be the first to leave one.</p>
-
- <h2 class="sec">Leave a comment</h2>
- <p>Write your comment below and press send. It opens your email app with the comment ready to send to Andrew. Nothing appears on this page until he has read and approved it.</p>
- <form id="comment-form">
-  <p><label for="cname">Your first name</label><input id="cname" name="first-name" type="text" autocomplete="given-name" maxlength="40" required></p>
-  <p><label for="ccomment">Your comment</label><textarea id="ccomment" name="comment" rows="5" maxlength="1000" required></textarea></p>
-  <p><button class="btn main" type="submit">Send my comment</button></p>
-  <p class="sent" id="sent-note" hidden>Your email app should have opened with your comment ready to send. Press send there, and Andrew will read it. Nothing appears on this page until he has approved it.</p>
- </form>
- <noscript><p>If JavaScript is off, the form above can't open your email. You can <a href="mailto:andrewlord311@gmail.com?subject=Comment%20for%20Melody%20and%20Barnaby">email your comment to Andrew</a> instead.</p></noscript>
- <p class="fine">If nothing opens when you press send, <a href="mailto:andrewlord311@gmail.com?subject=Comment%20for%20Melody%20and%20Barnaby">email your comment to Andrew</a> instead.</p>
+ <h1>Comments are not open yet</h1>
+ <p>Thank you for thinking of us. You can find us on <a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a> and <a href="https://www.instagram.com/melodyandbarnaby">Instagram</a>.</p>
+ <p><a href="/">Back to the home page</a></p>
 </main></div>
 <footer><div class="in"><span>Melody &amp; Barnaby — free learning adventures for young children · melodyandbarnaby.com</span><nav aria-label="More"><a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a><a href="https://www.instagram.com/melodyandbarnaby">Instagram</a><a href="/music/arcade.html">Lesson games</a><a href="/arcade/">Arcade — all games</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/geography/">Geography</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/comments/">Comments</a><a href="/privacy/">Privacy and contact</a></nav><span>Arrangements © Andrew Lord 2026. Free to print for home and classroom use.</span></div></footer>
 <script src="/music/mascots.js"></script>
 <script>document.querySelector(".faces").innerHTML=MASCOTS.html("melody")+MASCOTS.html("barnaby")</script>
 <script src="/music/hit-counter.js" defer></script>
-<script>
-document.getElementById("comment-form").addEventListener("submit",function(e){
-  e.preventDefault();
-  var name=document.getElementById("cname").value.trim();
-  var comment=document.getElementById("ccomment").value.trim();
-  if(!name||!comment){return;}
-  var subject="Comment for Melody and Barnaby";
-  var body="From: "+name+"\n\n"+comment;
-  window.location.href="mailto:andrewlord311@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-  document.getElementById("sent-note").hidden=false;
-});
-</script>
 </body></html>

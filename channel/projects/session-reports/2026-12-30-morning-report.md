@@ -120,7 +120,7 @@ The first-week pathway (`/keyboard/first-week/`, live 29 December) is not a sepa
 
 **What was built and is live:** https://melodyandbarnaby.com/comments/ (`comments/index.html`), linked from the homepage "For grown-ups" section ("What do other grown-ups say?") and footer, and the teachers page footer, and added to the sitemap.
 
-**Mailto address used:** andrewlord311@gmail.com. There is no public contact email anywhere on the site, so this is the first time an email address appears on it.
+**Mailto address used:** (address removed). There is no public contact email anywhere on the site, so this is the first time an email address appears on it.
 
 **Approval workflow:** a visitor writes a comment and presses send → their email app opens with the comment pre-filled, addressed to Andrew → they press send in their email app → the comment reaches Andrew by email → once he approves it, it is added to the page in the repo (in the comments list, newest first) and the "No comments yet" line is removed when the first one goes in. Nothing appears on the page until Andrew has read and approved it.
 
