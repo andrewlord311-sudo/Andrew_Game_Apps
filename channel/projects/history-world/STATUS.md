@@ -12,12 +12,12 @@
 
 **Not checked**
 - A real iPad, and real children.
-- Sound effects and the device voice, by ear.
+- Sound effects, by ear.
 - Not in the fact files: phone box call cost, school bell and lining up, tops and marbles about 1965, "ten pages to one" in words (only an illustration).
 
 **Next**
 1. The owner plays it and says what to change.
-2. Voices: 899 lines, 47,811 characters (`voice/LINES.md`). Until they are recorded, the device's own British voice reads the words. Ask before spending credits.
+2. Voices: 899 lines, 47,811 characters (`voice/LINES.md`). 30 Dec (Andrew: the device voice was terrible): the device voice is off on branch `artefact-room`; words on screen only until ElevenLabs records all of it. Ask before spending credits.
 3. Put it live and link it, only when the owner says yes.
 
 **Known and left alone**

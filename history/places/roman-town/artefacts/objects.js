@@ -4,7 +4,7 @@
 (function () {
   var HD = window.HD, M = HD.make, PI = Math.PI, TAU = PI * 2;
 
-  // every spoken line. clips: the ids that have a recording in voice/<id>.mp3; the rest use the device's voice
+  // every spoken line. clips: the ids that have a recording in voice/<id>.mp3; the rest are read from the screen
   var LINES = {
     'jar-say': 'A cooking jar. Turn it round. What can you find?',
     'jar-q1': 'What are these black marks?',
@@ -40,13 +40,6 @@
     'coin-q5': 'Why isn’t it a perfect circle?',
     'coin-a5': 'Every coin was bashed by hand with a hammer, so they came out a bit wonky.',
     'all-found': 'You found them all, detective!'
-  };
-
-  // said aloud differently from how it is written, so no voice spells out the Latin
-  var SPOKEN = {
-    'jar-a2': 'It says Sekundi: this belongs to Sekundus. Romans wrote U like a V.',
-    'coin-a4': 'His name and titles. The first words are short for Tiberius Claudius.',
-    'coin-a5': 'A great arch with a horse on top, to show off winning. The words mean, over the Britons.'
   };
 
   // ================= the cooking jar =================
@@ -325,7 +318,7 @@
   }
 
   HD.shelf = {
-    lines: LINES, spoken: SPOKEN, clips: [],
+    lines: LINES, clips: [],
     door: 'The town that burned', back: '../', title: 'Old things from Roman times',
     note: 'For grown-ups: these are drawn models of kinds of thing found in Roman Britain, not copies of particular finds. The name on the jar is an example. The coin follows a silver coin of Claudius, made about AD 46.',
     objects: [

@@ -9,18 +9,10 @@
   function keep(id, n) { (found[id] = found[id] || [])[n] = 1; try { localStorage.setItem(KEY, JSON.stringify(found)); } catch (e) {} }
   function count(id) { return (found[id] || []).filter(Boolean).length; }
 
-  // the device's own British voice reads the words; nothing is downloaded
-  var voice = null;
-  function pick() { try { var v = speechSynthesis.getVoices().filter(function (k) { return /^en[-_]GB/i.test(k.lang); }), good = ['Serena', 'Kate', 'Stephanie', 'Martha', 'Google UK English Female', 'Daniel']; voice = good.map(function (n) { return v.filter(function (k) { return k.name.indexOf(n) >= 0; })[0]; }).filter(Boolean)[0] || v[0] || null; } catch (e) {} }
-  if (window.speechSynthesis) { pick(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', pick); }
+  // recorded clips only (ids in S.clips, files in voice/). Without one, the words are simply on screen.
   var player = null;
-  function hush() { try { speechSynthesis.cancel(); } catch (e) {} if (player) { player.pause(); player = null; } }
-  // id: a line in S.lines. A recording is used if there is one, otherwise the device reads it.
-  function read(id) {
-    hush(); if (HD.muted()) return; var text = (S.spoken || {})[id] || S.lines[id];
-    if (S.clips.indexOf(id) >= 0) { player = new Audio('voice/' + id + '.mp3'); player.play().catch(function () {}); return; }
-    if (!window.speechSynthesis) return; try { var u = new SpeechSynthesisUtterance(text); if (voice) u.voice = voice; u.lang = 'en-GB'; u.rate = .92; speechSynthesis.speak(u); } catch (e) {}
-  }
+  function hush() { if (player) { player.pause(); player = null; } }
+  function read(id) { hush(); if (HD.muted() || S.clips.indexOf(id) < 0) return; player = new Audio('voice/' + id + '.mp3'); player.play().catch(function () {}); }
 
   var main = $('main', 'ar', undefined, document.body);
   var top = $('nav', 'ar-top', undefined, main); top.setAttribute('aria-label', 'Controls');
@@ -132,10 +124,10 @@
     var n = s.n, l = Math.hypot(n[0], n[1], n[2]), yaw = Math.hypot(n[0], n[2]) / l > .25 ? -Math.atan2(n[0], n[2]) : st.yaw, pitch = M.clamp(Math.asin(n[1] / l) * .85, -1.2, 1.15);
     while (yaw - st.yaw > Math.PI) yaw -= Math.PI * 2; while (st.yaw - yaw > Math.PI) yaw += Math.PI * 2;
     go({ yaw: yaw + .08, pitch: pitch + .06, zoom: 1.3, px: 0, py: 0 });
-    q.textContent = S.lines[s.q]; a.textContent = ''; a.hidden = true; tell.hidden = false; ok.hidden = true; card.hidden = false; dirty = true; read(s.q); tell.focus({ preventScroll: true });
+    q.textContent = S.lines[s.q]; say.hidden = S.clips.indexOf(s.q) < 0; a.textContent = ''; a.hidden = true; tell.hidden = false; ok.hidden = true; card.hidden = false; dirty = true; read(s.q); tell.focus({ preventScroll: true });
   }
   tell.onclick = function () {
-    var s = cur.made.spots[open]; a.textContent = S.lines[s.a]; a.hidden = false; tell.hidden = true; ok.hidden = false; HD.sound('ding'); keep(cur.id, open); spotEls[open].classList.add('got'); read(s.a); ok.focus({ preventScroll: true });
+    var s = cur.made.spots[open]; a.textContent = S.lines[s.a]; say.hidden = S.clips.indexOf(s.a) < 0; a.hidden = false; tell.hidden = true; ok.hidden = false; HD.sound('ding'); keep(cur.id, open); spotEls[open].classList.add('got'); read(s.a); ok.focus({ preventScroll: true });
     if (count(cur.id) === cur.made.spots.length) { q.textContent = S.lines['all-found']; HD.sound('cheer'); }
   };
   say.onclick = function () { var s = cur.made.spots[open], id = a.hidden ? s.q : s.a; var was = HD.muted(); if (was) { HD.mute(false); showMute(); } read(id); };
