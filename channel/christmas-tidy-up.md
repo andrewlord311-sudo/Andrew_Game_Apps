@@ -3,7 +3,7 @@
 Drafted by Claude, 20 Dec 2026. **Approved by Andrew 20 Dec 2026: Muse to go ahead.** **Rule: keep everything, stop promoting it.** Nothing is deleted, so the Christmas pages keep their search traffic and families can find them next December. After Boxing Day the homepage, print page and descriptions lead with January and the keyboard page instead.
 
 ## 🧑 Andrew
-- [ ] **A6:** switch the Instagram bio link back to the games (phone app only).
+- [x] **A6:** switch the Instagram bio link back to the games (phone app only). Done 30 Dec.
 - [ ] OK this checklist, or say what to keep promoting.
 
 ## 🎼 Muse: the website
