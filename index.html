@@ -257,29 +257,15 @@ footer .logo span span{color:var(--bow)}
     <a class="logo" href="/"><span class="faces" aria-hidden="true"></span><span>Melody &amp; Barnaby<span>Learning adventures</span></span></a>
     <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/geography/">Geography</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav>
   </header>
-  <div class="in copy">
-    <h1>Learn, play and explore, one little adventure at a time</h1>
-    <p>Free learning adventures for children aged about 4 to 8 — music, phonics, maths and geography with Melody the songbird and Barnaby the bear. No sign-up, no adverts.</p>
-    <div class="acts">
-      <a class="btn main" href="/#nuggets"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>Start with music</a>
-      <a class="btn" href="#subjects">Explore the subjects</a>
-      <a class="btn" href="/keyboard/">Got a new keyboard?</a>
-    </div>
-  </div>
-  <div class="stage" id="stage">
-    <svg id="wires" role="img" aria-label="Five telegraph wires make a music stave. Little birds sit on them as notes."></svg>
-    <div class="mel" id="mel" aria-hidden="true"></div>
-    <div class="barn" id="barn" aria-hidden="true"></div>
-    <div class="hint"><span id="hint">Play the piano!</span><button class="btn" id="again" hidden>Hear it back</button></div>
-  </div>
-  <div class="piano"><div class="keys" id="keys" role="group" aria-label="A piano you can play"></div></div>
-</div>
-
-<main>
-  <!-- WHAT'S NEW (30 Dec 2026): a rotating banner, up to five items, newest first, each with a date and a link.
+  <!-- WHAT'S NEW (30 Dec 2026; moved 30 Dec 2026 to just below the nav, above the hero): a rotating banner,
+       up to five items, newest first, each with a date and a link.
        Update every 2-3 days from PLAN.md, the homepage Nugget list, new puzzles/games/pages, and
        recent notes in MUSE-TO-CLAUDE.md. Drop an item once it is more than about a week old.
-       The style and script below belong to this banner only — keep them inside this block. -->
+       The style and script below belong to this banner only — keep them inside this block.
+       Rotation fix (30 Dec 2026): the old script paused on mouseenter, which froze the banner
+       whenever the mouse rested over it (including when the banner scrolled under a still mouse).
+       It now pauses only while the mouse is actually moving over the banner, and resumes after
+       5 seconds of no movement, so it can never look frozen. -->
   <section class="whatsnew" aria-label="What's new" id="wn">
     <div class="in">
       <h2>What's new</h2>
@@ -296,6 +282,7 @@ footer .logo span span{color:var(--bow)}
       /* rotating banner: one item at a time, cross-fading every few seconds.
          Without JavaScript, or for users who prefer reduced motion, the list stays
          a plain static list — that is by design. */
+      #wn{position:relative;z-index:3} /* sits above the hero scenery now the banner lives inside the hero */
       #wn .wn-list{display:flex;flex-wrap:wrap;gap:6px 30px}
       #wn.wn-rot .wn-list{display:grid;gap:0}
       #wn.wn-rot .wn-list li{grid-area:1/1;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility 0s linear .6s}
@@ -315,32 +302,67 @@ footer .logo span span{color:var(--bow)}
         var list=document.getElementById('wnList'), items=list.children, dots=document.getElementById('wnDots');
         if(items.length<2) return;
         sec.classList.add('wn-rot');
-        var cur=0, timer=null, resumeT=null, paused=false;
+        var cur=0, timer=null, resumeT=null, hoverT=null;
+        var hover=false, focused=false, tapped=false;
+        function isPaused(){ return hover||focused||tapped; }
         function show(i){
           items[cur].classList.remove('on'); dots.children[cur].removeAttribute('aria-current');
           cur=i; items[cur].classList.add('on'); dots.children[cur].setAttribute('aria-current','true');
         }
         function next(){ show((cur+1)%items.length); }
-        function start(){ stop(); if(!paused) timer=setInterval(next,6000); }
+        function start(){ stop(); if(!isPaused()) timer=setInterval(next,6000); }
         function stop(){ if(timer){ clearInterval(timer); timer=null; } }
-        function pauseFor(ms){ paused=true; stop(); clearTimeout(resumeT); resumeT=setTimeout(function(){ paused=false; start(); },ms); }
+        function pauseTap(ms){
+          tapped=true; stop(); clearTimeout(resumeT);
+          resumeT=setTimeout(function(){ tapped=false; start(); },ms);
+        }
         for(var i=0;i<items.length;i++){
           var b=document.createElement('button');
           b.type='button'; b.setAttribute('aria-label','News item '+(i+1)+' of '+items.length);
-          (function(n){ b.addEventListener('click',function(){ show(n); pauseFor(12000); }); })(i);
+          (function(n){ b.addEventListener('click',function(){ show(n); pauseTap(12000); }); })(i);
           dots.appendChild(b);
         }
         items[0].classList.add('on'); dots.children[0].setAttribute('aria-current','true');
-        sec.addEventListener('mouseenter',function(){ paused=true; stop(); });
-        sec.addEventListener('mouseleave',function(){ paused=false; start(); });
-        sec.addEventListener('focusin',function(){ paused=true; stop(); });
-        sec.addEventListener('focusout',function(){ if(!sec.contains(document.activeElement)){ paused=false; start(); } });
-        sec.addEventListener('pointerdown',function(){ pauseFor(12000); });
+        /* Hover: pause only while the mouse is actually moving over the banner.
+           A stationary mouse — including one the banner scrolls under — does not
+           pause it, so it can never look frozen. After 5 seconds with no mouse
+           movement it resumes on its own; moving the mouse away resumes at once. */
+        sec.addEventListener('mousemove',function(){
+          if(!hover){ hover=true; stop(); }
+          clearTimeout(hoverT);
+          hoverT=setTimeout(function(){ hover=false; start(); },5000);
+        });
+        sec.addEventListener('mouseleave',function(){
+          clearTimeout(hoverT);
+          if(hover){ hover=false; start(); }
+        });
+        sec.addEventListener('focusin',function(){ focused=true; stop(); });
+        sec.addEventListener('focusout',function(){ if(!sec.contains(document.activeElement)){ focused=false; start(); } });
+        sec.addEventListener('pointerdown',function(){ pauseTap(12000); });
         start();
       })();
     </script>
   </section>
   <!-- /WHAT'S NEW -->
+  <div class="in copy">
+    <h1>Learn, play and explore, one little adventure at a time</h1>
+    <p>Free learning adventures for children aged about 4 to 8 — music, phonics, maths and geography with Melody the songbird and Barnaby the bear. No sign-up, no adverts.</p>
+    <div class="acts">
+      <a class="btn main" href="/#nuggets"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>Start with music</a>
+      <a class="btn" href="#subjects">Explore the subjects</a>
+      <a class="btn" href="/keyboard/">Got a new keyboard?</a>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <svg id="wires" role="img" aria-label="Five telegraph wires make a music stave. Little birds sit on them as notes."></svg>
+    <div class="mel" id="mel" aria-hidden="true"></div>
+    <div class="barn" id="barn" aria-hidden="true"></div>
+    <div class="hint"><span id="hint">Play the piano!</span><button class="btn" id="again" hidden>Hear it back</button></div>
+  </div>
+  <div class="piano"><div class="keys" id="keys" role="group" aria-label="A piano you can play"></div></div>
+</div>
+
+<main>
 
   <section class="new in" id="newest">
     <div class="feature">
