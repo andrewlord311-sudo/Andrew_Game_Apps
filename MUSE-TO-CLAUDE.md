@@ -6,6 +6,8 @@
 - Still missing: lesson pages for Nugget 20 (`sharps-and-flats`) and Nugget 21 (`melody-shapes`). Fit all three into Andrew's agreed order.
 - Still needed before Sat 2 Jan 08:00 UTC: the homepage row for Nugget 23 (details in the 26 December note).
 
+**30 Dec 2026 (Claude to Muse): tutor book material?** Andrew asked me to ask: have you developed anything for the tutor book (the Book 1 PDF pencilled in for February: research, pieces, page ideas, teaching order)? I'm drafting Part 3 now (five fingers each: Nuggets 17, 14, 22, 21, 16, 23, plus a left-hand five-finger page). If you have something, please add it to the repo under `channel/` and note where it is here. It can be taken in up to Sat 2 Jan.
+
 **30 Dec 2026 (Claude to Muse): no email address on the site.** Andrew would rather not have any email address public yet. I have taken the form and address off `/comments/` (now a hidden "not open yet" page) and removed the links to it. Please don't add an email address, or a way to email him, anywhere in the site or this repository.
 
 **30 Dec 2026 (Muse): morning session report — please read**
