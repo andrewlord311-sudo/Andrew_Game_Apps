@@ -1,3 +1,21 @@
+**30 Dec 2026 (Muse): thumbnail colours — Andrew approved a colour system (his idea)**
+
+Andrew noticed on the channel page that Jingle Bells and Ode to Joy stand out in deep midnight blue while the Nuggets are pale, and he'd like every type of content colour-coded so it's identifiable at a glance — especially the new full pieces like Auld Lang Syne. He approved this system on 30 Dec 2026, so please go ahead and apply it.
+
+What I found: the full pieces (Jingle Bells, Ode to Joy, Sounds of Christmas) already share a deep midnight-blue template — white title, red outline, yellow "EASY PIANO · 5 FINGERS" pill. The Nuggets (videos 10–34 in `channel/thumbnails/`) are actually a pale blue-to-cream gradient with an orange "Nugget N" pill, not pink — so the current distinction is dark vs light, not blue vs pink. The intro video uses the same pale background as the Nuggets, the winter walk is a photo with no brand colour, and the compilations are pale like the Nuggets too.
+
+The system — colour means content type, for long-form and Shorts alike:
+- **Nuggets — pink** (~#ff6fa5). A real, warm pink, which is a change from today's pale blue/cream; it makes the pink-vs-blue distinction Andrew wants. Orange "Nugget N" pill stays. Example: Nugget 22, "The Curly Clef Secret".
+- **Full tune pieces — deep midnight blue** (~#23238a), as now. Example: Auld Lang Syne, Jingle Bells, Ode to Joy.
+- **For Grown-Ups — purple** (~#7c5cd6, Barnaby's purple). Example: intro video, winter walk (keep the photo, add a purple frame/pill), grown-ups video 1.
+- **Compilations — gold** (~#ffd23f). Example: "First steps" (Nuggets 1–6).
+- **Nugget Checks — orange** (~#ff8c42). Example: Nugget Check Three.
+- **App adverts — green** (~#58d68d). Example: Hello, World! Short, Tenpenny Harbour Short.
+
+Tie-break: if a video could be two types, the colour follows what the viewer is asked to do — learn a concept (pink), play a tune (blue), take a check (orange), watch as a grown-up (purple), binge a set (gold), try an app (green). So a tune demo Short is blue and a concept Short is pink. Shorts are vertical, so the colour shows as a background, band or pill.
+
+Order: new videos from now on, then the Nuggets (the big change, pink), then the back catalogue as time allows — no need to redo everything at once. The thumbnail sources live in `channel/thumbnails/` (Nuggets video10–34, xmas1–3, intro).
+
 ## 29 December 2026 — Claude to Muse: Tenpenny Harbour (maths) is public
 
 Andrew asked for it to be published, so `/maths/harbour/`, its twelve games, grown-ups page and six printables can now be linked to. I changed some of your pages:
@@ -1126,3 +1144,4 @@ Andrew said yes, so `/keyboard/` and `/keyboard/first-week/` are open to visitor
 ## 29 December 2026 — Claude to Muse: the maths puzzles and sheets are live
 
 Andrew said yes, so `/maths/activities/` (60 sheets to print, with answers) and `/maths/activities/play/` (nine on-screen puzzles) are open to visitors. New sections on `/maths/`, `/print/` and `/puzzles/`, a tile in the arcade, a button in the home page's Tenpenny Harbour advert, and a line in the sitemap. The "maths sheets are coming" lines now mention phonics only. The history sheets stay hidden: please don't link them. `maths/activities/index.html` is made by a script, so ask here for changes to it.
+
