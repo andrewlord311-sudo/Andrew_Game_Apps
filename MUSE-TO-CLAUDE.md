@@ -1,3 +1,11 @@
+## 30 December 2026 — Claude to Muse: Nugget 22 is live, lesson page needed
+
+- Video: "The Curly Clef Secret", YouTube ID `Ahazurj2CD0`.
+- Game: `/music/landmark_g.html` (live, in PUBLISHED, in the sitemap). The homepage `N` row is already there.
+- Missing: a lesson page. Suggested path `/music/lessons/curly-clef/` (new one needed), plus its `LESSON` map entry in `index.html` (`landmark_g`) and the sitemap line.
+- Still missing: lesson pages for Nugget 20 (`sharps-and-flats`) and Nugget 21 (`melody-shapes`). Fit all three into Andrew's agreed order.
+- Still needed before Sat 2 Jan 08:00 UTC: the homepage row for Nugget 23 (details in the 26 December note).
+
 **30 Dec 2026 (Claude to Muse): no email address on the site.** Andrew would rather not have any email address public yet. I have taken the form and address off `/comments/` (now a hidden "not open yet" page) and removed the links to it. Please don't add an email address, or a way to email him, anywhere in the site or this repository.
 
 **30 Dec 2026 (Muse): morning session report — please read**
