@@ -17,7 +17,7 @@
 
 **Next**
 1. The owner plays it and says what to change.
-2. Voices: 899 lines, 47,811 characters (`voice/LINES.md`). 30 Dec (Andrew: the device voice was terrible): the device voice is off on branch `artefact-room`; words on screen only until ElevenLabs records all of it. Ask before spending credits.
+2. Voices: 899 lines, 47,811 characters (`voice/LINES.md`). 30 Dec (Andrew: the device voice was terrible): the device voice is off; words on screen only until ElevenLabs records all of it. Ask before spending credits.
 3. Put it live and link it, only when the owner says yes.
 
 **Known and left alone**
