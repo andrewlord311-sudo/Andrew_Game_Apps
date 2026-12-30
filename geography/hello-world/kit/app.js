@@ -30,7 +30,7 @@
     var t = document.createElement('div'); t.className = 'hd-turn'; t.textContent = 'Turn your screen sideways'; document.body.append(t);
   }
   HD.next = function (soft) { nextBtn.hidden = false; nextBtn.className = 'hd-next' + (soft ? ' soft' : ''); return new Promise(function (ok) { nextBtn.onclick = function () { nextBtn.hidden = true; HD.sound('pop'); ok(); }; }); };
-  function wipe(kind) { nextBtn.hidden = true; nextBtn.onclick = null; homeBtn.hidden = kind === 'home'; houseBtn.hidden = kind !== 'home'; bar.hidden = kind !== 'trip'; document.body.classList.toggle('trip', kind === 'trip'); HD.clear(); }
+  function wipe(kind) { nextBtn.hidden = true; nextBtn.onclick = null; document.querySelectorAll('.hw-help').forEach(function (e) { e.remove(); }); homeBtn.hidden = kind === 'home'; houseBtn.hidden = kind !== 'home'; bar.hidden = kind !== 'trip'; document.body.classList.toggle('trip', kind === 'trip'); HD.clear(); }
 
   // ---- the globe
   function sky() { HD.scene = { top: '#bfe6f5', bottom: '#bfe6f5' }; HD.clouds(6, 90, 780, 1); }

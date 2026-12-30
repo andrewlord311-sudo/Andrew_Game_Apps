@@ -4,7 +4,7 @@
   // What is kept, on this device only: which places are finished, and whether the sound is off.
   var strs = function (a) { return Array.isArray(a) ? a.filter(function (s) { return typeof s === 'string'; }) : []; };
   HD.store = {
-    get: function () { var d = mem; try { d = JSON.parse(localStorage.getItem(KEY)) || d; } catch (e) {} d = d && typeof d === 'object' ? d : {}; var h = Array.isArray(d.home) && isFinite(d.home[0]) && isFinite(d.home[1]) ? [+d.home[0], +d.home[1]] : null; return { done: strs(d.done), games: strs(d.games), home: h, mute: d.mute === true }; },
+    get: function () { var d = mem; try { d = JSON.parse(localStorage.getItem(KEY)) || d; } catch (e) {} d = d && typeof d === 'object' ? d : {}; var h = Array.isArray(d.home) && isFinite(d.home[0]) && isFinite(d.home[1]) ? [+d.home[0], +d.home[1]] : null; return { done: strs(d.done), games: strs(d.games), home: h, mute: d.mute === true, still: d.still === true }; },
     set: function (fn) { var d = HD.store.get(); fn(d); mem = d; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
   };
   var off = HD.store.get().mute;

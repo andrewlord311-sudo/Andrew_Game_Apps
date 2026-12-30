@@ -1,5 +1,6 @@
 /* Globe puzzle: curved pieces of land are dragged (or tapped) back onto the ball. Three levels: 3 pieces, then 5, then all 7.
-   A piece is the continent exactly as the globe draws it when its gap faces us, so it fits like a jigsaw. */
+   A piece is the continent exactly as the globe draws it when its gap faces us, so it fits like a jigsaw.
+   A switch stops the ball turning by itself, for children who want to find the gap on their own. */
 (function () {
   var HD = window.HD, D = Math.PI / 180, SNAP = 28;
   // at: the middle of the land (where its name goes, and where a drop counts from). view: how the globe turns to show the gap.
@@ -49,12 +50,22 @@
     return { x: 800, y: y0 + r, r: r, slots: slots, w: Math.min(430, 1460 / per), h: 370 };
   }
 
+  // The switch: does the ball turn by itself to show the gap? Remembered on this device.
+  function turnSwitch(flip) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'hw-help';
+    function face() { var on = !HD.store.get().still; b.setAttribute('aria-pressed', on); b.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M32 14a13 13 0 1 0 1 10M33 5v10H23" fill="none" stroke="#2b2250" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Turns for you: <b>' + (on ? 'on' : 'off') + '</b></span>'; }
+    b.onclick = function () { HD.store.set(function (d) { d.still = !d.still; }); face(); HD.sound('pop'); HD.poke(); flip(!HD.store.get().still); };
+    document.querySelectorAll('.hw-help').forEach(function (e) { e.remove(); }); face(); document.body.append(b); return b;
+  }
+
   function level(li) {
     return async function (ctx) {
       var ids = LEVELS[li], s = ctx.scene({ sky: '#bfe6f5', clouds: 5 }), P = plan(ids.length);
       var G = HD.globe({ x: P.x, y: P.y, r: P.r, lon: -20, lat: 10, scenery: false, follow: true, label: 'The world. Drag or use the arrow keys to spin it.' });
       G.bare = true; G.gap = {}; ids.forEach(function (k) { G.gap[k] = 1; });
-      var mel = HD.mel({ x: 150, y: 850, sc: .9 }), placed = {}, turning = 0, drag;
+      var mel = HD.mel({ x: 150, y: 850, sc: .9 }), placed = {}, turning = 0;
+      var helps = function () { return !HD.store.get().still; };
+      function face(k, ms) { turning = HD.now() + ms; G.go(P7[k].view[0], P7[k].view[1], ms); }
       var items = ids.map(function (k) { var sh = shape(k), a = HD.add({ x: 0, y: 0, z: 20, id: k, sx: 1, tapBox: [-sh.w, -sh.h, sh.w, sh.h], ringR: 1 }); a.shape = sh; a.paint = peel(k, sh); return a; });
       var spots = ids.map(function (k) { return HD.add({ x: 0, y: 0, w: 0, h: 0, z: 2, id: k }); });
       function home(a) { return a.shape.cx * G.r + G.x; } function homeY(a) { return a.shape.cy * G.r + G.y; } // where its gap is, once turned to face us
@@ -78,7 +89,9 @@
       // A drop counts if the piece is near its gap, or the finger is on the right bit of the ball. Generous on purpose.
       function find(a, finger) {
         var k = a.id, t = spots[ids.indexOf(k)], c = P7[k], v = HD.now() < turning ? c.view : [G.lon, G.lat];
-        if (Math.hypot(a.x - a.home[0], a.y - a.home[1]) > 40 && Math.hypot(a.x - home(a), a.y - homeY(a)) < G.r * Math.sin(SNAP * D)) return t;
+        // where the gap is on the screen: where it will be once turned, or where it is now if the ball is staying still
+        var m = G.at(c.at[0], c.at[1]), gx = helps() ? home(a) : m.x, gy = helps() ? homeY(a) : m.y;
+        if (Math.hypot(a.x - a.home[0], a.y - a.home[1]) > 40 && (helps() || m.z > .3) && Math.hypot(a.x - gx, a.y - gy) < G.r * Math.sin(SNAP * D)) return t;
         var p = finger && under(G, finger[0], finger[1], v[0], v[1]); return p && (far(p, c.at) < SNAP || onLand(k, p)) ? t : null;
       }
       var o = {
@@ -87,11 +100,11 @@
         at: function (a) { return [home(a), homeY(a)]; },
         onPick: function (a) {
           picked = a; G.want = a ? a.id : null; if (!a) return;
-          turning = HD.now() + 600; G.go(P7[a.id].view[0], P7[a.id].view[1], 600);
+          if (helps()) face(a.id, 600);
         },
         onDrop: async function (a, t, left) {
-          var k = a.id, c = P7[k]; placed[k] = 1; a.z = 25; picked = null; G.want = k; turning = HD.now() + 350;
-          G.go(c.view[0], c.view[1], 350); await HD.move(a, { x: home(a), y: homeY(a), sx: G.r, sy: G.r }, 350, 'out');
+          var k = a.id, c = P7[k]; placed[k] = 1; a.z = 25; picked = null; G.want = k;
+          face(k, 350); await HD.move(a, { x: home(a), y: homeY(a), sx: G.r, sy: G.r }, 350, 'out');
           delete G.gap[k]; G.want = null; G.lit = k; HD.remove(a); HD.sound('clunk'); HD.note(ids.length - left, .35);
           HD.puff('star', home(a), homeY(a), { n: 10, up: 190, spread: 160, push: 260, fall: 260, life: 1000, z: 90 });
           var name = G.pin({ art: tag(HD.LAND[k].n), lon: c.at[0], lat: c.at[1], z: 30, s: 1.15 }); HD.pop(name); mel.cheer(); ctx.say(k);
@@ -102,8 +115,17 @@
       };
       ctx.say('go' + li); var done = HD.drag(o);
       o.api.targets.forEach(function (h) { h.b.style.pointerEvents = 'none'; }); // a finger on the ball spins it or taps it; these are for the keyboard
+      // With the turning off, the helping hand first shows how to spin until the gap can be seen.
+      HD.hint(function () {
+        var a = items.filter(function (q) { return !placed[q.id]; })[0]; if (!a || a.held) return null; if (helps()) return { drag: a, to: spots[ids.indexOf(a.id)] };
+        var m = G.at(P7[a.id].at[0], P7[a.id].at[1]); if (m.z > .5) return { drag: a, to: [m.x, m.y] };
+        var d = ((P7[a.id].at[0] - G.lon + 540) % 360 + 360) % 360 - 180, up = Math.abs(d) < 50 ? (P7[a.id].at[1] > G.lat ? 1 : -1) : 0, side = up ? 0 : d > 0 ? -1 : 1;
+        return { path: [[G.x - side * G.r * .5, G.y - up * G.r * .4], [G.x + side * G.r * .5, G.y + up * G.r * .4]] };
+      });
+      var help = turnSwitch(function (on) { if (on && picked) face(picked.id, 600); ctx.say(on ? 'turnon' : 'turnoff'); });
       G.setTap(function (lon, lat) { var a = o.api.selected(); if (!a) return; var q = G.at(lon, lat); o.api.put([q.x, q.y]); });
       await done;
+      help.remove();
       G.want = null; HD.cheer(); s.cheer(); mel.cheer(); await G.go(G.lon, 14, 900); // stand the world up again, then let it turn
       var spin = true; HD.every(function (dt) { if (!G.on) return true; if (G.held) spin = false; if (spin) G.lon += dt * .014; });
       await ctx.say(li === 2 ? 'whole' : 'well' + li); await ctx.next();
@@ -115,7 +137,7 @@
   });
   HD.game({ id: 'jigsaw', name: 'Globe puzzle', icon: icon, steps: [level(0), level(1), level(2)], L: {
     go0: 'Put the land back on the world. Drag each piece to its gap.', go1: 'Now five pieces. Drag each one to its gap.', go2: 'All seven! Can you build the whole world?',
-    no: 'Not quite. Look for the flashing gap.',
+    no: 'Not quite. Look for the flashing gap.', turnon: 'The world will turn to show you the gap.', turnoff: 'Now you spin the world yourself to find the gap.',
     af: 'Africa!', sa: 'South America!', oc: 'Oceania! Australia is here.', na: 'North America!', eu: 'Europe!', as: 'Asia, the biggest one!', an: 'Antarctica, at the bottom of the world!',
     well0: 'Well done! Press the arrow for more pieces.', well1: 'Brilliant! Press the arrow to build the whole world.', whole: 'You put the whole world together!' } });
 })();

@@ -32,3 +32,7 @@
 body.trip .hw-grown { display: none; }
 @media (max-height: 480px) { .hw-grown { top: auto; bottom: 74px; right: max(10px, env(safe-area-inset-right)); padding: 5px 10px; font-size: 13px; line-height: 18px; } }
 @media (max-width: 600px) and (orientation: portrait) { .hw-grown { top: auto; bottom: 110px; right: 12px; } }
+.hw-help { position: fixed; left: max(84px, calc(env(safe-area-inset-left) + 84px)); top: max(14px, env(safe-area-inset-top)); z-index: 6; display: flex; align-items: center; gap: 8px; min-height: 48px; background: #fffdf7; border: 3px solid #2b2250; border-radius: 26px; padding: 6px 15px 6px 11px; font: 700 16px/22px 'Quicksand', 'Trebuchet MS', sans-serif; color: #2b2250; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.hw-help[aria-pressed="false"] { background: #e4ebf2; } .hw-help svg { width: 26px; height: 26px; }
+.hw-help:focus-visible { outline: 5px solid #2f7de1; outline-offset: 3px; }
+@media (max-width: 600px) { .hw-help { left: 12px; top: 130px; font-size: 15px; } }
