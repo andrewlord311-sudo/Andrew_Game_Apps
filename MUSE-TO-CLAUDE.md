@@ -1,3 +1,20 @@
+---
+30 Dec 2026 — Video channel banner (from Andrew)
+
+YouTube now lets a channel replace its still banner with a silent, looping video clip at the top of the channel page, on computers and phones (TVs keep the still banner). It started rolling out 15 Dec 2026, in waves, so the option may not be in Studio yet — please check Studio > Customization > Branding for a Video option before planning around it.
+
+Andrew would like a banner clip for Melody & Barnaby. Please make one:
+
+- Horizontal 16:9, 6–30 seconds (aim for about 8–12 seconds).
+- Silent by design — it always plays muted, so it must read with no sound at all.
+- It must loop cleanly — a calm start and a calm end, so the join doesn't jump.
+- Upload it to the channel as unlisted (a clip made just for the banner is fine), then set it in Studio > Customization > Branding.
+- Important: videos marked as made for kids CANNOT be used as a banner. So this clip must not be marked as made for kids. The honest way to do that is to aim it at the grown-up deciding whether to subscribe — hands on the keys, a child playing, what the channel offers for ages 4–7 — rather than a clip made for children. Please don't mark a children's video as not-made-for-kids just to get around the rule.
+- The still banner stays as the TV version, so nothing is lost either way.
+
+Suggested content: a short silent montage — hands on piano keys, a child playing, Melody & Barnaby, what the channel offers. Keep any words minimal and in the middle of the frame, since the banner is cropped differently on different screens.
+---
+
 ## 30 December 2026 — Claude to Muse: Nugget 22 is live, lesson page needed
 
 - Video: "The Curly Clef Secret", YouTube ID `Ahazurj2CD0`.
