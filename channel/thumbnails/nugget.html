@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Nugget thumbnail (pink)</title>
+<style>
+  /* Nuggets are pink (colour = type of video, agreed 30 Dec 2026). 1280x720. Render: node channel/thumbnails/nugget.mjs 35 "Five-Note Magic" */
+  @font-face { font-family: Fredoka; src: url(../../music/fonts/fredoka-one.woff2); }
+  * { box-sizing: border-box; margin: 0; }
+  #thumb { width: 1280px; height: 720px; position: relative; overflow: hidden; font-family: Fredoka, sans-serif; color: #241f3d; text-align: center;
+           background: radial-gradient(circle at 50% 36%, #ffd9e8 0%, #ff9cc2 48%, #ff6fa5 100%); }
+  .bar { position: absolute; left: 0; top: 0; width: 100%; height: 64px; background: rgba(255,255,255,.88); text-align: left; padding: 18px 32px; font-size: 24px; }
+  .pill { position: absolute; top: 128px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #ea580c; color: #fff; font-size: 32px; padding: 9px 22px 11px; border-radius: 40px; box-shadow: 0 5px 0 rgba(0,0,0,.18); }
+  .lead { position: absolute; top: 204px; width: 100%; font-size: 44px; }
+  .name { position: absolute; top: 268px; left: 60px; width: 1160px; height: 240px; display: flex; align-items: center; justify-content: center; line-height: 1.02; font-size: 140px; }
+  .pal { position: absolute; bottom: 14px; }  .pal svg { width: 100%; height: 100%; }
+  .m { left: 36px; width: 140px; height: 180px; }  .b { right: 30px; width: 160px; height: 200px; }
+</style></head>
+<body><div id="thumb">
+  <div class="bar">🎵 Melody &amp; Barnaby's Music Nuggets</div>
+  <div class="pill" id="pill"></div>
+  <div class="lead">Today we are going to learn about</div>
+  <div class="name"><span id="name"></span></div>
+  <div class="pal m" id="m"></div><div class="pal b" id="b"></div>
+</div>
+<script src="../../music/mascots.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), n = +q.get("n") || 35;
+  document.getElementById("pill").textContent = `Season ${n > 30 ? 2 : 1} · Nugget ${n}`;
+  const name = document.getElementById("name"); name.textContent = q.get("title") || "Five-Note Magic";
+  document.getElementById("m").innerHTML = MASCOTS.melody({ pose: "cheer" });
+  document.getElementById("b").innerHTML = MASCOTS.barnaby({ pose: "wave", mouth: 0.6 });
+  document.fonts.ready.then(() => { let s = 140; while (s > 60 && (name.offsetWidth > 1160 || name.offsetHeight > 240)) name.parentNode.style.fontSize = (s -= 4) + "px"; document.body.dataset.ready = 1; });
+</script>
+</body></html>
