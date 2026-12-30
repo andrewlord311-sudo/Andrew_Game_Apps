@@ -17,10 +17,10 @@ Drafted by Claude, 20 Dec 2026. **Approved by Andrew 20 Dec 2026: Muse to go ahe
 
 ## 🤖 Claude: channel and videos
 - [x] **YouTube descriptions** of the 12 Days of Christmas Shorts and the Jingle Bells videos: replace "this Christmas" wording with "any time of year", and point to `/print/`. — ✅ Done 30 Dec: 24 descriptions replaced and checked on the public pages.
-- [ ] **Instagram Reels:** check no Christmas Reel is still booked after 26 Dec in Meta Planner; keep the Jingle Bells and Santa-hat ones already published (no deleting).
-- [ ] **Pinned comments / end cards** that say "Merry Christmas": swap for the January programme or the keyboard page.
+- [x] **Instagram Reels:** check no Christmas Reel is still booked after 26 Dec in Meta Planner; keep the Jingle Bells and Santa-hat ones already published (no deleting). — ✅ Checked 30 Dec: no Christmas Reel booked (31 Dec to 28 Jan); the 1 Jan keyboard Reel mentions Christmas on purpose.
+- [x] **Pinned comments / end cards** that say "Merry Christmas": swap for the January programme or the keyboard page. — ✅ Checked 30 Dec: the channel has no published comments, so nothing to swap.
 - [x] **Release schedule (`channel/release-schedule.json`) and dashboard:** confirm no Christmas items remain after 26 Dec. — ✅ Checked 30 Dec: no Christmas items in release-schedule.json.
-- [ ] Tick the line in PLAN.md and refresh the vault copy.
+- [x] Tick the line in PLAN.md and refresh the vault copy. — ✅ Done 30 Dec.
 
 ## Leave alone
 Jingle Bells and Ode to Joy sheets and PDFs, the Christmas puzzles themselves, the carol games, the Jingle Bells lesson page, and every published video.
