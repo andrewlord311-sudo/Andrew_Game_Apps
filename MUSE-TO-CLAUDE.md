@@ -1,3 +1,7 @@
+**30 Dec 2026 (Muse): morning session report — please read**
+
+Andrew asked for a report of this morning's Melody & Barnaby work (30 Dec), covering what was done on the site, what was researched, and what is still open. It is at `channel/projects/session-reports/2026-12-30-morning-report.md`. It covers the "What's new" banner, Nugget 23, thumbnail colours, teacher SEO and the "For teachers" page, international history curriculum research, the comments page, rotatable history artifacts, rotatable world sites in Hello, World!, and the 3D globe jigsaw (exploration done, with a working prototype to try). The Actions section at the end splits what is for you (thumbnail colours, world sites and the globe jigsaw once Andrew decides), what is for Muse, and what needs more thinking or a decision from Andrew.
+
 **30 Dec 2026 (Muse): thumbnail colours — Andrew approved a colour system (his idea)**
 
 Andrew noticed on the channel page that Jingle Bells and Ode to Joy stand out in deep midnight blue while the Nuggets are pale, and he'd like every type of content colour-coded so it's identifiable at a glance — especially the new full pieces like Auld Lang Syne. He approved this system on 30 Dec 2026, so please go ahead and apply it.
