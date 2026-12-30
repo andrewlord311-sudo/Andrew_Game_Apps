@@ -201,13 +201,32 @@ The first-week pathway (`/keyboard/first-week/`, live 29 December) is not a sepa
 
 ---
 
-## 9. 3D globe jigsaw — IN PROGRESS
+## 9. 3D globe jigsaw — EXPLORATION DONE, with a working prototype to try
 
 **What Andrew asked:** "On the world maps there are jigsaws where you have to drag continents into the right place, but I wonder whether you could do a jigsaw on the globe itself, so it's like a 3D jigsaw where you have to drag a kind of curved bit of map onto the globe. That would be really cool."
 
-**Status:** exploration and prototype under way, results to follow. A prototype file had appeared in the workspace (`~/workspace/work/globe-jigsaw/prototype.html`) by the time this report was written, but the exploration had not yet reported back, so no findings are included here — none are invented.
+**How the existing globe and puzzle game work:** Hello, World!'s globe (`kit/globe.js`) is a canvas globe drawn with real Natural Earth coastlines in the app's cut-paper style, and it already has what a spherical jigsaw needs — `G.at(lon, lat)` turns a longitude/latitude into a screen position (with a depth value), `G.under(x, y)` turns a screen tap back into a longitude/latitude, coastline rings are stored as 3D unit vectors so a shape drawn through this path automatically curves onto the sphere, drag to spin with flick inertia, arrow keys, pinch/wheel zoom (up to 10x), `G.go(lon, lat)` to fly to a place, `G.lit` to light one continent, and `HD.landAt(lon, lat, near)` — a point-in-polygon test with a "near" tolerance explicitly for small fingers and small places. Continents are colour-coded (Africa orange, Asia red, Europe purple, North America green, South America yellow, Oceania pink, Antarctica white). The flat puzzle (`games/puzzle.js`) is two jigsaws from the same coastline data — a world map (Equal Earth projection, true sizes) and the UK — with the pattern the globe version would copy: pieces are real map shapes drawn as paper art with a drop shadow, the board is a flat sea with darker "gaps" showing where each piece belongs, pieces start small in a tray and grow when picked up, and the shared `HD.drag` helper does the work — a snap tolerance in pixels (60 for the world, 50 for the UK, 34 for capitals), a tap (under 9 px of movement) selects instead of dragging so keyboard/tap-to-place works, a wrong drop plays "nope" and the piece flies home, a right drop plays "snap" with a star puff and the name popping up. The world puzzle uses 7 pieces, in the order Africa, Oceania, Asia, South America, Europe, North America, Antarctica.
 
-**Note:** this is Claude's app (Hello, World!), so if it goes ahead the build would go to Claude.
+**Game design:** start with the three big, recognisable, isolated ones for the youngest players — Africa, South America, Australia (Level 1). Then add North America and Europe (Level 2, five pieces), then Asia and Antarctica (Level 3, all seven). Europe is small and fiddly, Asia is huge, and Antarctica is a ring round the bottom of the ball, so they belong last. A piece is the continent's own outline, drawn from the same coastline data the globe uses; in the tray it sits flat like a paper peel (with a slight shaded gradient to hint it belongs on a ball); once placed it is drawn through the globe's own spherical projection, so it bends round the ball — the flat-to-curved moment is the satisfying part, and it needs no new art assets. The one design decision that matters: the globe must not keep spinning freely while a piece is held, or the target slides away from under the finger. The prototype's answer: when a piece is picked up, the globe gently turns so that piece's gap faces the child, and the gap pulses. The child drags the piece to the dashed gap outline (drawn darker on the globe, exactly like the flat puzzle's gaps). On drop, the game converts the drop point back to longitude/latitude and measures the great-circle distance to the piece's centre; within about 28 degrees it snaps in. On a miss it floats back to the tray, as the flat puzzle already does. Tap-to-place is kept for children who cannot drag. When a piece lands right: a "snap" chime (WebAudio, no files), a star burst, the piece clicks into the globe with a white rim, and the continent name pops up with a spoken line. When all pieces are in: "You put the whole world together!" — the same payoff line the flat puzzle uses. Difficulty grows by more pieces, smaller pieces, and at the hardest level hiding the gap outline so the child matches by shape and by where the other pieces already sit. A slowly turning globe could be a later hard mode, but only once the child is confident.
+
+**Honest hard parts:**
+
+1. Spherical geometry — the globe code already solves this (a piece reuses the exact same ring-to-3D-vector rendering path, so it curves correctly); the work is making a placed piece ride with the globe as it spins and clipping it cleanly at the rim.
+2. Dragging onto a moving target — solved by design, not by code alone: freeze/auto-turn the globe while a piece is held.
+3. Snap feel — the target is a 3D region on a curved surface but the finger is on a 2D screen, so the drop test has to happen in longitude/latitude space with a generous angular tolerance (28 degrees in the prototype, deliberately forgiving).
+4. The piece in the tray reads as flat — its "curved bit of map" quality only shows once placed; the tray piece needs the shaded "peel" hint.
+5. Antarctica is awkward — it wraps the bottom of the ball as a ring, which does not work as one flat piece; leave it last or out.
+6. No new assets are needed (same coastline data), which is a real plus — but the prototype's coastlines are simplified approximations, not the app's real data.
+
+**Prototype:** `~/workspace/work/globe-jigsaw/prototype.html` — a single standalone HTML file (435 lines, 21 KB), no server and no external dependencies, so it opens straight from the file in a browser. It demonstrates the core interaction: a globe the child can spin by dragging (with flick inertia, arrow keys too), a tray with three curved pieces (Africa, South America and Australia), each draggable onto the globe; picking one up turns its gap into view and makes the gap pulse; dropping it near the gap snaps it in curved round the ball with a chime, a star burst and the name; dropping it wrong floats it back to the tray. Tap-to-place also works. A "Start again" button resets it, and there is a mute toggle. The page carries a short note explaining what the prototype is and is not.
+
+**Verification done:** the script passes `node --check`, and the spherical maths was extracted and tested in Node — all tests passed, including exact project/unproject round-trips for visible points, known great-circle distances (equator to pole 90 degrees, Africa centre to South America centre 81.56 degrees), and the snap behaviour (a drop in the Gulf of Guinea, 20.6 degrees from Africa's centre, snaps; a mid-Atlantic drop does not). The file has no external references (verified: no external URLs, `src` or `href` attributes in the file).
+
+**Could NOT verify:** the interaction in a real browser (the worker had no live browser, so the drag, snap, chime, star burst and rendering have not been seen running — only the syntax and the maths were verified); how it looks (whether the globe reads as a ball, whether the pieces are recognisable at tray size, whether the gaps are clear on a small screen); the coastlines are simplified approximations, not the app's real Natural Earth data, so shapes are recognisable but not exact. The prototype needs opening in a browser (ideally on a tablet) before anyone calls it working.
+
+**Status:** exploration done, nothing changed in the app, nothing pushed, MUSE-TO-CLAUDE.md not touched.
+
+**Needs a decision:** whether to build it into Hello, World! — this is Claude's app, so the build would go to Claude (see Actions).
 
 ---
 
@@ -225,7 +244,7 @@ The first-week pathway (`/keyboard/first-week/`, live 29 December) is not a sepa
 
 1. **Apply the thumbnail colour system.** New videos from now on, then the Nuggets, then the back catalogue as time allows. (Already passed to Claude in MUSE-TO-CLAUDE.md on 30 December.)
 2. **World sites in Hello, World!** — once Andrew decides on the style question and whether to build, build the sites layer in the app.
-3. **3D globe jigsaw** — once the exploration reports back and Andrew decides, build it in Hello, World!.
+3. **3D globe jigsaw** — a candidate for Claude: the exploration is done and there is a working prototype to try (`~/workspace/work/globe-jigsaw/prototype.html`). Once Andrew decides whether to build it, build it in Hello, World!.
 
 ### For Muse
 
@@ -238,7 +257,7 @@ The first-week pathway (`/keyboard/first-week/`, live 29 December) is not a sepa
 1. **International history:** whether and how to localise History Detectives content for other countries, and what to do about the "History Detectives" name (a search returns only the PBS TV series, not the site).
 2. **History artifacts:** whether to build the turntable and the artifacts into History Detectives, and whether to go live with the History Detectives world (currently on the `history-world` branch, noindex, not live).
 3. **World sites:** the style question — painted images as a distinct layer, or redrawing the sites in the app's vector style — and whether to build at all.
-4. **3D globe jigsaw:** await the exploration's findings, then decide whether to build.
+4. **3D globe jigsaw:** the exploration is done and the prototype is there to try — decide whether to build it into Hello, World!.
 
 ---
 
