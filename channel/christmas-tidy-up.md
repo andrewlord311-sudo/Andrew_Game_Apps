@@ -16,10 +16,10 @@ Drafted by Claude, 20 Dec 2026. **Approved by Andrew 20 Dec 2026: Muse to go ahe
 - [x] Add one line to `MUSE-TO-CLAUDE.md` when done. — ✅ Done 26 Dec (commit cb5887d).
 
 ## 🤖 Claude: channel and videos
-- [ ] **YouTube descriptions** of the 12 Days of Christmas Shorts and the Jingle Bells videos: replace "this Christmas" wording with "any time of year", and point to `/print/`.
+- [x] **YouTube descriptions** of the 12 Days of Christmas Shorts and the Jingle Bells videos: replace "this Christmas" wording with "any time of year", and point to `/print/`. — ✅ Done 30 Dec: 24 descriptions replaced and checked on the public pages.
 - [ ] **Instagram Reels:** check no Christmas Reel is still booked after 26 Dec in Meta Planner; keep the Jingle Bells and Santa-hat ones already published (no deleting).
 - [ ] **Pinned comments / end cards** that say "Merry Christmas": swap for the January programme or the keyboard page.
-- [ ] **Release schedule (`channel/release-schedule.json`) and dashboard:** confirm no Christmas items remain after 26 Dec.
+- [x] **Release schedule (`channel/release-schedule.json`) and dashboard:** confirm no Christmas items remain after 26 Dec. — ✅ Checked 30 Dec: no Christmas items in release-schedule.json.
 - [ ] Tick the line in PLAN.md and refresh the vault copy.
 
 ## Leave alone
