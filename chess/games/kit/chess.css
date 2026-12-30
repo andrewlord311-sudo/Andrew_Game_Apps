@@ -30,3 +30,11 @@
 .card{display:block;background:#fff;border-radius:20px;padding:14px;box-shadow:0 4px 0 #b9c8e0;text-decoration:none;color:#23304a;font-size:19px;font-weight:700}
 .card svg{width:96px;height:96px;background:#b98a5a;border-radius:14px}
 @media (prefers-reduced-motion:reduce){.piece{transition:none}.piece.no svg{animation:none}}
+.sq i{position:absolute;font:700 calc(var(--sq)*.18)/1 system-ui,sans-serif;font-style:normal;color:rgba(35,48,74,.75);pointer-events:none}
+.sq i.row{left:3px;top:3px}.sq i.col{right:3px;bottom:2px}
+.sq .star{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--sq)*.6);color:#e8a400;pointer-events:none}
+.sq.hint{box-shadow:inset 0 0 0 6px #e8a400}
+.sq.last{filter:saturate(1.4) brightness(1.08)}
+.sq.no{animation:no .45s}
+@keyframes no{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+h2{font-size:21px;margin:18px 0 0}

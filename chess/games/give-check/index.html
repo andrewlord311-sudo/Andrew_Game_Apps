@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Give Check: a first chess game</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A chess game for ages 5 to 8.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="../kit/chess.css">
+</head>
+<body>
+<h1>Give Check</h1>
+<div id="say" role="status" aria-live="polite"></div>
+<div id="info"></div>
+<div id="board" aria-label="Chess board"></div>
+<div class="bar">
+  <button class="btn go" id="next" hidden>Next</button>
+  <button class="btn" id="again">Start again</button>
+  <button class="btn" id="show">Show me</button>
+  <button class="btn" id="sound" aria-pressed="true">Sound on</button>
+</div>
+<p><a href="/chess/">All the pieces</a> · <a href="/privacy/">Privacy</a></p>
+<script src="../kit/common.js"></script>
+<script src="../kit/rules.js"></script>
+<script src="../kit/puzzles.js"></script>
+<script src="../kit/play.js"></script>
+<script>
+playGame('check');
+</script>
+</body>
+</html>

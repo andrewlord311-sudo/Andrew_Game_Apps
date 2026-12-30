@@ -103,12 +103,30 @@ for slug, title, piece, key, wrong, win, block, levels in APPLE_GAMES:
 (here/'pawn-race'/'index.html').write_text(page('Pawn Race: a first chess game', 'A first chess game for ages 5 to 8.',
     game('Pawn Race', ['common', 'pawns'], 'pawnGame();')))
 
-cards = ''.join(f'<a class="card" href="games/{s}/"><span id="art{p}"></span><br>{t}</a>\n' for s, t, p in
-    [(g[0], g[1], g[2]) for g in APPLE_GAMES] + [('pawn-race', 'Pawn Race', 'P')])
-(here.parent/'index.html').write_text(page('Chess pieces: first games', 'Six first chess games for ages 5 to 8.',
-    f'''<h1>Meet the pieces</h1>
-<div class="cards">
-{cards}</div>
+MORE = [('find-the-square','Find the Square','find','K'), ('free-snack','Free Snack','snack','N'), ('keep-it-safe','Keep It Safe','safe','B'),
+        ('give-check','Give Check','check','R'), ('save-the-king','Save the King','save','K'), ('checkmate','Checkmate!','mate','Q'),
+        ('two-rooks','The Rook Ladder','rooks','R'), ('queen-and-king','Queen and King','queen','Q'),
+        ('special-moves','Special Moves','special','P'), ('whole-game','The Whole Game','full','N')]
+for slug, title, kind, _ in MORE:
+    (here/slug).mkdir(exist_ok=True)
+    scripts = ['common', 'rules'] + (['puzzles'] if kind in ('snack','safe','check','save','mate') else []) + ['play']
+    (here/slug/'index.html').write_text(page(f'{title}: a first chess game', 'A chess game for ages 5 to 8.',
+        game(title, scripts, f"playGame('{kind}');")))
+
+arts = []
+def cards(items):
+    out = ''
+    for slug, title, piece in items:
+        arts.append(piece)
+        out += f'<a class="card" href="games/{slug}/"><span data-art="{piece}"></span><br>{title}</a>\n'
+    return f'<div class="cards">\n{out}</div>'
+first = cards([(g[0], g[1], g[2]) for g in APPLE_GAMES] + [('pawn-race', 'Pawn Race', 'P')])
+more = cards([(m[0], m[1], m[3]) for m in MORE])
+(here.parent/'index.html').write_text(page('Chess for children: first games', 'Sixteen first chess games for ages 5 to 8.',
+    f"""<h1>Meet the pieces</h1>
+{first}
+<h2>Now play chess</h2>
+{more}
 <p><a href="/privacy/">Privacy</a></p>
 <script src="games/kit/common.js"></script>
-<script>for (const t of 'RBQKNP') $('art'+t).innerHTML = pieceSvg(t);</script>''', 'games/'))
+<script>document.querySelectorAll('[data-art]').forEach(e => e.innerHTML = pieceSvg(e.dataset.art));</script>""", 'games/'))
