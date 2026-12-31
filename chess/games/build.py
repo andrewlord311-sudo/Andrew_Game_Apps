@@ -3,6 +3,12 @@ import json, pathlib
 here = pathlib.Path(__file__).parent
 
 def page(title, desc, body, prefix='../'):
+    # A Menu button in the top corner of every screen except the menu itself.
+    if not title.startswith('Chess for children'):
+        nav = '<a class="nav left" href="/chess/">🏠 Menu</a>\n'
+        if '>The ladder</a>' in body:
+            nav += '<a class="nav right" href="/chess/ladder/">🪜 Ladder</a>\n'
+        body = nav + body.replace('<h1>', '<h1 class="between">', 1)
     return f'''<!doctype html>
 <html lang="en-GB">
 <head>
