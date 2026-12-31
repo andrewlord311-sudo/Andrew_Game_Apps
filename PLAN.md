@@ -141,7 +141,7 @@ Longer videos joined from Nuggets already public, for watching in one sitting an
 | Subscribe call to action on every new Short, Reel, video and upload description | 🤖 / 🎼 | From the 1 Jan Short onward. The four December Shorts stay as scheduled |
 | All Shorts are animated, no filmed hands | 🤖 / 🎼 | Write scripts that way |
 | New Nugget goes live: add the video ID, title, game path and lesson page to the site | 🤖 → 🎼 | Claude leaves the three facts in `MUSE-TO-CLAUDE.md`; Muse adds the homepage entry, arcade, lesson page and sitemap |
-| Weekly channel review (what is doing well, where to spend time) | 🤖 / 🧑 | ✅ 31 Dec: first review written (vault note *Channel reviews*). **31 Dec: Andrew said Mondays; set up** (scheduled task `weekly-channel-review`, about 09:10; runs when the Mac is on; first run 4 Jan). 🧑 One-off stats sign-ins still to do. Morning Telegram unchanged |
+| Weekly channel review (what is doing well, where to spend time) | 🤖 / 🧑 | ✅ 31 Dec: first review written (vault note *Channel reviews*). **31 Dec: Andrew said Mondays; set up** (scheduled task `weekly-channel-review`, about 09:10; runs when the Mac is on; first run 4 Jan). Music Nuggets stats sign-in done 31 Dec; Selah Keys and Tuneful optional. Morning Telegram unchanged |
 | Remaining Christmas puzzles (Snowflake Pairs, Rhythm Wrapping Paper, The Missing Carol) | 🎼 | After Christmas they are lower priority; move to next year unless Andrew says otherwise |
 | Site audit leftovers (meta tags on arcade and game pages; hit counter failing on every game) | 🎼 | Muse's own open list in `MUSE.md` |
 
