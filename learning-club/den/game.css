@@ -50,3 +50,9 @@
 .pumping{animation:pumping .3s ease-in-out}@keyframes pumping{50%{transform:translateY(70px)}}
 .picked text{fill:#e23a2e}
 @media (max-height:480px){.row .pill,.row .guess{padding:8px 16px}}
+/* bones */
+.grab{cursor:grab}.spot,.dpart{cursor:pointer}.dpart.lit{filter:drop-shadow(0 0 14px #fff3a8) drop-shadow(0 0 8px #ffd23f)}
+.wiggle{animation:wig .3s ease-in-out 3}@keyframes wig{25%{translate:-10px 0}75%{translate:10px 0}}
+.dancer{transform-origin:500px 640px}.d-jump{animation:djump .45s ease-in-out 4}@keyframes djump{50%{transform:translateY(-70px)}}
+.d-wiggle{animation:dwig .45s ease-in-out 4}@keyframes dwig{25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
+.d-wave{animation:dwig 1.8s ease-in-out}.d-wave .b-armR{animation:dwave .45s ease-in-out 4;transform-box:fill-box;transform-origin:center top}@keyframes dwave{50%{rotate:-140deg}}

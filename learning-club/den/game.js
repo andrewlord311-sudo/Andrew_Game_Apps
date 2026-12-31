@@ -55,6 +55,18 @@
           addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
         });
       };
+      // let a drawn piece be dragged; at(p) on the piece says where it is now
+      u.piece = (node, x, y, h) => {
+        let at = { x, y }, grab;
+        const set = (px, py) => { at = { x: px, y: py }; node.setAttribute('transform', `translate(${px} ${py})`); };
+        set(x, y);
+        u.drag(node, {
+          down: p => { if (h.can && !h.can()) return false; grab = { x: p.x - at.x, y: p.y - at.y }; node.parentNode.appendChild(node); sfx.tick(); if (h.down) h.down(); },
+          move: p => set(p.x - grab.x, p.y - grab.y),
+          up: (p, moved) => h.up(at, moved),
+        });
+        return { set, get: () => at };
+      };
       // the level has been won
       u.win = (words, sub) => {
         if (u.won) return; u.won = true;
@@ -83,7 +95,7 @@
       const d = done(), t = Den.topics.find(t => t.id === cfg.id);
       const u = screen(`<h2 class="say">${t.q}</h2>
         <div class="menu">${cfg.levels.map((l, i) => `<button type="button" class="pick" data-n="${i}">${l.icon()}<b>${l.name}</b>${d[i + 1] ? '<i aria-label="done">✓</i>' : ''}</button>`).join('')}</div>
-        <p class="sub">${t.pdfPage ? `<a class="btn alt" href="first-four-sessions.pdf#page=${t.pdfPage}" target="_blank" rel="noopener">Do it for real: print</a>` : 'Try it for real: bounce a ball!'}</p>`, t.name);
+        <p class="sub">${t.pdfPage ? `<a class="btn alt" href="first-four-sessions.pdf#page=${t.pdfPage}" target="_blank" rel="noopener">Do it for real: print</a>` : `Try it for real: ${t.tryIt}`}</p>`, t.name);
       u.q('.menu').addEventListener('click', e => { const b = e.target.closest('.pick'); if (!b) return; sfx.pop(); cfg.levels[+b.dataset.n].run(); });
     }
 

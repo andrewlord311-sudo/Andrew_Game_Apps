@@ -49,6 +49,7 @@
     ['moon', { wide: ['rocket', 930, 742, .8], tall: ['rocket', 730, 1300, .85], tower: ['rocket', 640, 1740, .9] }],
     ['birds', { wide: ['nest', 1130, 26, .65], tall: ['nest', 100, 42, .7], tower: ['nest', 860, 254, .85] }],
     ['football', { wide: ['cup', 1500, 440, .9], tall: ['cup', 970, 1132, 1], tower: ['cup', 908, 1056, .9] }],
+    ['bones', { wide: ['skeleton', 230, 738, .8], tall: ['skeleton', 690, 1290, .8], tower: ['skeleton', 250, 1760, .8] }],
   ];
   // invisible ink: only the magnifying glass can see these
   const SECRETS = {
@@ -77,7 +78,7 @@
     if (name === 'shelf' || name === 'bunting' || name === 'rug' || name === 'bench') return `<g transform="translate(${x} ${y}) scale(${s})">${body}</g>`;
     pos[name] = { x, y, s, w: a.w, h: a.h };
     const t = Den.topics.find(t => t.thing === name);
-    const label = t ? t.name : ({ sign: 'Learning club sign', window: 'Window', board: 'The finding board', clock: 'Clock', gears: 'Cogs', keyrack: 'Keys and padlocks', drawers: 'Drawers', lamp: 'Lamp', plant: 'Plant', door: 'Tiny door', globe: 'Globe', magnifier: 'Magnifying glass', bowl: 'Bowl of rice', rocket: 'Rocket', nest: 'Robin on a nest', cup: 'Gold cup', flasks: 'Bubbling bottles', firefly: 'Jar of fireflies' })[name];
+    const label = t ? t.name : ({ sign: 'Learning club sign', window: 'Window', board: 'The finding board', clock: 'Clock', gears: 'Cogs', keyrack: 'Keys and padlocks', drawers: 'Drawers', lamp: 'Lamp', plant: 'Plant', door: 'Tiny door', globe: 'Globe', magnifier: 'Magnifying glass', bowl: 'Bowl of rice', rocket: 'Rocket', nest: 'Robin on a nest', cup: 'Gold cup', skeleton: 'Skeleton friend', robot: 'Box robot', train: 'Toy train', rainbow: 'Rainbow in a jar', projector: 'Film projector', flasks: 'Bubbling bottles', firefly: 'Jar of fireflies' })[name];
     return `<g class="thing t-${name}" data-id="${name}" transform="translate(${x} ${y}) scale(${s})" role="button" tabindex="0" aria-label="${label}">
       <rect class="hit" x="0" y="0" width="${a.w}" height="${a.h}" fill="transparent"/>${body}</g>`;
   };
@@ -213,9 +214,10 @@
     football: playTopic('football', 'boing', 900),
     bowl: (g) => { play(g, 'go', 1400); sfx.pop(); say('bowl', 'Mmm! Rice.'); },
     rocket: (g) => { play(g, 'go', 3000); sfx.whirr(); later(sfx.tada, 500); },
+    skeleton: (g) => { play(g, 'go', 1400); sfx.rattle(); },
     nest: (g) => { play(g, 'go', 900); sfx.chirp(); },
     cup: (g) => { play(g, 'go', 900); sfx.tada(); },
-    dino: topical('bones', 'rattle'),
+    dino: playTopic('bones', 'rattle', 900),
     lorry: topical('lorry', 'horn', 2600),
     bridge: topical('bridges', 'whirr', 2400),
     puddle: topical('puddles', 'splash'),

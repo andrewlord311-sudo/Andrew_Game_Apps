@@ -369,6 +369,8 @@
     ${L('M28,26 q-30,0 -18,28 q8,16 30,14 M92,26 q30,0 18,28 q-8,16 -30,14', '#eab62f', 9)}${P('M24,16 H96 Q96,86 60,92 Q24,86 24,16 Z', 'url(#brassG)')}${E(60, 16, 37, 8, '#fff0b0')}
     ${star(60, 46, 16, '#fff6c4')}<g class="glint">${star(32, 8, 9)}${star(100, 10, 7)}</g>` };
 
+  A.skeleton = { w: 110, h: 190, draw: () => `${shadow(55, 186, 36, 5)}<g class="dance" transform="translate(-55 -6) scale(.22 .27)">${window.Den.boneArt ? window.Den.boneArt() : ''}</g>` };
+
   A.ICONS = ICONS; A.defs = defs; A.key = key; A.star = star; A.o = o; A.INK = INK;
   window.Den.art = A;
 })();
