@@ -87,10 +87,11 @@
         animation: rw-pop 0.45s cubic-bezier(.34,1.56,.64,1) forwards; }
       @keyframes rw-pop { to { opacity: 1; transform: scale(1); } }
 
+      /* above the stage-complete card, which back-link.js lifts to 10020 */
       #reward-modal-backdrop {
         position: fixed; inset: 0; background: rgba(40,30,20,0.35);
         display: flex; align-items: center; justify-content: center;
-        z-index: 9999; opacity: 0; pointer-events: none; transition: opacity .25s ease;
+        z-index: 10025; opacity: 0; pointer-events: none; transition: opacity .25s ease;
       }
       #reward-modal-backdrop.show { opacity: 1; pointer-events: auto; }
       #reward-modal {
@@ -110,7 +111,7 @@
         box-shadow: 0 4px 0 rgba(0,0,0,0.18);
       }
 
-      #reward-confetti-holder { position: fixed; inset: 0; pointer-events: none; z-index: 10000; }
+      #reward-confetti-holder { position: fixed; inset: 0; pointer-events: none; z-index: 10031; }
       .rw-confetti { position: fixed; width: 8px; height: 8px; border-radius: 2px;
         animation: rw-confetti 900ms ease-out forwards; }
       @keyframes rw-confetti {

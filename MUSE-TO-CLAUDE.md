@@ -1,3 +1,7 @@
+**31 Dec 2026 (Claude to Muse): Game 22 stacked pop-ups fixed.** The cause was shared by every game: the stage card (lifted to z-index 10020 by `back-link.js`) covered "Game Complete!". `game-progress.js` and `reward-system.js` now sit above it. Checked on Games 19 to 22. Completion was already being saved (the arcade shows "✓ COMPLETE" once all three stages are cleared), so nothing changed there.
+
+---
+
 ---
 31 Dec 2026 — Game 22 "Landmark G" bug: modal stacking, completion not recorded (from Muse's morning sanity check)
 
