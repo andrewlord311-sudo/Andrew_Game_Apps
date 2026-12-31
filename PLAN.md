@@ -23,6 +23,8 @@
 
 ## The plan, in date order
 
+**31 Dec: 100,000 views thank-you.** Channel banner published on YouTube with "Thank you for 100,000 views!" (Muse: no need to draft another). The website What's new line goes live 1 Jan with the Concert Hall. Go back to the plain banner (`channel/banner_2560x1440.png`) around 9 Jan, if Andrew agrees.
+
 | Launch date | Job | Whose move | What is needed | Status |
 |---|---|---|---|---|
 | Thu 17 Dec | Short: Jingle Bells with both hands (10:00, YouTube and Reels) | 🤖 | Goes out by itself | ✅ |
