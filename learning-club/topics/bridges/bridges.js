@@ -53,7 +53,7 @@
     u.words('What is inside cardboard?', 'Tap to tear it.');
     st.querySelector('.box').addEventListener('pointerdown', () => {
       sfx.splash(); sfx.rattle();
-      st.innerHTML = `<g class="pop" transform="translate(500 370) scale(2.4)">${card('wiggle', 280)}</g>`;
+      st.innerHTML = `<g transform="translate(500 370) scale(2.4)"><g class="pop">${card('wiggle', 280)}</g></g>`;
       u.words('A wiggly layer!', 'Lots of little arches.');
       u.button('Next ➜', b => { b.remove(); guess(); }, 'glow');
     });

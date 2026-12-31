@@ -54,7 +54,7 @@
     let inNow = 0, flat = 0, total = 0, busy = false;
     const paint = () => {
       let s = ''; for (let i = 0; i < Math.min(flat, 12); i++) s += `<rect x="${600 - (i + 1) * 12}" y="285" width="9" height="200" rx="4" fill="#c9924f" ${o(2.5)}/>`;
-      for (let i = 0; i < inNow; i++) s += `<g class="pop" transform="translate(${220 + i * 100} 450)">${box(.8)}</g>`;
+      for (let i = 0; i < inNow; i++) s += `<g transform="translate(${220 + i * 100} 450)"><g class="pop">${box(.8)}</g></g>`;
       u.q('.load').innerHTML = s; u.q('.count').textContent = total || '';
     };
     u.words('Load the boxes.', 'Tap “Box”.');
@@ -87,7 +87,7 @@
       [`<path d="M-70,50 Q-100,-10 -30,-24 L-44,-50 H30 L18,-24 Q94,-8 70,50 Q0,70 -70,50 Z" fill="#2a2f45" ${o(4)}/>`, 'power', 'And everything else?', 'Much of it is burned to make electricity.'],
     ];
     let n = 0, wait = false;
-    const ask = () => { u.q('.load').innerHTML = `<g class="pop" transform="translate(500 170) scale(1.4)">${ASK[n][0]}</g>`; u.words(ASK[n][2], 'Tap the place.'); wait = false; };
+    const ask = () => { u.q('.load').innerHTML = `<g transform="translate(500 170) scale(1.4)"><g class="pop">${ASK[n][0]}</g></g>`; u.words(ASK[n][2], 'Tap the place.'); wait = false; };
     u.qa('.place').forEach(p => p.addEventListener('pointerdown', () => {
       if (wait || u.won) return;
       if (p.dataset.k !== ASK[n][1]) { sfx.no(); return; }
