@@ -96,9 +96,14 @@ APPLE_GAMES = [
 ]
 
 for slug, title, piece, key, wrong, win, block, levels in APPLE_GAMES:
+    if slug == 'bishop-apples': continue   # has its own gentler game, below
     cfg = {'piece': piece, 'key': key, 'wrong': wrong, 'win': win, 'block': block, 'levels': levels}
     (here/slug/'index.html').write_text(page(f'{title}: a first chess game', 'A first chess game for ages 5 to 8.',
         game(title, ['common', 'apples'], f'appleGame({json.dumps(cfg, ensure_ascii=False)});')))
+
+body = game('Bishop Apples', ['common', 'bishop'], 'bishopGame();')
+body = body.replace('<div id="board"', '<p><label>Level <select id="level" class="btn"></select></label></p>\n<div id="board" class="mini"')
+(here/'bishop-apples'/'index.html').write_text(page('Bishop Apples: learn to move diagonally', 'A first chess game for ages 5 to 8.', body))
 
 (here/'pawn-race'/'index.html').write_text(page('Pawn Race: a first chess game', 'A first chess game for ages 5 to 8.',
     game('Pawn Race', ['common', 'pawns'], 'pawnGame();')))
