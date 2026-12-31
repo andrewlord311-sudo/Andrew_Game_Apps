@@ -20,7 +20,7 @@
         // calls fn(seconds since last frame, seconds since start) until fn returns false or the screen goes
         loop(fn) {
           let last = performance.now(); const t0 = last;
-          const step = now => { if (!ui_.alive()) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (fn(dt, (now - t0) / 1000) !== false) requestAnimationFrame(step); };
+          const step = now => { if (!ui_.alive()) return; const dt = Math.max(0, Math.min(.1, (now - last) / 1000)); last = now; if (fn(dt, (now - t0) / 1000) !== false) requestAnimationFrame(step); };
           requestAnimationFrame(step);
         },
       };

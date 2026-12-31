@@ -50,7 +50,7 @@
     ['birds', { wide: ['nest', 1130, 26, .65], tall: ['nest', 100, 42, .7], tower: ['nest', 860, 254, .85] }],
     ['football', { wide: ['cup', 1500, 440, .9], tall: ['cup', 970, 1132, 1], tower: ['cup', 908, 1056, .9] }],
     ['bones', { wide: ['skeleton', 230, 738, .8], tall: ['skeleton', 690, 1290, .8], tower: ['skeleton', 250, 1760, .8] }],
-    ['lorry', { wide: ['robot', 1230, 952, .9], tall: ['robot', 500, 1440, .8], tower: ['robot', 890, 1960, .9] }],
+    ['lorry', { wide: ['robot', 1335, 940, .85], tall: ['robot', 500, 1440, .8], tower: ['robot', 890, 1960, .9] }],
     ['bridges', { wide: ['train', 600, 620, .55], tall: ['train', 280, 1018, .55], tower: ['train', 254, 1456, .55] }],
     ['puddles', { wide: ['rainbow', 455, 372, .72], tall: ['rainbow', 330, 330, .7], tower: ['rainbow', 900, 1186, .8] }],
     ['cartoons', { wide: ['projector', 446, 794, .7], tall: ['projector', 440, 1188, .7], tower: ['projector', 130, 1640, .7] }],

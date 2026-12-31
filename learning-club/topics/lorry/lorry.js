@@ -53,14 +53,14 @@
       <g class="load"></g><g class="ram"><rect x="150" y="270" width="34" height="230" fill="url(#steelG)" ${o(3)}/></g><text class="count" x="380" y="190" text-anchor="middle" font-family="'Fredoka One',Quicksand,sans-serif" font-size="80" fill="#1f2442"></text>`);
     let inNow = 0, flat = 0, total = 0, busy = false;
     const paint = () => {
-      let s = ''; for (let i = 0; i < flat; i++) s += `<rect x="${600 - (i + 1) * 30}" y="285" width="22" height="200" rx="4" fill="#c9924f" ${o(2.5)}/>`;
-      for (let i = 0; i < inNow; i++) s += `<g class="pop" transform="translate(${250 + i * 130} 445)">${box(1)}</g>`;
+      let s = ''; for (let i = 0; i < Math.min(flat, 12); i++) s += `<rect x="${600 - (i + 1) * 12}" y="285" width="9" height="200" rx="4" fill="#c9924f" ${o(2.5)}/>`;
+      for (let i = 0; i < inNow; i++) s += `<g class="pop" transform="translate(${220 + i * 100} 450)">${box(.8)}</g>`;
       u.q('.load').innerHTML = s; u.q('.count').textContent = total || '';
     };
     u.words('Load the boxes.', 'Tap “Box”.');
     u.button('Box', () => {
       if (busy || u.won) return;
-      if (inNow === 3 - Math.floor(flat / 6)) { sfx.no(); u.words('It is full!', flat >= 12 ? 'Very full!' : 'Now squash it.'); return; }
+      if (inNow === 3) { sfx.no(); u.words('It is full!', 'Now squash it.'); return; }
       inNow++; total++; sfx.pop(); paint();
       if (total >= 9) u.win('Nine boxes!', 'Squashing makes room for more.');
       else if (inNow === 3) u.words('Full!', 'Now tap “Squash”.');
@@ -69,7 +69,7 @@
     u.button('Squash', () => {
       if (busy || u.won || !inNow) return; busy = true; sfx.creak(); sfx.roar();
       u.q('.ram').classList.add('push');
-      u.later(() => { flat += inNow * 2; inNow = 0; paint(); }, 600);
+      u.later(() => { flat += inNow; inNow = 0; paint(); }, 600);
       u.later(() => { u.q('.ram').classList.remove('push'); busy = false; u.words('Flat! More room.', 'Load some more.'); }, 1300);
     }, 'pill');
   }
