@@ -25,7 +25,7 @@
 
 **31 Dec: 100,000 views thank-you.** Channel banner published on YouTube with "Thank you for 100,000 views!" (Muse: no need to draft another). The website What's new line goes live 1 Jan with the Concert Hall. Go back to the plain banner (`channel/banner_2560x1440.png`) around 9 Jan, if Andrew agrees.
 
-**31 Dec: music games check done (Andrew approved publishing).** Fixed and live: games 31 to 34 (missing drawing), the Auld Lang Syne trail sheet links, the Christmas page home button on iPad, the Mary two-hands sheet fonts, two bits of wording. Not tried on a real iPad. Still to fix, outside music/: the Puzzle Sheet's letter keyboard cuts off Q and P on a phone.
+**31 Dec: music games check done (Andrew approved publishing).** Fixed and live: games 31 to 34 (missing drawing), the Auld Lang Syne trail sheet links, the Christmas page home button on iPad, the Mary two-hands sheet fonts, two bits of wording. Not tried on a real iPad. Also fixed 31 Dec (Andrew approved): the Puzzle Sheet on phones (keyboard, long code words, crossword grid).
 
 | Launch date | Job | Whose move | What is needed | Status |
 |---|---|---|---|---|
