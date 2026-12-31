@@ -184,14 +184,14 @@
   // ---------- screens
   function frame(body, label) {
     cur = null; cancelAnimationFrame(raf);
-    sheet = Den.open('lockpanel', body, label || 'Locks and keys');
+    sheet = Den.open('gamepanel', body, label || 'Locks and keys');
     return sheet;
   }
   const back = () => `<button type="button" class="round back" aria-label="All the locks">◂</button>`;
 
   function lockScreen(opt) {
     frame(`${back()}<h2 class="say" aria-live="polite"></h2><p class="sub"></p>
-      <svg class="locksvg" viewBox="140 -120 950 650" preserveAspectRatio="xMidYMid meet">${A.defs}
+      <svg class="locksvg" viewBox="140 -180 950 710" preserveAspectRatio="xMidYMid meet">${A.defs}
         <g class="lockg">${lockArt(opt.target, opt.body)}<g class="keyg"></g></g>${frontView()}</svg>
       <div class="row"><div class="choices"></div><button type="button" class="turn btn" hidden>Turn it! ↻</button></div>`);
     cur = Object.assign({ tip: TIP_OUT, key: null, last: 0, sig: '' }, opt);

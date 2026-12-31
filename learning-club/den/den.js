@@ -43,6 +43,13 @@
       ['magnifier', 400, 1404, .65],
     ] },
   };
+  // what appears once a topic has been found out: [topic, where in each layout]
+  const REWARDS = [
+    ['rice', { wide: ['bowl', 850, 784, .8], tall: ['bowl', 662, 1178, .8], tower: ['bowl', 580, 1654, .8] }],
+    ['moon', { wide: ['rocket', 930, 742, .8], tall: ['rocket', 730, 1300, .85], tower: ['rocket', 640, 1740, .9] }],
+    ['birds', { wide: ['nest', 1130, 26, .65], tall: ['nest', 100, 42, .7], tower: ['nest', 860, 254, .85] }],
+    ['football', { wide: ['cup', 1500, 440, .9], tall: ['cup', 970, 1132, 1], tower: ['cup', 908, 1056, .9] }],
+  ];
   // invisible ink: only the magnifying glass can see these
   const SECRETS = {
     wide: [[520, 620, 'paws'], [1180, 300, 'hello'], [770, 700, 'arrow'], [470, 130, 'fairy'], [1500, 480, 'star']],
@@ -70,7 +77,7 @@
     if (name === 'shelf' || name === 'bunting' || name === 'rug' || name === 'bench') return `<g transform="translate(${x} ${y}) scale(${s})">${body}</g>`;
     pos[name] = { x, y, s, w: a.w, h: a.h };
     const t = Den.topics.find(t => t.thing === name);
-    const label = t ? t.name : ({ sign: 'Learning club sign', window: 'Window', board: 'The finding board', clock: 'Clock', gears: 'Cogs', keyrack: 'Keys and padlocks', drawers: 'Drawers', lamp: 'Lamp', plant: 'Plant', door: 'Tiny door', globe: 'Globe', magnifier: 'Magnifying glass', flasks: 'Bubbling bottles', firefly: 'Jar of fireflies' })[name];
+    const label = t ? t.name : ({ sign: 'Learning club sign', window: 'Window', board: 'The finding board', clock: 'Clock', gears: 'Cogs', keyrack: 'Keys and padlocks', drawers: 'Drawers', lamp: 'Lamp', plant: 'Plant', door: 'Tiny door', globe: 'Globe', magnifier: 'Magnifying glass', bowl: 'Bowl of rice', rocket: 'Rocket', nest: 'Robin on a nest', cup: 'Gold cup', flasks: 'Bubbling bottles', firefly: 'Jar of fireflies' })[name];
     return `<g class="thing t-${name}" data-id="${name}" transform="translate(${x} ${y}) scale(${s})" role="button" tabindex="0" aria-label="${label}">
       <rect class="hit" x="0" y="0" width="${a.w}" height="${a.h}" fill="transparent"/>${body}</g>`;
   };
@@ -89,7 +96,7 @@
     const glows = ['firefly', 'door', 'lamp', 'flasks'];
     stage.innerHTML = `<svg id="room" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">${A.defs}
       <g class="scenery">${wall}${ground}</g>
-      <g id="things">${L.items.filter(i => i[0] !== 'magnifier').map(item).join('')}</g>
+      <g id="things">${L.items.filter(i => i[0] !== 'magnifier').concat(REWARDS.filter(r => state.found[r[0]]).map(r => r[1][layoutName])).map(item).join('')}</g>
       <rect id="dim" x="${X}" y="-900" width="${W}" height="${h + 1800}" fill="url(#dimG)"/>
       <g id="glows"></g>
       <clipPath id="lensClip"><circle id="lensHole" cx="0" cy="0" r="10"/></clipPath>
@@ -190,14 +197,24 @@
   }
 
   const openLocks = () => { sfx.chime(); hush(); Den.games.locks.open(); };
-  const TIPS = ['Tap the little door.', 'Drag the big glass!', 'Look in the drawers.', 'Open the treasure box!', 'Tap the window.'];
+  // the object does its trick, then its game opens
+  const playTopic = (id, sound, ms = 700) => g => {
+    if (g.dataset.busy) return; g.dataset.busy = 1;
+    sfx[sound](); play(g, 'go', ms + 600);
+    later(() => { delete g.dataset.busy; if (!document.querySelector('.panel') && svg.contains(g)) { hush(); Den.games[id].open(); } }, ms);
+  };
+  const TIPS = ['Tap the little door.', 'Tap the telescope.', 'Who is at the window?', 'What is in the jar?', 'Drag the big glass!', 'Look in the drawers.', 'Open the treasure box!', 'Tap the window.'];
   const ON = {
     chest: (g) => { play(g, 'go', 500); openLocks(); },
     keyrack: (g) => { sfx.rattle(); play(g, 'go', 1600); later(openLocks, 650); },
-    rice: topical('rice', 'rattle'),
-    telescope: topical('moon', 'whirr', 2200),
-    birds: topical('birds', 'chirp', 1800),
-    football: topical('football', 'boing'),
+    rice: playTopic('rice', 'rattle'),
+    telescope: playTopic('moon', 'whirr', 1100),
+    birds: playTopic('birds', 'chirp', 1100),
+    football: playTopic('football', 'boing', 900),
+    bowl: (g) => { play(g, 'go', 1400); sfx.pop(); say('bowl', 'Mmm! Rice.'); },
+    rocket: (g) => { play(g, 'go', 3000); sfx.whirr(); later(sfx.tada, 500); },
+    nest: (g) => { play(g, 'go', 900); sfx.chirp(); },
+    cup: (g) => { play(g, 'go', 900); sfx.tada(); },
     dino: topical('bones', 'rattle'),
     lorry: topical('lorry', 'horn', 2600),
     bridge: topical('bridges', 'whirr', 2400),

@@ -42,6 +42,7 @@
   }
   const chime = (notes, gap = .09) => notes.forEach((f, i) => { tone(f, i * gap, .5, 'triangle', .2); tone(f * 2, i * gap, .3, 'sine', .06); });
   Den.sfx = {
+    note: (f, dur = .12) => tone(f, 0, dur, 'sine', .16, f * 1.12),
     pop: () => tone(420, 0, .12, 'sine', .25, 820),
     tick: () => noise(0, .035, 3200, .5, 3),
     click: () => { noise(0, .03, 2400, .6, 4); tone(1500, 0, .05, 'square', .05); },
