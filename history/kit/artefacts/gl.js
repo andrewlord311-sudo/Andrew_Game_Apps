@@ -8,13 +8,18 @@
 precision highp float; precision highp sampler3D;
 in vec3 vP, vN, vO, vON; in vec2 vT; in vec4 vC; out vec4 o;
 uniform sampler2D uCol, uDat; uniform sampler3D uNoise; uniform mat3 uRot;
-uniform float uGrain, uMottle, uSpeck, uBump, uNoiseBump, uRough, uMetal, uPlanar;
+uniform float uGrain, uMottle, uSpeck, uBump, uNoiseBump, uRough, uMetal, uPlanar, uAxis, uWood;
 float nz(vec3 q){ return texture(uNoise, q/64.0).r*2.0-1.0; }
 float fbm(vec3 q){ return nz(q)*.55 + nz(q*2.13+7.1)*.3 + nz(q*4.41+3.7)*.15; }
 float grainH(vec3 q){ return fbm(q*uGrain) + max(0.0, nz(q*uGrain*2.7+11.0)-.45)*uSpeck*2.0 - max(0.0, nz(q*uGrain*1.9+31.0)-.5)*uSpeck*2.4; }
 void main(){
   vec2 uv = vT;
-  if (uPlanar > 0.0) uv = vec2((vO.x/uPlanar+.5)*.5 + (vON.y < -.15 ? .5 : 0.0), vO.z/uPlanar+.5);
+  if (uPlanar > 0.0) {
+    float side = uAxis < .5 ? vON.y : uAxis < 1.5 ? vON.z : vON.x;
+    float back = side < -.15 ? 1.0 : 0.0;
+    vec2 pl = uAxis < .5 ? vec2(vO.x, vO.z) : uAxis < 1.5 ? vec2(back > .5 ? -vO.x : vO.x, -vO.y) : vec2(back > .5 ? vO.z : -vO.z, -vO.y);
+    uv = vec2((pl.x/uPlanar+.5)*.5 + back*.5, pl.y/uPlanar+.5);
+  }
   vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
   // bumps painted in the height picture
   vec3 dp1 = dFdx(vP), dp2 = dFdy(vP); vec2 du1 = dFdx(uv), du2 = dFdy(uv);
@@ -34,6 +39,7 @@ void main(){
   alb *= 1.0 + mot*uMottle;
   alb *= mix(vec3(1.0), vec3(1.08,.97,.86), clamp(fbm(q*1.4+40.0)*1.5,0.0,1.0)*uMottle);
   alb *= 1.0 + (max(0.0,nz(q*uGrain*2.7+11.0)-.45)*1.6 - max(0.0,nz(q*uGrain*1.9+31.0)-.5)*2.2)*uSpeck*.9;
+  if (uWood > 0.0) { float rg = fract(length(q.yz + vec2(nz(q*1.1+5.0), nz(q*1.1+9.0))*.14)*13.0 + nz(vec3(q.x*.8, q.y*7.0, q.z*7.0))*.7); alb *= 1.0 - uWood*smoothstep(.45,.85,rg)*(1.0-smoothstep(.85,1.0,rg)); }
   float rough = clamp(uRough - (dat.g-.5) + fbm(q*9.0)*.1, .12, 1.0);
   float ao = vC.a;
   vec3 V = normalize(-vP);
@@ -63,7 +69,7 @@ void main(){
     var U = {}, prog;
     function start() {
       prog = gl.createProgram(); gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(prog)); gl.useProgram(prog);
-      ['uProj', 'uRot', 'uMove', 'uCol', 'uDat', 'uNoise', 'uGrain', 'uMottle', 'uSpeck', 'uBump', 'uNoiseBump', 'uRough', 'uMetal', 'uPlanar'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+      ['uProj', 'uRot', 'uMove', 'uCol', 'uDat', 'uNoise', 'uGrain', 'uMottle', 'uSpeck', 'uBump', 'uNoiseBump', 'uRough', 'uMetal', 'uPlanar', 'uAxis', 'uWood'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
       var n = 64, data = new Uint8Array(n * n * n), r = HD.make.rnd(9); for (var i = 0; i < data.length; i++) data[i] = r() * 256;
       gl.activeTexture(gl.TEXTURE2); var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_3D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage3D(gl.TEXTURE_3D, 0, gl.R8, n, n, n, 0, gl.RED, gl.UNSIGNED_BYTE, data); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); ['S', 'T', 'R'].forEach(function (a) { gl.texParameteri(gl.TEXTURE_3D, gl['TEXTURE_WRAP_' + a], gl.REPEAT); });
       gl.uniform1i(U.uCol, 0); gl.uniform1i(U.uDat, 1); gl.uniform1i(U.uNoise, 2); gl.enable(gl.DEPTH_TEST);
@@ -87,7 +93,7 @@ void main(){
       gl.uniformMatrix3fv(U.uRot, false, v.rot); gl.uniform3f(U.uMove, 0, 0, -v.dist);
       obj.parts.forEach(function (p) {
         upload(p); gl.bindVertexArray(p.vao); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, p.colT); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, p.datT);
-        gl.uniform1f(U.uGrain, p.grain); gl.uniform1f(U.uMottle, p.mottle); gl.uniform1f(U.uSpeck, p.speck); gl.uniform1f(U.uBump, p.bump); gl.uniform1f(U.uNoiseBump, p.noiseBump); gl.uniform1f(U.uRough, p.rough); gl.uniform1f(U.uMetal, p.metal || 0); gl.uniform1f(U.uPlanar, p.planar || 0);
+        gl.uniform1f(U.uGrain, p.grain); gl.uniform1f(U.uMottle, p.mottle); gl.uniform1f(U.uSpeck, p.speck); gl.uniform1f(U.uBump, p.bump); gl.uniform1f(U.uNoiseBump, p.noiseBump); gl.uniform1f(U.uRough, p.rough); gl.uniform1f(U.uMetal, p.metal || 0); gl.uniform1f(U.uPlanar, p.planar || 0); gl.uniform1f(U.uAxis, p.axis || 0); gl.uniform1f(U.uWood, p.wood || 0);
         gl.drawElements(gl.TRIANGLES, p.mesh.idx.length, gl.UNSIGNED_INT, 0);
       });
     };

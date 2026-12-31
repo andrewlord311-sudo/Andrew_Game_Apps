@@ -98,3 +98,13 @@ g{transform-box:view-box}
 .hung{animation:sway2 4s ease-in-out infinite}@keyframes sway2{50%{transform:rotate(6deg)}}
 
 @media (prefers-reduced-motion:reduce){.bob,.drift,.twinkle,.pendulum,.lands,.bubbles,.fly,.hung{animation:none}}
+
+/* things won by finding out */
+.ship{transition:transform .3s}.fire{opacity:0}.go .fire{opacity:1}.go .ship{animation:blast 3s ease-in-out}@keyframes blast{12%{transform:translateX(3px)}45%,58%{transform:translateY(-520px)}}
+.t-nest.go .robin{animation:hop .45s ease-in-out 2}.t-bowl.go>*{animation:shake .25s ease-in-out 4}.t-cup.go>*{animation:shake .25s ease-in-out 3}
+.t-cup .glint{animation:twinkle 1.8s ease-in-out infinite}.t-bowl .steam{animation:breathe2 2.4s ease-in-out infinite}
+.t-skeleton.go>*{animation:shake .2s ease-in-out 6}
+.t-robot.go .head{animation:shake .2s ease-in-out 6}
+.t-train .loco{transition:transform .3s}.t-train.go .loco{animation:chuff 2.4s ease-in-out}@keyframes chuff{50%{transform:translateX(-90px)}}
+.t-rainbow .bow{animation:breathe2 3s ease-in-out infinite}.t-rainbow.go>*{animation:shake .25s ease-in-out 4}
+.t-projector .beam{opacity:0}.t-projector.go .beam{opacity:1}.t-projector .reel{transform-box:fill-box;transform-origin:center}.t-projector.go .reel{animation:spin .7s linear 4}
