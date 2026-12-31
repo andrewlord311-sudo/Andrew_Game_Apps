@@ -106,3 +106,4 @@ g{transform-box:view-box}
 .t-skeleton.go>*{animation:shake .2s ease-in-out 6}
 .t-robot.go .head{animation:shake .2s ease-in-out 6}
 .t-train .loco{transition:transform .3s}.t-train.go .loco{animation:chuff 2.4s ease-in-out}@keyframes chuff{50%{transform:translateX(-90px)}}
+.t-rainbow .bow{animation:breathe2 3s ease-in-out infinite}.t-rainbow.go>*{animation:shake .25s ease-in-out 4}

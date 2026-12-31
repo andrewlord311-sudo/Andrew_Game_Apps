@@ -65,3 +65,7 @@
 .box{cursor:pointer}.bend-lots{animation:bendl 1.4s ease-in-out forwards}@keyframes bendl{60%,100%{transform:skewY(0) translateY(26px) scale(1,.55)}}
 .bend-some{animation:bends 1.4s ease-in-out forwards}@keyframes bends{60%,100%{transform:translateY(12px) scale(1,.8)}}
 .bend-no{animation:bendn .2s ease-in-out 6}@keyframes bendn{50%{transform:translateY(3px)}}
+/* puddles */
+.raindrop{animation:rainfall 1s linear infinite}@keyframes rainfall{from{transform:translateY(0);opacity:1}to{transform:translateY(380px);opacity:.4}}
+.stomp{animation:stomp .5s ease-in}.stomp{transform-box:fill-box}@keyframes stomp{from{translate:0 -260px}}
+.fly-up{animation:flyup .8s ease-out forwards}@keyframes flyup{60%{transform:translate(var(--x),var(--y))}100%{transform:translate(calc(var(--x) * 1.4),40px);opacity:0}}
