@@ -134,20 +134,28 @@
 
   // ---- solid shapes to melt together (all return a distance)
   var len = Math.hypot, max = Math.max, min = Math.min, abs = Math.abs;
+  // each shape says roughly where it is (a ball round it), so a join of many shapes can skip the far ones
+  function near(f, c, r) { f.c = c; f.r = r; return f; }
+  function join(f) {
+    var d0 = function (x, y, z) { var d = 1e9; for (var i = 0; i < f.length; i++) { var g = f[i]; if (g.c && d < 1e8) { var dx = x - g.c[0], dy = y - g.c[1], dz = z - g.c[2], reach = d + g.r; if (reach > 0 && dx * dx + dy * dy + dz * dz >= reach * reach) continue; } d = min(d, g(x, y, z)); } return d; };
+    if (f.every(function (g) { return g.c; })) { var c = [0, 1, 2].map(function (k) { var lo = 1e9, hi = -1e9; f.forEach(function (g) { lo = min(lo, g.c[k] - g.r); hi = max(hi, g.c[k] + g.r); }); return (lo + hi) / 2; }); var r = 0; f.forEach(function (g) { r = max(r, len(g.c[0] - c[0], g.c[1] - c[1], g.c[2] - c[2]) + g.r); }); near(d0, c, r); }
+    return d0;
+  }
   var S = HD.S = {
-    box: function (c, h, r) { r = r || .02; return function (x, y, z) { var dx = abs(x - c[0]) - h[0] + r, dy = abs(y - c[1]) - h[1] + r, dz = abs(z - c[2]) - h[2] + r; return min(max(dx, dy, dz), 0) + len(max(dx, 0), max(dy, 0), max(dz, 0)) - r; }; },
-    ball: function (c, r, sc) { sc = sc || [1, 1, 1]; var k = min(sc[0], sc[1], sc[2]); return function (x, y, z) { return (len((x - c[0]) / sc[0], (y - c[1]) / sc[1], (z - c[2]) / sc[2]) - r) * k; }; },
+    near: near,
+    box: function (c, h, r) { r = r || .02; return near(function (x, y, z) { var dx = abs(x - c[0]) - h[0] + r, dy = abs(y - c[1]) - h[1] + r, dz = abs(z - c[2]) - h[2] + r; return min(max(dx, dy, dz), 0) + len(max(dx, 0), max(dy, 0), max(dz, 0)) - r; }, c, len(h[0], h[1], h[2])); },
+    ball: function (c, r, sc) { sc = sc || [1, 1, 1]; var k = min(sc[0], sc[1], sc[2]); return near(function (x, y, z) { return (len((x - c[0]) / sc[0], (y - c[1]) / sc[1], (z - c[2]) / sc[2]) - r) * k; }, c, r * max(sc[0], sc[1], sc[2])); },
     // a drum along an axis (0 x, 1 y, 2 z); r2 makes it taper from r at one end to r2 at the other
-    drum: function (axis, c, r, half, round, r2) { round = round || .02; var i = (axis + 1) % 3, j = (axis + 2) % 3; return function (x, y, z) { var p = [x - c[0], y - c[1], z - c[2]], R = r2 === undefined ? r : r + (r2 - r) * M.clamp(p[axis] / half * .5 + .5, 0, 1), a = len(p[i], p[j]) - R + round, b = abs(p[axis]) - half + round; return min(max(a, b), 0) + len(max(a, 0), max(b, 0)) - round; }; },
-    rod: function (a, b, r, r2) { var dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], l2 = dx * dx + dy * dy + dz * dz; return function (x, y, z) { var t = M.clamp(((x - a[0]) * dx + (y - a[1]) * dy + (z - a[2]) * dz) / l2, 0, 1); return len(x - a[0] - dx * t, y - a[1] - dy * t, z - a[2] - dz * t) - (r2 === undefined ? r : r + (r2 - r) * t); }; },
+    drum: function (axis, c, r, half, round, r2) { round = round || .02; var i = (axis + 1) % 3, j = (axis + 2) % 3; return near(function (x, y, z) { var p = [x - c[0], y - c[1], z - c[2]], R = r2 === undefined ? r : r + (r2 - r) * M.clamp(p[axis] / half * .5 + .5, 0, 1), a = len(p[i], p[j]) - R + round, b = abs(p[axis]) - half + round; return min(max(a, b), 0) + len(max(a, 0), max(b, 0)) - round; }, c, len(max(r, r2 || 0), half)); },
+    rod: function (a, b, r, r2) { var dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], l2 = dx * dx + dy * dy + dz * dz; return near(function (x, y, z) { var t = M.clamp(((x - a[0]) * dx + (y - a[1]) * dy + (z - a[2]) * dz) / l2, 0, 1); return len(x - a[0] - dx * t, y - a[1] - dy * t, z - a[2] - dz * t) - (r2 === undefined ? r : r + (r2 - r) * t); }, [a[0] + dx / 2, a[1] + dy / 2, a[2] + dz / 2], Math.sqrt(l2) / 2 + max(r, r2 || 0)); },
     path: function (pts, r) { var rods = []; for (var i = 1; i < pts.length; i++) rods.push(S.rod(pts[i - 1], pts[i], r)); return S.join.apply(0, rods); },
-    torus: function (axis, c, R, r) { var i = (axis + 1) % 3, j = (axis + 2) % 3; return function (x, y, z) { var p = [x - c[0], y - c[1], z - c[2]]; return len(len(p[i], p[j]) - R, p[axis]) - r; }; },
+    torus: function (axis, c, R, r) { var i = (axis + 1) % 3, j = (axis + 2) % 3; return near(function (x, y, z) { var p = [x - c[0], y - c[1], z - c[2]]; return len(len(p[i], p[j]) - R, p[axis]) - r; }, c, R + r); },
     // a flat outline (points in the two other directions, in x,y,z order) given thickness along an axis
     slab: function (axis, poly, at, half, round) {
       round = round || .02; var i = axis === 0 ? 1 : 0, j = axis === 2 ? 1 : 2;
       return function (x, y, z) { var p = [x, y, z], px = p[i], py = p[j], d = 1e9, inside = false; for (var k = 0, l = poly.length - 1; k < poly.length; l = k++) { var ax = poly[l][0], ay = poly[l][1], bx = poly[k][0], by = poly[k][1], ex = bx - ax, ey = by - ay, t = M.clamp(((px - ax) * ex + (py - ay) * ey) / (ex * ex + ey * ey || 1), 0, 1); d = min(d, len(px - ax - ex * t, py - ay - ey * t)); if ((by > py) !== (ay > py) && px < (ax - bx) * (py - by) / (ay - by) + bx) inside = !inside; } var a = (inside ? -d : d) + round, b = abs(p[axis] - at) - half + round; return min(max(a, b), 0) + len(max(a, 0), max(b, 0)) - round; };
     },
-    join: function () { var f = [].slice.call(arguments); return function (x, y, z) { var d = 1e9; for (var i = 0; i < f.length; i++) d = min(d, f[i](x, y, z)); return d; }; },
+    join: function () { return join([].slice.call(arguments)); },
     melt: function (k) { var f = [].slice.call(arguments, 1); return function (x, y, z) { var d = f[0](x, y, z); for (var i = 1; i < f.length; i++) { var b = f[i](x, y, z), h = M.clamp(.5 + .5 * (b - d) / k, 0, 1); d = b + (d - b) * h - k * h * (1 - h); } return d; }; },
     cut: function (a) { var f = [].slice.call(arguments, 1); return function (x, y, z) { var d = a(x, y, z); for (var i = 0; i < f.length; i++) d = max(d, -f[i](x, y, z)); return d; }; },
     both: function (a, b) { return function (x, y, z) { return max(a(x, y, z), b(x, y, z)); }; },
@@ -166,7 +174,7 @@
         var X = function (h, back) { return (((back ? -h : h) / size) + .5) * 1024 + (back ? 1024 : 0); }, Y = function (v) { return (axis === 0 ? v / size + .5 : .5 - v / size) * 1024; };
         p.paint(P, X, Y, U);
       }
-      if (p.wear !== 0) P.wear(p.paint ? p.wear || .7 : p.wear || .15);
+      if (p.wear !== 0) P.wear(p.wear || (p.paint ? .3 : .12));
       return Object.assign({ mesh: mesh, colour: P.col.canvas, data: P.dat.canvas, planar: size, axis: axis }, mat(p.mat, p.look));
     }), spots: o.spots.map(function (s) { return { at: s[0], n: s[1], q: s[2], a: s[3] }; }) };
   };
