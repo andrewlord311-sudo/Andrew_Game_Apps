@@ -1,0 +1,17 @@
+/* The ten Learning club topics. Each one lives at an object in the den (the "thing" id in art.js / den.js).
+ * To make a topic playable later:
+ *   1. write topics/<id>/<id>.js that sets Den.games.<id> = { open() {...}, done() {...} }
+ *   2. add its <script> tag to index.html, and set ready: true here. Nothing else changes.
+ * pdfPage: first page of its printable session in first-four-sessions.pdf, if it has one. */
+Den.topics = [
+  { id: 'locks', name: 'Locks and keys', q: 'How does a lock know its key?', thing: 'chest', ready: true, pdfPage: 1 },
+  { id: 'rice', name: 'Rice', q: 'Where does rice come from?', thing: 'rice', pdfPage: 3 },
+  { id: 'moon', name: 'The Moon', q: 'Why does the Moon change shape?', thing: 'telescope', pdfPage: 5 },
+  { id: 'birds', name: 'Garden birds', q: 'Who visits our garden?', thing: 'birds', pdfPage: 7 },
+  { id: 'football', name: 'Football', q: 'What makes a ball bounce?', thing: 'football' },
+  { id: 'bones', name: 'Bones', q: 'What is holding me up?', thing: 'dino' },
+  { id: 'lorry', name: 'The bin lorry', q: 'Where does our rubbish go?', thing: 'lorry' },
+  { id: 'bridges', name: 'Bridges', q: 'How can paper hold up a car?', thing: 'bridge' },
+  { id: 'puddles', name: 'Puddles', q: 'Where do puddles go?', thing: 'puddle' },
+  { id: 'cartoons', name: 'Cartoons', q: 'How do drawings move?', thing: 'zoetrope' },
+];

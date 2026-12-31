@@ -1,0 +1,100 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1f4a52;color:#1f2442;font:700 18px/1.45 Quicksand,sans-serif;overflow:hidden;overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+h1,h2{font-family:'Fredoka One',Quicksand,sans-serif;font-weight:400;line-height:1.15;margin:0 0 8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#stage{position:fixed;left:env(safe-area-inset-left);right:env(safe-area-inset-right);top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);touch-action:manipulation}
+#room{display:block;width:100%;height:100%;overflow:visible;touch-action:pinch-zoom}
+.bar{position:fixed;z-index:3;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:flex;gap:8px;pointer-events:none}
+.bar>*{pointer-events:auto}.bar .space{flex:1;pointer-events:none}
+.round{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:48px;padding:0 14px;border-radius:30px;border:3px solid #3a2418;background:#fdf1d0;color:#1f2442;font:700 19px Quicksand,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+#bubble{position:fixed;z-index:4;max-width:min(300px,90vw);background:#fff;border:3px solid #3a2418;border-radius:20px;padding:10px 16px;font-size:20px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.25);animation:pop .25s ease-out}
+#bubble:has(.chip){padding:0;border:0;background:none;box-shadow:none}
+.chip{border:3px solid #3a2418;border-radius:40px;background:#ffc72c;color:#1f2442;font:700 20px Quicksand,sans-serif;padding:12px 20px;min-height:52px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.3);white-space:nowrap}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+
+/* ---------- panels */
+.panel{position:fixed;inset:0;z-index:10;background:rgba(12,22,40,.72);display:flex;align-items:center;justify-content:center;padding:10px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:relative;background:#fff8e6;border:4px solid #3a2418;border-radius:26px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+.sheet .shut{position:absolute;top:8px;right:8px;z-index:2}
+.card .sheet{width:min(440px,100%);padding:28px 24px;text-align:center}
+.pip svg{width:min(300px,100%,42vh);display:block;margin:0 auto}.pip .sheet{width:min(440px,100%)}
+.cardicon{width:110px;height:110px;background:#ffc72c;border-radius:50%;padding:14px;border:3px solid #3a2418}
+.q{font-size:1.3rem;margin:6px 0}.soon{display:inline-block;background:#d8f3df;border-radius:30px;padding:4px 16px;margin:6px 0}
+.btn{display:block;width:100%;border:3px solid #3a2418;border-radius:40px;background:#1f2442;color:#fff;font:700 19px Quicksand,sans-serif;padding:12px 18px;margin-top:12px;text-decoration:none;text-align:center;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn.alt{background:#fff;color:#1f2442}
+.grown .sheet{width:min(560px,100%);text-align:left;font-weight:500;-webkit-user-select:text;user-select:text}
+.grown ul{padding-left:20px}.grown .links{font-size:.95rem}.grown a:not(.btn){color:#1f2442}
+#grownups{display:none}
+
+/* ---------- things in the room */
+.thing{cursor:pointer;outline:none}
+.thing:focus-visible .hit{stroke:#ffd23f;stroke-width:7;stroke-dasharray:14 10}
+.thing:active>*{filter:brightness(1.08)}
+.t-magnifier{cursor:grab;touch-action:none}
+g{transform-box:view-box}
+.bob{animation:bob 3.4s ease-in-out infinite}
+.friend.go .bob{animation:hop .45s ease-in-out 2}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes hop{40%{transform:translateY(-16px)}}
+
+.sky-night,.moon{opacity:0;transition:opacity 1s}.sun,.cloud{transition:transform 1.2s,opacity 1s}
+.night .sky-night,.night .moon{opacity:1}.night .sun{opacity:0;transform:translate(0,220px)}.night .cloud{opacity:.15}
+.night .tree,.night .feeder{filter:brightness(.6)}
+.twinkle{animation:twinkle 2.6s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.drift{animation:drift 26s ease-in-out infinite alternate}@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(70px)}}
+
+#dim{opacity:0;pointer-events:none;transition:opacity .6s}#glows{opacity:0;pointer-events:none;transition:opacity .8s;animation:breathe 3s ease-in-out infinite}
+.dark #dim{opacity:1}.dark #glows{opacity:1}@keyframes breathe{50%{filter:brightness(1.2)}}
+.lampglow{transition:opacity .5s;opacity:.55;pointer-events:none}.dark .lampglow{opacity:0}
+#secrets{color:#8ffcff;pointer-events:none;stroke:none}
+.t-magnifier .hit{pointer-events:all}
+
+.pendulum{animation:swing 2s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+.cuckoo{opacity:0;transition:opacity .2s}.go .cuckoo{opacity:1;animation:cuckoo .6s ease-in-out 4}@keyframes cuckoo{50%{transform:translateY(8px)}}
+.go .hand.minute{animation:spin 1.2s linear 2}.go .hand.hour{animation:spin 2.4s linear}
+@keyframes spin{to{transform:rotate(360deg)}}
+.go .gear{animation:spin 3s linear}.go .gear:nth-of-type(2){animation:spinback 2s linear}.go .gear:nth-of-type(3){animation:spinback 1.5s linear 2}
+@keyframes spinback{to{transform:rotate(-360deg)}}
+
+.lands{animation:globe 40s linear infinite}.go .lands{animation:globe 1.2s linear 2}@keyframes globe{to{transform:translateX(200px)}}
+.go .strip{animation:strip .5s steps(4) 5}@keyframes strip{to{transform:translateX(128px)}}
+
+.bubbles{animation:fizz 2.4s ease-in infinite}.go .bubbles{animation:fizz .5s ease-in 4}
+@keyframes fizz{0%{transform:translateY(10px);opacity:0}40%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.puffs{opacity:0;pointer-events:none}.go .puffs{animation:puff 1.8s ease-out}@keyframes puff{20%{opacity:.9}100%{opacity:0;transform:translateY(-70px)}}
+.fly{animation:fly 3.6s ease-in-out infinite}.go .fly{animation:fly .7s ease-in-out infinite}
+@keyframes fly{25%{transform:translate(7px,-9px)}50%{transform:translate(-5px,-3px);opacity:.5}75%{transform:translate(4px,8px)}}
+
+.go .jar{animation:shake .25s ease-in-out 5}.go .lid{animation:lid .7s ease-in-out 2}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}@keyframes lid{40%{transform:translateY(-18px)}}
+.go .bones{animation:shake .18s ease-in-out 6}.go .jaw{animation:lid .35s ease-in-out 4 reverse}
+.go .ball{animation:bounce 1.6s linear}
+@keyframes bounce{0%,35%,62%,82%,100%{transform:translateY(0) rotate(0)}17%{transform:translateY(-150px)}48%{transform:translateY(-80px)}72%{transform:translateY(-34px)}}
+.go .truck{animation:drive 2.6s ease-in-out}@keyframes drive{35%,65%{transform:translateX(70px)}}
+.go .wheel{animation:spin .6s linear 4}.go .bin{animation:tip 2.6s ease-in-out}
+.bin{transform-origin:247px 72px}@keyframes tip{35%,70%{transform:translate(-20px,-60px) rotate(-120deg)}}
+.go .car{animation:cross 2.4s ease-in-out}@keyframes cross{50%{transform:translateX(196px)}}
+.go .can{animation:pour 1.6s ease-in-out}@keyframes pour{25%,75%{transform:rotate(-24deg)}}
+.drop{opacity:0}.go .drop{animation:drip .6s ease-in 2}@keyframes drip{10%{opacity:1}100%{transform:translateY(24px);opacity:0}}
+.ripples{opacity:0}.go .ripples{animation:ripple 1.4s ease-out .3s}@keyframes ripple{10%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
+.go .tube{animation:aim 2s ease-in-out}@keyframes aim{30%,70%{transform:rotate(-9deg)}}
+.peek{opacity:0;pointer-events:none;transition:opacity .4s}.go .peek{opacity:1}
+.bird{transition:transform .5s,opacity .3s}.go .bird1{animation:flyin1 1.6s ease-out}.go .bird2{animation:flyin2 1.6s ease-out}
+@keyframes flyin1{0%{transform:translate(-90px,-80px)}55%{transform:translate(6px,-14px)}75%{transform:translate(0,0)}87%{transform:translate(0,-9px)}}
+@keyframes flyin2{0%{transform:translate(110px,-100px)}65%{transform:translate(-4px,-16px)}85%{transform:translate(0,0)}93%{transform:translate(0,-9px)}}
+.go .feeder,.go .swing{animation:sway .5s ease-in-out 3}.go .swing.s2{animation-delay:.1s}.go .swing.s3{animation-delay:.18s}
+.feeder{transform-origin:85px 0}@keyframes sway{25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
+.go .leaves{animation:sway .9s ease-in-out 2}.go .bloom{animation:spin 1.6s ease-in-out}
+.t-sign.go>*{animation:shake .3s ease-in-out 3}
+.drawer .front{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}.drawer .find{opacity:0;transform:translateY(30px);transition:transform .4s .1s,opacity .2s .1s}
+.drawer.open .front{transform:translateY(34px)}.drawer.open .find{opacity:1;transform:none}
+.t-door.go .doorleaf{animation:shake .2s ease-in-out 3}
+.underglow{animation:breathe2 2.4s ease-in-out infinite}@keyframes breathe2{50%{opacity:.25}}
+.t-door.call .doorleaf{animation:shake .25s ease-in-out infinite}
+.t-door.go .dragon{animation:bob 1s ease-in-out}
+.t-chest .sparks{animation:twinkle 1.8s ease-in-out infinite}
+.hung{animation:sway2 4s ease-in-out infinite}@keyframes sway2{50%{transform:rotate(6deg)}}
+
+@media (prefers-reduced-motion:reduce){.bob,.drift,.twinkle,.pendulum,.lands,.bubbles,.fly,.hung{animation:none}}
