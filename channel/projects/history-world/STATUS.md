@@ -26,9 +26,9 @@
 
 **Latest run (27 December):** 44 of 44 passed: all 22 places at tablet and laptop size, with random taps, "say it again" and the sound button pressed at random. The phone size passed 22 of 22 just before the last fix (a line cut off by "say it again" or by turning the sound off could freeze the story; now it carries on).
 
-## Artefact rooms for every door (31 Dec, branch `artefact-rooms`, not published)
+## Artefact rooms for every door (published hidden 31 Dec; Andrew said "Publish them hidden")
 - All 22 doors have three turnable objects with four clue rings each (the Roman town has five). Objects: `history/places/<door>/artefacts/objects.js`; shared builders: `history/kit/artefacts/shelf.js`; pages are made by `tools/make_artefact_pages.py`.
 - Words to record later: `voice/ARTEFACT-LINES.md` (made by `tools/artefact_lists.mjs`). No audio yet, device voice stays off.
 - Try them: double-click `tools/artefact-room.command`.
 - Facts rest on `research/facts/`. A few object details are general knowledge or made-up examples (labels, postcard, date stone, map); each room's grown-ups line says so where it matters.
-- Not tried: a real iPad or phone, or a child. Publish only when Andrew says.
+- Not tried: a real iPad or phone, or a child.
