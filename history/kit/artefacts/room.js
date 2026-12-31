@@ -123,7 +123,8 @@
     // turn the object so the spot comes round to face the child
     var n = s.n, l = Math.hypot(n[0], n[1], n[2]), yaw = Math.hypot(n[0], n[2]) / l > .25 ? -Math.atan2(n[0], n[2]) : st.yaw, pitch = M.clamp(Math.asin(n[1] / l) * .85, -1.2, 1.15);
     while (yaw - st.yaw > Math.PI) yaw -= Math.PI * 2; while (st.yaw - yaw > Math.PI) yaw += Math.PI * 2;
-    go({ yaw: yaw + .08, pitch: pitch + .06, zoom: 1.3, px: 0, py: 0 });
+    var m = cur.made, far = Math.hypot(s.at[0] - (m.middle || [0, 0, 0])[0], s.at[1] - (m.middle || [0, 0, 0])[1]) / m.radius; // a spot near the edge would leave the screen if we went closer
+    go({ yaw: yaw + .08, pitch: pitch + .06, zoom: far > .62 ? 1 : 1.3, px: 0, py: 0 });
     q.textContent = S.lines[s.q]; say.hidden = S.clips.indexOf(s.q) < 0; a.textContent = ''; a.hidden = true; tell.hidden = false; ok.hidden = true; card.hidden = false; dirty = true; read(s.q); tell.focus({ preventScroll: true });
   }
   tell.onclick = function () {
