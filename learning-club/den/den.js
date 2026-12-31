@@ -53,6 +53,7 @@
     ['lorry', { wide: ['robot', 1230, 952, .9], tall: ['robot', 500, 1440, .8], tower: ['robot', 890, 1960, .9] }],
     ['bridges', { wide: ['train', 600, 620, .55], tall: ['train', 280, 1018, .55], tower: ['train', 254, 1456, .55] }],
     ['puddles', { wide: ['rainbow', 455, 372, .72], tall: ['rainbow', 330, 330, .7], tower: ['rainbow', 900, 1186, .8] }],
+    ['cartoons', { wide: ['projector', 446, 794, .7], tall: ['projector', 440, 1188, .7], tower: ['projector', 130, 1640, .7] }],
   ];
   // invisible ink: only the magnifying glass can see these
   const SECRETS = {
@@ -169,37 +170,10 @@
 
   Den.say = say;
 
-  // ---------- a topic that is not in the den yet
-  function topicCard(t) {
-    const icon = `<svg class="cardicon" viewBox="-30 -30 60 60" aria-hidden="true"><path d="${A.ICONS[t.id]}" fill="none" stroke="#1f2442" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    Den.open('card', `${icon}<h2>${t.name}</h2><p class="q">${t.q}</p><p class="soon">Coming soon!</p>
-      ${t.pdfPage ? `<a class="btn" href="first-four-sessions.pdf#page=${t.pdfPage}" target="_blank" rel="noopener">Do it for real: print</a>` : ''}
-      <button class="btn alt back">Back to the den</button>`, t.name).querySelector('.back').onclick = () => { sfx.pop(); Den.close(); };
-  }
-
   // ---------- what happens when something is tapped
   const count = {};
   const turn = n => (count[n] = (count[n] || 0) + 1);
   const later = (fn, ms) => setTimeout(fn, ms);
-  // a topic object does its little trick first, then shows its card
-  const topical = (id, sound, ms = 1500) => (g) => {
-    sfx[sound](); play(g, 'go', ms + 600);
-    const t = Den.topics.find(t => t.thing === g.dataset.id);
-    const n = g.dataset.id;
-    later(() => { if (!document.querySelector('.panel') && svg.contains(g)) offer(n, t); }, ms);
-  };
-  // the offer is a small label beside the thing, so the child can carry on poking it
-  function offer(name, t) {
-    const b = $('#bubble'); say(name, '', 5000);
-    b.innerHTML = '';
-    const btn = Den.el('button', { class: 'chip' }, `<span>${t.name}</span> ➜`);
-    btn.onclick = () => { sfx.pop(); hush(); topicCard(t); };
-    b.appendChild(btn);
-    const r = svg.querySelector(`[data-id="${name}"]`).getBoundingClientRect();
-    const x = Math.max(8, Math.min(innerWidth - b.offsetWidth - 8, r.left + r.width / 2 - b.offsetWidth / 2));
-    b.style.left = x + 'px'; b.style.top = Math.max(70, Math.min(innerHeight - 70, r.top - 30)) + 'px';
-  }
-
   const openLocks = () => { sfx.chime(); hush(); Den.games.locks.open(); };
   // the object does its trick, then its game opens
   const playTopic = (id, sound, ms = 700) => g => {
@@ -221,13 +195,14 @@
     robot: (g) => { play(g, 'go', 1400); sfx.whirr(); say('robot', 'Beep! I was a box.'); },
     train: (g) => { play(g, 'go', 2600); sfx.horn(); later(sfx.whirr, 500); },
     rainbow: (g) => { play(g, 'go', 1200); sfx.tada(); },
+    projector: (g) => { play(g, 'go', 2800); sfx.whirr(); },
     nest: (g) => { play(g, 'go', 900); sfx.chirp(); },
     cup: (g) => { play(g, 'go', 900); sfx.tada(); },
     dino: playTopic('bones', 'rattle', 900),
     lorry: playTopic('lorry', 'horn', 900),
     bridge: playTopic('bridges', 'whirr', 900),
     puddle: playTopic('puddles', 'splash', 900),
-    zoetrope: topical('cartoons', 'whirr', 2600),
+    zoetrope: playTopic('cartoons', 'whirr', 900),
     window: () => { state.night = !state.night; Den.save(); mood(); state.night ? sfx.chime() : sfx.chirp(); },
     lamp: () => { state.dark = !state.dark; Den.save(); mood(); sfx.click(); if (state.dark) say('lamp', 'Ooh! Look what glows.'); },
     clock: (g) => { play(g, 'go', 2400); sfx.clock(); },

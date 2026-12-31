@@ -13,5 +13,5 @@ Den.topics = [
   { id: 'lorry', name: 'The bin lorry', q: 'Where does our rubbish go?', thing: 'lorry', ready: true, tryIt: 'sort some clean rubbish!' },
   { id: 'bridges', name: 'Bridges', q: 'How can paper hold up a car?', thing: 'bridge', ready: true, tryIt: 'fold some paper!' },
   { id: 'puddles', name: 'Puddles', q: 'Where do puddles go?', thing: 'puddle', ready: true, tryIt: 'chalk round a puddle!' },
-  { id: 'cartoons', name: 'Cartoons', q: 'How do drawings move?', thing: 'zoetrope' },
+  { id: 'cartoons', name: 'Cartoons', q: 'How do drawings move?', thing: 'zoetrope', ready: true, tryIt: 'make a flip book!' },
 ];

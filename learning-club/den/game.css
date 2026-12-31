@@ -69,3 +69,5 @@
 .raindrop{animation:rainfall 1s linear infinite}@keyframes rainfall{from{transform:translateY(0);opacity:1}to{transform:translateY(380px);opacity:.4}}
 .stomp{animation:stomp .5s ease-in}.stomp{transform-box:fill-box}@keyframes stomp{from{translate:0 -260px}}
 .fly-up{animation:flyup .8s ease-out forwards}@keyframes flyup{60%{transform:translate(var(--x),var(--y))}100%{transform:translate(calc(var(--x) * 1.4),40px);opacity:0}}
+/* cartoons */
+.pg{cursor:pointer}.pg.next rect{stroke:#ffc72c;stroke-width:12}

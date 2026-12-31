@@ -384,6 +384,12 @@
     ${['#e2453a', '#ff8a3d', '#ffd23f', '#4fae6b', '#4a90e2', '#9b6ad8'].map((c, i) => L(`M${18 + i * 5},112 A${32 - i * 5},${62 - i * 9} 0 0 1 ${82 - i * 5},112`, c, 5.5)).join('')}</g>
     ${P('M14,36 Q4,46 6,66 L8,108 Q10,124 28,124 L72,124 Q90,124 92,108 L94,66 Q96,46 86,36 Z', 'url(#glassG)')}${R(18, 14, 64, 24, 'url(#brassG)', 6)}${shine('M16,58 q-3,28 0,52', 4)}` };
 
+  A.projector = { w: 130, h: 130, draw: () => `${shadow(62, 126, 50, 5)}
+    ${L('M34,100 L22,124 M84,100 L98,124', '#5f6b7d', 7)}${R(20, 62, 82, 44, '#4a5468', 9)}${R(100, 72, 22, 24, 'url(#brassG)', 4)}${E(122, 84, 5, 12, '#bfe9ff', o(1.8))}
+    <g class="reel r1">${C(42, 38, 26, 'url(#steelG)')}${[0, 1, 2].map(i => C(42 + 13 * Math.cos(i * 2.1), 38 + 13 * Math.sin(i * 2.1), 6, '#2a2f45', none)).join('')}</g>
+    <g class="reel r2">${C(88, 44, 18, 'url(#steelG)')}${[0, 1, 2].map(i => C(88 + 9 * Math.cos(i * 2.1), 44 + 9 * Math.sin(i * 2.1), 4, '#2a2f45', none)).join('')}</g>
+    ${C(40, 84, 9, '#ffc72c', o(1.8))}<g class="beam">${P('M126,84 L170,52 V116 Z', '#fff3a8', 'stroke="none" opacity=".55"')}</g>` };
+
   A.ICONS = ICONS; A.defs = defs; A.key = key; A.star = star; A.o = o; A.INK = INK;
   window.Den.art = A;
 })();
