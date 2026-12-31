@@ -341,7 +341,7 @@
             const r = judge2(all); let got = r.got;
             const wantUpDown = round.shape === 'up' || round.shape === 'down';
             if (wantUpDown && Math.abs(r.net) >= 24) got = r.net > 0 ? 'up' : 'down';   // a wobbly line that still ends higher or lower is fine
-            if (got === round.shape) { lock = true; good($('chk'), `Yes! You drew a ${SHAPES[got].label} shape. ${SHAPES[got].arrow}`);
+            if (got === round.shape) { lock = true; good($('chk'), `Yes! You drew ${got === 'up' ? 'an' : 'a'} ${SHAPES[got].label} shape. ${SHAPES[got].arrow}`);
                 shapeLine(round.tune, SHAPES[round.shape].color, 99, gSky); gNotes.innerHTML = ''; round.tune.forEach((d, i) => head(xOf(i, round.tune.length), d, SHAPES[round.shape].color)); setTimeout(next, 2400); }
             else { bad(); clearDrawing(); feed(`That is a ${SHAPES[got].label} shape. Listen again! 👂`, '#be123c'); say('Listen to the notes. Do they go up, down, stay level, or wiggle?'); playTune(false); }
         }
