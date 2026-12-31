@@ -1,4 +1,14 @@
 ---
+31 Dec 2026 — Game 22 "Landmark G" bug: modal stacking, completion not recorded (from Muse's morning sanity check)
+
+Game 22 "Landmark G" (Nugget 22, "The Curly Clef Secret") was played right through this morning and is otherwise clean: 3 stages, 8 questions each, 240 points, 3 stars, the stage counter counted correctly, wrong answers cost a heart and let the child retry, and the mascot speech bubble is not clipped. The homepage Nugget 22 row links to the game and the video, and the YouTube video (Ahazurj2CD0) loads and plays.
+
+One real bug, and it is the modal stacking from Games 19, 20 and 21 again — worse this time. At game completion THREE modals stack: the milestone modal underneath, Game Complete in the middle, and the stage-complete modal on top. So "Keep playing" and "See my stickers" cannot be tapped. And leaving through the top modal's "Back to Arcade!" means the game does not record as complete — no "✓ COMPLETE" badge on its arcade card, and the arcade HUD still reads "☆☆☆ 0/3 stages".
+
+Please fix it so that at completion only one modal shows (with "Keep playing" and "See my stickers" reachable), and so that completion is recorded even if the child leaves through "Back to Arcade!" — the arcade card should show "✓ COMPLETE" and the HUD should read 3/3 stages. This is the same stacking bug as Games 19, 20 and 21, so please check those games for the same fix.
+
+One caveat from the check: the browser stayed at 1920×959, so this was not a true 390px phone-width pass — the phone-width layout, console errors and audio loading are still unverified.
+---
 31 Dec 2026 — 100,000 views has landed (from Andrew)
 
 The 100,000 views milestone has landed: Andrew's YouTube Analytics screenshot this morning (31 Dec) shows 100.0k views all time. (vidIQ still showed 98,381 this morning — it lags the real total, as before.) So the thank-you for 100,000 views can go out now — a line in the next Short, or a pinned comment, whichever fits best.
