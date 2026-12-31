@@ -61,3 +61,7 @@
 .gulp{transform-box:fill-box;transform-origin:center bottom}
 .ram rect{transition:width .6s}.ram.push rect{width:300px}.place,.wbin{cursor:pointer}
 .g-lorry .truck{transition:transform .9s ease-in-out}.emptying{animation:empty .9s ease-in-out}@keyframes empty{40%,60%{transform:translateY(-90px) rotate(140deg)}}
+/* bridges */
+.box{cursor:pointer}.bend-lots{animation:bendl 1.4s ease-in-out forwards}@keyframes bendl{60%,100%{transform:skewY(0) translateY(26px) scale(1,.55)}}
+.bend-some{animation:bends 1.4s ease-in-out forwards}@keyframes bends{60%,100%{transform:translateY(12px) scale(1,.8)}}
+.bend-no{animation:bendn .2s ease-in-out 6}@keyframes bendn{50%{transform:translateY(3px)}}

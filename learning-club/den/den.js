@@ -51,6 +51,7 @@
     ['football', { wide: ['cup', 1500, 440, .9], tall: ['cup', 970, 1132, 1], tower: ['cup', 908, 1056, .9] }],
     ['bones', { wide: ['skeleton', 230, 738, .8], tall: ['skeleton', 690, 1290, .8], tower: ['skeleton', 250, 1760, .8] }],
     ['lorry', { wide: ['robot', 1230, 952, .9], tall: ['robot', 500, 1440, .8], tower: ['robot', 890, 1960, .9] }],
+    ['bridges', { wide: ['train', 600, 620, .55], tall: ['train', 280, 1018, .55], tower: ['train', 254, 1456, .55] }],
   ];
   // invisible ink: only the magnifying glass can see these
   const SECRETS = {
@@ -217,11 +218,12 @@
     rocket: (g) => { play(g, 'go', 3000); sfx.whirr(); later(sfx.tada, 500); },
     skeleton: (g) => { play(g, 'go', 1400); sfx.rattle(); },
     robot: (g) => { play(g, 'go', 1400); sfx.whirr(); say('robot', 'Beep! I was a box.'); },
+    train: (g) => { play(g, 'go', 2600); sfx.horn(); later(sfx.whirr, 500); },
     nest: (g) => { play(g, 'go', 900); sfx.chirp(); },
     cup: (g) => { play(g, 'go', 900); sfx.tada(); },
     dino: playTopic('bones', 'rattle', 900),
     lorry: playTopic('lorry', 'horn', 900),
-    bridge: topical('bridges', 'whirr', 2400),
+    bridge: playTopic('bridges', 'whirr', 900),
     puddle: topical('puddles', 'splash'),
     zoetrope: topical('cartoons', 'whirr', 2600),
     window: () => { state.night = !state.night; Den.save(); mood(); state.night ? sfx.chime() : sfx.chirp(); },

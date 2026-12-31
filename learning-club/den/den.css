@@ -105,3 +105,4 @@ g{transform-box:view-box}
 .t-cup .glint{animation:twinkle 1.8s ease-in-out infinite}.t-bowl .steam{animation:breathe2 2.4s ease-in-out infinite}
 .t-skeleton.go>*{animation:shake .2s ease-in-out 6}
 .t-robot.go .head{animation:shake .2s ease-in-out 6}
+.t-train .loco{transition:transform .3s}.t-train.go .loco{animation:chuff 2.4s ease-in-out}@keyframes chuff{50%{transform:translateX(-90px)}}
