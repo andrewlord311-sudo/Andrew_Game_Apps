@@ -702,3 +702,6 @@ html, body { touch-action: manipulation; }
 .ft-cell, .ft-edge { min-width: 0; min-height: 0; overflow: hidden; }
 .ft-edge { line-height: 1; }
 .su-grid.ft { box-shadow: none; border: none; }
+
+/* On a phone the grid is sized by width, so it can't shrink to a dot */
+@media (max-width: 560px) { .cw-grid { --s: min(calc((100vw - 52px) / var(--w) - 3px), 48px); } }
