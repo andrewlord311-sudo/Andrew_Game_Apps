@@ -1,4 +1,10 @@
 ---
+31 Dec 2026 — 100,000 views has landed (from Andrew)
+
+The 100,000 views milestone has landed: Andrew's YouTube Analytics screenshot this morning (31 Dec) shows 100.0k views all time. (vidIQ still showed 98,381 this morning — it lags the real total, as before.) So the thank-you for 100,000 views can go out now — a line in the next Short, or a pinned comment, whichever fits best.
+
+Subscribers are still at 479, so 500 is the one still to come (21 away). Please don't claim that one until it has actually landed.
+---
 31 Dec 2026 — Thank-you for 500 subscribers and 100,000 views (from Andrew)
 
 The channel is at 479 subscribers and 98,381 views this morning (31 Dec), so it is 21 away from 500 subscribers and 1,619 away from 100,000 views — both should land in the next day or two, right around New Year. Subscriber growth picked back up yesterday (+27 in the last 24 hours, the best day since 27 Dec), and Video 23 ("The Curly Clef Secret", out 30 Dec at 15:00) is the likely driver.
