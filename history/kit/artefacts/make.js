@@ -18,7 +18,7 @@
   M.canvas = function (w, h, fill, read) { var c = document.createElement('canvas'); c.width = w; c.height = h; var g = c.getContext('2d', { willReadFrequently: !!read }); if (fill) { g.fillStyle = fill; g.fillRect(0, 0, w, h); } g.lineCap = g.lineJoin = 'round'; return g; };
 
   // ---- Roman capital letters, drawn as strokes on a 4 by 6 grid, so they look cut by hand and need no font
-  var F = { A: '06 20 46|14 34', B: '00 06 36 45 44 33 03|00 30 41 42 33', C: '41 30 10 01 05 16 36 45', D: '00 06 26 45 41 20 00', E: '40 00 06 46|03 33', I: '20 26', L: '00 06 46', M: '06 00 24 40 46', N: '06 00 46 40', P: '06 00 30 41 42 33 03', R: '06 00 30 41 42 33 03|23 46', S: '41 30 10 01 02 13 33 44 45 36 16 05', T: '00 40|20 26', V: '00 26 40', X: '00 46|40 06', G: '41 30 10 01 05 16 36 45 43 23', ' ': '' };
+  var F = { F: '40 00 06|03 33', H: '00 06|40 46|03 43', K: '00 06|40 03 46', O: '10 30 41 45 36 16 05 01 10', Q: '10 30 41 45 36 16 05 01 10|24 47', U: '00 05 16 36 45 40', W: '00 16 23 36 40', Y: '00 23 40|23 26', Z: '00 40 06 46', J: '30 35 26 16 05', A: '06 20 46|14 34', B: '00 06 36 45 44 33 03|00 30 41 42 33', C: '41 30 10 01 05 16 36 45', D: '00 06 26 45 41 20 00', E: '40 00 06 46|03 33', I: '20 26', L: '00 06 46', M: '06 00 24 40 46', N: '06 00 46 40', P: '06 00 30 41 42 33 03', R: '06 00 30 41 42 33 03|23 46', S: '41 30 10 01 02 13 33 44 45 36 16 05', T: '00 40|20 26', V: '00 26 40', X: '00 46|40 06', G: '41 30 10 01 05 16 36 45 43 23', ' ': '' };
   M.letter = function (g, ch, h, serif) { // drawn centred on 0,0; h is the height in pixels
     var u = h / 6, wide = ch === 'I' ? 2 : ch === 'M' ? 2 : 2;
     (F[ch] || '').split('|').forEach(function (s) {
@@ -94,7 +94,7 @@
     for (i = 0; i < cols; i++) { m.nor.set([0, -1, 0], i * 3); m.nor.set([0, 1, 0], ((rows - 1) * cols + i) * 3); }
     m.point = point;
     m.spot = function (th, v) { var a = point(th, v), b = point(th + .01, v), c = point(th, Math.min(1, v + .004)), e = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], f = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(n[0], n[1], n[2]) || 1; return { at: a, n: [n[0] / l, n[1] / l, n[2] / l] }; };
-    m.vAt = function (y, inside) { var j0 = 0; if (inside) for (var j = 1; j < rows; j++) if (pr[j][1] > pr[j0][1]) j0 = j; for (j = j0 + 1; j < rows; j++) if (inside ? pr[j][1] <= y : pr[j][1] >= y && pr[j][0] > .3) return j / (rows - 1); return 1; };
+    m.vAt = function (y, inside) { var j0 = 0; if (inside) for (var j = 1; j < rows; j++) if (pr[j][1] > pr[j0][1]) j0 = j; for (j = j0 + 1; j < rows; j++) if (inside ? pr[j][1] <= y : pr[j][1] >= y && pr[j][0] > .12) return j / (rows - 1); return 1; };
     m.radius = function (v) { return pr[Math.round(clamp(v, 0, 1) * (rows - 1))][0]; }; m.arc = pr.length_;
     if (o.tint) for (var t = 0; t < cols * rows; t++) m.tint.set(o.tint((m.uv[t * 2] - .5) * Math.PI * 2, m.uv[t * 2 + 1], [m.pos[t * 3], m.pos[t * 3 + 1], m.pos[t * 3 + 2]], m), t * 4);
     return m;
@@ -113,7 +113,7 @@
     M.normals(m); m.face = face; return m;
   };
   // melt solids together: sdf(x,y,z) is the distance to the surface (negative inside). box: [x0,y0,z0,x1,y1,z1]
-  M.solid = function (sdf, box, cell) {
+  M.solid = function (sdf, box, cell, shade) { // shade: what throws shadow into the hollows (the whole object)
     var nx = Math.ceil((box[3] - box[0]) / cell) + 1, ny = Math.ceil((box[4] - box[1]) / cell) + 1, nz = Math.ceil((box[5] - box[2]) / cell) + 1, D = new Float32Array(nx * ny * nz).fill(1), B = 6, i, j, k;
     for (k = 0; k < nz; k += B) for (j = 0; j < ny; j += B) for (i = 0; i < nx; i += B) {
       var c = sdf(box[0] + (i + B / 2) * cell, box[1] + (j + B / 2) * cell, box[2] + (k + B / 2) * cell), far = Math.abs(c) > cell * B * 1.3;
@@ -133,7 +133,7 @@
     var m = mesh(P.length / 3, 0); m.pos.set(P); m.idx = new Uint32Array(I);
     for (i = 0; i < P.length; i += 3) {
       var x = P[i], y = P[i + 1], z = P[i + 2], h = cell * .6, gx = sdf(x + h, y, z) - sdf(x - h, y, z), gy = sdf(x, y + h, z) - sdf(x, y - h, z), gz = sdf(x, y, z + h) - sdf(x, y, z - h), l = Math.hypot(gx, gy, gz) || 1; gx /= l; gy /= l; gz /= l; m.nor.set([gx, gy, gz], i);
-      var ao = 0; [.05, .12, .24].forEach(function (s, w) { ao += clamp((s - sdf(x + gx * s, y + gy * s, z + gz * s)) / s, 0, 1) * [.45, .35, .2][w]; }); m.tint[i / 3 * 4 + 3] = 1 - ao * .85;
+      var ao = 0; [.05, .12, .24].forEach(function (s, w) { ao += clamp((s - (shade || sdf)(x + gx * s, y + gy * s, z + gz * s)) / s, 0, 1) * [.45, .35, .2][w]; }); m.tint[i / 3 * 4 + 3] = 1 - ao * .85;
     }
     m.sdf = sdf; return m;
   };

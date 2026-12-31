@@ -53,3 +53,6 @@
 .ar-door svg { width: 48px; height: 40px; }
 .ar-door:focus-visible { outline: 5px solid #2f7de1; outline-offset: 3px; }
 @media (max-height: 480px) { .ar-door { width: 60px; top: calc(max(10px, env(safe-area-inset-top)) + 62px); font-size: 11px; } .ar-door svg { width: 36px; height: 30px; } }
+
+/* on a narrow screen a turned-to ring can land where the + and − sit, so they step aside while a question is up */
+@media (max-width: 600px) { body:has(.ar-card:not([hidden])) .ar-zoom { display: none; } }

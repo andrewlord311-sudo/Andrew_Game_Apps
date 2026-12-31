@@ -43,6 +43,18 @@
       ['magnifier', 400, 1404, .65],
     ] },
   };
+  // what appears once a topic has been found out: [topic, where in each layout]
+  const REWARDS = [
+    ['rice', { wide: ['bowl', 850, 784, .8], tall: ['bowl', 662, 1178, .8], tower: ['bowl', 580, 1654, .8] }],
+    ['moon', { wide: ['rocket', 930, 742, .8], tall: ['rocket', 730, 1300, .85], tower: ['rocket', 640, 1740, .9] }],
+    ['birds', { wide: ['nest', 1130, 26, .65], tall: ['nest', 100, 42, .7], tower: ['nest', 860, 254, .85] }],
+    ['football', { wide: ['cup', 1500, 440, .9], tall: ['cup', 970, 1132, 1], tower: ['cup', 908, 1056, .9] }],
+    ['bones', { wide: ['skeleton', 230, 738, .8], tall: ['skeleton', 690, 1290, .8], tower: ['skeleton', 250, 1760, .8] }],
+    ['lorry', { wide: ['robot', 1335, 940, .85], tall: ['robot', 500, 1440, .8], tower: ['robot', 890, 1960, .9] }],
+    ['bridges', { wide: ['train', 600, 620, .55], tall: ['train', 280, 1018, .55], tower: ['train', 254, 1456, .55] }],
+    ['puddles', { wide: ['rainbow', 455, 372, .72], tall: ['rainbow', 330, 330, .7], tower: ['rainbow', 900, 1186, .8] }],
+    ['cartoons', { wide: ['projector', 446, 794, .7], tall: ['projector', 440, 1188, .7], tower: ['projector', 130, 1640, .7] }],
+  ];
   // invisible ink: only the magnifying glass can see these
   const SECRETS = {
     wide: [[520, 620, 'paws'], [1180, 300, 'hello'], [770, 700, 'arrow'], [470, 130, 'fairy'], [1500, 480, 'star']],
@@ -70,7 +82,7 @@
     if (name === 'shelf' || name === 'bunting' || name === 'rug' || name === 'bench') return `<g transform="translate(${x} ${y}) scale(${s})">${body}</g>`;
     pos[name] = { x, y, s, w: a.w, h: a.h };
     const t = Den.topics.find(t => t.thing === name);
-    const label = t ? t.name : ({ sign: 'Learning club sign', window: 'Window', board: 'The finding board', clock: 'Clock', gears: 'Cogs', keyrack: 'Keys and padlocks', drawers: 'Drawers', lamp: 'Lamp', plant: 'Plant', door: 'Tiny door', globe: 'Globe', magnifier: 'Magnifying glass', flasks: 'Bubbling bottles', firefly: 'Jar of fireflies' })[name];
+    const label = t ? t.name : ({ sign: 'Learning club sign', window: 'Window', board: 'The finding board', clock: 'Clock', gears: 'Cogs', keyrack: 'Keys and padlocks', drawers: 'Drawers', lamp: 'Lamp', plant: 'Plant', door: 'Tiny door', globe: 'Globe', magnifier: 'Magnifying glass', bowl: 'Bowl of rice', rocket: 'Rocket', nest: 'Robin on a nest', cup: 'Gold cup', skeleton: 'Skeleton friend', robot: 'Box robot', train: 'Toy train', rainbow: 'Rainbow in a jar', projector: 'Film projector', flasks: 'Bubbling bottles', firefly: 'Jar of fireflies' })[name];
     return `<g class="thing t-${name}" data-id="${name}" transform="translate(${x} ${y}) scale(${s})" role="button" tabindex="0" aria-label="${label}">
       <rect class="hit" x="0" y="0" width="${a.w}" height="${a.h}" fill="transparent"/>${body}</g>`;
   };
@@ -89,7 +101,7 @@
     const glows = ['firefly', 'door', 'lamp', 'flasks'];
     stage.innerHTML = `<svg id="room" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">${A.defs}
       <g class="scenery">${wall}${ground}</g>
-      <g id="things">${L.items.filter(i => i[0] !== 'magnifier').map(item).join('')}</g>
+      <g id="things">${L.items.filter(i => i[0] !== 'magnifier').concat(REWARDS.filter(r => state.found[r[0]]).map(r => r[1][layoutName])).map(item).join('')}</g>
       <rect id="dim" x="${X}" y="-900" width="${W}" height="${h + 1800}" fill="url(#dimG)"/>
       <g id="glows"></g>
       <clipPath id="lensClip"><circle id="lensHole" cx="0" cy="0" r="10"/></clipPath>
@@ -158,51 +170,39 @@
 
   Den.say = say;
 
-  // ---------- a topic that is not in the den yet
-  function topicCard(t) {
-    const icon = `<svg class="cardicon" viewBox="-30 -30 60 60" aria-hidden="true"><path d="${A.ICONS[t.id]}" fill="none" stroke="#1f2442" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    Den.open('card', `${icon}<h2>${t.name}</h2><p class="q">${t.q}</p><p class="soon">Coming soon!</p>
-      ${t.pdfPage ? `<a class="btn" href="first-four-sessions.pdf#page=${t.pdfPage}" target="_blank" rel="noopener">Do it for real: print</a>` : ''}
-      <button class="btn alt back">Back to the den</button>`, t.name).querySelector('.back').onclick = () => { sfx.pop(); Den.close(); };
-  }
-
   // ---------- what happens when something is tapped
   const count = {};
   const turn = n => (count[n] = (count[n] || 0) + 1);
   const later = (fn, ms) => setTimeout(fn, ms);
-  // a topic object does its little trick first, then shows its card
-  const topical = (id, sound, ms = 1500) => (g) => {
-    sfx[sound](); play(g, 'go', ms + 600);
-    const t = Den.topics.find(t => t.thing === g.dataset.id);
-    const n = g.dataset.id;
-    later(() => { if (!document.querySelector('.panel') && svg.contains(g)) offer(n, t); }, ms);
-  };
-  // the offer is a small label beside the thing, so the child can carry on poking it
-  function offer(name, t) {
-    const b = $('#bubble'); say(name, '', 5000);
-    b.innerHTML = '';
-    const btn = Den.el('button', { class: 'chip' }, `<span>${t.name}</span> ➜`);
-    btn.onclick = () => { sfx.pop(); hush(); topicCard(t); };
-    b.appendChild(btn);
-    const r = svg.querySelector(`[data-id="${name}"]`).getBoundingClientRect();
-    const x = Math.max(8, Math.min(innerWidth - b.offsetWidth - 8, r.left + r.width / 2 - b.offsetWidth / 2));
-    b.style.left = x + 'px'; b.style.top = Math.max(70, Math.min(innerHeight - 70, r.top - 30)) + 'px';
-  }
-
   const openLocks = () => { sfx.chime(); hush(); Den.games.locks.open(); };
-  const TIPS = ['Tap the little door.', 'Drag the big glass!', 'Look in the drawers.', 'Open the treasure box!', 'Tap the window.'];
+  // the object does its trick, then its game opens
+  const playTopic = (id, sound, ms = 700) => g => {
+    if (g.dataset.busy) return; g.dataset.busy = 1;
+    sfx[sound](); play(g, 'go', ms + 600);
+    later(() => { delete g.dataset.busy; if (!document.querySelector('.panel') && svg.contains(g)) { hush(); Den.games[id].open(); } }, ms);
+  };
+  const TIPS = ['Tap the little door.', 'Tap the telescope.', 'Who is at the window?', 'What is in the jar?', 'Drag the big glass!', 'Look in the drawers.', 'Open the treasure box!', 'Tap the window.'];
   const ON = {
     chest: (g) => { play(g, 'go', 500); openLocks(); },
     keyrack: (g) => { sfx.rattle(); play(g, 'go', 1600); later(openLocks, 650); },
-    rice: topical('rice', 'rattle'),
-    telescope: topical('moon', 'whirr', 2200),
-    birds: topical('birds', 'chirp', 1800),
-    football: topical('football', 'boing'),
-    dino: topical('bones', 'rattle'),
-    lorry: topical('lorry', 'horn', 2600),
-    bridge: topical('bridges', 'whirr', 2400),
-    puddle: topical('puddles', 'splash'),
-    zoetrope: topical('cartoons', 'whirr', 2600),
+    rice: playTopic('rice', 'rattle'),
+    telescope: playTopic('moon', 'whirr', 1100),
+    birds: playTopic('birds', 'chirp', 1100),
+    football: playTopic('football', 'boing', 900),
+    bowl: (g) => { play(g, 'go', 1400); sfx.pop(); say('bowl', 'Mmm! Rice.'); },
+    rocket: (g) => { play(g, 'go', 3000); sfx.whirr(); later(sfx.tada, 500); },
+    skeleton: (g) => { play(g, 'go', 1400); sfx.rattle(); },
+    robot: (g) => { play(g, 'go', 1400); sfx.whirr(); say('robot', 'Beep! I was a box.'); },
+    train: (g) => { play(g, 'go', 2600); sfx.horn(); later(sfx.whirr, 500); },
+    rainbow: (g) => { play(g, 'go', 1200); sfx.tada(); },
+    projector: (g) => { play(g, 'go', 2800); sfx.whirr(); },
+    nest: (g) => { play(g, 'go', 900); sfx.chirp(); },
+    cup: (g) => { play(g, 'go', 900); sfx.tada(); },
+    dino: playTopic('bones', 'rattle', 900),
+    lorry: playTopic('lorry', 'horn', 900),
+    bridge: playTopic('bridges', 'whirr', 900),
+    puddle: playTopic('puddles', 'splash', 900),
+    zoetrope: playTopic('cartoons', 'whirr', 900),
     window: () => { state.night = !state.night; Den.save(); mood(); state.night ? sfx.chime() : sfx.chirp(); },
     lamp: () => { state.dark = !state.dark; Den.save(); mood(); sfx.click(); if (state.dark) say('lamp', 'Ooh! Look what glows.'); },
     clock: (g) => { play(g, 'go', 2400); sfx.clock(); },
