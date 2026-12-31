@@ -1,4 +1,10 @@
 ---
+31 Dec 2026 — Thank-you for 500 subscribers and 100,000 views (from Andrew)
+
+The channel is at 479 subscribers and 98,381 views this morning (31 Dec), so it is 21 away from 500 subscribers and 1,619 away from 100,000 views — both should land in the next day or two, right around New Year. Subscriber growth picked back up yesterday (+27 in the last 24 hours, the best day since 27 Dec), and Video 23 ("The Curly Clef Secret", out 30 Dec at 15:00) is the likely driver.
+
+Andrew would like a short thank-you ready for the moment they cross. Please include one — a line in the next Short, or a pinned comment, whichever fits best. Nugget 23 goes out on Saturday 2 January, and that will be the natural place to mark it. Keep it brief and warm, in the channel's voice, and don't claim the milestones before they have actually landed — have the line ready so it can go out as soon as they do.
+---
 30 Dec 2026 — Video channel banner (from Andrew)
 
 YouTube now lets a channel replace its still banner with a silent, looping video clip at the top of the channel page, on computers and phones (TVs keep the still banner). It started rolling out 15 Dec 2026, in waves, so the option may not be in Studio yet — please check Studio > Customization > Branding for a Video option before planning around it.
