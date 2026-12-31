@@ -22,7 +22,8 @@
     return HD.struck({ tone: 'silver', round: 1, thick: .07, depth: .06, seed: 12,
       faces: [
         function (R) { H.beads(R, 452, 64); H.ring(R, 500, 500, 310, 10); H.head(R, { crown: true, beard: true, size: .74, y: 30, seed: 9 }); H.legend(R, '+PILLELM REX', 383, PI * .8, PI * 2.2, 80); },
-        function (R) { H.beads(R, 452, 64); H.ring(R, 500, 500, 300, 10); R.shape([220, 460, 780, 540], { h: .55, r: 16 }, function (g) { g.fillRect(230, 472, 540, 56); }); R.shape([460, 220, 540, 780], { h: .55, r: 16 }, function (g) { g.fillRect(472, 230, 56, 540); }); [[390, 390], [610, 390], [390, 610], [610, 610]].forEach(function (p) { H.ring(R, p[0], p[1], 34, 14); H.dot(R, p[0], p[1], 12); }); H.legend(R, '+SIPINE ON PINC', 383, PI * .75, PI * 2.25, 66); }
+        function (R) { H.beads(R, 452, 64); H.ring(R, 500, 500, 300, 10); R.shape([220, 460, 780, 540], { h: .55, r: 16 }, function (g) { g.fillRect(230, 472, 540, 56); }); R.shape([460, 220, 540, 780], { h: .55, r: 16 }, function (g) { g.fillRect(472, 230, 56, 540); }); [[390, 390], [610, 390], [390, 610], [610, 610]].forEach(function (p) { H.ring(R, p[0], p[1], 44, 12); });
+          [['P', 390, 390], ['A', 610, 390], ['X', 610, 610], ['S', 390, 610]].forEach(function (l) { R.shape([l[1] - 45, l[2] - 45, l[1] + 45, l[2] + 45], { h: .6, r: 7 }, function (g) { g.translate(l[1], l[2]); g.lineWidth = 10; M.letter(g, l[0], 48, true); }); }); H.legend(R, '+PIMUND ON PINC', 383, PI * .75, PI * 2.25, 66); }
       ],
       spots: [
         [1, 500, 450, 'Who is this?', 'King William. He came from Normandy, in France, and took over England.'],
@@ -44,6 +45,6 @@
       [[-.28, .16, .06], [0, 1, .5], 'What might this key lock?', 'A heavy door. For hundreds of years, people were locked up in this castle.']
     ] });
   }
-  HD.door({ slug: 'castle', title: 'Old things from the castle', door: 'The giant castle keep', note: 'The tile is Roman, reused by Norman builders. The penny follows the silver pennies of William I, whose name begins with an old letter for W that looks like a P.',
+  HD.door({ slug: 'castle', title: 'Old things from the castle', door: 'The giant castle keep', note: 'The tile is Roman, reused by Norman builders. The penny follows the PAXS silver pennies of about William the Conqueror’s time (some think they were his son’s). PAXS means peace, and the P at the start of both names is an old letter for W.',
     objects: [{ id: 'tile', name: 'A very old tile', yaw: -.4, pitch: .25, make: tile }, { id: 'penny', name: 'A silver penny', say: 'A silver penny. Turn it over. What can you find?', yaw: -.2, pitch: .1, make: penny }, { id: 'key', name: 'A great big key', yaw: -.35, pitch: .2, make: key }] });
 })();

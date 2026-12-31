@@ -47,7 +47,7 @@
     var flat = function (x, y, z) { return Math.max(cut(x, y, z), x * .65 + y * .35 + z * .68 - .82); };
     return HD.model({ cell: .02, parts: [{ sdf: flat, box: [-1.5, -1.15, -1.25, 1.5, 1.15, 1.25], mat: 'stone', colour: '#6c6a67', size: 3.2, paint: function (P, X, Y) { [0, 1].forEach(function (b) { for (var i = 0; i < 900; i++) { var w = P.r(); P.blob(X((P.r() - .5) * 2.6, b), Y((P.r() - .5) * 2), 3 + P.r() * (w < .08 ? 50 : 14), 3 + P.r() * 16, w < .55 ? '36,34,34' : w < .9 ? '150,148,144' : '210,210,214', .4 + P.r() * .4); } }); } }], spots: [
       [[.5, .3, .72], [.6, .3, .75], 'Where do you think this stone came from?', 'The Moon! The astronauts picked up rock and dust and brought it home.'],
-      [[-.55, -.1, .78], [-.5, 0, .85], 'What made the little holes?', 'Some are from tiny bits of space rock that hit the Moon very fast.'],
+      [[-.55, -.1, .78], [-.5, 0, .85], 'What made the little holes?', 'Bubbles in hot melted rock, or tiny bits of space rock hitting it very fast.'],
       [[0, .8, 0], [0, 1, .2], 'Why is it grey?', 'Much of the Moon is grey rock and grey dust, under a black sky.'],
       [[-.15, -.25, .9], [0, -.2, 1], 'Why do people still look at rocks like this?', 'They are clues. Scientists study them to learn how old the Moon is.']
     ] });

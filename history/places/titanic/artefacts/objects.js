@@ -14,7 +14,7 @@
     ], spots: [
       [[-1.22, .15, .13], [-.4, 0, 1], 'What happens if you wind the tail?', 'It played music! It was a musical toy pig.'],
       [[1.33, .2, .14], [.7, 0, .7], 'Who took this pig on to a lifeboat?', 'A passenger called Edith. It was thrown into the boat, and she followed.'],
-      [[0, .1, .62], [0, 0, 1], 'Why do you think Edith played the music?', 'To cheer up the children in the lifeboat while they waited.'],
+      [[0, .1, .62], [0, 0, 1], 'Why might Edith have played the music?', 'People say she played it to cheer up children in the lifeboat.'],
       [[.86, .85, .35], [.3, .5, .8], 'Where is the real pig now?', 'In the National Maritime Museum in London.']
     ] });
   }
