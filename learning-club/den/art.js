@@ -371,6 +371,11 @@
 
   A.skeleton = { w: 110, h: 190, draw: () => `${shadow(55, 186, 36, 5)}<g class="dance" transform="translate(-55 -6) scale(.22 .27)">${window.Den.boneArt ? window.Den.boneArt() : ''}</g>` };
 
+  A.robot = { w: 110, h: 150, draw: () => `${shadow(55, 146, 40, 5)}
+    ${R(30, 118, 18, 28, 'url(#steelG)', 4)}${R(62, 118, 18, 28, 'url(#steelG)', 4)}${L('M22,78 q-20,8 -16,32 M88,78 q18,-4 16,-32', '#8b97a8', 9)}
+    ${R(22, 66, 66, 56, '#c9924f', 5)}${R(40, 80, 30, 22, '#ffc72c', 4, o(1.8))}${L('M22,66 h66', '#8a5a22', 3)}
+    <g class="head">${R(28, 18, 54, 46, '#d8a262', 6)}${C(44, 40, 9, '#bfe9ff', o(2))}${C(68, 40, 9, '#bfe9ff', o(2))}${C(45, 41, 3.5, INK, none)}${C(67, 41, 3.5, INK, none)}${L('M44,55 q11,7 22,0', INK, 2.5)}${L('M55,18 v-10', '#8b97a8', 4)}${C(55, 7, 6, '#e2574c', o(1.8))}</g>` };
+
   A.ICONS = ICONS; A.defs = defs; A.key = key; A.star = star; A.o = o; A.INK = INK;
   window.Den.art = A;
 })();

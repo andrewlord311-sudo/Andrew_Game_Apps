@@ -56,3 +56,8 @@
 .dancer{transform-origin:500px 640px}.d-jump{animation:djump .45s ease-in-out 4}@keyframes djump{50%{transform:translateY(-70px)}}
 .d-wiggle{animation:dwig .45s ease-in-out 4}@keyframes dwig{25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
 .d-wave{animation:dwig 1.8s ease-in-out}.d-wave .b-armR{animation:dwave .45s ease-in-out 4;transform-box:fill-box;transform-origin:center top}@keyframes dwave{50%{rotate:-140deg}}
+/* bin lorry */
+.pop-in>g{animation:popin .35s cubic-bezier(.3,1.6,.5,1) backwards}.gulp{animation:gulp .35s}@keyframes gulp{50%{scale:1 .9}}
+.gulp{transform-box:fill-box;transform-origin:center bottom}
+.ram rect{transition:width .6s}.ram.push rect{width:300px}.place,.wbin{cursor:pointer}
+.g-lorry .truck{transition:transform .9s ease-in-out}.emptying{animation:empty .9s ease-in-out}@keyframes empty{40%,60%{transform:translateY(-90px) rotate(140deg)}}
