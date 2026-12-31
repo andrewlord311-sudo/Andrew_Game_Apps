@@ -7,7 +7,7 @@
         // Games that have a published video. The PUBLIC arcade (arcade.html) lists only these; the full
         // arcade (music_arcade.html, for teacher/testing devices) lists everything. Add a file name here
         // the day its video goes live.
-        const PUBLISHED = ['name_that_part.html', 'line_and_space_safari.html', 'alphabet_elevator.html', 'higher_lower_same.html', 'beat_tapper.html', 'black_key_patterns.html', 'left_right_high_low.html', 'c_hunt.html', 'octave_hunt.html', 'fill_the_bar.html', 'note_ladder.html', 'step_or_skip.html', 'note_lengths.html', 'space_face.html', 'together_or_one_by_one.html', 'ti_ti_beats.html', 'finger_numbers.html', 'twinkle_left_hand.html', 'build_the_chord.html'];
+        const PUBLISHED = ['name_that_part.html', 'line_and_space_safari.html', 'alphabet_elevator.html', 'higher_lower_same.html', 'beat_tapper.html', 'black_key_patterns.html', 'left_right_high_low.html', 'c_hunt.html', 'octave_hunt.html', 'fill_the_bar.html', 'note_ladder.html', 'step_or_skip.html', 'note_lengths.html', 'space_face.html', 'together_or_one_by_one.html', 'ti_ti_beats.html', 'finger_numbers.html', 'twinkle_left_hand.html', 'build_the_chord.html', 'semitone_or_tone.html', 'sharp_or_flat.html', 'draw_the_tune.html', 'landmark_g.html'];
 
         const GAMES = [
             {
@@ -192,6 +192,62 @@
                 emoji: "🪜",
                 color: "#7c3aed", // Purple
                 file: "build_the_scale.html",
+                comingSoon: false
+            },
+            {
+                title: "Decode the Time Signature",
+                description: "Crack the code at the start of the music: how many beats in a bar, and what kind of beat? Meet 4/4 and 3/4.",
+                emoji: "🔢",
+                color: "#0d9488", // Teal
+                file: "decode_the_time_signature.html",
+                comingSoon: false
+            },
+            {
+                title: "Home or Away? (HARD)",
+                description: "A harder game! Hear a little cadence: did the music come home or stay away? Perfect, plagal, imperfect and interrupted.",
+                emoji: "🏠",
+                color: "#b45309", // Amber
+                file: "home_or_away.html",
+                comingSoon: false
+            },
+            {
+                title: "Ledger Line Climb",
+                description: "Notes too high or too low for the stave borrow a tiny extra line. Name the notes on ledger lines, from Middle C up to C and down to A.",
+                emoji: "🧗",
+                color: "#ea580c", // Orange
+                file: "ledger_line_climb.html",
+                comingSoon: false
+            },
+            {
+                title: "Play the Scale",
+                description: "Play the C major scale with the right fingers! Thumb is 1, and after E the thumb tucks under to play F. Ivory the panda helps.",
+                emoji: "🎹",
+                color: "#0d9488", // Teal
+                file: "play_the_scale.html",
+                comingSoon: false
+            },
+            {
+                title: "Down the Scale",
+                description: "Come back down the C major scale! Five fingers down to the thumb, then finger 3 crosses over. Ivory the panda helps.",
+                emoji: "🐼",
+                color: "#2563eb", // Blue
+                file: "down_the_scale.html",
+                comingSoon: false
+            },
+            {
+                title: "Skip and Move",
+                description: "Miss a note out with fingers 1, 3 and 5, then lift your hand and move it up. Ivory the panda helps.",
+                emoji: "🖐️",
+                color: "#7c3aed", // Purple
+                file: "skip_and_move.html",
+                comingSoon: false
+            },
+            {
+                title: "Left Hand's Turn",
+                description: "Your left hand plays C, E and G, moves up, then both hands take turns.",
+                emoji: "🤚",
+                color: "#2563eb", // Blue
+                file: "left_hand_turn.html",
                 comingSoon: false
             },
             {

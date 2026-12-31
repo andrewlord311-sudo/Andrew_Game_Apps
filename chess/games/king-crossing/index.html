@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>King Crossing: a first chess game</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A first chess game for ages 5 to 8.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="../kit/chess.css">
+</head>
+<body>
+<h1>King Crossing</h1>
+<div id="say" role="status" aria-live="polite"></div>
+<div id="info"></div>
+<div id="board" aria-label="Chess board"></div>
+<div class="bar">
+  <button class="btn go" id="next" hidden>Next</button>
+  <button class="btn" id="again">Start again</button>
+  <button class="btn" id="show">Show me</button>
+  <button class="btn" id="sound" aria-pressed="true">Sound on</button>
+</div>
+<p><a href="/chess/">All the pieces</a> · <a href="/privacy/">Privacy</a></p>
+<script src="../kit/common.js"></script>
+<script src="../kit/apples.js"></script>
+<script>
+appleGame({"piece": "K", "key": "kingCrossing", "wrong": "A king takes one step at a time, in any direction.", "win": "You can keep your king safe!", "block": null, "levels": [{"say": "This is the king. He moves one step, any way.", "hints": true, "map": ["........", "........", "........", "........", "...A....", "........", "...X....", "........"]}, {"say": "Step by step, get both apples.", "hints": true, "map": ["........", "........", "........", "........", ".A...A..", "........", "........", "...X...."]}, {"say": "A black rook is watching! Never step on a red square. Go round.", "hints": true, "map": ["...A....", "........", "........", "..#..r..", "........", "........", "........", "...X...."]}, {"say": "The bishop watches slantwise. Get the apple safely.", "hints": true, "map": ["........", "A.......", "........", "........", "....b...", "........", "........", "X......."]}, {"say": "A guard with nobody protecting it can be taken!", "hints": true, "map": ["........", "........", "........", "........", "....A...", "...r....", "........", "..X....."]}, {"say": "Now find the safe path without the dots.", "hints": false, "map": ["....A...", "........", "..r..#..", "........", "........", "........", "........", "....X..."]}, {"say": "Two guards. Think before you step.", "hints": false, "map": [".......A", "........", ".....#..", "........", ".b......", "........", "...#.r..", "X......."]}, {"say": "The big crossing! Three apples.", "hints": false, "map": ["..A..A..", "........", "........", "..#.b...", "........", "........", "........", "X..A...."]}]});
+</script>
+</body>
+</html>

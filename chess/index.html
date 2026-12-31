@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess for children: first games</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Sixteen first chess games for ages 5 to 8.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="games/kit/chess.css">
+</head>
+<body>
+<p><a class="btn go" href="ladder/index.html" style="display:inline-block;text-decoration:none;font-size:19px;color:#fff">Start here: the chess ladder</a></p>
+<h1>Meet the pieces</h1>
+<div class="cards">
+<a class="card" href="games/rook-apples/"><span data-art="R"></span><br>Rook Apples</a>
+<a class="card" href="games/bishop-apples/"><span data-art="B"></span><br>Bishop Apples</a>
+<a class="card" href="games/queen-apples/"><span data-art="Q"></span><br>Queen Apples</a>
+<a class="card" href="games/king-crossing/"><span data-art="K"></span><br>King Crossing</a>
+<a class="card" href="games/knight-hop/"><span data-art="N"></span><br>Knight Puddle Hop</a>
+<a class="card" href="games/pawn-race/"><span data-art="P"></span><br>Pawn Race</a>
+</div>
+<h2>Now play chess</h2>
+<div class="cards">
+<a class="card" href="games/find-the-square/"><span data-art="K"></span><br>Find the Square</a>
+<a class="card" href="games/free-snack/"><span data-art="N"></span><br>Free Snack</a>
+<a class="card" href="games/keep-it-safe/"><span data-art="B"></span><br>Keep It Safe</a>
+<a class="card" href="games/give-check/"><span data-art="R"></span><br>Give Check</a>
+<a class="card" href="games/save-the-king/"><span data-art="K"></span><br>Save the King</a>
+<a class="card" href="games/checkmate/"><span data-art="Q"></span><br>Checkmate!</a>
+<a class="card" href="games/two-rooks/"><span data-art="R"></span><br>The Rook Ladder</a>
+<a class="card" href="games/queen-and-king/"><span data-art="Q"></span><br>Queen and King</a>
+<a class="card" href="games/special-moves/"><span data-art="P"></span><br>Special Moves</a>
+<a class="card" href="games/whole-game/"><span data-art="N"></span><br>The Whole Game</a>
+</div>
+<p><a href="/privacy/">Privacy</a></p>
+<script src="games/kit/common.js"></script>
+<script>document.querySelectorAll('[data-art]').forEach(e => e.innerHTML = pieceSvg(e.dataset.art));</script>
+</body>
+</html>

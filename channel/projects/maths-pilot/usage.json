@@ -1,0 +1,821 @@
+{
+ "name": "Maths pilot",
+ "voice_cap": 1344,
+ "voice": [
+  {
+   "chars": 214,
+   "what": "numbers",
+   "at": "2026-12-22T14:04:20"
+  },
+  {
+   "chars": 701,
+   "what": "words",
+   "at": "2026-12-22T14:19:40"
+  },
+  {
+   "chars": 16,
+   "what": "extra",
+   "at": "2026-12-22T20:31:29"
+  },
+  {
+   "chars": 63,
+   "what": "days",
+   "at": "2026-12-22T21:19:10"
+  }
+ ],
+ "agents": [
+  {
+   "agent": "maths-researcher",
+   "model": "Sonnet",
+   "job": "Curriculum facts, teaching order, progression",
+   "start": "2026-12-22T13:49:07",
+   "tokens": 128869,
+   "result": "ok",
+   "end": "2026-12-22T13:54:06"
+  },
+  {
+   "agent": "maths-runner",
+   "model": "Haiku",
+   "job": "List reusable parts",
+   "start": "2026-12-22T13:49:07",
+   "tokens": 82402,
+   "result": "ok",
+   "end": "2026-12-22T13:51:04"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check the research (gate 1)",
+   "start": "2026-12-22T13:54:14",
+   "tokens": 82627,
+   "result": "ok",
+   "end": "2026-12-22T13:56:23"
+  },
+  {
+   "agent": "maths-researcher",
+   "model": "Sonnet",
+   "job": "Seven fixes from gate 1",
+   "start": "2026-12-22T13:56:23",
+   "tokens": 4000,
+   "result": "ok",
+   "end": "2026-12-22T13:57:09",
+   "note": "estimate: second round in the same context"
+  },
+  {
+   "agent": "maths-designer",
+   "model": "Opus",
+   "job": "Shape, path, games, characters, voice list",
+   "start": "2026-12-22T13:57:09",
+   "tokens": 87828,
+   "result": "ok",
+   "end": "2026-12-22T14:03:25"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check the design (gate 2)",
+   "start": "2026-12-22T14:15:47",
+   "tokens": 53710,
+   "result": "ok",
+   "end": "2026-12-22T14:17:57"
+  },
+  {
+   "agent": "maths-artist",
+   "model": "Opus",
+   "job": "Characters, look and harbour scene",
+   "start": "2026-12-22T14:15:47",
+   "tokens": 133323,
+   "result": "ok",
+   "end": "2026-12-22T14:28:08"
+  },
+  {
+   "agent": "maths-designer",
+   "model": "Opus",
+   "job": "19 fixes from gate 2",
+   "start": "2026-12-22T14:17:57",
+   "tokens": 28386,
+   "result": "ok",
+   "end": "2026-12-22T14:19:19"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Shared game runner, sound, voice, stops",
+   "start": "2026-12-22T14:17:57",
+   "tokens": 73229,
+   "result": "ok",
+   "end": "2026-12-22T14:23:40"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Boat engine and All Aboard stop 1",
+   "start": "2026-12-22T14:23:40",
+   "tokens": 70766,
+   "result": "ok",
+   "end": "2026-12-22T14:27:00"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Grown-ups page and printables",
+   "start": "2026-12-22T14:23:51",
+   "tokens": 82828,
+   "result": "ok",
+   "end": "2026-12-22T14:35:01"
+  },
+  {
+   "agent": "maths-artist",
+   "model": "Opus",
+   "job": "The harbour map",
+   "start": "2026-12-22T14:28:42",
+   "tokens": 81704,
+   "result": "ok",
+   "end": "2026-12-22T14:41:51"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Break All Aboard stop 1",
+   "start": "2026-12-22T14:35:01",
+   "tokens": 79151,
+   "result": "ok",
+   "end": "2026-12-22T14:41:39"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "See All Aboard as a child",
+   "start": "2026-12-22T14:35:01",
+   "tokens": 60805,
+   "result": "ok",
+   "end": "2026-12-22T14:41:39"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "All Aboard fix round 1",
+   "start": "2026-12-22T14:41:39",
+   "tokens": 66402,
+   "result": "ok",
+   "end": "2026-12-22T15:03:15"
+  },
+  {
+   "agent": "maths-artist",
+   "model": "Opus",
+   "job": "Two fixes and props for eleven games",
+   "start": "2026-12-22T14:42:29",
+   "tokens": 162116,
+   "result": "ok",
+   "end": "2026-12-22T14:52:30"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Question makers for all games",
+   "start": "2026-12-22T14:42:34",
+   "tokens": 119657,
+   "result": "ok",
+   "end": "2026-12-22T14:52:47"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Every sum, independently",
+   "start": "2026-12-22T14:52:47",
+   "tokens": 146968,
+   "result": "ok",
+   "end": "2026-12-22T14:59:30"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fix 14 question faults",
+   "start": "2026-12-22T14:59:30",
+   "tokens": 46700,
+   "result": "ok",
+   "end": "2026-12-22T15:01:27"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Recheck the sums",
+   "start": "2026-12-22T15:01:27",
+   "tokens": 25911,
+   "result": "ok",
+   "end": "2026-12-22T15:03:45"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Recheck All Aboard",
+   "start": "2026-12-22T15:03:15",
+   "tokens": 39939,
+   "result": "ok",
+   "end": "2026-12-22T15:06:20"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Second look at All Aboard",
+   "start": "2026-12-22T15:03:16",
+   "tokens": 17696,
+   "result": "ok",
+   "end": "2026-12-22T15:06:20"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Last two question fixes",
+   "start": "2026-12-22T15:03:45",
+   "tokens": 10000,
+   "result": "ok",
+   "end": "2026-12-22T15:04:10"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "All Aboard fix round 2",
+   "start": "2026-12-22T15:06:20",
+   "tokens": 60228,
+   "result": "ok",
+   "end": "2026-12-22T15:36:09"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Mend the Jetty and LINE engine",
+   "start": "2026-12-22T15:06:36",
+   "tokens": 180519,
+   "result": "ok",
+   "end": "2026-12-22T15:29:32"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fair Shares and SHARE engine",
+   "start": "2026-12-22T15:06:36",
+   "tokens": 163976,
+   "result": "ok",
+   "end": "2026-12-22T15:21:15"
+  },
+  {
+   "agent": "maths-artist",
+   "model": "Opus",
+   "job": "A place for each game",
+   "start": "2026-12-22T15:21:47",
+   "tokens": 68169,
+   "result": "ok",
+   "end": "2026-12-22T15:29:10"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fair Shares, second pass",
+   "start": "2026-12-22T15:29:28",
+   "tokens": 68737,
+   "result": "ok",
+   "end": "2026-12-22T15:43:41"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Who's Hiding",
+   "start": "2026-12-22T15:30:02",
+   "tokens": 177671,
+   "result": "ok",
+   "end": "2026-12-22T15:57:10"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "All Aboard third look, Mend the Jetty",
+   "start": "2026-12-22T15:37:04",
+   "tokens": 90906,
+   "result": "ok",
+   "end": "2026-12-22T15:55:12"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Two Ropes",
+   "start": "2026-12-22T15:44:02",
+   "tokens": 178486,
+   "result": "ok",
+   "end": "2026-12-22T16:10:16"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Mend the Jetty fixes",
+   "start": "2026-12-22T15:55:12",
+   "tokens": 51790,
+   "result": "ok",
+   "end": "2026-12-22T16:24:03"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Break Who's Hiding and Fair Shares",
+   "start": "2026-12-22T15:57:29",
+   "tokens": 144486,
+   "result": "ok",
+   "end": "2026-12-22T16:16:30"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fill and Sail",
+   "start": "2026-12-22T16:10:16",
+   "tokens": 189835,
+   "result": "ok",
+   "end": "2026-12-22T16:33:10"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Who's Hiding fixes",
+   "start": "2026-12-22T16:16:30",
+   "tokens": 31743,
+   "result": "ok",
+   "end": "2026-12-22T16:36:56"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Two Ropes, second pass",
+   "start": "2026-12-22T16:24:04",
+   "tokens": 80698,
+   "result": "ok",
+   "end": "2026-12-22T19:44:50"
+  },
+  {
+   "agent": "maths-artist",
+   "model": "Opus",
+   "job": "The bay, for tens",
+   "start": "2026-12-22T16:33:40",
+   "tokens": 11640,
+   "result": "ok",
+   "end": "2026-12-22T16:35:38"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fill and Sail, second pass",
+   "start": "2026-12-22T16:35:38",
+   "tokens": 80188,
+   "result": "ok",
+   "end": "2026-12-22T19:48:32"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fair Shares, eight fixes",
+   "start": "2026-12-22T16:37:21",
+   "tokens": 67657,
+   "result": "ok",
+   "end": "2026-12-22T19:38:35"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Recheck Who's Hiding and Mend the Jetty",
+   "start": "2026-12-22T19:38:35",
+   "tokens": 127124,
+   "result": "ok",
+   "end": "2026-12-22T20:14:27"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Cut the Cake",
+   "start": "2026-12-22T19:45:16",
+   "tokens": 185285,
+   "result": "ok",
+   "end": "2026-12-22T20:20:51"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "All Aboard stops 5, 11, 22",
+   "start": "2026-12-22T19:48:32",
+   "tokens": 165680,
+   "result": "ok",
+   "end": "2026-12-22T20:30:32"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Child's eye: Who's Hiding, Mend the Jetty",
+   "start": "2026-12-22T20:18:02",
+   "tokens": 51265,
+   "result": "ok",
+   "end": "2026-12-22T20:23:46"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Catch of the Day",
+   "start": "2026-12-22T20:21:35",
+   "tokens": 142018,
+   "result": "ok",
+   "end": "2026-12-22T20:53:35"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check Two Ropes and Fair Shares",
+   "start": "2026-12-22T20:28:59",
+   "tokens": 210270,
+   "result": "ok",
+   "end": "2026-12-22T21:31:45"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Shell Shop",
+   "start": "2026-12-22T20:30:32",
+   "tokens": 174009,
+   "result": "ok",
+   "end": "2026-12-22T21:28:31"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Lighthouse Clock",
+   "start": "2026-12-22T20:53:36",
+   "tokens": 160332,
+   "result": "ok",
+   "end": "2026-12-22T21:19:04"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Build a Boat and snap.js",
+   "start": "2026-12-22T21:19:07",
+   "tokens": 205943,
+   "result": "ok",
+   "end": "2026-12-22T21:54:38"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Turn and Go",
+   "start": "2026-12-22T21:28:31",
+   "tokens": 148007,
+   "result": "ok",
+   "end": "2026-12-22T21:52:28"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fixes: Two Ropes and Fair Shares",
+   "start": "2026-12-22T21:31:45",
+   "tokens": 177862,
+   "result": "ok",
+   "end": "2026-12-23T00:33:38"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check Fill and Sail, All Aboard",
+   "start": "2026-12-22T21:52:29",
+   "tokens": 149539,
+   "result": "ok",
+   "end": "2026-12-22T22:20:29"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check Lighthouse Clock, Shell Shop",
+   "start": "2026-12-22T21:54:38",
+   "tokens": 137879,
+   "result": "ok",
+   "end": "2026-12-22T22:28:20"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fixes: Fill and Sail, All Aboard",
+   "start": "2026-12-22T22:20:29",
+   "tokens": 163419,
+   "result": "ok",
+   "end": "2026-12-23T00:33:39"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Finish fixes: Fill and Sail, All Aboard",
+   "start": "2026-12-23T00:33:44",
+   "tokens": 145627,
+   "result": "ok",
+   "end": "2026-12-23T01:11:00"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fixes: Shell Shop",
+   "start": "2026-12-23T00:33:44",
+   "tokens": 99964,
+   "result": "ok",
+   "end": "2026-12-23T01:04:26"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check Cut the Cake, Catch of the Day",
+   "start": "2026-12-23T00:33:44",
+   "tokens": 144828,
+   "result": "ok",
+   "end": "2026-12-23T00:50:47"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check Build a Boat, Turn and Go",
+   "start": "2026-12-23T00:50:48",
+   "tokens": 144601,
+   "result": "ok",
+   "end": "2026-12-23T01:14:17"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fixes: Cut the Cake, Catch of the Day",
+   "start": "2026-12-23T01:04:26",
+   "tokens": 195268,
+   "result": "ok",
+   "end": "2026-12-23T02:25:46"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Child's eye: Two Ropes, Fair Shares, Fill and Sail, All Aboard",
+   "start": "2026-12-23T01:11:40",
+   "tokens": 81531,
+   "result": "ok",
+   "end": "2026-12-23T01:21:16"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Fixes: Build a Boat, Turn and Go",
+   "start": "2026-12-23T01:14:17",
+   "tokens": 144418,
+   "result": "ok",
+   "end": "2026-12-23T02:15:25"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Child's eye: Shell Shop, Lighthouse Clock",
+   "start": "2026-12-23T01:21:16",
+   "tokens": 48179,
+   "result": "ok",
+   "end": "2026-12-23T01:32:07"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Child's-eye fixes: Shell Shop, Lighthouse Clock",
+   "start": "2026-12-23T01:32:08",
+   "tokens": 150884,
+   "result": "ok",
+   "end": "2026-12-23T02:04:34"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Child's eye: Build a Boat, Turn and Go",
+   "start": "2026-12-23T02:15:26",
+   "tokens": 42648,
+   "result": "ok",
+   "end": "2026-12-23T02:19:23"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Child's-eye fixes: Build a Boat, Turn and Go",
+   "start": "2026-12-23T02:19:23",
+   "tokens": 132570,
+   "result": "ok",
+   "end": "2026-12-23T02:27:36"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Child's eye: Cut the Cake, Catch of the Day",
+   "start": "2026-12-23T02:25:46",
+   "tokens": 49751,
+   "result": "ok",
+   "end": "2026-12-23T02:31:55"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Child's-eye fixes: Cut the Cake, Catch of the Day",
+   "start": "2026-12-23T02:31:55",
+   "tokens": 137836,
+   "result": "ok",
+   "end": "2026-12-23T02:48:07"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Whole-site check",
+   "start": "2026-12-23T02:31:55",
+   "tokens": 115443,
+   "result": "ok",
+   "end": "2026-12-23T02:57:21"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Blind clarity check, round 1: A-D",
+   "start": "2026-12-23T07:52:42",
+   "tokens": 78356,
+   "result": "ok",
+   "end": "2026-12-23T07:55:24"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Blind clarity check, round 1: E-H",
+   "start": "2026-12-23T07:52:42",
+   "tokens": 77880,
+   "result": "ok",
+   "end": "2026-12-23T07:55:24"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Blind clarity check, round 1: I-L",
+   "start": "2026-12-23T07:52:42",
+   "tokens": 63212,
+   "result": "ok",
+   "end": "2026-12-23T07:55:24"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Blind clarity check, round 2: the first game with Watch me",
+   "start": "2026-12-23T07:59:17",
+   "tokens": 78600,
+   "result": "ok",
+   "end": "2026-12-23T08:01:33"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Mend the Jetty, Who's Hiding",
+   "start": "2026-12-23T08:01:40",
+   "tokens": 181229,
+   "result": "ok",
+   "end": "2026-12-23T08:14:34"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Shell Shop, Turn and Go",
+   "start": "2026-12-23T08:01:40",
+   "tokens": 155003,
+   "result": "ok",
+   "end": "2026-12-23T08:14:34"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Two Ropes, Catch of the Day",
+   "start": "2026-12-23T08:01:40",
+   "tokens": 176225,
+   "result": "ok",
+   "end": "2026-12-23T08:15:21"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Fair Shares",
+   "start": "2026-12-23T08:14:22",
+   "tokens": 149505,
+   "result": "ok",
+   "end": "2026-12-23T08:28:00"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Lighthouse Clock",
+   "start": "2026-12-23T08:14:34",
+   "tokens": 155758,
+   "result": "ok",
+   "end": "2026-12-23T08:44:05"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Cut the Cake",
+   "start": "2026-12-23T08:15:21",
+   "tokens": 153318,
+   "result": "ok",
+   "end": "2026-12-23T08:31:27"
+  },
+  {
+   "agent": "maths-builder",
+   "model": "Sonnet",
+   "job": "Watch me: Build a Boat",
+   "start": "2026-12-23T08:28:00",
+   "tokens": 154944,
+   "result": "ok",
+   "end": "2026-12-23T08:36:38"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 1",
+   "start": "2026-12-23T08:36:56",
+   "tokens": 114546,
+   "result": "ok",
+   "end": "2026-12-23T08:39:23"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 2",
+   "start": "2026-12-23T08:36:56",
+   "tokens": 121119,
+   "result": "ok",
+   "end": "2026-12-23T08:39:37"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 3",
+   "start": "2026-12-23T08:47:08",
+   "tokens": 120345,
+   "result": "ok",
+   "end": "2026-12-23T08:49:24"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 4",
+   "start": "2026-12-23T08:47:08",
+   "tokens": 134821,
+   "result": "ok",
+   "end": "2026-12-23T08:49:38"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 5",
+   "start": "2026-12-23T08:50:30",
+   "tokens": 114069,
+   "result": "ok",
+   "end": "2026-12-23T08:51:47"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 6",
+   "start": "2026-12-23T08:50:30",
+   "tokens": 151537,
+   "result": "ok",
+   "end": "2026-12-23T08:53:10"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check the Watch me round",
+   "start": "2026-12-23T08:50:30",
+   "tokens": 176280,
+   "result": "ok",
+   "end": "2026-12-23T08:56:55"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 7",
+   "start": "2026-12-23T08:56:16",
+   "tokens": 113449,
+   "result": "ok",
+   "end": "2026-12-23T08:58:53"
+  },
+  {
+   "agent": "maths-child-eye",
+   "model": "Sonnet",
+   "job": "Final blind check, group 8",
+   "start": "2026-12-23T12:40:20",
+   "tokens": 49357,
+   "result": "ok",
+   "end": "2026-12-23T12:41:22"
+  },
+  {
+   "agent": "maths-checker",
+   "model": "Opus",
+   "job": "Check the fixes after the pause",
+   "start": "2026-12-23T12:40:20",
+   "tokens": 175826,
+   "result": "ok",
+   "end": "2026-12-23T12:42:46"
+  }
+ ]
+}

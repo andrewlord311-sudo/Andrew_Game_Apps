@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Melody &amp; Barnaby: free learning adventures for children</title>
-<meta name="description" content="Free learning adventures for children aged about 4 to 8 — music, phonics and maths with Melody the songbird and Barnaby the bear. No sign-up, no adverts.">
+<title>Free KS1 music, phonics and maths games | Melody &amp; Barnaby</title>
+<meta name="description" content="Free Key Stage 1 music, phonics, maths and geography games for primary children aged 4 to 8 — learn to read music, count and read with Melody the songbird and Barnaby the bear. No sign-up, no adverts.">
 <meta name="theme-color" content="#9fd6fb">
 <link rel="canonical" href="https://melodyandbarnaby.com/">
-<meta property="og:title" content="Melody &amp; Barnaby: free learning adventures for children">
-<meta property="og:description" content="Free learning adventures for children aged about 4 to 8 — music, phonics and maths with Melody the songbird and Barnaby the bear. No sign-up, no adverts.">
+<meta property="og:title" content="Free KS1 music, phonics and maths games | Melody &amp; Barnaby">
+<meta property="og:description" content="Free Key Stage 1 music, phonics, maths and geography games for primary children aged 4 to 8 — learn to read music, count and read with Melody the songbird and Barnaby the bear. No sign-up, no adverts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://melodyandbarnaby.com/">
 <meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Melody & Barnaby","url":"https://melodyandbarnaby.com/","inLanguage":"en-GB"},{"@type":"LearningResource","name":"Melody & Barnaby: free learning games for children","url":"https://melodyandbarnaby.com/","description":"Free Key Stage 1 music, phonics, maths and geography games for primary children aged 4 to 8: learn to read music, count and read, with no sign-up and no adverts.","learningResourceType":["Game","Video","Worksheet"],"typicalAgeRange":"4-8","inLanguage":"en-GB","isAccessibleForFree":true,"audience":{"@type":"EducationalAudience","educationalRole":"student"},"educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"educationalSubject","educationalFramework":"National Curriculum in England","targetName":"Music: Key Stage 1","targetUrl":"https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study"},{"@type":"AlignmentObject","alignmentType":"educationalSubject","educationalFramework":"National Curriculum in England","targetName":"Mathematics: Key Stage 1","targetUrl":"https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study"}],"publisher":{"@type":"Organization","name":"Melody & Barnaby","url":"https://melodyandbarnaby.com/"}}]}</script>
 <link rel="icon" href="/channel/profile_800.png">
 <link rel="preload" href="/music/fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/music/fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
@@ -89,6 +90,15 @@ h1{font-size:clamp(40px,min(6vw,8.5vh),84px);line-height:1;max-width:11.5em;lett
 .k.w.on{box-shadow:inset 0 -4px 0 rgba(43,34,80,.25);color:var(--ink)}
 .k.b.on{box-shadow:inset 0 -3px 0 rgba(43,34,80,.35)}
 
+/* ---------- what's new ---------- */
+.whatsnew{background:var(--sun);border-bottom:var(--line)}
+.whatsnew .in{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;padding-block:15px}
+.whatsnew h2{font-size:22px;white-space:nowrap}
+.whatsnew ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 30px}
+.whatsnew li{font-weight:700}
+.whatsnew .when{color:#b93f04;margin-right:7px;white-space:nowrap}
+.whatsnew a{text-decoration-thickness:2px;text-underline-offset:3px}
+
 /* ---------- newest nugget ---------- */
 .new{padding-block:clamp(60px,9vw,120px) clamp(44px,6vw,80px)}
 .feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);align-items:center}
@@ -142,6 +152,14 @@ h1{font-size:clamp(40px,min(6vw,8.5vh),84px);line-height:1;max-width:11.5em;lett
 .card.c-phonics{--bg:#2dd4bf}
 .card.c-maths{--bg:#8c8ffb}
 .card.c-maths a{color:#fff}
+.card.c-world{--bg:#7cc8ee}
+@media(min-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1160px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* ---------- Hello, World! ---------- */
+.world{background:#d8f1fb;padding-block:clamp(52px,7vw,96px)}
+.harbour{background:#ffeecb;padding-block:clamp(52px,7vw,96px)}
+.harbour .screen img,.world .screen img{display:block;width:100%;height:auto}
+@media(min-width:861px){.world .feature>:first-child{order:2}}
 
 /* ---------- puzzles ---------- */
 .puzzles{background:#fff7e6;padding-block:clamp(52px,7vw,96px)}
@@ -237,14 +255,103 @@ footer .logo span span{color:var(--bow)}
   </div>
   <header class="in">
     <a class="logo" href="/"><span class="faces" aria-hidden="true"></span><span>Melody &amp; Barnaby<span>Learning adventures</span></span></a>
-    <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav>
+    <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/geography/">Geography</a><a href="/puzzles/">Puzzles</a><a href="/learning-club/">Learning club</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav>
   </header>
+  <!-- WHAT'S NEW (30 Dec 2026; moved 30 Dec 2026 to just below the nav, above the hero): a rotating banner,
+       up to five items, newest first, each with a date and a link.
+       Update every 2-3 days from PLAN.md, the homepage Nugget list, new puzzles/games/pages, and
+       recent notes in MUSE-TO-CLAUDE.md. Drop an item once it is more than about a week old.
+       The style and script below belong to this banner only — keep them inside this block.
+       Rotation fix (30 Dec 2026): the old script paused on mouseenter, which froze the banner
+       whenever the mouse rested over it (including when the banner scrolled under a still mouse).
+       It now pauses only while the mouse is actually moving over the banner, and resumes after
+       5 seconds of no movement, so it can never look frozen. -->
+  <section class="whatsnew" aria-label="What's new" id="wn">
+    <div class="in">
+      <h2>What's new</h2>
+      <ul class="wn-list" id="wnList">
+        <li><span class="when">30 Dec</span><a href="/learning-club/">New: the Learning club, one thing to find out every week</a></li>
+        <li><span class="when">30 Dec</span><a href="https://youtu.be/Ahazurj2CD0">The Curly Clef Secret — our newest Nugget, out today at 3pm</a></li>
+        <li><span class="when">29 Dec</span><a href="/keyboard/">Got a keyboard for Christmas? Your first song is here</a></li>
+        <li><span class="when">29 Dec</span><a href="/geography/hello-world/">Hello, World! — spin the globe and visit 34 places</a></li>
+        <li><span class="when">29 Dec</span><a href="/maths/harbour/">Tenpenny Harbour — twelve new maths games</a></li>
+        <li><span class="when">28 Dec</span><a href="/puzzles/">Four New Year puzzles to play</a></li>
+      </ul>
+      <div class="wn-dots" id="wnDots" role="group" aria-label="Choose a news item"></div>
+    </div>
+    <style>
+      /* rotating banner: one item at a time, cross-fading every few seconds.
+         Without JavaScript, or for users who prefer reduced motion, the list stays
+         a plain static list — that is by design. */
+      #wn{position:relative;z-index:3} /* sits above the hero scenery now the banner lives inside the hero */
+      #wn .wn-list{display:flex;flex-wrap:wrap;gap:6px 30px}
+      #wn.wn-rot .wn-list{display:grid;gap:0}
+      #wn.wn-rot .wn-list li{grid-area:1/1;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility 0s linear .6s}
+      #wn.wn-rot .wn-list li.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .6s ease}
+      #wn .wn-dots{display:none}
+      #wn.wn-rot .wn-dots{display:flex;gap:10px;align-items:center;margin-left:auto}
+      #wn .wn-dots button{appearance:none;border:2px solid var(--ink);border-radius:50%;width:16px;height:16px;min-height:0;padding:0;background:transparent;cursor:pointer}
+      #wn .wn-dots button[aria-current="true"]{background:var(--ink)}
+      @media (prefers-reduced-motion:reduce){
+        #wn.wn-rot .wn-list li{transition:none}
+      }
+    </style>
+    <script>
+      (function(){
+        var sec=document.getElementById('wn'); if(!sec) return;
+        if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; /* no auto-rotation */
+        var list=document.getElementById('wnList'), items=list.children, dots=document.getElementById('wnDots');
+        if(items.length<2) return;
+        sec.classList.add('wn-rot');
+        var cur=0, timer=null, resumeT=null, hoverT=null;
+        var hover=false, focused=false, tapped=false;
+        function isPaused(){ return hover||focused||tapped; }
+        function show(i){
+          items[cur].classList.remove('on'); dots.children[cur].removeAttribute('aria-current');
+          cur=i; items[cur].classList.add('on'); dots.children[cur].setAttribute('aria-current','true');
+        }
+        function next(){ show((cur+1)%items.length); }
+        function start(){ stop(); if(!isPaused()) timer=setInterval(next,6000); }
+        function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+        function pauseTap(ms){
+          tapped=true; stop(); clearTimeout(resumeT);
+          resumeT=setTimeout(function(){ tapped=false; start(); },ms);
+        }
+        for(var i=0;i<items.length;i++){
+          var b=document.createElement('button');
+          b.type='button'; b.setAttribute('aria-label','News item '+(i+1)+' of '+items.length);
+          (function(n){ b.addEventListener('click',function(){ show(n); pauseTap(12000); }); })(i);
+          dots.appendChild(b);
+        }
+        items[0].classList.add('on'); dots.children[0].setAttribute('aria-current','true');
+        /* Hover: pause only while the mouse is actually moving over the banner.
+           A stationary mouse — including one the banner scrolls under — does not
+           pause it, so it can never look frozen. After 5 seconds with no mouse
+           movement it resumes on its own; moving the mouse away resumes at once. */
+        sec.addEventListener('mousemove',function(){
+          if(!hover){ hover=true; stop(); }
+          clearTimeout(hoverT);
+          hoverT=setTimeout(function(){ hover=false; start(); },5000);
+        });
+        sec.addEventListener('mouseleave',function(){
+          clearTimeout(hoverT);
+          if(hover){ hover=false; start(); }
+        });
+        sec.addEventListener('focusin',function(){ focused=true; stop(); });
+        sec.addEventListener('focusout',function(){ if(!sec.contains(document.activeElement)){ focused=false; start(); } });
+        sec.addEventListener('pointerdown',function(){ pauseTap(12000); });
+        start();
+      })();
+    </script>
+  </section>
+  <!-- /WHAT'S NEW -->
   <div class="in copy">
     <h1>Learn, play and explore, one little adventure at a time</h1>
-    <p>Free learning adventures for children aged about 4 to 8 — music, phonics and maths with Melody the songbird and Barnaby the bear. No sign-up, no adverts.</p>
+    <p>Free learning adventures for children aged about 4 to 8 — music, phonics, maths and geography with Melody the songbird and Barnaby the bear. No sign-up, no adverts.</p>
     <div class="acts">
       <a class="btn main" href="/#nuggets"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg>Start with music</a>
       <a class="btn" href="#subjects">Explore the subjects</a>
+      <a class="btn" href="/keyboard/">Got a new keyboard?</a>
     </div>
   </div>
   <div class="stage" id="stage">
@@ -257,6 +364,7 @@ footer .logo span span{color:var(--bow)}
 </div>
 
 <main>
+
   <section class="new in" id="newest">
     <div class="feature">
       <a class="screen" id="fArt"></a>
@@ -264,15 +372,33 @@ footer .logo span span{color:var(--bow)}
     </div>
   </section>
 
+  <section class="world" id="world">
+    <div class="in feature">
+      <a class="screen" href="/geography/hello-world/"><img src="/geography/pictures/globe.jpg" width="1280" height="704" alt="A paper globe with pictures of places to visit, and Melody and Barnaby in a hot-air balloon" loading="lazy"></a>
+      <div><p class="when">New: geography, ages 4 to 8</p><h2>Hello, World!</h2><p>Spin the globe and fly off with Melody and Barnaby. Climb the Eiffel Tower, meet the polar bears and zoom in to find the UK. There are thirty-four places and seven map games, and 112 free sheets to print.</p>
+        <div class="acts"><a class="btn main" href="/geography/hello-world/">Spin the globe</a><a class="btn" href="/geography/activities/">Puzzles and sheets</a></div></div>
+    </div>
+  </section>
+
+  <section class="harbour" id="harbour">
+    <div class="in feature">
+      <a class="screen" href="/maths/harbour/"><img src="/maths/pictures/harbour_1200x630.jpg" width="1200" height="630" alt="Melody and Barnaby on the beach at Tenpenny Harbour, beside a path of little boats" loading="lazy"></a>
+      <div><p class="when">New: maths, ages 4 to 7</p><h2>Tenpenny Harbour</h2><p>Load the boats, mend the jetty and find out who is hiding under the blanket. There are twelve little maths games: counting, adding, sharing, shapes, money and time.</p>
+        <div class="acts"><a class="btn main" href="/maths/harbour/">Play in the harbour</a><a class="btn" href="/maths/activities/">Puzzles and sheets</a><a class="btn" href="/maths/grown-ups/">For grown-ups</a></div></div>
+    </div>
+  </section>
+
   <section class="subjects" id="subjects">
     <div class="in">
       <h2>Choose a subject</h2>
-      <p class="lead">Three subjects to explore, all free, all with Melody and Barnaby along for the ride.</p>
+      <p class="lead">Four subjects to explore, all free, all with Melody and Barnaby along for the ride.</p>
       <ul class="cards">
         <li class="card c-music"><span class="tag">Ages 4 to 7</span><h3>Music</h3><p>The Music Nuggets pathway: learn to read music, one little Nugget at a time. Watch the lesson, then play its game.</p><a href="/#nuggets">Start with music</a></li>
         <li class="card c-phonics"><span class="tag">Ages 4 to 5</span><h3>Phonics</h3><p>Letter sounds, blending and first reading, with games that build up step by step.</p><a href="/phonics/">Start with phonics</a></li>
-        <li class="card c-maths"><span class="tag">Ages 7 to 8</span><h3>Maths</h3><p>Times tables and column sums, practised little and often until they stick.</p><a href="/maths/">Start with maths</a></li>
+        <li class="card c-maths"><span class="tag">Ages 4 to 8</span><h3>Maths</h3><p>Count, share and tell the time in Tenpenny Harbour. Then times tables and column sums for older children.</p><a href="/maths/">Start with maths</a></li>
+        <li class="card c-world"><span class="tag">Ages 4 to 8</span><h3>Geography</h3><p>Spin a paper globe, fly to thirty-four places and find out how the world works. Then print the puzzles and sheets.</p><a href="/geography/">Start with geography</a></li>
       </ul>
+      <p class="lead"><a href="/learning-club/">And new: the Learning club, for things to find out and make together at home</a></p>
     </div>
   </section>
 
@@ -288,7 +414,7 @@ footer .logo span span{color:var(--bow)}
   <section class="puzzles" id="puzzles">
     <div class="in">
       <h2>Puzzles to play and print</h2>
-      <p>Word searches, crosswords, listening games and more to play online or print out — including four Christmas puzzles with Melody, Barnaby and Harmony.</p>
+      <p>Word searches, crosswords, listening games and more to play online or print out — with Melody, Barnaby and Harmony along for the ride.</p>
       <div class="acts"><a class="btn main" href="/puzzles/">See the puzzles</a></div>
     </div>
   </section>
@@ -297,8 +423,8 @@ footer .logo span span{color:var(--bow)}
     <div class="in">
       <div class="sheets" aria-hidden="true"><svg id="sheets" viewBox="0 0 520 380"></svg></div>
       <div><h2>Print it out and play</h2>
-        <p>Music sheets — Jingle Bells and Ode to Joy — colouring sheets of Melody, Barnaby and Harmony, and printable puzzles — free to download and print.</p>
-        <div class="acts" style="margin-top:22px"><a class="btn main" href="/print/">See what to print</a><a class="btn" href="https://www.youtube.com/watch?v=v_DTb43acnE">▶ Watch Jingle Bells</a></div></div>
+        <p>Piano sheets — Twinkle, Twinkle, Little Star, We Three Kings, Auld Lang Syne, Jingle Bells and Ode to Joy — colouring sheets of Melody, Barnaby and Harmony, and printable puzzles — free to download and print.</p>
+        <div class="acts" style="margin-top:22px"><a class="btn main" href="/print/">See what to print</a></div></div>
     </div>
   </section>
 
@@ -314,10 +440,11 @@ footer .logo span span{color:var(--bow)}
     <div class="in two">
       <div><h2>For grown-ups</h2><p class="lead">A gentle first step into learning, for children at home, in a class or having piano lessons.</p></div>
       <dl>
-        <div><dt>What does it cost?</dt><dd>Nothing. The lessons are free on YouTube, and the games are free here, with no sign-up and no adverts in them. The same free, no-sign-up promise covers phonics and maths too. <a href="/privacy/" style="color:inherit">Read what we do and don't collect.</a></dd></div>
+        <div><dt>What does it cost?</dt><dd>Nothing. The lessons are free on YouTube, and the games are free here, with no sign-up and no adverts in them. The same free, no-sign-up promise covers phonics, maths and geography too. <a href="/privacy/" style="color:inherit">Read what we do and don't collect.</a></dd></div>
         <div><dt>Do we need a piano?</dt><dd>No. The games have a piano on the screen. If you have a real one, even better.</dd></div>
         <div><dt>Crotchet or quarter note?</dt><dd>Both. We use the British names and give the American ones too.</dd></div>
         <div><dt>When is the next one?</dt><dd>New Nuggets come out on Wednesdays and Saturdays.</dd></div>
+        <div><dt>For teachers?</dt><dd>The music games cover the ground of the Key Stage 1 music curriculum — listening, pitch, rhythm and reading notes — and the maths games cover counting, adding, sharing, money and time for Years 1 and 2. Free for classroom use, with no sign-up and nothing stored. <a href="/teachers/" style="color:inherit">More for teachers.</a></dd></div>
       </dl>
     </div>
     <div class="in" style="text-align:center;padding-top:34px">
@@ -330,7 +457,7 @@ footer .logo span span{color:var(--bow)}
 <footer>
   <div class="in">
     <p>Melody &amp; Barnaby — free learning adventures for young children &middot; melodyandbarnaby.com &middot; © Andrew Lord 2026</p>
-    <nav aria-label="More"><a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a><a href="https://www.instagram.com/melodyandbarnaby">Instagram</a><a href="/music/arcade.html">Lesson games</a><a href="/music/tests/">Music checks</a><a href="/arcade/">Arcade — all games</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/puzzles/">Puzzles</a><a href="/print/">Print</a><a href="/privacy/">Privacy and contact</a></nav>
+    <nav aria-label="More"><a href="https://www.youtube.com/@MelodyAndBarnaby">YouTube</a><a href="https://www.instagram.com/melodyandbarnaby">Instagram</a><a href="/music/arcade.html">Lesson games</a><a href="/music/tests/">Music checks</a><a href="/arcade/">Arcade — all games</a><a href="/my-nuggets/">My stickers</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/geography/">Geography</a><a href="/puzzles/">Puzzles</a><a href="/learning-club/">Learning club</a><a href="/print/">Print</a><a href="/privacy/">Privacy and contact</a></nav>
   </div>
 </footer>
 
@@ -462,10 +589,11 @@ const N=[
  ["Next-Door Notes","8DtbxbmFjxI","semitone_or_tone","The smallest step on the piano, and the one after it.","2026-12-19T08:00Z"],
  ["Sharps and Flats","-oQdh9H5xV0","sharp_or_flat","The black keys get their names.","2026-12-23T15:00Z"],
  ["Melody Shapes","94DIsJ2gNcI","draw_the_tune","Tunes climb, slide and hop.","2026-12-26T08:00Z"],
- ["The Curly Clef Secret","Ahazurj2CD0","landmark_g","Why the treble clef curls where it does.","2026-12-30T15:00Z"]
+ ["The Curly Clef Secret","Ahazurj2CD0","landmark_g","Why the treble clef curls where it does.","2026-12-30T15:00Z"],
+ ["The Squiggle That Says Shh!","ZPuOYLA8Uqo","sound_or_shh","A rest is a shh, but we still count it.","2027-01-02T08:00Z"]
 ].map((a,i)=>({n:i+1,title:a[0],yt:"https://youtu.be/"+a[1],game:"/music/"+a[2]+".html",text:a[3],date:new Date(a[4])}));
 /* lesson pages: add "game_file": "/music/lessons/plain-words/" when a lesson page goes live; a Learn button then appears on that Nugget */
-const LESSON={step_or_skip:"/music/lessons/steps-and-skips/",finger_numbers:"/music/lessons/finger-numbers/",build_the_chord:"/music/lessons/c-major-chord/",together_or_one_by_one:"/music/lessons/melody-and-harmony/",ti_ti_beats:"/music/lessons/quavers/",note_ladder:"/music/lessons/middle-c/"};
+const LESSON={step_or_skip:"/music/lessons/steps-and-skips/",finger_numbers:"/music/lessons/finger-numbers/",build_the_chord:"/music/lessons/c-major-chord/",together_or_one_by_one:"/music/lessons/melody-and-harmony/",ti_ti_beats:"/music/lessons/quavers/",note_ladder:"/music/lessons/middle-c/",semitone_or_tone:"/music/lessons/next-door-notes/"};
 const lessonOf=x=>LESSON[x.game.split("/").pop().replace(".html","")]||"";
 const BG=["#d3efff","#ffeab0","#d2f5e6","#e4e3ff","#ffdfe9","#ffe0c7"];
 
@@ -568,3 +696,5 @@ night();
 <script src="/music/hit-counter.js" defer></script>
 </body>
 </html>
+
+

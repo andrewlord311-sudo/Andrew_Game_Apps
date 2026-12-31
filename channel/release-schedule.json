@@ -78,28 +78,32 @@
       "video": 19,
       "videoId": "8DtbxbmFjxI",
       "publishAfter": "2026-12-19T08:00:00Z",
-      "done": false
+      "done": true,
+      "wiredAt": "2026-12-19T10:48:13Z"
     },
     {
       "game": "sharp_or_flat.html",
       "video": 20,
       "videoId": "-oQdh9H5xV0",
       "publishAfter": "2026-12-23T15:00:00Z",
-      "done": false
+      "done": true,
+      "wiredAt": "2026-12-23T17:10:36Z"
     },
     {
       "game": "draw_the_tune.html",
       "video": 21,
       "videoId": "94DIsJ2gNcI",
       "publishAfter": "2026-12-26T08:00:00Z",
-      "done": false
+      "done": true,
+      "wiredAt": "2026-12-26T14:11:16Z"
     },
     {
       "game": "landmark_g.html",
       "video": 22,
       "videoId": "Ahazurj2CD0",
       "publishAfter": "2026-12-30T15:00:00Z",
-      "done": false
+      "done": true,
+      "wiredAt": "2026-12-30T16:56:23Z"
     },
     {
       "game": "sound_or_shh.html",
@@ -111,7 +115,7 @@
     {
       "game": "climb_the_ladder.html",
       "video": 24,
-      "videoId": "5iyVi0J4E0E",
+      "videoId": "8Qlf4rbM8jQ",
       "publishAfter": "2027-01-06T15:00:00Z",
       "done": false
     },
@@ -134,6 +138,55 @@
       "video": 27,
       "videoId": "1svN-byJXhU",
       "publishAfter": "2027-01-23T08:00:00Z",
+      "done": false
+    },
+    {
+      "game": "decode_the_time_signature.html",
+      "video": 28,
+      "videoId": "dObMPOhfU6k",
+      "publishAfter": "2027-01-13T15:00:00Z",
+      "done": false
+    },
+    {
+      "game": "home_or_away.html",
+      "video": 29,
+      "videoId": "BGs6x3ejq30",
+      "publishAfter": "2027-01-20T15:00:00Z",
+      "done": false
+    },
+    {
+      "game": "ledger_line_climb.html",
+      "video": 30,
+      "videoId": "amaWuVQ2-48",
+      "publishAfter": "2027-01-27T15:00:00Z",
+      "done": false
+    },
+    {
+      "game": "play_the_scale.html",
+      "video": 31,
+      "videoId": "Vovcwx0Q-tQ",
+      "publishAfter": "2027-01-30T08:00:00Z",
+      "done": false
+    },
+    {
+      "game": "down_the_scale.html",
+      "video": 32,
+      "videoId": "NnwDUJ3jIb0",
+      "publishAfter": "2027-02-03T15:00:00Z",
+      "done": false
+    },
+    {
+      "game": "skip_and_move.html",
+      "video": 33,
+      "videoId": "eCyMiP9oW5U",
+      "publishAfter": "2027-02-06T08:00:00Z",
+      "done": false
+    },
+    {
+      "game": "left_hand_turn.html",
+      "video": 34,
+      "videoId": "AcvU26sj984",
+      "publishAfter": "2027-02-10T15:00:00Z",
       "done": false
     }
   ]

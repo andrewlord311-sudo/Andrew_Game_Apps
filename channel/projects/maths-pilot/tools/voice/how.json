@@ -1,0 +1,71 @@
+{
+ "name": "how",
+ "groups": [
+  [
+   [
+    "how-match-clock",
+    "Make your clock the same as the ferry's."
+   ]
+  ],
+  [
+   [
+    "how-wide-end",
+    "The wide end faces the bigger number."
+   ]
+  ],
+  [
+   [
+    "how-new-way",
+    "That way is done. Find a new way."
+   ]
+  ],
+  [
+   [
+    "how-two-ways",
+    "Make the number. Then make it another way."
+   ]
+  ],
+  [
+   [
+    "how-many-more",
+    "How many more are there?"
+   ]
+  ],
+  [
+   [
+    "how-day-before",
+    "Which day was just before today?"
+   ]
+  ],
+  [
+   [
+    "how-listen-load",
+    "Listen, then load that many."
+   ]
+  ],
+  [
+   [
+    "how-missing-signs",
+    "Put in the missing signs."
+   ]
+  ],
+  [
+   [
+    "how-much-change",
+    "How much change is there?"
+   ]
+  ],
+  [
+   [
+    "how-equal-plates",
+    "Put this many on every plate."
+   ]
+  ],
+  [
+   [
+    "how-ribbon",
+    "Take this much of the ribbon."
+   ]
+  ]
+ ]
+}

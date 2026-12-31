@@ -114,10 +114,11 @@
       #game-progress-widget.gp-two-clef .gp-pip { font-size: 15px; }
       #game-progress-widget.gp-two-clef .gp-label { font-size: 10px; }
 
+      /* above the stage-complete card, which back-link.js lifts to 10020 */
       #game-complete-backdrop {
         position: fixed; inset: 0; background: rgba(40,30,20,0.4);
         display: flex; align-items: center; justify-content: center;
-        z-index: 9999; opacity: 0; pointer-events: none; transition: opacity .25s ease;
+        z-index: 10030; opacity: 0; pointer-events: none; transition: opacity .25s ease;
       }
       #game-complete-backdrop.show { opacity: 1; pointer-events: auto; }
       #game-complete-modal {
@@ -137,7 +138,7 @@
         box-shadow: 0 4px 0 rgba(0,0,0,0.18);
       }
 
-      #game-progress-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 10000; }
+      #game-progress-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 10031; }
       .gp-confetti { position: fixed; width: 8px; height: 8px; border-radius: 2px;
         animation: gp-confetti 900ms ease-out forwards; }
       @keyframes gp-confetti {
@@ -238,6 +239,7 @@
         <h2>Game Complete!</h2>
         <p id="game-complete-msg"></p>
         <button id="game-complete-btn">Keep playing</button>
+        <a href="/my-nuggets/" style="display:block;margin-top:14px;font-weight:800;font-size:15px;color:#4a3728">⭐ See my stickers</a>
       </div>`;
       document.body.appendChild(backdrop);
       backdrop.querySelector("#game-complete-btn").onclick = () => backdrop.classList.remove("show");

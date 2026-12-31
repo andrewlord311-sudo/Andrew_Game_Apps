@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A free comparing game: more, fewer, the same, and putting numbers in order.">
+<link rel="canonical" href="https://melodyandbarnaby.com/maths/games/two-ropes/">
+<title>Two Ropes | Tenpenny Harbour</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../kit/harbour.css">
+<style>
+  /* Play: a card says what to do, towers stand on the deck with the ropes between them, choices along the bottom. */
+  .hb-area > .tr { position: fixed; inset: 0; pointer-events: none; }
+  .tr button { pointer-events: auto; }
+  .tr-say { position: absolute; left: 50%; top: var(--say); transform: translateX(-50%); white-space: nowrap; margin: 0; padding: 4px 18px; border: 4px solid var(--ink); border-radius: 999px; background: var(--paper); font: 400 clamp(1.1rem, 3.4vmin, 2rem)/1.3 var(--head); }
+  .tr-say .tr-clue { height: 1.9em; vertical-align: middle; margin-right: 10px; }
+  .tr.is-low .tr-say .tr-clue { display: block; margin: 0 auto 4px; }
+  .tr-stage { position: absolute; }
+  .tr-rope, .tr-pairs { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .tr-rope { z-index: 1; } .tr-rope svg { display: block; overflow: visible; }
+  .tr-pairs { z-index: 2; overflow: visible; }
+  .tr-bob, .tr-hull { position: absolute; z-index: 3; pointer-events: none; }
+  .tr-arrow { width: 84px; height: 76px; padding: 8px; border-radius: 24px; cursor: pointer; }
+  .tr-arrow svg { width: 100%; height: 100%; display: block; }
+  .tr-part { position: absolute; z-index: 2; border-radius: 14px; border: 3px solid var(--ink); box-sizing: border-box; }
+  .tr-mark { height: 7px; border: 0; background: #ffe25a; }
+  .tr-label { position: absolute; z-index: 4; top: calc(100% + 4px); transform: translateX(-50%); white-space: nowrap; padding: 0 10px; border: 3px solid var(--ink); border-radius: 14px; background: var(--paper); font: 400 clamp(1.1rem, 3.6vmin, 2.2rem)/1.35 var(--head); }
+  .tr-label:empty { display: none; }
+  .tr-pick { position: absolute; z-index: 2; top: 0; bottom: -40px; margin: 0; padding: 0; border: 4px solid transparent; border-radius: 24px; background: none; cursor: pointer; }
+  .tr-pick.is-on { border-color: var(--ink); background: rgba(255, 226, 90, .28); box-shadow: inset 0 0 0 5px #ffe25a; }
+  .tr-pick b { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; font: 400 22px/36px var(--head); }
+  .tr-pick b:empty { display: none; }
+  .tr-twill { position: absolute; z-index: 6; pointer-events: none; }
+  .tr-twill > .tr-who, .tr-who > svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .tr-cup { position: absolute; left: 72%; top: 46%; width: 40%; aspect-ratio: 90 / 80; }
+  .tr-splash { position: absolute; z-index: 7; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: #fff; border: 3px solid #1f8fb8; }
+  .tr-foot { position: absolute; left: 8px; right: 112px; bottom: max(8px, env(safe-area-inset-bottom)); display: flex; justify-content: center; align-items: center; gap: 14px; }
+  .tr-foot .hb-btn { min-width: 68px; min-height: 64px; height: 68px; padding: 2px 10px; box-shadow: 0 5px 0 var(--ink); }
+  .tr-foot .hb-btn > * + * { margin-left: 4px; }
+  .tr-foot .hb-btn.is-on { background: linear-gradient(#ffe88a, #ffc02e); outline: 5px solid #fff; }
+  .tr-hover .hb-hand.tap { transform: none; }
+  .tr-add svg { width: 38px; height: 41px; } .tr-sign svg { width: 58px; height: 40px; display: block; }
+  .tr-foot .tr-card { width: clamp(88px, 12vw, 140px); height: 84px; min-height: 84px; flex-direction: column; gap: 0; }
+  .tr-card svg { width: 76px; height: 46px; }
+  .tr-card b { font: 400 2rem/.9 var(--head); margin: 0 !important; }
+  .tr.is-sky .tr-foot .tr-card { width: 30%; max-width: 116px; height: 100px; }
+  #game .hb-foot { justify-content: flex-end; padding-right: 10px; }
+  .hb-scene .hb-props-l { display: none; }
+  /* While playing, the deck's barrel and coil of rope are put away: the choices stand there. */
+  #game .hb-back g:has(> [data-s="barrel"]), #game .hb-back g:has(> [data-s="barrel"]) + g, #game .hb-back .hb-tap[data-name="barrel"] { display: none; }
+  @media (max-width: 360px) { .tr-foot { right: 88px; gap: 8px; } .tr-foot .hb-btn { min-width: 62px; padding: 2px 4px; } .tr-sign svg { width: 48px; } }
+  @media (max-width: 360px) { .tr-foot .hb-btn.tr-add { gap: 2px; padding: 2px; } .tr-foot .tr-add > * + * { margin-left: 0; } .tr-add svg { width: 28px; height: 31px; } }
+  @media (max-width: 600px) and (max-aspect-ratio: 1/1) { #game .hb-bell { width: 84px; min-width: 84px; height: 90px; } .tr-foot { gap: 8px; } .tr-foot .hb-btn { min-width: 68px; padding: 2px 6px; } }
+  .tr.is-aside .tr-say { left: 8px; transform: none; }
+  /* Low and wide: choices down the left, the bell in the right corner. */
+  .tr.is-low .tr-say { left: 8px; transform: none; width: 126px; white-space: normal; text-align: center; border-radius: 20px; padding: 4px 6px; font-size: 1.05rem; }
+  .tr.is-low .tr-foot { left: auto; right: 6px; bottom: 88px; width: 116px; flex-direction: column; gap: 6px; }
+  .tr.is-low .tr-foot .hb-btn { width: 110px; height: 60px; min-height: 60px; }
+  .tr.is-low .tr-foot .tr-card { flex-direction: row; width: 110px; height: 60px; }
+  .tr.is-low .tr-card svg { width: 58px; height: 40px; }
+  .tr.is-low .tr-foot .tr-sign:not(.tr-card) { padding: 2px; gap: 2px; }
+  .tr.is-low .tr-sign:not(.tr-card) svg { width: 34px; }
+
+  /* Pictures: cover, story, between stages, finish. */
+  .tr-tale { position: absolute; inset: 0; }
+  .tr-tale .tr-stage { inset: 0; }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<script src="../../kit/characters.js"></script>
+<script src="../../kit/props.js"></script>
+<script src="../../kit/scene.js"></script>
+<script src="../../kit/places.js"></script>
+<script src="../../kit/sound.js"></script>
+<script src="../../kit/voice.js"></script>
+<script src="../../kit/stops.js"></script>
+<script src="../../kit/play.js"></script>
+<script src="../../kit/tower.js"></script>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

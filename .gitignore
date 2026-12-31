@@ -2,3 +2,4 @@
 voice_samples/
 .env
 video-pipeline/demos/out/
+video-pipeline/compilations/work/

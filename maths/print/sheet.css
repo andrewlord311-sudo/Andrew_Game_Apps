@@ -1,0 +1,13 @@
+@import url("/music/fonts.css");
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #eee; color: #000; font: 600 18px/1.4 Quicksand, "Arial Rounded MT Bold", sans-serif; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; padding: 12px; }
+.bar a, .bar button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; min-width: 52px; padding: 8px 22px; border: 3px solid #000; border-radius: 99px; background: #fff; color: #000; font: 700 18px/1 Quicksand, sans-serif; text-decoration: none; cursor: pointer; }
+.paper { display: block; width: min(100% - 16px, 210mm); height: auto; aspect-ratio: 210 / 297; margin: 0 auto 16px; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.2); }
+.paper text { font-family: Quicksand, "Arial Rounded MT Bold", sans-serif; font-weight: 700; fill: #000; }
+@media print {
+  body { background: #fff; }
+  .bar { display: none; }
+  .paper { width: 210mm; height: 296mm; margin: 0; box-shadow: none; }
+}

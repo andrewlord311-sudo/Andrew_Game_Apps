@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://melodyandbarnaby.com/'
 PUBLIC = ['index.html', 'arcade/index.html', 'print/index.html', 'privacy/index.html', 'teachers/index.html',
-          'music/*.html', 'phonics/*.html', 'maths/*.html', 'puzzles/*.html', 'history/*.html']          # * also matches sub-folders
+          'music/*.html', 'phonics/*.html', 'maths/*.html', 'puzzles/*.html', 'history/*.html', 'keyboard/*.html']          # * also matches sub-folders
 SKIP = ['music/christmas/*_sheet.html', 'music/christmas/shorts/*']                     # sources for the print PDFs, and clips
 
 git = lambda *a: subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
@@ -24,6 +24,7 @@ edited = {l[3:].strip('"') for l in git('status', '--porcelain').splitlines()}
 out = ROOT / 'sitemap.xml'
 old = dict(re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', out.read_text())) if out.exists() else {}
 
+PUBLIC.append('geography/*.html')
 rows = []
 for f in git('ls-files', '*.html').splitlines():
     if not any(fnmatch.fnmatch(f, p) for p in PUBLIC) or any(fnmatch.fnmatch(f, p) for p in SKIP) or (GAME_DIR.match(f) and f not in published | EXTRA) or not (ROOT / f).exists():

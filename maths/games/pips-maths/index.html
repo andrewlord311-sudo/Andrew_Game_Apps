@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Pip's Maths: free times tables and column sums games</title>
+<link rel="icon" href="/channel/profile_800.png">
+<meta name="robots" content="noindex">
+<meta name="description" content="Free times tables and column maths games with guinea pigs to collect and a garden to grow. No adverts, no sign-up.">
+<link rel="canonical" href="https://melodyandbarnaby.com/maths/games/pips-maths/">
+<meta property="og:title" content="Pip's Maths: free times tables and column sums games">
+<meta property="og:description" content="Free times tables and column maths games with guinea pigs to collect and a garden to grow. No adverts, no sign-up.">
+<meta property="og:url" content="https://melodyandbarnaby.com/maths/games/pips-maths/">
+<meta property="og:image" content="https://melodyandbarnaby.com/channel/social_1200x630.jpg">
+<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="/assets/app-shell.css">
+</head>
+<body>
+
+<!-- HOME -->
+<section id="screen-home" class="screen active">
+  <h1>🐹 Pip's Maths</h1>
+  <p class="subtitle">Tap a game to start!</p>
+  <!-- Her stars, always in view; tap to go and spend them in My Garden. -->
+  <button class="home-stars" id="home-stars" data-game="garden" title="My Garden">⭐ 0</button>
+
+  <div class="farm-wrap">
+    <h2 class="farm-title">Guinea Pig Farm</h2>
+    <div class="farm-grid" id="farm-grid"></div>
+    <p class="farm-note" id="farm-note">Tap a guinea pig to say hello! They live in My Garden.</p>
+  </div>
+
+  <!-- For grown-ups: which facts still need work. Behind a tap so it never competes with the game. -->
+  <button class="grownups-btn" id="grownups-btn">For grown-ups</button>
+  <div class="grownups-panel hidden" id="grownups-panel"></div>
+
+  <div class="home-buttons">
+    <button class="game-tile" data-game="feed">
+      <span class="tile-emoji">🥕</span>
+      <span>Feed<br>Pip</span>
+    </button>
+    <button class="game-tile" data-game="jigsaw">
+      <span class="tile-emoji">🧩</span>
+      <span>Guinea Pig<br>Jigsaw</span>
+    </button>
+    <button class="game-tile" data-game="run">
+      <span class="tile-emoji">🏃</span>
+      <span>Guinea Pig<br>Run</span>
+    </button>
+    <button class="game-tile" data-game="columns">
+      <span class="tile-emoji">➕</span>
+      <span>Column<br>Maths</span>
+    </button>
+    <button class="game-tile" data-game="garden">
+      <span class="tile-emoji">🌳</span>
+      <span>My<br>Garden</span>
+    </button>
+  </div>
+</section>
+
+<!-- FEED PIP -->
+<section id="screen-feed" class="screen">
+  <button class="back-btn" data-back>←</button>
+  <div class="stage-row" id="feed-stages"></div>
+  <p class="stage-caption" id="feed-stages-caption"></p>
+  <div class="progress-dots" id="feed-dots"></div>
+
+  <div class="pip-stage">
+    <div class="pip" id="feed-pip"></div>
+  </div>
+
+  <div class="question" id="feed-question">3 × 4 = ?</div>
+  <div class="answer-area">
+    <div class="typed" id="feed-typed"></div>
+    <div class="keypad" id="feed-keypad"></div>
+    <button class="stuck-btn" id="feed-stuck">Stuck? Show me three answers</button>
+    <div class="answer-choices hidden" id="feed-choices"></div>
+  </div>
+</section>
+
+<!-- GUINEA PIG JIGSAW -->
+<section id="screen-jigsaw" class="screen">
+  <button class="back-btn" data-back>←</button>
+  <div class="stage-row" id="jigsaw-stages"></div>
+  <p class="stage-caption" id="jigsaw-stages-caption"></p>
+
+  <div class="jigsaw-stage" id="jigsaw-stage-box">
+    <div class="jigsaw-pic" id="jigsaw-pic"></div>
+    <div class="jigsaw-grid" id="jigsaw-grid"></div>
+  </div>
+
+  <div class="question" id="jigsaw-question">3 × 4 = ?</div>
+  <div class="answer-area">
+    <div class="typed" id="jigsaw-typed"></div>
+    <div class="keypad" id="jigsaw-keypad"></div>
+    <button class="stuck-btn" id="jigsaw-stuck">Stuck? Show me three answers</button>
+    <div class="answer-choices hidden" id="jigsaw-choices"></div>
+  </div>
+</section>
+
+<!-- GUINEA PIG RUN -->
+<!-- Year 3 target only: the 2, 5 and 10 tables, multipliers 1-12. Ten
+     questions, none repeated, mixed across all three. The run is timed, but
+     the clock is never on screen - see finishRun() in app.js. -->
+<section id="screen-run" class="screen">
+  <button class="back-btn" data-back>←</button>
+  <h2 class="run-title">🏃 Guinea Pig Run</h2>
+
+  <div class="run-track" id="run-track">
+    <div class="run-sky"></div>
+    <div class="run-obstacles" id="run-obstacles"></div>
+    <div class="run-finish">🏁</div>
+    <div class="run-pig" id="run-pig"></div>
+    <div class="run-ground"></div>
+  </div>
+
+  <div class="progress-dots" id="run-dots"></div>
+
+  <div class="question" id="run-question">2 × 4 = ?</div>
+  <div class="answer-area">
+    <div class="typed" id="run-typed"></div>
+    <div class="keypad" id="run-keypad"></div>
+    <button class="stuck-btn" id="run-stuck">Stuck? Show me three answers</button>
+    <div class="answer-choices hidden" id="run-choices"></div>
+  </div>
+</section>
+
+<!-- COLUMN MATHS: Year 3 column addition and subtraction (see columns.js) -->
+<section id="screen-columns" class="screen">
+  <button class="back-btn" data-back>←</button>
+  <div class="stage-row" id="columns-stages"></div>
+  <p class="stage-caption" id="columns-stages-caption"></p>
+  <div class="progress-dots" id="columns-dots"></div>
+  <div class="columns-sum" id="columns-sum"></div>
+  <p class="columns-msg" id="columns-msg"></p>
+  <button class="stuck-btn hidden" id="columns-show">Show me one step</button>
+  <div class="ckeys" id="columns-keys"></div>
+  <button class="big-btn" id="columns-check">Check ✓</button>
+  <button class="big-btn hidden" id="columns-next">Next sum</button>
+</section>
+
+<!-- GUINEA PIG GARDEN: the 3D reward world, spent with stars (see garden.js) -->
+<section id="screen-garden" class="screen">
+  <button class="back-btn" data-back>←</button>
+  <div class="garden-stars" id="garden-stars">⭐ 0</div>
+  <button class="garden-music" id="garden-music" title="Music on or off">🔊</button>
+  <canvas id="garden-canvas"></canvas>
+  <div class="garden-fade" id="garden-fade"></div>
+  <div class="garden-worlds" id="garden-worlds" aria-label="Worlds"></div>
+  <p class="garden-msg" id="garden-msg"></p>
+  <div class="garden-shop" id="garden-shop"></div>
+</section>
+
+<!-- COMPLETE -->
+<section id="screen-complete" class="screen">
+  <div class="complete-card">
+    <div class="complete-emoji" id="complete-emoji">⭐️🎉⭐️</div>
+    <h2 id="complete-title">You did it!</h2>
+    <p id="complete-message"></p>
+    <div class="new-pig-reveal hidden" id="new-pig-reveal">
+      <p class="new-pig-label">New guinea pig unlocked!</p>
+      <div class="new-pig-avatar" id="new-pig-avatar"></div>
+      <p class="new-pig-name" id="new-pig-name"></p>
+    </div>
+    <div class="complete-buttons">
+      <button class="big-btn" id="play-again-btn">Play Again</button>
+      <button class="big-btn secondary" id="home-btn">Home</button>
+    </div>
+  </div>
+</section>
+
+<script src="/music/mascots.js"></script>
+<script src="/assets/app-shell.js" data-home="/maths/" data-say="Pip is hungry for numbers! Pick a game."></script>
+<script src="columns.js?v=14"></script>
+<script src="garden.js?v=15"></script>
+<script src="app.js?v=15"></script>
+<script src="/music/hit-counter.js" defer></script>
+</body>
+</html>

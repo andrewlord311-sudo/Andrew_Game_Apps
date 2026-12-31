@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Old MacDonald Short (render page)</title>
+<!-- Render page for the 29 Dec Auld Lang Syne Short. Not a site page. render_auld_lang_syne.mjs drives window.frame(t) frame by frame.
+     The notes are copied from Muse's animation (short-29-dec-auld-lang-syne-animation.html), which matches the sheet note for note. -->
+<style>
+@font-face{font-family:Fredoka;src:url(/music/fonts/fredoka-one.woff2)}
+@font-face{font-family:Quicksand;src:url(/music/fonts/quicksand.woff2);font-weight:300 700}
+:root{--teal:#0f766e;--teal-light:#14b8a6;--navy:#1e3a5f;--paper:#fffdf6;--gold:#f2b705;--ink:#22303c;--muted:#5b6b76}
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:Quicksand,sans-serif;color:var(--ink)}
+.scene{position:absolute;inset:0;isolation:isolate}#play{z-index:1}#sheet{z-index:2}#end{z-index:3}
+#play{background:var(--paper);display:flex;flex-direction:column;align-items:center;padding:150px 60px 0}
+.kicker{font:700 34px Quicksand;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1{font:400 96px/1.05 Fredoka;color:var(--navy);margin:14px 0 8px;text-align:center}
+.sub{font:700 38px Quicksand;color:var(--muted);margin:0 0 70px}
+.big{font:400 120px/1 Fredoka;color:var(--navy);height:130px;text-align:center}
+.fing{font:700 42px/1.25 Quicksand;color:var(--muted);height:120px;margin-top:14px;text-align:center;max-width:900px}
+.fing.L{color:var(--teal)}.fing.R{color:#a87d00}
+.piano{position:relative;width:960px;height:560px;border:5px solid var(--navy);border-radius:22px;overflow:hidden;background:#fff;margin-top:30px}
+.piano .key{position:absolute;top:0;bottom:0;padding:0;border:0;border-right:3px solid var(--navy);background:#fff}
+.piano .key.white{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:22px}
+.piano .key.white span{display:inline-block;min-width:58px;text-align:center;border-radius:999px;padding:6px 10px;color:#fff;font:400 34px Fredoka}
+.piano .key.white i{font:700 20px Quicksand;font-style:normal;color:var(--navy);margin-top:8px}
+.piano .key.black{height:58%;background:var(--navy);border-radius:0 0 12px 12px;z-index:2}
+.piano .key.litR{background:var(--gold)}.piano .key.litL{background:var(--teal-light)}
+.legend{display:flex;gap:40px;margin-top:36px;font:700 36px Quicksand}
+.legend .l{color:var(--teal)}.legend .r{color:#a87d00}
+.cap{position:absolute;left:60px;right:60px;border-radius:30px;padding:34px 40px;text-align:center;font:400 64px/1.15 Fredoka;color:#fff;background:rgba(30,58,95,.94);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.cap span{color:var(--gold)}.cap small{display:block;font:700 38px/1.3 Quicksand;margin-top:12px;color:#dfe8f2}
+#c1{top:1500px}#c2{top:1500px}#c3{top:1560px;font-size:52px;padding:26px 30px}
+#sheet{background:#e9e2d4;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#sheet img{width:900px;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.3);background:#fff}
+#sheet .tag{margin-top:46px;font:400 64px Fredoka;color:var(--navy)}#sheet .tag2{font:700 40px Quicksand;color:var(--muted);margin-top:10px}
+#end{background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px}
+#end h2{font:400 120px/1.05 Fredoka;margin:0 0 30px}#end .l1{font:700 46px/1.35 Quicksand;color:#dfe8f2;margin:0 0 50px}
+#end .free{font:400 64px Fredoka;margin:0}#end .url{font:700 58px Quicksand;color:var(--gold);margin:18px 0 90px}
+#end .cta{font:400 56px/1.3 Fredoka;background:#fff;color:var(--navy);border-radius:999px;padding:26px 50px}#end .bug{font:700 34px Quicksand;color:#9fb3c8;margin-top:70px;letter-spacing:.08em}
+</style></head><body>
+<div class="scene" id="play">
+ <div class="kicker">Tune of the week</div><h1>Old MacDonald</h1><div class="sub">Farm verse and moo verse</div>
+ <div class="big" id="big"></div><div class="fing" id="fing"></div>
+ <div id="piano"></div>
+ <div class="legend"><span class="l">● Left hand</span><span class="r">● Right hand</span></div>
+ <div class="cap" id="c1">Old MacDonald —<br>with the <span>moo moo</span> verse</div>
+ <div class="cap" id="c2">Both thumbs on Middle C<small>Hands take turns on the moo moos</small></div>
+ <div class="cap" id="c3">Moo moo here, <span>moo moo there!</span></div>
+</div>
+<div class="scene" id="sheet"><img id="sheetimg" src="sheet_03_old_macdonald.png"><div class="tag">Free printable</div><div class="tag2">Both thumbs on Middle C · two hands on two staves</div></div>
+<div class="scene" id="end"><h2 style="font-size:96px">Old MacDonald</h2><p class="l1">E-I-E-I-O!<br>With a moo moo here.</p><p class="free">Free printable</p><p class="url">melodyandbarnaby.com/print</p><div class="cta">Subscribe on YouTube<br>Follow on Instagram</div><div class="bug">MELODY &amp; BARNABY · MUSIC NUGGETS</div></div>
+<script src="/music/piano-kit.js"></script>
+<script>
+"use strict";
+var bpm=96,BEAT=60/bpm,LEAD=1.0;
+var FIRST = [
+    [60,1,"L","Middle C","Left thumb"],
+    [60,1,"L","Middle C","Left thumb"],
+    [60,1,"L","Middle C","Left thumb"],
+    [55,1,"L","Low G","Left hand · finger 4"],
+    [57,1,"L","Low A","Left hand · finger 3"],
+    [57,1,"L","Low A","Left hand · finger 3"],
+    [55,2,"L","Low G","Left hand · finger 4"],
+    [64,1,"R","E","Right hand · finger 3"],
+    [64,1,"R","E","Right hand · finger 3"],
+    [62,1,"R","D","Right hand · finger 2"],
+    [62,1,"R","D","Right hand · finger 2"],
+    [60,3,"R","Middle C","Right thumb"],
+    [55,1,"L","Low G","Left hand · finger 4"],
+    [60,1,"L","Middle C","Left thumb"],
+    [60,1,"L","Middle C","Left thumb"],
+    [60,1,"L","Middle C","Left thumb"],
+    [55,1,"L","Low G","Left hand · finger 4"],
+    [57,1,"L","Low A","Left hand · finger 3"],
+    [57,1,"L","Low A","Left hand · finger 3"],
+    [55,2,"L","Low G","Left hand · finger 4"],
+    [64,1,"R","E","Right hand · finger 3"],
+    [64,1,"R","E","Right hand · finger 3"],
+    [62,1,"R","D","Right hand · finger 2"],
+    [62,1,"R","D","Right hand · finger 2"],
+    [60,4,"R","Middle C","Right thumb"],
+    [55,0.5,"L","Low G","Left hand · finger 4"],
+    [55,0.5,"L","Low G","Left hand · finger 4"],
+    [60,1,"L","Middle C","Left thumb"],
+    [60,1,"L","Middle C","Left thumb"],
+    [60,1,"L","Middle C","Left thumb"],
+    [55,0.5,"L","Low G","Left hand · finger 4"],
+    [55,0.5,"L","Low G","Left hand · finger 4"],
+    [60,1,"L","Middle C","Left thumb"],
+    [60,1,"L","Middle C","Left thumb"],
+    [60,1,"L","Middle C","Left thumb"],
+    [60,0.5,"L","Middle C","Left thumb"],
+    [60,0.5,"L","Middle C","Left thumb"],
+    [60,1,"L","Middle C","Left thumb"],
+    [60,0.5,"R","Middle C","Right thumb"],
+    [60,0.5,"R","Middle C","Right thumb"],
+    [60,1,"R","Middle C","Right thumb"],
+    [60,0.5,"L","Middle C","Left thumb"],
+    [60,0.5,"L","Middle C","Left thumb"],
+    [60,0.5,"L","Middle C","Left thumb"],
+    [60,0.5,"L","Middle C","Left thumb"],
+    [60,1,"R","Middle C","Right thumb"],
+    [60,1,"R","Middle C","Right thumb"]
+  ];
+var EV=[],t=LEAD;FIRST.forEach(function(n){EV.push({t:t,m:n[0],d:n[1]*BEAT,h:n[2],w:n[3],f:n[4]});t+=n[1]*BEAT;});
+var MUSIC_END=t, SHEET=t+1.2, END=SHEET+5, DUR=END+5.5;
+window.TIMELINE={events:EV,duration:DUR,musicEnd:MUSIC_END,sheet:SHEET,end:END};
+PIANO.build(document.getElementById("piano"),{low:55,high:72,names:true});
+var keys={};document.querySelectorAll("#piano .key").forEach(function(k){keys[+k.dataset.m]=k});
+var $=function(i){return document.getElementById(i)};
+function op(el,t,a,b,f){var v=Math.max(0,Math.min(1,(t-a)/f,(b-t)/f));el.style.opacity=v;return v}
+window.frame=function(T){
+  var cur=null;for(var i=0;i<EV.length;i++)if(EV[i].t<=T)cur=EV[i];
+  Object.keys(keys).forEach(function(m){keys[m].classList.remove("litL","litR")});
+  if(cur&&T<cur.t+Math.max(.22,cur.d*.9)&&T<MUSIC_END+.4){keys[cur.m].classList.add(cur.h==="L"?"litL":"litR")}
+  if(cur){$("big").textContent=cur.w;$("fing").textContent=cur.f;$("fing").className="fing "+cur.h}
+  else{$("big").textContent="Ready?";$("fing").textContent="Watch the hands, then play along";$("fing").className="fing"}
+  op($("c1"),T,-1,3.6,.35);op($("c2"),T,4.0,Math.min(11.5,MUSIC_END-.6),.35);op($("c3"),T,Math.min(13,MUSIC_END-6),MUSIC_END-.5,.4);
+  $("play").style.opacity=1;op($("sheet"),T,SHEET,END+0.4,.4);op($("end"),T,END,DUR+9,.4);
+};
+window.frame(0);
+</script></body></html>

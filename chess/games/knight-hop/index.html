@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Knight Puddle Hop: a first chess game</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A first chess game for ages 5 to 8.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="../kit/chess.css">
+</head>
+<body>
+<h1>Knight Puddle Hop</h1>
+<div id="say" role="status" aria-live="polite"></div>
+<div id="info"></div>
+<div id="board" aria-label="Chess board"></div>
+<div class="bar">
+  <button class="btn go" id="next" hidden>Next</button>
+  <button class="btn" id="again">Start again</button>
+  <button class="btn" id="show">Show me</button>
+  <button class="btn" id="sound" aria-pressed="true">Sound on</button>
+</div>
+<p><a href="/chess/">All the pieces</a> · <a href="/privacy/">Privacy</a></p>
+<script src="../kit/common.js"></script>
+<script src="../kit/apples.js"></script>
+<script>
+appleGame({"piece": "N", "key": "knightHop", "wrong": "A knight jumps in an L: two squares one way, then one to the side.", "win": "You know how the knight hops!", "block": "puddle", "levels": [{"say": "This is a knight. It hops in an L shape: two, then one.", "hints": true, "map": ["........", "........", "........", "........", "....A...", "........", "...X....", "........"]}, {"say": "Hop, hop! Two hops to the apple.", "hints": true, "map": ["........", "........", "........", ".....A..", "........", "........", "........", ".X......"]}, {"say": "Puddles all round! A knight can jump right over them.", "hints": true, "map": ["........", "........", "........", "...A....", "..###...", "..#X#...", "..###...", "........"]}, {"say": "Get both apples.", "hints": true, "map": ["........", "........", ".A...A..", "........", "........", "........", "...X....", "........"]}, {"say": "Do not land in a puddle.", "hints": true, "map": ["........", "........", "..A.....", "...#....", ".#......", "..#.....", "........", "......X."]}, {"say": "Now try without the dots. Count: two, then one.", "hints": false, "map": ["........", "........", "........", "..A.A...", "........", "........", "........", "...X...."]}, {"say": "Through the puddles.", "hints": false, "map": ["...A....", "........", "..###...", "....#...", "..#.....", "........", "...#....", ".X......"]}, {"say": "The big one! Four apples.", "hints": false, "map": ["........", "..A..A..", "...##...", "..#..#..", "..#..#..", "...##...", "..A..A..", "X......."]}]});
+</script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auld Lang Syne — animated piano (editor asset)</title>
+<!--
+  EDITOR ASSET — not a site page. Not in the sitemap, not linked anywhere.
+  Open on the live site and screen-record it with sound on.
+  It plays "Auld Lang Syne" (traditional tune, words by Robert Burns, 1788 —
+  public domain) on the site's own on-screen piano, using the site's recorded
+  piano samples (/music/christmas/piano/*.mp3). C major, 4/4.
+  Two staves on the sheet: left thumb on Middle C, right thumb on D. The tune
+  passes between the hands. First half: the pickup G (left hand, finger 4),
+  then bars 1–8 — Middle C, D, E, G, A, with the low A and low G in bar 7.
+  Note-for-note from the current two-stave sheet (music/auld_lang_syne_sheet.html
+  as Claude rewrote it, 18 Dec) — NOT the old one-position version.
+  One note as the sheet has it: bar 10's last note is A (right little finger),
+  the high C played as A — do not "correct" it to C.
+  No lyrics anywhere — the screen shows note names and fingering only.
+  Tap "Play" — the first tap unlocks the audio. 72 bpm. The first half is
+  about 28 seconds; the whole song is about 53 seconds.
+  The buttons pick which part plays — First half or the whole song.
+  For the 29 December Short, record the First half (pickup + bars 1–8,
+  about 28 seconds).
+-->
+<style>
+  :root{ --teal:#0f766e; --teal-light:#14b8a6; --navy:#1e3a5f; --cream:#fff8e7; --paper:#fffdf6;
+    --gold:#f2b705; --ink:#22303c; --muted:#5b6b76; --line:#e7ddd0; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--navy)}
+  .stage{max-width:1080px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);padding:28px 28px 36px}
+  h1{font-size:34px;line-height:1.15;margin:6px 0 4px;color:var(--navy)}
+  h1 span{color:var(--teal)}
+  .sub{font-size:17px;color:var(--muted);margin:0 0 20px;line-height:1.5}
+  .barline{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;font-weight:800;color:var(--navy);margin:0 0 6px}
+  .lyric{font-size:26px;font-weight:800;line-height:1.3;color:var(--navy);min-height:68px;margin:0 0 18px}
+  .lyric small{display:block;font-size:16px;font-weight:700;color:var(--muted);margin-top:4px}
+  /* Piano (built by music/piano-kit.js) */
+  .piano{position:relative;height:360px;border:3px solid var(--navy);border-radius:14px;overflow:hidden;background:#fff;touch-action:none}
+  .piano .key{position:absolute;top:0;bottom:0;padding:0;border:0;border-right:2px solid var(--navy);background:#fff;cursor:pointer}
+  .piano .key.white{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px}
+  .piano .key.white span{display:inline-block;min-width:34px;text-align:center;border-radius:999px;padding:3px 8px;color:#fff;font-weight:800;font-size:19px}
+  .piano .key.white i{font-style:normal;font-size:13px;font-weight:800;color:var(--navy);margin-top:6px}
+  .piano .key.black{height:58%;background:var(--navy);border-radius:0 0 8px 8px;z-index:2}
+  .piano .key.litR{background:var(--gold)}
+  .piano .key.litL{background:var(--teal-light)}
+  .piano .key.litR span,.piano .key.litL span{outline:3px solid #fff}
+  .piano.nonames .key.white span,.piano.nonames .key.white i{display:none}
+  .hands{display:flex;gap:14px;margin:16px 0 22px}
+  .hands div{flex:1;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.45;background:#fff}
+  .hands b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  .hands .rh b{color:var(--gold);filter:brightness(.75)}
+  .hands .lh b{color:var(--teal)}
+  .play{display:block;width:100%;border:0;border-radius:999px;background:var(--teal);color:#fff;font-size:26px;font-weight:800;padding:20px;cursor:pointer}
+  .play:disabled{background:var(--muted);cursor:default}
+  .modes{display:flex;gap:10px;margin:0 0 14px}
+  .modes button{flex:1;border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;font-size:17px;font-weight:800;padding:10px 6px;cursor:pointer}
+  .modes button.on{background:var(--teal);color:#fff}
+  .hint{text-align:center;font-size:15px;color:var(--muted);margin:14px 0 0;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="stage">
+  <h1>Auld Lang Syne · <span>New Year’s Eve</span></h1>
+  <p class="sub">The site’s own piano, playing the New Year song. Right hand in gold, left hand in teal. Left thumb on Middle C, right thumb on D. Screen-record this page with sound on.</p>
+  <div class="barline"><span id="bar">First half</span><span>♪ 72 bpm · 4/4</span></div>
+  <p class="lyric" id="lyric">The pickup note<small>Left hand · finger 4 — the G below Middle C</small></p>
+  <div class="piano" id="piano"></div>
+  <div class="hands">
+    <div class="rh"><b>Right hand · gold</b>Thumb on D. Fingers 1-2-4-5 play D, E, G, A.</div>
+    <div class="lh"><b>Left hand · teal</b>Thumb on Middle C. Fingers 4-3-1 play the low G, the low A and Middle C.</div>
+  </div>
+  <div class="modes">
+    <div class="grp" id="part">
+      <button type="button" data-part="first" class="on">First half</button>
+      <button type="button" data-part="whole">Whole song</button>
+    </div>
+  </div>
+  <button class="play" id="play">▶&nbsp; Play</button>
+  <p class="hint">First tap unlocks the sound. The first half (pickup + bars 1–8) takes about 28 seconds — that is what the 29 December Short uses. The whole song is about 53 seconds.</p>
+</div>
+<script src="/music/piano-kit.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* The tune, one note at a time: [midi, beats, hand, note name, hand + finger].
+     Hand "R" = right hand (gold), "L" = left hand (teal).
+     MIDI: low G 55, low A 57, Middle C 60, D 62, E 64, G 67, A 69.
+     4/4, 72 bpm ("Slowly", as the sheet says). Note-for-note from the current
+     two-stave sheet (music/auld_lang_syne_sheet.html, Claude's 18 Dec rewrite).
+     Bar 10's last note is A (right little finger) — the sheet plays the high C
+     as A; do not "correct" it. The final bar is 3 beats, as the pickup is 1. */
+  var bpm = 72, BEAT = 60 / bpm;
+  var FIRST = [
+    [55,1,"L","Low G","Left hand · finger 4 — the pickup note"],
+    [60,1.5,"L","Middle C","Left thumb"],
+    [60,0.5,"L","Middle C","Left thumb"],
+    [60,1,"L","Middle C","Left thumb"],
+    [64,1,"R","E","Right hand · finger 2"],
+    [62,1.5,"R","D","Right thumb"],
+    [60,0.5,"L","Middle C","Left thumb"],
+    [62,1,"R","D","Right thumb"],
+    [64,1,"R","E","Right hand · finger 2"],
+    [60,1.5,"L","Middle C","Left thumb"],
+    [60,0.5,"L","Middle C","Left thumb"],
+    [64,1,"R","E","Right hand · finger 2"],
+    [67,1,"R","G","Right hand · finger 4"],
+    [69,3,"R","A","Right hand · little finger — hold it, count 1, 2, 3"],
+    [69,1,"R","A","Right hand · little finger"],
+    [67,1.5,"R","G","Right hand · finger 4"],
+    [64,0.5,"R","E","Right hand · finger 2"],
+    [64,1,"R","E","Right hand · finger 2"],
+    [60,1,"L","Middle C","Left thumb"],
+    [62,1.5,"R","D","Right thumb"],
+    [60,0.5,"L","Middle C","Left thumb"],
+    [62,1,"R","D","Right thumb"],
+    [64,1,"R","E","Right hand · finger 2"],
+    [60,1.5,"L","Middle C","Left thumb"],
+    [57,0.5,"L","Low A","Left hand · finger 3"],
+    [57,1,"L","Low A","Left hand · finger 3"],
+    [55,1,"L","Low G","Left hand · finger 4"],
+    [60,3,"L","Middle C","Left thumb — hold it, count 1, 2, 3"],
+    [69,1,"R","A","Right hand · little finger"]
+  ];
+  var REST = [
+    [67,1.5,"R","G","Right hand · finger 4"],
+    [64,0.5,"R","E","Right hand · finger 2"],
+    [64,1,"R","E","Right hand · finger 2"],
+    [60,1,"L","Middle C","Left thumb"],
+    [62,1.5,"R","D","Right thumb"],
+    [60,0.5,"L","Middle C","Left thumb"],
+    [62,1,"R","D","Right thumb"],
+    [69,1,"R","A","Right hand · little finger"],
+    [67,1.5,"R","G","Right hand · finger 4"],
+    [64,0.5,"R","E","Right hand · finger 2"],
+    [64,1,"R","E","Right hand · finger 2"],
+    [67,1,"R","G","Right hand · finger 4"],
+    [69,3,"R","A","Right hand · little finger — hold it, count 1, 2, 3"],
+    [69,1,"R","A","Right hand · little finger"],
+    [67,1.5,"R","G","Right hand · finger 4"],
+    [64,0.5,"R","E","Right hand · finger 2"],
+    [64,1,"R","E","Right hand · finger 2"],
+    [60,1,"L","Middle C","Left thumb"],
+    [62,1.5,"R","D","Right thumb"],
+    [60,0.5,"L","Middle C","Left thumb"],
+    [62,1,"R","D","Right thumb"],
+    [64,1,"R","E","Right hand · finger 2"],
+    [60,1.5,"L","Middle C","Left thumb"],
+    [57,0.5,"L","Low A","Left hand · finger 3"],
+    [57,1,"L","Low A","Left hand · finger 3"],
+    [55,1,"L","Low G","Left hand · finger 4"],
+    [60,3,"L","Middle C","Left thumb — hold it, count 1, 2, 3"]
+  ];
+  var WHOLE = FIRST.concat(REST);
+  var part = "first";
+
+  var piano = PIANO.build(document.getElementById("piano"), { low: 55, high: 72, names: true });
+  var barEl = document.getElementById("bar"), lyricEl = document.getElementById("lyric");
+  var btn = document.getElementById("play");
+  var actx = null, bufs = {}, timers = [];
+
+  function loadSamples(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!actx) actx = new AC({ latencyHint: "interactive" });
+    if (actx.state !== "running") actx.resume();
+    // Samples that exist: 55–79. All notes here (55, 57, 60, 62, 64, 67, 69) have samples.
+    var need = [55, 57, 60, 62, 64, 67, 69];
+    return Promise.all(need.map(function(m){
+      if (bufs[m]) return Promise.resolve();
+      return fetch("/music/christmas/piano/" + m + ".mp3").then(function(r){ return r.arrayBuffer(); })
+        .then(function(a){ return actx.decodeAudioData(a); })
+        .then(function(b){ bufs[m] = b; }).catch(function(){});
+    }));
+  }
+  function playNote(midi, when, secs){
+    if (!actx || !bufs[midi]) return;
+    var src = actx.createBufferSource(), g = actx.createGain();
+    src.buffer = bufs[midi];
+    g.gain.setValueAtTime(0.9, when);
+    g.gain.exponentialRampToValueAtTime(0.001, when + secs);
+    src.connect(g); g.connect(actx.destination);
+    src.start(when); src.stop(when + secs + 0.05);
+  }
+  function light(midi, hand, ms){
+    var key = document.querySelector('#piano .key[data-m="' + midi + '"]');
+    if (!key) return;
+    key.classList.add(hand === "L" ? "litL" : "litR");
+    setTimeout(function(){ key.classList.remove("litL"); key.classList.remove("litR"); }, ms);
+  }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+
+  document.getElementById("part").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    part = b.dataset.part;
+    document.querySelectorAll("#part button").forEach(function(x){ x.classList.toggle("on", x === b); });
+    barEl.textContent = part === "first" ? "First half" : "Whole song";
+  });
+
+  btn.addEventListener("click", function(){
+    clearTimers();
+    BEAT = 60 / bpm;
+    btn.disabled = true; btn.textContent = "Playing…";
+    var seq = part === "first" ? FIRST : WHOLE;
+    loadSamples().then(function(){
+      var t0 = actx.currentTime + 0.15;
+      var now = 0;
+      seq.forEach(function(n){
+        var midi = n[0], beats = n[1], hand = n[2], word = n[3], line = n[4];
+        var dur = beats * BEAT, at = now;
+        playNote(midi, t0 + at, Math.min(dur + 0.5, 2.4));
+        later(function(){
+          lyricEl.innerHTML = word + "<small>" + line + "</small>";
+          light(midi, hand, Math.max(220, dur * 1000 * 0.9));
+        }, at * 1000);
+        now = at + dur;
+      });
+      later(function(){
+        barEl.textContent = "Finished";
+        lyricEl.innerHTML = "That’s the " + (part === "whole" ? "whole song" : "first half") + ".<small>Tap Play again for another take.</small>";
+        btn.disabled = false; btn.textContent = "▶  Play again";
+      }, (now + 0.6) * 1000);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -416,7 +416,7 @@
         });
 
         // set to the video's address once it is published (the release job does this), and a "Watch the video" link appears
-        const VIDEO_URL = '';
+        const VIDEO_URL = 'https://youtu.be/94DIsJ2gNcI';
         document.addEventListener('DOMContentLoaded', () => {
             if (VIDEO_URL) { const a = document.createElement('a'); a.href = VIDEO_URL; a.target = '_blank'; a.rel = 'noopener'; a.className = 'vid'; a.innerText = '▶ Watch the video: Melody shapes'; $('game-card').appendChild(a); }
         });

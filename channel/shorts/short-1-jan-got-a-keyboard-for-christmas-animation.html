@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Got a Keyboard for Christmas? — animated piano (editor asset)</title>
+<!--
+  EDITOR ASSET — not a site page. Not in the sitemap, not linked anywhere.
+  Open on the live site and screen-record it with sound on.
+  It plays Middle C, then the first two phrases of Twinkle, Twinkle, Little Star
+  on the site's own on-screen piano, using the site's recorded piano samples
+  (/music/christmas/piano/*.mp3). Middle C is the first note of the first-week
+  pathway (Middle C day one, Twinkle by day three).
+  Tap "Play" — the first tap unlocks the audio. 100 bpm, about 12 seconds.
+  The Day 1 / Day 3 labels tell the editor which part is which.
+-->
+<style>
+  :root{ --teal:#0f766e; --navy:#1e3a5f; --cream:#fff8e7; --paper:#fffdf6;
+    --gold:#f2b705; --ink:#22303c; --muted:#5b6b76; --line:#e7ddd0; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--navy)}
+  .stage{max-width:1080px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);padding:28px 28px 36px}
+  h1{font-size:34px;line-height:1.15;margin:6px 0 4px;color:var(--navy)}
+  h1 span{color:var(--teal)}
+  .sub{font-size:17px;color:var(--muted);margin:0 0 20px;line-height:1.5}
+  .barline{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;font-weight:800;color:var(--navy);margin:0 0 6px}
+  .lyric{font-size:26px;font-weight:800;line-height:1.3;color:var(--navy);min-height:68px;margin:0 0 18px}
+  .lyric small{display:block;font-size:16px;font-weight:700;color:var(--muted);margin-top:4px}
+  /* Piano (built by music/piano-kit.js) */
+  .piano{position:relative;height:360px;border:3px solid var(--navy);border-radius:14px;overflow:hidden;background:#fff;touch-action:none}
+  .piano .key{position:absolute;top:0;bottom:0;padding:0;border:0;border-right:2px solid var(--navy);background:#fff;cursor:pointer}
+  .piano .key.white{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px}
+  .piano .key.white span{display:inline-block;min-width:34px;text-align:center;border-radius:999px;padding:3px 8px;color:#fff;font-weight:800;font-size:19px}
+  .piano .key.white i{font-style:normal;font-size:13px;font-weight:800;color:var(--navy);margin-top:6px}
+  .piano .key.black{height:58%;background:var(--navy);border-radius:0 0 8px 8px;z-index:2}
+  .piano .key.litR{background:var(--gold)}
+  .piano .key.litL{background:var(--teal-light)}
+  .piano .key.litR span,.piano .key.litL span{outline:3px solid #fff}
+  .piano.nonames .key.white span,.piano.nonames .key.white i{display:none}
+  .play{display:block;width:100%;border:0;border-radius:999px;background:var(--teal);color:#fff;font-size:26px;font-weight:800;padding:20px;cursor:pointer}
+  .play:disabled{background:var(--muted);cursor:default}
+  .hint{text-align:center;font-size:15px;color:var(--muted);margin:14px 0 0;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="stage">
+  <h1>Got a keyboard for Christmas? <span>Start here</span></h1>
+  <p class="sub">The site’s own piano, playing Middle C, then Twinkle, Twinkle. Screen-record this page with sound on.</p>
+  <div class="barline"><span id="bar">Day 1 — Middle C</span><span>♪ 100 bpm</span></div>
+  <p class="lyric" id="lyric">Middle C<small>The C in the middle — your first note</small></p>
+  <div class="piano" id="piano"></div>
+  <button class="play" id="play">▶&nbsp; Play — Middle C, then Twinkle</button>
+  <p class="hint">First tap unlocks the sound. About 12 seconds. Middle C first, then the first two phrases of Twinkle, Twinkle, Little Star — the first-week pathway: Middle C day one, Twinkle by day three.</p>
+</div>
+<script src="/music/piano-kit.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* Middle C, then Twinkle phrases 1–2, from the Twinkle sheet.
+     One note at a time: [midi, beats, label]. */
+  var bpm = 100, BEAT = 0.6; // seconds per crotchet (100 bpm)
+  var SEQ = [
+    [60, 2, "Day 1 — Middle C", "Middle C", "The C in the middle — your first note"],
+    [60, 1, "Day 1 — Middle C", "Middle C", "The C in the middle — your first note"],
+    // Twinkle, phrase 1 — Day 3
+    [60, 1, "Day 3 — Twinkle, Twinkle", "Twin-", "Twinkle, twinkle, little star"],
+    [60, 1, "Day 3 — Twinkle, Twinkle", "-kle,", "Twinkle, twinkle, little star"],
+    [67, 1, "Day 3 — Twinkle, Twinkle", "twin-", "Twinkle, twinkle, little star"],
+    [67, 1, "Day 3 — Twinkle, Twinkle", "-kle,", "Twinkle, twinkle, little star"],
+    [69, 1, "Day 3 — Twinkle, Twinkle", "lit-", "Twinkle, twinkle, little star"],
+    [69, 1, "Day 3 — Twinkle, Twinkle", "-tle", "Twinkle, twinkle, little star"],
+    [67, 2, "Day 3 — Twinkle, Twinkle", "star", "Twinkle, twinkle, little star"],
+    // Twinkle, phrase 2
+    [65, 1, "Day 3 — Twinkle, Twinkle", "How", "How I wonder what you are"],
+    [65, 1, "Day 3 — Twinkle, Twinkle", "I", "How I wonder what you are"],
+    [64, 1, "Day 3 — Twinkle, Twinkle", "won-", "How I wonder what you are"],
+    [64, 1, "Day 3 — Twinkle, Twinkle", "-der", "How I wonder what you are"],
+    [62, 1, "Day 3 — Twinkle, Twinkle", "what", "How I wonder what you are"],
+    [62, 1, "Day 3 — Twinkle, Twinkle", "you", "How I wonder what you are"],
+    [60, 2, "Day 3 — Twinkle, Twinkle", "are", "How I wonder what you are"]
+  ];
+
+  var piano = PIANO.build(document.getElementById("piano"), { low: 60, high: 72, names: true });
+  var barEl = document.getElementById("bar"), lyricEl = document.getElementById("lyric");
+  var btn = document.getElementById("play");
+  var actx = null, bufs = {}, timers = [];
+
+  function loadSamples(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!actx) actx = new AC({ latencyHint: "interactive" });
+    if (actx.state !== "running") actx.resume();
+    // Samples that exist: 55–79. All notes here (60, 62, 64, 65, 67, 69) have samples.
+    var need = [60, 62, 64, 65, 67, 69];
+    return Promise.all(need.map(function(m){
+      if (bufs[m]) return Promise.resolve();
+      return fetch("/music/christmas/piano/" + m + ".mp3").then(function(r){ return r.arrayBuffer(); })
+        .then(function(a){ return actx.decodeAudioData(a); })
+        .then(function(b){ bufs[m] = b; }).catch(function(){});
+    }));
+  }
+  function playNote(midi, when, secs){
+    if (!actx || !bufs[midi]) return;
+    var src = actx.createBufferSource(), g = actx.createGain();
+    src.buffer = bufs[midi];
+    g.gain.setValueAtTime(0.9, when);
+    g.gain.exponentialRampToValueAtTime(0.001, when + secs);
+    src.connect(g); g.connect(actx.destination);
+    src.start(when); src.stop(when + secs + 0.05);
+  }
+  function light(midi, ms){
+    var key = document.querySelector('#piano .key[data-m="' + midi + '"]');
+    if (!key) return;
+    key.classList.add("litR");
+    setTimeout(function(){ key.classList.remove("litR"); }, ms);
+  }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+
+  btn.addEventListener("click", function(){
+    clearTimers();
+    BEAT = 60 / bpm;
+    btn.disabled = true; btn.textContent = "Playing…";
+    loadSamples().then(function(){
+      var t0 = actx.currentTime + 0.15;
+      var now = 0;
+      SEQ.forEach(function(n){
+        var midi = n[0], beats = n[1], dur = beats * BEAT, at = now;
+        var label = n[2], word = n[3], line = n[4];
+        playNote(midi, t0 + at, Math.min(dur + 0.5, 2.0));
+        later(function(){
+          barEl.textContent = label;
+          lyricEl.innerHTML = word + "<small>" + line + "</small>";
+          light(midi, Math.max(220, dur * 1000 * 0.9));
+        }, at * 1000);
+        now = at + dur;
+      });
+      later(function(){
+        barEl.textContent = "Finished";
+        lyricEl.innerHTML = "Day 1: Middle C · Day 3: Twinkle<small>Tap Play again for another take.</small>";
+        btn.disabled = false; btn.textContent = "▶  Play again";
+      }, (now + 0.6) * 1000);
+    });
+  });
+})();
+</script>
+</body>
+</html>

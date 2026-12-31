@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A free counting game: load the right number of Bobs on the boat, from 1 to 100.">
+<link rel="canonical" href="https://melodyandbarnaby.com/maths/games/all-aboard/">
+<title>All Aboard | Tenpenny Harbour</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../kit/harbour.css">
+<style>
+  /* Play: the flag, the boat, the queue; Dollop stands on the quay. Side by side when the screen is wide. */
+  .aa { width: 100%; height: 100%; display: grid; grid-template: "sign" auto "sea" minmax(0, 1fr) "load" auto / minmax(0, 1fr); gap: 4px; padding: 0 4px; box-sizing: border-box; }
+  .aa-sign { grid-area: sign; display: flex; justify-content: center; align-items: center; min-height: 0; }
+  .aa-sea { grid-area: sea; position: relative; min-height: 0; }
+  .aa-load { grid-area: load; display: flex; justify-content: center; }
+  .hb-area > .aa, .aa > * { pointer-events: none; }
+  .aa button, .hf-boat { pointer-events: auto; }
+  /* Dollop has the left of the quay to himself (no barrel); the bell sits to the right. */
+  #game { --dollop: clamp(120px, min(50vw, 23vh), 300px); }
+  .hb-scene .hb-props-l { display: none; }
+  .aa-dollop { position: fixed; left: 2px; bottom: 2px; width: var(--dollop); height: var(--dollop); }
+  #game .hb-foot { justify-content: flex-end; padding-right: 14px; }
+  .aa { padding-bottom: max(0px, calc(var(--dollop) - 108px)); }
+  .aa-flagbtn, .aa-port { border: 0; padding: 0; margin: 0; background: none; cursor: pointer; }
+  .aa-flag { position: relative; display: flex; align-items: flex-start; }
+  .aa-flag > i { width: 10px; align-self: stretch; margin-right: -4px; border-radius: 6px; background: #d9a25a; border: 3px solid #2b2250; }
+  .aa-cloth { width: clamp(180px, 30vmin, 300px); height: clamp(100px, 17vh, 220px); margin: 4px 0 12px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px;
+    background: #fffdf7; border: 5px solid #2b2250; border-radius: 4px 26px 26px 4px; }
+  .aa-cloth svg { width: 100%; height: 100%; min-height: 0; }
+  .aa-numeral { font: 400 clamp(72px, 13vh, 170px)/1 "Fredoka One", sans-serif; color: #2b2250; }
+  .aa-both .aa-numeral { font-size: clamp(52px, 9vh, 120px); }
+  .aa-both svg { flex: 1; }
+  .aa-port { position: relative; width: min(62vw, 26vh, 380px); height: min(62vw, 26vh, 380px); flex: none; box-sizing: border-box; border-radius: 50%; overflow: hidden; border: 8px solid #ffc737; outline: 5px solid #2b2250; background: #cdeefa; margin: 6px; }
+  .aa-glass, .aa-lid { position: absolute; inset: 0; }
+  .aa-glass { visibility: hidden; }
+  .aa-glass span { position: absolute; }
+  .aa-port.is-open .aa-glass { visibility: visible; }
+  .aa-lid { background: radial-gradient(circle, #b98a55 58%, #9c6f42); transition: transform .28s ease-in; }
+  .aa-lid b { position: absolute; inset: 14%; border-radius: 50%; border: 6px solid #2b2250; box-shadow: inset 0 0 0 6px #ffc737; }
+  .aa-tap { position: absolute; left: 38%; top: 40%; width: 36%; height: 42%; }
+  .aa-tap svg { width: 100%; height: 100%; }
+  .aa-port.is-open .aa-lid { transform: translateY(-101%); }
+  @media (min-aspect-ratio: 1/1) {
+    #game { --dollop: clamp(110px, min(24vw, 34vh), 300px); }
+    .aa { grid-template: "sign sea" minmax(0, 1fr) "sign load" auto / minmax(180px, 30%) minmax(0, 1fr); padding: 0 16px; }
+    .aa-sign { padding-bottom: calc(var(--dollop) * .84); }
+    .aa-port { width: min(27vw, 46vh, 380px); height: min(27vw, 46vh, 380px); }
+    .aa-cloth { width: clamp(150px, 24vw, 300px); height: clamp(110px, 24vh, 220px); }
+  }
+
+  /* Low and wide: the bell takes the corner, so the boat keeps clear of it. */
+  @media (max-height: 500px) and (min-aspect-ratio: 1/1) { .aa { padding-right: 92px; } #game .hb-foot { padding-right: 0; } .aa-port { width: min(27vw, 42vh); height: min(27vw, 42vh); } }
+  @media (max-height: 600px) and (max-aspect-ratio: 1/1) { .aa-port { width: 20vh; height: 20vh; margin: 3px; } }
+  @media (max-height: 600px) and (max-aspect-ratio: 1/1) { .aa { padding-bottom: max(0px, calc(var(--dollop) - 82px)); } }
+
+  /* Pictures (cover, story, between stages, finish): boats on the real sea, people on the real quay. */
+  .aa-tale { position: absolute; inset: 0; container-type: size; }
+  .aa-ship { position: absolute; --w: min(92cqw, 68cqh, 760px); width: var(--w); left: calc(50cqw - var(--w) / 2); bottom: 21cqh; }
+  .aa-boat { position: relative; width: 100%; aspect-ratio: 680 / 440; }
+  .aa-boat > .hb-boat { position: absolute; inset: 0; }
+  .aa-sit { position: absolute; }
+  .aa-captain { position: absolute; left: -4%; bottom: 72%; width: 28%; aspect-ratio: 1; }
+  .aa-ashore { position: absolute; right: 3cqw; bottom: 9cqh; width: min(28cqw, 19cqh, 220px); height: min(28cqw, 19cqh, 220px); }
+  .hb-cover .aa-ashore, .hb-finish .aa-ashore { right: auto; left: 2cqw; bottom: 14cqh; }
+  .hb-story .aa-ashore { right: auto; left: 2cqw; }
+  .aa-far { --w: min(72cqw, 54cqh, 600px); bottom: 36cqh; }
+  .aa-left { position: absolute; left: 8cqw; bottom: 5cqh; width: min(24cqw, 16cqh); height: min(25cqw, 17cqh); }
+  .aa-rise { position: absolute; right: 4cqw; bottom: calc(22cqh + min(92cqw, 68cqh, 760px) * .65); }
+  .aa-rise .aa-cloth { width: min(30cqw, 30cqh, 280px); height: min(24cqw, 22cqh, 220px); }
+
+  /* Stops 5, 11 and 22. */
+  .aa-numeral.aa-three { font-size: clamp(56px, 10vh, 130px); }
+  .aa-cloth:has(.aa-word) { container-type: size; }
+  .aa-word { font: 400 min(21cqw, 40cqh)/1.05 "Fredoka One", sans-serif; color: #2b2250; text-align: center; }
+  .aa-word + .aa-under { font-size: min(30cqh, 20cqw); }
+  .aa-horn { position: relative; border: 5px solid #2b2250; border-radius: 26px; background: #fffdf7; padding: 6px 12px; margin: 4px; cursor: pointer; width: clamp(170px, 30vmin, 300px); height: clamp(110px, 19vh, 220px); display: flex; flex-direction: column; align-items: center; }
+  .aa-horn > svg { flex: 1; min-height: 0; width: 100%; }
+  .aa-blast { opacity: .15; }
+  .aa-horn.is-honking .aa-blast { animation: aa-blast .7s ease-out; }
+  @keyframes aa-blast { 0%, 60% { opacity: 1; } 100% { opacity: .15; } }
+  .aa-puffs { display: flex; justify-content: center; align-items: center; gap: 2px; width: 100%; height: 30px; flex: none; }
+  .aa-puff { width: 22px; height: 26px; flex: 0 1 22px; min-width: 0; border-radius: 50%; background: #2b2250; color: #fff; font: 400 17px/26px "Fredoka One", sans-serif; text-align: center; }
+  .aa-puff.aa-going { animation: aa-puff .7s ease-out forwards; }
+  @keyframes aa-puff { from { transform: scale(.3); } 40% { transform: scale(1.1); } to { opacity: 0; transform: translateY(-14px) scale(1.3); } }
+
+  /* The flag unrolled, and the two ways: little boats of ten over little dinghies. */
+  .aa-unroll, .aa-way { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-sizing: border-box; background: #fffdf7; border: 4px solid #2b2250; border-radius: 16px; padding: 4px 6px; }
+  .aa-tens, .aa-ones { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+  .aa-tens { max-width: calc(var(--ten) * 5 + 8px); }
+  .aa-ones { max-width: calc(var(--one) * 10 + 18px); }
+  .aa-ten { width: var(--ten); }
+  .aa-ten > svg { width: 100%; height: auto; display: block; }
+  .aa-dinghy { position: relative; display: block; width: var(--one); aspect-ratio: 200 / 250; }
+  .aa-dinghy > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .aa-dinghy > span { position: absolute; }
+  .aa-dinghy > span > svg { width: 100%; height: 100%; }
+  .aa-unroll { --ten: clamp(38px, 6.4vmin, 58px); --one: clamp(20px, 3.6vmin, 32px); transform-origin: top; }
+  .aa-sign { flex-direction: column; gap: 4px; }
+  .aa-ways { display: flex; gap: 8px; justify-content: center; }
+  .aa-way { --ten: clamp(24px, 5.6vmin, 46px); --one: clamp(14px, 3vmin, 24px); width: clamp(128px, 19vmin, 150px); min-height: 72px; margin: 0; color: #2b2250; font: 400 22px "Fredoka One", sans-serif; }
+  .aa-way b { font-weight: 400; font-size: 1.5em; }
+  /* The first way is kept: the empty second place asks for the other. */
+  .aa-way.aa-full + .aa-second:not(.aa-full) { background: #ffc02e; border-style: solid; animation: aa-ask .6s ease-in-out infinite alternate; }
+  @keyframes aa-ask { to { transform: scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .aa-way.aa-full + .aa-second { animation: none; } }
+  .aa button.aa-keep { cursor: pointer; background: #ffc737; }
+  .aa button.aa-full:disabled { background: #fffdf7; color: inherit; opacity: 1; }
+  .aa-second { border-style: dashed; }
+  .aa-full { border-style: solid; }
+
+  /* Whole boats and dinghies in the bay. */
+  .aa .hf-sources { pointer-events: auto; }
+  .aa-tenart > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Dinghies as big as they will go: two rows of five side by side, never a thin strip of specks. */
+  .aa .hf-docks { height: auto !important; flex: 1 1 0; max-height: 290px; min-height: 0; }
+  .aa .hf-pens { height: auto !important; flex: 1 1 0; max-height: 230px; min-height: 0; grid-template-columns: repeat(2, 1fr) !important; column-gap: 8px; }
+  .aa .hf-one > .hf-art { height: 100%; }
+  /* Empty rows give their room away, so a few dinghies are big ones. */
+  .aa .hf-pens { grid-auto-rows: minmax(0, 104px); align-content: start; }
+  .aa .hf-row:disabled:not(:has(.hf-gap)) { display: none; }
+  .aa .hf-place > .hf-gap { inset: auto 4%; top: 8%; aspect-ratio: 1; max-height: 80%; margin: auto; }
+  .aa .hf-one:has(.hf-num, .hf-arrow) > .hf-art { height: 66%; }
+  /* Upright: one row of five the full width, four rows down, so each dinghy is as wide as a boat of ten. */
+  @media (max-aspect-ratio: 1/1) { .aa .hf-docks { flex: 2 1 0; max-height: 230px; } .aa .hf-pens { flex: 3 1 0; max-height: 420px; grid-template-columns: 1fr !important; } }
+  @media (min-aspect-ratio: 1/1) { .aa-bay .aa-sign { padding-bottom: calc(var(--dollop) * .6); } }
+  @media (max-aspect-ratio: 1/1) {
+    .aa-bay .aa-sign { flex-direction: row; flex-wrap: wrap; }
+    .aa-bay .aa-cloth { width: 130px; height: 96px; }
+    .aa-bay .aa-numeral { font-size: 68px; }
+    .aa-bay .aa-numeral.aa-three { font-size: 54px; }
+    .aa-bay .aa-ways { width: 100%; }
+  }
+  @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+    .aa-bay { grid-template: "sign sea" minmax(0, 1fr) "load sea" auto / minmax(170px, 30%) minmax(0, 1fr); }
+    .aa-bay .aa-sign { padding-bottom: 0; justify-content: flex-start; }
+    .aa-bay .aa-load { justify-content: flex-end; }
+    .aa-bay .hf-sources { gap: 8px; } .aa-bay .hf-source { width: 92px; height: 64px; } .aa-bay .hf-source[data-worth="1"] { width: 60px; }
+    .aa-bay .aa-cloth, .aa-bay .aa-horn { width: 140px; height: 84px; margin-bottom: 2px; }
+    .aa-bay .aa-numeral { font-size: 60px; }
+    .aa-bay .aa-unroll { --ten: 30px; --one: 15px; }
+    .aa-bay .aa-way { width: 92px; min-height: 58px; font-size: 17px; --ten: 22px; --one: 12px; }
+    .aa-bay > .aa-dollop { display: none; }
+    .aa-bay .aa-sea { margin-bottom: 40px; }
+    /* Up to ten dinghies: two rows the full width, so they stay big. */
+    .aa .hf-pens:not(:has(.hf-row:nth-child(3):not(:disabled), .hf-row:nth-child(3) .hf-gap)) { grid-template-columns: 1fr !important; }
+  }
+
+  /* ---- Phones: whatever is counted is at least 24px across. Signs shrink, then the scenery. ---- */
+  /* Small flag, and the kept way beside it or under it, its dinghies full size. */
+  @media (max-width: 500px) and (max-aspect-ratio: 1/1), (max-height: 500px) and (min-aspect-ratio: 1/1) {
+    .aa-bay .aa-sign { flex-direction: row; flex-wrap: wrap; align-content: center; justify-content: center; gap: 4px; }
+    .aa-bay .aa-ways { display: contents; }
+    .aa-bay .aa-unroll, .aa-bay .aa-way.aa-full { --ten: 28px; --one: 24px; gap: 1px; padding: 2px; }
+    .aa-bay .aa-unroll .aa-ones, .aa-bay .aa-full .aa-ones { gap: 1px; max-width: calc(var(--one) * 10 + 9px); }
+    .aa-bay .aa-unroll .aa-tens, .aa-bay .aa-full .aa-tens { max-width: calc(var(--ten) * 5 + 8px); }
+    .aa-bay .aa-way { width: 56px; min-height: 56px; }
+    .aa-bay .aa-keep { width: 96px; }
+    .aa-bay .aa-way.aa-full { width: 100%; min-height: 0; order: 2; }
+    /* A kept way already shows the flag unrolled: there is no room for both. */
+    .aa-bay .aa-sign:has(.aa-keep.aa-full) .aa-unroll { display: none; }
+  }
+  /* Upright: more than ten dinghies go five and five side by side. */
+  @media (max-width: 500px) and (max-aspect-ratio: 1/1) {
+    .aa .hf-pens:has(.hf-row:nth-child(3):not(:disabled), .hf-row:nth-child(3) .hf-gap) { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+  /* Small upright: no Dollop, and the boats to load from sit beside the bell. */
+  @media (max-height: 600px) and (max-aspect-ratio: 1/1) {
+    .aa-two { padding-bottom: 6px; }
+    .aa-bay { padding-bottom: 18px; }
+    .aa-bay > .aa-dollop, .aa-two > .aa-dollop { display: none; }
+    .hb-stage:has(.aa-bay) .hb-foot { position: absolute; right: 0; bottom: 0; }
+    .aa-bay .aa-load { justify-content: flex-start; }
+    .aa-bay .aa-cloth { height: 62px; margin: 0 0 2px; border-width: 4px; }
+    .aa-bay .aa-numeral { font-size: 46px; }
+    .aa-bay .aa-numeral.aa-three { font-size: 40px; }
+    .aa-bay .aa-word { font-size: min(21cqw, 36cqh); }
+    .aa-bay .hf-source { height: 64px; }
+    .aa-two .aa-cloth { height: 64px; margin: 0; }
+    .aa-two .aa-numeral { font-size: 48px; }
+  }
+  /* Low and wide: the flag has the whole left side; the boats to load from go under the sea. */
+  @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+    .aa-bay { grid-template: "sign sea" minmax(0, 1fr) "sign load" auto / 176px minmax(0, 1fr); padding-left: 4px; }
+    .aa-bay .aa-load { justify-content: center; }
+    .aa-bay .aa-sea { margin-bottom: 0; }
+    .aa-bay .aa-sign { align-content: flex-start; }
+    .aa-bay .aa-cloth, .aa-bay .aa-horn { width: 100px; height: 66px; }
+    .aa-bay .aa-numeral { font-size: 46px; }
+    .aa-bay .aa-numeral.aa-three { font-size: 38px; }
+    .aa-bay .aa-unroll, .aa-bay .aa-way.aa-full { --ten: 30px; --one: 24px; }
+    .aa-bay .aa-unroll .aa-ones, .aa-bay .aa-full .aa-ones { max-width: calc(var(--one) * 7 + 6px); }
+    .aa-bay .aa-way { width: 56px; }
+    .aa-bay .aa-keep { width: 96px; }
+    .aa-bay .aa-way.aa-full { width: 100%; }
+    .aa-bay .aa-sign:has(.aa-second.aa-full) .aa-flagbtn { display: none; }
+    /* Two boats side by side, each wide enough for its Bobs. */
+    .aa-two { grid-template: "sign sea" minmax(0, 1fr) "sign load" auto / 128px minmax(0, 1fr); padding: 0 4px; gap: 0; }
+    .aa-two .aa-cloth { width: 104px; height: 84px; }
+    .aa-two .aa-numeral { font-size: 54px; }
+    .aa-two .hf-fleet { align-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<script src="../../kit/characters.js"></script>
+<script src="../../kit/scene.js"></script>
+<script src="../../kit/places.js"></script>
+<script src="../../kit/props.js"></script>
+<script src="../../kit/sound.js"></script>
+<script src="../../kit/voice.js"></script>
+<script src="../../kit/stops.js"></script>
+<script src="../../kit/frame.js"></script>
+<script src="../../kit/play.js"></script>
+<script src="questions.js"></script>
+<script src="questions-more.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

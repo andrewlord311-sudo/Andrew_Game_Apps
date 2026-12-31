@@ -1,0 +1,391 @@
+{
+ "title": "Time Signatures",
+ "titleAt": "time",
+ "nugget": 28,
+ "game": "Decode the Time Signature",
+ "gameFile": "decode_the_time_signature.html",
+ "todayLead": "Today we are going to learn about",
+ "beats": [],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "rc1": 0.5,
+  "a1": 4.8,
+  "a2": 4.8,
+  "q3ask": 0.2,
+  "a3": 5.0,
+  "qwell": 1.2
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today <break time=\"0.3s\" /> we are going to learn about… <break time=\"0.4s\" /> time signatures!",
+   "show": "Today we are going to learn about… time signatures!",
+   "speed": 0.88
+  },
+  {
+   "id": "remember",
+   "who": "melody",
+   "text": "Remember the beat? <break time=\"0.5s\" /> We count four beats in every bar.",
+   "show": "Remember the beat? We count four beats in every bar.",
+   "src": "../video16/remember"
+  },
+  {
+   "id": "rc1",
+   "who": "melody",
+   "text": "One.",
+   "src": "../video5/c1"
+  },
+  {
+   "id": "rc2",
+   "who": "melody",
+   "text": "Two.",
+   "src": "../video5/c2"
+  },
+  {
+   "id": "rc3",
+   "who": "melody",
+   "text": "Three.",
+   "src": "../video5/c3"
+  },
+  {
+   "id": "rc4",
+   "who": "melody",
+   "text": "Four.",
+   "src": "../video5/c4"
+  },
+  {
+   "id": "three",
+   "who": "barnaby",
+   "text": "But some music… <break time=\"0.5s\" /> has only three beats in a bar.",
+   "show": "But some music… has only three beats in a bar.",
+   "src": "../video26/three",
+   "speed": 0.88
+  },
+  {
+   "id": "code1",
+   "who": "barnaby",
+   "text": "At the very start of the music… <break time=\"0.5s\" /> there are two little numbers.",
+   "show": "At the very start of the music… there are two little numbers.",
+   "speed": 0.88
+  },
+  {
+   "id": "code2",
+   "who": "melody",
+   "text": "Together, <break time=\"0.4s\" /> they are called the time signature.",
+   "show": "Together, they are called the time signature.",
+   "speed": 0.88
+  },
+  {
+   "id": "code3",
+   "who": "barnaby",
+   "text": "It is like a secret code!",
+   "speed": 0.8
+  },
+  {
+   "id": "top4",
+   "who": "melody",
+   "text": "The top number of the time signature says… <break time=\"0.4s\" /> how many beats are in each bar. <break time=\"0.6s\" /> Here, four.",
+   "show": "The top number of the time signature says… how many beats are in each bar. Here, four.",
+   "speed": 0.88
+  },
+  {
+   "id": "bot4",
+   "who": "barnaby",
+   "text": "The bottom number of the time signature says… <break time=\"0.4s\" /> what kind of beat. <break time=\"0.6s\" /> A four means… <break time=\"0.5s\" /> crotchets, <break time=\"0.4s\" /> or quarter notes.",
+   "show": "The bottom number of the time signature says… what kind of beat. A four means… crotchets, or quarter notes.",
+   "speed": 0.88
+  },
+  {
+   "id": "name44",
+   "who": "melody",
+   "text": "Four crotchet beats in every bar… <break time=\"0.5s\" /> this time signature is called four-four time. <break time=\"0.5s\" /> Like a march!",
+   "show": "Four crotchet beats in every bar… this time signature is called four-four time. Like a march!",
+   "speed": 0.88
+  },
+  {
+   "id": "sig3",
+   "who": "barnaby",
+   "text": "Change the top number to three… <break time=\"0.5s\" /> and there are three beats. <break time=\"0.6s\" /> This time signature is called three-four time.",
+   "show": "Change the top number to three… and there are three beats. This time signature is called three-four time.",
+   "speed": 0.88
+  },
+  {
+   "id": "later",
+   "who": "melody",
+   "text": "Later, we will meet other time signatures. <break time=\"0.6s\" /> A bottom two means minim beats. <break time=\"0.5s\" /> A bottom eight means quaver beats.",
+   "show": "Later, we will meet other time signatures. A bottom two means minim beats. A bottom eight means quaver beats.",
+   "speed": 0.88
+  },
+  {
+   "id": "yourturn28",
+   "who": "barnaby",
+   "text": "Your turn! <break time=\"0.4s\" /> Can you crack the code?",
+   "show": "Your turn! Can you crack the code?",
+   "speed": 0.88
+  },
+  {
+   "id": "q1ask",
+   "who": "melody",
+   "text": "The time signature has a top four. How many beats are in each bar?",
+   "speed": 0.8
+  },
+  {
+   "id": "a1",
+   "who": "barnaby",
+   "text": "Four!",
+   "speed": 0.85,
+   "prev": "The time signature has a top four. How many beats are in each bar?"
+  },
+  {
+   "id": "q2ask",
+   "who": "barnaby",
+   "text": "The time signature has a bottom four. What kind of beat is it?",
+   "speed": 0.88
+  },
+  {
+   "id": "a2",
+   "who": "melody",
+   "text": "Crotchets! Also called quarter notes!",
+   "speed": 0.85,
+   "prev": "The time signature has a bottom four. What kind of beat is it?"
+  },
+  {
+   "id": "q3ask",
+   "who": "melody",
+   "text": "Three crotchet beats in a bar. What is the time signature?",
+   "speed": 0.88
+  },
+  {
+   "id": "a3",
+   "who": "barnaby",
+   "text": "Three-four!",
+   "speed": 0.85,
+   "prev": "Three crotchet beats in a bar. What is the time signature?"
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "game28",
+   "who": "barnaby",
+   "text": "Play Decode the Time Signature <break time=\"0.3s\" /> and crack the code!",
+   "show": "Play Decode the Time Signature and crack the code!",
+   "speed": 0.88
+  },
+  {
+   "id": "sub28",
+   "who": "melody",
+   "text": "Grown-ups, <break time=\"0.4s\" /> subscribe so you never miss a Nugget. <break time=\"0.5s\" /> New ones every Wednesday and Saturday.",
+   "show": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "v28rem",
+   "clips": [
+    "remember",
+    "rc1",
+    "rc2",
+    "rc3",
+    "rc4"
+   ],
+   "lead": 0.5,
+   "gap": 0.05,
+   "tail": 3.0
+  },
+  {
+   "id": "v28three",
+   "clips": [
+    "three"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.0
+  },
+  {
+   "id": "v28code",
+   "clips": [
+    "code1"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v28code2",
+   "clips": [
+    "code2",
+    "code3"
+   ],
+   "lead": 0.5,
+   "gap": 0.8,
+   "tail": 3.5
+  },
+  {
+   "id": "v28top",
+   "clips": [
+    "top4"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.0
+  },
+  {
+   "id": "v28bot",
+   "clips": [
+    "bot4"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.0
+  },
+  {
+   "id": "v28n44",
+   "clips": [
+    "name44"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.5
+  },
+  {
+   "id": "v28n34",
+   "clips": [
+    "sig3"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.5
+  },
+  {
+   "id": "v28later",
+   "clips": [
+    "later"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.0
+  },
+  {
+   "id": "v28turn",
+   "clips": [
+    "yourturn28"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.5
+  },
+  {
+   "id": "v28q1",
+   "clips": [
+    "q1ask",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.8
+  },
+  {
+   "id": "v28q2",
+   "clips": [
+    "q2ask",
+    "a2"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.8
+  },
+  {
+   "id": "v28q3",
+   "clips": [
+    "q3ask",
+    "a3",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.4
+  },
+  {
+   "id": "outro28",
+   "clips": [
+    "game1",
+    "game28"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.6
+  },
+  {
+   "id": "outro28b",
+   "clips": [
+    "sub28",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "tick",
+   "clip": "a1",
+   "off": -0.2
+  },
+  {
+   "kind": "tick",
+   "clip": "a2",
+   "off": -0.2
+  },
+  {
+   "kind": "pop",
+   "clip": "a3",
+   "off": -0.2
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell",
+   "off": -0.1
+  }
+ ]
+}

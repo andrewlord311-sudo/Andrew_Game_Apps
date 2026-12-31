@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The chess ladder: small boards first</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Small-board chess games for children, one rung at a time.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="../games/kit/chess.css">
+</head>
+<body>
+<h1>The chess ladder</h1>
+<p>Start at the top. Win two levels to open the next rung.</p>
+<div class="rungs" id="rungs"></div>
+<div class="bar"><button class="btn" id="unlock"></button></div>
+<p><a href="/chess/">All the games</a> · <a href="/privacy/">Privacy</a></p>
+<script src="../games/kit/common.js"></script>
+<script>var Mini = null;</script>
+<script src="../games/kit/ladder.js"></script>
+<script>ladderMap([{"id": "hexapawn", "title": "Hexapawn", "size": "3×3", "piece": "P", "about": "Three pawns each.", "href": "../games/hexapawn/index.html"}, {"id": "octopawn", "title": "Four Pawns", "size": "4×4", "piece": "P", "about": "Four pawns each.", "href": "../games/octopawn/index.html"}, {"id": "last-piece", "title": "Last Piece Standing", "size": "4×4", "piece": "N", "about": "A puzzle: take until one is left.", "href": "../games/last-piece/index.html"}, {"id": "first-capture", "title": "First Capture Wins", "size": "5×5", "piece": "R", "about": "No pawns, no kings. Take first!", "href": "../games/first-capture/index.html"}, {"id": "piece-v-pawns", "title": "One Piece against Pawns", "size": "5×5", "piece": "B", "about": "Rook, bishop, knight, queen.", "href": "../games/piece-v-pawns/index.html"}, {"id": "capture-the-flag", "title": "Capture the Flag", "size": "5×5", "piece": "P", "about": "A pawn battle.", "href": "../games/capture-the-flag/index.html"}, {"id": "first-kings", "title": "First Kings", "size": "5×6", "piece": "K", "about": "Kings join in: checkmate wins.", "href": "../games/first-kings/index.html"}, {"id": "six-by-six", "title": "Almost Chess", "size": "6×6", "piece": "Q", "about": "Everything except bishops.", "href": "../games/six-by-six/index.html"}]);</script>
+</body>
+</html>

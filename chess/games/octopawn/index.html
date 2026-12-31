@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Four Pawns: 4×4 chess for children</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A small-board chess game for ages 5 to 8.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="../kit/chess.css">
+</head>
+<body>
+<h1>Four Pawns</h1>
+<div id="say" role="status" aria-live="polite"></div>
+<div id="info"></div>
+<div id="board" class="mini" aria-label="Chess board"></div>
+<div class="bar">
+  <button class="btn go" id="next" hidden>Next</button>
+  <button class="btn" id="again">Start again</button>
+  <button class="btn" id="show">Show me</button>
+  <button class="btn" id="sound" aria-pressed="true">Sound on</button>
+</div>
+<p><a href="../../ladder/index.html">The ladder</a> · <a href="/privacy/">Privacy</a></p>
+<script src="../kit/common.js"></script>
+<script src="../kit/mini.js"></script>
+<script src="../kit/ladder.js"></script>
+<script>
+ladderGame({"id": "octopawn", "mode": "race", "levels": [{"say": "Four against four. Pawns take slantwise.", "rows": ["pppp", "....", "....", "PPPP"], "depth": 1, "slip": 0.7}, {"say": "Black is thinking harder now.", "rows": ["pppp", "....", "....", "PPPP"], "depth": 2, "slip": 0.25}, {"say": "The clever one. Look before you move!", "rows": ["pppp", "....", "....", "PPPP"], "depth": 20, "slip": 0}]});
+</script>
+</body>
+</html>

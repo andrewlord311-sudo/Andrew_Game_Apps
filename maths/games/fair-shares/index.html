@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A free sharing game: doubles, equal groups, times tables and division with biscuits.">
+<link rel="canonical" href="https://melodyandbarnaby.com/maths/games/fair-shares/">
+<title>Fair Shares | Tenpenny Harbour</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../kit/harbour.css">
+<style>
+  /* Play: game.js puts each part on the picnic: the order above the cloth, the biscuits on it, tin and keys below or beside. */
+  .fs, .fs > * { pointer-events: none; }
+  .fs button { pointer-events: auto; }
+  .fs-card, .fs-main, .fs-ctl, .fs-snick { position: fixed; box-sizing: border-box; min-height: 0; }
+  .fs-card { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+  .fs-ctl { display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 8px; }
+  .fs-ctl .sh-tin { max-width: 100%; }
+  /* Deal first, then say how many: the number keys come when the tin is empty. */
+  .fs-ctl:has(.sh-tin i) .fs-pad, .fs-ctl:has(.fs-pad) .sh-tin:not(:has(i)) { display: none; }
+  .fs-box { position: absolute; inset: 0; }
+  /* The tin and the "+1" key stay on one line, clear of the bell. */
+  .fs-ctl:has(.fs-copy) { flex-wrap: nowrap; }
+  .fs-ctl:has(.fs-copy) .sh-tin { flex: 0 1 auto; }
+  @media (max-width: 420px) { .fs-ctl:has(.fs-copy) .sh-tin { padding: 3px 6px; min-width: 0; } .fs-ctl:has(.fs-copy) .sh-tin i { width: 12px !important; height: 12px !important; } }
+  .fs-asked { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #fffdf7; border: 2px solid #2b2250; border-radius: 50%; box-sizing: border-box; font: 400 1.1rem/1 "Fredoka One", sans-serif; color: #2b2250; }
+  @media (orientation: portrait) { .hb-stage[data-fs=pad] .hb-foot { position: absolute; right: 2px; bottom: 4px; } }
+  .is-wide .fs-ctl { flex-direction: column; flex-wrap: nowrap; justify-content: center; }
+
+  /* Snick only ever goes sideways. */
+  .hb-snick.hb-is-happy .hb-breathe, .hb-snick.hb-is-oops .hb-breathe { animation: fs-side .5s ease-in-out 3; }
+  .hb-snick .hb-breathe { animation-name: fs-scuttle; animation-duration: 4s; }
+  @keyframes fs-side { 25% { transform: translateX(-7%); } 75% { transform: translateX(7%); } }
+  @keyframes fs-scuttle { from { transform: translateX(-2%); } to { transform: translateX(2%); } }
+
+  .fs-order { background: #fffdf7; border: 4px solid #2b2250; border-radius: 20px; padding: 4px 16px; min-height: 58px; display: flex; align-items: center; gap: 12px; font: 400 2.2rem/1 "Fredoka One", sans-serif; color: #2b2250; white-space: nowrap; }
+  button.fs-order { cursor: pointer; }
+  .fs-order svg { display: block; }
+  .fs-mini { display: flex; }
+  .fs-mini svg { width: 30px; height: 30px; }
+  .fs-sum { background: #fffdf7; border: 4px solid #2b2250; border-radius: 20px; padding: 4px 14px; min-height: 54px; display: flex; align-items: center; justify-content: center; gap: .28em; font: 400 clamp(1.7rem, 6vmin, 3rem)/1 "Fredoka One", sans-serif; color: #2b2250; white-space: nowrap; }
+  .fs-slot { display: inline-flex; align-items: center; justify-content: center; min-width: 1.3em; height: 1.3em; padding: 0 .1em; border: 3px dashed #2b2250; border-radius: 12px; background: #fff3c4; }
+  button.fs-slot { font: inherit; color: inherit; cursor: pointer; min-width: 52px; min-height: 52px; margin: 0; }
+
+  /* Keys: chunky painted wood, pressed like any harbour button. */
+  .hb-btn.fs-key { min-width: 64px; min-height: 64px; margin: 0; padding: 2px 6px; border: 4px solid #2b2250; border-radius: 20px; flex-direction: column; gap: 0;
+    background: linear-gradient(#ffe3ae, #f2bd6c); box-shadow: inset 0 3px 0 rgba(255,255,255,.65), inset 0 -4px 0 rgba(154,86,30,.35), 0 5px 0 #9c5f2b; color: #2b2250; font: 400 2rem/1 "Fredoka One", sans-serif; }
+  .hb-btn.fs-key:active { transform: translateY(4px); box-shadow: 0 1px 0 #9c5f2b; }
+  .hb-btn.fs-key.is-on { background: linear-gradient(#fff27a, #ffc737); outline: 5px solid #fff; }
+  .hb-btn.fs-key:disabled { opacity: .45; }
+  .fs-pad { display: grid; grid-template-columns: repeat(4, 64px); grid-auto-rows: 64px; gap: 6px; padding-bottom: 5px; }
+  .fs-pad .fs-wide { grid-column: span 2; }
+  @media (orientation: landscape) and (min-height: 500px) { .fs-pad { grid-template-columns: repeat(2, 64px); } .fs-pad .fs-wide { grid-column: span 2; } }
+  .fs-tiles, .fs-cards { display: flex; gap: 8px; }
+  .is-wide .fs-tiles, .is-wide .fs-cards { flex-direction: column; }
+  .fs-tiles .fs-key { width: clamp(64px, 18vw, 100px); height: 64px; font-size: 2.4rem; }
+  .fs-tiles .fs-pair { width: clamp(100px, 28vw, 136px); height: 76px; font-size: 1.2rem; }
+  .fs-pair span { display: flex; align-items: flex-end; }
+  @media (max-height: 360px) and (orientation: landscape) {
+    .fs-pad { grid-template-columns: repeat(4, 52px); grid-auto-rows: 52px; gap: 4px; }
+    .fs-pad .hb-btn.fs-key { min-width: 52px; min-height: 52px; }
+    .fs-tiles { gap: 4px; }
+    .fs-tiles .fs-key { height: 52px; min-height: 52px; }
+    .fs-tiles .fs-pair { height: 70px; }
+  }
+  .fs-pair span svg { width: 30px; height: 32px; }
+  .fs-pair span i { width: 12px; }
+  .hb-btn.fs-copy { width: 108px; height: 72px; }
+  .hb-btn.fs-num { width: 76px; height: 72px; font-size: 2.6rem; }
+  .fs-hover .hb-hand.tap { transform: none; }
+  .fs-ctl:has(.fs-cards:not([style*=none])) .sh-tin { width: 96px !important; min-width: 96px; }
+  @media (max-width: 360px) { .hb-btn.fs-num { width: 64px; height: 64px; } .fs-cards { gap: 6px; } }
+  /* Low screens: the three numbers side by side, above the bell. */
+  @media (max-height: 500px) and (orientation: landscape) { .is-wide .fs-cards { flex-direction: row; gap: 6px; } .hb-btn.fs-num { width: 64px; height: 64px; } }
+  .fs-mp { position: relative; display: block; width: 86px; height: 60px; flex: none; }
+  .fs-mp > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fs-mp > b svg { width: 100%; height: 100%; display: block; }
+  .fs-copy .fs-mp { width: 64px; height: 45px; }
+
+  /* Two sides to compare. */
+  .fs-sums { display: flex; justify-content: space-around; align-items: flex-end; width: 100%; max-width: 640px; }
+  .fs-head { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .fs-head > .fs-sum { font-size: clamp(1.4rem, 5vmin, 2.6rem); min-height: 44px; padding: 2px 10px; }
+  .fs-two { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; }
+  .fs-two > .fs-slot { align-self: center; font: 400 2rem "Fredoka One", sans-serif; min-width: 46px; min-height: 52px; }
+  .fs-side { position: relative; min-height: 0; min-width: 0; }
+  .hb-btn.fs-turn { min-height: 52px; min-width: 64px; }
+  .fs-two.is-stacked { grid-template: minmax(0, 1fr) auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .fs-two.is-stacked > .fs-slot { justify-self: center; min-height: 48px; }
+  .fs-sums.is-stacked { flex-direction: column; align-items: center; gap: 6px; }
+  .fs-sums.is-stacked .fs-head { flex-direction: row; }
+  @media (max-width: 360px) {
+    .fs-pad { grid-template-columns: repeat(4, 52px); grid-auto-rows: 52px; }
+    .hb-btn.fs-pad, .fs-pad .hb-btn.fs-key { min-width: 52px; min-height: 52px; }
+    .hb-finish .hb-row { flex-wrap: nowrap; gap: 8px; }
+  }
+  .fs-crowd { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: flex-start; margin: 0 auto; }
+  .fs-crowd > span { position: relative; width: var(--c); height: var(--c); }
+  .fs-crowd svg { width: 100%; height: 100%; display: block; }
+  .fs-crowd b { position: absolute; right: -4%; bottom: -4%; width: 62%; height: 62%; }
+
+  /* Odd and even: tens in pairs, then the ones. */
+  .fs-bobs { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 8px; }
+  .fs-ten { display: flex; background: rgba(255, 253, 247, .85); border: 3px solid #2b2250; border-radius: 14px; padding: 2px; }
+  .fs-two-up { display: flex; flex-direction: column; justify-content: flex-start; width: var(--c); height: calc(var(--c) * 2.14); border: 3px solid transparent; box-sizing: content-box; border-radius: 999px; }
+  .fs-two-up i { display: block; transform: translate(34%, 12%); transition: transform .45s ease-in-out; }
+  .fs-two-up i + i { transform: translate(-30%, -4%); }
+  .fs-two-up:nth-child(even) i { transform: translate(22%, -2%); }
+  .fs-two-up:nth-child(even) i + i { transform: translate(-36%, 10%); }
+  .fs-two-up.is-walking i, .fs-two-up.is-lone i, .fs-two-up.is-paired i { transform: none !important; }
+  .fs-two-up.is-walking svg { animation: fs-step .22s ease-in-out 2 alternate; }
+  @keyframes fs-step { to { transform: rotate(9deg) translateY(-6%); } }
+  .fs-two-up svg { width: var(--c); height: calc(var(--c) * 1.07); }
+  .fs-two-up.is-paired { border-color: #2b2250; background: #fff27a; }
+  .fs-two-up.is-lone { border-color: #e4572e; border-style: dashed; }
+  .fs-two-up.is-lone svg { animation: fs-look 1.2s ease-in-out infinite; }
+  @keyframes fs-look { 25% { transform: translateX(-12%) rotate(-10deg); } 75% { transform: translateX(12%) rotate(10deg); } }
+
+  @media (max-height: 500px) and (orientation: landscape) {
+    .fs-sum, .fs-order { min-height: 40px; font-size: 1.5rem; }
+    .fs-order { min-height: 52px; }
+    .hb-btn.fs-turn { min-height: 52px; }
+    .fs-card .fs-sum { padding-top: 0; padding-bottom: 0; }
+    .fs-head { flex-direction: row; }
+  }
+
+  /* Watch me and your turn: a number under each plate, both ringed when the same; a tray that is tapped to count it. */
+  .fs-count { position: absolute; z-index: 2; transform: translate(-50%, -50%); min-width: 1.5em; box-sizing: border-box; padding: 0 .25em; text-align: center; border: 3px solid #2b2250; border-radius: 999px; background: #fffdf7; color: #2b2250; font: 400 1.6rem/1.4 "Fredoka One", sans-serif; pointer-events: none; }
+  .fs-count.is-level { background: #ffc02e; }
+  .fs-equal { font-size: 2rem; }
+  .sh-place.is-level .sh-plate { filter: drop-shadow(0 0 3px #ffc02e) drop-shadow(0 0 7px #ffc02e) drop-shadow(0 0 2px #2b2250); }
+  .fs .fs-countable { pointer-events: auto; cursor: pointer; }
+  .fs-n.is-met { background: #fff27a; border-radius: 12px; }
+  .fs-crowd > span.is-waiting { outline: 3px dashed #2b2250; border-radius: 50%; }
+
+  /* Pictures: cover, between stages, finish. All on the cloth. */
+  .fs-tale { position: absolute; inset: 0; }
+  .fs-host, .fs-guest, .fs-dish, .fs-bit { position: absolute; }
+  .fs-dish > svg, .fs-bit > svg, .fs-host > svg, .fs-guest > svg { width: 100%; height: 100%; overflow: visible; }
+  .fs-feed { position: absolute; z-index: 3; pointer-events: auto; border: 4px solid #2b2250; border-radius: 50%; background: #fff27a; padding: 8px; cursor: pointer; }
+  .fs-feed svg { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<script src="../../kit/characters.js"></script>
+<script src="../../kit/props.js"></script>
+<script src="../../kit/scene.js"></script>
+<script src="../../kit/places.js"></script>
+<script src="../../kit/sound.js"></script>
+<script src="../../kit/voice.js"></script>
+<script src="../../kit/stops.js"></script>
+<script src="../../kit/share.js"></script>
+<script src="../../kit/play.js"></script>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

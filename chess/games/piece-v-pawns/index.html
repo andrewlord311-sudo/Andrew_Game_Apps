@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Piece against Pawns: 5×5 chess for children</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A small-board chess game for ages 5 to 8.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="../kit/chess.css">
+</head>
+<body>
+<h1>One Piece against Pawns</h1>
+<div id="say" role="status" aria-live="polite"></div>
+<div id="info"></div>
+<div id="board" class="mini" aria-label="Chess board"></div>
+<div class="bar">
+  <button class="btn go" id="next" hidden>Next</button>
+  <button class="btn" id="again">Start again</button>
+  <button class="btn" id="show">Show me</button>
+  <button class="btn" id="sound" aria-pressed="true">Sound on</button>
+</div>
+<p><a href="../../ladder/index.html">The ladder</a> · <a href="/privacy/">Privacy</a></p>
+<script src="../kit/common.js"></script>
+<script src="../kit/mini.js"></script>
+<script src="../kit/ladder.js"></script>
+<script>
+ladderGame({"id": "piece-v-pawns", "mode": "pawns", "levels": [{"say": "Rook against pawns. Take them all before one gets to your end!", "rows": [".....", "..ppp", ".....", ".....", "...R."], "depth": 1, "slip": 0.5}, {"say": "Bishop against two pawns.", "rows": [".....", "p.p..", ".....", ".....", "...B."], "depth": 2, "slip": 0.3}, {"say": "Knight against two pawns. Hop to stop them.", "rows": [".....", "pp...", ".....", ".....", "....N"], "depth": 2, "slip": 0.3}, {"say": "Queen against five pawns. Take them safely, one by one.", "rows": [".....", "ppppp", ".....", ".....", "....Q"], "depth": 2, "slip": 0.1}]});
+</script>
+</body>
+</html>

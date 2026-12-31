@@ -1,0 +1,622 @@
+{
+ "title": "Ledger Lines",
+ "titleAt": "ledger",
+ "nugget": 30,
+ "game": "Ledger Line Climb",
+ "gameFile": "ledger_line_climb.html",
+ "todayLead": "Today we are going to learn about",
+ "beats": [],
+ "shared": [
+  {
+   "id": "opener",
+   "who": "melody",
+   "text": "Welcome to Melody and Barnaby's Music Nuggets!"
+  },
+  {
+   "id": "game1",
+   "who": "melody",
+   "text": "Now it's your turn!"
+  },
+  {
+   "id": "bye",
+   "who": "melody",
+   "text": "See you for the next Nugget!"
+  }
+ ],
+ "gapOverride": {
+  "a1": 4.8,
+  "a2": 4.8,
+  "q3ask": 0.2,
+  "a3": 5.0,
+  "qwell": 1.2
+ },
+ "clips": [
+  {
+   "id": "today",
+   "who": "barnaby",
+   "text": "Today <break time=\"0.3s\" /> we are going to learn about… <break time=\"0.4s\" /> ledger lines!",
+   "show": "Today we are going to learn about… ledger lines!",
+   "speed": 0.88
+  },
+  {
+   "id": "rem30",
+   "who": "melody",
+   "text": "Remember the stave? <break time=\"0.5s\" /> Five lines… <break time=\"0.5s\" /> and four spaces.",
+   "show": "Remember the stave? Five lines… and four spaces.",
+   "speed": 0.88
+  },
+  {
+   "id": "topF",
+   "who": "barnaby",
+   "text": "The top line is… <break time=\"0.4s\" /> F.",
+   "show": "The top line is… F.",
+   "speed": 0.88
+  },
+  {
+   "id": "topG",
+   "who": "melody",
+   "text": "The space above it is… <break time=\"0.4s\" /> G.",
+   "show": "The space above it is… G.",
+   "speed": 0.88
+  },
+  {
+   "id": "high30",
+   "who": "barnaby",
+   "text": "What if the tune climbs even higher?",
+   "speed": 0.88
+  },
+  {
+   "id": "led1",
+   "who": "melody",
+   "text": "There is no line <break time=\"0.4s\" /> for this note to sit on!",
+   "speed": 0.8
+  },
+  {
+   "id": "led2",
+   "who": "barnaby",
+   "text": "So the music borrows… <break time=\"0.4s\" /> a tiny extra line.",
+   "show": "So the music borrows… a tiny extra line.",
+   "speed": 0.88
+  },
+  {
+   "id": "led3",
+   "who": "melody",
+   "text": "It is called… <break time=\"0.4s\" /> a ledger line.",
+   "show": "It is called… a ledger line.",
+   "speed": 0.88
+  },
+  {
+   "id": "ledA",
+   "who": "barnaby",
+   "text": "This note is… <break time=\"0.4s\" /> A.",
+   "show": "This note is… A.",
+   "speed": 0.88
+  },
+  {
+   "id": "down1",
+   "who": "melody",
+   "text": "Now let us go down.",
+   "speed": 0.8
+  },
+  {
+   "id": "lowE",
+   "who": "barnaby",
+   "text": "The bottom line is… <break time=\"0.4s\" /> E.",
+   "show": "The bottom line is… E.",
+   "speed": 0.88
+  },
+  {
+   "id": "lowD",
+   "who": "melody",
+   "text": "The space below is… <break time=\"0.4s\" /> D.",
+   "show": "The space below is… D.",
+   "speed": 0.88
+  },
+  {
+   "id": "lowC",
+   "who": "barnaby",
+   "text": "And below that, <break time=\"0.4s\" /> on a ledger line… <break time=\"0.5s\" /> is Middle C!",
+   "show": "And below that, on a ledger line… is Middle C!",
+   "speed": 0.88
+  },
+  {
+   "id": "midC",
+   "who": "melody",
+   "text": "It is the same Middle C that you find… <break time=\"0.4s\" /> in the middle of the piano!",
+   "show": "It is the same Middle C that you find… in the middle of the piano!",
+   "speed": 0.8
+  },
+  {
+   "id": "keep1",
+   "who": "barnaby",
+   "text": "The letters just keep counting.",
+   "speed": 0.88
+  },
+  {
+   "id": "upB",
+   "who": "melody",
+   "text": "Above A is… <break time=\"0.4s\" /> B.",
+   "show": "Above A is… B.",
+   "speed": 0.88
+  },
+  {
+   "id": "upC",
+   "who": "barnaby",
+   "text": "And a second ledger line holds… <break time=\"0.4s\" /> C.",
+   "show": "And a second ledger line holds… C.",
+   "speed": 0.88
+  },
+  {
+   "id": "dnB",
+   "who": "melody",
+   "text": "Below Middle C is… <break time=\"0.4s\" /> B.",
+   "show": "Below Middle C is… B.",
+   "speed": 0.88
+  },
+  {
+   "id": "dnA",
+   "who": "barnaby",
+   "text": "And a second ledger line below holds… <break time=\"0.4s\" /> A.",
+   "show": "And a second ledger line below holds… A.",
+   "speed": 0.88
+  },
+  {
+   "id": "short30",
+   "who": "melody",
+   "text": "A ledger line is short… <break time=\"0.4s\" /> just wide enough for one note.",
+   "show": "A ledger line is short… just wide enough for one note.",
+   "speed": 0.88
+  },
+  {
+   "id": "yourturn30",
+   "who": "barnaby",
+   "text": "Your turn! <break time=\"0.4s\" /> Can you name the notes?",
+   "show": "Your turn! Can you name the notes?",
+   "speed": 0.88
+  },
+  {
+   "id": "q1ask",
+   "who": "melody",
+   "text": "Which note is this?",
+   "speed": 0.85
+  },
+  {
+   "id": "a1",
+   "who": "barnaby",
+   "text": "Middle C!",
+   "speed": 0.85,
+   "prev": "Which note is this?"
+  },
+  {
+   "id": "q2ask",
+   "who": "barnaby",
+   "text": "And this one, above the stave?",
+   "speed": 0.85
+  },
+  {
+   "id": "a2",
+   "who": "melody",
+   "text": "A!",
+   "speed": 0.85,
+   "prev": "And this one, above the stave?"
+  },
+  {
+   "id": "q3ask",
+   "who": "melody",
+   "text": "And this one, on the second ledger line above?",
+   "speed": 0.85
+  },
+  {
+   "id": "a3",
+   "who": "barnaby",
+   "text": "C!",
+   "speed": 0.85,
+   "prev": "And this one, on the second ledger line above?"
+  },
+  {
+   "id": "qwell",
+   "who": "barnaby",
+   "text": "You've got it!",
+   "src": "../video2/qwell"
+  },
+  {
+   "id": "fin1",
+   "who": "melody",
+   "text": "That was the last Nugget of Season One!",
+   "show": "That was the last Nugget of Season One!",
+   "speed": 0.8
+  },
+  {
+   "id": "fin2",
+   "who": "barnaby",
+   "text": "You have learned the beat… <break time=\"0.4s\" /> the notes… <break time=\"0.4s\" /> the stave… <break time=\"0.4s\" /> the keys… <break time=\"0.4s\" /> the time signature… <break time=\"0.4s\" /> and the home note.",
+   "show": "You have learned the beat… the notes… the stave… the keys… the time signature… and the home note.",
+   "speed": 0.88
+  },
+  {
+   "id": "fin3",
+   "who": "melody",
+   "text": "Season Two starts on Saturday! <break time=\"0.4s\" /> We will learn to play the C major scale.",
+   "show": "Season Two starts on Saturday! We will learn to play the C major scale.",
+   "speed": 0.88
+  },
+  {
+   "id": "game30",
+   "who": "barnaby",
+   "text": "Play Ledger Line Climb <break time=\"0.3s\" /> and name the notes above and below the stave!",
+   "show": "Play Ledger Line Climb and name the notes above and below the stave!",
+   "speed": 0.88
+  },
+  {
+   "id": "sub30",
+   "who": "melody",
+   "text": "Grown-ups, <break time=\"0.4s\" /> subscribe so you never miss a Nugget. <break time=\"0.5s\" /> New ones every Wednesday and Saturday.",
+   "show": "Grown-ups, subscribe so you never miss a Nugget. New ones every Wednesday and Saturday.",
+   "src": "../video12/sub12"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "opener",
+   "clips": [
+    "opener"
+   ],
+   "lead": 0.8,
+   "gap": 0.0,
+   "tail": 0.8
+  },
+  {
+   "id": "today",
+   "clips": [
+    "today"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 2.0
+  },
+  {
+   "id": "v30rem",
+   "clips": [
+    "rem30"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v30top",
+   "clips": [
+    "topF",
+    "topG"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 2.6
+  },
+  {
+   "id": "v30high",
+   "clips": [
+    "high30",
+    "led1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 3.0
+  },
+  {
+   "id": "v30led",
+   "clips": [
+    "led2",
+    "led3",
+    "ledA"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 3.0
+  },
+  {
+   "id": "v30low",
+   "clips": [
+    "down1",
+    "lowE",
+    "lowD"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 2.0
+  },
+  {
+   "id": "v30low2",
+   "clips": [
+    "lowC"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.0
+  },
+  {
+   "id": "v30mid",
+   "clips": [
+    "midC"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.0
+  },
+  {
+   "id": "v30up",
+   "clips": [
+    "keep1",
+    "upB",
+    "upC"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 2.8
+  },
+  {
+   "id": "v30dn",
+   "clips": [
+    "dnB",
+    "dnA"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 2.8
+  },
+  {
+   "id": "v30short",
+   "clips": [
+    "short30"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 4.0
+  },
+  {
+   "id": "v30turn",
+   "clips": [
+    "yourturn30"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.5
+  },
+  {
+   "id": "v30q1",
+   "clips": [
+    "q1ask",
+    "a1"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.8
+  },
+  {
+   "id": "v30q2",
+   "clips": [
+    "q2ask",
+    "a2"
+   ],
+   "lead": 0.5,
+   "gap": 0.7,
+   "tail": 1.8
+  },
+  {
+   "id": "v30q3",
+   "clips": [
+    "q3ask",
+    "a3",
+    "qwell"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 1.4
+  },
+  {
+   "id": "v30fin",
+   "clips": [
+    "fin1",
+    "fin2"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 2.5
+  },
+  {
+   "id": "v30next",
+   "clips": [
+    "fin3"
+   ],
+   "lead": 0.5,
+   "gap": 0.0,
+   "tail": 3.5
+  },
+  {
+   "id": "outro30",
+   "clips": [
+    "game1",
+    "game30"
+   ],
+   "lead": 0.6,
+   "gap": 0.5,
+   "tail": 1.6
+  },
+  {
+   "id": "outro30b",
+   "clips": [
+    "sub30",
+    "bye"
+   ],
+   "lead": 0.5,
+   "gap": 0.6,
+   "tail": 3.4
+  }
+ ],
+ "events": [
+  {
+   "kind": "run",
+   "notes": [
+    "f5"
+   ],
+   "step": 1,
+   "clip": "topF",
+   "from": "end",
+   "off": -0.45,
+   "vol": 0.45,
+   "dur": 1.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "g5"
+   ],
+   "step": 1,
+   "clip": "topG",
+   "from": "end",
+   "off": -0.45,
+   "vol": 0.45,
+   "dur": 1.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "a5"
+   ],
+   "step": 1,
+   "clip": "high30",
+   "from": "end",
+   "off": 0.2,
+   "vol": 0.45,
+   "dur": 1.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "a5"
+   ],
+   "step": 1,
+   "clip": "ledA",
+   "from": "end",
+   "off": -0.45,
+   "vol": 0.45,
+   "dur": 1.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "e4"
+   ],
+   "step": 1,
+   "clip": "lowE",
+   "from": "end",
+   "off": -0.45,
+   "vol": 0.45,
+   "dur": 1.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "d4"
+   ],
+   "step": 1,
+   "clip": "lowD",
+   "from": "end",
+   "off": -0.45,
+   "vol": 0.45,
+   "dur": 1.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "lowC",
+   "from": "end",
+   "off": -0.45,
+   "vol": 0.45,
+   "dur": 1.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c4"
+   ],
+   "step": 1,
+   "clip": "midC",
+   "from": "end",
+   "off": -3.4,
+   "vol": 0.45,
+   "dur": 1.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "b5"
+   ],
+   "step": 1,
+   "clip": "upB",
+   "from": "end",
+   "off": -0.45,
+   "vol": 0.45,
+   "dur": 1.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "c6"
+   ],
+   "step": 1,
+   "clip": "upC",
+   "from": "end",
+   "off": -0.45,
+   "vol": 0.45,
+   "dur": 1.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "b3"
+   ],
+   "step": 1,
+   "clip": "dnB",
+   "from": "end",
+   "off": -0.45,
+   "vol": 0.45,
+   "dur": 1.6
+  },
+  {
+   "kind": "run",
+   "notes": [
+    "a3"
+   ],
+   "step": 1,
+   "clip": "dnA",
+   "from": "end",
+   "off": -0.45,
+   "vol": 0.45,
+   "dur": 1.6
+  },
+  {
+   "kind": "tick",
+   "clip": "a1",
+   "off": -0.2
+  },
+  {
+   "kind": "tick",
+   "clip": "a2",
+   "off": -0.2
+  },
+  {
+   "kind": "pop",
+   "clip": "a3",
+   "off": -0.2
+  },
+  {
+   "kind": "sparkle",
+   "clip": "qwell",
+   "off": -0.1
+  }
+ ]
+}
