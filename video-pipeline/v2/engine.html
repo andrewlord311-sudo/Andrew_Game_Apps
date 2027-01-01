@@ -2761,9 +2761,9 @@ function xCur(evs,t){let c=null;for(const e of evs){if(e.at-0.03<=t)c=e}return c
 function xStripBuild(r,top=96){const d=document.createElement('div');d.className='abs';d.style.cssText=`left:56px;width:1168px;top:${top}px;height:128px;border-radius:30px;background:rgba(255,255,255,.88);box-shadow:0 9px 0 rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center;gap:0;opacity:0`;r.appendChild(d);return {d,ln:null,cells:[]}}
 function xStripLine(S,evs){ // (re)build the cells for one line: bars of four beats, a finger circle over each word
   S.d.innerHTML='';S.cells=[];let beats=0,bar=null;
-  evs.forEach((e,i)=>{if(!bar||beats>=4){if(bar){const sep=document.createElement('div');sep.style.cssText='width:4px;height:86px;border-radius:2px;background:#241f3d;opacity:.22;margin:0 10px';S.d.appendChild(sep)}bar=document.createElement('div');bar.style.cssText='display:flex;align-items:flex-end';S.d.appendChild(bar);beats=0}
-    const c=document.createElement('div');const hy=/-$/.test(e.syl),word=e.syl.replace(/-$/,'');const w=Math.max(XMEAS(word)+(hy?30:16),e.len===4?140:e.len===2?96:e.len>1?84:e.len<1?46:62);c.style.cssText=`width:${w}px;position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:50% 60%`;
-    const f=document.createElement('div');f.className='big';f.style.cssText=`width:44px;height:44px;border-radius:50%;background:${XCOL(e)};color:#fff;font-size:28px;line-height:47px;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.18)`;f.textContent=e.lh?'L':S.letters?N17[e.fing-1][0]:e.fing;if(e.len<1){f.style.width='34px';f.style.height='34px';f.style.fontSize='22px';f.style.lineHeight='36px';f.style.margin='5px 0'}
+  evs.forEach((e,i)=>{if(!bar||beats>=(S.hands?(S.d.children.length>1?3:1):4)){if(bar){const sep=document.createElement('div');sep.style.cssText='width:4px;height:86px;border-radius:2px;background:#241f3d;opacity:.22;margin:0 10px';S.d.appendChild(sep)}bar=document.createElement('div');bar.style.cssText='display:flex;align-items:flex-end';S.d.appendChild(bar);beats=0}
+    const c=document.createElement('div');const hy=/-$/.test(e.syl),word=e.syl.replace(/-$/,'');const w=Math.max(XMEAS(word)+(hy?30:16),e.len===4||(S.hands&&e.len===3)?140:e.len===2?96:e.len>1?84:e.len<1?46:62);c.style.cssText=`width:${w}px;position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:50% 60%`;
+    const f=document.createElement('div');f.className='big';f.style.cssText=`width:44px;height:44px;border-radius:50%;background:${S.hands?HBCOL(e):XCOL(e)};color:#fff;font-size:28px;line-height:47px;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.18)`;f.textContent=S.hands?e.fing:e.lh?'L':S.letters?N17[e.fing-1][0]:e.fing;if(e.len<1){f.style.width='34px';f.style.height='34px';f.style.fontSize='22px';f.style.lineHeight='36px';f.style.margin='5px 0'}
     const y=document.createElement('div');y.style.cssText='font-family:Fredoka One;font-size:30px;margin-top:6px;white-space:nowrap;color:#241f3d';y.textContent=word;
     c.appendChild(f);c.appendChild(y);if(hy){const h=document.createElement('div');h.style.cssText='position:absolute;right:-5px;bottom:4px;font-family:Fredoka One;font-size:30px;color:#241f3d;opacity:.55';h.textContent='-';c.appendChild(h)}bar.appendChild(c);S.cells.push({c,f,y,e});beats+=e.len});
   // too many notes for the card (a line with quavers): shrink the bars to fit, never spill out of the card or lose the bar lines
@@ -2777,7 +2777,7 @@ function xStripPaint(S,evs,t,appear){
   S.d.style.opacity=String(clamp(prog(t,appear,0.4)*2));
   S.cells.forEach(k=>{const e=k.e,on=cur===e&&t<e.at+e.len*e.beat,past=cur&&e.at<cur.at;const a=on?t-e.at:9;
     k.c.style.opacity=on?'1':past?'0.85':'0.5';k.c.style.scale=String(on?1.12+0.12*Math.exp(-a*6):1);
-    k.y.style.color=on?XCOL(e):'#241f3d';k.f.style.boxShadow=on?`0 0 0 6px ${XCOL(e)}55,0 3px 0 rgba(0,0,0,.18)`:'0 3px 0 rgba(0,0,0,.18)'})}
+    const col=S.hands?HBCOL(e):XCOL(e);k.y.style.color=on?col:'#241f3d';k.f.style.boxShadow=on?`0 0 0 6px ${col}55,0 3px 0 rgba(0,0,0,.18)`:'0 3px 0 rgba(0,0,0,.18)'})}
 const XLCOL='#1d4ed8',XCOL=e=>e.lh?XLCOL:N17[e.fing-1][1];
 // the left hand (only in songs that use it): its thumb sits on low G (white key 4) and waits
 function handLow(r){const x=WKX(4)+(KB.w-3)/2,w=document.createElement('div');w.className='abs';w.style.cssText=`left:${x-191*HS17}px;top:${HT17}px;width:${HW17}px;opacity:0;pointer-events:none`;w.innerHTML=handSvg('L','flat',HW17);r.appendChild(w);
@@ -3046,6 +3046,77 @@ const C={text:'',color:'#241f3d',t0:0,last:'',side:''};
 let prevLayout=HOSTS.open,curLayout=HOSTS.open,layoutT0=0,curScene=null;
 function setLayout(name,t){if(curScene&&curScene.layoutName!==name){prevLayout=curLayout;layoutT0=t}curLayout=HOSTS[name]}
 function posHost(el,a,b,p,k){const v=[0,1,2].map(i=>lerp(a[i],b[i],p));el.dataset.l=v[0];el.dataset.b=v[1];el.dataset.s=v[2]}
+// ======================================================================== HAPPY BIRTHDAY (full tutorial): two hands, both thumbs on Middle C
+// Left hand blue (little finger F, thumb C), right hand pink (thumb C, little finger G). Neither hand moves.
+const HBL='#1d4ed8',HBR='#db2777',HBCOL=e=>e.lh?HBL:HBR,HBKEY={g3:4,a3:5,b3:6,c4:7,d4:8,e4:9,f4:10,g4:11},HBDX=20;
+function hbHand(r,side){const L=side==='L',left=L?KX17(0)-191*HS17-HBDX:HL17+HBDX;
+  const w=document.createElement('div');w.className='abs';w.style.cssText=`left:${left}px;top:${HT17}px;width:${HW17}px;opacity:0;pointer-events:none`;w.innerHTML=handSvg(side,'flat',HW17);r.appendChild(w);
+  const tips=[[13,143],[57,45],[98,24],[140,39],[175,82]].map(([x,y])=>[left+(L?204-x:x)*HS17,HT17+y*HS17]);   // thumb first
+  const fg=tips.map(([x,y],i)=>{const b=document.createElement('div');b.className='big abs';b.style.cssText=`left:${x-21}px;top:${y+(i===0?-34:26)-21}px;width:42px;height:42px;border-radius:50%;background:${L?HBL:HBR};color:#fff;font-size:27px;line-height:44px;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.25);opacity:0`;b.textContent=i+1;r.appendChild(b);return b});
+  return {w,fg,col:L?HBL:HBR}}
+function hbShow(H,op,badges=op){H.w.style.opacity=String(op);H.fg.forEach(b=>b.style.opacity=String(badges))}
+function hbPress(H,i,a){H.fg.forEach((b,j)=>{const k=j===i&&a>=0&&a<0.5?Math.sin(a/0.5*Math.PI):0;b.style.translate=`0 ${8*k}px`;b.style.scale=String(1+0.25*k);b.style.boxShadow=k?`0 0 0 ${8*k}px ${H.col}77`:'0 3px 0 rgba(0,0,0,.25)'})}
+function hbBase(self,r){v14kb(self,r,true);self.K.root.style.opacity='1';self.LH=hbHand(r,'L');self.RH=hbHand(r,'R');
+  self.ls=['F','G','A','B','C','D','E','F','G'].map((l,j)=>{const k=j+3,e=document.createElement('div');e.className='big abs';e.style.cssText=`left:${WKX(k)+(KB.w-3)/2-23}px;top:242px;width:46px;height:46px;border-radius:50%;background:${k<7?HBL:k>7?HBR:'#7c3aed'};color:#fff;font-size:30px;line-height:49px;border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.2)`;e.textContent=l;r.appendChild(e);return e});
+  const side=(txt,col,x)=>{const c=chip(r,txt,col,x,560);c.style.fontSize='28px';c.style.left=(x-c.offsetWidth/2)+'px';return c};
+  self.cl=side('LEFT HAND',HBL,290);self.cr=side('RIGHT HAND',HBR,990)}
+// light the key and press the finger for the note sounding now
+function hbPlay(self,evs,t){const cur=xCur(evs,t),held=cur&&t<cur.at+cur.len*cur.beat*0.9,k=cur?HBKEY[cur.note]:-1;
+  v14kpaint(self.K,held?{[k]:[k===7?'#7c3aed':HBCOL(cur),1]}:{},t);
+  self.ls.forEach((e,j)=>{const on=held&&k===j+3;e.style.scale=String(on?1.25+0.15*Math.exp(-(t-cur.at)*8):1)});
+  hbPress(self.LH,cur&&cur.lh?cur.fing-1:-1,cur?t-cur.at:9);hbPress(self.RH,cur&&!cur.lh?cur.fing-1:-1,cur?t-cur.at:9);return cur}
+function hbScene(o){return {ui:{ribbon:1,hosts:'low',bubble:!!o.bubble},cut:true,build(r){hbBase(this,r);this.c1=chip13(r,o.chipY??110,o.fs??44)},
+ update(t,L,c){const cur=hbPlay(this,xNotes(this.id),t);o.state.call(this,t,L,cur)}}}
+S.hb_hands=hbScene({state(t,L){const a=prog(t,CL.showl.start,0.6),b=prog(t,CL.showr.start,0.6);hbShow(this.LH,a,0);hbShow(this.RH,b,0);
+  this.LH.w.style.translate=`0 ${(1-easeOut(a))*120}px`;this.RH.w.style.translate=`0 ${(1-easeOut(b))*120}px`;this.cl.style.opacity=String(a);this.cr.style.opacity=String(b);
+  showChip13(this.c1,'TWO HANDS for this one!','#0f766e',t,CL.showr.start+0.6)}});
+S.hb_meet=hbScene({state(t){hbShow(this.LH,1,0);hbShow(this.RH,1,0);const q=prog(t,CL.meet.end,0.5);this.LH.fg[0].style.opacity=String(q);this.RH.fg[0].style.opacity=String(q);
+  showChip13(this.c1,'BOTH THUMBS on Middle C','#7c3aed',t,CL.meet.start+0.2)}});
+S.hb_lowhigh=hbScene({state(t){const tr=wt('play2h','right')-0.15,right=t>=tr;hbShow(this.LH,right?0.35:1,0);hbShow(this.RH,right?1:0.35,0);
+  showChip13(this.c1,right?'RIGHT HAND = high sounds':'LEFT HAND = low sounds',right?HBR:HBL,t,right?tr:CL.play2h.start+0.1)}});
+S.hb_nums=hbScene({state(t){hbShow(this.LH,1,0);hbShow(this.RH,1,0);
+  [...Array(5)].forEach((_,i)=>{const T=CL[i<4?'c'+(i+1):'c5'].start-0.1,q=prog(t,T,0.3);[this.LH,this.RH].forEach(H=>{H.fg[i].style.opacity=String(q);H.fg[i].style.scale=String(1+0.35*(t>=T&&t<T+0.6?Math.sin((t-T)/0.6*Math.PI):0))})});
+  showChip13(this.c1,'Thumbs are number 1','#0f766e',t,CL.c1.start)}});
+S.hb_left=hbScene({state(t){hbShow(this.LH,1,1);hbShow(this.RH,0.3,0.3);showChip13(this.c1,'LEFT HAND plays G  A  B',HBL,t,CL.showl2.start+0.2)}});
+S.hb_right=hbScene({state(t){hbShow(this.RH,1,1);hbShow(this.LH,0.3,0.3);showChip13(this.c1,'RIGHT HAND plays C  D  E  F  G',HBR,t,CL.showr2.start+0.2)}});
+function hbsong(o){return {ui:{ribbon:1,hosts:'low',bubble:false},cut:true,build(r){hbBase(this,r);this.S=xStripBuild(r,111);this.S.hands=true;this.c1=chip13(r,52,32);
+  this.cnt=document.createElement('div');this.cnt.className='big abs';this.cnt.style.cssText='left:590px;top:108px;width:100px;height:100px;border-radius:50%;background:#f59e0b;color:#fff;font-size:66px;line-height:104px;box-shadow:0 7px 0 rgba(0,0,0,.2);opacity:0';r.appendChild(this.cnt)},
+ update(t){const id=this.id,evs=xNotes(id),tk=xTicks(id);hbShow(this.LH,1,1);hbShow(this.RH,1,1);const cur=hbPlay(this,evs,t);
+  const ct=xCur(tk,t),counting=!!ct&&t<evs[0].at-0.05;
+  this.cnt.textContent=ct?ct.ci:'';this.cnt.style.opacity=counting?'1':'0';this.cnt.style.scale=String(counting?1+0.25*Math.exp(-(t-ct.at)*8):1);
+  this.S.d.style.visibility=counting?'hidden':'visible';
+  const s0=(this._s??=TL.scenes.find(s=>s.id===this.id).start);xStripPaint(this.S,evs,t,s0+0.3);
+  showChip13(this.c1,o.chip(t,cur),o.col||'#0f766e',t,s0+0.4)}}}
+const HBP='#c8102e';
+S.hb1a=hbsong({chip:()=>'👂  LISTEN · LINE 1'});
+S.hb1b=hbsong({chip:()=>'🎹  PLAY WITH ME! · LINE 1',col:HBP});
+S.hb2a=hbsong({chip:()=>'👂  LISTEN · LINE 2 · the end is different!'});
+S.hb2b=hbsong({chip:()=>'🎹  PLAY WITH ME! · LINE 2',col:HBP});
+S.hb3a=hbsong({chip:()=>'👂  LISTEN · LINE 3 · the BIG JUMP to finger 5!'});
+S.hb3b=hbsong({chip:()=>'🎹  PLAY WITH ME! · LINE 3',col:HBP});
+S.hb3c=hbsong({chip:()=>'🎹  ONE MORE TIME · LINE 3',col:HBP});
+S.hb4a=hbsong({chip:()=>'👂  LISTEN · LAST LINE · starts on finger 4'});
+S.hb4b=hbsong({chip:()=>'🎹  PLAY WITH ME! · LAST LINE',col:HBP});
+S.hball=hbsong({chip:(t,cur)=>'🎂  THE WHOLE SONG'+(cur?' · LINE '+cur.ln:''),col:'#1f7a4d'});
+S.hbparty=hbsong({chip:(t,cur)=>'🎉  PARTY SPEED!'+(cur?' · LINE '+cur.ln:''),col:'#7c3aed'});
+S.hb_title={ui:{ribbon:0,hosts:'side',bubble:false},build(r){
+  this.k=chip(r,'🎹  Easy piano · both hands','#23238a',640,120);this.k.style.fontSize='34px';this.k.style.left=(640-this.k.offsetWidth/2)+'px';
+  this.t=document.createElement('div');this.t.className='big abs';this.t.style.cssText='left:0;right:0;top:210px;font-size:104px;line-height:1.05;color:#c8102e;text-shadow:0 8px 0 rgba(0,0,0,.08)';this.t.innerHTML='Happy<br>Birthday';r.appendChild(this.t);
+  this.s=document.createElement('div');this.s.className='big abs';this.s.style.cssText='left:0;right:0;top:470px;font-size:44px;color:#1f7a4d';this.s.textContent='Play it for someone’s birthday!';r.appendChild(this.s);
+  this.b=['🎂','🎈'].map((e,i)=>{const d=document.createElement('div');d.className='abs';d.style.cssText=`left:${i?1085:90}px;top:130px;font-size:96px;opacity:0;transform-origin:50% 90%`;d.textContent=e;r.appendChild(d);return d})},
+ update(t,L){pop(this.k,L,0.3,0.45);pop(this.t,L,0.6,0.6,0.4);pop(this.s,L,1.4,0.5,0.5);const cur=xCur(xNotes('hb_title'),t),a=cur?t-cur.at:9;
+  this.b.forEach((d,i)=>{d.style.opacity=String(clamp(prog(L,1.0,0.4)*2));d.style.rotate=((i?-1:1)*14*Math.exp(-a*5)*Math.cos(a*14))+'deg'})}};
+['hbpraise1','hbpraise2','hbpraise3','hbpraise4'].forEach((id,i)=>{S[id]=xpraise(["You've got it! ✨",'Brilliant! ⭐',"You've got it! 🎂",'Brilliant! 🎉'][i]);
+  const b=S[id].build;S[id].build=function(r){b.call(this,r);this.st.forEach((d,j)=>d.textContent=['✨','⭐','🎈'][j%3])}});
+S.hb_out={ui:{ribbon:0,hosts:'open',bubble:false},build(r){
+  const div=(css,html)=>{const d=document.createElement('div');d.className='abs';d.style.cssText=css;d.innerHTML=html;r.appendChild(d);return d};
+  this.t=div('left:0;right:0;top:40px;font-size:84px;color:#c8102e','Happy birthday! 🎂');this.t.classList.add('big');
+  this.p=div('left:0;right:0;top:160px;text-align:center;font-weight:700;font-size:32px;opacity:0','🖨️  Print the music, free');
+  this.a=div('left:50%;top:214px;font-weight:700;font-size:44px;background:#fff;border-radius:22px;padding:10px 34px;box-shadow:0 9px 0 rgba(0,0,0,.12);white-space:nowrap;opacity:0','melodyandbarnaby.com/print');
+  this.s=div('left:50%;top:330px;font-size:56px;background:#dc2626;color:#fff;padding:10px 46px 12px;border-radius:999px;box-shadow:0 8px 0 rgba(0,0,0,.2);white-space:nowrap;opacity:0','🔔  Subscribe');this.s.classList.add('big');
+  this.b=div('left:0;right:0;bottom:30px;font-size:40px;opacity:0','See you for the next Nugget! 👋');this.b.classList.add('big')},
+ update:S.xout.update};
+
 function renderAt(t){
   t=Math.min(t,TL.duration-0.01);
   const sc=SC.find(s=>t>=s.start&&t<s.end)||SC[SC.length-1];
@@ -3086,6 +3157,7 @@ function renderAt(t){
     else if(isSp&&(['stave','clef','bass','note','linespace','ledger'].includes(sc.id)||sc.id.startsWith('v3')||sc.id.startsWith('v4')||sc.id.startsWith('v5')||sc.id.startsWith('v6')||sc.id.startsWith('v7')||sc.id.startsWith('v8')||sc.id.startsWith('v9')||sc.id.startsWith('v10')||sc.id.startsWith('v11')||sc.id.startsWith('vi_')||sc.id.startsWith('xi_'))&&!/^n\d$/.test(sp.id)) pose='point'+side;
     else if(sp&&sp.id==='qwell') pose='cheer';
     else if(TL.xmas&&sp&&/^(qwell|well)\d/.test(sp.id)) pose='cheer';
+    else if(sc.id.startsWith('hbpraise')) pose='cheer';
     else if(TL.xmas&&(sc.id==='xtitle'||sc.id==='oj_title'||sc.id.startsWith('xpraise'))) pose='cheer';
     const mouth=isSp?Math.round(Math.min(1,lv*1.15)*4)/4:0;
     const ph=(t+ix*1.3)%3.6, blink=ph>3.48?1:0;

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Thumbnail: Happy Birthday full tutorial</title>
+<style>
+  /* 1280x720 YouTube thumbnail, no Christmas look (Happy Birthday, 1 Jan 2027). Render: screenshot #thumb at 1280x720. */
+  @font-face { font-family: Fredoka; src: url(../../music/fonts/fredoka-one.woff2); }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #222; }
+  #thumb { width: 1280px; height: 720px; position: relative; overflow: hidden; font-family: Fredoka, sans-serif;
+           background: radial-gradient(circle at 30% 20%, #4444c8 0%, #23238a 55%, #17175e 100%); }
+  svg.bg { position: absolute; inset: 0; }
+  .t1, .t2 { position: absolute; left: 50px; color: #fff; line-height: .9; letter-spacing: 1px;
+             -webkit-text-stroke: 10px #b00d26; paint-order: stroke fill; text-shadow: 0 12px 0 rgba(0,0,0,.35); }
+  .t1 { top: 46px; font-size: 168px; }
+  .t2 { top: 205px; font-size: 150px; }
+  .tag { position: absolute; left: 58px; top: 392px; background: #ffd25a; color: #2e2a6b; font-size: 52px; padding: 8px 30px 10px; border-radius: 60px; box-shadow: 0 8px 0 rgba(0,0,0,.3); }
+  .cake { position: absolute; left: 640px; top: 38px; font-size: 130px; }
+  .kb { position: absolute; left: 50px; top: 500px; }
+  .pals { position: absolute; right: 10px; bottom: -6px; display: flex; align-items: flex-end; }
+  .pals svg { width: 270px; height: 440px; }
+  .pals svg:last-child { width: 300px; height: 488px; margin-left: -40px; }
+</style></head>
+<body>
+<div id="thumb">
+  <svg class="bg" id="bg" viewBox="0 0 1280 720"></svg>
+  <div class="t1">HAPPY</div>
+  <div class="t2">BIRTHDAY</div><div class="cake">🎂</div>
+  <div class="tag">EASY PIANO · BOTH HANDS</div>
+  <svg class="kb" id="kb" width="660" height="200" viewBox="0 0 660 200"></svg>
+  <div class="pals" id="pals"></div>
+</div>
+<script src="../../music/mascots.js"></script>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const el = (p, t, a = {}, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; p.appendChild(e); return e; };
+document.getElementById("pals").innerHTML = MASCOTS.melody({ pose: "cheer" }) + MASCOTS.barnaby({ pose: "wave", mouth: 0.6 });
+// background: soft rings and floating music notes (all year)
+(function () {
+  const b = document.getElementById("bg");
+  [520, 380, 240].forEach((r, i) => el(b, "circle", { cx: 1060, cy: 560, r, fill: "#fff", opacity: .045 + i * .02 }));
+  [[840,130,120,"#ffd25a",-12],[1010,80,90,"#ff6fa5",10],[1140,190,130,"#5fe0d0",8],[930,260,70,"#fff",-6],[760,340,60,"#ff8c42",14],[1200,80,60,"#fff",-14]]
+    .forEach(([x,y,size,fill,rot], i) => el(b, "text", { x, y, "font-size": size, fill, transform: `rotate(${rot} ${x} ${y})` }, i % 2 ? "\u266B" : "\u266A"));
+})();
+// the keyboard F to G: left hand (blue) on F G A B C, right hand (pink) on C D E F G, both thumbs on Middle C
+(function () {
+  const k = document.getElementById("kb"), W = 73;
+  for (let i = 0; i < 9; i++) {
+    const c = i === 4;
+    el(k, "rect", { x: 2 + i * W, y: 2, width: W - 5, height: 190, rx: 11, fill: c ? "#fff1b8" : "#fff", stroke: c ? "#e0a400" : "#1d1a17", "stroke-width": c ? 7 : 4 });
+  }
+  [0, 1, 2, 4, 5, 7].forEach(i => el(k, "rect", { x: 2 + i * W + W - 22, y: 2, width: 38, height: 108, rx: 7, fill: "#1d1a17" }));
+  const dot = (cx, col, n, r) => { el(k, "circle", { cx, cy: 153, r, fill: col, stroke: "#fff", "stroke-width": 4 });
+    el(k, "text", { x: cx, y: 153 + r * .45, "text-anchor": "middle", "font-family": "Fredoka", "font-size": r * 1.35, fill: "#fff" }, n); };
+  const mid = i => 2 + i * W + (W - 5) / 2;
+  [5, 4, 3, 2].forEach((n, i) => dot(mid(i), "#1d4ed8", n, 24));
+  [2, 3, 4, 5].forEach((n, i) => dot(mid(5 + i), "#db2777", n, 24));
+  dot(mid(4) - 17, "#1d4ed8", 1, 18); dot(mid(4) + 17, "#db2777", 1, 18);
+})();
+document.body.dataset.ready = "1";
+</script>
+</body></html>
