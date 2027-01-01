@@ -257,6 +257,68 @@ footer .logo span span{color:var(--bow)}
     <a class="logo" href="/"><span class="faces" aria-hidden="true"></span><span>Melody &amp; Barnaby<span>Learning adventures</span></span></a>
     <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#nuggets">Music</a><a href="/phonics/">Phonics</a><a href="/maths/">Maths</a><a href="/geography/">Geography</a><a href="/puzzles/">Puzzles</a><a href="/learning-club/">Learning club</a><a href="/print/">Print</a><a href="/#grown-ups">Grown-ups</a></nav>
   </header>
+  <!-- CONCERT HALL BANNER (New Year 2027): top billing for a week. It removes itself on 9 January; delete the block after that. -->
+  <section class="hallban" id="hallBanner" aria-labelledby="hb-title">
+    <style>
+      .hallban{position:relative;overflow:hidden;color:#fff;border-bottom:var(--line);text-align:center;background:radial-gradient(ellipse at 50% 0,#7d4488,#2a1234 72%)}
+      .hallban a.hb-all{display:block;color:inherit;text-decoration:none;padding:44px clamp(34px,7vw,96px) 0}
+      .hallban .hb-cur{position:absolute;top:0;bottom:0;width:clamp(26px,6vw,84px);background:repeating-linear-gradient(90deg,#6d0e20 0,#cc2c46 11px,#6d0e20 23px);box-shadow:0 0 22px rgba(0,0,0,.55)}
+      .hallban .hb-l{left:0;border-radius:0 0 60% 0}.hallban .hb-r{right:0;border-radius:0 0 0 60%}
+      .hallban .hb-pel{position:absolute;left:0;right:0;top:0;height:34px;background:radial-gradient(circle at 30px -6px,#c0263f 0 32px,#e2b23a 33px 36px,transparent 37px) 0 0/60px 40px repeat-x}
+      .hallban .hb-spot{position:absolute;top:-20px;width:34%;height:110%;background:linear-gradient(rgba(255,240,180,.30),rgba(255,240,180,0));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);pointer-events:none}
+      .hallban .hb-kick{display:inline-block;background:#ffd23f;color:var(--ink);border-radius:99px;padding:3px 16px;font-weight:700}
+      .hallban h2{color:#ffe9a8;font-size:clamp(34px,6.4vw,68px);margin:10px 0 6px;text-shadow:0 4px 0 rgba(0,0,0,.4)}
+      .hallban p{margin:0 auto;max-width:34em;font-weight:700;font-size:clamp(16px,2vw,21px)}
+      .hallban .hb-btn{display:inline-block;margin:16px 0 4px;background:#fff;color:var(--ink);border:var(--line);border-radius:99px;padding:12px 30px;font:400 22px var(--display);box-shadow:0 6px 0 #e2b23a}
+      .hallban a.hb-all:hover .hb-btn{transform:translateY(-2px)}
+      .hallban .hb-stage{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,26px);margin-top:6px}
+      .hallban .hb-pal{width:clamp(62px,11vw,128px);margin-bottom:14px}.hallban .hb-pal svg{width:100%;height:auto;display:block;overflow:visible}
+      .hallban .hb-piano{width:min(440px,58vw);height:auto;display:block}
+      .hallban .hb-floor{height:18px;margin:0 calc(-1*clamp(34px,7vw,96px));background:linear-gradient(#c98a45,#7a4a20);border-top:3px solid #e2b23a}
+      @media (prefers-reduced-motion:no-preference){.hallban .hb-n{animation:hbfloat 3.2s ease-in-out infinite}.hallban .hb-n:nth-of-type(2n){animation-delay:-1.6s}@keyframes hbfloat{50%{transform:translateY(-9px)}}}
+    </style>
+    <div class="hb-spot" style="left:2%" aria-hidden="true"></div><div class="hb-spot" style="right:2%" aria-hidden="true"></div>
+    <a class="hb-all" href="/music/concert-hall/">
+      <span class="hb-kick">New for the New Year</span>
+      <h2 id="hb-title">The Concert Hall is open!</h2>
+      <p>Auld Lang Syne is on the piano, waiting for you. Follow the glowing keys, fill the seats and win roses.</p>
+      <span class="hb-btn">Take the stage 🎹</span>
+      <div class="hb-stage" aria-hidden="true">
+        <div class="hb-pal" id="hbMel"></div>
+        <svg class="hb-piano" viewBox="0 0 440 210">
+          <g fill="#ffd23f" font-size="30" font-family="Quicksand,sans-serif"><text class="hb-n" x="30" y="60">♪</text><text class="hb-n" x="392" y="46">♫</text><text class="hb-n" x="356" y="96">♪</text></g>
+          <path d="M112 96 L236 8 Q322 -2 396 62 L398 96 Z" fill="#1c1533" stroke="#e2b23a" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M312 96 L342 34" stroke="#e2b23a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M60 96 H396 Q414 112 396 132 Q362 142 336 134 L318 146 H60 Z" fill="#241b45" stroke="#e2b23a" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="56" y="112" width="228" height="24" rx="3" fill="#fff"/>
+          <path id="hbKeys" d="" fill="#14102a"/><path id="hbGaps" d="" stroke="#8d86a8" stroke-width="1"/>
+          <rect x="130" y="112" width="14" height="24" fill="#ffd23f" opacity=".85"/>
+          <path d="M80 146 L86 200 M312 146 L308 200 M376 136 L380 186" stroke="#241b45" stroke-width="13" stroke-linecap="round"/>
+          <g fill="#e2b23a"><circle cx="86" cy="203" r="6"/><circle cx="308" cy="203" r="6"/><circle cx="380" cy="189" r="5"/></g>
+          <path d="M188 146 v40 m16 -40 v40 M178 188 h36" stroke="#e2b23a" stroke-width="5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div class="hb-pal" id="hbBar"></div>
+      </div>
+      <div class="hb-floor" aria-hidden="true"></div>
+    </a>
+    <div class="hb-cur hb-l" aria-hidden="true"></div><div class="hb-cur hb-r" aria-hidden="true"></div><div class="hb-pel" aria-hidden="true"></div>
+    <script>
+    (function(){
+      var box=document.getElementById('hallBanner');
+      if(Date.now()>=new Date(2027,0,9).getTime()){box.remove();return}
+      var g='',b='',i,x;
+      for(i=1;i<14;i++)g+='M'+(56+i*228/14)+' 112v24';
+      for(i=1;i<14;i++){if([3,0].indexOf(i%7)<0){x=56+i*228/14-5;b+='M'+x+' 112h10v14h-10z'}}
+      document.getElementById('hbGaps').setAttribute('d',g);document.getElementById('hbKeys').setAttribute('d',b);
+      document.addEventListener('DOMContentLoaded',function(){
+        if(!window.MASCOTS)return;
+        document.getElementById('hbMel').innerHTML=MASCOTS.melody({pose:'cheer'});
+        document.getElementById('hbBar').innerHTML=MASCOTS.barnaby({pose:'wave',mouth:0.5});
+      });
+    })();
+    </script>
+  </section>
+
   <!-- WHAT'S NEW (30 Dec 2026; moved 30 Dec 2026 to just below the nav, above the hero): a rotating banner,
        up to five items, newest first, each with a date and a link.
        Update every 2-3 days from PLAN.md, the homepage Nugget list, new puzzles/games/pages, and
@@ -271,6 +333,7 @@ footer .logo span span{color:var(--bow)}
       <h2>What's new</h2>
       <ul class="wn-list" id="wnList">
         <li><span class="when">31 Dec</span><a href="/print/">Happy New Year from Melody &amp; Barnaby, and thank you for 100,000 views!</a></li>
+        <li><span class="when">1 Jan</span><a href="/music/concert-hall/">The Concert Hall is open: play Auld Lang Syne on a grand piano</a></li>
         <li><span class="when">30 Dec</span><a href="/learning-club/">New: the Learning club, one thing to find out every week</a></li>
         <li><span class="when">30 Dec</span><a href="https://youtu.be/Ahazurj2CD0">The Curly Clef Secret — our newest Nugget, out today at 3pm</a></li>
         <li><span class="when">29 Dec</span><a href="/keyboard/">Got a keyboard for Christmas? Your first song is here</a></li>
