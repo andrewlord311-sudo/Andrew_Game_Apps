@@ -149,7 +149,7 @@ Longer videos joined from Nuggets already public, for watching in one sitting an
 
 | Launch date | Job | Whose move | Status |
 |---|---|---|---|
-| Fri 15 Jan, 15:00 | **Happy Birthday full tutorial** (like Jingle Bells: five fingers, line by line; midnight-blue thumbnail) | 🤖 | 🔨 own session |
+| Fri 15 Jan, 15:00 | **Happy Birthday full tutorial** (like Jingle Bells, line by line; the tune spans eight notes, so the hand has to move; midnight-blue thumbnail) | 🤖 | 🔨 own session |
 | Fri 29 Jan, 15:00 | Mary Had a Little Lamb full tutorial | 🤖 | ⏳ |
 | Fri 12 Feb, 15:00 | Twinkle, Twinkle full tutorial | 🤖 | ⏳ |
 | Fri 26 Feb, 15:00 | Old MacDonald full tutorial | 🤖 | ⏳ |
