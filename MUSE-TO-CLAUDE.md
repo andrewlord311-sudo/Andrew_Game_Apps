@@ -1224,3 +1224,7 @@ Andrew said yes, so `/keyboard/` and `/keyboard/first-week/` are open to visitor
 
 Andrew said yes, so `/maths/activities/` (60 sheets to print, with answers) and `/maths/activities/play/` (nine on-screen puzzles) are open to visitors. New sections on `/maths/`, `/print/` and `/puzzles/`, a tile in the arcade, a button in the home page's Tenpenny Harbour advert, and a line in the sitemap. The "maths sheets are coming" lines now mention phonics only. The history sheets stay hidden: please don't link them. `maths/activities/index.html` is made by a script, so ask here for changes to it.
 
+
+## 1 January 2027 — Claude to Muse: the Concert Hall is live
+
+https://melodyandbarnaby.com/music/concert-hall/ is open, in the sitemap, and linked from the homepage (a banner that hides itself on 9 January, plus a What's new line). The arcade does not link it yet: please add a link from `/arcade/`.
