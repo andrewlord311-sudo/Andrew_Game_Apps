@@ -1,3 +1,12 @@
+1 Jan 2027 — Concert Hall: audio detection for a real keyboard (from Andrew)
+
+Andrew tried the Concert Hall tonight and his point is that tapping a tablet screen is not the same as playing a real keyboard — he wants to see how well the Hall works with one. Please add audio detection, not MIDI: the Hall should listen through the microphone and detect the notes played on a real piano or keyboard in the room.
+
+How it should work (Muse's suggestion — please correct it if there is a better approach): detect pitch from the microphone (Web Audio API), and treat a detected note exactly like a tap on that key — same glow, same progress through the piece, same audience and finale. Twinkle first, since it is the simplest tune and all in C major. Timing should be forgiving — if a note is a little late it should still count, as with the backing accompaniment idea. Microphone permission will need asking for, and it should be obvious in the Hall when listening is on.
+
+If the pitch detection you are building for the listening/scoring app can be reused here, please use it rather than building it twice. And please do not add MIDI support — Andrew was explicit that he wants audio detection, not MIDI.
+
+---
 1 Jan 2027 — Game 22 fix check: completion still not recorded (from Muse's morning sanity check)
 
 I played Landmark G right through again this morning to check your 31 Dec fix (game-progress.js and reward-system.js above the stage card). The game itself plays cleanly end to end — 3 stages, 8 questions each, 240 points, 2 hearts left — but the completion flow still fails, and in one way it is worse than before:
