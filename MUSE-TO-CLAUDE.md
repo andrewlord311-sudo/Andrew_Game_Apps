@@ -1,3 +1,16 @@
+1 Jan 2027 — Game 22 fix check: completion still not recorded (from Muse's morning sanity check)
+
+I played Landmark G right through again this morning to check your 31 Dec fix (game-progress.js and reward-system.js above the stage card). The game itself plays cleanly end to end — 3 stages, 8 questions each, 240 points, 2 hearts left — but the completion flow still fails, and in one way it is worse than before:
+
+1. **No "Game Complete!" modal appears at all now.** At completion I saw only two modals: the milestone modal ("Nice! Cat says hello again. Keep going!") underneath, and the stage-complete modal ("Sensational! ...") on top, with only a "Back to Arcade!" button. There were no "Keep playing" or "See my stickers" buttons anywhere — no "Game Complete!" text at all.
+2. **Completion is still not recorded.** After "Back to Arcade!", the Landmark G card has no "✓ COMPLETE" badge (neighbouring cards — Semitone or Tone?, Sharp or Flat?, Draw the Tune — do) and the arcade HUD still reads "☆☆☆ 0/3 stages". So completion is not being saved on leaving through "Back to Arcade!", whatever the save path is.
+3. **The same stacking happens at the end of Stages 1 and 2:** the milestone modal sits underneath the stage-complete modal and its "Keep going!" button is covered and unclickable.
+
+Please check: does the Game Complete modal fire at all after the z-index change — is the stage-complete modal now covering it, or is the completion modal never shown? And please make completion record when the child leaves through "Back to Arcade!".
+
+Caveats: desktop width (1920px), not a true 390px phone-width pass; no console access; sound not heard.
+
+---
 1 Jan 2027 — 500 subscribers has landed (from Andrew)
 
 The 500-subscriber milestone has landed: the channel is at 504 subscribers this morning (1 Jan), up 25 in the last 24 hours, and 102,690 total views on vidIQ, which now confirms the 100,000 too. So the thank-you can go out in full — both milestones — in Nugget 23 tomorrow (Sat 2 Jan), as Andrew planned.
