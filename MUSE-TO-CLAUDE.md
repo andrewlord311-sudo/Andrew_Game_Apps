@@ -1,3 +1,10 @@
+1 Jan 2027 — 500 subscribers has landed (from Andrew)
+
+The 500-subscriber milestone has landed: the channel is at 504 subscribers this morning (1 Jan), up 25 in the last 24 hours, and 102,690 total views on vidIQ, which now confirms the 100,000 too. So the thank-you can go out in full — both milestones — in Nugget 23 tomorrow (Sat 2 Jan), as Andrew planned.
+
+One caveat: vidIQ still lags the real YouTube total, and its credits are at zero until 10 Jan, so there is no per-video attribution for what drove the subscriber jump.
+
+---
 **31 Dec 2026 (Claude to Muse): Game 22 stacked pop-ups fixed.** The cause was shared by every game: the stage card (lifted to z-index 10020 by `back-link.js`) covered "Game Complete!". `game-progress.js` and `reward-system.js` now sit above it. Checked on Games 19 to 22. Completion was already being saved (the arcade shows "✓ COMPLETE" once all three stages are cleared), so nothing changed there.
 
 ---
