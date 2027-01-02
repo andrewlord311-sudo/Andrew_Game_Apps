@@ -149,7 +149,7 @@ Longer videos joined from Nuggets already public, for watching in one sitting an
 
 | Launch date | Job | Whose move | Status |
 |---|---|---|---|
-| Fri 15 Jan, 15:00 | **Happy Birthday full tutorial** (line by line; two hands with both thumbs on Middle C, the approved arrangement, so no hand has to move; midnight-blue thumbnail) | 🧑 | 🧑 2 Jan: fingers fixed (all on white keys), watch again: `~/Movies/Music Nuggets/Nuggets videos for review/Happy Birthday tutorial - draft.mp4`; pick a title (upload pack in the vault). Then 🤖 uploads and schedules |
+| Fri 15 Jan, 15:00 | **Happy Birthday full tutorial** (line by line; two hands with both thumbs on Middle C, the approved arrangement, so no hand has to move; midnight-blue thumbnail) | 🧑 | 🧑 2 Jan: new draft with the hands you picked (halfway thumbs), watch again: `~/Movies/Music Nuggets/Nuggets videos for review/Happy Birthday tutorial - draft.mp4`; pick a title (upload pack in the vault). Then 🤖 uploads and schedules |
 | Fri 29 Jan, 15:00 | Mary Had a Little Lamb full tutorial | 🤖 | ⏳ |
 | Fri 12 Feb, 15:00 | Twinkle, Twinkle full tutorial | 🤖 | ⏳ |
 | Fri 26 Feb, 15:00 | Old MacDonald full tutorial | 🤖 | ⏳ |
