@@ -346,7 +346,7 @@
             if (round && !playing) drawBar(round.syms, currentStage === 1 ? { single: true, steps: round.steps } : currentStage === 2 ? { numbers: true } : {});
         }
 
-        const VIDEO_URL = '';
+        const VIDEO_URL = 'https://youtu.be/ZPuOYLA8Uqo';
         document.addEventListener('DOMContentLoaded', async () => {
             $('mascot-avatar').innerHTML = SVG_MELODY;
             if (VIDEO_URL) { const a = document.createElement('a'); a.href = VIDEO_URL; a.target = '_blank'; a.rel = 'noopener'; a.className = 'block text-center text-xs font-bold text-orange-600 underline mt-2'; a.innerText = '▶ Watch the video: The Squiggle That Says Shh!'; $('game-card').appendChild(a); }

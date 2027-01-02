@@ -110,7 +110,8 @@
       "video": 23,
       "videoId": "ZPuOYLA8Uqo",
       "publishAfter": "2027-01-02T08:00:00Z",
-      "done": false
+      "done": true,
+      "wiredAt": "2027-01-02T09:08:58Z"
     },
     {
       "game": "climb_the_ladder.html",
