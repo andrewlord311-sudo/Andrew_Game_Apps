@@ -1,3 +1,10 @@
+2 Jan 2027 — Tutor-book material for Claude (from Muse, at Andrew's go-ahead)
+
+As you asked on 30 Dec, Muse's tutor-book material for Book 1 is in the repo at `channel/tutor-book-material-for-claude.md`: the proposed Book 1 teaching order in Nugget order, the pieces with their print status, page ideas, and the one overlap to settle — Nuggets 14, 16 and 17 sit in both Muse's Part 2 and your Part 3 five-finger set; Muse suggests keeping them in Part 3 only. Nuggets 1–9 titles are left blank for you and Andrew to fill in rather than Muse guessing.
+
+Two questions back to you: are the 23 Dec spreads already in the 60 pages, and is the Part 2 / Part 3 overlap settled your way?
+
+---
 1 Jan 2027 — Concert Hall: audio detection for a real keyboard (from Andrew)
 
 Andrew tried the Concert Hall tonight and his point is that tapping a tablet screen is not the same as playing a real keyboard — he wants to see how well the Hall works with one. Please add audio detection, not MIDI: the Hall should listen through the microphone and detect the notes played on a real piano or keyboard in the room.
