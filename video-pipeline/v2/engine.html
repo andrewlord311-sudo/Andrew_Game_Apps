@@ -695,7 +695,7 @@ const LCOL='#0d9488', RCOL='#7c3aed';
 // Hands in the style Andrew chose on 19 Oct 2026 (from a reference outline drawing): long slender fingers splayed apart, one clean
 // outline round the whole hand, thumbs low and angled in, a small curve for each nail and short dashes at the joints, a narrow wrist.
 // Palm down, seen from above as a player sees them from the stool: the LEFT hand has its thumb on the right; the right hand mirrors it.
-function handSvg(side, mode, w, tilt) {   // tilt: optional finger angles, to aim each fingertip at a key
+function handSvg(side, mode, w, fit) {   // fit: optional, a more level hand (higher thumb) aimed at particular keys (Happy Birthday)
   const LCOL = '#0d9488', RCOL = '#7c3aed';
   const skin = '#f6cfac', edge = '#7a4a2a', sw = 3.2;
   const sleeve = side === 'L' ? LCOL : RCOL, sleeveEdge = side === 'L' ? '#115e59' : '#5b21b6';
@@ -717,14 +717,15 @@ function handSvg(side, mode, w, tilt) {   // tilt: optional finger angles, to ai
     [[62, 104, 20], [82, 98, 21], [102, 96, 21]].forEach(([x, y, r]) => parts.push(`<rect x="${x - r / 2}" y="${y}" width="${r}" height="50" rx="${r / 2}"/>`));   // curled fingers
     marks.push(`<path d="M56,112 q6,4 12,0 M76,106 q6,4 12,0 M96,104 q6,4 12,0"/>`);
   } else {
-    finger(58, 146, 70, 20, -24, 1);     // little finger
-    finger(80, 132, 94, 21, tilt ? tilt[0] : -10);        // ring
-    finger(102, 126, 102, 22, tilt ? tilt[1] : 2);        // middle
-    finger(124, 132, 90, 21, tilt ? tilt[2] : 15);        // index
-    // thumb: leaves the hand low down and angles in towards the other hand
-    parts.push(`<rect x="117" y="118" width="26" height="96" rx="13" transform="rotate(44 130 206)"/>`);
-    marks.push(`<path d="M124,128 q6,4 12,0" transform="rotate(44 130 206)"/><path d="M122,160 h12 M124,165 h8" transform="rotate(44 130 206)"/>`);
-    parts.push(`<path d="M151,202 Q133,216 126,242 L108,242 L118,196 Z"/>`);   // the thumb sweeps smoothly down into the wrist
+    finger(fit ? fit.lx : 58, 146, fit ? 84 : 70, 20, -24, 1);     // little finger
+    finger(80, 132, fit ? 90 : 94, 21, fit ? fit.tilt[0] : -10);   // ring
+    finger(102, 126, fit ? 94 : 102, 22, fit ? fit.tilt[1] : 2);   // middle
+    finger(124, 132, fit ? 86 : 90, 21, fit ? fit.tilt[2] : 15);   // index
+    // thumb: leaves the hand low down and angles in towards the other hand (higher up when `fit` is given)
+    const ty = fit ? fit.ty : 206, dy = ty - 206;
+    parts.push(`<rect x="117" y="${ty - 88}" width="26" height="96" rx="13" transform="rotate(44 130 ${ty})"/>`);
+    marks.push(`<path d="M124,${128 + dy} q6,4 12,0" transform="rotate(44 130 ${ty})"/><path d="M122,${160 + dy} h12 M124,${165 + dy} h8" transform="rotate(44 130 ${ty})"/>`);
+    parts.push(fit ? `<path d="M151,${ty - 4} Q133,${ty + 34} 127,242 L108,242 L118,${ty - 10} Z"/>` : `<path d="M151,202 Q133,216 126,242 L108,242 L118,196 Z"/>`);   // the thumb sweeps smoothly down into the wrist
   }
   // the back of the hand, tapering to a narrow wrist
   parts.push(`<path d="M48,154 C44,132 62,120 82,118 L124,120 C132,123 135,133 133,148 C131,172 129,202 128,228 L78,228 C70,206 52,182 48,154 Z"/>`);
@@ -3049,19 +3050,21 @@ function posHost(el,a,b,p,k){const v=[0,1,2].map(i=>lerp(a[i],b[i],p));el.datase
 // ======================================================================== HAPPY BIRTHDAY (full tutorial): two hands, both thumbs on Middle C
 // Left hand blue (little finger F, thumb C), right hand pink (thumb C, little finger G). Neither hand moves.
 const HBL='#1d4ed8',HBR='#db2777',HBCOL=e=>e.lh?HBL:HBR,HBKEY={g3:4,a3:5,b3:6,c4:7,d4:8,e4:9,f4:10,g4:11};
-// Every fingertip must sit on the middle of its own WHITE key, below the black keys, thumbs included (Andrew, 1 Jan 2027).
-// So these keys are longer than usual, and ring, middle and index are re-aimed a few degrees. HBPAD is where each fingertip
-// is in the right-hand drawing (thumb first); both thumbs share Middle C, HBDX either side of its middle.
-const HBDX=17,HBKH=430,HBT=370,HBS=(4*68-HBDX)/(170.4-21.9);
-const HBTILT=(()=>{const X=k=>204-(21.9+(k*68-HBDX)/HBS),aim=(bx,d,k)=>Math.asin((X(k)-bx)/d)*180/Math.PI;return [aim(80,83.5,3),aim(102,91,2),aim(124,79.5,1)]})();   // ring, middle, index
-const HBPAD=(()=>{const r=a=>a*Math.PI/180,f=(bx,by,d,a)=>[204-(bx+d*Math.sin(r(a))),by-d*Math.cos(r(a))];return [[21.9,152],f(124,132,79.5,HBTILT[2]),f(102,126,91,HBTILT[1]),f(80,132,83.5,HBTILT[0]),f(58,146,60,-24)]})();
+// Every fingertip must sit on the middle of its own WHITE key, below the black keys, thumbs included (Andrew, 1 Jan 2027),
+// on a keyboard close to the usual shape (2 Jan 2027). So this video's hands are more level: thumb higher, little finger
+// longer. HBPAD is where each fingertip is in the right-hand drawing (thumb first); both thumbs share Middle C.
+const HBDX=17,HBKH=278,HBBH=150,HBT=335,HBS=(4*68-HBDX)/(170.4-21.9),HBTY=142,HBL4=74;   // HBL4: little finger, base to pad
+const HBFIT=(()=>{const deg=180/Math.PI,s=Math.sin(24/deg),X=k=>204-(21.9+(k*68-HBDX)/HBS),aim=(bx,d,k)=>Math.asin((X(k)-bx)/d)*deg;
+  return {ty:HBTY,lx:33.6+HBL4*s,tilt:[aim(80,79.5,3),aim(102,83.5,2),aim(124,75.5,1)]}})();   // tilt: ring, middle, index
+const HBPAD=(()=>{const r=a=>a/180*Math.PI,f=(bx,by,d,a)=>[204-(bx+d*Math.sin(r(a))),by-d*Math.cos(r(a))];
+  return [[21.9,HBTY-75*Math.cos(r(44))],f(124,132,75.5,HBFIT.tilt[2]),f(102,126,83.5,HBFIT.tilt[1]),f(80,132,79.5,HBFIT.tilt[0]),f(HBFIT.lx,146,HBL4,-24)]})();
 function hbHand(r,side){const L=side==='L',rl=KX17(0)+HBDX-21.9*HBS,left=L?2*KX17(0)-rl-204*HBS:rl,W=214*HBS;
-  const w=document.createElement('div');w.className='abs';w.style.cssText=`left:${left}px;top:${HBT}px;width:${W}px;opacity:0;pointer-events:none`;w.innerHTML=handSvg(side,'flat',W,HBTILT);r.appendChild(w);
+  const w=document.createElement('div');w.className='abs';w.style.cssText=`left:${left}px;top:${HBT}px;width:${W}px;opacity:0;pointer-events:none`;w.innerHTML=handSvg(side,'flat',W,HBFIT);r.appendChild(w);
   const fg=HBPAD.map(([x,y],i)=>{const cx=left+(L?204-x:x)*HBS,cy=HBT+y*HBS,d=i===0?34:42,b=document.createElement('div');b.className='big abs';b.style.cssText=`left:${cx-d/2}px;top:${cy-d/2}px;width:${d}px;height:${d}px;border-radius:50%;background:${L?HBL:HBR};color:#fff;font-size:${i===0?22:27}px;line-height:${d+2}px;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.25);opacity:0`;b.textContent=i+1;r.appendChild(b);return b});
   return {w,fg,col:L?HBL:HBR}}
 function hbShow(H,op,badges=op){H.w.style.opacity=String(op);H.fg.forEach(b=>b.style.opacity=String(badges))}
 function hbPress(H,i,a){H.fg.forEach((b,j)=>{const k=j===i&&a>=0&&a<0.5?Math.sin(a/0.5*Math.PI):0;b.style.translate=`0 ${8*k}px`;b.style.scale=String(1+0.25*k);b.style.boxShadow=k?`0 0 0 ${8*k}px ${H.col}77`:'0 3px 0 rgba(0,0,0,.25)'})}
-function hbBase(self,r){v14kb(self,r,true);self.K.root.style.opacity='1';self.K.whites.forEach(w=>w.style.height=HBKH+'px');self.LH=hbHand(r,'L');self.RH=hbHand(r,'R');
+function hbBase(self,r){v14kb(self,r,true);self.K.root.style.opacity='1';self.K.whites.forEach(w=>w.style.height=HBKH+'px');self.K.blacks.forEach(b=>b.style.height=HBBH+'px');self.LH=hbHand(r,'L');self.RH=hbHand(r,'R');
   self.ls=['F','G','A','B','C','D','E','F','G'].map((l,j)=>{const k=j+3,e=document.createElement('div');e.className='big abs';e.style.cssText=`left:${WKX(k)+(KB.w-3)/2-23}px;top:242px;width:46px;height:46px;border-radius:50%;background:${k<7?HBL:k>7?HBR:'#7c3aed'};color:#fff;font-size:30px;line-height:49px;border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.2)`;e.textContent=l;r.appendChild(e);return e});
   const side=(txt,col,x)=>{const c=chip(r,txt,col,x,674);c.style.fontSize='28px';c.style.left=(x-c.offsetWidth/2)+'px';return c};
   self.cl=side('LEFT HAND',HBL,290);self.cr=side('RIGHT HAND',HBR,990)}
